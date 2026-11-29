@@ -573,6 +573,12 @@ function WorkedAnswer({ q }: { q: RevisionQuestion }) {
         <span className="font-semibold">Answer: </span>
         <InlineMath text={q.answer} />
       </p>
+      {q.check && (
+        <p className="mt-2 px-1 text-[13px] leading-relaxed text-gray-600">
+          <span className="font-semibold text-gray-700">Check: </span>
+          <InlineMath text={q.check} />
+        </p>
+      )}
       {q.markScheme && q.markScheme.length > 0 && (
         <div className="mt-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">How the marks are given</p>

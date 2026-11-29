@@ -12,6 +12,9 @@ import {
   buildSetPrompt,
   buildSetSolvePrompt,
   calculationIn,
+  givesAwayItsAnswer,
+  gradeNeeded,
+  hasNoAnswer,
   linesOfWorking,
   parseSetQuestions,
   readSameAnswers,
@@ -21,7 +24,10 @@ import {
   revisionSetKey,
   sameAnswer,
   sameAnswerInput,
+  sameQuestion,
   setSolveInput,
+  solutionFault,
+  tooEasy,
   type RevisionQuestion,
   type RevisionRequest,
   type RevisionSet,
@@ -190,9 +196,32 @@ async function solveBlind(questions: RevisionQuestion[]): Promise<Map<number, So
  *   3. Only for answers code cannot read (words, inequalities): a model is
  *      asked whether the two answers are the same.
  */
-async function check(questions: RevisionQuestion[]): Promise<{ checked: boolean; problems: Map<number, string> }> {
+async function check(
+  questions: RevisionQuestion[],
+  options: { proof: boolean; others: RevisionQuestion[] },
+): Promise<{ checked: boolean; problems: Map<number, string>; grades: Map<number, number> }> {
   const problems = new Map<number, string>();
+  const grades = new Map<number, number>();
   for (const q of questions) {
+    // A question that states its own answer cannot be checked by solving it.
+    if (!options.proof && givesAwayItsAnswer(q.question)) {
+      problems.set(q.id, 'it asks the pupil to "show that" a value is right, which gives the answer away. Ask for the value instead');
+      continue;
+    }
+    if (hasNoAnswer(q.answer)) {
+      problems.set(q.id, "it has no solution. Change the numbers so that it has one");
+      continue;
+    }
+    const twin = [...options.others, ...questions].find((other) => other.id < q.id && sameQuestion(other.question, q.question));
+    if (twin) {
+      problems.set(q.id, `it is the same question as number ${twin.id}. Write a different, harder one`);
+      continue;
+    }
+    const unfit = solutionFault(q.question, q.answer);
+    if (unfit) {
+      problems.set(q.id, `the answer does not fit the question: ${unfit}`);
+      continue;
+    }
     const fault = arithmeticFault(q);
     if (fault) {
       problems.set(q.id, `a sum in the working is wrong: ${fault}`);
@@ -207,7 +236,8 @@ async function check(questions: RevisionQuestion[]): Promise<{ checked: boolean;
   }
   const toSolve = questions.filter((q) => !problems.has(q.id));
   const solutions = await solveBlind(toSolve);
-  if (!solutions) return { checked: false, problems };
+  if (!solutions) return { checked: false, problems, grades };
+  for (const [id, solution] of solutions) if (solution.grade !== null) grades.set(id, solution.grade);
 
   const unsure: RevisionQuestion[] = [];
   for (const q of toSolve) {
@@ -219,6 +249,7 @@ async function check(questions: RevisionQuestion[]): Promise<{ checked: boolean;
       problems.set(q.id, `the question cannot be answered as written: ${solution.problem}`);
     } else {
       const verdict = sameAnswer(q.answer, solution.answer, q.question);
+      console.log(`[RevisionSet] Q${q.id} given "${q.answer}" | solved blind "${solution.answer}" | ${verdict}`);
       if (verdict === "different") {
         problems.set(q.id, `solved separately, the answer came to ${solution.answer}, not ${q.answer}`);
       } else if (verdict === "unsure") {
@@ -235,12 +266,13 @@ async function check(questions: RevisionQuestion[]): Promise<{ checked: boolean;
     );
     const same = raw ? readSameAnswers(raw) : new Set<number>();
     for (const q of unsure) {
+      console.log(`[RevisionSet] Q${q.id} asked whether they are the same answer: ${same.has(q.id) ? "yes" : "no"}`);
       if (!same.has(q.id)) {
         problems.set(q.id, `solved separately, the answer came to ${solutions.get(q.id)!.answer}, not ${q.answer}`);
       }
     }
   }
-  return { checked: true, problems };
+  return { checked: true, problems, grades };
 }
 
 /**
@@ -276,7 +308,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Could not write those questions. Please try again." }, { status: 502 });
     }
 
-    const first = await check(questions);
+    const proof = /proof/i.test(request.subtopic.name);
+    const first = await check(questions, { proof, others: [] });
     let checked = first.checked;
     const problems = first.problems;
 
@@ -284,23 +317,49 @@ export async function POST(req: NextRequest) {
       console.warn(`[RevisionSet] ${request.subtopic.name} Q${id} failed: ${problem || "(no reason given)"}`);
     }
 
-    // One more go at the ones that failed, told what was wrong with them.
-    if (problems.size > 0) {
-      const again = await writeQuestions(
-        request,
-        [...problems].map(([level, problem]) => ({ level, problem })),
-      ).catch(() => [] as RevisionQuestion[]);
-      const replacements = again.filter((q) => problems.has(q.id));
-      if (replacements.length > 0) {
-        const second = await check(replacements);
-        checked = checked && second.checked;
-        for (const [id, problem] of second.problems) {
-          console.warn(`[RevisionSet] ${request.subtopic.name} Q${id} failed again: ${problem || "(no reason given)"}`);
-        }
-        const good = replacements.filter((q) => !second.problems.has(q.id));
-        questions = questions.map((q) => good.find((g) => g.id === q.id) ?? q);
-        for (const q of good) problems.delete(q.id);
+    // A Higher question that came out too easy for its place is right, but it
+    // is not what was asked for. It is written again too. If the new one is
+    // no better, or fails a check, the one we have is kept: a correct easy
+    // question beats a missing one.
+    const easy = new Map<number, number>();
+    for (const q of questions) {
+      const grade = first.grades.get(q.id) ?? null;
+      if (!problems.has(q.id) && tooEasy(request.tier, q.level, grade)) easy.set(q.id, grade as number);
+    }
+    for (const [id, grade] of easy) {
+      console.warn(`[RevisionSet] ${request.subtopic.name} Q${id} is too easy: grade ${grade}, needs ${gradeNeeded(id)}`);
+    }
+
+    // Up to two more goes at the ones that failed, told what was wrong with
+    // them. The first go also rewrites the ones that were too easy.
+    for (let round = 1; round <= 2; round++) {
+      const harder = round === 1 ? [...easy] : [];
+      if (problems.size === 0 && harder.length === 0) break;
+      const again = await writeQuestions(request, [
+        ...[...problems].map(([level, problem]) => ({ level, problem })),
+        ...harder.map(([level, grade]) => ({
+          level,
+          problem: `it was too easy: a grade ${grade} question, where this place needs grade ${gradeNeeded(level)} or above. Write a harder KIND of question, not the same one with bigger numbers`,
+        })),
+      ]).catch(() => [] as RevisionQuestion[]);
+      const replacements = again.filter((q) => problems.has(q.id) || (round === 1 && easy.has(q.id)));
+      if (replacements.length === 0) continue;
+      const kept = questions.filter((q) => !replacements.some((r) => r.id === q.id) && !problems.has(q.id));
+      const second = await check(replacements, { proof, others: kept });
+      checked = checked && second.checked;
+      for (const [id, problem] of second.problems) {
+        console.warn(`[RevisionSet] ${request.subtopic.name} Q${id} failed again: ${problem || "(no reason given)"}`);
       }
+      const good = replacements.filter((q) => {
+        if (second.problems.has(q.id)) return false;
+        // In place of a question that was right but easy, only a harder one.
+        if (!problems.has(q.id)) return (second.grades.get(q.id) ?? 0) > (easy.get(q.id) ?? 0);
+        return true;
+      });
+      questions = questions.map((q) => good.find((g) => g.id === q.id) ?? q);
+      for (const q of good) problems.delete(q.id);
+      // The reason given to the next go is the latest one.
+      for (const [id, problem] of second.problems) if (problems.has(id)) problems.set(id, problem);
     }
 
     const passed = new Set(questions.filter((q) => !problems.has(q.id)).map((q) => q.id));

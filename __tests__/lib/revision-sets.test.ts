@@ -3,9 +3,16 @@
  */
 import { REVISION_TOPICS } from "@/lib/revision-data";
 import { REVISION_IDEAS, mainIdeaFor } from "@/lib/revision-ideas";
+import { HIGHER_STRETCH, higherStretchFor } from "@/lib/revision-stretch";
 import {
   LEVELS,
   MAX_SETS,
+  givesAwayItsAnswer,
+  gradeNeeded,
+  hasNoAnswer,
+  sameQuestion,
+  solutionFault,
+  tooEasy,
   assembleSet,
   buildSetPrompt,
   buildSetSolvePrompt,
@@ -287,5 +294,133 @@ describe("putting a set together", () => {
     expect(readSavedSet({ ...set, questions: set.questions.slice(0, 2) })).toBeNull();
     expect(readSavedSet(null)).toBeNull();
     expect(readSavedSet({ questions: [{}] })).toBeNull();
+  });
+});
+
+describe("a Higher set is harder", () => {
+  const higher = resolveRevisionRequest({ topic: "geometry", subtopic: "pythagoras-theorem", tier: "higher", set: 0 })!;
+  const foundation = { ...higher, tier: "foundation" as const };
+
+  it("every topic says what its hard questions look like, and they can be asked without a picture", () => {
+    const keys = new Set(everySubtopic.map(({ topic, subtopic }) => `${topic.id}::${subtopic.name}`));
+    for (const key of keys) expect([key, (HIGHER_STRETCH[key] ?? []).length >= 3]).toEqual([key, true]);
+    for (const key of Object.keys(HIGHER_STRETCH)) expect([key, keys.has(key)]).toEqual([key, true]);
+    for (const [key, kinds] of Object.entries(HIGHER_STRETCH)) {
+      for (const kind of kinds) {
+        expect([key, kind, /\bthe diagram shows\b|\bshown below\b/i.test(kind)]).toEqual([key, kind, false]);
+        expect([key, kind, (kind.match(/\$/g) ?? []).length % 2]).toEqual([key, kind, 0]);
+      }
+    }
+    expect(higherStretchFor("geometry", "Pythagoras' Theorem").join(" ")).toContain("diagonal of a cuboid");
+  });
+
+  it("the writer is given the hard kinds at Higher, and a ladder that does not start from nothing", () => {
+    const prompt = buildSetPrompt(higher);
+    expect(prompt).toContain("THE HARD KINDS");
+    expect(prompt).toContain("the distance between two points given by their coordinates");
+    expect(prompt).toContain("Not a one-step starter");
+    // The kind is given, and not the example that came back word for word.
+    const equations = buildSetPrompt(resolveRevisionRequest({ topic: "algebra", subtopic: "solving-equations", tier: "higher" })!);
+    expect(equations).toContain("fractions with $x$ in the numerators");
+    expect(equations).not.toContain("\\frac{x + 1}{3} + \\frac{x - 2}{4}");
+    expect(prompt).not.toContain("One step, small whole numbers");
+    // Foundation is as it was.
+    const easier = buildSetPrompt(foundation);
+    expect(easier).not.toContain("THE HARD KINDS");
+    expect(easier).toContain("One step, small whole numbers");
+  });
+
+  it("Higher sets are saved apart from the ones written before", () => {
+    expect(revisionSetKey(higher)).toContain(":v10:");
+    expect(revisionSetKey(foundation)).toContain(":v5:");
+  });
+
+  it("a question graded below its place is too easy, at Higher only", () => {
+    // Solving Equations at Higher opened with x + 3 = 8 and peaked at x/3 + 4 = 8.
+    expect(tooEasy("higher", 1, 1)).toBe(true);
+    expect(tooEasy("higher", 5, 4)).toBe(true);
+    expect(tooEasy("higher", 5, 7)).toBe(false);
+    expect(tooEasy("higher", 6, 6)).toBe(false);
+    expect(tooEasy("higher", 3, null)).toBe(false);
+    expect(tooEasy("foundation", 5, 2)).toBe(false);
+    expect(gradeNeeded(5)).toBe(7);
+  });
+
+  it("the solver's grade is read with its answer", () => {
+    const questions = parseSetQuestions(written());
+    const read = readSetSolutions(JSON.stringify({ solutions: [{ id: 1, answer: "5", grade: 4 }, { id: 2, answer: "6", grade: "hard" }, { id: 3, answer: "7", grade: 12 }] }), questions)!;
+    expect(read.get(1)?.grade).toBe(4);
+    expect(read.get(2)?.grade).toBeNull();
+    expect(read.get(3)?.grade).toBeNull();
+    expect(buildSetSolvePrompt()).toContain("GCSE grade");
+  });
+});
+
+describe("checks that need no model", () => {
+  it("a solution is put back into its equations", () => {
+    // Shown to pupils as the answer. 1 + 4 is 5, and 16 + 1 is 17.
+    const circle = "Solve the simultaneous equations $x^2 + y^2 = 13$ and $x - y = 3$.";
+    expect(solutionFault(circle, "$x = 1, y = -2; x = 4, y = 1$")).toContain("does not fit");
+    expect(solutionFault("Solve the simultaneous equations $x^2 + y^2 = 13$ and $x - y = 1$.", "$x = 3, y = 2$ or $x = -2, y = -3$")).toBeNull();
+    expect(solutionFault("Solve $3(x - 2) = 2x + 5$.", "$x = 11$")).toBeNull();
+    expect(solutionFault("Solve $3(x - 2) = 2x + 5$.", "$x = 1$")).toContain("x = 1 does not fit");
+    expect(solutionFault("Solve $\\frac{x + 1}{3} + \\frac{x - 2}{4} = 5$.", "$x = \\frac{62}{7}$")).toBeNull();
+    expect(solutionFault("Solve $x^2 - 9 = 0$.", "$x = 3$ or $x = -3$")).toBeNull();
+    expect(solutionFault("Solve $x^2 - 9 = 0$.", "$x = 3$ or $x = -2$")).toContain("x = -2 does not fit");
+    expect(solutionFault("Solve $3x + 2y = 8$ and $2x - 3y = 1$.", "$(x = 2, y = 1)$")).toBeNull();
+  });
+
+  it("allows for rounding only where the question asked for it", () => {
+    const formula = "Solve $x^2 + 3x - 5 = 0$. Give your answers to 2 decimal places.";
+    expect(solutionFault(formula, "$x = 1.19$ or $x = -4.19$")).toBeNull();
+    expect(solutionFault(formula, "$x = 1.9$ or $x = -4.19$")).toContain("does not fit");
+    expect(solutionFault("Solve $x^2 + 3x - 5 = 0$.", "$x = 1.19$")).toContain("does not fit");
+  });
+
+  it("says nothing where there is nothing to put back", () => {
+    expect(solutionFault("Find the area of a circle with radius $3$ cm.", "$9\\pi$")).toBeNull();
+    expect(solutionFault("Solve $3x - 5 < 10$.", "$x < 5$")).toBeNull();
+    expect(solutionFault("Tickets cost £8. Solve the problem.", "36 adult tickets")).toBeNull();
+    expect(solutionFault("Solve $x^2 = 7$.", "$x = \\pm\\sqrt{7}$")).toBeNull();
+  });
+
+  it("a question that states its own answer cannot be checked by solving it", () => {
+    // "Solved blind" as £105. It is £105.88.
+    expect(givesAwayItsAnswer("A jacket is £90 after a 15% discount. Show that the original price was £105.")).toBe(true);
+    expect(givesAwayItsAnswer("Prove that the sum of two odd numbers is even.")).toBe(true);
+    expect(givesAwayItsAnswer("A jacket is £90 after a 15% discount. Work out the original price.")).toBe(false);
+  });
+
+  it("a question with no answer is not a question for a pupil", () => {
+    expect(hasNoAnswer("No solution")).toBe(true);
+    expect(hasNoAnswer("No real solutions")).toBe(true);
+    expect(hasNoAnswer("$x = 14$")).toBe(false);
+    expect(hasNoAnswer("There are no red counters left, so the probability is 0")).toBe(false);
+  });
+
+  it("spots the same question twice", () => {
+    expect(sameQuestion("Solve the equation $\\frac{x + 1}{3} + \\frac{x - 2}{4} = 5$.", "Solve $\\frac{x+1}{3} + \\frac{x-2}{4} = 5$.")).toBe(true);
+    expect(sameQuestion("Solve $\\frac{x + 1}{3} + \\frac{x - 2}{4} = 5$.", "Solve  $\\frac{x+1}{3}+\\frac{x-2}{4}=5$")).toBe(true);
+    expect(sameQuestion("Solve $x + 3 = 7$.", "Solve $x + 3 = 8$.")).toBe(false);
+    // The same sum with a different sentence round it.
+    expect(
+      sameQuestion(
+        "Rationalise the denominator of $\\frac{5}{3 + \\sqrt{8}}$. Give your answer in the form $a + b\\sqrt{c}$.",
+        "Rationalise the denominator of $\\frac{5}{3 + \\sqrt{8}}$.",
+      ),
+    ).toBe(true);
+    expect(sameQuestion("Simplify $\\sqrt{50}$.", "Simplify $\\sqrt{72}$.")).toBe(false);
+  });
+
+  it("two sets of numbers that do not match are different, letters or not", () => {
+    const circle = "Solve the simultaneous equations $x^2 + y^2 = 13$ and $x - y = 3$.";
+    expect(sameAnswer("$x = 1, y = -2; x = 4, y = 1$", "$x = 3.56, y = 0.56$ or $x = -0.56, y = -3.56$", circle)).toBe("different");
+    expect(sameAnswer("$x = 3, y = 1$ and $x = -4, y = -6$", "$(x = 3, y = 1)$ or $(x = -4, y = -6)$", circle)).toBe("same");
+  });
+
+  it("the check on an answer is working too", () => {
+    const [q] = parseSetQuestions(written({ check: "$2 + 3 = 5$ parts, and $24 + 36 = 60$." }).replace('"level":1,', '"level":1,"check":"$24 + 36 = 60$, the whole amount.",'));
+    expect(q.check).toBe("$24 + 36 = 60$, the whole amount.");
+    expect(linesOfWorking(q)).toContain("24 + 36 = 60");
   });
 });

@@ -27,6 +27,7 @@
 import { REVISION_TOPICS, type RevisionSubtopic, type RevisionTopic } from "./revision-data";
 import { REVISION_CONTENT, type RevisionNote } from "./revision-content";
 import { mainIdeaFor } from "./revision-ideas";
+import { higherStretchFor } from "./revision-stretch";
 import { mathsInDollars } from "./maths-text";
 import { plainLanguage } from "./plain-language";
 import { evaluate, tidy, valuesIn } from "./accuracy/grade";
@@ -40,7 +41,7 @@ export const SET_MIN_QUESTIONS = 4;
 /** How many different sets a topic can have, counting the first. */
 export const MAX_SETS = 12;
 /** Bump to have every saved set written again. */
-const SET_VERSION = 5;
+const SET_VERSION: Record<RevisionTier, number> = { foundation: 5, higher: 10 };
 
 /**
  * The six places in a set. `ask` is what the writer is told to put there.
@@ -84,6 +85,44 @@ export const LEVELS = [
 
 export type Level = (typeof LEVELS)[number]["level"];
 
+/**
+ * What goes in each place at Higher tier.
+ *
+ * The ladder above starts from nothing: "one step, small whole numbers". A
+ * Higher pupil is not starting from nothing, and a Higher set built on that
+ * ladder opened with x + 3 = 8. At Higher the first question is where a
+ * Foundation set finishes, and the upper four come from the kinds of question
+ * that are hard on this topic (lib/revision-stretch.ts).
+ */
+const HIGHER_ASKS: Record<Level, string> = {
+  1: "Grade 4 or 5: the standard question on this topic, the kind that would be the hardest on a Foundation sheet. Two or three steps. Not a one-step starter.",
+  2: "Grade 5 or 6: the same skill with a real complication: negatives, fractions, brackets, or the unknown in an awkward place.",
+  3: "Grade 6: the first of the HARD KINDS listed below, in its plainest form.",
+  4: "Grade 7: a different one of the HARD KINDS listed below.",
+  5: "Grade 8 or 9: the hardest of the HARD KINDS, or two of them joined. Several steps, and the method is not signposted.",
+  6: "A grade 7 to 9 exam question worth 4 to 6 marks, built on one of the HARD KINDS and set in a real-life situation. The pupil has to work out from the situation what maths to do.",
+};
+
+/** The GCSE grade a question in each place must at least be, at Higher. */
+const HIGHER_GRADE_NEEDED: Record<Level, number> = { 1: 3, 2: 4, 3: 5, 4: 6, 5: 7, 6: 6 };
+
+/**
+ * Whether a question is too easy for its place.
+ *
+ * `grade` is the grade the blind solver put on it. Only Higher sets are held
+ * to this: a Foundation set that starts gently is doing its job.
+ */
+export function tooEasy(tier: RevisionTier, level: number, grade: number | null): boolean {
+  if (tier !== "higher" || grade === null) return false;
+  const needed = HIGHER_GRADE_NEEDED[level as Level];
+  return needed !== undefined && grade < needed;
+}
+
+/** The grade a place needs at Higher, for telling the writer. */
+export function gradeNeeded(level: number): number {
+  return HIGHER_GRADE_NEEDED[level as Level] ?? 4;
+}
+
 export interface RevisionStep {
   /** What is done, with the maths. */
   text: string;
@@ -107,6 +146,8 @@ export interface RevisionQuestion {
   /** A nudge towards the first step. Never the answer. */
   hint: string;
   steps: RevisionStep[];
+  /** The answer put back into the question, to show that it fits. */
+  check?: string;
   /** The final answer, as written on the answer line. */
   answer: string;
   /** For the exam question. */
@@ -179,7 +220,7 @@ export function resolveRevisionRequest(input: {
 }
 
 export function revisionSetKey(request: RevisionRequest): string {
-  return ["revision-set", `v${SET_VERSION}`, request.topic.id, slug(request.subtopic.name), request.tier, `set${request.set}`].join(":");
+  return ["revision-set", `v${SET_VERSION[request.tier]}`, request.topic.id, slug(request.subtopic.name), request.tier, `set${request.set}`].join(":");
 }
 
 export function noteFor(topicId: string, subtopic: string): RevisionNote | null {
@@ -230,9 +271,26 @@ export function buildSetPrompt(request: RevisionRequest, only?: Array<{ level: n
   const note = noteFor(topic.id, subtopic.name);
   const tierLine =
     tier === "higher"
-      ? "Higher tier (grades 4 to 9). Question 1 is about grade 4, question 3 about grade 6. Questions 4, 5 and 6 are grade 7 to 9, the kind found near the end of a Higher paper: they need something a grade 5 pupil could not do (surds or exact answers, algebra inside the problem, a problem in 3D or on coordinates, working backwards, or two topics joined)."
+      ? "Higher tier (grades 4 to 9). This pupil can already do the Foundation questions on this topic, so do not start from the beginning. Question 1 is grade 4 or 5 and question 5 is grade 8 or 9, the kind found near the end of a Higher paper."
       : "Foundation tier (grades 1 to 5). Question 1 is about grade 1 or 2, question 3 about grade 3. Questions 5 and 6 are grade 5, the hardest a Foundation paper asks. Nothing is beyond grade 5.";
-  const places = LEVELS.filter((l) => !only || only.some((o) => o.level === l.level));
+  const places = LEVELS.filter((l) => !only || only.some((o) => o.level === l.level)).map((l) =>
+    tier === "higher" ? { ...l, ask: HIGHER_ASKS[l.level] } : l,
+  );
+  // The examples in the list are for the teacher reading it. Shown to the
+  // writer, "such as (x + 1)/3 + (x − 2)/4 = 5" came back as question 3, word
+  // for word, in every set. The writer is told the kind and not the example.
+  const stretch = (tier === "higher" ? higherStretchFor(topic.id, subtopic.name) : []).map((kind) =>
+    kind.replace(/,?\s*such as\s.*$/, ""),
+  );
+  const hardKinds =
+    stretch.length > 0
+      ? `
+THE HARD KINDS of question on this topic at Higher. Questions 3, 4, 5 and 6 must each be one of these (a different one each time where you can), or something as hard:
+${stretch.map((kind) => `  • ${kind}`).join("\n")}
+Questions 3 to 6 are four different kinds: do not use the same kind twice, or the same situation twice. Questions 1 and 2 have tidy answers (whole numbers or simple fractions); the difficulty higher up comes from the method, not from awkward numbers.
+A Higher question is hard because of what it asks, never because its numbers are bigger. If a question could be answered by a pupil who only knows the main idea, it is too easy for questions 3 to 6.
+`
+      : "";
   const background = note
     ? [
         note.method?.length ? `The method pupils are taught:\n${note.method.map((m, i) => `  ${i + 1}. ${m}`).join("\n")}` : "",
@@ -258,7 +316,7 @@ ${idea || `The core idea of ${subtopic.name}.`}
 ${background ? `\n${background}\n` : ""}
 WRITE ${only ? `ONLY THESE ${places.length} QUESTIONS` : `EXACTLY ${SET_SIZE} QUESTIONS`}, one for each of these places:
 ${places.map((l) => `  ${l.level}. ${l.name}: ${l.ask}`).join("\n")}
-${
+${hardKinds}${
   only
     ? `\nThese replace questions that failed a check. Do not repeat the fault:\n${only.map((o) => `  ${o.level}. ${o.problem || "the answer given was wrong"}`).join("\n")}\n`
     : ""
@@ -294,6 +352,10 @@ RULES FOR THE WORKED ANSWER
     Bad:  "Simplify the equation."            Good: "Adding 3 and then taking 3 away leaves $x$ by itself."
     Bad:  "Divide both sides by 2 to solve."  Good: "$2x$ means 2 lots of $x$, so halving gives one $x$."
 • Plain everyday words: "work out" (not calculate or evaluate), "the number in front of $x$" (not the coefficient), "the power" (not the exponent).
+• "check" comes after the steps and before the answer. Put your answer back into the question and show, with the numbers, that it fits: "$3(4) + 2(1) = 12 + 2 = 14$, as the question says." If it does not fit, your working is wrong: fix it before you go on. For a question with nothing to substitute into, check it a second way (an estimate, or working backwards).
+• Never ask the pupil to "show that" or "prove that" a stated value is right, unless the topic is proof. Ask for the value.
+• No two questions in the set are the same.
+• Every question has an answer. Never write an equation that turns out to have no solution: if yours does, change its numbers.
 • "answer" is the final answer only, exactly as it would be written on the answer line, with units, in its simplest usual form: "$x = 4$" (not "4"), "$12\\text{ cm}^2$", "£24 and £36".
 • Work every question out yourself, carefully, before you write its answer. Then check the answer by putting it back into the question. A wrong answer teaches the pupil something false.
 
@@ -311,6 +373,7 @@ Return ONLY valid JSON, no markdown fences:
       "teaches": "what this question adds",
       "hint": "a nudge, not the answer",
       "steps": [{ "do": "what is done, with the maths", "why": "the reason" }],
+      "check": "the answer put back into the question, with the numbers",
       "answer": "final answer",
       "markScheme": [{ "mark": "M1", "award": "for …" }]
     }
@@ -402,6 +465,7 @@ export function parseSetQuestions(raw: string): RevisionQuestion[] {
       teaches: plain(q.teaches),
       hint: plain(q.hint),
       steps,
+      ...(plain(q.check) ? { check: plain(q.check) } : {}),
       answer,
       ...(isExam && markScheme.length > 0 ? { markScheme } : {}),
     });
@@ -427,10 +491,11 @@ export function buildSetSolvePrompt(): string {
 For each question:
 1. Work it out carefully, step by step. Check your answer by putting it back into the question.
 2. Give the final answer only, exactly as it would be written on the answer line, with units. No working and no words about rounding in the answer.
-3. If the question cannot be answered as written, set "unclear" to true and say why in "problem". That means: it is incomplete or ambiguous; it needs a diagram that is not there; or its numbers do not fit together (for example a mean and a set of scores that cannot both be true, or a count that does not come out as a whole number of people).
+3. Say what GCSE grade (1 to 9) a pupil would need to be working at to answer it reliably. A one-step question with whole numbers is grade 1 or 2. A standard two-step question is grade 3 or 4. Grade 7 and above needs several steps and a method the pupil has to choose.
+4. If the question cannot be answered as written, set "unclear" to true and say why in "problem". That means: it is incomplete or ambiguous; it needs a diagram that is not there; or its numbers do not fit together (for example a mean and a set of scores that cannot both be true, or a count that does not come out as a whole number of people).
 
 Return ONLY valid JSON, no markdown fences, with one entry per question:
-{ "solutions": [{ "id": 1, "working": "your working, briefly", "answer": "the final answer", "unclear": false, "problem": "" }] }
+{ "solutions": [{ "id": 1, "working": "your working, briefly", "answer": "the final answer", "grade": 4, "unclear": false, "problem": "" }] }
 Wrap maths in $...$ and use double backslashes inside JSON strings.`;
 }
 
@@ -445,6 +510,8 @@ export function setSolveInput(questions: RevisionQuestion[]): string {
 
 export interface Solution {
   answer: string;
+  /** The GCSE grade the solver put on the question, or null if it gave none. */
+  grade: number | null;
   /** The solver could not answer the question as written. */
   unclear: boolean;
   problem: string;
@@ -468,6 +535,7 @@ export function readSetSolutions(raw: string, questions: RevisionQuestion[]): Ma
     if (!known.has(id)) continue;
     solutions.set(id, {
       answer: typeof entry.answer === "string" ? restoreLatex(entry.answer).trim() : typeof entry.answer === "number" ? String(entry.answer) : "",
+      grade: Number.isFinite(Number(entry.grade)) && Number(entry.grade) >= 1 && Number(entry.grade) <= 9 ? Math.round(Number(entry.grade)) : null,
       unclear: entry.unclear === true,
       problem: typeof entry.problem === "string" ? entry.problem.slice(0, 200) : "",
     });
@@ -512,7 +580,9 @@ function readAnswer(raw: string, letters: string[]): { readings: Reading[]; alge
   const readings: Reading[] = [];
   for (const piece of plain.split(/<=|>=|=|<|>|,|;|\bor\b|\band\b/)) {
     // The full stop that ends the sentence is not part of the number.
-    const side = piece.replace(UNIT_AFTER_A_NUMBER, " ").trim().replace(/[.!?:]+$/, "").trim();
+    let side = piece.replace(UNIT_AFTER_A_NUMBER, " ").trim().replace(/[.!?:]+$/, "").trim();
+    // "(x = 3, y = 1)" is cut at the "=" and the comma, leaving "1)".
+    if ((side.match(/\(/g) ?? []).length !== (side.match(/\)/g) ?? []).length) side = side.replace(/[()]/g, " ").trim();
     // A side that is only a name ("x", "AB", "y") says nothing.
     if (!side || /^[a-zA-Z\s]*$/.test(side)) continue;
     const at = POINTS.map((point, i) => evaluate(side, Object.fromEntries(used.map((l, j) => [l, point + j * 0.61 + i * 0.13]))));
@@ -571,7 +641,111 @@ export function sameAnswer(given: string, solved: string, question: string): "sa
   // Two sets of plain numbers that do not match are different answers. With
   // letters involved there are more ways to write the same thing than this
   // reads ("f(x) = …", a different letter), so that is asked about.
+  //
+  // But when every reading on both sides is a plain number (the roots of an
+  // equation, the values of x and y), there is nothing to be unsure about.
+  // "x = 1, y = -2" was asked about against a blind solve that got surds, and
+  // the model asked said they were the same.
+  const near = (x: number, y: number) => Math.abs(x - y) <= 1e-6 * Math.max(1, Math.abs(x), Math.abs(y));
+  const numbersOnly = (rs: Reading[]) => rs.every((r) => r.at.every((v) => near(v, r.at[0])));
+  if (numbersOnly(a.readings) && numbersOnly(b.readings)) return "different";
   return a.algebra || b.algebra ? "unsure" : "different";
+}
+
+/**
+ * A question that tells whoever solves it what the answer is.
+ *
+ * "Show that the original price was £105" was solved "blind" as £105. It is
+ * £105.88. The blind solve is only worth anything if the question does not
+ * carry its own answer. Proof topics are the exception: there the statement is
+ * the question.
+ */
+export function givesAwayItsAnswer(question: string): boolean {
+  return /\b(?:show|prove|verify|explain why)\s+that\b/i.test(question);
+}
+
+/**
+ * A question whose answer is that there is no answer.
+ *
+ * Asked for harder equations, the writer produced two that have no solution
+ * at all. "No solution" was correct, and passed every check. It is not what a
+ * GCSE question asks, and a pupil who cannot find x would think the fault was
+ * theirs.
+ */
+export function hasNoAnswer(answer: string): boolean {
+  return /\bno\s+(?:real\s+)?(?:solutions?|answers?|roots?)\b|\bcannot be solved\b|\bimpossible\b|\bundefined\b/i.test(answer);
+}
+
+/** Two questions that are the same question, whatever their spacing. */
+export function sameQuestion(a: string, b: string): boolean {
+  const squash = (text: string) => tidy(text).toLowerCase().replace(/[^a-z0-9+\-*/^=<>().]/g, "").replace(/\.+$/, "");
+  if (squash(a) === squash(b)) return true;
+  // The same sum with a different sentence round it is the same question:
+  // "Rationalise the denominator of 5/(3 + √8)" came twice in one set, once
+  // with "Give your answer in the form a + b√c" on the end.
+  const sum = (text: string) => squash(text.match(/\$([^$]+)\$/)?.[1] ?? "");
+  return sum(a).length >= 8 && sum(a) === sum(b);
+}
+
+/**
+ * Whether the answer to a "solve" question fits the question's own equations.
+ * Returns what does not fit, or null.
+ *
+ * "Solve x² + y² = 13 and x − y = 3" was answered x = 1, y = −2 and x = 4,
+ * y = 1. Put back, 1 + 4 is 5 and 16 + 1 is 17. No model is needed to see
+ * that, and it holds whoever agreed with the answer.
+ */
+export function solutionFault(question: string, answer: string): string | null {
+  if (!/\bsolve\b/i.test(question)) return null;
+  // "x = ±√7" is two answers in one, which this does not read.
+  if (/±|\\pm|\\mp/.test(answer)) return null;
+  const equations: Array<{ text: string; left: string; right: string; letters: string[] }> = [];
+  for (const span of question.matchAll(/\$([^$]+)\$/g)) {
+    for (const part of span[1].split(/,|;|\\\\|\\text\s*\{[^{}]*\}/)) {
+      if (/<|>|≤|≥|\\l[te]|\\g[te]|\\neq|≠/.test(part)) continue;
+      const sides = tidy(part).split("=");
+      if (sides.length !== 2 || !sides[0].trim() || !sides[1].trim()) continue;
+      const letters = [...new Set((sides.join(" ").replace(/\b(?:pi|sqrt)\b/g, " ").match(/[a-zA-Z]/g) ?? []))];
+      if (letters.length === 0) continue;
+      equations.push({ text: tidy(part).trim(), left: sides[0], right: sides[1], letters });
+    }
+  }
+  if (equations.length === 0) return null;
+
+  // The solutions: "x = 3, y = 1" is one; "x = 3 or x = -3" is two.
+  const solutions: Array<Record<string, number>> = [];
+  let current: Record<string, number> = {};
+  const plain = tidy(answer);
+  for (const found of plain.matchAll(/(?<![a-zA-Z])([a-zA-Z])\s*=\s*([^=,;]*?)(?=\s*(?:,|;|\bor\b|\band\b|$)|\s+(?<![a-zA-Z])[a-zA-Z]\s*=)/g)) {
+    let written = found[2].trim().replace(/[.!?]+$/, "");
+    if ((written.match(/\(/g) ?? []).length !== (written.match(/\)/g) ?? []).length) written = written.replace(/[()]/g, " ").trim();
+    const value = evaluate(written);
+    if (value === null) return null;
+    if (found[1] in current) {
+      solutions.push(current);
+      current = {};
+    }
+    current[found[1]] = value;
+  }
+  if (Object.keys(current).length > 0) solutions.push(current);
+  if (solutions.length === 0) return null;
+
+  // An answer the question asked to be rounded only has to fit roughly.
+  const rounded = /decimal place|significant figure|\bd\.?p\b|\bs\.?f\b/i.test(question);
+  for (const solution of solutions) {
+    for (const equation of equations) {
+      if (!equation.letters.every((letter) => letter in solution)) continue;
+      const left = evaluate(equation.left, solution);
+      const right = evaluate(equation.right, solution);
+      if (left === null || right === null) continue;
+      const allowed = (rounded ? 0.03 : 1e-6) * Math.max(1, Math.abs(left), Math.abs(right));
+      if (Math.abs(left - right) > allowed) {
+        const values = Object.entries(solution).map(([letter, value]) => `${letter} = ${+value.toFixed(4)}`).join(", ");
+        return `${values} does not fit ${equation.text}: the left side comes to ${+left.toFixed(4)} and the right side to ${+right.toFixed(4)}`;
+      }
+    }
+  }
+  return null;
 }
 
 export function buildSameAnswerPrompt(): string {
@@ -629,8 +803,9 @@ export function calculationIn(question: string): number | null {
  */
 export function linesOfWorking(question: RevisionQuestion): string[] {
   const lines: string[] = [];
-  for (const step of question.steps) {
-    for (const match of step.text.matchAll(/\$([^$]+)\$/g)) {
+  // The check is working too: "$1 + 4 = 13$" in it is a sum that is wrong.
+  for (const text of [...question.steps.map((step) => step.text), question.check ?? ""]) {
+    for (const match of text.matchAll(/\$([^$]+)\$/g)) {
       if (/=|\\approx|≈/.test(match[1])) lines.push(match[1].trim());
     }
   }

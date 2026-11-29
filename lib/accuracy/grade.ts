@@ -69,9 +69,9 @@ export function tidy(raw: string): string {
   for (let i = 0; i < 6; i++) {
     s = s.replace(/(\d)\s*\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, "($1+($2)/($3))");
     s = s.replace(/\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, "(($1)/($2))");
-    s = s.replace(/\\sqrt\s*\{([^{}]*)\}/g, "sqrt($1)");
+    s = s.replace(/\\sqrt\s*\{([^{}]*)\}/g, " sqrt($1)");
   }
-  s = s.replace(/\\sqrt\s*(\d+(?:\.\d+)?|[a-z])/g, "sqrt($1)");
+  s = s.replace(/\\sqrt\s*(\d+(?:\.\d+)?|[a-z])/g, " sqrt($1)");
   // "5 out of 36" is the fraction 5/36.
   s = s.replace(/(\d+)\s+out of\s+(\d+)/gi, "(($1)/($2))");
   s = s.replace(/\\times(?![a-zA-Z])|\\cdot(?![a-zA-Z])|[×·⋅✕]/g, "*");
