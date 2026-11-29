@@ -38,6 +38,12 @@ export interface ChatMessage {
   role: "user" | "assistant";
   content: string;
   parsed?: TutorResponse;
+  /**
+   * What the pupil asked for with this reply. Only a solved question has an
+   * answer to show first; a hint or a lesson does not. Absent on older saved
+   * chats, where it is read as "solve".
+   */
+  kind?: import("@/lib/answer-view").AnswerKind;
   /** New whiteboard response format */
   whiteboard?: import("./whiteboard").WhiteboardResponse;
   /** Base64 image data URI attached to this message (primary/first page) */

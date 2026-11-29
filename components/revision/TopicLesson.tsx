@@ -454,7 +454,7 @@ export default function TopicLesson({ topic, subtopic, onBack, next, onScored }:
                             href={`/chat?q=${encodeURIComponent(q.question)}&autoSend=true&fromPractice=true`}
                             className="ml-auto inline-flex items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-500"
                           >
-                            <Sparkles size={13} /> Watch it on the whiteboard
+                            <Sparkles size={13} /> Watch Mr Mathrix teach this
                           </Link>
                           <a href={reportHref(q)} className="inline-flex items-center gap-1 text-xs text-gray-400 hover:text-gray-600" title="Tell us if this answer looks wrong">
                             <Flag size={12} /> Looks wrong?

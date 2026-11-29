@@ -269,7 +269,9 @@ export async function POST(req: NextRequest) {
     const hasImage = turn.images.length > 0;
     // Only a question that makes sense on its own may be answered from, or
     // saved to, the answer cache shared between pupils.
-    const cacheable = !hasImage && turn.standalone;
+    // Not in hint mode: the saved answer to a question is its full worked
+    // solution, and a pupil who asked for a hint was handed it.
+    const cacheable = !hasImage && turn.standalone && !hintMode;
 
     const lastUserMsg = [...messages]
       .reverse()
@@ -469,7 +471,9 @@ export async function POST(req: NextRequest) {
       // it is JSON and pupils were being shown the JSON.
       const followUpResult = validateResponse(followUpRaw, []);
       const followUpData: WhiteboardResponse = followUpResult.data ?? followUpFallback(followUpRaw);
-      send("solver_done", { whiteboard: followUpData, response: whiteboardToLegacy(followUpData), category, validationWarnings: [] });
+      // "kind" tells the chat this is an explanation, not a solved question, so it
+      // does not present the closing line as "the answer".
+      send("solver_done", { whiteboard: followUpData, response: whiteboardToLegacy(followUpData), category, validationWarnings: [], kind: "followup" });
       send("verification_done", { verification: { confidence: "low", casVerified: false, criticVerified: false, toolChecksPassed: false }, whiteboard: followUpData });
       logAiUsage({
         userId: user?.id,
@@ -967,6 +971,32 @@ export async function POST(req: NextRequest) {
       });
       rawContent = fallbackResponse.choices[0]?.message?.content || "";
       recordOpenAI("gpt-4o", fallbackResponse);
+    }
+
+    // ── Hint mode: a hint is not a solution, and is not checked as one ──
+    //
+    // It used to carry on through the checks written for a full solution, and
+    // they undid it. One rejects a reply that is all words, so the hint was sent
+    // back to have working added. The reviewer then failed it for having no
+    // final answer, and the "correction" that followed was a complete worked
+    // solution, which replaced the hint on the pupil's screen about ten seconds
+    // after it appeared. Seen with "Expand and simplify (x + 3)(x - 5)".
+    if (hintMode) {
+      const hintResult = validateResponse(rawContent, []);
+      const hintData: WhiteboardResponse = hintResult.data ?? followUpFallback(rawContent);
+      send("solver_done", { whiteboard: hintData, response: whiteboardToLegacy(hintData), category, validationWarnings: [], kind: "hint" });
+      send("verification_done", { verification: { confidence: "low", casVerified: false, criticVerified: false, toolChecksPassed: false }, whiteboard: hintData });
+      logAiUsage({
+        userId: user?.id,
+        mode: "hint",
+        category,
+        level: level || "GCSE",
+        tier: tier || null,
+        confidence: "low",
+        calls: aiCalls,
+      });
+      controller.close();
+      return;
     }
 
     // ── Validate solver output (Zod + required visuals) ───────────────

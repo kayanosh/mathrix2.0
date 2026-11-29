@@ -263,7 +263,7 @@ export default function PracticeWhiteboardModal({
                 }}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 text-xs font-medium transition-colors"
               >
-                <MonitorPlay size={14} /> Watch on Whiteboard
+                <MonitorPlay size={14} /> Watch Mr Mathrix teach this
               </button>
             )}
             <button
@@ -294,7 +294,7 @@ export default function PracticeWhiteboardModal({
 
           {whiteboardData && (
             <div className="p-4">
-              <WhiteboardRenderer data={whiteboardData} revealAll />
+              <WhiteboardRenderer data={whiteboardData} />
             </div>
           )}
         </div>

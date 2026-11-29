@@ -53,6 +53,7 @@ export function serialiseConversation(
         role: m.role,
         content: m.content,
         parsed: m.parsed,
+        kind: m.kind,
         timestamp: new Date(m.timestamp).toISOString(),
         hadImage: m.imageUrl || m.imageUrls?.length ? true : undefined,
       })),
@@ -86,6 +87,7 @@ export function parseConversation(text: string | null | undefined): SavedConvers
         role: m.role,
         content: m.content,
         parsed: m.parsed,
+        kind: m.kind,
         timestamp: Number.isNaN(when.getTime()) ? new Date() : when,
       });
     }

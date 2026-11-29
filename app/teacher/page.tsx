@@ -498,7 +498,7 @@ export default function TeacherModePage() {
 
                   {/* Whiteboard explanation */}
                   <div className="mb-6">
-                    <WhiteboardRenderer data={explanation} revealAll />
+                    <WhiteboardRenderer data={explanation} />
                   </div>
 
                   {/* Generate Questions Button */}

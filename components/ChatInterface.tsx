@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { historyForRequest, loadConversation, saveConversation } from "@/lib/chat-memory";
 import { motion, AnimatePresence } from "framer-motion";
-import { Loader2, User, Sparkles, RotateCcw, ArrowUp, MonitorPlay, ImagePlus, X, Camera, Mic, ArrowRight, ArrowLeft, LogOut, CreditCard, GraduationCap, Menu, Sigma } from "lucide-react";
+import { Loader2, User, Sparkles, RotateCcw, ArrowUp, ImagePlus, X, Camera, Mic, ArrowRight, ArrowLeft, LogOut, CreditCard, GraduationCap, Menu, Sigma } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { ChatMessage, TutorResponse, ExamLevel, ExamBoard } from "@/types";
@@ -31,7 +31,8 @@ import {
 } from "@/lib/file-input";
 import { wrapLatexForSend } from "@/lib/latex-input";
 import { useSpeechRecognition } from "@/lib/hooks/useSpeechRecognition";
-import { lessonPresentation } from "@/lib/lesson-presentation";
+import { answerView, failureMessage, TEACHER_NAME, type AnswerKind } from "@/lib/answer-view";
+import TeachCard from "./whiteboard/TeachCard";
 
 const ANON_PROMPT_KEY = "mathrix_anon_prompts";
 const FREE_DAILY_LIMIT = 5;
@@ -391,16 +392,32 @@ export default function ChatInterface() {
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const prevMsgCountRef = useRef(0);
+  // The reply whose second check has not come back yet. Its answer may change.
+  const [checkingId, setCheckingId] = useState<string | null>(null);
 
   useEffect(() => {
     // Only auto-scroll when a new message is added or loading starts
-    if (messages.length > prevMsgCountRef.current || loading) {
-      const el = scrollContainerRef.current;
-      if (el) {
-        requestAnimationFrame(() => {
-          el.scrollTop = el.scrollHeight;
-        });
-      }
+    const added = messages.length > prevMsgCountRef.current;
+    const last = messages[messages.length - 1];
+    const el = scrollContainerRef.current;
+    if (el && added && last?.role === "assistant") {
+      // A reply is long now that the working is all on the page. Scrolling to the
+      // bottom, as this used to, landed the pupil on the exam tip with the answer
+      // and the offer to be taught out of sight above. Show where it starts, with
+      // their own question just above it when that fits.
+      requestAnimationFrame(() => {
+        const bubbles = el.querySelectorAll<HTMLElement>("[data-message]");
+        const reply = bubbles[bubbles.length - 1];
+        const asked = bubbles[bubbles.length - 2];
+        if (!reply) return;
+        const top = el.getBoundingClientRect().top;
+        const from = asked && asked.offsetHeight < el.clientHeight * 0.3 ? asked : reply;
+        el.scrollTop += from.getBoundingClientRect().top - top - 12;
+      });
+    } else if (el && (added || (loading && last?.role === "user"))) {
+      requestAnimationFrame(() => {
+        el.scrollTop = el.scrollHeight;
+      });
     }
     prevMsgCountRef.current = messages.length;
   }, [messages, loading]);
@@ -563,6 +580,16 @@ export default function ChatInterface() {
             }
 
             msgId = crypto.randomUUID();
+            const replyId = msgId;
+            const replyKind: AnswerKind =
+              parsed.kind === "followup" || parsed.kind === "hint"
+                ? parsed.kind
+                : isLesson
+                  ? "lesson"
+                  : hintMode
+                    ? "hint"
+                    : "solve";
+            setCheckingId(replyId);
 
             if (parsed.whiteboard) {
               setWhiteboardResponses((prev) => {
@@ -579,12 +606,14 @@ export default function ChatInterface() {
                 role: "assistant",
                 content: JSON.stringify(parsed.response),
                 parsed: parsed.response as TutorResponse,
+                kind: replyKind,
                 timestamp: new Date(),
               },
             ]);
           }
 
           if (eventName === "verification_done" && msgId) {
+            setCheckingId(null);
             // Update whiteboard with verified/corrected data
             if (parsed.whiteboard) {
               setWhiteboardResponses((prev) => {
@@ -606,7 +635,7 @@ export default function ChatInterface() {
           content: "",
           parsed: {
             type: "explanation",
-            intro: `Sorry, ${errorMsg}. Please try again.`,
+            intro: failureMessage(errorMsg),
             steps: [],
             conclusion: "",
           },
@@ -615,6 +644,7 @@ export default function ChatInterface() {
       ]);
     } finally {
       setLoading(false);
+      setCheckingId(null);
       setTimeout(() => inputRef.current?.focus(), 50);
     }
   };
@@ -922,7 +952,17 @@ export default function ChatInterface() {
       ) : (
         <>
           {/* Messages */}
-          <div ref={scrollContainerRef} className="flex-1 overflow-y-auto px-4 py-6 space-y-5">
+          {/* "relative" matters. KaTeX hides a copy of each formula for screen
+              readers with position: absolute. With nothing positioned between
+              them and the page frame, those copies were laid out against the
+              frame itself, far below its bottom edge, so the frame could scroll
+              although it is meant to be fixed: the header slid off the top and a
+              blank band opened under the question box. */}
+          <div ref={scrollContainerRef} className="relative flex-1 overflow-y-auto px-4 py-6">
+            {/* One column, the width of the question box below. On a wide screen the
+                question sat at the far right, the answer at the far left and the
+                box in the middle. */}
+            <div className="mx-auto w-full max-w-3xl space-y-5">
             <AnimatePresence>
               {messages.map((msg) => {
                 const wbr = whiteboardResponses.get(msg.id);
@@ -931,6 +971,8 @@ export default function ChatInterface() {
                     key={msg.id}
                     message={msg}
                     whiteboardResponse={wbr}
+                    kind={msg.kind}
+                    checking={checkingId === msg.id}
                     onWatchWhiteboard={
                       wbr
                         ? () => {
@@ -954,8 +996,11 @@ export default function ChatInterface() {
                 );
               })}
             </AnimatePresence>
-            {loading && <TypingIndicator />}
+            {/* Once the reply is on the page it says for itself that it is being
+                checked; "working it out" under a finished answer was wrong. */}
+            {loading && messages[messages.length - 1]?.role !== "assistant" && <TypingIndicator />}
             <div ref={bottomRef} />
+            </div>
           </div>
 
           {/* Chat input bar */}
@@ -1456,7 +1501,7 @@ function ChatInputBar(props: InputProps) {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder={teachMode ? "Enter a topic to learn — e.g. Fractions" : latexMode ? "Type LaTeX, e.g. \\frac{1}{2} + x^2" : "Ask a question — e.g. Solve 3x − 7 = 14"}
+            placeholder={teachMode ? "Enter a topic to learn — e.g. Fractions" : latexMode ? "Type LaTeX, e.g. \\frac{1}{2} + x^2" : "Ask a question"}
             rows={1}
             className="flex-1 bg-transparent text-gray-900 px-2 py-3.5 text-base resize-none focus:outline-none placeholder-gray-400"
             style={{ minHeight: 54, maxHeight: 180, fieldSizing: "content" } as React.CSSProperties}
@@ -1490,7 +1535,7 @@ function ChatInputBar(props: InputProps) {
           teachMode={teachMode}
           setTeachMode={setTeachMode}
         />
-        <span className="text-[11px] text-gray-400">Enter to send · 📷 photo/PDF · ∑ LaTeX</span>
+        <span className="hidden sm:inline text-[11px] text-gray-400">Enter to send · 📷 photo/PDF · ∑ LaTeX</span>
       </div>
     </div>
   );
@@ -1502,15 +1547,22 @@ function ChatInputBar(props: InputProps) {
 function MessageBubble({
   message,
   whiteboardResponse,
+  kind = "solve",
+  checking = false,
   onWatchWhiteboard,
 }: {
   message: ChatMessage;
   whiteboardResponse?: WhiteboardResponse;
+  /** What the pupil asked for: a solution, a hint, a lesson or a follow-up. */
+  kind?: AnswerKind;
+  /** The answer's second check has not come back yet. */
+  checking?: boolean;
   onWatchWhiteboard?: () => void;
 }) {
   if (message.role === "user") {
     return (
       <motion.div
+        data-message="user"
         initial={{ opacity: 0, x: 20, y: 6 }}
         animate={{ opacity: 1, x: 0, y: 0 }}
         transition={{ type: "spring", stiffness: 300, damping: 24 }}
@@ -1554,6 +1606,7 @@ function MessageBubble({
 
   return (
     <motion.div
+      data-message="assistant"
       initial={{ opacity: 0, x: -20, y: 6 }}
       animate={{ opacity: 1, x: 0, y: 0 }}
       transition={{ type: "spring", stiffness: 300, damping: 24 }}
@@ -1569,66 +1622,45 @@ function MessageBubble({
         <Sparkles size={14} className="text-white" />
       </div>
 
-      <div
-        className={`rounded-2xl rounded-tl-md w-full max-w-[96%] ${
-          whiteboardResponse ? "px-0 py-0" : "px-4 py-4"
-        }`}
-        style={
-          whiteboardResponse
-            ? {}
-            : {
-                background: "#f9fafb",
-                border: "1px solid #e5e7eb",
-              }
-        }
-      >
-        {whiteboardResponse ? (
-          <>
-            <WhiteboardRenderer data={whiteboardResponse} persist />
-            {/* Don't offer to play a lesson that failed to generate — there is
-                nothing to watch, and the offer reads as though there were. */}
-            {onWatchWhiteboard && lessonPresentation(whiteboardResponse).showWatchWhiteboard && (
-              <motion.button
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6 }}
-                onClick={onWatchWhiteboard}
-                className="mt-4 w-full flex items-center justify-center gap-2 text-sm font-semibold px-4 py-3 rounded-xl transition-all hover:scale-[1.02] active:scale-[0.98]"
-                style={{
-                  background: "linear-gradient(135deg, #10b981, #059669)",
-                  color: "#ffffff",
-                  boxShadow: "0 0 16px rgba(16,185,129,0.5), 0 4px 12px rgba(5,150,105,0.3)",
-                }}
-              >
-                <MonitorPlay size={16} />
-                Watch on Whiteboard
-              </motion.button>
-            )}
-          </>
-        ) : message.parsed ? (
-          <>
-            <EquationChain data={message.parsed} />
-            {onWatchWhiteboard && (
-              <motion.button
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6 }}
-                onClick={onWatchWhiteboard}
-                className="mt-4 w-full flex items-center justify-center gap-2 text-sm font-semibold px-4 py-3 rounded-xl transition-all hover:scale-[1.02] active:scale-[0.98]"
-                style={{
-                  background: "linear-gradient(135deg, #10b981, #059669)",
-                  color: "#ffffff",
-                  boxShadow: "0 0 16px rgba(16,185,129,0.5), 0 4px 12px rgba(5,150,105,0.3)",
-                }}
-              >
-                <MonitorPlay size={16} />
-                Watch on Whiteboard
-              </motion.button>
-            )}
-          </>
-        ) : (
-          <p className="text-gray-700 text-base leading-relaxed"><InlineMath text={message.content} /></p>
-        )}
+      <div className="w-full min-w-0">
+        {/* Who is talking. The offer below asks the pupil to watch him teach. */}
+        <p className="mb-1.5 mt-1.5 text-xs font-semibold text-gray-500">{TEACHER_NAME}</p>
+        <div
+          className={`rounded-2xl rounded-tl-md ${whiteboardResponse ? "px-0 py-0" : "px-4 py-4"}`}
+          style={
+            whiteboardResponse
+              ? {}
+              : {
+                  background: "#f9fafb",
+                  border: "1px solid #e5e7eb",
+                }
+          }
+        >
+          {whiteboardResponse ? (
+            // The offer to be taught is drawn by the renderer, straight under the
+            // answer. It leaves it out for a lesson that failed to generate: there
+            // is nothing to watch, and the offer reads as though there were.
+            <WhiteboardRenderer
+              data={whiteboardResponse}
+              kind={kind}
+              answerFirst
+              checking={checking}
+              onWatch={onWatchWhiteboard}
+              persist
+            />
+          ) : message.parsed ? (
+            <>
+              <EquationChain data={message.parsed} />
+              {onWatchWhiteboard && (
+                <div className="mt-4">
+                  <TeachCard compact onWatch={onWatchWhiteboard} title={answerView(kind).watchTitle} />
+                </div>
+              )}
+            </>
+          ) : (
+            <p className="text-gray-700 text-base leading-relaxed"><InlineMath text={message.content} /></p>
+          )}
+        </div>
       </div>
     </motion.div>
   );
@@ -1638,6 +1670,14 @@ function MessageBubble({
 /*  Typing indicator                                       */
 /* ─────────────────────────────────────────────────────── */
 function TypingIndicator() {
+  // A reply takes a while. Say so once the wait has become noticeable, so it
+  // does not look stuck.
+  const [waiting, setWaiting] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setWaiting(true), 6000);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <motion.div
       initial={{ opacity: 0, x: -20 }}
@@ -1672,8 +1712,13 @@ function TypingIndicator() {
               />
             ))}
           </div>
-          <span className="text-sm text-gray-400">Thinking…</span>
+          <span className="text-sm text-gray-500">{TEACHER_NAME} is working it out…</span>
         </div>
+        {waiting && (
+          <p className="mt-2 text-xs text-gray-400">
+            This usually takes about 20 seconds.
+          </p>
+        )}
       </div>
     </motion.div>
   );

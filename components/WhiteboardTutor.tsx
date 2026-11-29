@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
+import { TEACHER_NAME } from "@/lib/answer-view";
 import { motion } from "framer-motion";
 import {
   X,
@@ -788,7 +789,7 @@ export default function WhiteboardTutor({ data: given, onClose, onTryAnother, on
       className="fixed inset-0 z-50 flex flex-col bg-[#f4f6fa]"
       role="dialog"
       aria-modal="true"
-      aria-label="Whiteboard Tutor"
+      aria-label={`${TEACHER_NAME} at the whiteboard`}
       data-playback-phase={phase}
     >
       {/* Header */}
@@ -804,7 +805,7 @@ export default function WhiteboardTutor({ data: given, onClose, onTryAnother, on
           </div>
           <div className="min-w-0">
             <div className="text-sm font-semibold text-slate-900 leading-tight truncate">
-              Whiteboard Tutor
+              {TEACHER_NAME}
             </div>
             {(data.subject || data.topic) && (
               <div className="text-[11px] text-slate-400 truncate">
