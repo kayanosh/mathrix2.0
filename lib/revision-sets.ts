@@ -405,6 +405,47 @@ export function restoreLatex(text: string): string {
 // Pointing at a picture that is not there. "Draw a tree diagram" and "use a
 // Venn diagram" are not that: every question on those two topics was being
 // thrown away for containing the word.
+/**
+ * Units written as LaTeX outside the maths, as plain text.
+ *
+ * Only what is between dollar signs is drawn. An answer that came as
+ * "$r = \frac{36}{\pi}$\text{ cm}" was shown with "\text{ cm}" printed after
+ * it, and "\text{ cm}^2" the same. Outside the dollar signs the words are just
+ * words, and a power on a unit is the raised digit.
+ */
+export function unitsInWords(text: string): string {
+  return text
+    .split(/(\$[^$]*\$)/)
+    .map((part, i) =>
+      i % 2 === 1
+        ? part
+        : part
+            .replace(/\\(?:text|mathrm)\s*\{([^{}]*)\}/g, "$1")
+            .replace(/\^\s*\{?\s*2\s*\}?/g, "²")
+            .replace(/\^\s*\{?\s*3\s*\}?/g, "³")
+            .replace(/\^\s*\{?\s*(?:\\circ|\\text\{o\}|o)\s*\}?/g, "°"),
+    )
+    .join("")
+    .replace(/ {2,}/g, " ");
+}
+
+/** A set with every line a pupil reads tidied for display. Applied to saved sets too. */
+export function tidySet(set: RevisionSet): RevisionSet {
+  const fix = (text: string) => unitsInWords(text);
+  return {
+    ...set,
+    questions: set.questions.map((q) => ({
+      ...q,
+      question: fix(q.question),
+      teaches: fix(q.teaches ?? ""),
+      hint: fix(q.hint ?? ""),
+      answer: fix(q.answer),
+      ...(q.check ? { check: fix(q.check) } : {}),
+      steps: q.steps.map((step) => ({ ...step, text: fix(step.text), ...(step.why ? { why: fix(step.why) } : {}) })),
+    })),
+  };
+}
+
 const NEEDS_A_PICTURE =
   /\b(?:the diagram (?:shows|below|above)|in the (?:diagram|figure|picture)|(?:diagram|figure|graph|table|picture|grid) (?:below|above)|shown (?:below|above|here|in the)|as shown|the graph shows|the figure shows)\b/i;
 

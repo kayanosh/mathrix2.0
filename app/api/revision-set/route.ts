@@ -25,6 +25,7 @@ import {
   sameAnswer,
   sameAnswerInput,
   sameQuestion,
+  tidySet,
   setSolveInput,
   solutionFault,
   tooEasy,
@@ -294,7 +295,7 @@ export async function POST(req: NextRequest) {
 
     const key = revisionSetKey(request);
     const saved = await lookupSet(key);
-    if (saved) return NextResponse.json({ set: saved, cached: true });
+    if (saved) return NextResponse.json({ set: tidySet(saved), cached: true });
 
     if (!allowRequest(`revision-set:${requestClientKey(req.headers)}`, NEW_SETS_PER_WINDOW, WINDOW_MS)) {
       return NextResponse.json(
@@ -378,7 +379,7 @@ export async function POST(req: NextRequest) {
     // but the next request writes a fresh one rather than serving it for ever.
     if (set.checked) await saveSet(key, request, set);
 
-    return NextResponse.json({ set, cached: false });
+    return NextResponse.json({ set: tidySet(set), cached: false });
   } catch (err) {
     console.error("[RevisionSet]", err);
     return NextResponse.json({ error: "Could not load those questions. Please try again." }, { status: 500 });

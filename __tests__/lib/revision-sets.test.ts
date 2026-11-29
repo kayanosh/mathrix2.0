@@ -12,6 +12,8 @@ import {
   hasNoAnswer,
   sameQuestion,
   solutionFault,
+  tidySet,
+  unitsInWords,
   tooEasy,
   assembleSet,
   buildSetPrompt,
@@ -182,6 +184,21 @@ describe("reading what was written", () => {
     expect(calculationIn("Work out $15\\%$ of £80.")).toBeNull();
     expect(calculationIn("Solve $3x + 7 = 25$.")).toBeNull();
     expect(calculationIn("A bag has 3 red counters. Work out $\\frac{3}{5}$ of them.")).toBeNull();
+  });
+
+  it("shows a unit written as LaTeX outside the maths as plain words", () => {
+    // Shown on the live site with "\\text{ cm}" printed after the answer.
+    expect(unitsInWords("$r = \\frac{36}{\\pi}$\\text{ cm}")).toBe("$r = \\frac{36}{\\pi}$ cm");
+    expect(unitsInWords("$\\frac{100\\pi}{6} - 25\\sqrt{3}$ \\text{ cm}^2")).toBe("$\\frac{100\\pi}{6} - 25\\sqrt{3}$ cm²");
+    // Inside the dollar signs nothing is touched.
+    expect(unitsInWords("$12\\text{ cm}^2$")).toBe("$12\\text{ cm}^2$");
+    expect(unitsInWords("The area is 30 cm^2.")).toBe("The area is 30 cm².");
+    const set = assembleSet(
+      resolveRevisionRequest({ topic: "ratio", subtopic: "ratio", tier: "foundation" })!,
+      parseSetQuestions(written({ answer: "$4\\pi$\\text{ cm}" })),
+      null,
+    );
+    expect(tidySet(set).questions[2].answer).toBe("$4\\pi$ cm");
   });
 
   it("finds the sums in a worked answer, for the arithmetic check", () => {
