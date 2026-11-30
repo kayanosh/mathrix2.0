@@ -278,6 +278,7 @@ export default function BoardLine({
       <article
         ref={setLineRef}
         data-board-line="active"
+        data-board-kind={kind}
         data-teacher-phase={stylePhase}
         className={shell}
       >
@@ -292,6 +293,7 @@ export default function BoardLine({
       role="button"
       tabIndex={0}
       data-board-line={role}
+      data-board-kind={kind}
       onClick={onSelect}
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {

@@ -45,7 +45,7 @@ import BoardTimeline from "@/components/whiteboard/tutor/BoardTimeline";
 import TeacherPointer, {
   type PointerHighlight,
 } from "@/components/whiteboard/tutor/TeacherPointer";
-import { visibleTerms, TERM_ATTRIBUTE } from "@/lib/board-terms";
+import { termDetail, visibleTerms, TERM_ATTRIBUTE } from "@/lib/board-terms";
 import { spokenTermIndex } from "@/lib/spoken-terms";
 import ProgressRail from "@/components/whiteboard/tutor/ProgressRail";
 import SpeechHighlighter, {
@@ -356,12 +356,22 @@ export default function WhiteboardTutor({ data: given, onClose, onTryAnother, on
       // the one above. Only a term whose own value is spoken is ever chosen;
       // see lib/spoken-terms.ts for why this is not the anchor walk below.
       if (playback.phase === "explain" || playback.phase === "check") {
-        const terms = [...visibleTerms(aboveEl), ...visibleTerms(focusEl)];
+        // The line above is somewhere to point back to only when both lines
+        // are working. Under the opening sentence, "let's find out what x is"
+        // sent the pen up into that sentence instead of to the equation just
+        // written; and a sentence being read out (the answer, the key idea) is
+        // read along itself, not along the working above it.
+        const working = (el: HTMLElement | null) => el?.dataset.boardKind === "equation";
+        const above = working(aboveEl) && working(focusEl) ? visibleTerms(aboveEl) : [];
+        const own = visibleTerms(focusEl);
+        const terms = [...above, ...own];
         if (terms.length > 0) {
           const index = spokenTermIndex(
             terms.map((el) => el.getAttribute(TERM_ATTRIBUTE) || ""),
             playback.narration,
             playback.activeWord,
+            // Which line each term is on, its sign, and so on: see termDetail.
+            [...above.map((el) => termDetail(el, 0)), ...own.map((el) => termDetail(el, 1))],
           );
           if (index >= 0) {
             focusEl.dataset.teacherPath = "spoken";
