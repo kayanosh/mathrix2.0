@@ -21,6 +21,9 @@
 
 /* ── shadcn/ui card tokens (Tailwind v4: bg-card → --color-card) ─ */
 @theme {
+  /* The site's typeface (loaded in app/layout.tsx), for anything set with font-sans. */
+  --font-sans: var(--font-brand), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
   --color-card: #ffffff;
   --color-card-foreground: #111827;
   --color-muted-foreground: #6b7280;
@@ -63,7 +66,7 @@ html, body { height: 100%; margin: 0; padding: 0; }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-brand), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }

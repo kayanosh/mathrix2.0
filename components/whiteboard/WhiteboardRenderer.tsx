@@ -1,8 +1,18 @@
 "use client";
 
-import { useMemo, useEffect, useRef, type ReactNode } from "react";
+import { useMemo, useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { motion } from "framer-motion";
-import { ShieldCheck, Sparkles, AlertTriangle, Loader2 } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowDown,
+  ArrowRight,
+  CheckCircle2,
+  GraduationCap,
+  Lightbulb,
+  Loader2,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import type { WhiteboardResponse, EquationStep, VisualBlock } from "@/types/whiteboard";
 import BlockRenderer from "./BlockRenderer";
 import InlineMath from "@/components/InlineMath";
@@ -95,6 +105,9 @@ function buildBoard(data: WhiteboardResponse): Board {
 
 // ── Main renderer ─────────────────────────────────────────────────────────────
 
+/** The site's ordinary type, as app/globals.css sets it on the page. */
+const PLAIN_TYPE = 'var(--font-brand), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+
 interface Props {
   data: WhiteboardResponse;
   /** What the pupil asked for. Decides what the closing line is called. */
@@ -109,6 +122,8 @@ interface Props {
   checking?: boolean;
   /** Opens the spoken whiteboard lesson. Without it no offer is shown. */
   onWatch?: () => void;
+  /** After a hint: asks the same question again for the full worked solution. */
+  onShowWorking?: () => void;
   /** When true, record for signed-in users that this was worked through. */
   persist?: boolean;
   /** Progress kind label ('solve' | 'lesson' | 'teacher'). */
@@ -123,6 +138,7 @@ export default function WhiteboardRenderer({
   answerFirst = false,
   checking = false,
   onWatch,
+  onShowWorking,
   persist = false,
   persistKind = "solve",
   writeIn = false,
@@ -158,7 +174,14 @@ export default function WhiteboardRenderer({
   const showTeachCard = answerFirst && canWatch && view.teachCard;
 
   return (
-    <div className={`w-full max-w-2xl ${answerFirst ? "" : "mx-auto"}`}>
+    // Tables, charts and diagrams are shared with the whiteboard lesson and ask
+    // for the handwriting font by its variable. Inside a written answer that
+    // variable is the ordinary type, so they match the text around them. The
+    // lesson is drawn elsewhere and keeps its handwriting.
+    <div
+      className={`w-full max-w-2xl ${answerFirst ? "" : "mx-auto"}`}
+      style={{ "--font-caveat": PLAIN_TYPE } as CSSProperties}
+    >
       <div className="flex flex-col gap-3">
         {/* A solved question: the answer, then the offer to be taught, and only
             then the working, which opens with the line that introduces it. */}
@@ -186,7 +209,7 @@ export default function WhiteboardRenderer({
         {answerOnTop && (
           <>
             {view.workingHeading && (
-              <h3 className="mt-3 px-1 text-xs font-semibold uppercase tracking-wider text-gray-500">
+              <h3 className="mt-4 px-1 text-xs font-bold uppercase tracking-wider text-slate-500">
                 {view.workingHeading}
               </h3>
             )}
@@ -225,8 +248,20 @@ export default function WhiteboardRenderer({
       </div>
 
       {/* ── What next ──────────────────────────────────────────────── */}
-      {answerFirst && (canWatch || view.offerPractice) && !data.generationFailed && (
+      {answerFirst && (canWatch || view.offerPractice || onShowWorking) && !data.generationFailed && (
         <div className="mt-5 flex flex-wrap items-center gap-3">
+          {/* A pupil still stuck after a hint had to switch mode and type the
+              question out again. */}
+          {onShowWorking && (
+            <button
+              type="button"
+              onClick={onShowWorking}
+              className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300 active:scale-[0.98]"
+            >
+              Still stuck? Show me the full working
+              <ArrowRight size={15} aria-hidden />
+            </button>
+          )}
           {canWatch && onWatch && <TeachCard compact onWatch={onWatch} title={view.watchTitle} />}
           {view.offerPractice && (
             <button
@@ -263,6 +298,7 @@ function Appear({ children, delay = 0 }: { children: ReactNode; delay?: number }
 
 // ── Card: Intro / Problem ─────────────────────────────────────────────────────
 
+/** The opening line. Plain text, like the first thing a teacher says, not a card of its own. */
 function IntroCard({
   card,
   writeIn,
@@ -271,17 +307,15 @@ function IntroCard({
   writeIn: boolean;
 }) {
   return (
-    <div className="wb-board rounded-2xl px-6 py-5 relative overflow-hidden">
-      <div className="wb-rules pointer-events-none absolute inset-0" />
-
+    <div className="px-1">
       {card.topic && (
-        <span className="inline-block mb-3 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-indigo-100 text-indigo-700 border border-indigo-200">
-          {card.subject && <><InlineMath text={card.subject} /> — </>}
-          <InlineMath text={card.topic} />
+        <span className="mb-2 inline-block rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium leading-none text-slate-600">
+          {card.subject && <><InlineMath text={card.subject} /> · </>}
+          <InlineMath text={card.topic.replace(/\s+—\s+/g, " · ")} />
         </span>
       )}
 
-      <p className="wb-intro font-[family-name:var(--font-caveat)] text-2xl leading-snug">
+      <p className="text-[17px] leading-relaxed text-slate-800">
         {writeIn ? (
           <HandwrittenInline text={card.intro} />
         ) : (
@@ -290,10 +324,10 @@ function IntroCard({
       </p>
 
       {card.image && (
-        <div className="mt-4 rounded-xl overflow-hidden border border-gray-200 bg-white inline-block max-w-xs sm:max-w-sm">
+        <div className="mt-4 rounded-xl overflow-hidden border border-slate-200 bg-white inline-block max-w-xs sm:max-w-sm">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={card.image} alt="Question" className="w-full h-auto" />
-          <p className="text-[11px] text-gray-400 px-3 py-1.5 text-center">📎 Your question</p>
+          <p className="text-[11px] text-slate-400 px-3 py-1.5 text-center">Your question</p>
         </div>
       )}
     </div>
@@ -309,7 +343,7 @@ function StepCard({
   card: Extract<Card, { kind: "step" }>;
   writeIn: boolean;
 }) {
-  const { step, number, count, isFinal } = card;
+  const { step, number, isFinal } = card;
   // The line that only writes down what we start with. It has no method to name.
   const isStart = number === null;
   const stockLine = /^this is what we start with\.?$/i.test((step.explanation || "").trim());
@@ -320,69 +354,64 @@ function StepCard({
     : 0.35;
 
   return (
-    <div className="rounded-2xl border border-gray-100 bg-white shadow-sm overflow-hidden">
-      {/* Step header */}
-      <div className="flex items-center justify-between px-5 pt-4 pb-2">
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-[11px] font-semibold uppercase tracking-wide text-indigo-500 tabular-nums">
-            {isStart ? "Start with" : count > 1 ? `Step ${number} of ${count}` : "Working"}
+    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+      {/* Step header: a number, and what the step does */}
+      <div className="flex items-start gap-3 px-4 pt-4 pb-3 sm:px-5">
+        {isStart ? (
+          <span className="pt-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            Start with
           </span>
-          {!isStart && step.operationLabel && (
-            <span className="font-[family-name:var(--font-caveat)] text-xl leading-tight text-gray-800">
-              <InlineMath text={step.operationLabel} />
+        ) : (
+          <>
+            <span
+              className={`flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-[13px] font-semibold tabular-nums text-white ${
+                isFinal ? "bg-emerald-600" : "bg-slate-900"
+              }`}
+            >
+              {number}
             </span>
-          )}
-          {step.rule && (
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-indigo-50 text-indigo-600 border border-indigo-200">
-              {step.rule}
-            </span>
-          )}
-        </div>
-        {isFinal && (
-          <span className="text-emerald-500 text-xs font-medium">Final step</span>
+            <div className="min-w-0 flex-1 pt-0.5">
+              <p className="text-base font-bold leading-snug text-slate-900">
+                {step.operationLabel ? <InlineMath text={step.operationLabel} /> : `Step ${number}`}
+              </p>
+              {step.rule && (
+                <p className="mt-0.5 text-xs font-medium text-slate-500">{step.rule}</p>
+              )}
+            </div>
+            {isFinal && (
+              <span className="flex-shrink-0 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold leading-none text-emerald-700">
+                Final step
+              </span>
+            )}
+          </>
         )}
       </div>
 
-      {/* The maths — this is the star of the show */}
+      {/* The maths */}
       <div
         ref={mathsRef}
-        className={`px-5 py-4 flex flex-col items-center relative ${
-          isFinal ? "bg-emerald-50" : "bg-gray-50/60"
+        className={`relative flex flex-col items-center border-y px-4 py-5 sm:px-5 ${
+          isFinal ? "border-emerald-100 bg-emerald-50/70" : "border-slate-100 bg-slate-50"
         }`}
       >
         {/* Flow arrow between before/after */}
         {!isStart && step.latexBefore && step.latexBefore !== step.latexAfter && (
           <>
-            <div className="opacity-40 text-center mb-1">
+            <div className="mb-1 text-center opacity-45">
               <MathRenderer latex={step.latexBefore} display />
             </div>
-            <div className="text-gray-300 text-lg my-1 select-none">↓</div>
+            <ArrowDown size={16} className="my-1 text-slate-300" aria-hidden />
           </>
         )}
 
         {/* The result — shown prominently */}
-        <div
-          className={`text-center ${
-            isFinal ? "scale-110 origin-center" : ""
-          }`}
-        >
+        <div className="max-w-full text-center text-lg">
           {writeIn ? (
             <MathWriteIn latex={step.latexAfter} display />
           ) : (
             <MathRenderer latex={step.latexAfter} display />
           )}
         </div>
-
-        {isFinal && (
-          <motion.span
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ delay: 0.15, type: "spring", stiffness: 300 }}
-            className="mt-2 text-emerald-500 text-xl"
-          >
-            ✓
-          </motion.span>
-        )}
 
         {/* Teacher pen marks — circle/underline/box on the key term */}
         {step.marks?.map((mark, mi) => (
@@ -395,37 +424,39 @@ function StepCard({
         ))}
       </div>
 
-      {/* Explanation — typed text below the maths */}
-      {step.explanation && !(isStart && stockLine) && (
-        <div className="px-5 pt-3 pb-1 text-[15px] text-gray-700 leading-relaxed">
-          {writeIn ? (
-            <HandwrittenInline text={step.explanation} startDelay={250} />
-          ) : (
-            <InlineMath text={step.explanation} />
-          )}
-        </div>
-      )}
+      <div className="px-4 py-3 sm:px-5 empty:hidden">
+        {/* Explanation */}
+        {step.explanation && !(isStart && stockLine) && (
+          <p className="text-[15px] leading-relaxed text-slate-600">
+            {writeIn ? (
+              <HandwrittenInline text={step.explanation} startDelay={250} />
+            ) : (
+              <InlineMath text={step.explanation} />
+            )}
+          </p>
+        )}
 
-      {/* Balance notation — what was done to both sides */}
-      {step.balanceNotation && !isStart && (
-        <div className="px-5 pb-2 text-[13px] text-gray-500">
-          Done to both sides: <MathRenderer latex={step.balanceNotation} />
-        </div>
-      )}
+        {/* Balance notation — what was done to both sides */}
+        {step.balanceNotation && !isStart && (
+          <p className="mt-1.5 text-sm text-slate-500">
+            Done to both sides: <MathRenderer latex={step.balanceNotation} />
+          </p>
+        )}
 
-      {/* Why expander */}
-      {step.why && !isStart && (
-        <div className="px-4 pb-3">
-          <WhyExpander text={step.why} />
-        </div>
-      )}
+        {/* Why expander */}
+        {step.why && !isStart && (
+          <div className="-ml-1 mt-1">
+            <WhyExpander text={step.why} />
+          </div>
+        )}
 
-      {/* Self-check */}
-      {step.selfCheck && (
-        <div className="mx-5 mb-4 mt-1 px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-800">
-          <InlineMath text={step.selfCheck} />
-        </div>
-      )}
+        {/* Self-check */}
+        {step.selfCheck && (
+          <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm leading-relaxed text-emerald-900">
+            <InlineMath text={step.selfCheck} />
+          </div>
+        )}
+      </div>
     </div>
   );
 }
@@ -452,19 +483,28 @@ function VisualCard({
   }
 
   return (
-    <div className="rounded-2xl border border-gray-100 bg-white shadow-sm overflow-hidden">
-      <div className="px-5 pt-3 pb-1 text-[11px] font-semibold uppercase tracking-wide text-gray-400">
+    // A block that cannot be drawn renders nothing (a histogram with one bar,
+    // for one). The card around it then hides, rather than sit there as an
+    // empty box headed "Chart".
+    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white [&:has(>div:last-child:empty)]:hidden">
+      <div className="px-4 pt-3.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500 sm:px-5">
         {label}
       </div>
-      <div className="px-4 pb-4">
+      <div className="px-3 pb-4 sm:px-4">
         <BlockRenderer block={card.block} index={card.blockIndex} baseDelay={0} />
       </div>
     </div>
   );
 }
 
-// ── Card: Answer (celebration) ────────────────────────────────────────────────
+// ── Card: Answer ──────────────────────────────────────────────────────────────
 
+/**
+ * The answer. Large plain type on a light card.
+ *
+ * It was a solid green block with the sentence in a handwriting font and the
+ * maths in dark print inside it: two typefaces and two colours in one line.
+ */
 function AnswerCard({
   card,
   writeIn,
@@ -475,47 +515,36 @@ function AnswerCard({
   /** The second check has not come back yet, and the answer may still be corrected. */
   checking?: boolean;
 }) {
+  // A tick beside an answer the checks did not agree on says two things at once.
+  const agreed = !card.badge || card.badge.level === "verified" || card.badge.level === "checked";
+
   return (
-    <motion.div
-      className="rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 shadow-lg shadow-emerald-100 overflow-hidden"
-      initial={{ scale: 0.95 }}
-      animate={{ scale: 1 }}
-      transition={{ type: "spring", stiffness: 280, damping: 22 }}
-    >
-      <div className="px-5 py-5 sm:px-6 text-white">
-        {/* Header */}
-        <div className="flex items-center gap-2 mb-3">
-          <motion.div
-            initial={{ scale: 0, rotate: -30 }}
-            animate={{ scale: 1, rotate: 0 }}
-            transition={{ delay: 0.12, type: "spring", stiffness: 300 }}
-            className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white font-bold"
-          >
-            ✓
-          </motion.div>
-          <span className="font-semibold text-sm opacity-90">Answer</span>
-        </div>
+    <div className="rounded-2xl border border-emerald-200 bg-gradient-to-b from-emerald-50 to-white px-5 py-5 shadow-sm shadow-emerald-100/60 sm:px-6">
+      <div className="flex items-center gap-2 text-emerald-700">
+        {agreed && !checking && <CheckCircle2 size={18} aria-hidden />}
+        <span className="text-xs font-bold uppercase tracking-wider">Answer</span>
+      </div>
 
-        {/* Conclusion — large, handwritten feel */}
-        <div className="font-[family-name:var(--font-caveat)] text-3xl sm:text-4xl leading-tight text-white">
-          {writeIn ? (
-            <HandwrittenInline text={card.conclusion} startDelay={200} />
-          ) : (
-            <InlineMath text={card.conclusion} />
-          )}
-        </div>
+      <div className="mt-2.5 text-2xl font-bold leading-snug tracking-tight text-slate-900 sm:text-[28px]">
+        {writeIn ? (
+          <HandwrittenInline text={card.conclusion} startDelay={200} />
+        ) : (
+          <InlineMath text={card.conclusion} />
+        )}
+      </div>
 
-        {/* Verification — honest gating. While the check is running, say so. */}
+      {/* Verification — honest gating. While the check is running, say so. */}
+      <div className="mt-4">
         {checking ? (
-          <div className="mt-4 flex items-center gap-1.5 text-xs text-white/85">
+          <div className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
             <Loader2 size={13} className="animate-spin" />
             Double-checking this answer…
           </div>
         ) : (
-          card.badge && <VerificationLine badge={card.badge} onDark />
+          card.badge && <VerificationLine badge={card.badge} />
         )}
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -532,11 +561,11 @@ function ClosingCard({
   writeIn: boolean;
 }) {
   return (
-    <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4">
+    <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 px-5 py-4">
       {label && (
-        <p className="text-[11px] font-semibold text-emerald-700 mb-1 uppercase tracking-wide">{label}</p>
+        <p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-700">{label}</p>
       )}
-      <p className="font-[family-name:var(--font-caveat)] text-2xl leading-snug text-emerald-950">
+      <p className="text-[17px] font-medium leading-relaxed text-slate-900">
         {writeIn ? <HandwrittenInline text={text} startDelay={200} /> : <InlineMath text={text} />}
       </p>
     </div>
@@ -545,51 +574,31 @@ function ClosingCard({
 
 // ── Verification badge line ───────────────────────────────────────────────────
 
-function VerificationLine({
-  badge,
-  onDark = false,
-}: {
-  badge: VerificationBadge;
-  onDark?: boolean;
-}) {
+function VerificationLine({ badge }: { badge: VerificationBadge }) {
   const positive = badge.level === "verified" || badge.level === "checked";
 
-  if (onDark) {
-    // Rendered on the emerald answer card — keep it subtle/white.
-    return (
-      <div className="mt-4 flex items-start gap-1.5 text-xs text-white/85">
-        <span className="mt-px flex-shrink-0">
-          {positive ? <ShieldCheck size={13} /> : <AlertTriangle size={13} />}
-        </span>
-        <span>
-          <InlineMath text={badge.label} />
-          {badge.detail && <> · <InlineMath text={badge.detail} /></>}
-        </span>
-      </div>
-    );
-  }
-
-  const cls =
-    badge.level === "verified"
-      ? "text-emerald-700 bg-emerald-50 border-emerald-200"
-      : badge.level === "checked"
-      ? "text-emerald-700 bg-emerald-50 border-emerald-200"
-      : badge.level === "caution"
+  const cls = positive
+    ? "text-emerald-700 bg-white border-emerald-200"
+    : badge.level === "caution"
       ? "text-amber-700 bg-amber-50 border-amber-200"
       : "text-rose-700 bg-rose-50 border-rose-200";
 
   return (
     <div
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border ${cls}`}
+      className={`inline-flex items-start gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium leading-snug ${cls}`}
     >
-      {positive ? <ShieldCheck size={13} /> : <AlertTriangle size={13} />}
-      <InlineMath text={badge.label} />
-      {badge.detail && <span className="opacity-70">· <InlineMath text={badge.detail} /></span>}
+      <span className="mt-px flex-shrink-0">
+        {positive ? <ShieldCheck size={13} /> : <AlertTriangle size={13} />}
+      </span>
+      <span>
+        <InlineMath text={badge.label} />
+        {badge.detail && <span className="opacity-70"> · <InlineMath text={badge.detail} /></span>}
+      </span>
     </div>
   );
 }
 
-// ── Card: Insight (hint + key takeaway + exam tip) ────────────────────────────
+// ── Card: Insight (key idea + watch out + exam tip) ───────────────────────────
 
 function InsightCard({
   card,
@@ -605,40 +614,53 @@ function InsightCard({
       <InlineMath text={text} />
     );
 
+  const notes = [
+    card.keyTakeaway && {
+      label: "Key idea",
+      text: card.keyTakeaway,
+      icon: <Lightbulb size={16} aria-hidden />,
+      tone: "border-amber-200 bg-amber-50/70",
+      ink: "text-amber-700",
+      delay: 0,
+    },
+    card.hint && {
+      label: "Watch out",
+      text: card.hint,
+      icon: <AlertTriangle size={16} aria-hidden />,
+      tone: "border-rose-200 bg-rose-50/60",
+      ink: "text-rose-700",
+      delay: 300,
+    },
+    card.examTip && {
+      label: "Exam tip",
+      text: card.examTip,
+      icon: <GraduationCap size={16} aria-hidden />,
+      tone: "border-sky-200 bg-sky-50/70",
+      ink: "text-sky-700",
+      delay: 600,
+    },
+  ].filter(Boolean) as Array<{
+    label: string;
+    text: string;
+    icon: ReactNode;
+    tone: string;
+    ink: string;
+    delay: number;
+  }>;
+
   return (
     <div className="flex flex-col gap-3">
-      {card.keyTakeaway && (
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4">
-          <p className="text-[11px] font-medium text-amber-600 mb-1 uppercase tracking-wide">
-            Key idea
-          </p>
-          <p className="font-[family-name:var(--font-caveat)] text-xl leading-snug text-amber-900">
-            {renderText(card.keyTakeaway)}
-          </p>
+      {notes.map((note) => (
+        <div key={note.label} className={`flex gap-3 rounded-2xl border px-4 py-3.5 sm:px-5 ${note.tone}`}>
+          <span className={`mt-0.5 flex-shrink-0 ${note.ink}`}>{note.icon}</span>
+          <div className="min-w-0">
+            <p className={`text-[11px] font-semibold uppercase tracking-wider ${note.ink}`}>{note.label}</p>
+            <p className="mt-1 text-[15px] leading-relaxed text-slate-700">
+              {renderText(note.text, note.delay)}
+            </p>
+          </div>
         </div>
-      )}
-
-      {card.hint && (
-        <div className="rounded-2xl border border-gray-200 bg-white px-5 py-4">
-          <p className="text-[11px] font-medium text-gray-400 mb-1 uppercase tracking-wide">
-            Watch out
-          </p>
-          <p className="font-[family-name:var(--font-caveat)] text-xl leading-snug text-gray-700">
-            💡 {renderText(card.hint, 300)}
-          </p>
-        </div>
-      )}
-
-      {card.examTip && (
-        <div className="rounded-2xl border border-sky-200 bg-sky-50 px-5 py-4">
-          <p className="text-[11px] font-medium text-sky-600 mb-1 uppercase tracking-wide">
-            Exam tip
-          </p>
-          <p className="font-[family-name:var(--font-caveat)] text-xl leading-snug text-sky-900">
-            {renderText(card.examTip, 600)}
-          </p>
-        </div>
-      )}
+      ))}
     </div>
   );
 }

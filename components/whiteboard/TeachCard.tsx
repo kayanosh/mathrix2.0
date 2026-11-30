@@ -62,10 +62,10 @@ export default function TeachCard({ onWatch, title, line, steps, compact = false
         </span>
 
         <span className="min-w-0 flex-1">
-          <span className="block text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
+          <span className="block text-[11px] font-bold uppercase tracking-wider text-emerald-300">
             Your AI maths teacher
           </span>
-          <span className="mt-0.5 block text-lg font-semibold leading-snug text-white">{title}</span>
+          <span className="mt-0.5 block text-lg font-bold leading-snug text-white">{title}</span>
           {line && <span className="mt-1 block text-sm leading-snug text-slate-300">{line}</span>}
           <span className="mt-2 flex items-center gap-1.5 text-xs text-slate-400">
             <Volume2 size={13} />

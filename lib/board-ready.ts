@@ -148,6 +148,44 @@ export function withoutMistakeHeadings(hint: string): string {
   return `${mistake} ${right}`;
 }
 
+/**
+ * A picture that should not be drawn, because it is wrong or says nothing.
+ *
+ * A bar model shows the parts that make up a whole. For "after a 20% increase a
+ * coat costs £144" the bar was drawn as two parts, "120% of original (144)" and
+ * "Original cost (120)", under the total £144: the whole listed as one of its
+ * own parts. A part cannot be as big as the whole while another part has a
+ * size too, so a bar like that is wrong whatever it was meant to show. (The
+ * parts are not required to add up to the total: in a ratio bar they are 3
+ * and 5 and the total is £40.)
+ *
+ * A long division whose answer is 0 remainder something is a smaller number
+ * divided by a larger one. It was drawn as "6)5 = 0 r 5" beside a question
+ * about the fraction 5/6.
+ *
+ * The working beside the picture is left as it is. Only the picture goes.
+ */
+export function isBrokenPicture(block: VisualBlock): boolean {
+  if (block.type === "bar_model") {
+    const values = (block.parts ?? []).map((part) => part.value);
+    if (values.length < 2 || values.some((v) => typeof v !== "number" || !Number.isFinite(v))) return false;
+    // "Current cost = £144": the total is the last number written in the label
+    // that is not a percentage.
+    const written = (block.totalLabel ?? "")
+      .replace(/,(?=\d{3}\b)/g, "")
+      .match(/\d+(?:\.\d+)?(?![\d.]|\s*%)/g);
+    if (!written) return false;
+    const total = Number(written[written.length - 1]);
+    const numbers = values as number[];
+    const same = (v: number) => Math.abs(v - total) <= 1e-9 * Math.max(1, Math.abs(total));
+    return total > 0 && numbers.some(same) && numbers.filter((v) => v > 0).length >= 2;
+  }
+  if (block.type === "column_method" && block.method === "long_division") {
+    return /^\s*0(?:\s*(?:r|rem|remainder)\b.*)?\s*$/i.test(String(block.answer ?? ""));
+  }
+  return false;
+}
+
 /** An answer, ready to be drawn. Returns the same object when nothing needed changing. */
 export function boardReady<T extends WhiteboardResponse>(data: T): T {
   if (!data || !Array.isArray(data.blocks)) return data;
@@ -178,6 +216,12 @@ export function boardReady<T extends WhiteboardResponse>(data: T): T {
 
   const hint = typeof data.hint === "string" ? withoutMistakeHeadings(data.hint) : data.hint;
   if (hint !== data.hint) changed = true;
+
+  // Never down to nothing: a board with only a doubtful picture keeps it.
+  const sound = scripted ? blocks : blocks.filter((block) => !isBrokenPicture(block));
+  if (sound.length > 0 && sound.length < blocks.length) {
+    return { ...data, blocks: sound, hint };
+  }
 
   return changed ? { ...data, blocks, hint } : data;
 }

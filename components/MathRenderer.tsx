@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import katex from "katex";
 import "katex/dist/katex.min.css";
+import { latexForKatex } from "@/lib/inline-math";
 
 interface MathRendererProps {
   latex: string;
@@ -20,7 +21,7 @@ export default function MathRenderer({
   useEffect(() => {
     if (ref.current && latex) {
       try {
-        katex.render(latex, ref.current, {
+        katex.render(latexForKatex(latex), ref.current, {
           displayMode: display,
           throwOnError: false,
           errorColor: "#ef4444",

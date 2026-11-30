@@ -160,7 +160,6 @@ export function BarModelRenderer({
   baseDelay: number;
 }) {
   const parts = block.parts || [];
-  const totalWeight = parts.reduce((s, p) => s + (p.weight ?? 1), 0) || 1;
   return (
     <motion.div
       initial={{ opacity: 0, y: 8 }}
@@ -187,7 +186,10 @@ export function BarModelRenderer({
         ))}
       </div>
       {block.totalLabel && (
-        <p className="text-xs text-gray-600">Total: <InlineMath text={block.totalLabel} /> · parts {totalWeight}</p>
+        <p className="text-xs text-gray-600">
+          Total: <InlineMath text={block.totalLabel} />
+          {parts.length > 1 && parts.every((p) => (p.weight ?? 1) === 1) && <> · {parts.length} equal parts</>}
+        </p>
       )}
     </motion.div>
   );

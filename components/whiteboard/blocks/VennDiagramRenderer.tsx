@@ -185,8 +185,8 @@ export default function VennDiagramRenderer({ block, baseDelay }: Props) {
               y={pos.y}
               textAnchor="middle"
               dominantBaseline="middle"
-              fill={reg.highlighted ? "#fbbf24" : "#e8e8f0"}
-              fontSize={reg.highlighted ? "16" : "13"}
+              fill={reg.highlighted ? "#c2410c" : "#1e293b"}
+              fontSize={reg.highlighted ? "17" : "15"}
               fontFamily="var(--font-caveat), cursive"
               fontWeight={reg.highlighted ? "bold" : "normal"}
               initial={{ opacity: 0, scale: 0.5 }}

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { pathProbability as exactPathProbability } from "@/lib/tree-probability";
 import type { ProbabilityTreeBlock, TreeBranch } from "@/types/whiteboard";
 import { inlineMathToPlainText } from "@/lib/inline-math";
 
@@ -102,7 +103,7 @@ function SVGProbLabel({
           dominantBaseline="middle"
           fill={color}
           fontSize={fontSize}
-          fontFamily="'Caveat', cursive"
+          fontFamily="var(--font-caveat), cursive"
           fontWeight={500}
         >
           {frac.num}
@@ -126,7 +127,7 @@ function SVGProbLabel({
           dominantBaseline="middle"
           fill={color}
           fontSize={fontSize}
-          fontFamily="'Caveat', cursive"
+          fontFamily="var(--font-caveat), cursive"
           fontWeight={500}
         >
           {frac.den}
@@ -144,7 +145,7 @@ function SVGProbLabel({
       dominantBaseline="middle"
       fill={color}
       fontSize={fontSize}
-      fontFamily="'Caveat', cursive"
+      fontFamily="var(--font-caveat), cursive"
       fontWeight={500}
       initial={{ opacity: 0, scale: 0.7 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -224,6 +225,7 @@ export default function ProbabilityTreeRenderer({ block, baseDelay }: Props) {
           highlightSet={highlightSet}
           showOutcomeProbs={showOutcomeProbabilities}
           pathProbability={1}
+          pathWritten={[]}
         />
       </svg>
     </div>
@@ -242,6 +244,7 @@ function BranchGroup({
   highlightSet,
   showOutcomeProbs,
   pathProbability,
+  pathWritten,
 }: {
   branches: TreeBranch[];
   x: number;
@@ -253,6 +256,8 @@ function BranchGroup({
   highlightSet: Set<string>;
   showOutcomeProbs?: boolean;
   pathProbability: number;
+  /** The probabilities on the branches leading here, as they are written. */
+  pathWritten: string[];
 }) {
   const color = LEVEL_COLORS[level % LEVEL_COLORS.length];
   const xStep = 220;
@@ -355,7 +360,9 @@ function BranchGroup({
                   animate={{ opacity: 1 }}
                   transition={{ delay: delay + 0.5 }}
                 >
-                  = {asFraction(branchProb)}
+                  {/* Exact, from the fractions on the branches. The rounded
+                      decimals are only used when a branch is not a number. */}
+                  = {exactPathProbability([...pathWritten, branch.probability]) ?? asFraction(branchProb)}
                 </motion.text>
               )}
 
@@ -372,6 +379,7 @@ function BranchGroup({
                 highlightSet={highlightSet}
                 showOutcomeProbs={showOutcomeProbs}
                 pathProbability={branchProb}
+                pathWritten={[...pathWritten, branch.probability]}
               />
             )}
           </g>

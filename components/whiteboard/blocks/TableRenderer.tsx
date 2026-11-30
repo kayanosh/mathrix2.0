@@ -68,7 +68,7 @@ export default function TableRenderer({ block, baseDelay }: Props) {
                   initial={{ opacity: 0, y: -4 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: baseDelay + ci * 0.05 }}
-                  className="px-4 py-2.5 text-left text-xs font-bold text-indigo-800 uppercase tracking-wider border-b border-indigo-200"
+                  className="px-4 py-2.5 text-left text-sm font-semibold text-indigo-800 border-b border-indigo-200"
                 >
                   {mathCols.has(ci) ? <MathRenderer latex={h} /> : <InlineMath text={h} />}
                 </motion.th>

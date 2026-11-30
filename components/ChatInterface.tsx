@@ -445,7 +445,10 @@ export default function ChatInterface() {
     }
   }, [micListening, startMic, stopMic, input]);
 
-  const sendMessage = async (text?: string) => {
+  const sendMessage = async (text?: string, opts?: { fullWorking?: boolean }) => {
+    // "Show me the full working" after a hint: the same question, solved, whatever
+    // the mode switch says.
+    const asHint = hintMode && !opts?.fullWorking;
     // In LaTeX mode, wrap the student's typed expression in $...$ so the whole
     // pipeline treats it as maths. Suggestion chips (which pass `text`) are
     // sent verbatim.
@@ -506,7 +509,7 @@ export default function ChatInterface() {
           examBoard,
           tier: level === "GCSE" ? (localStorage.getItem("mathrix_gcse_tier") || "higher") : undefined,
           subject: selectedSubject,
-          hintMode: isLesson ? false : hintMode,
+          hintMode: isLesson ? false : asHint,
           lessonMode: isLesson,
           topic: isLesson ? content : undefined,
         }),
@@ -586,7 +589,7 @@ export default function ChatInterface() {
                 ? parsed.kind
                 : isLesson
                   ? "lesson"
-                  : hintMode
+                  : asHint
                     ? "hint"
                     : "solve";
             setCheckingId(replyId);
@@ -964,8 +967,17 @@ export default function ChatInterface() {
                 box in the middle. */}
             <div className="mx-auto w-full max-w-3xl space-y-5">
             <AnimatePresence>
-              {messages.map((msg) => {
+              {messages.map((msg, index) => {
                 const wbr = whiteboardResponses.get(msg.id);
+                // The question a hint answered, if it can be asked again as it
+                // stands: typed, not a photo, which is not kept.
+                const asked = messages[index - 1];
+                const canAskAgain =
+                  msg.kind === "hint" &&
+                  asked?.role === "user" &&
+                  !asked.imageUrl &&
+                  !asked.imageUrls?.length &&
+                  !!asked.content.trim();
                 return (
                   <MessageBubble
                     key={msg.id}
@@ -973,6 +985,11 @@ export default function ChatInterface() {
                     whiteboardResponse={wbr}
                     kind={msg.kind}
                     checking={checkingId === msg.id}
+                    onShowWorking={
+                      canAskAgain && !loading
+                        ? () => sendMessage(asked.content, { fullWorking: true })
+                        : undefined
+                    }
                     onWatchWhiteboard={
                       wbr
                         ? () => {
@@ -1550,6 +1567,7 @@ function MessageBubble({
   kind = "solve",
   checking = false,
   onWatchWhiteboard,
+  onShowWorking,
 }: {
   message: ChatMessage;
   whiteboardResponse?: WhiteboardResponse;
@@ -1558,6 +1576,8 @@ function MessageBubble({
   /** The answer's second check has not come back yet. */
   checking?: boolean;
   onWatchWhiteboard?: () => void;
+  /** After a hint: ask the same question again for the full solution. */
+  onShowWorking?: () => void;
 }) {
   if (message.role === "user") {
     return (
@@ -1646,6 +1666,7 @@ function MessageBubble({
               answerFirst
               checking={checking}
               onWatch={onWatchWhiteboard}
+              onShowWorking={onShowWorking}
               persist
             />
           ) : message.parsed ? (
