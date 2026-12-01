@@ -119,6 +119,8 @@ describe("answers a computer cannot judge are left to the pupil", () => {
     q("Which is greater: 4.2 kilograms or 4,020 grams? Explain how you know.", "4.2 kilograms is greater because it equals 4,200 grams."),
     q("Round 364,782 to the nearest 10,000 and then to the nearest 100,000.", "Nearest 10,000: 360,000; nearest 100,000: 400,000"),
     q("Describe what happened to the plant's growth.", "It grew quickly, stayed the same, then grew again."),
+    q("Match each fraction to its equivalent fraction: 2/3, 3/4, 5/6; choices: 8/12, 15/18, 10/15.", "2/3 and 10/15, 3/4 and 8/12... "),
+    q("Shade 3/4 of the bar.", "6 of 8 parts"),
     q("What is gravity?", ""),
   ])("%j", (question) => {
     expect(canBeMarked(question)).toBe(false);

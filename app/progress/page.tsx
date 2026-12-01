@@ -149,7 +149,7 @@ export default function ProgressPage() {
       <header className="border-b border-gray-100 px-4 sm:px-8 py-4 flex items-center justify-between">
         <Link
           href="/"
-          className="flex items-center gap-2 text-sm text-blue-600 hover:text-blue-700 font-medium transition-colors"
+          className="flex min-h-[44px] items-center gap-2 text-[15px] text-blue-600 hover:text-blue-700 font-semibold transition-colors"
         >
           <ArrowLeft size={16} /> Back to Mathrix
         </Link>

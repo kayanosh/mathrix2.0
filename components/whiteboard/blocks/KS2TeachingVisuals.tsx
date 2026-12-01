@@ -47,7 +47,7 @@ export function FractionBarRenderer({
           />
         ))}
       </div>
-      <p className="text-xs text-gray-500">
+      <p className="text-sm text-gray-500">
         {shaded}/{d} shaded
       </p>
     </motion.div>
@@ -96,7 +96,7 @@ export function FractionGridRenderer({
         })}
       </div>
       {block.simplifiedNumerator != null && block.simplifiedDenominator != null && (
-        <p className="text-xs text-violet-800 font-medium">
+        <p className="text-sm text-violet-800 font-medium">
           Groups of {group}: {block.simplifiedNumerator}/
           {block.simplifiedDenominator}
         </p>
@@ -127,7 +127,7 @@ export function FractionWallRenderer({
         return (
           <div key={ri} className="space-y-0.5">
             {row.label && (
-              <p className="text-[11px] font-medium text-gray-500"><InlineMath text={row.label} /></p>
+              <p className="text-sm font-medium text-gray-500"><InlineMath text={row.label} /></p>
             )}
             <div className="flex h-7 w-full overflow-hidden rounded border border-violet-300">
               {Array.from({ length: d }, (_, i) => (
@@ -135,7 +135,7 @@ export function FractionWallRenderer({
                   key={i}
                   data-teacher-target={row.highlightIndex === i ? "primary" : undefined}
                   style={sequence(ri * d + i)}
-                  className={`flex-1 border-r border-violet-200 last:border-r-0 text-[10px] flex items-center justify-center ${
+                  className={`flex-1 border-r border-violet-200 last:border-r-0 text-xs flex items-center justify-center ${
                     row.highlightIndex === i
                       ? "bg-violet-400 text-white font-bold"
                       : "bg-violet-50 text-violet-700"
@@ -176,7 +176,7 @@ export function BarModelRenderer({
             key={i}
             data-teacher-target={p.shaded !== false ? "primary" : undefined}
             style={{ flex: p.weight ?? 1, ...sequence(i) }}
-            className={`flex items-center justify-center border-r border-emerald-300 last:border-r-0 text-xs font-semibold ${
+            className={`flex items-center justify-center border-r border-emerald-300 last:border-r-0 text-sm font-semibold ${
               p.shaded !== false ? "bg-emerald-300/80 text-emerald-950" : "bg-white text-gray-700"
             }`}
           >
@@ -186,7 +186,7 @@ export function BarModelRenderer({
         ))}
       </div>
       {block.totalLabel && (
-        <p className="text-xs text-gray-600">
+        <p className="text-sm text-gray-600">
           Total: <InlineMath text={block.totalLabel} />
           {parts.length > 1 && parts.every((p) => (p.weight ?? 1) === 1) && <> · {parts.length} equal parts</>}
         </p>
@@ -226,7 +226,7 @@ export function HundredSquareRenderer({
           />
         ))}
       </div>
-      <p className="text-xs text-gray-500">{shaded}% shaded</p>
+      <p className="text-sm text-gray-500">{shaded}% shaded</p>
     </motion.div>
   );
 }
@@ -251,11 +251,11 @@ export function AreaModelRenderer({
         <p className="text-sm font-semibold text-gray-800"><InlineMath text={block.caption} /></p>
       )}
       {block.labels?.top && (
-        <p className="text-xs text-center text-gray-600"><InlineMath text={block.labels.top} /></p>
+        <p className="text-sm text-center text-gray-600"><InlineMath text={block.labels.top} /></p>
       )}
       <div className="flex gap-2 items-center">
         {block.labels?.side && (
-          <p className="text-xs text-gray-600 writing-mode-vertical"><InlineMath text={block.labels.side} /></p>
+          <p className="text-sm text-gray-600 writing-mode-vertical"><InlineMath text={block.labels.side} /></p>
         )}
         <div
           className="grid gap-px bg-sky-300 border-2 border-sky-500 rounded overflow-hidden flex-1"
@@ -293,7 +293,7 @@ export function KeyInfoRenderer({
       className="space-y-2 rounded-xl border border-rose-200 bg-rose-50/60 p-3"
     >
       {block.caption && (
-        <p className="text-[11px] font-bold uppercase tracking-wide text-rose-600">
+        <p className="text-sm font-bold uppercase tracking-wide text-rose-600">
           <InlineMath text={block.caption} />
         </p>
       )}
@@ -304,7 +304,7 @@ export function KeyInfoRenderer({
             key={i}
             data-teacher-target="primary"
             style={sequence(i)}
-            className="rounded-lg bg-rose-200/80 px-2 py-1 text-xs font-semibold text-rose-900"
+            className="rounded-lg bg-rose-200/80 px-2 py-1 text-sm font-semibold text-rose-900"
           >
             <InlineMath text={h.text} />
           </li>

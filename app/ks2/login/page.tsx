@@ -85,11 +85,11 @@ export default function PupilLoginPage() {
       <div className="mx-auto max-w-md">
         <div className="flex items-center justify-between">
           {back ? (
-            <button type="button" onClick={back} className="flex items-center gap-1.5 text-sm font-bold text-indigo-600">
+            <button type="button" onClick={back} className="flex min-h-[44px] items-center gap-1.5 pr-3 text-base font-bold text-indigo-600">
               <ArrowLeft size={16} /> Back
             </button>
           ) : (
-            <Link href="/" className="flex items-center gap-1.5 text-sm font-bold text-indigo-600">
+            <Link href="/" className="flex min-h-[44px] items-center gap-1.5 pr-3 text-base font-bold text-indigo-600">
               <ArrowLeft size={16} /> Home
             </Link>
           )}

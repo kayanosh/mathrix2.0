@@ -54,7 +54,7 @@ export default function TopicCard({ topic, subjectId, href, skillData }: Props) 
 
         {/* Mastery stars */}
         {mastered > 0 && (
-          <span className="absolute top-2 right-2 flex items-center gap-0.5 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-bold text-amber-600 shadow">
+          <span className="absolute top-2 right-2 flex items-center gap-0.5 rounded-full bg-white/90 px-2 py-0.5 text-sm font-bold text-amber-600 shadow">
             <Star size={12} className="fill-amber-400 text-amber-400" /> {mastered}
           </span>
         )}
@@ -64,7 +64,7 @@ export default function TopicCard({ topic, subjectId, href, skillData }: Props) 
       <div className="flex flex-1 items-center gap-3 p-4">
         <div className="flex-1 min-w-0">
           <h3 className={`font-bold leading-snug ${accent.text}`}>{topic.name}</h3>
-          <p className="mt-0.5 text-[12px] text-gray-500">
+          <p className="mt-0.5 text-sm text-gray-500">
             {total} skill{total !== 1 ? "s" : ""}
             {started > 0 ? ` · ${started} started` : ""}
           </p>

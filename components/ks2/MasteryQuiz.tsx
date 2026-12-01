@@ -147,12 +147,12 @@ export default function MasteryQuiz({
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
           <div>
             <h2 id="mastery-quiz-title" className="font-extrabold text-lg text-gray-900">Mastery Quiz ⭐</h2>
-            <p className="text-[12px] text-gray-400">
+            <p className="text-sm text-gray-500">
               {topicName} · {tierMeta(tier).label}
             </p>
           </div>
-          <button aria-label="Close mastery quiz" onClick={onClose} className="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:bg-gray-100">
-            <X size={16} />
+          <button aria-label="Close mastery quiz" onClick={onClose} className="w-11 h-11 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100">
+            <X size={20} />
           </button>
         </div>
 
@@ -189,7 +189,7 @@ export default function MasteryQuiz({
               <p className="text-gray-500 mb-1">
                 You got {correct} out of {questions.length} right.
               </p>
-              <p className="text-gray-400 text-sm mb-6">
+              <p className="text-gray-500 text-sm mb-6">
                 {passed
                   ? `You reached the ${tierMeta(tier).standard} standard.`
                   : `You need ${MASTERY_PASS_MARK} to earn your star. Try again!`}
@@ -221,7 +221,7 @@ export default function MasteryQuiz({
                 ))}
               </div>
 
-              <p className="text-[12px] font-semibold text-gray-400 mb-1">
+              <p className="text-sm font-semibold text-gray-500 mb-1">
                 Question {idx + 1} of {questions.length}
               </p>
               <p className="text-lg text-gray-900 font-medium mb-5 whitespace-pre-line">
@@ -252,7 +252,7 @@ export default function MasteryQuiz({
               ) : (
                 <>
                   <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-4 mb-5">
-                    <p className="text-[12px] font-bold text-emerald-700 mb-1">Answer</p>
+                    <p className="text-sm font-bold text-emerald-700 mb-1">Answer</p>
                     <p className="text-emerald-900 whitespace-pre-line">
                       <InlineMath text={current.answer || "Check with your teacher."} />
                     </p>

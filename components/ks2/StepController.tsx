@@ -67,7 +67,7 @@ export default function StepController({
           type="button"
           disabled={showAll || index <= 0}
           onClick={() => setIndex((i) => Math.max(0, i - 1))}
-          className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-[12px] font-semibold text-gray-700 disabled:opacity-40"
+          className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-3.5 py-2.5 min-h-[44px] text-[15px] font-semibold text-gray-700 disabled:opacity-40"
         >
           <ChevronLeft size={14} /> Previous
         </button>
@@ -75,7 +75,7 @@ export default function StepController({
           type="button"
           disabled={showAll || atEnd}
           onClick={() => setIndex((i) => Math.min(reasoning.length - 1, i + 1))}
-          className={`inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-[12px] font-semibold ${accentClass} disabled:opacity-40`}
+          className={`inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-3.5 py-2.5 min-h-[44px] text-[15px] font-semibold ${accentClass} disabled:opacity-40`}
         >
           Next step <ChevronRight size={14} />
         </button>
@@ -85,21 +85,21 @@ export default function StepController({
             setShowAll(false);
             setIndex(0);
           }}
-          className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-[12px] font-semibold text-gray-700"
+          className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-3.5 py-2.5 min-h-[44px] text-[15px] font-semibold text-gray-700"
         >
           <RotateCcw size={14} /> Replay
         </button>
         <button
           type="button"
           onClick={() => setShowAll(true)}
-          className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[12px] font-semibold text-amber-800"
+          className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 min-h-[44px] text-[15px] font-semibold text-amber-800"
         >
           <List size={14} /> Show all
         </button>
         <span
           role="status"
           aria-live="polite"
-          className="ml-auto text-[11px] font-medium text-gray-500"
+          className="ml-auto text-sm font-medium text-gray-500"
         >
           Step {showAll ? reasoning.length : index + 1} of {reasoning.length}
         </span>
@@ -124,7 +124,7 @@ export default function StepController({
                 <InlineMath text={step.explanation} />
               </p>
               {step.why ? (
-                <p className="text-[13px] text-amber-800/90 bg-amber-50 border border-amber-100 rounded-lg px-2 py-1">
+                <p className="text-[15px] text-amber-800/90 bg-amber-50 border border-amber-100 rounded-lg px-2 py-1">
                   <span className="font-semibold text-amber-700">Why: </span>
                   <InlineMath text={step.why} />
                 </p>
@@ -139,7 +139,7 @@ export default function StepController({
           <CheckCircle2 size={16} /> <InlineMath text={answer} />
         </p>
       ) : (
-        <p className="text-[12px] text-gray-500 italic">
+        <p className="text-sm text-gray-500 italic">
           Keep going — the final answer appears after the method steps.
         </p>
       )}

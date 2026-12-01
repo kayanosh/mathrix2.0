@@ -70,7 +70,7 @@ export default function SectionBrowser({ section }: Props) {
         <button
           key={y}
           onClick={() => setYear(y)}
-          className={`px-4 py-1.5 rounded-lg text-sm font-bold transition-all ${
+          className={`px-5 py-2.5 min-h-[44px] rounded-xl text-base font-bold transition-all ${
             year === y ? "bg-indigo-600 text-white shadow-sm" : "text-gray-500 hover:text-gray-700"
           }`}
         >
@@ -92,7 +92,7 @@ export default function SectionBrowser({ section }: Props) {
             <button
               key={t}
               onClick={() => setTerm(t)}
-              className={`px-5 py-2.5 rounded-2xl text-sm font-bold transition-all ${
+              className={`px-5 py-2.5 min-h-[44px] rounded-2xl text-base font-bold transition-all ${
                 term === t
                   ? "bg-indigo-600 text-white shadow-md scale-105"
                   : "bg-white text-gray-600 ring-1 ring-gray-200 hover:bg-gray-50"
@@ -139,7 +139,7 @@ export default function SectionBrowser({ section }: Props) {
         {/* Ongoing (year-long) units */}
         {ongoing.length > 0 && (
           <div className="mt-10">
-            <p className="text-[12px] font-bold uppercase tracking-wide text-gray-400 mb-3">
+            <p className="text-sm font-bold uppercase tracking-wide text-gray-500 mb-3">
               Ongoing through the year
             </p>
             <div className="space-y-6">
@@ -180,7 +180,7 @@ export default function SectionBrowser({ section }: Props) {
           <button
             key={s.id}
             onClick={() => setActiveSubject(s.id)}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-bold transition-all ${
+            className={`flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-2xl text-base font-bold transition-all ${
               effectiveActiveSubject === s.id
                 ? "bg-indigo-50 text-indigo-700 ring-2 ring-indigo-300 scale-105"
                 : "bg-white text-gray-500 ring-1 ring-gray-200 hover:bg-gray-50"

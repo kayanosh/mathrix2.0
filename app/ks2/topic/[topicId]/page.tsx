@@ -155,11 +155,11 @@ export default function KS2TopicPage({ params }: { params: Promise<{ topicId: st
       <nav className="flex items-center justify-between px-6 py-4 max-w-4xl mx-auto">
         <Link
           href={ks2SectionPath(section)}
-          className="flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-indigo-600 shadow-sm ring-1 ring-indigo-100 hover:ring-indigo-300 transition-all"
+          className="flex items-center gap-1.5 rounded-full bg-white px-4 py-2.5 min-h-[44px] text-[15px] font-bold text-indigo-600 shadow-sm ring-1 ring-indigo-100 hover:ring-indigo-300 transition-all"
         >
           <ArrowLeft size={16} /> All topics
         </Link>
-        <span className="rounded-full bg-white/80 px-3 py-1.5 text-xs font-semibold text-gray-500">
+        <span className="rounded-full bg-white/80 px-4 py-2.5 min-h-[44px] text-[15px] font-semibold text-gray-500">
           {subject.name} · {sectionUsesYear(section) ? year : section === "sats" ? "SATs" : "11+"}
         </span>
       </nav>
@@ -199,7 +199,7 @@ export default function KS2TopicPage({ params }: { params: Promise<{ topicId: st
           </div>
           {/* Topic progress bar */}
           <div className="relative mt-5">
-            <div className="flex items-center justify-between text-[13px] font-bold text-white/90 mb-1.5">
+            <div className="flex items-center justify-between text-[15px] font-bold text-white/90 mb-1.5">
               <span>Your stars</span>
               <span>{masteredCount} / {topic.subtopics.length}</span>
             </div>
@@ -224,7 +224,7 @@ export default function KS2TopicPage({ params }: { params: Promise<{ topicId: st
         </motion.div>
 
         {/* Challenge level — big chunky choices */}
-        <p className="text-[12px] font-bold uppercase tracking-wide text-gray-400 mb-2">
+        <p className="text-sm font-bold uppercase tracking-wide text-gray-500 mb-2">
           Challenge level
         </p>
         <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-8">
@@ -247,7 +247,7 @@ export default function KS2TopicPage({ params }: { params: Promise<{ topicId: st
                   {TIER_EMOJI[t.id]}
                 </span>
                 <span className="block font-extrabold text-sm sm:text-base">{t.label}</span>
-                <span className={`block text-[11px] font-medium ${active ? "text-indigo-100" : "text-gray-400"}`}>
+                <span className={`block text-sm font-medium ${active ? "text-indigo-100" : "text-gray-500"}`}>
                   {t.standard}
                 </span>
               </motion.button>
@@ -256,7 +256,7 @@ export default function KS2TopicPage({ params }: { params: Promise<{ topicId: st
         </div>
 
         {/* Skill picker — big tappable chips, no dropdowns */}
-        <p className="text-[12px] font-bold uppercase tracking-wide text-gray-400 mb-2">
+        <p className="text-sm font-bold uppercase tracking-wide text-gray-500 mb-2">
           Pick a skill
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-8">
@@ -302,7 +302,7 @@ export default function KS2TopicPage({ params }: { params: Promise<{ topicId: st
         </div>
 
         {/* Learning journey — connected steps with state */}
-        <p className="text-[12px] font-bold uppercase tracking-wide text-gray-400 mb-2">
+        <p className="text-sm font-bold uppercase tracking-wide text-gray-500 mb-2">
           Your learning journey
         </p>
         <div className="relative">
@@ -338,7 +338,7 @@ export default function KS2TopicPage({ params }: { params: Promise<{ topicId: st
                       <span className="block font-extrabold text-gray-900 text-lg">
                         {stage.label}
                       </span>
-                      <span className="block text-[13px] text-gray-500">{stage.blurb}</span>
+                      <span className="block text-[15px] text-gray-500">{stage.blurb}</span>
                     </span>
                     {isQuiz ? (
                       stageDone ? (
@@ -393,6 +393,7 @@ export default function KS2TopicPage({ params }: { params: Promise<{ topicId: st
                               kind={stage.id === "guided" ? "guided" : "lesson"}
                               accentHex={accent.hex}
                               onGuidedDone={() => openStage("practise")}
+                              onLessonDone={() => openStage("guided")}
                             />
                           )}
                         </div>
@@ -413,7 +414,7 @@ export default function KS2TopicPage({ params }: { params: Promise<{ topicId: st
               className="mt-6 flex items-center justify-between rounded-3xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white p-5 shadow-lg shadow-indigo-200 hover:shadow-xl transition-shadow"
             >
               <span>
-                <span className="block text-[12px] font-semibold text-indigo-200">Next topic</span>
+                <span className="block text-sm font-semibold text-indigo-200">Next topic</span>
                 <span className="text-lg font-extrabold">{next.topic.name}</span>
               </span>
               {/*

@@ -67,6 +67,8 @@ export function answersIn(answer: string): string[] {
  */
 export function canBeMarked(question: QuizAnswer): boolean {
   if (/\bexplain\b|\bdescribe\b|\bgive (?:an|one|two) (?:example|reason)|\bwrite (?:two|three|some|a sentence)\b|\bhow do you know\b|\bwhy\b/i.test(question.question)) return false;
+  // Done on paper or by pairing things up: there is no one line to type.
+  if (/^\s*(?:match|draw|shade|sketch|plot|label|colour)\b/i.test(question.question)) return false;
   const answers = [...answersIn(question.answer), ...(question.accept ?? [])];
   if (answers.length === 0) return false;
   return answers.every((answer) => {

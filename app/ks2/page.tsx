@@ -92,17 +92,19 @@ export default function KS2Page() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-sky-50 via-indigo-50/40 to-white text-gray-900">
       {/* Nav */}
-      <nav className="flex items-center justify-between px-6 py-4 max-w-5xl mx-auto">
-        <Link href="/" className="flex items-center gap-2">
+      {/* On a phone the wordmark and the "Home" link give way: the logo is the
+          way home, and four full-size buttons do not fit across. */}
+      <nav className="flex items-center justify-between gap-2 px-4 sm:px-6 py-4 max-w-5xl mx-auto">
+        <Link href="/" aria-label="Mathrix home" className="flex min-h-[44px] shrink-0 items-center gap-2">
           <div className="w-9 h-9 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-md shadow-indigo-200">
             <GraduationCap size={17} className="text-white" />
           </div>
-          <span className="font-extrabold text-gray-900">Mathrix · KS2</span>
+          <span className="hidden sm:inline font-extrabold text-gray-900">Mathrix · KS2</span>
         </Link>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
           <Link
             href="/progress"
-            className="flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-indigo-600 shadow-sm ring-1 ring-indigo-100 hover:ring-indigo-300 transition-all"
+            className="flex items-center gap-1.5 rounded-full bg-white px-4 py-2.5 min-h-[44px] text-[15px] font-bold text-indigo-600 shadow-sm ring-1 ring-indigo-100 hover:ring-indigo-300 transition-all"
           >
             <TrendingUp size={14} /> My Progress
           </Link>
@@ -110,7 +112,7 @@ export default function KS2Page() {
             <button
               type="button"
               onClick={signOut}
-              className="flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-gray-500 hover:text-gray-900 transition-colors"
+              className="flex items-center gap-1.5 rounded-full px-3.5 py-2.5 min-h-[44px] text-[15px] font-semibold text-gray-500 hover:text-gray-900 transition-colors"
             >
               <LogOut size={14} /> Sign out
             </button>
@@ -119,14 +121,14 @@ export default function KS2Page() {
               {me && !me.signedIn && (
                 <Link
                   href="/ks2/login"
-                  className="rounded-full bg-indigo-600 px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-indigo-700 transition-colors"
+                  className="rounded-full bg-indigo-600 px-4 py-2.5 min-h-[44px] inline-flex items-center text-[15px] font-bold text-white shadow-sm hover:bg-indigo-700 transition-colors"
                 >
                   Class sign in
                 </Link>
               )}
               <Link
                 href="/"
-                className="rounded-full px-3 py-2 text-sm font-semibold text-gray-500 hover:text-gray-900 transition-colors"
+                className="hidden sm:flex items-center rounded-full px-3.5 py-2.5 min-h-[44px] text-[15px] font-semibold text-gray-500 hover:text-gray-900 transition-colors"
               >
                 Home
               </Link>
@@ -196,17 +198,17 @@ export default function KS2Page() {
                   >
                     <div className="min-w-0 flex-1">
                       <p className="font-bold text-gray-800 text-sm truncate">{h.title}</p>
-                      <p className={`text-[12px] ${!h.done && isOverdue(h.dueDate) ? "font-semibold text-rose-600" : "text-gray-500"}`}>
+                      <p className={`text-sm ${!h.done && isOverdue(h.dueDate) ? "font-semibold text-rose-600" : "text-gray-500"}`}>
                         {h.questionCount} questions
                         {h.dueDate ? ` · ${!h.done && isOverdue(h.dueDate) ? "was due" : "due"} ${dueLabel(h.dueDate)}` : ""}
                       </p>
                     </div>
                     {h.done ? (
-                      <span className="flex flex-shrink-0 items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-extrabold text-emerald-800">
+                      <span className="flex flex-shrink-0 items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-sm font-extrabold text-emerald-800">
                         <Check size={13} strokeWidth={3} /> {h.best ? `${h.best.score}/${h.best.total}` : "Done"}
                       </span>
                     ) : (
-                      <span className="flex-shrink-0 rounded-full bg-amber-500 px-3 py-1 text-xs font-extrabold text-white">Start</span>
+                      <span className="flex-shrink-0 rounded-full bg-amber-500 px-3 py-1 text-sm font-extrabold text-white">Start</span>
                     )}
                   </Link>
                 </motion.div>

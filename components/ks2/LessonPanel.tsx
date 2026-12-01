@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Loader2, RotateCcw, Lightbulb, CheckCircle2, Eye, Printer, MonitorPlay } from "lucide-react";
+import { ArrowLeft, ArrowRight, Loader2, RotateCcw, Lightbulb, CheckCircle2, Eye, Printer, MonitorPlay } from "lucide-react";
 import InlineMath from "@/components/InlineMath";
 import BlockRenderer from "@/components/whiteboard/BlockRenderer";
 import WhiteboardTutor from "@/components/WhiteboardTutor";
@@ -83,6 +83,8 @@ interface Props {
   accentHex: string;
   /** Guided practice only: "Practise on my own", at the end of a session. */
   onGuidedDone?: () => void;
+  /** Learn only: on to guided practice, from the last part of the lesson. */
+  onLessonDone?: () => void;
 }
 
 const CACHE_PREFIX = "mathrix_ks2_lesson_v27_";
@@ -146,7 +148,7 @@ const fadeUp = {
 };
 
 export default function LessonPanel(props: Props) {
-  const { subjectId, subjectName, topicId, topicName, skillName, subtopics, target, tier, kind, accentHex, onGuidedDone } = props;
+  const { subjectId, subjectName, topicId, topicName, skillName, subtopics, target, tier, kind, accentHex, onGuidedDone, onLessonDone } = props;
   const [lesson, setLesson] = useState<KS2Lesson | null>(null);
   const [loading, setLoading] = useState(true);
   const [failure, setFailure] = useState<LessonFailure | null>(null);
@@ -160,6 +162,10 @@ export default function LessonPanel(props: Props) {
   // regardless (lib/ks2-staff-content.ts), so this hides a control that would
   // reveal nothing rather than being the thing that protects the answers.
   const [isStaff, setIsStaff] = useState(false);
+  // A lesson is read a part at a time. Staff can put it all on one page.
+  const [part, setPart] = useState(1);
+  const [onePage, setOnePage] = useState(false);
+  const lessonTop = useRef<HTMLDivElement>(null);
   // Guided practice: staff may open the lesson behind it; a question being explained.
   const [fullLesson, setFullLesson] = useState(false);
   const [explainQuestion, setExplainQuestion] = useState<string | null>(null);
@@ -283,6 +289,7 @@ export default function LessonPanel(props: Props) {
     setStaffMode(false);
     setFullLesson(false);
     setExplainQuestion(null);
+    setPart(1);
     load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [topicName, skillName, target, tier, kind, roleResolved, isStaff]);
@@ -395,7 +402,7 @@ export default function LessonPanel(props: Props) {
         </div>
         {/* Issue codes are diagnostic, not pupil-facing. */}
         {isStaff && info.issues?.length ? (
-          <p className="mt-4 text-[12px] text-gray-400">
+          <p className="mt-4 text-sm text-gray-500">
             Failed checks: {info.issues.join(", ")}
           </p>
         ) : null}
@@ -409,25 +416,25 @@ export default function LessonPanel(props: Props) {
     displayExample && displayExample.question ? (
         <motion.div variants={fadeUp} className="rounded-2xl border border-indigo-100 bg-indigo-50/60 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <p className="text-[12px] font-bold uppercase tracking-wide text-indigo-500">
+            <p className="text-sm font-bold uppercase tracking-wide text-indigo-500">
               {displayExample.emoji ? `${displayExample.emoji} ` : ""}Worked example
             </p>
             {workedWhiteboard && (
               <button
                 type="button"
                 onClick={() => setWatchMode(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-100 px-3 py-1.5 text-[12px] font-semibold text-indigo-700 hover:bg-indigo-200"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-100 px-4 py-2.5 min-h-[44px] text-[15px] font-semibold text-indigo-700 hover:bg-indigo-200"
               >
                 <MonitorPlay size={14} /> Watch me solve it
               </button>
             )}
           </div>
-          <p className="font-medium text-gray-900 mb-3">{<InlineMath text={displayExample.question} />}</p>
+          <p className="text-lg font-semibold text-gray-900 mb-3">{<InlineMath text={displayExample.question} />}</p>
 
           {workedWhiteboard && (
             <div className="mb-4 space-y-3 rounded-xl bg-white/80 p-3 border border-indigo-100">
               {workedWhiteboard.intro && (
-                <p className="text-sm text-gray-600">{<InlineMath text={workedWhiteboard.intro} />}</p>
+                <p className="text-base text-gray-700">{<InlineMath text={workedWhiteboard.intro} />}</p>
               )}
               {(workedWhiteboard.blocks || []).map((block, bi) => (
                 <BlockRenderer
@@ -501,7 +508,7 @@ export default function LessonPanel(props: Props) {
             <button
               type="button"
               onClick={() => setFullLesson(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-1.5 text-[13px] font-semibold text-gray-700 ring-1 ring-gray-200"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 min-h-[44px] text-[15px] font-semibold text-gray-700 ring-1 ring-gray-200"
             >
               <Eye size={14} /> Staff: see it as a lesson
             </button>
@@ -555,6 +562,30 @@ export default function LessonPanel(props: Props) {
     );
   }
 
+  // The lesson was one long scroll of thirteen boxes, 500 to 600 words: too
+  // much at once for a nine-year-old. It is read in up to four parts, each
+  // about a screen, with Next and Back. The practice boxes that used to pad it
+  // out (guided practice, independent practice, quick check) are left to the
+  // stages made for them, and to staff.
+  const hasMistakes = Array.isArray(lesson.commonMistakes) && lesson.commonMistakes.length > 0;
+  const parts = [
+    { id: 1, label: "The idea" },
+    ...(workedExampleCard ? [{ id: 2, label: "See it done" }] : []),
+    ...(hasMistakes || asStringArray(lesson.keyPoints).length > 0 || lesson.recap ? [{ id: 3, label: "Remember" }] : []),
+    ...(lesson.tryThis ? [{ id: 4, label: "Your turn" }] : []),
+  ];
+  const allOnOnePage = onePage && isStaff;
+  const at = Math.max(0, parts.findIndex((p) => p.id === part));
+  const show = (id: number) => allOnOnePage || parts[at]?.id === id;
+  const goTo = (index: number) => {
+    setPart(parts[Math.min(parts.length - 1, Math.max(0, index))].id);
+    // The new part starts at its top, not where the last one was left.
+    requestAnimationFrame(() => {
+      const el = lessonTop.current;
+      if (el && (el.getBoundingClientRect().top < 0 || el.getBoundingClientRect().top > 96)) el.scrollIntoView({ block: "start", behavior: "smooth" });
+    });
+  };
+
   return (
     <>
       {watchMode && workedWhiteboard && (
@@ -567,19 +598,30 @@ export default function LessonPanel(props: Props) {
       initial="hidden"
       animate="show"
       variants={{ show: { transition: { staggerChildren: 0.08 } } }}
-      className="space-y-5"
+      className="space-y-5 text-[17px] leading-relaxed"
     >
+      {/* Printing, answers and where the lesson came from are a teacher's
+          business. A pupil is shown the lesson. */}
+      {isStaff && (
       <div className="flex flex-wrap items-center gap-3 justify-end">
+        <button
+          type="button"
+          onClick={() => setOnePage((v) => !v)}
+          aria-pressed={onePage}
+          className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 min-h-[44px] text-[15px] font-semibold text-gray-700 ring-1 ring-gray-200"
+        >
+          {onePage ? "Show in parts, as pupils see it" : "Show on one page"}
+        </button>
         {fromLibrary && (
-          <p className="text-[12px] font-medium text-indigo-600 mr-auto">Loaded from saved lesson library</p>
+          <p className="text-sm font-medium text-indigo-600 mr-auto">Loaded from saved lesson library</p>
         )}
         {qualityWarnings.length > 0 && staffMode && (
-          <p className="text-[12px] font-medium text-amber-700 mr-auto">
+          <p className="text-sm font-medium text-amber-700 mr-auto">
             Live lesson — review before reusing
           </p>
         )}
           {lesson.tryThis && (
-            <label className="inline-flex items-center gap-1.5 text-[13px] font-medium text-gray-600 cursor-pointer select-none">
+            <label className="inline-flex items-center gap-1.5 text-[15px] font-medium text-gray-600 cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={includeTryAnswer}
@@ -594,7 +636,7 @@ export default function LessonPanel(props: Props) {
             type="button"
             onClick={() => setStaffMode((shown) => !shown)}
             aria-pressed={staffMode}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[13px] font-semibold ${
+            className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 min-h-[44px] text-[15px] font-semibold ${
               staffMode
                 ? "bg-amber-100 text-amber-900 ring-1 ring-amber-300"
                 : "bg-white text-gray-700 ring-1 ring-gray-200"
@@ -605,13 +647,29 @@ export default function LessonPanel(props: Props) {
           )}
           <button
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gray-900 px-3 py-1.5 text-[13px] font-semibold text-white hover:bg-gray-800"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gray-900 px-4 py-2.5 min-h-[44px] text-[15px] font-semibold text-white hover:bg-gray-800"
           >
             <Printer size={14} /> Print
           </button>
       </div>
+      )}
+
+      {/* Where you are in the lesson */}
+      {!allOnOnePage && parts.length > 1 && (
+        <div ref={lessonTop} className="scroll-mt-4">
+          <div className="flex items-center gap-2" aria-hidden>
+            {parts.map((p, i) => (
+              <span key={p.id} className={`h-3 flex-1 rounded-full ${i < at ? "bg-emerald-400" : i === at ? "bg-indigo-500" : "bg-slate-200"}`} />
+            ))}
+          </div>
+          <p className="mt-2 text-base font-bold text-indigo-600">
+            Part {at + 1} of {parts.length}: {parts[at].label}
+          </p>
+        </div>
+      )}
 
       {/* Hero badge + intro */}
+      {show(1) && (
       <motion.div variants={fadeUp} className="flex items-center gap-3">
         <motion.div
           initial={{ scale: 0, rotate: -12 }}
@@ -626,39 +684,40 @@ export default function LessonPanel(props: Props) {
           )}
         </motion.div>
         {lesson.intro && (
-          <p className="text-lg text-gray-800 leading-snug">
+          <p className="text-xl text-gray-800 leading-snug">
             <InlineMath text={lesson.intro} />
           </p>
         )}
       </motion.div>
+      )}
 
       {/* Teaching engine: objective + prior knowledge */}
-      {lesson.learningObjective && (
+      {show(1) && lesson.learningObjective && (
         <motion.div
           variants={fadeUp}
           className="rounded-2xl border border-sky-200 bg-sky-50/70 p-4"
         >
-          <p className="text-[12px] font-bold uppercase tracking-wide text-sky-600 mb-1">
+          <p className="text-sm font-bold uppercase tracking-wide text-sky-600 mb-1">
             Learning objective
           </p>
           <p className="text-gray-900 font-medium">
             <InlineMath text={lesson.learningObjective} />
           </p>
           {lesson.method && (
-            <p className="mt-1 text-[13px] text-sky-800">Method: {lesson.method}</p>
+            <p className="mt-1 text-[15px] text-sky-800">Method: {lesson.method}</p>
           )}
         </motion.div>
       )}
-      {Array.isArray(lesson.prerequisiteKnowledge) &&
+      {show(1) && Array.isArray(lesson.prerequisiteKnowledge) &&
         lesson.prerequisiteKnowledge.length > 0 && (
           <motion.div variants={fadeUp} className="rounded-2xl bg-gray-50 border border-gray-200 p-4">
-            <p className="text-[12px] font-bold uppercase tracking-wide text-gray-500 mb-2">
+            <p className="text-sm font-bold uppercase tracking-wide text-gray-500 mb-2">
               You should already know
             </p>
             <ul className="space-y-1">
               {lesson.prerequisiteKnowledge.map((p, i) => (
-                <li key={i} className="text-gray-700 text-sm flex gap-2">
-                  <span className="text-gray-400">•</span>
+                <li key={i} className="text-gray-700 flex gap-2">
+                  <span className="text-gray-500">•</span>
                   <InlineMath text={p} />
                 </li>
               ))}
@@ -666,16 +725,16 @@ export default function LessonPanel(props: Props) {
           </motion.div>
         )}
 
-      {staffMode && (
+      {show(1) && staffMode && (
         <motion.aside
           variants={fadeUp}
           className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-4"
           aria-label="Cover staff guide"
         >
-          <p className="text-[12px] font-bold uppercase tracking-wide text-amber-800 mb-2">
+          <p className="text-sm font-bold uppercase tracking-wide text-amber-800 mb-2">
             Cover staff guide
           </p>
-          <ol className="space-y-2 text-sm text-amber-950">
+          <ol className="space-y-2 text-amber-950">
             <li><strong>Say:</strong> Read the core idea aloud, then open the worked example.</li>
             <li><strong>Ask:</strong> “Which part of the question tells us which method to use?”</li>
             <li><strong>Check:</strong> Ask the pupil to explain one step in their own words before showing the answer.</li>
@@ -684,7 +743,7 @@ export default function LessonPanel(props: Props) {
       )}
 
       {/* Sections */}
-      {(Array.isArray(lesson.sections) ? lesson.sections : []).map((s, i) => (
+      {show(1) && (Array.isArray(lesson.sections) ? lesson.sections : []).map((s, i) => (
         <motion.div key={i} variants={fadeUp} className="flex gap-3">
           {s.emoji && (
             <motion.span
@@ -698,14 +757,14 @@ export default function LessonPanel(props: Props) {
             </motion.span>
           )}
           <div>
-            {s.heading && <h4 className="font-bold text-gray-900 mb-1">{<InlineMath text={s.heading} />}</h4>}
+            {s.heading && <h4 className="text-lg font-bold text-gray-900 mb-1">{<InlineMath text={s.heading} />}</h4>}
             <p className="text-gray-700 leading-relaxed">{<InlineMath text={s.body} />}</p>
           </div>
         </motion.div>
       ))}
 
       {/* Extra teaching blocks (tips, definitions) */}
-      {(lesson.teachingBlocks || [])
+      {show(1) && (lesson.teachingBlocks || [])
         .filter((b) =>
           ["definition", "teacherExplanation", "teacherTip", "conceptExplanation"].includes(
             b.type,
@@ -718,11 +777,11 @@ export default function LessonPanel(props: Props) {
             className="rounded-xl border border-gray-100 bg-white p-3"
           >
             {b.title && (
-              <p className="text-[12px] font-bold uppercase tracking-wide text-gray-500 mb-1">
+              <p className="text-sm font-bold uppercase tracking-wide text-gray-500 mb-1">
                 <InlineMath text={b.title} />
               </p>
             )}
-            <p className="text-gray-800 text-sm">
+            <p className="text-gray-800">
               <InlineMath text={b.body} />
             </p>
             {b.visual && (
@@ -734,17 +793,17 @@ export default function LessonPanel(props: Props) {
         ))}
 
       {/* Worked example */}
-      {workedExampleCard}
+      {show(2) && workedExampleCard}
 
       {/* Common mistakes */}
-      {Array.isArray(lesson.commonMistakes) && lesson.commonMistakes.length > 0 && (
+      {show(3) && Array.isArray(lesson.commonMistakes) && lesson.commonMistakes.length > 0 && (
         <motion.div variants={fadeUp} className="rounded-2xl border border-rose-200 bg-rose-50/70 p-4">
-          <p className="text-[12px] font-bold uppercase tracking-wide text-rose-600 mb-2">
+          <p className="text-sm font-bold uppercase tracking-wide text-rose-600 mb-2">
             Common mistake
           </p>
           <ul className="space-y-3">
             {lesson.commonMistakes.map((m, i) => (
-              <li key={i} className="text-sm space-y-1">
+              <li key={i} className="space-y-1">
                 <p className="text-rose-900">
                   <span className="font-semibold">Watch out: </span>
                   <InlineMath text={m.mistake} />
@@ -760,9 +819,9 @@ export default function LessonPanel(props: Props) {
       )}
 
       {/* Key points */}
-      {asStringArray(lesson.keyPoints).length > 0 && (
+      {show(3) && asStringArray(lesson.keyPoints).length > 0 && (
         <motion.div variants={fadeUp} className="rounded-2xl bg-amber-50 border border-amber-200 p-4">
-          <p className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-wide text-amber-600 mb-2">
+          <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-amber-600 mb-2">
             <Lightbulb size={14} /> Remember
           </p>
           <ul className="space-y-1">
@@ -782,9 +841,9 @@ export default function LessonPanel(props: Props) {
         </motion.div>
       )}
 
-      {lesson.recap && (
+      {show(3) && lesson.recap && (
         <motion.div variants={fadeUp} className="rounded-2xl border border-violet-200 bg-violet-50/60 p-4">
-          <p className="text-[12px] font-bold uppercase tracking-wide text-violet-600 mb-1">
+          <p className="text-sm font-bold uppercase tracking-wide text-violet-600 mb-1">
             Recap
           </p>
           <p className="text-gray-800">
@@ -794,25 +853,25 @@ export default function LessonPanel(props: Props) {
       )}
 
       {/* Guided practice */}
-      {Array.isArray(lesson.guidedPractice) && lesson.guidedPractice.length > 0 && (
+      {allOnOnePage && Array.isArray(lesson.guidedPractice) && lesson.guidedPractice.length > 0 && (
         <motion.div variants={fadeUp} className="rounded-2xl border border-teal-200 bg-teal-50/60 p-4">
-          <p className="text-[12px] font-bold uppercase tracking-wide text-teal-700 mb-2">
+          <p className="text-sm font-bold uppercase tracking-wide text-teal-700 mb-2">
             Guided practice
           </p>
           <ul className="space-y-3">
             {lesson.guidedPractice.map((item, i) => (
-              <li key={i} className="text-sm space-y-1">
+              <li key={i} className="space-y-1">
                 <p className="font-medium text-gray-900">
                   <InlineMath text={item.question} />
                 </p>
                 {item.hint && (
-                  <p className="text-[13px] text-teal-800">
+                  <p className="text-[15px] text-teal-800">
                     <span className="font-semibold">Hint: </span>
                     <InlineMath text={item.hint} />
                   </p>
                 )}
                 {staffMode && item.answer && (
-                  <p className="text-[13px] text-emerald-800">
+                  <p className="text-[15px] text-emerald-800">
                     <span className="font-semibold">Answer: </span>
                     <InlineMath text={item.answer} />
                   </p>
@@ -824,18 +883,18 @@ export default function LessonPanel(props: Props) {
       )}
 
       {/* Independent / quick check */}
-      {Array.isArray(lesson.independentPractice) &&
+      {allOnOnePage && Array.isArray(lesson.independentPractice) &&
         lesson.independentPractice.length > 0 && (
           <motion.div variants={fadeUp} className="rounded-2xl border border-gray-200 bg-white p-4">
-            <p className="text-[12px] font-bold uppercase tracking-wide text-gray-500 mb-2">
+            <p className="text-sm font-bold uppercase tracking-wide text-gray-500 mb-2">
               Independent practice
             </p>
             <ul className="space-y-2">
               {lesson.independentPractice.map((item, i) => (
-                <li key={i} className="text-sm text-gray-800 space-y-1">
+                <li key={i} className="text-gray-800 space-y-1">
                   <p><InlineMath text={item.question} /></p>
                   {staffMode && item.answer && (
-                    <p className="text-[13px] text-emerald-800">
+                    <p className="text-[15px] text-emerald-800">
                       <span className="font-semibold">Answer: </span>
                       <InlineMath text={item.answer} />
                     </p>
@@ -845,16 +904,16 @@ export default function LessonPanel(props: Props) {
             </ul>
           </motion.div>
         )}
-      {lesson.quickCheck?.question && (
+      {allOnOnePage && lesson.quickCheck?.question && (
         <motion.div variants={fadeUp} className="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-4">
-          <p className="text-[12px] font-bold uppercase tracking-wide text-indigo-600 mb-1">
+          <p className="text-sm font-bold uppercase tracking-wide text-indigo-600 mb-1">
             Quick check
           </p>
           <p className="font-medium text-gray-900">
             <InlineMath text={lesson.quickCheck.question} />
           </p>
           {staffMode && lesson.quickCheck.answer && (
-            <p className="mt-1 text-[13px] text-emerald-800">
+            <p className="mt-1 text-[15px] text-emerald-800">
               <span className="font-semibold">Answer: </span>
               <InlineMath text={lesson.quickCheck.answer} />
             </p>
@@ -863,10 +922,10 @@ export default function LessonPanel(props: Props) {
       )}
 
       {/* Try this */}
-      {lesson.tryThis && (
+      {show(4) && lesson.tryThis && (
         <motion.div variants={fadeUp} className="rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 p-4">
-          <p className="text-[12px] font-bold uppercase tracking-wide text-emerald-600 mb-1">Now you try</p>
-          <p className="font-medium text-gray-900 mb-3">{<InlineMath text={lesson.tryThis.question} />}</p>
+          <p className="text-sm font-bold uppercase tracking-wide text-emerald-600 mb-1">Now you try</p>
+          <p className="text-lg font-semibold text-gray-900 mb-3">{<InlineMath text={lesson.tryThis.question} />}</p>
           {showTryAnswer ? (
             <motion.div
               initial={{ opacity: 0, y: 6 }}
@@ -874,14 +933,14 @@ export default function LessonPanel(props: Props) {
               className="space-y-3"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-[12px] font-bold uppercase tracking-wide text-emerald-700">
+                <p className="text-sm font-bold uppercase tracking-wide text-emerald-700">
                   Full solution
                 </p>
                 {tryWhiteboard && (
                   <button
                     type="button"
                     onClick={() => setTryWatchMode(true)}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-100 px-3 py-1.5 text-[12px] font-semibold text-emerald-800 hover:bg-emerald-200"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-100 px-4 py-2.5 min-h-[44px] text-[15px] font-semibold text-emerald-800 hover:bg-emerald-200"
                   >
                     <MonitorPlay size={14} /> Watch me solve it
                   </button>
@@ -936,7 +995,7 @@ export default function LessonPanel(props: Props) {
                           <InlineMath text={step.explanation} />
                         </p>
                         {step.why ? (
-                          <p className="text-[13px] text-amber-800/90 bg-amber-50 border border-amber-100 rounded-lg px-2 py-1">
+                          <p className="text-[15px] text-amber-800/90 bg-amber-50 border border-amber-100 rounded-lg px-2 py-1">
                             <span className="font-semibold text-amber-700">Why: </span>
                             <InlineMath text={step.why} />
                           </p>
@@ -961,7 +1020,7 @@ export default function LessonPanel(props: Props) {
           ) : (
             <button
               onClick={() => setShowTryAnswer(true)}
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-50"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-base font-bold text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-50"
             >
               <Eye size={15} /> Show answer
             </button>
@@ -969,10 +1028,43 @@ export default function LessonPanel(props: Props) {
         </motion.div>
       )}
 
+      {/* Back and Next */}
+      {!allOnOnePage && parts.length > 1 && (
+        <div className="flex items-center justify-between gap-3 pt-1">
+          <button
+            type="button"
+            onClick={() => goTo(at - 1)}
+            disabled={at === 0}
+            className="inline-flex min-h-[52px] items-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-5 py-3 text-lg font-bold text-slate-700 disabled:opacity-0"
+          >
+            <ArrowLeft size={20} /> Back
+          </button>
+          {at < parts.length - 1 ? (
+            <button
+              type="button"
+              onClick={() => goTo(at + 1)}
+              className="inline-flex min-h-[52px] items-center gap-2 rounded-2xl bg-indigo-600 px-6 py-3 text-lg font-bold text-white shadow-md hover:bg-indigo-700"
+            >
+              Next: {parts[at + 1].label} <ArrowRight size={20} />
+            </button>
+          ) : (
+            onLessonDone && (
+              <button
+                type="button"
+                onClick={onLessonDone}
+                className="inline-flex min-h-[52px] items-center gap-2 rounded-2xl bg-emerald-600 px-6 py-3 text-lg font-bold text-white shadow-md hover:bg-emerald-700"
+              >
+                Now try some with hints <ArrowRight size={20} />
+              </button>
+            )
+          )}
+        </div>
+      )}
+
       {/* Staff only, here and on the server: it replaces the lesson saved for everyone. */}
       {isStaff && (
         <div className="flex justify-end">
-          <button onClick={() => load(true)} className="inline-flex items-center gap-1.5 text-[13px] text-gray-400 hover:text-gray-600">
+          <button onClick={() => load(true)} className="inline-flex items-center gap-1.5 text-[15px] text-gray-500 hover:text-gray-600">
             <RotateCcw size={13} /> Regenerate
           </button>
         </div>

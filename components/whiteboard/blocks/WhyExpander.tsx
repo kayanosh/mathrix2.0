@@ -25,7 +25,7 @@ export default function WhyExpander({ text, delay = 0 }: Props) {
     >
       <button
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1 text-[11px] font-medium text-indigo-500 hover:text-indigo-700 transition-colors"
+        className="flex min-h-[40px] items-center gap-1.5 rounded-lg px-2 -ml-2 text-sm font-semibold text-indigo-600 hover:bg-indigo-50 hover:text-indigo-800 transition-colors"
         aria-expanded={open}
       >
         <span
