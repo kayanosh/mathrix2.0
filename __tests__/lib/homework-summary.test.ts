@@ -71,6 +71,11 @@ describe("the results of one piece of homework", () => {
     expect(results.hardest.map((x) => x.id)).toEqual(["q2"]);
   });
 
+  it("does not call a question hard on one pupil's answer", () => {
+    const onlyAmara = attempts.filter((a) => a.pupilId === "p1");
+    expect(homeworkResults(rounding, pupils, onlyAmara).hardest).toEqual([]);
+  });
+
   it("lists only the pupils it was set for", () => {
     expect(homeworkResults(forTwo, pupils, attempts).rows.map((r) => r.pupil.id)).toEqual(["p1", "p2"]);
   });

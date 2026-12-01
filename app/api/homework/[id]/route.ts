@@ -127,9 +127,15 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     return NextResponse.json({ error: "You have had all your goes at this one." }, { status: 400 });
   }
 
-  const responses = Array.isArray(body.answers)
-    ? body.answers.map((a: { id?: unknown; response?: unknown }) => ({ id: String(a?.id ?? ""), response: String(a?.response ?? "") }))
-    : [];
+  // Anything that is not a set of answers is turned away, not kept as a go
+  // with every question blank. The test run found one made that way.
+  if (!Array.isArray(body.answers)) {
+    return NextResponse.json({ error: "Could not hand in your homework. Try again." }, { status: 400 });
+  }
+  const responses = body.answers.map((a: { id?: unknown; response?: unknown }) => ({
+    id: String(a?.id ?? ""),
+    response: String(a?.response ?? ""),
+  }));
   // Marked here, against answers the pupil's browser has never been sent.
   const marked = markAttempt(homework.questions, responses);
 

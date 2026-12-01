@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  */
-import { buildQuestionPrompt, flagDisagreements } from "@/lib/homework/generate";
+import { buildQuestionPrompt, flagDisagreements, withoutSkillLabel } from "@/lib/homework/generate";
 import { topicMastered } from "@/lib/homework/topic-progress";
 import type { HomeworkQuestion } from "@/lib/homework/marking";
 
@@ -62,6 +62,31 @@ describe("the brief for writing homework", () => {
 
   it("uses the topic as the skill when none was chosen", () => {
     expect(buildQuestionPrompt({ subject: "Maths", topic: "Angles", year: "Year 6", skills: [], tier: "secure", count: 5 })).toContain("- Angles");
+  });
+});
+
+describe("a question written with the skill's name on its front", () => {
+  const skills = ["Numbers to 10,000 and 100,000", "Numbers to 1,000,000", "Rounding"];
+
+  it("loses the name and keeps the question", () => {
+    expect(withoutSkillLabel("Numbers to 1,000,000: What is the value of the digit 6 in 462,819?", skills)).toBe(
+      "What is the value of the digit 6 in 462,819?",
+    );
+    expect(withoutSkillLabel("Rounding - round 68,451 to the nearest 10,000.", skills)).toBe("Round 68,451 to the nearest 10,000.");
+  });
+
+  it("leaves a question alone when the name is part of its sentence", () => {
+    expect(withoutSkillLabel("Rounding to the nearest ten, what is 47?", skills)).toBe("Rounding to the nearest ten, what is 47?");
+  });
+
+  it("leaves an ordinary question alone", () => {
+    expect(withoutSkillLabel("What is 1,000 more than 59,430?", skills)).toBe("What is 1,000 more than 59,430?");
+  });
+
+  it("is told in the brief not to do it", () => {
+    expect(buildQuestionPrompt({ subject: "Maths", topic: "Place value", year: "Year 5", skills, tier: "secure", count: 5 })).toMatch(
+      /Never start a question with it/,
+    );
   });
 });
 

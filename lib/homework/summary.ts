@@ -150,7 +150,8 @@ export function homeworkResults(homework: Homework, classPupils: Pupil[], attemp
     handedIn: done.length,
     average: done.length ? Math.round(done.reduce((sum, r) => sum + (r.first?.percent ?? 0), 0) / done.length) : null,
     hardest: questions
-      .filter((q) => q.answered > 0 && q.right / q.answered < 0.5)
+      // One pupil getting one question wrong is not "most found this hard".
+      .filter((q) => q.answered >= 2 && q.right / q.answered < 0.5)
       .sort((a, b) => a.right / a.answered - b.right / b.answered),
   };
 }

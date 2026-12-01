@@ -51,6 +51,7 @@ Every question will be marked by a computer, so:
 - The answer must be a number, a single word, or a short phrase of at most five words. Never a sentence, never an explanation.
 - Do not ask the pupil to explain, describe, draw, show working, or write a sentence.
 - A question must have exactly one right answer. Do not ask for "an example of" something.
+- The skill's name goes in the "skill" field only. Never start a question with it or put it in the question.
 - Put any unit in the answer ("300 cm"). Write large numbers with commas ("47,382").
 - Use plain words a nine-year-old knows, and British spelling.
 - Do not use LaTeX or dollar signs. Write fractions as 3/4 and multiplication as ×.
@@ -104,16 +105,37 @@ export function flagDisagreements(questions: HomeworkQuestion[], blind: string[]
   });
 }
 
+/**
+ * A question with the skill's name taken off its front.
+ *
+ * Asked to use each skill's name, the model sometimes wrote it into the
+ * question too: "Numbers to 1,000,000: What is the value of the 6 in 462,819?"
+ * A pupil should read only the question.
+ */
+export function withoutSkillLabel(question: string, labels: string[]): string {
+  for (const label of labels) {
+    const name = label.trim();
+    if (!name) continue;
+    if (question.toLowerCase().startsWith(name.toLowerCase())) {
+      const rest = question.slice(name.length).replace(/^\s*[:\-\u2013\u2014.]\s*/, "");
+      // Only when something was there to take off and a question is left.
+      if (rest !== question.slice(name.length) && rest.trim().length > 3) return rest.charAt(0).toUpperCase() + rest.slice(1);
+    }
+  }
+  return question;
+}
+
 /** Write and check a set of questions. Throws if nothing usable came back. */
 export async function draftHomework(brief: HomeworkBrief): Promise<DraftQuestion[]> {
   const parsed = (await ask(buildQuestionPrompt(brief), `Write the ${brief.count} questions now.`, 400 + brief.count * 160)) as {
     questions?: unknown;
   };
   const skills = new Set(brief.skills);
-  const questions = cleanQuestions(parsed.questions, brief.count).map((q) =>
+  const questions = cleanQuestions(parsed.questions, brief.count).map((q) => {
+    const question = withoutSkillLabel(q.question, [...brief.skills, brief.topic]);
     // A skill the model made up is no use for tracking gaps.
-    q.skill && skills.size > 0 && !skills.has(q.skill) ? { ...q, skill: undefined } : q,
-  );
+    return q.skill && skills.size > 0 && !skills.has(q.skill) ? { ...q, question, skill: undefined } : { ...q, question };
+  });
   if (questions.length === 0) throw new Error("No questions were written");
 
   const blind = await answerBlind(brief, questions).catch(() => [] as string[]);
