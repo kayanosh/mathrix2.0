@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { BarChart3, ClipboardList, Copy, KeyRound, Plus, Trash2, UserPlus, Users } from "lucide-react";
+import AdminTeachersLink from "@/components/homework/AdminTeachersLink";
 import LoginSheet from "@/components/homework/LoginSheet";
 import TeacherShell, { stateFor, type PageState } from "@/components/homework/TeacherShell";
 
@@ -111,7 +112,7 @@ export default function TeacherClassesPage() {
   }
 
   return (
-    <TeacherShell title="My classes" back={{ href: "/teacher", label: "Teacher tools" }} state={state}>
+    <TeacherShell title="My classes" back={{ href: "/teacher", label: "Teacher tools" }} state={state} actions={<AdminTeachersLink />}>
       <h1 className="text-2xl font-bold tracking-tight">My classes</h1>
       <p className="mt-1 text-sm text-slate-600">
         Add your pupils by name. Each gets a login slip with the class code and a passcode: no email needed.

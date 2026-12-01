@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback, useEffect } from "react";
 import Link from "next/link";
+import AdminTeachersLink from "@/components/homework/AdminTeachersLink";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   GraduationCap,
@@ -281,8 +282,9 @@ export default function TeacherModePage() {
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white print:bg-white print:from-white print:to-white">
       {/* ── Header (hidden when printing) ────────────────────────── */}
       <header className="print:hidden sticky top-0 z-20 bg-white/80 backdrop-blur-sm border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+        {/* On a phone the links drop to a second row rather than squeezing or running off the side. */}
+        <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <div className="flex items-center gap-3 whitespace-nowrap">
             <Link
               href="/"
               className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-700 transition-colors"
@@ -296,13 +298,14 @@ export default function TeacherModePage() {
               <span className="font-semibold text-slate-900">Teacher Mode</span>
             </div>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 whitespace-nowrap">
             <Link href="/teacher/classes" className="text-sm text-slate-500 hover:text-blue-600 font-medium transition-colors">
               My Classes
             </Link>
             <Link href="/teacher/assign" className="text-sm text-slate-500 hover:text-blue-600 font-medium transition-colors">
-              Assignments
+              Set Homework
             </Link>
+            <AdminTeachersLink className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-blue-600 font-medium transition-colors" />
             <Link
               href="/portal"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors"
