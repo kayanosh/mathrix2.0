@@ -65,8 +65,23 @@ export function pickVoiceByName(voices: NamedVoice[], wanted: string): NamedVoic
 
 async function getJson(path: string, key: string): Promise<unknown> {
   const res = await fetch(`${API}${path}`, { headers: { "xi-api-key": key }, signal: AbortSignal.timeout(8_000) });
-  if (!res.ok) throw new Error(`ElevenLabs ${path.split("?")[0]} answered ${res.status}`);
+  if (!res.ok) throw new Error(`ElevenLabs ${path.split("?")[0]} answered ${res.status}${await reasonGiven(res)}`);
   return res.json();
+}
+
+/**
+ * ElevenLabs's own short name for why it refused: "invalid_api_key",
+ * "missing_permissions", "quota_exceeded". Only that name is kept, never the
+ * rest of the reply, so nothing about the account ends up in the logs.
+ */
+async function reasonGiven(res: Response): Promise<string> {
+  try {
+    const body = (await res.json()) as { detail?: { status?: unknown } | string };
+    const status = typeof body.detail === "object" && body.detail ? body.detail.status : null;
+    return typeof status === "string" && /^[a-z0-9_]{1,60}$/i.test(status) ? ` (${status})` : "";
+  } catch {
+    return "";
+  }
 }
 
 let resolved: { id: string; name: string; from: "setting" | "account" | "library" } | null = null;
@@ -129,10 +144,7 @@ export async function elevenLabsSpeech(text: string, voiceId: string, model: str
     body: JSON.stringify({ text, model_id: model }),
     signal: AbortSignal.timeout(25_000),
   });
-  if (!res.ok) {
-    const detail = await res.text().catch(() => "");
-    throw new Error(`ElevenLabs answered ${res.status}: ${detail.slice(0, 200)}`);
-  }
+  if (!res.ok) throw new Error(`ElevenLabs answered ${res.status}${await reasonGiven(res)}`);
   const buffer = Buffer.from(await res.arrayBuffer());
   if (buffer.length < 200) throw new Error("ElevenLabs sent back no audio");
   return buffer;

@@ -177,6 +177,20 @@ describe("when ElevenLabs cannot be used", () => {
     expect(openAiSpeech).toHaveBeenCalledTimes(2);
   });
 
+  it("logs ElevenLabs's own name for the refusal, and nothing else from its reply", async () => {
+    const { getOrGenerateTtsAudio } = await freshCache("test-key");
+    const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
+    global.fetch = jest.fn(
+      async () =>
+        new Response(JSON.stringify({ detail: { status: "missing_permissions", message: "The key sk_secret lacks voices_read" } }), { status: 401 }),
+    ) as unknown as typeof fetch;
+    const out = await getOrGenerateTtsAudio("Refused at the look-up.", "onyx", 1);
+    expect(out.spokenBy).toBe("openai:onyx");
+    const logged = warn.mock.calls.map((c) => c.join(" ")).join("\n");
+    expect(logged).toContain("answered 401 (missing_permissions)");
+    expect(logged).not.toContain("sk_secret");
+  });
+
   it("falls back when the voice is not in the account or the library, without searching again each sentence", async () => {
     const { getOrGenerateTtsAudio } = await freshCache("test-key");
     elevenLabsAnswers({ account: [{ voice_id: "a", name: "Brady" }], library: [{ voice_id: "b", name: "Brady K" }] });
