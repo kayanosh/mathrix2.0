@@ -131,7 +131,12 @@ export default function WhiteboardTutor({ data: given, onClose, onTryAnother, on
         case "teaching_step": {
           const b = data.blocks[cue.blockIndex];
           if (b?.type === "column_method") {
-            const step = columnTimelines.get(cue.blockIndex)?.[cue.subIndex ?? 0];
+            // The lesson's own step says what it writes. The block's list is
+            // only right when the two are the same length; see ColumnMethodRenderer.
+            const own = data.teachingSteps?.[cue.subIndex ?? 0];
+            const step = own?.cellKeys
+              ? { cellKeys: own.cellKeys, carryKeys: own.carryKeys ?? [], noteKeys: own.noteKeys ?? [] }
+              : columnTimelines.get(cue.blockIndex)?.[cue.subIndex ?? 0];
             if (step) {
               return estimateColumnStepWriteMs(
                 step.cellKeys.length + step.carryKeys.length + step.noteKeys.length,
@@ -221,6 +226,7 @@ export default function WhiteboardTutor({ data: given, onClose, onTryAnother, on
     prose: isProseLine,
   });
   const schedulePointerPlaceRef = useRef<() => void>(() => undefined);
+  const lastBoardScroll = useRef(0);
 
   useEffect(() => {
     pointerPlaybackRef.current = {
@@ -336,6 +342,25 @@ export default function WhiteboardTutor({ data: given, onClose, onTryAnother, on
       setPointerVisible(true);
     };
 
+    /**
+     * Keep what the pen is pointing at on the board. A column method taller
+     * than the screen (always, on a phone) had its lower rows worked on out
+     * of sight. Scrolling is rationed so it cannot chase the pen about.
+     */
+    const keepInView = (rect: DOMRect) => {
+      const board = focusEl.closest<HTMLElement>(".overflow-y-auto");
+      if (!board) return;
+      const view = board.getBoundingClientRect();
+      const now = performance.now();
+      if (now - lastBoardScroll.current < 600) return;
+      // Room for the pen, which hangs below what it points at.
+      const below = rect.bottom + 76 - view.bottom;
+      const above = view.top + 16 - rect.top;
+      if (below <= 0 && above <= 0) return;
+      lastBoardScroll.current = now;
+      board.scrollBy({ top: below > 0 ? below + view.height * 0.12 : -(above + view.height * 0.12), behavior: "smooth" });
+    };
+
     const place = () => {
       frame = 0;
       const playback = pointerPlaybackRef.current;
@@ -441,6 +466,7 @@ export default function WhiteboardTutor({ data: given, onClose, onTryAnother, on
         return;
       }
       const rect = target.getBoundingClientRect();
+      if (!playback.prose) keepInView(rect);
       const progress = teacherSpeechProgress(
         playback.narration,
         playback.activeWord,

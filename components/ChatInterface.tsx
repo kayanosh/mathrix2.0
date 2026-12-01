@@ -751,7 +751,7 @@ export default function ChatInterface() {
             </Link>
           )}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt="Mathrix" className="w-auto h-6 sm:h-9" />
+          <img src="/logo.png" alt="Mathrix" className="w-auto h-6 sm:h-9 xl:h-8 2xl:h-9" />
         </div>
         <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
           {messages.length > 0 && (
@@ -759,21 +759,21 @@ export default function ChatInterface() {
               onClick={() => setMessages([])}
               className="hidden sm:flex items-center gap-1.5 text-xs text-gray-400 hover:text-gray-600 transition-colors"
             >
-              <RotateCcw size={13} /> <span className="hidden sm:inline">New chat</span>
+              <RotateCcw size={13} /> <span className="hidden sm:inline xl:hidden 2xl:inline">New chat</span>
             </button>
           )}
           {/* Primary navigation */}
-          <nav className="hidden lg:flex items-center gap-0.5">
-            <Link href="/ks2" className="px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors">KS2</Link>
-            <Link href="/subjects" className="px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors">Practice</Link>
-            <Link href="/progress" className="px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors">Progress</Link>
-            <Link href="/revision" className="px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors">Revision</Link>
-            <Link href="/syllabus" className="px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors">Syllabus</Link>
-            <Link href="/topics" className="px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors">Topics</Link>
-            <Link href="/exam-papers" className="px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors">Papers</Link>
+          <nav className="hidden xl:flex items-center gap-0.5">
+            <Link href="/ks2" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">KS2</Link>
+            <Link href="/subjects" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Practice</Link>
+            <Link href="/progress" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Progress</Link>
+            <Link href="/revision" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Revision</Link>
+            <Link href="/syllabus" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Syllabus</Link>
+            <Link href="/topics" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Topic Tests</Link>
+            <Link href="/exam-papers" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Past Papers</Link>
           </nav>
 
-          <span className="hidden lg:block h-5 w-px bg-gray-200 mx-1" aria-hidden />
+          <span className="hidden xl:block h-5 w-px bg-gray-200 mx-1" aria-hidden />
 
           {/* Pro / tutor tools */}
           <Link href="/teacher" className="hidden md:inline-flex px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors">Teacher</Link>
@@ -788,7 +788,7 @@ export default function ChatInterface() {
 
           <button
             onClick={() => setShowPricing(true)}
-            className="hidden sm:inline-flex px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors"
+            className="hidden sm:inline-flex px-3 py-1.5 rounded-lg border border-gray-300 text-sm font-semibold text-gray-700 hover:text-gray-900 hover:border-gray-400 hover:bg-gray-50 transition-colors"
           >
             Pricing
           </button>
@@ -802,7 +802,7 @@ export default function ChatInterface() {
           <button
             type="button"
             onClick={() => setShowMobileMenu((open) => !open)}
-            className="lg:hidden grid place-items-center w-9 h-9 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors"
+            className="xl:hidden grid place-items-center w-9 h-9 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors"
             aria-label={showMobileMenu ? "Close menu" : "Open menu"}
             aria-expanded={showMobileMenu}
           >
@@ -816,7 +816,7 @@ export default function ChatInterface() {
               {subscriptionStatus === "pro" && (
                 <button
                   onClick={handleManageSubscription}
-                  className="hidden sm:grid w-8 h-8 rounded-full place-items-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+                  className="hidden sm:grid xl:hidden 2xl:grid w-8 h-8 rounded-full place-items-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
                   title="Manage subscription"
                 >
                   <CreditCard size={16} />
@@ -824,7 +824,7 @@ export default function ChatInterface() {
               )}
               <button
                 onClick={handleSignOut}
-                className="hidden sm:grid w-8 h-8 rounded-full place-items-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+                className="hidden sm:grid xl:hidden 2xl:grid w-8 h-8 rounded-full place-items-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
                 title="Sign out"
               >
                 <LogOut size={16} />
@@ -853,7 +853,7 @@ export default function ChatInterface() {
             <>
               <button
                 type="button"
-                className="lg:hidden fixed inset-0 top-14 bg-black/20 z-10"
+                className="xl:hidden fixed inset-0 top-14 bg-black/20 z-10"
                 aria-label="Close menu"
                 onClick={() => setShowMobileMenu(false)}
               />
@@ -862,7 +862,7 @@ export default function ChatInterface() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.15 }}
-                className="lg:hidden absolute left-0 right-0 top-full border-b border-gray-200 bg-white shadow-lg z-20 px-4 py-3"
+                className="xl:hidden absolute left-0 right-0 top-full border-b border-gray-200 bg-white shadow-lg z-20 px-4 py-3"
               >
                 <div className="flex flex-col gap-1">
                   {messages.length > 0 && (
@@ -881,8 +881,8 @@ export default function ChatInterface() {
                   <Link href="/progress" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Progress</Link>
                   <Link href="/revision" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Revision</Link>
                   <Link href="/syllabus" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Syllabus</Link>
-                  <Link href="/topics" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Topic questions</Link>
-                  <Link href="/exam-papers" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Exam papers</Link>
+                  <Link href="/topics" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Topic Tests</Link>
+                  <Link href="/exam-papers" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Past Papers</Link>
                   <div className="my-1 h-px bg-gray-100" />
                   <Link href="/teacher" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Teacher</Link>
                   <Link href="/portal" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-indigo-700 hover:bg-indigo-50">Tutor Portal</Link>
@@ -891,7 +891,7 @@ export default function ChatInterface() {
                       setShowPricing(true);
                       setShowMobileMenu(false);
                     }}
-                    className="text-left px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50"
+                    className="text-left px-3 py-2.5 rounded-lg border border-gray-300 text-sm font-semibold text-gray-700 hover:bg-gray-50"
                   >
                     Pricing
                   </button>

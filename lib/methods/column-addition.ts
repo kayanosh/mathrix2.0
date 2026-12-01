@@ -89,6 +89,17 @@ export function buildColumnAddition(a: number, b: number): MethodBuildResult {
       cellKeys,
       carryKeys,
       noteKeys: [],
+      // Where the pen goes, in the order it is said: "6 plus 8 is 14. Write 4
+      // and carry 1" touches the 6, the 8, the 4 and the carried 1. Left to be
+      // worked out from what the step writes, the pen sat on the answer digit
+      // from the first word and never touched the two digits being added.
+      focusTargetIds: [
+        ...(col >= gridCols - aStr.length ? [`cell:${cellKey(0, col)}`] : []),
+        ...(col >= gridCols - bStr.length ? [`cell:${cellKey(1, col)}`] : []),
+        ...(carry > 0 ? [`carry:${cellKey(0, col)}`] : []),
+        `cell:${cellKey(2, col)}`,
+        ...carryKeys.map((key) => `carry:${key}`),
+      ],
       showAnswer: i === gridCols - 1,
     });
     carry = carryOut;
@@ -201,6 +212,16 @@ export function buildColumnSubtraction(a: number, b: number): MethodBuildResult 
       cellKeys: [cellKey(2, col)],
       carryKeys: [],
       noteKeys,
+      // The exchange marks first, as they are written first; then the digit on
+      // top, the digit taken away, and the answer. See the addition steps.
+      focusTargetIds: Array.from(
+        new Set([
+          ...noteKeys.map((key) => `cell:${key}`),
+          `cell:${cellKey(0, col)}`,
+          ...(col >= gridCols - bStr.length ? [`cell:${cellKey(1, col)}`] : []),
+          `cell:${cellKey(2, col)}`,
+        ]),
+      ),
       showAnswer: i === gridCols - 1,
     });
   }

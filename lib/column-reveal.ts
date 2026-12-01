@@ -13,7 +13,7 @@
  */
 
 import type { ColumnMethodBlock } from "@/types/whiteboard";
-import { normalizeColumnDigits } from "@/lib/column-method-layout";
+import { columnRowCells, normalizeColumnDigits } from "@/lib/column-method-layout";
 import {
   buildColumnMultiplication,
   teachingStepsToReveal,
@@ -66,9 +66,7 @@ export function gridMaxCols(rows: string[]): number {
 
 /** Character at padded grid column `col` for a row, or "" if in the left padding. */
 function charAt(row: string, col: number, maxCols: number): string {
-  const cleaned = normalizeColumnDigits(row);
-  const idx = col - (maxCols - cleaned.length);
-  return idx >= 0 && idx < cleaned.length ? cleaned[idx] : "";
+  return columnRowCells(row, maxCols)[col] ?? "";
 }
 
 /** All non-empty cell keys for a row in the padded grid. */

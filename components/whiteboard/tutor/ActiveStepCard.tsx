@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import { motion } from "framer-motion";
 import { Check, CircleHelp, Lightbulb, Sparkles } from "lucide-react";
 import type { TutorStepModel } from "@/lib/tutor-steps";
@@ -11,6 +11,7 @@ import InlineMath from "@/components/InlineMath";
 import MathRenderer from "@/components/MathRenderer";
 import TeacherMarkOverlay from "@/components/whiteboard/TeacherMarkOverlay";
 import TermTransferArrow from "@/components/whiteboard/TermTransferArrow";
+import type { ColumnRevealStep } from "@/lib/column-reveal";
 import ColumnMethodRenderer from "@/components/whiteboard/blocks/ColumnMethodRenderer";
 import BlockRenderer from "@/components/whiteboard/BlockRenderer";
 import TextRenderer from "@/components/whiteboard/blocks/TextRenderer";
@@ -238,6 +239,22 @@ export function StepVisual({
   lineLatex?: string | null;
 }) {
   const v = step.visual;
+  // The lesson's own steps, as the list a column drawing counts through. They
+  // say which digits each step writes; see ColumnMethodRenderer's `plan`.
+  const lessonPlan = useMemo<ColumnRevealStep[] | undefined>(() => {
+    const steps = data.teachingSteps;
+    if (!steps?.some((s) => s.cellKeys?.length)) return undefined;
+    const plan = steps.map((s) => ({
+      narration: s.narration,
+      cellKeys: s.cellKeys ?? [],
+      carryKeys: s.carryKeys ?? [],
+      noteKeys: s.noteKeys ?? [],
+      showAnswer: (s as { showAnswer?: boolean }).showAnswer,
+    }));
+    // The answer line is shown by the end, whichever step was meant to show it.
+    if (plan.length > 0 && !plan.some((s) => s.showAnswer)) plan[plan.length - 1].showAnswer = true;
+    return plan;
+  }, [data.teachingSteps]);
 
   if (v.type === "intro" || v.type === "conclusion" || v.type === "hint") {
     return (
@@ -283,6 +300,7 @@ export function StepVisual({
         block={block as ColumnMethodBlock}
         baseDelay={0}
         revealStep={v.revealStep}
+        plan={step.kind === "teaching_step" ? lessonPlan : undefined}
       />
     );
   }

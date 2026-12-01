@@ -115,6 +115,20 @@ export function compactTeachingSteps(
       cellKeys: unique(group.flatMap((step) => step.cellKeys)),
       carryKeys: unique(group.flatMap((step) => step.carryKeys)),
       noteKeys: unique(group.flatMap((step) => step.noteKeys)),
+      // The pen's path through each step, one after another. It was dropped
+      // here, so a long method's merged steps fell back to "the cells this
+      // step writes" and the pen never touched the digits being worked on.
+      // Not de-duplicated: the pen may go back to a cell.
+      focusTargetIds: group.some((step) => step.focusTargetIds?.length)
+        ? group.flatMap(
+            (step) =>
+              step.focusTargetIds ?? [
+                ...step.noteKeys.map((key) => `cell:${key}`),
+                ...step.cellKeys.map((key) => `cell:${key}`),
+                ...step.carryKeys.map((key) => `carry:${key}`),
+              ],
+          )
+        : undefined,
       showAnswer: group.some((step) => step.showAnswer),
     };
   });

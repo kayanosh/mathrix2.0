@@ -45,7 +45,22 @@ export default function WhiteboardCanvas({
       const inView = top >= boardRect.height * 0.06 && bottom <= boardRect.height * 0.8;
       if (inView) return;
 
-      const delta = top - boardRect.height * 0.42;
+      // A tall line (a column method) does not fit in the lower half. Put at
+      // 42% like any other, its bottom rows were off the screen: 23 × 47 was
+      // added up, and the answer written, below the edge of the board.
+      const height = bottom - top;
+      const room = boardRect.height * 0.9;
+      let delta = top - boardRect.height * 0.42;
+      if (height > boardRect.height * 0.5) {
+        const fits = height <= room;
+        const fillsView = top <= boardRect.height * 0.06 && bottom >= boardRect.height * 0.8;
+        // All of it in view, with room under it for the pen.
+        if (fits && top >= boardRect.height * 0.03 && bottom <= boardRect.height * 0.94) return;
+        // Too tall to show whole: once it fills the view, the pen decides
+        // which part is seen (see WhiteboardTutor), not this.
+        if (!fits && fillsView) return;
+        delta = top - boardRect.height * 0.04;
+      }
       if (Math.abs(delta) > 16) {
         board.scrollBy({
           top: delta,

@@ -69,6 +69,8 @@ function appendPartialDigitSteps(args: PartialDigitArgs): void {
 
   const title = titlePrefix || `Ones × ${digit}`;
   let runningCarry = 0;
+  // The carry mark the previous digit left, which this one adds on.
+  let carriedIn: string | null = null;
 
   for (let i = 0; i < aDigitsRtl.length; i++) {
     const ad = aDigitsRtl[i];
@@ -79,6 +81,8 @@ function appendPartialDigitSteps(args: PartialDigitArgs): void {
     const cellKeys: string[] = [];
     const carryKeys: string[] = [];
     const isLast = i === aDigitsRtl.length - 1;
+    // Digits that spill past the last column: "write 6 (and 1 next door)".
+    const nextDoor: string[] = [];
 
     if (col >= 0) cellKeys.push(cellKey(partialRow, col));
 
@@ -110,6 +114,7 @@ function appendPartialDigitSteps(args: PartialDigitArgs): void {
         let leadCol = col - 1;
         while (rem > 0 && leadCol >= 0) {
           cellKeys.unshift(cellKey(partialRow, leadCol));
+          nextDoor.push(cellKey(partialRow, leadCol));
           rem = Math.floor(rem / 10);
           leadCol -= 1;
         }
@@ -151,7 +156,20 @@ function appendPartialDigitSteps(args: PartialDigitArgs): void {
       cellKeys,
       carryKeys,
       noteKeys: [],
+      // "7 times 2 is 14, plus carry 2 is 16. Write 6 (and 1 next door)": the
+      // 7 underneath, the 2 on top, the carried 2, then the 6 and the 1. The
+      // pen used to sit on the answer from the first word, and for "next door"
+      // went to the digit it had written a step earlier.
+      focusTargetIds: [
+        `cell:${cellKey(1, gridCols - 1 - colOffset)}`,
+        `cell:${cellKey(0, gridCols - 1 - i)}`,
+        ...(runningCarry > 0 && carriedIn ? [`carry:${carriedIn}`] : []),
+        ...(col >= 0 ? [`cell:${cellKey(partialRow, col)}`] : []),
+        ...nextDoor.map((key) => `cell:${key}`),
+        ...carryKeys.map((key) => `carry:${key}`),
+      ],
     });
+    carriedIn = carryKeys[0] ?? null;
     runningCarry = isLast ? 0 : carryOut;
   }
 }
@@ -267,6 +285,16 @@ function appendPartialProductsAddSteps(args: {
       cellKeys,
       carryKeys,
       noteKeys: [],
+      // Adding the lines up: each digit in this column, the carry brought
+      // across, the digit written, the carry taken on.
+      focusTargetIds: [
+        ...partialRows
+          .filter((ri) => col >= gridCols - String(rows[ri]).replace(/\D/g, "").length)
+          .map((ri) => `cell:${cellKey(ri, col)}`),
+        ...(carryIn > 0 ? [`carry:${cellKey(totalRow, col)}`] : []),
+        `cell:${cellKey(totalRow, col)}`,
+        ...carryKeys.map((key) => `carry:${key}`),
+      ],
       showAnswer: i === gridCols - 1,
     });
 

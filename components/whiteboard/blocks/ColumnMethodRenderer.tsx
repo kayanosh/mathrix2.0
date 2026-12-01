@@ -17,11 +17,13 @@ import {
   inferCarryMoves,
   insetEndpoint,
   movesWithLanes,
+  columnRowCells,
   normalizeColumnDigits,
   ROW_SEPARATOR_H,
 } from "@/lib/column-method-layout";
 import {
   buildColumnRevealTimeline,
+  type ColumnRevealStep,
   cellKey,
   revealStateAt,
   withResultRow,
@@ -38,6 +40,16 @@ interface Props {
    * undefined = show the whole working at once (chat/card mode).
    */
   revealStep?: number;
+  /**
+   * The steps `revealStep` counts through, when they are the lesson's own.
+   *
+   * Without this the steps are worked out afresh from the block, one for each
+   * digit. A long method's lesson has its steps merged down to six, so the two
+   * lists were different lengths and `revealStep` was read against the wrong
+   * one: in 23 × 47 each digit appeared a step or two after it was spoken, and
+   * the 9 of 920 and the whole answer, 1081, never appeared at all.
+   */
+  plan?: ColumnRevealStep[];
 }
 
 const CARRY_COLOR = "#f59e0b";
@@ -47,7 +59,7 @@ function noteKey(n: ColumnMethodCellNote): string {
   return `${n.row}-${n.col}`;
 }
 
-export default function ColumnMethodRenderer({ block: rawBlock, baseDelay, revealStep }: Props) {
+export default function ColumnMethodRenderer({ block: rawBlock, baseDelay, revealStep, plan }: Props) {
   // Synthesize the result row for add/sub so answer digits are written into
   // the grid column by column, like a teacher would.
   const block = useMemo(() => withResultRow(rawBlock), [rawBlock]);
@@ -75,8 +87,8 @@ export default function ColumnMethodRenderer({ block: rawBlock, baseDelay, revea
 
   const stepMode = revealStep !== undefined;
   const timeline = useMemo(
-    () => (stepMode ? buildColumnRevealTimeline(rawBlock) : []),
-    [stepMode, rawBlock],
+    () => (stepMode ? plan ?? buildColumnRevealTimeline(rawBlock) : []),
+    [stepMode, rawBlock, plan],
   );
   const reveal = useMemo(
     () => (stepMode ? revealStateAt(timeline, revealStep ?? 0) : null),
@@ -115,15 +127,8 @@ export default function ColumnMethodRenderer({ block: rawBlock, baseDelay, revea
 
   const separatorVisible = (ri: number) => {
     if (!reveal) return true;
-    const cleaned = normalizeColumnDigits(rows[ri] || "");
-    if (!cleaned) return true;
-    for (let ci = 0; ci < maxCols; ci++) {
-      const idx = ci - (maxCols - cleaned.length);
-      if (idx >= 0 && idx < cleaned.length && !reveal.cells.has(cellKey(ri, ci))) {
-        return false;
-      }
-    }
-    return true;
+    const cells = columnRowCells(rows[ri] || "", maxCols);
+    return cells.every((char, ci) => char === "" || reveal.cells.has(cellKey(ri, ci)));
   };
 
   const carryMap = useMemo(() => {
@@ -328,10 +333,10 @@ export default function ColumnMethodRenderer({ block: rawBlock, baseDelay, revea
             )}
 
             {rows.map((row, ri) => {
-              const cleaned = normalizeColumnDigits(row);
+              const cells = columnRowCells(row, maxCols);
               const showOperator = ri === operatorRow && operatorChar;
               const operatorVisible =
-                !reveal || cellVisible(ri, maxCols - cleaned.length);
+                !reveal || cellVisible(ri, Math.max(0, cells.findIndex((c) => c !== "")));
               const carryH = carryHeights[ri] ?? 6;
 
               return (
@@ -384,7 +389,7 @@ export default function ColumnMethodRenderer({ block: rawBlock, baseDelay, revea
                   </div>
 
                   <motion.div
-                    className="flex items-center"
+                    className="relative flex items-center"
                     initial={{ opacity: 0, x: stepMode ? 0 : -8 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: stepMode ? 0 : baseDelay + ri * 0.15 }}
@@ -406,8 +411,7 @@ export default function ColumnMethodRenderer({ block: rawBlock, baseDelay, revea
                     </div>
 
                     {Array.from({ length: maxCols }, (_, ci) => {
-                      const charIdx = ci - (maxCols - cleaned.length);
-                      const char = charIdx >= 0 ? cleaned[charIdx] : "";
+                      const char = cells[ci] ?? "";
                       const note = noteMap.get(`${ri}-${ci}`);
                       const applyNote = !!note && noteApplied(ri, ci);
                       const visible = char === "" || cellVisible(ri, ci);
@@ -485,11 +489,22 @@ export default function ColumnMethodRenderer({ block: rawBlock, baseDelay, revea
                     })}
 
                     {rowLabels?.[ri] ? (
+                      // Out of the row's width, hung off its right-hand end. As
+                      // part of the row it made the row wider than the grid, the
+                      // digit cells shrank to make room, and the line of working
+                      // (161, 920) was drawn squeezed up to the left, out from
+                      // under its columns.
+                      // Shown once its row has been started. All the notes used
+                      // to be there from the first step, so "23 × 40 = 920" was
+                      // on the board before that line had been worked out. Left
+                      // off a phone, where there is no room beside the grid.
                       <motion.span
-                        className="ml-3 text-[12px] font-medium text-slate-500 whitespace-nowrap"
+                        className="absolute left-full top-0 ml-3 hidden sm:block text-[12px] font-medium text-slate-500 whitespace-nowrap"
                         style={{ height: cellH, lineHeight: `${cellH}px` }}
                         initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
+                        animate={{
+                          opacity: !reveal || cells.some((c, ci) => c !== "" && cellVisible(ri, ci)) ? 1 : 0,
+                        }}
                         transition={{
                           delay: stepMode ? 0.1 : baseDelay + ri * 0.15 + 0.1,
                         }}

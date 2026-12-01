@@ -128,6 +128,28 @@ export function normalizeColumnDigits(row: string): string {
 }
 
 /**
+ * What is written in each column of a row.
+ *
+ * A row is normally its digits pushed to the right, whatever spaces it came
+ * with. But a row given at the full width of the grid, with space after it,
+ * was placed on purpose: long division writes the 12 it takes away under the
+ * "15" of 156. Its spaces were being thrown away with the rest, so that 12 was
+ * drawn under the "56", and its 2, which the lesson expected one column to
+ * the left, was never shown.
+ */
+export function columnRowCells(row: string, maxCols: number): string[] {
+  const raw = row ?? "";
+  if (raw.length === maxCols && /\s$/.test(raw) && /\S/.test(raw)) {
+    return Array.from(raw, (ch) => (ch === " " ? "" : ch));
+  }
+  const cleaned = normalizeColumnDigits(raw);
+  return Array.from({ length: maxCols }, (_, ci) => {
+    const idx = ci - (maxCols - cleaned.length);
+    return idx >= 0 ? cleaned[idx] ?? "" : "";
+  });
+}
+
+/**
  * Sort moves right-to-left and assign lane indices **per destination row band**.
  * Prevents final-add carries from inheriting a high global lane and lofting into digits.
  */

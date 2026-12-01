@@ -21,7 +21,7 @@ export default function TierSelector({ value, onChange }: Props) {
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as ExamLevel)}
-        className="sm:hidden max-w-[5.5rem] rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-xs font-semibold text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-300"
+        className="2xl:hidden max-w-[5.5rem] sm:max-w-none rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-xs sm:text-sm font-semibold text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-300"
         aria-label="Exam level"
       >
         {TIERS.map((t) => (
@@ -31,7 +31,7 @@ export default function TierSelector({ value, onChange }: Props) {
         ))}
       </select>
 
-      <div className="hidden sm:flex items-center gap-1 bg-gray-100 rounded-lg p-0.5">
+      <div className="hidden 2xl:flex items-center gap-1 bg-gray-100 rounded-lg p-0.5">
         {TIERS.map((t) => (
           <button
             key={t.value}
