@@ -56,11 +56,15 @@ function elevenLabsAnswers({ account = [], library = [], speechStatus = 200 }: S
 const speechCalls = () => calls.filter((c) => c.url.includes("/v1/text-to-speech/"));
 const lookUps = () => calls.filter((c) => c.url.includes("voices"));
 
-async function freshCache(key: string | null) {
+const NAME = "Brady J - Engaging E-Learning Tutor";
+
+/** `named` sets ELEVENLABS_VOICE_NAME, which is what makes the voice be found by name. */
+async function freshCache(key: string | null, named: string | null = NAME) {
   jest.resetModules();
-  for (const name of ["ELEVENLABS_API_KEY", "ELEVENLABS_KEY", "Elevenlabs_KEY", "XI_API_KEY", "ELEVENLABS_VOICE_ID"]) delete process.env[name];
+  for (const name of ["ELEVENLABS_API_KEY", "ELEVENLABS_KEY", "Elevenlabs_KEY", "XI_API_KEY", "ELEVENLABS_VOICE_ID", "ELEVENLABS_VOICE_NAME"]) delete process.env[name];
   // The name it was saved under in Vercel.
   if (key) process.env.Elevenlabs_KEY = key;
+  if (named) process.env.ELEVENLABS_VOICE_NAME = named;
   return import("@/lib/tts-cache");
 }
 
@@ -105,7 +109,35 @@ describe("choosing the voice by its name", () => {
   });
 });
 
-describe("speaking with the ElevenLabs voice", () => {
+describe("with only the key set, as it is on the live site", () => {
+  it("speaks as Brady J by his id, and never asks to list voices", async () => {
+    const { getOrGenerateTtsAudio } = await freshCache("test-key", null);
+    // A key allowed text to speech and nothing else: listing voices is refused.
+    calls = [];
+    global.fetch = jest.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      calls.push({ url, init });
+      return url.includes("/v1/text-to-speech/")
+        ? new Response(AUDIO, { status: 200 })
+        : new Response(JSON.stringify({ detail: { status: "missing_permissions" } }), { status: 401 });
+    }) as unknown as typeof fetch;
+
+    const out = await getOrGenerateTtsAudio("So x equals 6. Easy W.", "onyx", 1);
+    expect(out.spokenBy).toBe("elevenlabs:eVbXsk380msCd98VvvmQ");
+    expect(lookUps()).toHaveLength(0);
+    expect(speechCalls()[0].url).toBe("https://api.elevenlabs.io/v1/text-to-speech/eVbXsk380msCd98VvvmQ?output_format=mp3_44100_128");
+    expect(openAiSpeech).not.toHaveBeenCalled();
+  });
+
+  it("lets ELEVENLABS_VOICE_ID choose another voice", async () => {
+    const { getOrGenerateTtsAudio } = await freshCache("test-key", null);
+    process.env.ELEVENLABS_VOICE_ID = "another-id";
+    elevenLabsAnswers({});
+    expect((await getOrGenerateTtsAudio("Another voice.", "onyx", 1)).spokenBy).toBe("elevenlabs:another-id");
+  });
+});
+
+describe("speaking with a voice found by its name", () => {
   it("uses the voice from the account, with the key under the name it was saved as", async () => {
     const { getOrGenerateTtsAudio } = await freshCache("test-key");
     elevenLabsAnswers({ account: [BRADY] });

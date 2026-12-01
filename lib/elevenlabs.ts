@@ -10,9 +10,17 @@
 
 const API = "https://api.elevenlabs.io";
 
-/** The voice asked for, as it is named in the ElevenLabs voice library. */
-export const ELEVENLABS_VOICE_NAME =
-  process.env.ELEVENLABS_VOICE_NAME?.trim() || "Brady J - Engaging E-Learning Tutor";
+/** The tutor's voice: "Brady J - Engaging E-Learning Tutor". An id is not a secret. */
+export const BRADY_J_VOICE_ID = "eVbXsk380msCd98VvvmQ";
+const BRADY_J_VOICE_NAME = "Brady J - Engaging E-Learning Tutor";
+
+/**
+ * Set ELEVENLABS_VOICE_NAME to use another voice and have it found by name.
+ * That needs a key allowed to list voices; the key in use at first was not,
+ * which is why Brady's id is written down above instead of looked up.
+ */
+const NAMED_IN_SETTINGS = process.env.ELEVENLABS_VOICE_NAME?.trim() || "";
+export const ELEVENLABS_VOICE_NAME = NAMED_IN_SETTINGS || BRADY_J_VOICE_NAME;
 
 /**
  * The model the clips are made with. Multilingual v2 is ElevenLabs's own
@@ -93,17 +101,18 @@ const LOOK_UP_AGAIN_AFTER_MS = 5 * 60_000;
  * The id of the voice to use, or null when there is no key or the voice cannot
  * be found.
  *
- * ELEVENLABS_VOICE_ID, when set, is used as it is. Otherwise the voice is
- * found by name: first among the account's own voices (a library voice the
- * owner has added is there), then in the public library. It is looked up once
- * for each running copy of the server, not for each sentence.
+ * ELEVENLABS_VOICE_ID, when set, is used as it is. With no settings at all it
+ * is Brady J, by the id above, and nothing is looked up. Only when another
+ * voice is named in ELEVENLABS_VOICE_NAME is it found by name: first among the
+ * account's own voices (a library voice the owner has added is there), then in
+ * the public library, once for each running copy of the server.
  */
 export async function elevenLabsVoice(): Promise<{ id: string; name: string; from: string } | null> {
   const key = elevenLabsKey();
   if (!key) return null;
   if (resolved) return resolved;
 
-  const fixed = process.env.ELEVENLABS_VOICE_ID?.trim();
+  const fixed = process.env.ELEVENLABS_VOICE_ID?.trim() || (NAMED_IN_SETTINGS ? "" : BRADY_J_VOICE_ID);
   if (fixed) {
     resolved = { id: fixed, name: ELEVENLABS_VOICE_NAME, from: "setting" };
     return resolved;
