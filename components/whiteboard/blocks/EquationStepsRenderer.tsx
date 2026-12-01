@@ -21,9 +21,15 @@ const WRITE_DELAY = 0.65; // gap between each "written" step
 interface Props {
   block: EquationStepBlock;
   baseDelay: number;
+  /**
+   * Show only this many lines, for a worked example a pupil is stepping
+   * through. The last line is still the only one drawn as the answer, so a
+   * line shown part-way is never dressed up as the final one.
+   */
+  showFirst?: number;
 }
 
-export default function EquationStepsRenderer({ block, baseDelay }: Props) {
+export default function EquationStepsRenderer({ block, baseDelay, showFirst }: Props) {
   const steps = Array.isArray(block.steps) ? block.steps : [];
 
   if (steps.length === 0) {
@@ -33,6 +39,7 @@ export default function EquationStepsRenderer({ block, baseDelay }: Props) {
   return (
     <div className="wb-equations flex flex-col gap-1 w-full">
       {steps.map((step, i) => {
+        if (showFirst !== undefined && i >= showFirst) return null;
         const stepDelay = baseDelay + i * WRITE_DELAY;
         const isFinal = i === steps.length - 1;
         const isFirst = i === 0;

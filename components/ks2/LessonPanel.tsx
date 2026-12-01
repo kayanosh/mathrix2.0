@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { Loader2, RotateCcw, Lightbulb, CheckCircle2, Eye, Printer, MonitorPlay } from "lucide-react";
 import InlineMath from "@/components/InlineMath";
 import BlockRenderer from "@/components/whiteboard/BlockRenderer";
 import WhiteboardTutor from "@/components/WhiteboardTutor";
 import StepController from "@/components/ks2/StepController";
+import { linesToShow } from "@/lib/worked-example-reveal";
 import {
   classifyLessonFailure,
   type LessonFailure,
@@ -152,6 +153,11 @@ export default function LessonPanel(props: Props) {
   // regardless (lib/ks2-staff-content.ts), so this hides a control that would
   // reveal nothing rather than being the thing that protects the answers.
   const [isStaff, setIsStaff] = useState(false);
+  // How far through the worked example's steps the pupil has pressed.
+  const [workedProgress, setWorkedProgress] = useState<{ shown: number; total: number; all: boolean } | null>(null);
+  const onWorkedProgress = useCallback((shown: number, total: number, all: boolean) => {
+    setWorkedProgress((was) => (was && was.shown === shown && was.total === total && was.all === all ? was : { shown, total, all }));
+  }, []);
   const [qualityWarnings, setQualityWarnings] = useState<string[]>([]);
 
   const { Icon, accent } = getTopicVisual(topicId, topicName, subjectId);
@@ -588,7 +594,21 @@ export default function LessonPanel(props: Props) {
                 <p className="text-sm text-gray-600">{<InlineMath text={workedWhiteboard.intro} />}</p>
               )}
               {(workedWhiteboard.blocks || []).map((block, bi) => (
-                <BlockRenderer key={bi} block={block} index={bi} baseDelay={0.1 + bi * 0.2} />
+                <BlockRenderer
+                  key={bi}
+                  block={block}
+                  index={bi}
+                  baseDelay={0.1 + bi * 0.2}
+                  // Written working grows as the pupil presses "Next step", so
+                  // the answer is not on show before they reach it.
+                  showFirst={
+                    // Only when there are steps to press through; a lesson
+                    // without them shows its working whole, as before.
+                    block.type === "equation_steps" && workedProgress && asTeachingSteps(displayExample.teachingSteps).length > 0
+                      ? linesToShow(block.steps?.length ?? 0, workedProgress.shown, workedProgress.total, workedProgress.all)
+                      : undefined
+                  }
+                />
               ))}
             </div>
           )}
@@ -597,6 +617,7 @@ export default function LessonPanel(props: Props) {
             <StepController
               steps={asTeachingSteps(displayExample.teachingSteps)}
               answer={displayExample.answer}
+              onProgress={onWorkedProgress}
             />
           ) : (
             <>

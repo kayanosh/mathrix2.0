@@ -281,7 +281,8 @@ export const KS2_SKILL_VISUALS: Record<
   statistics: {
     family: "statistics",
     requiredAnyOf: ["chart", "table"],
-    guidance: "Show the graph or chart together with the values being read.",
+    guidance:
+      'Show the graph or chart together with the values being read. For a line graph use {"type":"chart","chartType":"line","title":"...","labels":["Monday","Tuesday",...],"series":[{"name":"...","data":[10,15,...]}],"xAxisLabel":"...","yAxisLabel":"...","yAxisScale":{"min":0,"max":30,"step":5},"highlightPoints":[{"label":"Wednesday","value":20}]} with plain numbers in "data". For a bar chart use "chartType":"bar" with "bars":[{"label","value"}]; for a pie chart "chartType":"pie" with "slices":[{"label","value"}]. A question about a graph must always have that graph drawn.',
   },
   coordinates: {
     family: "coordinates",

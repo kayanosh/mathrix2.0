@@ -312,7 +312,9 @@ export default function KS2TopicPage({ params }: { params: Promise<{ topicId: st
             const stageDone = isQuiz ? isMastered : false;
             return (
               <div key={stage.id} className="relative flex gap-4">
-                <div className="flex-1 mb-4">
+                {/* min-w-0: a wide table inside a lesson scrolls in its own box
+                    instead of pushing the whole page wider than a phone. */}
+                <div className="flex-1 min-w-0 mb-4">
                   <motion.button
                     type="button"
                     {...springPop}

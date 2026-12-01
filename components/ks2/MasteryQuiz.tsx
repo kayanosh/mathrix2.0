@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { X, Loader2, Check, RotateCcw, Star, Eye } from "lucide-react";
 import InlineMath from "@/components/InlineMath";
 import { recordCorrect, recordIncorrect, markTopicMastered, type SkillMeta } from "@/lib/skills";
+import { canBeMarked, quizAnswerCorrect } from "@/lib/ks2-quiz-marking";
 import { ks2SkillKey } from "@/lib/ks2";
 import { MASTERY_QUIZ_SIZE, MASTERY_PASS_MARK, tierMeta, type KS2Target, type KS2Tier } from "@/lib/ks2-pathway";
 import { fetchKS2Questions } from "@/lib/ks2-quiz-client";
@@ -14,6 +15,7 @@ import StarBurst from "@/components/ks2/StarBurst";
 interface QuizQuestion {
   question: string;
   answer: string;
+  accept?: string[];
 }
 
 interface Props {
@@ -26,27 +28,6 @@ interface Props {
   tier: KS2Tier;
   onClose: () => void;
   onPassed: () => void;
-}
-
-function normalizedAnswer(value: string): string {
-  return value
-    .toLowerCase()
-    .replace(/,/g, "")
-    .replace(/[£$%]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function answersMatch(response: string, expected: string): boolean {
-  const actual = normalizedAnswer(response);
-  const target = normalizedAnswer(expected);
-  if (!actual) return false;
-  if (actual === target) return true;
-  if (/^-?\d+(?:\.\d+)?(?:\/\d+)?$/.test(actual)) {
-    const candidates = target.match(/-?\d+(?:\.\d+)?(?:\/\d+)?/g) || [];
-    return candidates.some((candidate) => candidate === actual);
-  }
-  return false;
 }
 
 export default function MasteryQuiz({
@@ -80,6 +61,8 @@ export default function MasteryQuiz({
             target,
             tier,
             count: MASTERY_QUIZ_SIZE,
+            // A maths answer is typed and marked here, so each needs one short answer.
+            ...(subjectId === "maths" || /math/i.test(subjectName) ? { marked: true } : {}),
         });
         if (active) {
           setQuestions(nextQuestions);
@@ -136,9 +119,11 @@ export default function MasteryQuiz({
   const passed = correct >= MASTERY_PASS_MARK;
   const current = questions[idx];
   const isMaths = subjectId === "maths" || /math/i.test(subjectName);
-  const answerCorrect = current
-    ? answersMatch(response, current.answer || "")
-    : false;
+  // A maths answer is marked by the page when it is one a computer can judge.
+  // An explanation or a sentence is shown to the pupil to check against, the
+  // way the other subjects are. See lib/ks2-quiz-marking.ts.
+  const judged = !!current && isMaths && canBeMarked(current);
+  const answerCorrect = current && judged ? quizAnswerCorrect(response, current) : false;
 
   return (
     <motion.div
@@ -272,7 +257,7 @@ export default function MasteryQuiz({
                       <InlineMath text={current.answer || "Check with your teacher."} />
                     </p>
                   </div>
-                  {isMaths ? (
+                  {judged ? (
                     <>
                       <p className={`text-center text-sm font-semibold mb-3 ${answerCorrect ? "text-emerald-700" : "text-rose-700"}`}>
                         {answerCorrect ? "Correct — well done!" : "Not yet. Compare your answer with the worked answer."}
@@ -285,7 +270,9 @@ export default function MasteryQuiz({
                       </button>
                     </>
                   ) : (
-                  <><p className="text-center text-sm text-gray-500 mb-3">Use the model answer to check your work.</p>
+                  <><p className="text-center text-sm text-gray-500 mb-3">
+                    {isMaths ? "Check your answer against this one. Did you get it?" : "Use the model answer to check your work."}
+                  </p>
                   <div className="flex items-center gap-3">
                     <button
                       onClick={() => mark(false)}

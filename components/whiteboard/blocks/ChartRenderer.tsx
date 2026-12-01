@@ -1,9 +1,11 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import type { ChartBlock } from "@/types/whiteboard";
 import InlineMath from "@/components/InlineMath";
 import { inlineMathToPlainText } from "@/lib/inline-math";
+import { lineChartData } from "@/lib/line-chart";
 
 interface Props {
   block: ChartBlock;
@@ -24,13 +26,154 @@ export default function ChartRenderer({ block, baseDelay }: Props) {
       return <BoxPlotRenderer block={block} baseDelay={baseDelay} />;
     case "cumulative_frequency":
       return <CumulativeFreqRenderer block={block} baseDelay={baseDelay} />;
+    case "line":
+      return <LineChartRenderer block={block} baseDelay={baseDelay} />;
     default:
-      return (
-        <div className="text-gray-500 text-xs italic p-3">
-          Unsupported chart type
-        </div>
-      );
+      // Nothing is better than a message a pupil cannot act on.
+      return null;
   }
+}
+
+/* ── Line Graph ───────────────────────────────────────── */
+function LineChartRenderer({ block, baseDelay }: { block: ChartBlock; baseDelay: number }) {
+  const chart = lineChartData(block as unknown as Record<string, unknown>);
+
+  // Drawn at the width it has, down to 280: on a phone the graph sits in a
+  // narrow column, and a wide drawing shrunk to fit had numbers too small to
+  // read. The observer reports the width as soon as it is attached.
+  const [width, setWidth] = useState(440);
+  const frame = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = frame.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(([entry]) => {
+      setWidth(Math.round(Math.min(440, Math.max(280, entry.contentRect.width))));
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  if (!chart) return null;
+
+  const narrow = width < 380;
+  const height = 300;
+  const side = { right: narrow ? 14 : 22, left: narrow ? 48 : 58 };
+  const innerW = width - side.left - side.right;
+  // Labels that would run into each other along the axis are slanted, and
+  // given the room below that a slanted label needs.
+  const widest = Math.max(...chart.points.map((p) => p.label.length));
+  const slant = widest * 7.5 > innerW / chart.points.length - 6;
+  const padding = { top: 18, ...side, bottom: slant ? 46 + Math.min(44, widest * 4.6) : 58 };
+  const innerH = height - padding.top - padding.bottom;
+  const floor = height - padding.bottom;
+  // Points sit on the grid lines of their label, with the first a little in from the axis.
+  const xPos = (i: number) => padding.left + ((i + 0.5) / chart.points.length) * innerW;
+  const yPos = (v: number) => padding.top + ((chart.yMax - v) / (chart.yMax - chart.yMin)) * innerH;
+  const pathD = chart.points.map((p, i) => `${i === 0 ? "M" : "L"} ${xPos(i)},${yPos(p.value)}`).join(" ");
+
+  return (
+    <div ref={frame} className="rounded-xl px-1 py-3 sm:p-4" style={{ background: "rgba(99,102,241,0.04)", border: "1px solid rgba(99,102,241,0.18)" }}>
+      {block.title && (
+        <p className="mb-1 text-center text-base font-semibold text-slate-600">
+          <InlineMath text={block.title} />
+        </p>
+      )}
+      <svg viewBox={`0 0 ${width} ${height}`} className="mx-auto w-full max-w-lg" role="img" aria-label={`Line graph${block.title ? `: ${inlineMathToPlainText(block.title)}` : ""}`}>
+        {/* The scale: a line and a number for each step, which is what a pupil reads across to. */}
+        {chart.ticks.map((tick) => (
+          <g key={tick}>
+            <line x1={padding.left} y1={yPos(tick)} x2={width - padding.right} y2={yPos(tick)} stroke="#cbd5e1" strokeWidth={tick === chart.yMin ? 0 : 1} />
+            <line x1={padding.left - 5} y1={yPos(tick)} x2={padding.left} y2={yPos(tick)} stroke="#475569" strokeWidth="1.5" />
+            <text x={padding.left - 9} y={yPos(tick) + 4.5} textAnchor="end" fill="#334155" fontSize="13" fontWeight="600">
+              {tick}
+            </text>
+          </g>
+        ))}
+        {chart.points.map((p, i) => (
+          <g key={i}>
+            <line x1={xPos(i)} y1={padding.top} x2={xPos(i)} y2={floor} stroke="#e2e8f0" strokeWidth="1" />
+            <line x1={xPos(i)} y1={floor} x2={xPos(i)} y2={floor + 5} stroke="#475569" strokeWidth="1.5" />
+            <text
+              x={xPos(i)}
+              y={floor + 19}
+              textAnchor={slant ? "end" : "middle"}
+              transform={slant ? `rotate(-38, ${xPos(i) + 4}, ${floor + 12})` : undefined}
+              fill="#334155"
+              fontSize="12.5"
+              fontWeight="600"
+            >
+              {p.label}
+            </text>
+          </g>
+        ))}
+        <line x1={padding.left} y1={padding.top} x2={padding.left} y2={floor} stroke="#475569" strokeWidth="2" />
+        <line x1={padding.left} y1={floor} x2={width - padding.right} y2={floor} stroke="#475569" strokeWidth="2" />
+
+        {/* How to read the highlighted point: up from its label, then across to the scale. */}
+        {chart.highlighted.map((i) => (
+          <motion.path
+            key={`guide-${i}`}
+            d={`M ${xPos(i)},${floor} L ${xPos(i)},${yPos(chart.points[i].value)} L ${padding.left},${yPos(chart.points[i].value)}`}
+            fill="none"
+            stroke="#f59e0b"
+            strokeWidth="2.5"
+            strokeDasharray="6 5"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={{ delay: baseDelay + 1.3, duration: 0.8 }}
+          />
+        ))}
+
+        <motion.path
+          d={pathD}
+          fill="none"
+          stroke="#4f46e5"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ delay: baseDelay + 0.3, duration: 1 }}
+        />
+        {chart.points.map((p, i) => {
+          const on = chart.highlighted.includes(i);
+          return (
+            <motion.circle
+              key={i}
+              data-teacher-target="primary"
+              data-teacher-label={`${p.label} ${p.value}`}
+              data-teacher-sequence={i}
+              cx={xPos(i)}
+              cy={yPos(p.value)}
+              r={on ? 7 : 5}
+              fill={on ? "#f59e0b" : "#4f46e5"}
+              stroke="#ffffff"
+              strokeWidth="2"
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ delay: baseDelay + 0.5 + i * 0.08, type: "spring" }}
+            />
+          );
+        })}
+
+        {chart.xLabel && (
+          <text x={padding.left + innerW / 2} y={height - 6} textAnchor="middle" fill="#475569" fontSize="13" fontWeight="700">
+            {chart.xLabel}
+          </text>
+        )}
+        {chart.yLabel && (
+          <text x={15} y={padding.top + innerH / 2} textAnchor="middle" fill="#475569" fontSize="13" fontWeight="700" transform={`rotate(-90, 15, ${padding.top + innerH / 2})`}>
+            {chart.yLabel}
+          </text>
+        )}
+      </svg>
+      {block.caption && (
+        <p className="mt-1 text-center text-sm text-slate-600">
+          <InlineMath text={block.caption} />
+        </p>
+      )}
+    </div>
+  );
 }
 
 /* ── Bar Chart ────────────────────────────────────────── */

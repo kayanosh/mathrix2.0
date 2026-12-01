@@ -17,6 +17,8 @@ interface Props {
   answer?: string;
   /** Accent for controls */
   accentClass?: string;
+  /** Told how far the pupil has got, so the working above can keep in step. */
+  onProgress?: (stepsShown: number, totalSteps: number, showAll: boolean) => void;
 }
 
 /**
@@ -27,6 +29,7 @@ export default function StepController({
   steps,
   answer,
   accentClass = "text-indigo-600",
+  onProgress,
 }: Props) {
   const reasoning = useMemo(
     () => steps.filter((s) => s.title !== "Answer"),
@@ -46,6 +49,10 @@ export default function StepController({
       active = false;
     };
   }, [steps]);
+
+  useEffect(() => {
+    onProgress?.(index + 1, reasoning.length, showAll);
+  }, [index, reasoning.length, showAll, onProgress]);
 
   if (reasoning.length === 0) return null;
 

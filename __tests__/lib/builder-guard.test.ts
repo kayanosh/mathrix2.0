@@ -41,12 +41,19 @@ describe("builder guard — a half-read question gets no builder", () => {
     ["Find the highest common factor of 24 and 36", "the factors of 24"],
     ["What is 15 + 27 then - 9?", "45"],
     ["Solve -x^2 + 5x - 6 = 0", "the roots of x² + 5x − 6"],
-    ["Write 0.75 as a percentage", "a place-value chart of 75"],
     ["Write 2 3/4 as a decimal", "11/4"],
     ["A quadrilateral has angles 90°, 80° and 110°. Find the missing angle.", "−100°"],
   ])("%s  (used to show %s)", (question) => {
     expect(shown(question)).toBeNull();
     expect(warn).toHaveBeenCalled();
+  });
+
+  it("no longer offers a place-value chart for any question with 'write' and a number", () => {
+    // These used to reach the guard, which turned them away. The place-value
+    // builder now only answers a question that asks for a place-value chart.
+    expect(shown("Write 0.75 as a percentage")).toBeNull();
+    expect(shown("A line graph shows the pages Maya read each day. She read 20 pages on Wednesday.")).toBeNull();
+    expect(warn).not.toHaveBeenCalled();
   });
 
   it("still uses a builder that read the question properly", () => {

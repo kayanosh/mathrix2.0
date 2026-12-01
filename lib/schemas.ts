@@ -372,10 +372,18 @@ export const ClassIntervalSchema = z.object({
 
 export const ChartBlockSchema = z.object({
   type: z.literal("chart"),
-  chartType: z.enum(["bar", "histogram", "box_plot", "cumulative_frequency", "pie"]),
+  chartType: z.enum(["bar", "histogram", "box_plot", "cumulative_frequency", "pie", "line"]),
   title: z.string().optional(),
   xLabel: z.string().optional(),
   yLabel: z.string().optional(),
+  // A line graph: see lib/line-chart.ts for the shapes that are read.
+  labels: z.array(z.string()).optional(),
+  series: z.array(z.object({ name: z.string().optional(), data: z.array(z.union([z.number(), z.string()])) })).optional(),
+  xAxisLabel: z.string().optional(),
+  yAxisLabel: z.string().optional(),
+  yAxisScale: z.record(z.string(), z.union([z.number(), z.string()])).optional(),
+  highlightPoints: z.array(z.object({ label: z.string().optional(), value: z.union([z.number(), z.string()]).optional() })).optional(),
+  caption: z.string().optional(),
   bars: z.array(BarDataSchema).optional(),
   classIntervals: z.array(ClassIntervalSchema).optional(),
   boxPlot: BoxPlotDataSchema.optional(),

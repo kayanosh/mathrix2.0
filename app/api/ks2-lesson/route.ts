@@ -31,6 +31,7 @@ import {
   repairWordProblemVisuals,
 } from "@/lib/ks2-skill-visuals";
 import { applyMethodBuilderToWorkedExample } from "@/lib/methods/apply-builder";
+import { hasMisplacedPlaceValueChart } from "@/lib/methods/place-value-chart";
 import {
   parseRomanNumeralQuestion,
   parseRomanToNumberQuestion,
@@ -969,6 +970,14 @@ ${englishExplainExtra(subject, topic, subtopics)}${detectPromptInjection(questio
       // "unreviewed", not silently re-served as the same rejected content).
       if (cached?.reviewStatus === "rejected") {
         console.warn("[ks2-lesson] cached lesson was rejected on review, regenerating:", key);
+        cached = null;
+      }
+      // A saved lesson whose worked example was replaced by a place-value
+      // chart it has no use for (a line-graph question taught as "write each
+      // digit of 20 in its column") is written again, and the new one saved
+      // over it.
+      if (cached && hasMisplacedPlaceValueChart(cached.workedExample, `${topic} ${requestedSkill}`)) {
+        console.warn("[ks2-lesson] cached lesson has a misplaced place-value chart, regenerating:", key);
         cached = null;
       }
       if (cached) {

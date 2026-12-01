@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { englishQuizExtra } from "@/lib/ks2-english";
 import { allowRequest, requestClientKey } from "@/lib/rate-limit";
 import { withOpenAIModelFallback } from "@/lib/openai-retry";
+import { MARKED_QUIZ_RULES } from "@/lib/ks2-quiz-marking";
 
 const QUIZ_MODEL = process.env.OPENAI_KS2_QUIZ_MODEL || "gpt-5.6-luna";
 const QUIZ_FALLBACK_MODEL =
@@ -11,12 +12,17 @@ const QUIZ_FALLBACK_MODEL =
 interface QuizQuestion {
   question: string;
   answer: string;
+  /** Other ways of writing the right answer. Only asked for in a marked quiz. */
+  accept?: string[];
 }
 
 /**
  * POST /api/ks2-quiz
- * Body: { subject, topic, subtopics?, target, tier, count? }
- * Returns: { questions: { question, answer }[] }
+ * Body: { subject, topic, subtopics?, target, tier, count?, marked? }
+ * Returns: { questions: { question, answer, accept? }[] }
+ *
+ * \`marked\` is sent by the mastery quiz for maths, where the pupil types an
+ * answer and the page marks it: every question then has one short answer.
  *
  * Used by the KS2 mastery quiz. Questions come back with a model answer / mark
  * scheme so the pupil can self-mark (works for all subjects, including English
@@ -36,6 +42,7 @@ export async function POST(req: NextRequest) {
     const target: string = body.target || "curriculum";
     const tier: string = body.tier || "secure";
     const count: number = Math.min(Math.max(Number(body.count) || 4, 1), 8);
+    const marked = body.marked === true;
 
     const targetPhrase =
       target === "eleven_plus"
@@ -59,8 +66,13 @@ export async function POST(req: NextRequest) {
 Subject: ${subject}. Topic: "${topic}". ${subtopicLine}
 Difficulty: ${tierPhrase}.
 Write exactly ${count} questions appropriate for a 9-11 year old, in clear, child-friendly language.
-For each question provide a concise correct answer or mark scheme (for writing tasks, give 2-3 key success criteria).
-Return ONLY valid JSON: {"questions":[{"question":"...","answer":"..."}]}. No markdown, no extra text.
+${
+  marked
+    ? `${MARKED_QUIZ_RULES}
+Return ONLY valid JSON: {"questions":[{"question":"...","answer":"...","accept":["..."]}]}. No markdown, no extra text.`
+    : `For each question provide a concise correct answer or mark scheme (for writing tasks, give 2-3 key success criteria).
+Return ONLY valid JSON: {"questions":[{"question":"...","answer":"..."}]}. No markdown, no extra text.`
+}
 ${englishQuizExtra(subject, topic, subtopics)}`;
 
     const completion = await withOpenAIModelFallback(
@@ -88,7 +100,12 @@ ${englishQuizExtra(subject, topic, subtopics)}`;
           .filter((q: unknown): q is QuizQuestion =>
             !!q && typeof (q as QuizQuestion).question === "string"
           )
-          .map((q: QuizQuestion) => ({ question: q.question, answer: q.answer || "" }));
+          .map((q: QuizQuestion) => {
+            const accept = Array.isArray(q.accept)
+              ? q.accept.map((a) => String(a ?? "").trim().slice(0, 80)).filter(Boolean).slice(0, 6)
+              : [];
+            return { question: q.question, answer: String(q.answer ?? ""), ...(accept.length ? { accept } : {}) };
+          });
       }
     } catch {
       /* fall through to empty */

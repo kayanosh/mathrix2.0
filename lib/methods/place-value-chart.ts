@@ -47,8 +47,12 @@ export function parsePlaceValueChart(
     };
   }
 
+  // The words "place value chart" (or grid, table, counters) have to be there.
+  // This used to fire on any "write", "show" or "represent" followed anywhere
+  // by a number, so "A line graph shows … 20 pages" was taught as "write each
+  // digit of 20 in its column", and "Write 0.37 as a fraction" as a chart of 37.
   const chart = normalized.match(
-    /(?:place[- ]value\s+chart|place[- ]value\s+grid|write|show|represent).*?([\d,]{2,})|([\d,]{2,}).*?(?:place[- ]value\s+chart|place[- ]value\s+grid)/i,
+    /(?:place[- ]value\s+(?:chart|grid|table|counters?)).*?([\d,]{2,})|([\d,]{2,}).*?(?:place[- ]value\s+(?:chart|grid|table|counters?))/i,
   );
   if (chart) {
     const raw = chart[1] || chart[2];
@@ -174,4 +178,24 @@ export function buildPlaceValueChart(
         ? `What is the value of the ${digit} in ${formatInt(value)}?`
         : `Let's show ${formatInt(value)} in a place-value chart.`,
   };
+}
+
+/**
+ * A worked example that was given a place-value chart it has no use for.
+ *
+ * Lessons saved before the parser above was tightened still carry one: a chart
+ * captioned "Place-value chart for 20" in a lesson on reading line graphs.
+ * `about` is the topic and skill the lesson is for. A lesson that is about
+ * place value, or whose question asks for the chart, keeps it.
+ */
+export function hasMisplacedPlaceValueChart(
+  example: { question?: string; whiteboard?: { blocks?: Array<{ type?: string; caption?: string }> } } | null | undefined,
+  about: string,
+): boolean {
+  const blocks = example?.whiteboard?.blocks ?? [];
+  const hasChart = blocks.some((b) => b?.type === "table" && /^place[- ]value chart for \d/i.test(b.caption ?? ""));
+  if (!hasChart) return false;
+  const question = example?.question ?? "";
+  if (/place[- ]value|\bdigits?\b|numbers to [\d,]+|partition|powers of 10|roman numeral/i.test(`${about} ${question}`)) return false;
+  return parsePlaceValueChart(question) === null;
 }

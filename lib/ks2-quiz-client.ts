@@ -1,6 +1,8 @@
 export interface KS2QuizQuestion {
   question: string;
   answer: string;
+  /** Other ways of writing the right answer, in a marked quiz. */
+  accept?: string[];
 }
 
 interface QuizRequest {
@@ -10,6 +12,8 @@ interface QuizRequest {
   target: string;
   tier: string;
   count: number;
+  /** The answers will be typed and marked by the page: ask for one short answer each. */
+  marked?: boolean;
 }
 
 const inFlight = new Map<string, Promise<KS2QuizQuestion[]>>();

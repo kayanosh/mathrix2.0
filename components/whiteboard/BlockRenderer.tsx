@@ -29,12 +29,14 @@ interface Props {
   block: VisualBlock;
   index: number;
   baseDelay: number;
+  /** For written working: show only the first lines. See EquationStepsRenderer. */
+  showFirst?: number;
 }
 
-export default function BlockRenderer({ block, baseDelay }: Props) {
+export default function BlockRenderer({ block, baseDelay, showFirst }: Props) {
   switch (block.type) {
     case "equation_steps":
-      return <EquationStepsRenderer block={block} baseDelay={baseDelay} />;
+      return <EquationStepsRenderer block={block} baseDelay={baseDelay} showFirst={showFirst} />;
     case "coordinate_graph":
       return <CoordinateGraphRenderer block={block} baseDelay={baseDelay} />;
     case "labeled_shape":

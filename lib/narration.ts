@@ -444,7 +444,9 @@ function cuesForChart(cues: NarrationCue[], block: ChartBlock, bi: number) {
   const named =
     kind === "cumulative frequency"
       ? "cumulative frequency graph"
-      : /chart|graph|histogram|plot|diagram|polygon/i.test(kind)
+      : kind === "line"
+        ? "line graph"
+        : /chart|graph|histogram|plot|diagram|polygon/i.test(kind)
         ? kind
         : `${kind} chart`;
   cues.push({

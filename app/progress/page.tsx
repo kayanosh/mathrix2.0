@@ -174,10 +174,20 @@ export default function ProgressPage() {
           </div>
         ) : !signedIn ? (
           <div className="rounded-2xl border border-gray-200 p-8 text-center">
-            <p className="text-gray-600 mb-4">Sign in to view your progress.</p>
-            <Link href="/" className="text-indigo-600 hover:text-indigo-800 font-medium">
-              Go to home
-            </Link>
+            <p className="text-gray-600 mb-5">Sign in to see your progress.</p>
+            {/* A primary pupil has a class code, not an email: the home page's
+                sign-in was a dead end for them. */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <Link
+                href="/ks2/login"
+                className="rounded-xl bg-indigo-600 px-5 py-3 text-base font-semibold text-white hover:bg-indigo-700"
+              >
+                Sign in with my class code
+              </Link>
+              <Link href="/" className="rounded-xl px-5 py-3 text-base font-medium text-indigo-600 hover:text-indigo-800">
+                Sign in with email
+              </Link>
+            </div>
           </div>
         ) : groups.length === 0 ? (
           <div className="rounded-2xl border border-gray-200 p-8 text-center">

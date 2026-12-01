@@ -462,10 +462,19 @@ export interface PieSlice {
 
 export interface ChartBlock {
   type: "chart";
-  chartType: "bar" | "histogram" | "box_plot" | "cumulative_frequency" | "pie";
+  chartType: "bar" | "histogram" | "box_plot" | "cumulative_frequency" | "pie" | "line";
   title?: string;
   xLabel?: string;
   yLabel?: string;
+  /** For a line graph: what goes along the bottom, and the values joined by the line. See lib/line-chart.ts. */
+  labels?: string[];
+  series?: Array<{ name?: string; data: Array<number | string> }>;
+  xAxisLabel?: string;
+  yAxisLabel?: string;
+  yAxisScale?: { min?: number | string; max?: number | string; step?: number | string; interval?: number | string };
+  /** For a line graph: the point or points being read. */
+  highlightPoints?: Array<{ label?: string; value?: number | string }>;
+  caption?: string;
   /** For bar chart / histogram */
   bars?: BarData[];
   /** For histogram: class intervals */
