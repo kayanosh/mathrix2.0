@@ -2,8 +2,8 @@
  * The tutor's voice was generated 10% faster than natural speed on purpose,
  * and a separate clip was made for each speed setting. Pupils heard numbers
  * said too fast. These pin what replaced it: one clip per sentence at the
- * voice's natural speed, slowed a little by the player, made by the clearer
- * model, with a fallback so a setting can never silence the tutor.
+ * voice's natural speed, played at that speed, made by the clearer model, with
+ * a fallback so a setting can never silence the tutor.
  */
 import { NextRequest } from "next/server";
 import { hashTtsKey, LEGACY_TTS_MODEL } from "@/lib/tts-cache-key";
@@ -39,16 +39,17 @@ jest.mock("@/lib/openai", () => ({
 }));
 
 describe("the pace of the voice", () => {
-  it("plays under natural speed at the normal setting, where it used to play 10% over", () => {
-    expect(narrationPlaybackRate(1)).toBe(NARRATION_PACE);
-    expect(NARRATION_PACE).toBeLessThan(1);
-    expect(NARRATION_PACE).toBeGreaterThanOrEqual(0.85);
+  it("plays at the voice's natural speed at the normal setting", () => {
+    // It was generated 10% fast once, then slowed to 0.92 for the OpenAI
+    // voice. Brady J is recorded at a tutor's pace and is played as recorded.
+    expect(NARRATION_PACE).toBe(1);
+    expect(narrationPlaybackRate(1)).toBe(1);
   });
 
   it("scales with the speed button, including the slow setting", () => {
-    expect(narrationPlaybackRate(0.75)).toBeCloseTo(0.69, 2);
-    expect(narrationPlaybackRate(1.5)).toBeCloseTo(1.38, 2);
-    expect(narrationPlaybackRate(2)).toBeCloseTo(1.84, 2);
+    expect(narrationPlaybackRate(0.75)).toBeCloseTo(0.75, 2);
+    expect(narrationPlaybackRate(1.5)).toBeCloseTo(1.5, 2);
+    expect(narrationPlaybackRate(2)).toBeCloseTo(2, 2);
   });
 
   it("never returns a rate a browser would refuse", () => {

@@ -22,13 +22,15 @@ const pendingSegments = new Map<string, Promise<TranscriptSegment[]>>();
 
 /**
  * How fast the voice plays at the "1×" setting, as a fraction of its natural
- * speed. Clips used to be generated 10% FAST, which is why numbers ran
- * together; now one natural-speed clip is fetched per sentence and played a
- * little under natural speed, the pace of someone explaining rather than
- * reading out. The speed button multiplies this, so 1.5× and 2× reuse the same
- * clip instead of fetching new ones.
+ * speed. It is the voice's own speed: Brady J, the ElevenLabs voice, is
+ * recorded at a tutor's pace and sounded dragged when slowed.
+ *
+ * It was 0.92 for the OpenAI voice, which speaks quickly. That voice is now
+ * only the fallback, so it too plays at its natural speed. One clip is fetched
+ * per sentence; the speed button multiplies this, so 1.5× and 2× reuse the
+ * same clip instead of fetching new ones.
  */
-export const NARRATION_PACE = 0.92;
+export const NARRATION_PACE = 1;
 
 /** The playback rate for a speed setting (0.75, 1, 1.5, 2). */
 export function narrationPlaybackRate(rate: number): number {
