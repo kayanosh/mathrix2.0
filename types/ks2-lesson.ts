@@ -37,6 +37,10 @@ export interface KS2PracticeItem {
   question: string;
   answer: string;
   hint?: string;
+  /** Guided practice: hints from a nudge to the first step. See lib/ks2-guided.ts. */
+  hints?: string[];
+  /** Other right ways to write the answer. */
+  accept?: string[];
 }
 
 export interface KS2CommonMistake {

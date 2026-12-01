@@ -3,6 +3,7 @@
  */
 
 import { taxonomyPromptFragment, type KS2TaxonomyNode } from "@/lib/ks2-taxonomy";
+import { GUIDED_PRACTICE_RULES } from "./ks2-guided";
 import { visualRulePrompt } from "@/lib/ks2-visual-rules";
 import {
   detectSkillVisualFamily,
@@ -93,7 +94,7 @@ Include: learningObjective, priorKnowledge (or prerequisiteKnowledge), coreExpla
 workedExample with 3-6 meaningful micro-steps, commonMistake, guidedPractice, independentPractice, quickCheck, recap.
 Never write a generic recap. Never use a common mistake from another skill.
 ${visualSafety}
-${kind === "guided" ? "GUIDED practice: lean on hints and tryThis." : "LEARN: teach the idea first, then steps."}
+${kind === "guided" ? GUIDED_PRACTICE_RULES : "LEARN: teach the idea first, then steps."}
 `;
   }
 
@@ -135,7 +136,7 @@ UK PRIMARY RULES:
 - Never put the final answer as the first step.
 - Never use GCSE language.
 
-${kind === "guided" ? "This is GUIDED practice: lean on hints and tryThis." : "This is LEARN: teach the idea clearly first (I do), then steps."}
+${kind === "guided" ? GUIDED_PRACTICE_RULES : "This is LEARN: teach the idea clearly first (I do), then steps."}
 
 Allowed whiteboard types: fraction_bar, fraction_grid, fraction_wall, bar_model, hundred_square, area_model, cuboid_array, key_info, number_line, table, column_method, equation_steps, labeled_shape, chart, coordinate_graph.
 `;
@@ -178,7 +179,7 @@ Return JSON matching this canonical shape (aliases in parentheses also accepted)
     }
   },
   "commonMistake": { "mistake": "...", "correction": "..." },
-  "guidedPractice": [{ "question": "...", "hint": "...", "answer": "..." }],
+  "guidedPractice": [{ "question": "...", "hint": "...", "hints": ["a nudge", "the first step, with its numbers"], "answer": "...", "accept": ["another right way to write it"] }],
   "independentPractice": [{ "question": "...", "answer": "..." }],
   "quickCheck": { "question": "...", "answer": "..." },
   "recap": "2-3 sentences naming THIS skill and method",

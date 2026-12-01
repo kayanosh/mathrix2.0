@@ -392,6 +392,7 @@ export default function KS2TopicPage({ params }: { params: Promise<{ topicId: st
                               tier={tier}
                               kind={stage.id === "guided" ? "guided" : "lesson"}
                               accentHex={accent.hex}
+                              onGuidedDone={() => openStage("practise")}
                             />
                           )}
                         </div>

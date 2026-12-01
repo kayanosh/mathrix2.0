@@ -33,6 +33,9 @@ const PracticeItemSchema = z.object({
   question: z.string().min(1),
   answer: z.string().min(1),
   hint: z.string().optional(),
+  // Guided practice: a ladder of hints, and other right ways to write the answer.
+  hints: z.array(z.string()).optional(),
+  accept: z.array(z.string()).optional(),
 });
 
 /**

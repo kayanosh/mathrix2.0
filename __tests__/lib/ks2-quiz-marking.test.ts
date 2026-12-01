@@ -5,7 +5,7 @@
  * 6? Explain how you know." These are the real questions and answers the quiz
  * produced when it was checked, and what must now happen to each.
  */
-import { MARKED_QUIZ_RULES, answersIn, canBeMarked, quizAnswerCorrect } from "@/lib/ks2-quiz-marking";
+import { MARKED_QUIZ_RULES, answersIn, canBeMarked, missingNumber, quizAnswerCorrect } from "@/lib/ks2-quiz-marking";
 
 const q = (question: string, answer: string, accept?: string[]) => ({ question, answer, accept });
 
@@ -50,6 +50,64 @@ describe("answers a computer can judge are marked by value", () => {
     const simplest = q("Calculate: 2/3 + 1/4. Give your answer in its simplest form.", "11/12");
     expect(quizAnswerCorrect("11/12", simplest)).toBe(true);
     expect(quizAnswerCorrect("22/24", simplest)).toBe(false);
+  });
+});
+
+describe("a question with a box to fill", () => {
+  const box = q("Complete $\\frac{2}{7} = \\frac{\\square}{14}$.", "$\\frac{4}{14}$");
+
+  it("is right when the pupil types the number for the box, the fraction, or the whole line", () => {
+    expect(canBeMarked(box)).toBe(true);
+    for (const typed of ["4", "4/14", "2/7 = 4/14"]) expect(quizAnswerCorrect(typed, box)).toBe(true);
+  });
+
+  it("is wrong for a number that was already in the question, or the wrong one", () => {
+    for (const typed of ["14", "2", "7", "5", "5/14"]) expect(quizAnswerCorrect(typed, box)).toBe(false);
+  });
+
+  it("reads an answer saved as the whole line", () => {
+    const line = q("Complete 2/7 = □/14", "$\\frac{2}{7}=\\frac{4}{14}$");
+    expect(answersIn(line.answer)).toEqual(["4/14"]);
+    expect(canBeMarked(line)).toBe(true);
+    expect(quizAnswerCorrect("4", line)).toBe(true);
+    expect(quizAnswerCorrect("2", line)).toBe(false);
+  });
+
+  it("finds the number for the box, and says nothing when it is not clear", () => {
+    expect(missingNumber("Complete: 3/5 = □/20", "12/20")).toBe("12");
+    expect(missingNumber("7 × __ = 56", "8")).toBe("8");
+    expect(missingNumber("□ + □ = 10", "4 and 6")).toBeNull();
+    expect(missingNumber("What is 3/5 of 20?", "12")).toBeNull();
+  });
+
+  it("does not let the box rule loosen a question without one", () => {
+    expect(quizAnswerCorrect("4", q("Write 2/7 with a denominator of 14.", "4/14"))).toBe(false);
+  });
+});
+
+describe("ratios", () => {
+  const cats = q("There are $2$ cats and $5$ dogs. Write the ratio of cats to dogs.", "$2:5$");
+  const cubes = q("There are 6 red cubes and 4 blue cubes. Write the ratio of blue cubes to red cubes.", "$4:6$");
+
+  it("can be marked, and are right however the colon is spaced", () => {
+    expect(canBeMarked(cats)).toBe(true);
+    for (const typed of ["2:5", "2 : 5", " 2: 5 "]) expect(quizAnswerCorrect(typed, cats)).toBe(true);
+  });
+
+  it("are wrong the other way round, or as one number, or as a fraction", () => {
+    for (const typed of ["5:2", "2", "5", "2/5", "25"]) expect(quizAnswerCorrect(typed, cats)).toBe(false);
+  });
+
+  it("are right in an equivalent form, unless the simplest form was asked for", () => {
+    expect(quizAnswerCorrect("2:3", cubes)).toBe(true);
+    expect(quizAnswerCorrect("3:2", cubes)).toBe(false);
+    const simplest = q("Write the ratio 4:6 in its simplest form.", "2:3");
+    expect(quizAnswerCorrect("2:3", simplest)).toBe(true);
+    expect(quizAnswerCorrect("4:6", simplest)).toBe(false);
+  });
+
+  it("still leaves a labelled answer to the pupil", () => {
+    expect(canBeMarked(q("Round to both.", "Nearest 10,000: 360,000; nearest 100,000: 400,000"))).toBe(false);
   });
 });
 

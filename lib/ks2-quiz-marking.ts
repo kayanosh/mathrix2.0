@@ -21,14 +21,38 @@ export interface QuizAnswer {
   accept?: string[];
 }
 
-const plain = (text: string) => text.replace(/\$/g, "").replace(/\\(?:text|mathrm)\{([^{}]*)\}/g, "$1").replace(/\s+/g, " ").trim();
+/**
+ * An answer as a pupil could type it: no dollar signs, and LaTeX turned into
+ * the plain form. Saved lessons write a half as "$\\frac{1}{2}$" and two and
+ * three quarters as "$2\\frac{3}{4}$".
+ */
+export function plain(text: string): string {
+  return text
+    .replace(/\$/g, "")
+    .replace(/\\(?:text|mathrm|textbf)\{([^{}]*)\}/g, "$1")
+    .replace(/(\d)\s*\\[dt]?frac\{([^{}]+)\}\{([^{}]+)\}/g, "$1 $2/$3")
+    .replace(/\\[dt]?frac\{([^{}]+)\}\{([^{}]+)\}/g, "$1/$2")
+    .replace(/\\times/g, "×")
+    .replace(/\\div/g, "÷")
+    .replace(/\\%/g, "%")
+    .replace(/\\(?:,|;|!| )/g, " ")
+    .replace(/\^\{?\\circ\}?/g, "°")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
 /**
  * The right answers in an answer line. "4/10, or 2/5" is two of them; so is
  * "2 6/100, or 2 3/50 in its simplest form".
  */
 export function answersIn(answer: string): string[] {
-  return plain(answer)
+  let text = plain(answer);
+  // "2/7 = 4/14" for "Complete 2/7 = □/14": the answer is what follows the
+  // equals sign. Left alone when there are words, where "=" is part of a reason.
+  if (text.includes("=") && !/[a-z]{3,}/i.test(text)) text = text.slice(text.lastIndexOf("=") + 1).trim();
+  // "which/that": two words either of which is right. Not "3/4", and not "km/h".
+  if (/^[a-z]{2,}\/[a-z]{2,}$/i.test(text)) return text.split("/");
+  return text
     .split(/\s*,?\s+or\s+/i)
     .map((part) => part.replace(/\s+in (?:its )?(?:simplest|lowest) (?:form|terms)\.?$/i, "").replace(/[.]$/, "").trim())
     .filter(Boolean);
@@ -46,20 +70,63 @@ export function canBeMarked(question: QuizAnswer): boolean {
   const answers = [...answersIn(question.answer), ...(question.accept ?? [])];
   if (answers.length === 0) return false;
   return answers.every((answer) => {
-    if (/\bbecause\b|\baccept\b|\bexample|\bany\b|\bso\b|:|;|=/i.test(answer)) return false;
+    // A colon between digits is a ratio or a time ("2:5", "3:45"); a colon
+    // after a word is a label ("Nearest 10,000: 360,000").
+    if (/\bbecause\b|\baccept\b|\bexample|\bany\b|\bso\b|:(?!\s*\d)|[a-z]\s*:|;|=/i.test(answer)) return false;
     // "8, 16, 24, 32, 40" is five short parts, not one long answer.
     const parts = answer.split(/\s*,\s+|\s+and\s+/).filter(Boolean);
     return parts.every((part) => part.split(/\s+/).length <= 4);
   });
 }
 
+const BLANK = /□|\\square|\\Box|_{2,}|\[\s*\]|\(\s*\)|\?(?=\s*[=/×÷+\-)}])/;
+const numbersIn = (text: string) => plain(text).replace(/,(?=\d{3}\b)/g, "").match(/\d+(?:\.\d+)?/g) ?? [];
+
+/**
+ * For a question with a box to fill, the number that goes in the box.
+ *
+ * "Complete 2/7 = □/14" is answered "4/14" in a lesson, but a pupil fills the
+ * box and types "4". The number wanted is the one in the answer that is not
+ * already in the question. Null when the question has no box, or when it is
+ * not clear which number that is.
+ */
+export function missingNumber(question: string, answer: string): string | null {
+  if (!BLANK.test(question)) return null;
+  const given = new Set(numbersIn(question));
+  const fresh = [...new Set(numbersIn(answersIn(answer)[0] ?? ""))].filter((n) => !given.has(n));
+  return fresh.length === 1 ? fresh[0] : null;
+}
+
+const RATIO = /^\d+(?:\.\d+)?(?:\s*:\s*\d+(?:\.\d+)?)+$/;
+const ratioParts = (text: string) => text.split(":").map((part) => Number(part.trim()));
+
+/**
+ * Two ratios that say the same thing: 4:6 and 2:3. When the question asks for
+ * the simplest form, only the answer as written will do.
+ */
+function sameRatio(typed: string, expected: string, question: string): boolean {
+  const a = ratioParts(typed);
+  const b = ratioParts(expected);
+  if (a.length !== b.length || a.some((n) => !(n > 0)) || b.some((n) => !(n > 0))) return false;
+  if (a.every((n, i) => n === b[i])) return true;
+  if (/simpl|lowest terms/i.test(question)) return false;
+  return a.every((n, i) => Math.abs(n * b[0] - b[i] * a[0]) < 1e-9);
+}
+
 /** Whether what the pupil typed is right. Only meaningful when `canBeMarked` says so. */
 export function quizAnswerCorrect(response: string, question: QuizAnswer): boolean {
-  const typed = plain(response ?? "");
+  let typed = plain(response ?? "");
   if (!typed) return false;
+  // A pupil who writes the whole line out, "2/7 = 4/14", is judged on its end.
+  if (typed.includes("=") && !/[a-z]{3,}/i.test(typed)) typed = typed.slice(typed.lastIndexOf("=") + 1).trim();
   const [first, ...rest] = answersIn(question.answer);
   if (!first) return false;
-  return isCorrect(typed, { question: question.question, answer: first, accept: [...rest, ...(question.accept ?? [])] });
+  const all = [first, ...rest, ...(question.accept ?? []).map(plain)];
+  if (RATIO.test(typed)) return all.some((answer) => RATIO.test(answer) && sameRatio(typed, answer, question.question));
+  // A ratio is not answered by one of its numbers, or by a fraction.
+  if (all.every((answer) => RATIO.test(answer))) return false;
+  const box = missingNumber(question.question, question.answer);
+  return isCorrect(typed, { question: question.question, answer: first, accept: [...rest, ...(question.accept ?? []), ...(box ? [box] : [])] });
 }
 
 /** What the quiz route adds to its brief when the answers will be typed and marked. */

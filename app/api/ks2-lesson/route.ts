@@ -32,6 +32,7 @@ import {
 } from "@/lib/ks2-skill-visuals";
 import { applyMethodBuilderToWorkedExample } from "@/lib/methods/apply-builder";
 import { hasMisplacedPlaceValueChart } from "@/lib/methods/place-value-chart";
+import { GUIDED_PRACTICE_RULES } from "@/lib/ks2-guided";
 import {
   parseRomanNumeralQuestion,
   parseRomanToNumberQuestion,
@@ -1115,7 +1116,7 @@ ${englishExplainExtra(subject, topic, subtopics)}${detectPromptInjection(questio
 
     const guidedExtra =
       kind === "guided"
-        ? `This is a GUIDED PRACTICE lesson: focus on worked examples with helpful HINTS for THIS skill only, and always include "tryThis".`
+        ? GUIDED_PRACTICE_RULES
         : `This is a LEARN lesson: teach THIS one skill clearly from the start ("I do"), then name each step.`;
 
     const taxonomy = topicId
@@ -1183,7 +1184,7 @@ ${KS2_TEACHING_JSON_SHAPE}
   "priorKnowledge": ["short prior skill"],
   "coreExplanation": "what this skill means and why the method works",
   "commonMistake": { "mistake": "...", "correction": "..." },
-  "guidedPractice": [{ "question": "...", "hint": "...", "answer": "..." }],
+  "guidedPractice": [{ "question": "...", "hint": "...", "hints": ["a nudge", "the first step, with its numbers"], "answer": "...", "accept": ["another right way to write it"] }],
   "independentPractice": [{ "question": "...", "answer": "..." }],
   "quickCheck": { "question": "...", "answer": "..." },
   "recap": "2-3 sentences naming THIS skill and method"

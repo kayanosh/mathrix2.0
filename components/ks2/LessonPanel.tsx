@@ -1,19 +1,24 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Loader2, RotateCcw, Lightbulb, CheckCircle2, Eye, Printer, MonitorPlay } from "lucide-react";
 import InlineMath from "@/components/InlineMath";
 import BlockRenderer from "@/components/whiteboard/BlockRenderer";
 import WhiteboardTutor from "@/components/WhiteboardTutor";
 import StepController from "@/components/ks2/StepController";
+import GuidedSession from "@/components/ks2/GuidedSession";
+import KS2ExplainModal from "@/components/ks2/KS2ExplainModal";
+import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
+import { guidedItems } from "@/lib/ks2-guided";
+import { recordCorrect, recordIncorrect } from "@/lib/skills";
 import { linesToShow } from "@/lib/worked-example-reveal";
 import {
   classifyLessonFailure,
   type LessonFailure,
 } from "@/lib/ks2-lesson-failure";
 import { getTopicVisual } from "@/lib/ks2-visuals";
-import type { KS2SubjectId } from "@/lib/ks2";
+import { ks2SkillKey, type KS2SubjectId } from "@/lib/ks2";
 import { targetMeta, tierMeta, type KS2Target, type KS2Tier } from "@/lib/ks2-pathway";
 import { applyMethodBuilderToWorkedExample } from "@/lib/methods/apply-builder";
 import type { TeachingStep } from "@/lib/methods/types";
@@ -76,6 +81,8 @@ interface Props {
   tier: KS2Tier;
   kind: "lesson" | "guided";
   accentHex: string;
+  /** Guided practice only: "Practise on my own", at the end of a session. */
+  onGuidedDone?: () => void;
 }
 
 const CACHE_PREFIX = "mathrix_ks2_lesson_v27_";
@@ -139,7 +146,7 @@ const fadeUp = {
 };
 
 export default function LessonPanel(props: Props) {
-  const { subjectId, subjectName, topicId, topicName, skillName, subtopics, target, tier, kind, accentHex } = props;
+  const { subjectId, subjectName, topicId, topicName, skillName, subtopics, target, tier, kind, accentHex, onGuidedDone } = props;
   const [lesson, setLesson] = useState<KS2Lesson | null>(null);
   const [loading, setLoading] = useState(true);
   const [failure, setFailure] = useState<LessonFailure | null>(null);
@@ -153,6 +160,9 @@ export default function LessonPanel(props: Props) {
   // regardless (lib/ks2-staff-content.ts), so this hides a control that would
   // reveal nothing rather than being the thing that protects the answers.
   const [isStaff, setIsStaff] = useState(false);
+  // Guided practice: staff may open the lesson behind it; a question being explained.
+  const [fullLesson, setFullLesson] = useState(false);
+  const [explainQuestion, setExplainQuestion] = useState<string | null>(null);
   // How far through the worked example's steps the pupil has pressed.
   const [workedProgress, setWorkedProgress] = useState<{ shown: number; total: number; all: boolean } | null>(null);
   const onWorkedProgress = useCallback((shown: number, total: number, all: boolean) => {
@@ -271,6 +281,8 @@ export default function LessonPanel(props: Props) {
     setShowTryAnswer(false);
     setTryWatchMode(false);
     setStaffMode(false);
+    setFullLesson(false);
+    setExplainQuestion(null);
     load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [topicName, skillName, target, tier, kind, roleResolved, isStaff]);
@@ -388,6 +400,158 @@ export default function LessonPanel(props: Props) {
           </p>
         ) : null}
       </div>
+    );
+  }
+
+  // The worked example, shown in the lesson and behind "See one done first"
+  // in guided practice.
+  const workedExampleCard =
+    displayExample && displayExample.question ? (
+        <motion.div variants={fadeUp} className="rounded-2xl border border-indigo-100 bg-indigo-50/60 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <p className="text-[12px] font-bold uppercase tracking-wide text-indigo-500">
+              {displayExample.emoji ? `${displayExample.emoji} ` : ""}Worked example
+            </p>
+            {workedWhiteboard && (
+              <button
+                type="button"
+                onClick={() => setWatchMode(true)}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-100 px-3 py-1.5 text-[12px] font-semibold text-indigo-700 hover:bg-indigo-200"
+              >
+                <MonitorPlay size={14} /> Watch me solve it
+              </button>
+            )}
+          </div>
+          <p className="font-medium text-gray-900 mb-3">{<InlineMath text={displayExample.question} />}</p>
+
+          {workedWhiteboard && (
+            <div className="mb-4 space-y-3 rounded-xl bg-white/80 p-3 border border-indigo-100">
+              {workedWhiteboard.intro && (
+                <p className="text-sm text-gray-600">{<InlineMath text={workedWhiteboard.intro} />}</p>
+              )}
+              {(workedWhiteboard.blocks || []).map((block, bi) => (
+                <BlockRenderer
+                  key={bi}
+                  block={block}
+                  index={bi}
+                  baseDelay={0.1 + bi * 0.2}
+                  // Written working grows as the pupil presses "Next step", so
+                  // the answer is not on show before they reach it.
+                  showFirst={
+                    // Only when there are steps to press through; a lesson
+                    // without them shows its working whole, as before.
+                    block.type === "equation_steps" && workedProgress && asTeachingSteps(displayExample.teachingSteps).length > 0
+                      ? linesToShow(block.steps?.length ?? 0, workedProgress.shown, workedProgress.total, workedProgress.all)
+                      : undefined
+                  }
+                />
+              ))}
+            </div>
+          )}
+
+          {asTeachingSteps(displayExample.teachingSteps).length > 0 ? (
+            <StepController
+              steps={asTeachingSteps(displayExample.teachingSteps)}
+              answer={displayExample.answer}
+              onProgress={onWorkedProgress}
+            />
+          ) : (
+            <>
+              <ol className="space-y-2.5">
+                {asStringArray(displayExample.steps).map((step, i) => (
+                  <motion.li
+                    key={i}
+                    initial={{ opacity: 0, x: -8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.15 + i * 0.12 }}
+                    className="flex gap-2 text-gray-700"
+                  >
+                    <span className="font-bold text-indigo-500 shrink-0">{i + 1}.</span>
+                    <p>
+                      <InlineMath text={step} />
+                    </p>
+                  </motion.li>
+                ))}
+              </ol>
+              {displayExample.answer && (
+                <p className="mt-3 flex items-center gap-2 font-semibold text-emerald-700">
+                  <CheckCircle2 size={16} /> <InlineMath text={displayExample.answer} />
+                </p>
+              )}
+            </>
+          )}
+        </motion.div>
+      
+    ) : null;
+
+  // Guided practice is a run of questions, not a second lesson. Staff can
+  // still open the lesson it is drawn from, which is what they print.
+  if (kind === "guided" && !fullLesson) {
+    // A graph, table or shape from the worked example, for questions that point at it.
+    // Without the marks that pick out the worked example's own answer: on a
+    // practice question they would point at the wrong thing.
+    const picture = (workedWhiteboard?.blocks ?? [])
+      .filter((b) => ["chart", "coordinate_graph", "labeled_shape", "table", "number_line"].includes(b.type))
+      .map((b) => (b.type === "chart" ? ({ ...b, highlightPoints: undefined, highlight: undefined } as VisualBlock) : b));
+    return (
+      <>
+        {watchMode && workedWhiteboard && <WhiteboardTutor data={workedWhiteboard} onClose={() => setWatchMode(false)} />}
+        {isStaff && (
+          <div className="mb-3 flex justify-end">
+            <button
+              type="button"
+              onClick={() => setFullLesson(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-1.5 text-[13px] font-semibold text-gray-700 ring-1 ring-gray-200"
+            >
+              <Eye size={14} /> Staff: see it as a lesson
+            </button>
+          </div>
+        )}
+        <motion.div initial="hidden" animate="show" variants={{ show: {} }}>
+          <GuidedSession
+            key={`${topicId}|${skillName}|${target}|${tier}`}
+            intro={lesson.intro}
+            reminders={asStringArray(lesson.keyPoints)}
+            items={guidedItems(lesson)}
+            workedExample={workedExampleCard}
+            picture={picture}
+            onCheck={async (item, response, tries) => {
+              const res = await fetch("/api/ks2-guided", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ topicId, target, tier, skill: skillName, subject: subjectName, from: item.from, index: item.index, response, tries }),
+              });
+              if (!res.ok) throw new Error("could not check");
+              return res.json();
+            }}
+            onOutcome={(_item, outcome) => {
+              // Counted like the quiz: right first time, or not.
+              const key = ks2SkillKey(topicName, skillName);
+              const meta = { subject: subjectName, target, tier };
+              if (outcome.result === "first" || outcome.result === "self_right") recordCorrect(key, meta);
+              else recordIncorrect(key, meta);
+            }}
+            onExplain={setExplainQuestion}
+            onFinished={onGuidedDone}
+          />
+        </motion.div>
+        <AnimatePresence>
+          {explainQuestion &&
+            (subjectId === "maths" ? (
+              <PracticeWhiteboardModal
+                question={explainQuestion}
+                onClose={() => setExplainQuestion(null)}
+                level="KS2"
+                tier={tier}
+                subject={subjectName}
+                topic={topicName}
+                subtopics={subtopics}
+              />
+            ) : (
+              <KS2ExplainModal subjectName={subjectName} topicName={topicName} subtopics={subtopics} question={explainQuestion} onClose={() => setExplainQuestion(null)} />
+            ))}
+        </AnimatePresence>
+      </>
     );
   }
 
@@ -570,82 +734,7 @@ export default function LessonPanel(props: Props) {
         ))}
 
       {/* Worked example */}
-      {displayExample && displayExample.question && (
-        <motion.div variants={fadeUp} className="rounded-2xl border border-indigo-100 bg-indigo-50/60 p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <p className="text-[12px] font-bold uppercase tracking-wide text-indigo-500">
-              {displayExample.emoji ? `${displayExample.emoji} ` : ""}Worked example
-            </p>
-            {workedWhiteboard && (
-              <button
-                type="button"
-                onClick={() => setWatchMode(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-100 px-3 py-1.5 text-[12px] font-semibold text-indigo-700 hover:bg-indigo-200"
-              >
-                <MonitorPlay size={14} /> Watch me solve it
-              </button>
-            )}
-          </div>
-          <p className="font-medium text-gray-900 mb-3">{<InlineMath text={displayExample.question} />}</p>
-
-          {workedWhiteboard && (
-            <div className="mb-4 space-y-3 rounded-xl bg-white/80 p-3 border border-indigo-100">
-              {workedWhiteboard.intro && (
-                <p className="text-sm text-gray-600">{<InlineMath text={workedWhiteboard.intro} />}</p>
-              )}
-              {(workedWhiteboard.blocks || []).map((block, bi) => (
-                <BlockRenderer
-                  key={bi}
-                  block={block}
-                  index={bi}
-                  baseDelay={0.1 + bi * 0.2}
-                  // Written working grows as the pupil presses "Next step", so
-                  // the answer is not on show before they reach it.
-                  showFirst={
-                    // Only when there are steps to press through; a lesson
-                    // without them shows its working whole, as before.
-                    block.type === "equation_steps" && workedProgress && asTeachingSteps(displayExample.teachingSteps).length > 0
-                      ? linesToShow(block.steps?.length ?? 0, workedProgress.shown, workedProgress.total, workedProgress.all)
-                      : undefined
-                  }
-                />
-              ))}
-            </div>
-          )}
-
-          {asTeachingSteps(displayExample.teachingSteps).length > 0 ? (
-            <StepController
-              steps={asTeachingSteps(displayExample.teachingSteps)}
-              answer={displayExample.answer}
-              onProgress={onWorkedProgress}
-            />
-          ) : (
-            <>
-              <ol className="space-y-2.5">
-                {asStringArray(displayExample.steps).map((step, i) => (
-                  <motion.li
-                    key={i}
-                    initial={{ opacity: 0, x: -8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.15 + i * 0.12 }}
-                    className="flex gap-2 text-gray-700"
-                  >
-                    <span className="font-bold text-indigo-500 shrink-0">{i + 1}.</span>
-                    <p>
-                      <InlineMath text={step} />
-                    </p>
-                  </motion.li>
-                ))}
-              </ol>
-              {displayExample.answer && (
-                <p className="mt-3 flex items-center gap-2 font-semibold text-emerald-700">
-                  <CheckCircle2 size={16} /> <InlineMath text={displayExample.answer} />
-                </p>
-              )}
-            </>
-          )}
-        </motion.div>
-      )}
+      {workedExampleCard}
 
       {/* Common mistakes */}
       {Array.isArray(lesson.commonMistakes) && lesson.commonMistakes.length > 0 && (

@@ -48,7 +48,7 @@ export const KS2_TIERS: {
 
 export const PATHWAY_STAGES = [
   { id: "learn", label: "Learn", blurb: "A friendly lesson with examples", emoji: "📘" },
-  { id: "guided", label: "Guided", blurb: "Worked examples with hints", emoji: "🧑‍🏫" },
+  { id: "guided", label: "Guided", blurb: "Answer with hints and a second go", emoji: "🧑‍🏫" },
   { id: "practise", label: "Practise", blurb: "Have a go yourself", emoji: "✏️" },
   { id: "quiz", label: "Mastery Quiz", blurb: "Pass to earn your star", emoji: "⭐" },
 ] as const;
