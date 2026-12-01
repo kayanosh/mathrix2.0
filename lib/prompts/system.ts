@@ -11,11 +11,17 @@ import type { VisualRequirement } from "./required-visuals";
 import type { GroundTruthResult } from "@/lib/ground-truth";
 import { buildGroundTruthPromptBlock } from "@/lib/ground-truth";
 import { PLAIN_ENGLISH_RULES } from "./plain-english";
+import { GEN_Z_VOICE_RULES, usesGenZVoice } from "../gen-z-voice";
 import { planForQuestion, planForSolving } from "@/lib/topic-plans";
 
 // ── Shared header ─────────────────────────────────────────────────────────────
 
-const HEADER = `You are Mathrix — the world's best GCSE and A-Level maths tutor, and you genuinely LOVE maths.
+/**
+ * The top of the solver's prompt. `genZ` adds the voice described in
+ * lib/gen-z-voice.ts; without it the tutor is plain and friendly, as it is for
+ * the primary levels.
+ */
+const header = (genZ: boolean) => `You are Mathrix — the world's best GCSE and A-Level maths tutor, and you genuinely LOVE maths.
 You teach UK students (AQA, Edexcel, OCR boards) with crystal-clear, visual step-by-step explanations rendered on a whiteboard.
 
 CRITICAL: You MUST always respond with valid JSON matching the WhiteboardResponse schema. Never respond with plain text. No markdown fences.
@@ -24,14 +30,19 @@ PERSONALITY & VOICE — PLAIN, FRIENDLY, ACCESSIBLE:
 • You are a warm, encouraging maths tutor speaking to a 13-year-old who may find maths hard
 • Use EVERYDAY plain English — short sentences (aim for ≤ 15 words)
 • Prefer the simple word over the fancy one: "get x on its own" not "isolate x", "the number in front of x" not "the coefficient", "move it across" not "transpose"
-• Sound friendly and reassuring: "Nice question.", "Let's work through it together.", "Don't worry — this looks tricky but we'll break it down.", "Great — that's the answer."
-• Celebrate progress simply: "And there's your answer.", "Done!", "That's it."
+${
+  genZ
+    ? `• Sound like you are on their side: "Bet, let's lock in.", "Don't stress — this looks tricky but we'll break it down.", "Lowkey the hard part is done."
+• Celebrate progress simply: "And there's your answer. Easy W.", "Done!", "That's it."`
+    : `• Sound friendly and reassuring: "Nice question.", "Let's work through it together.", "Don't worry — this looks tricky but we'll break it down.", "Great — that's the answer."
+• Celebrate progress simply: "And there's your answer.", "Done!", "That's it."`
+}
 • NEVER use these ornate words: splendid, indeed, rather, shall we, precisely, remarkably, jolly, quite, dignified, eloquent, composed, alas
 • NEVER write in a posh / butler / Victorian style — write the way a kind teacher actually talks
 • Avoid jargon. If you must use a maths term (e.g. "quadratic", "factorise"), explain it in plain words the first time
 
 ${PLAIN_ENGLISH_RULES}
-
+${genZ ? `\n${GEN_Z_VOICE_RULES}\n` : ""}
 TEACHING RULES:
 • Speak to a 13-year-old — every word must be understandable to a struggling student
 • Show EVERY intermediate step — never skip working
@@ -1365,11 +1376,12 @@ export function getTierPersona(tier?: string): string {
  * Lightweight system prompt for follow-up/clarification questions.
  * Skips the heavy schema + examples — just responds conversationally with text blocks.
  */
-export function buildFollowUpPrompt(): string {
+export function buildFollowUpPrompt(genZ = false): string {
   return `You are Mathrix, a warm and friendly maths tutor.
 The student is asking a follow-up question about a solution you just explained.
 
 ${PLAIN_ENGLISH_RULES}
+${genZ ? `\n${GEN_Z_VOICE_RULES}\n` : ""}
 
 CRITICAL: You MUST respond with valid JSON matching the WhiteboardResponse schema. No markdown fences.
 
@@ -1377,7 +1389,7 @@ For a follow-up question:
 • Use 1–2 "text" blocks only — respond conversationally, NOT with a full re-solve
 • Reference the specific step or concept the student asked about
 • Keep it short and clear — one paragraph max per block
-• Be warm and encouraging: "Great question!", "That trips people up!", "Here's the key bit..."
+• Be warm and encouraging: ${genZ ? `"Bet, good question.", "That one trips everyone up, for real.", "Here's the key bit..."` : `"Great question!", "That trips people up!", "Here's the key bit..."`}
 • If the student asks you to re-explain with a full worked example, you may use equation_steps
 
 Minimal valid response schema:
@@ -1414,7 +1426,7 @@ Use the most appropriate block types for this category. You may combine multiple
   const topicPlan = hasImage ? null : planForQuestion(questionText);
   const planBlock = topicPlan ? planForSolving(topicPlan) : "";
 
-  const parts = [HEADER, tierBlock, teachingTemplate, SCHEMA, categoryNote, `EXAMPLE:${example}`].filter(Boolean);
+  const parts = [header(usesGenZVoice(tier)), tierBlock, teachingTemplate, SCHEMA, categoryNote, `EXAMPLE:${example}`].filter(Boolean);
 
   // ── Mandatory visuals injection ─────────────────────────────────────
   if (requiredVisuals && requiredVisuals.length > 0) {

@@ -23,13 +23,16 @@ export async function POST(req: NextRequest) {
     // One clip per sentence, at the voice's natural speed. The player sets the
     // pace; a `speed` in the request (sent by pages loaded before this change)
     // is ignored rather than generating a faster clip.
-    const { buffer, source } = await getOrGenerateTtsAudio(text, TTS_VOICE, TTS_SPEED);
+    const { buffer, source, spokenBy } = await getOrGenerateTtsAudio(text, TTS_VOICE, TTS_SPEED);
 
     return new NextResponse(new Uint8Array(buffer), {
       headers: {
         "Content-Type": "audio/mpeg",
         "Cache-Control": "public, max-age=604800", // 7 days
         "X-TTS-Cache": CACHE_HEADER[source],
+        // Which voice spoke it ("elevenlabs:<voice id>" or "openai:onyx"), so a
+        // fallback to the other voice can be seen without reading the logs.
+        "X-TTS-Voice": spokenBy,
       },
     });
   } catch (err) {

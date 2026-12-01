@@ -3,7 +3,7 @@
  *
  * Narration is spoken many times (every replay, every student who opens the
  * same cached lesson), yet the same text + voice + speed always yields the
- * same audio. Regenerating it on OpenAI each time wastes latency and money, so
+ * same audio. Regenerating it each time wastes latency and money, so
  * we cache the mp3 bytes in Supabase Storage keyed by a text+voice+speed hash.
  *
  * All operations fail soft: if the bucket/DB is missing or misconfigured, the
@@ -13,6 +13,7 @@
 import { supabaseAdmin } from "./supabase/admin";
 import { getOpenAI } from "./openai";
 import { normalizeTtsText, normalizeSpeed, hashTtsKey } from "./tts-cache-key";
+import { ELEVENLABS_MODEL, elevenLabsSpeech, elevenLabsVoice } from "./elevenlabs";
 import {
   TTS_FALLBACK_MODEL,
   TTS_INSTRUCTIONS,
@@ -28,86 +29,104 @@ let storageAvailable = true;
 
 const memoryTtsCache = new Map<string, Buffer>();
 
-/** After the chosen model is refused, go straight to the fallback for a while. */
-const RETRY_PRIMARY_AFTER_MS = 10 * 60_000;
-let primaryRefusedAt = 0;
+/** After a voice is refused, go straight to the next one for a while. */
+const RETRY_AFTER_MS = 10 * 60_000;
+const refusedAt = new Map<string, number>();
+
+/** One way of making a clip: whose voice, and which model. */
+export interface VoiceChoice {
+  provider: "elevenlabs" | "openai";
+  voice: string;
+  model: string;
+  /** What the model is filed under in the cache, so two providers never share a clip. */
+  keyModel: string;
+}
 
 /**
- * Get narration audio for text+voice+speed, generating it only on a full
- * miss. Shared by /api/tts and /api/tts-timing so the timing endpoint never
- * pays for (or waits on) a second OpenAI TTS call for audio the other route
- * already generated or cached.
+ * The voices to try, best first: ElevenLabs when it is set up, then the
+ * OpenAI voice, then the older OpenAI model that has always worked.
+ */
+export async function voiceChoices(openAiVoice: string): Promise<VoiceChoice[]> {
+  const choices: VoiceChoice[] = [];
+  const eleven = await elevenLabsVoice().catch(() => null);
+  if (eleven) {
+    choices.push({ provider: "elevenlabs", voice: eleven.id, model: ELEVENLABS_MODEL, keyModel: `elevenlabs:${ELEVENLABS_MODEL}` });
+  }
+  choices.push({ provider: "openai", voice: openAiVoice, model: TTS_MODEL, keyModel: TTS_MODEL });
+  if (TTS_MODEL !== TTS_FALLBACK_MODEL) {
+    choices.push({ provider: "openai", voice: openAiVoice, model: TTS_FALLBACK_MODEL, keyModel: TTS_FALLBACK_MODEL });
+  }
+  return choices;
+}
+
+/**
+ * Get narration audio for a sentence, generating it only on a full miss.
+ * Shared by /api/tts and /api/tts-timing so the timing endpoint never pays for
+ * (or waits on) a second call for audio the other route already has.
  *
- * If the configured model is refused (a mistyped OPENAI_TTS_MODEL, or a model
- * the account cannot use) the clip is made with the fallback model instead and
- * saved under that model's key, so a setting can never silence the tutor.
+ * Each voice in turn is looked for in the cache and, failing that, asked to
+ * speak. A voice that is refused (a wrong key, a used-up allowance, a model
+ * the account cannot use) is passed over for ten minutes, cached clips and
+ * all, so one lesson is not spoken in two voices. The last choice is never
+ * passed over: a setting can never silence the tutor.
  */
 export async function getOrGenerateTtsAudio(
   text: string,
   voice: string,
   speed: number,
-): Promise<{ buffer: Buffer; hash: string; source: "memory" | "persisted" | "generated" }> {
-  let hash = hashTtsKey(text, voice, speed, TTS_MODEL);
+): Promise<{ buffer: Buffer; hash: string; source: "memory" | "persisted" | "generated"; spokenBy: string }> {
+  const choices = await voiceChoices(voice);
+  let lastError: unknown = new Error("no voice available");
 
-  const memoryCached = memoryTtsCache.get(hash);
-  if (memoryCached) return { buffer: memoryCached, hash, source: "memory" };
+  for (let i = 0; i < choices.length; i++) {
+    const choice = choices[i];
+    const last = i === choices.length - 1;
+    const name = `${choice.provider}:${choice.model}`;
+    if (!last && Date.now() - (refusedAt.get(name) ?? 0) < RETRY_AFTER_MS) continue;
 
-  const persisted = await lookupTtsAudio(hash);
-  if (persisted) {
-    memoryTtsCache.set(hash, persisted);
-    return { buffer: persisted, hash, source: "persisted" };
-  }
-
-  let buffer: Buffer;
-  try {
-    if (Date.now() - primaryRefusedAt < RETRY_PRIMARY_AFTER_MS) {
-      throw new Error("recently refused");
+    const hash = hashTtsKey(text, choice.voice, speed, choice.keyModel);
+    const spokenBy = `${choice.provider}:${choice.voice}`;
+    const memoryCached = memoryTtsCache.get(hash);
+    if (memoryCached) return { buffer: memoryCached, hash, source: "memory", spokenBy };
+    const persisted = await lookupTtsAudio(hash);
+    if (persisted) {
+      remember(hash, persisted);
+      return { buffer: persisted, hash, source: "persisted", spokenBy };
     }
-    buffer = await synthesise(text, voice, speed, TTS_MODEL);
-  } catch (err) {
-    if (TTS_MODEL === TTS_FALLBACK_MODEL) throw err;
-    if ((err as Error).message !== "recently refused") {
-      primaryRefusedAt = Date.now();
-      console.warn(
-        `[TTS] ${TTS_MODEL} failed, using ${TTS_FALLBACK_MODEL}:`,
-        (err as Error).message,
+
+    try {
+      const buffer = await synthesise(text, choice, speed);
+      remember(hash, buffer);
+      writeTtsAudio({ hash, audio: buffer, text, voice: choice.voice, speed }).catch((err) =>
+        console.warn("[TTSCache] Cache write failed:", (err as Error).message),
       );
+      return { buffer, hash, source: "generated", spokenBy };
+    } catch (err) {
+      lastError = err;
+      refusedAt.set(name, Date.now());
+      if (!last) console.warn(`[TTS] ${name} failed, trying the next voice:`, (err as Error).message);
     }
-    hash = hashTtsKey(text, voice, speed, TTS_FALLBACK_MODEL);
-    const fallbackCached = memoryTtsCache.get(hash) ?? (await lookupTtsAudio(hash));
-    if (fallbackCached) {
-      memoryTtsCache.set(hash, fallbackCached);
-      return { buffer: fallbackCached, hash, source: "persisted" };
-    }
-    buffer = await synthesise(text, voice, speed, TTS_FALLBACK_MODEL);
   }
+  throw lastError;
+}
 
+function remember(hash: string, buffer: Buffer): void {
   if (memoryTtsCache.size >= 200) {
     const oldest = memoryTtsCache.keys().next().value;
     if (oldest) memoryTtsCache.delete(oldest);
   }
   memoryTtsCache.set(hash, buffer);
-
-  writeTtsAudio({ hash, audio: buffer, text, voice, speed }).catch((err) =>
-    console.warn("[TTSCache] Cache write failed:", (err as Error).message),
-  );
-
-  return { buffer, hash, source: "generated" };
 }
 
-async function synthesise(
-  text: string,
-  voice: string,
-  speed: number,
-  model: string,
-): Promise<Buffer> {
+async function synthesise(text: string, choice: VoiceChoice, speed: number): Promise<Buffer> {
+  if (choice.provider === "elevenlabs") return elevenLabsSpeech(text, choice.voice, choice.model);
   const response = await getOpenAI().audio.speech.create({
-    model,
-    voice,
+    model: choice.model,
+    voice: choice.voice,
     input: text,
     response_format: "mp3",
     // The gpt-4o voices take directions instead of a speed.
-    ...(acceptsInstructions(model) ? { instructions: TTS_INSTRUCTIONS } : { speed }),
+    ...(acceptsInstructions(choice.model) ? { instructions: TTS_INSTRUCTIONS } : { speed }),
   });
   return Buffer.from(await response.arrayBuffer());
 }

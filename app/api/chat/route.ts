@@ -40,6 +40,7 @@ import { claudeSolve, convertToAnthropicMessages, CLAUDE_SOLVER_MODEL } from "@/
 import { logAiUsage } from "@/lib/ai-usage-log";
 import type { CallUsage } from "@/lib/ai-cost";
 import { simplifyLanguage } from "@/lib/plain-language";
+import { genZBoard, usesGenZVoice } from "@/lib/gen-z-voice";
 import { drawBareMaths } from "@/lib/maths-text";
 import { settleShapeAnswers } from "@/lib/shape-answers";
 import { planVersionFor } from "@/lib/topic-plans";
@@ -95,6 +96,10 @@ export async function POST(req: NextRequest) {
 
   const stream = new ReadableStream({
     async start(controller) {
+      // Set once the request has been read: whether this pupil gets the gen-z
+      // voice, and what picks the same opener for each sending of one answer.
+      const voice = { on: false, seed: "" };
+
       /** Helper to send an SSE event */
       function send(event: string, data: unknown) {
         // Every answer leaves through here — fresh, saved, corrected, or a
@@ -103,9 +108,12 @@ export async function POST(req: NextRequest) {
         // … and where the board is given its last tidy-up. See lib/board-ready.ts.
         const worded = event === "error" ? data : drawBareMaths(simplifyLanguage(data));
         const withBoard = worded as { whiteboard?: WhiteboardResponse } | null;
+        // … and where Mr Mathrix's voice is put on its first and last lines,
+        // for answers that were not written with it. See lib/gen-z-voice.ts.
+        const voiced = (board: WhiteboardResponse) => (voice.on ? genZBoard(board, voice.seed) : board);
         const payload =
           withBoard && typeof withBoard === "object" && withBoard.whiteboard
-            ? { ...withBoard, whiteboard: boardReady(withBoard.whiteboard) }
+            ? { ...withBoard, whiteboard: voiced(boardReady(withBoard.whiteboard)) }
             : worded;
         controller.enqueue(
           encoder.encode(`event: ${event}\ndata: ${JSON.stringify(payload)}\n\n`)
@@ -165,6 +173,11 @@ export async function POST(req: NextRequest) {
       controller.close();
       return;
     }
+
+    // From here on what is sent is maths, so it gets Mr Mathrix's voice: for
+    // secondary pupils, and not when a teacher is presenting to a class.
+    voice.on = usesGenZVoice(level, { teacherMode });
+    voice.seed = String(safety.sanitizedText ?? JSON.stringify(messages[messages.length - 1]?.content ?? "")).slice(0, 400);
 
     // Apply sanitised text back onto the last user message so downstream
     // classification, prompting and caching all use the cleaned version.
@@ -439,7 +452,7 @@ export async function POST(req: NextRequest) {
 
     if (isFollowUp) {
       console.log("[FastPath] Follow-up detected — skipping CAS/SymPy/critic");
-      const followUpSystemPrompt = buildFollowUpPrompt() + injectionGuard;
+      const followUpSystemPrompt = buildFollowUpPrompt(voice.on) + injectionGuard;
       // The model is shown the question the pupil is asking about and the full
       // working they were given — not the bare opening and closing lines, which
       // is all it used to get.
