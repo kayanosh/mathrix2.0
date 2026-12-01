@@ -3,19 +3,33 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { TrendingUp, GraduationCap, ArrowRight, Star } from "lucide-react";
+import { TrendingUp, GraduationCap, ArrowRight, Star, Check, LogOut } from "lucide-react";
 import { KS2_SECTIONS, ks2SectionPath, type KS2Section } from "@/lib/ks2";
 import { getKS2SchoolMeta, type KS2SchoolMeta } from "@/lib/ks2-school";
+import { clearSkillData } from "@/lib/skills";
+import { createClient } from "@/lib/supabase/client";
 
-interface AssignedTopic {
+interface HomeworkItem {
   id: string;
-  topic_id: string;
-  topic_name: string;
-  subject: string | null;
-  target: string | null;
-  tier: string | null;
-  due_date: string | null;
+  title: string;
+  topicName: string;
+  dueDate: string | null;
+  questionCount: number;
+  done: boolean;
+  best: { score: number; total: number } | null;
 }
+
+interface Me {
+  signedIn: boolean;
+  isPupil: boolean;
+  name: string | null;
+}
+
+const dueLabel = (date: string) =>
+  new Date(`${date}T12:00:00`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+
+/** Due before today, and not handed in. */
+const isOverdue = (date: string | null) => !!date && new Date(`${date}T23:59:59`).getTime() < Date.now();
 
 const SECTION_CARDS: Record<
   KS2Section,
@@ -46,16 +60,34 @@ const HOW_IT_WORKS = [
 ];
 
 export default function KS2Page() {
-  const [assigned, setAssigned] = useState<AssignedTopic[]>([]);
+  const [homework, setHomework] = useState<HomeworkItem[]>([]);
+  const [me, setMe] = useState<Me | null>(null);
   const [school, setSchool] = useState<KS2SchoolMeta | null>(null);
 
   useEffect(() => {
     queueMicrotask(() => setSchool(getKS2SchoolMeta()));
-    fetch("/api/assignments")
+    fetch("/api/me")
       .then((r) => (r.ok ? r.json() : null))
-      .then((d) => d && setAssigned(d.assignments || []))
+      .then((d) => {
+        if (!d) return;
+        setMe(d);
+        if (!d.signedIn) return;
+        return fetch("/api/homework")
+          .then((r) => (r.ok ? r.json() : null))
+          .then((h) => h && setHomework(h.homework || []));
+      })
       .catch(() => {});
   }, []);
+
+  async function signOut() {
+    await createClient().auth.signOut();
+    // The next pupil on this tablet must not start with this one's progress.
+    clearSkillData();
+    window.location.href = "/ks2/login";
+  }
+
+  const toDo = homework.filter((h) => !h.done);
+  const handedIn = homework.filter((h) => h.done);
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-sky-50 via-indigo-50/40 to-white text-gray-900">
@@ -74,12 +106,32 @@ export default function KS2Page() {
           >
             <TrendingUp size={14} /> My Progress
           </Link>
-          <Link
-            href="/"
-            className="rounded-full px-3 py-2 text-sm font-semibold text-gray-500 hover:text-gray-900 transition-colors"
-          >
-            Home
-          </Link>
+          {me?.isPupil ? (
+            <button
+              type="button"
+              onClick={signOut}
+              className="flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-gray-500 hover:text-gray-900 transition-colors"
+            >
+              <LogOut size={14} /> Sign out
+            </button>
+          ) : (
+            <>
+              {me && !me.signedIn && (
+                <Link
+                  href="/ks2/login"
+                  className="rounded-full bg-indigo-600 px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-indigo-700 transition-colors"
+                >
+                  Class sign in
+                </Link>
+              )}
+              <Link
+                href="/"
+                className="rounded-full px-3 py-2 text-sm font-semibold text-gray-500 hover:text-gray-900 transition-colors"
+              >
+                Home
+              </Link>
+            </>
+          )}
         </div>
       </nav>
 
@@ -104,7 +156,7 @@ export default function KS2Page() {
           </motion.div>
           <div className="relative">
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-2">
-              Let&rsquo;s Learn!
+              {me?.isPupil && me.name ? `Hello, ${me.name.split(" ")[0]}!` : "Let\u2019s Learn!"}
             </h1>
             <p className="text-indigo-100 text-lg font-medium max-w-md">
               Choose your path. Learn it, practise it, and earn your stars.
@@ -122,25 +174,40 @@ export default function KS2Page() {
           </div>
         </motion.div>
 
-        {/* Assigned to you */}
-        {assigned.length > 0 && (
+        {/* Your homework */}
+        {homework.length > 0 && (
           <div className="mb-8 rounded-3xl border-2 border-amber-200 bg-amber-50 p-5">
             <div className="flex items-center gap-2 mb-3">
               <span className="text-xl" aria-hidden>📌</span>
-              <h2 className="font-extrabold text-amber-800 text-lg">Assigned to you</h2>
+              <h2 className="font-extrabold text-amber-800 text-lg">
+                Your homework
+                {toDo.length > 0 && <span className="ml-2 rounded-full bg-amber-500 px-2.5 py-0.5 text-sm text-white">{toDo.length} to do</span>}
+              </h2>
             </div>
+            {toDo.length === 0 && <p className="mb-3 text-sm font-semibold text-amber-900">All handed in. Well done!</p>}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-              {assigned.map((a) => (
-                <motion.div key={a.id} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+              {[...toDo, ...handedIn].map((h) => (
+                <motion.div key={h.id} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
                   <Link
-                    href={`/ks2/topic/${a.topic_id}`}
-                    className="block rounded-2xl bg-white p-3.5 ring-1 ring-amber-200 hover:ring-amber-300 hover:shadow-md transition-all"
+                    href={`/ks2/homework/${h.id}`}
+                    className={`flex h-full items-center gap-3 rounded-2xl bg-white p-3.5 ring-1 transition-all hover:shadow-md ${
+                      h.done ? "ring-emerald-200 hover:ring-emerald-300" : "ring-amber-200 hover:ring-amber-300"
+                    }`}
                   >
-                    <p className="font-bold text-gray-800 text-sm truncate">{a.topic_name}</p>
-                    <p className="text-[12px] text-gray-400">
-                      {a.target ? a.target : "practice"}
-                      {a.due_date ? ` · due ${a.due_date}` : ""}
-                    </p>
+                    <div className="min-w-0 flex-1">
+                      <p className="font-bold text-gray-800 text-sm truncate">{h.title}</p>
+                      <p className={`text-[12px] ${!h.done && isOverdue(h.dueDate) ? "font-semibold text-rose-600" : "text-gray-500"}`}>
+                        {h.questionCount} questions
+                        {h.dueDate ? ` · ${!h.done && isOverdue(h.dueDate) ? "was due" : "due"} ${dueLabel(h.dueDate)}` : ""}
+                      </p>
+                    </div>
+                    {h.done ? (
+                      <span className="flex flex-shrink-0 items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-extrabold text-emerald-800">
+                        <Check size={13} strokeWidth={3} /> {h.best ? `${h.best.score}/${h.best.total}` : "Done"}
+                      </span>
+                    ) : (
+                      <span className="flex-shrink-0 rounded-full bg-amber-500 px-3 py-1 text-xs font-extrabold text-white">Start</span>
+                    )}
                   </Link>
                 </motion.div>
               ))}

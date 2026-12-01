@@ -843,7 +843,11 @@ export async function POST(req: NextRequest) {
       : "secure";
     const kind: string = ["lesson", "guided", "explain"].includes(body.kind) ? body.kind : "lesson";
     const topicId: string = (body.topicId || "").toString();
-    const force: boolean = body.force === true;
+    // Regenerating replaces the saved lesson every pupil is served and sends it
+    // back to "unreviewed". That is a teacher's decision, so the flag is only
+    // honoured for staff. From anyone else it is ignored: they get the saved
+    // lesson, or a new one only when none is saved.
+    const force: boolean = body.force === true && callerIsStaff;
 
     const isMaths = /math/i.test(subject);
     const topicCtx = topicId ? getKS2TopicById(topicId) : null;

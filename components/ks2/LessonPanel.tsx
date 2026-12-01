@@ -859,11 +859,14 @@ export default function LessonPanel(props: Props) {
         </motion.div>
       )}
 
-      <div className="flex justify-end">
-        <button onClick={() => load(true)} className="inline-flex items-center gap-1.5 text-[13px] text-gray-400 hover:text-gray-600">
-          <RotateCcw size={13} /> Regenerate
-        </button>
-      </div>
+      {/* Staff only, here and on the server: it replaces the lesson saved for everyone. */}
+      {isStaff && (
+        <div className="flex justify-end">
+          <button onClick={() => load(true)} className="inline-flex items-center gap-1.5 text-[13px] text-gray-400 hover:text-gray-600">
+            <RotateCcw size={13} /> Regenerate
+          </button>
+        </div>
+      )}
 
       {/* Print-only lesson (hidden on screen) */}
       <div className="ks2-print-root">

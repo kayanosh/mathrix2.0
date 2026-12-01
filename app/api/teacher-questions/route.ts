@@ -16,6 +16,7 @@ import { TeacherQuestionsResponseSchema } from "@/lib/schemas";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { getOpenAI } from "@/lib/openai";
+import { allowRequest, requestClientKey } from "@/lib/rate-limit";
 
 export const maxDuration = 60;
 
@@ -35,6 +36,15 @@ export async function POST(req: NextRequest) {
     // ── Auth & Usage Check ──────────────────────────────────────────
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user) {
+      // Nobody signed in: there was no limit here at all, so anyone could run
+      // up the bill by calling this address in a loop. Ten an hour from one
+      // connection leaves room for a family or a classroom sharing one.
+      if (!allowRequest(`teacher-questions:${requestClientKey(req.headers)}`, 10, 3_600_000)) {
+        return NextResponse.json({ error: "limit_reached" }, { status: 429 });
+      }
+    }
 
     if (user) {
       const { data: profile } = await supabaseAdmin

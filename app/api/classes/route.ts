@@ -1,24 +1,20 @@
+import { randomBytes } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-
-/** Verify the caller and that they are a teacher/admin. */
-async function requireTeacher() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return { error: NextResponse.json({ error: "Unauthorized" }, { status: 401 }) };
-
-  const { data: profile } = await supabaseAdmin
-    .from("profiles")
-    .select("role")
-    .eq("id", user.id)
-    .single();
-
-  if (!profile || (profile.role !== "teacher" && profile.role !== "admin")) {
-    return { error: NextResponse.json({ error: "Forbidden — teacher access only" }, { status: 403 }) };
-  }
-  return { user };
-}
+import { generatePasscode, hashPasscode, pupilAccountEmail, pupilNames } from "@/lib/homework/passcode";
+import {
+  attemptsFor,
+  classOwnedBy,
+  forbidden,
+  getCaller,
+  homeworkForClasses,
+  isSetupMissing,
+  notFound,
+  pupilsOfClass,
+  setupNeeded,
+  unauthorised,
+} from "@/lib/homework/store";
+import { classOverview, homeworkResults, pupilReport } from "@/lib/homework/summary";
 
 function makeJoinCode(): string {
   const chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -29,96 +25,119 @@ function makeJoinCode(): string {
 
 /**
  * GET /api/classes
- * Returns the teacher's classes, each with members and a progress summary
- * (topics attempted + topics mastered) so teachers see who has mastered what.
+ *   (no query)              the teacher's classes, each with its pupils
+ *   ?classId=               that class at a glance: pupils against homework
+ *   ?classId=&pupilId=      one pupil's report
  */
-export async function GET() {
-  const auth = await requireTeacher();
-  if (auth.error) return auth.error;
-  const { user } = auth;
+export async function GET(req: NextRequest) {
+  const caller = await getCaller();
+  if (!caller) return unauthorised();
+  if (!caller.isStaff) return forbidden();
 
-  const { data: classes, error: classErr } = await supabaseAdmin
+  const classId = req.nextUrl.searchParams.get("classId");
+  const pupilId = req.nextUrl.searchParams.get("pupilId");
+
+  if (classId) {
+    const cls = await classOwnedBy(caller.id, classId);
+    if (!cls) return notFound("Class not found");
+    const pupils = await pupilsOfClass(classId);
+    const { homework, error } = await homeworkForClasses([classId]);
+    if (isSetupMissing(error)) return setupNeeded();
+    const attempts = await attemptsFor(homework.map((h) => h.id));
+
+    if (pupilId) {
+      const pupil = pupils.find((p) => p.id === pupilId);
+      if (!pupil) return notFound("Pupil not found");
+      // What they have practised on their own, outside homework.
+      const { data: practice } = await supabaseAdmin
+        .from("skill_progress")
+        .select("skill_key, attempts, correct, mastered_at, last_seen")
+        .eq("user_id", pupilId)
+        .order("last_seen", { ascending: false })
+        .limit(40);
+      return NextResponse.json(
+        {
+          class: { id: cls.id, name: cls.name },
+          report: pupilReport({ id: pupil.id, name: pupil.name }, homework, attempts),
+          practice: practice ?? [],
+        },
+        { headers: { "Cache-Control": "private, no-store" } },
+      );
+    }
+
+    return NextResponse.json(
+      {
+        class: { id: cls.id, name: cls.name, joinCode: cls.join_code, school: cls.school },
+        pupils,
+        homework: homework.map((hw) => {
+          const results = homeworkResults(hw, pupils, attempts);
+          return {
+            id: hw.id,
+            title: hw.title,
+            topicName: hw.topicName,
+            dueDate: hw.dueDate,
+            createdAt: hw.createdAt,
+            questionCount: hw.questions.length,
+            setFor: results.setFor,
+            handedIn: results.handedIn,
+            average: results.average,
+          };
+        }),
+        overview: classOverview(homework, pupils, attempts),
+      },
+      { headers: { "Cache-Control": "private, no-store" } },
+    );
+  }
+
+  const { data: classes, error } = await supabaseAdmin
     .from("classes")
     .select("id, name, join_code, school, created_at")
-    .eq("teacher_id", user.id)
+    .eq("teacher_id", caller.id)
     .order("created_at", { ascending: true });
-
-  if (classErr) {
-    console.error("classes GET error:", classErr);
+  if (error) {
+    console.error("classes GET error:", error);
     return NextResponse.json({ error: "Internal error" }, { status: 500 });
   }
 
-  const classIds = (classes || []).map((c) => c.id);
-  const { data: members } = classIds.length
-    ? await supabaseAdmin.from("class_members").select("class_id, student_id").in("class_id", classIds)
-    : { data: [] as { class_id: string; student_id: string }[] };
-
-  const studentIds = Array.from(new Set((members || []).map((m) => m.student_id)));
-
-  const { data: profiles } = studentIds.length
-    ? await supabaseAdmin.from("profiles").select("id, full_name, email, year_group").in("id", studentIds)
-    : { data: [] as { id: string; full_name: string | null; email: string | null; year_group: string | null }[] };
-
-  const { data: progress } = studentIds.length
-    ? await supabaseAdmin.from("skill_progress").select("user_id, attempts, mastered_at").in("user_id", studentIds)
-    : { data: [] as { user_id: string; attempts: number; mastered_at: string | null }[] };
-
-  // Aggregate progress per student.
-  const stats = new Map<string, { attempted: number; mastered: number }>();
-  for (const row of progress || []) {
-    const s = stats.get(row.user_id) || { attempted: 0, mastered: 0 };
-    if (row.attempts > 0) s.attempted += 1;
-    if (row.mastered_at) s.mastered += 1;
-    stats.set(row.user_id, s);
-  }
-
-  const profileById = new Map((profiles || []).map((p) => [p.id, p]));
-
-  const shaped = (classes || []).map((c) => {
-    const classMembers = (members || [])
-      .filter((m) => m.class_id === c.id)
-      .map((m) => {
-        const p = profileById.get(m.student_id);
-        const s = stats.get(m.student_id) || { attempted: 0, mastered: 0 };
-        return {
-          id: m.student_id,
-          name: p?.full_name || p?.email || "Unknown",
-          email: p?.email || "",
-          yearGroup: p?.year_group || "",
-          attempted: s.attempted,
-          mastered: s.mastered,
-        };
-      })
-      .sort((a, b) => a.name.localeCompare(b.name));
-    return { ...c, members: classMembers };
-  });
-
-  return NextResponse.json({ classes: shaped });
+  const shaped = await Promise.all(
+    (classes ?? []).map(async (c) => ({ ...c, members: await pupilsOfClass(c.id as string) })),
+  );
+  return NextResponse.json({ classes: shaped }, { headers: { "Cache-Control": "private, no-store" } });
 }
 
 /**
  * POST /api/classes
- * Actions: { action: "create", name, school }
- *          { action: "addMember", classId, email }
- *          { action: "removeMember", classId, studentId }
+ *   { action: "create", name, school }
+ *   { action: "addPupils", classId, names }       names: one to a line
+ *   { action: "resetPasscode", classId, pupilId }
+ *   { action: "removePupil", classId, pupilId }
+ *
+ * A pupil used to be added by typing the email of an account that already
+ * existed. Primary pupils have no email, and it let a teacher attach anyone's
+ * account to their class and read its progress without that person agreeing.
+ * Pupils are now made here, by name, and belong to the class that made them.
  */
 export async function POST(req: NextRequest) {
-  const auth = await requireTeacher();
-  if (auth.error) return auth.error;
-  const { user } = auth;
+  const caller = await getCaller();
+  if (!caller) return unauthorised();
+  if (!caller.isStaff) return forbidden();
 
   const body = await req.json().catch(() => ({}));
   const action: string = body.action || "create";
 
   if (action === "create") {
-    const name = (body.name || "").trim();
-    if (!name) return NextResponse.json({ error: "Class name required" }, { status: 400 });
-
+    const name = String(body.name || "").trim().slice(0, 80);
+    if (!name) return NextResponse.json({ error: "Give the class a name." }, { status: 400 });
     // Retry a couple of times in case of a join_code collision.
     for (let attempt = 0; attempt < 3; attempt++) {
       const { data, error } = await supabaseAdmin
         .from("classes")
-        .insert({ teacher_id: user.id, name, school: body.school || null, join_code: makeJoinCode() })
+        .insert({
+          teacher_id: caller.id,
+          name,
+          school: String(body.school || "").trim().slice(0, 120) || null,
+          join_code: makeJoinCode(),
+        })
         .select("id, name, join_code, school, created_at")
         .single();
       if (!error && data) return NextResponse.json({ class: { ...data, members: [] } });
@@ -127,52 +146,102 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: "Internal error" }, { status: 500 });
       }
     }
-    return NextResponse.json({ error: "Could not generate a unique code" }, { status: 500 });
+    return NextResponse.json({ error: "Could not make a class code. Try again." }, { status: 500 });
   }
 
-  // Membership actions require ownership of the target class.
-  const classId: string = body.classId;
-  if (!classId) return NextResponse.json({ error: "classId required" }, { status: 400 });
-  const { data: cls } = await supabaseAdmin
-    .from("classes")
-    .select("id, teacher_id")
-    .eq("id", classId)
-    .single();
-  if (!cls || cls.teacher_id !== user.id) {
-    return NextResponse.json({ error: "Class not found" }, { status: 404 });
-  }
+  const cls = await classOwnedBy(caller.id, String(body.classId || ""));
+  if (!cls) return notFound("Class not found");
 
-  if (action === "addMember") {
-    const email = (body.email || "").trim().toLowerCase();
-    if (!email) return NextResponse.json({ error: "email required" }, { status: 400 });
-    const { data: student } = await supabaseAdmin
-      .from("profiles")
-      .select("id")
-      .eq("email", email)
-      .single();
-    if (!student) return NextResponse.json({ error: "No student with that email" }, { status: 404 });
+  if (action === "addPupils") {
+    const existing = await pupilsOfClass(cls.id);
+    if (existing.length >= 60) return NextResponse.json({ error: "A class can have up to 60 pupils." }, { status: 400 });
+    const names = pupilNames(String(body.names || ""), existing.map((p) => p.name), 60 - existing.length);
+    if (names.length === 0) return NextResponse.json({ error: "Type at least one name." }, { status: 400 });
 
-    const { error } = await supabaseAdmin
-      .from("class_members")
-      .upsert({ class_id: classId, student_id: student.id }, { onConflict: "class_id,student_id" });
-    if (error) {
-      console.error("addMember error:", error);
-      return NextResponse.json({ error: "Internal error" }, { status: 500 });
+    const created: Array<{ id: string; name: string; passcode: string }> = [];
+    for (const name of names) {
+      const passcode = generatePasscode();
+      const { data: made, error: authError } = await supabaseAdmin.auth.admin.createUser({
+        email: pupilAccountEmail(),
+        // Never used: a pupil signs in with their passcode, checked by this site.
+        password: randomBytes(24).toString("base64url"),
+        email_confirm: true,
+        user_metadata: { full_name: name, pupil: true },
+      });
+      const pupilId = made?.user?.id;
+      if (authError || !pupilId) {
+        console.error("addPupils: could not create account:", authError?.message);
+        break;
+      }
+      const { error: loginError } = await supabaseAdmin.from("pupil_logins").insert({
+        pupil_id: pupilId,
+        class_id: cls.id,
+        display_name: name,
+        passcode_hash: hashPasscode(passcode),
+      });
+      if (loginError) {
+        // Do not leave an account behind that nobody can sign in to.
+        await supabaseAdmin.auth.admin.deleteUser(pupilId).catch(() => undefined);
+        if (isSetupMissing(loginError)) return setupNeeded();
+        console.error("addPupils: could not save login:", loginError.message);
+        break;
+      }
+      await supabaseAdmin.from("profiles").update({ full_name: name, role: "student", school: cls.school }).eq("id", pupilId);
+      await supabaseAdmin
+        .from("class_members")
+        .upsert({ class_id: cls.id, student_id: pupilId }, { onConflict: "class_id,student_id" });
+      created.push({ id: pupilId, name, passcode });
     }
-    return NextResponse.json({ ok: true });
+
+    if (created.length === 0) return NextResponse.json({ error: "Could not add pupils. Try again." }, { status: 500 });
+    // The passcodes are sent once, here. Only their hashes are kept.
+    return NextResponse.json(
+      { created, notAdded: names.length - created.length, joinCode: cls.join_code },
+      { headers: { "Cache-Control": "private, no-store" } },
+    );
   }
 
-  if (action === "removeMember") {
-    const studentId: string = body.studentId;
-    if (!studentId) return NextResponse.json({ error: "studentId required" }, { status: 400 });
+  const pupilId = String(body.pupilId || body.studentId || "");
+  if (!pupilId) return NextResponse.json({ error: "pupilId required" }, { status: 400 });
+  const { data: login, error: loginError } = await supabaseAdmin
+    .from("pupil_logins")
+    .select("pupil_id, class_id, display_name")
+    .eq("pupil_id", pupilId)
+    .maybeSingle();
+  if (isSetupMissing(loginError)) return setupNeeded();
+
+  if (action === "resetPasscode") {
+    if (!login || login.class_id !== cls.id) return notFound("Pupil not found");
+    const passcode = generatePasscode();
     const { error } = await supabaseAdmin
+      .from("pupil_logins")
+      .update({ passcode_hash: hashPasscode(passcode), failed_attempts: 0, locked_until: null })
+      .eq("pupil_id", pupilId);
+    if (error) return NextResponse.json({ error: "Could not reset the passcode." }, { status: 500 });
+    return NextResponse.json(
+      { pupil: { id: pupilId, name: login.display_name, passcode }, joinCode: cls.join_code },
+      { headers: { "Cache-Control": "private, no-store" } },
+    );
+  }
+
+  if (action === "removePupil" || action === "removeMember") {
+    const { data: member } = await supabaseAdmin
       .from("class_members")
-      .delete()
-      .eq("class_id", classId)
-      .eq("student_id", studentId);
-    if (error) {
-      console.error("removeMember error:", error);
-      return NextResponse.json({ error: "Internal error" }, { status: 500 });
+      .select("student_id")
+      .eq("class_id", cls.id)
+      .eq("student_id", pupilId)
+      .maybeSingle();
+    if (!member) return notFound("Pupil not found");
+
+    if (login && login.class_id === cls.id) {
+      // An account made for this class goes with it, and its work with it.
+      const { error } = await supabaseAdmin.auth.admin.deleteUser(pupilId);
+      if (error) {
+        console.error("removePupil: could not delete account:", error.message);
+        return NextResponse.json({ error: "Could not remove the pupil." }, { status: 500 });
+      }
+    } else {
+      await supabaseAdmin.from("class_members").delete().eq("class_id", cls.id).eq("student_id", pupilId);
     }
     return NextResponse.json({ ok: true });
   }

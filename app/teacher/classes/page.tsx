@@ -2,15 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Plus, Loader2, Users, Copy, UserPlus, Trash2, GraduationCap, Star } from "lucide-react";
+import { BarChart3, ClipboardList, Copy, KeyRound, Plus, Trash2, UserPlus, Users } from "lucide-react";
+import LoginSheet from "@/components/homework/LoginSheet";
+import TeacherShell, { stateFor, type PageState } from "@/components/homework/TeacherShell";
 
 interface Member {
   id: string;
   name: string;
-  email: string;
-  yearGroup: string;
-  attempted: number;
-  mastered: number;
+  hasLogin: boolean;
 }
 
 interface ClassRow {
@@ -21,29 +20,40 @@ interface ClassRow {
   members: Member[];
 }
 
+interface Slips {
+  className: string;
+  joinCode: string;
+  pupils: Array<{ id: string; name: string; passcode: string }>;
+}
+
+async function post(body: Record<string, unknown>) {
+  const res = await fetch("/api/classes", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const data = await res.json().catch(() => ({}));
+  return { ok: res.ok, status: res.status, data };
+}
+
+/** A teacher's classes: make a class, add pupils by name, hand out their logins. */
 export default function TeacherClassesPage() {
-  const [loading, setLoading] = useState(true);
-  const [forbidden, setForbidden] = useState(false);
+  const [state, setState] = useState<PageState>("loading");
   const [classes, setClasses] = useState<ClassRow[]>([]);
   const [newName, setNewName] = useState("");
   const [newSchool, setNewSchool] = useState("");
   const [creating, setCreating] = useState(false);
-  const [addEmail, setAddEmail] = useState<Record<string, string>>({});
+  const [names, setNames] = useState<Record<string, string>>({});
+  const [adding, setAdding] = useState<string | null>(null);
+  const [message, setMessage] = useState("");
+  const [slips, setSlips] = useState<Slips | null>(null);
 
   async function load() {
-    try {
-      const res = await fetch("/api/classes");
-      if (res.status === 403 || res.status === 401) {
-        setForbidden(true);
-        setLoading(false);
-        return;
-      }
-      const data = await res.json();
-      setClasses(data.classes || []);
-    } catch {
-      /* ignore */
-    }
-    setLoading(false);
+    const res = await fetch("/api/classes");
+    const data = await res.json().catch(() => null);
+    const next = stateFor(res.status, data);
+    setState(next);
+    if (next === "ready") setClasses(data?.classes ?? []);
   }
 
   useEffect(() => {
@@ -54,183 +64,183 @@ export default function TeacherClassesPage() {
     e.preventDefault();
     if (!newName.trim()) return;
     setCreating(true);
-    await fetch("/api/classes", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "create", name: newName.trim(), school: newSchool.trim() }),
-    });
+    setMessage("");
+    const { ok, data } = await post({ action: "create", name: newName.trim(), school: newSchool.trim() });
+    if (!ok) setMessage(data.error || "Could not create the class.");
     setNewName("");
     setNewSchool("");
     setCreating(false);
-    load();
+    void load();
   }
 
-  async function addMember(classId: string) {
-    const email = (addEmail[classId] || "").trim();
-    if (!email) return;
-    const res = await fetch("/api/classes", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "addMember", classId, email }),
-    });
-    if (!res.ok) {
-      const d = await res.json().catch(() => ({}));
-      alert(d.error || "Could not add student");
+  async function addPupils(c: ClassRow) {
+    const typed = (names[c.id] || "").trim();
+    if (!typed) return;
+    setAdding(c.id);
+    setMessage("");
+    const { ok, status, data } = await post({ action: "addPupils", classId: c.id, names: typed });
+    setAdding(null);
+    if (!ok) {
+      if (status === 503 && data.setupNeeded) setState("setup");
+      else setMessage(data.error || "Could not add those pupils.");
       return;
     }
-    setAddEmail((m) => ({ ...m, [classId]: "" }));
-    load();
+    setNames((n) => ({ ...n, [c.id]: "" }));
+    setSlips({ className: c.name, joinCode: data.joinCode, pupils: data.created });
+    if (data.notAdded > 0) setMessage(`${data.notAdded} could not be added. Try those again.`);
+    void load();
   }
 
-  async function removeMember(classId: string, studentId: string) {
-    await fetch("/api/classes", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "removeMember", classId, studentId }),
-    });
-    load();
+  async function newPasscode(c: ClassRow, pupil: Member) {
+    const { ok, data } = await post({ action: "resetPasscode", classId: c.id, pupilId: pupil.id });
+    if (!ok) {
+      setMessage(data.error || "Could not make a new passcode.");
+      return;
+    }
+    setSlips({ className: c.name, joinCode: data.joinCode, pupils: [data.pupil] });
+  }
+
+  async function removePupil(c: ClassRow, pupil: Member) {
+    const sure = window.confirm(
+      `Remove ${pupil.name} from ${c.name}?\n\nTheir login and all of their homework results will be deleted. This cannot be undone.`,
+    );
+    if (!sure) return;
+    const { ok, data } = await post({ action: "removePupil", classId: c.id, pupilId: pupil.id });
+    if (!ok) setMessage(data.error || "Could not remove the pupil.");
+    void load();
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900">
-      <nav className="flex items-center justify-between px-6 py-4 bg-white border-b border-gray-100">
-        <Link href="/teacher" className="flex items-center gap-2 text-sm text-indigo-600 hover:text-indigo-800 font-medium">
-          <ArrowLeft size={16} /> Teacher tools
-        </Link>
-        <div className="flex items-center gap-2 text-gray-700 font-semibold">
-          <GraduationCap size={18} /> My Classes
-        </div>
-      </nav>
+    <TeacherShell title="My classes" back={{ href: "/teacher", label: "Teacher tools" }} state={state}>
+      <h1 className="text-2xl font-bold tracking-tight">My classes</h1>
+      <p className="mt-1 text-sm text-slate-600">
+        Add your pupils by name. Each gets a login slip with the class code and a passcode: no email needed.
+      </p>
 
-      <main className="max-w-4xl mx-auto px-6 py-8">
-        {loading ? (
-          <div className="flex items-center justify-center py-20">
-            <Loader2 className="w-7 h-7 animate-spin text-indigo-600" />
-          </div>
-        ) : forbidden ? (
-          <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center">
-            <p className="text-gray-700 font-medium mb-1">Teacher access only</p>
-            <p className="text-gray-500 text-sm">
-              Your account needs the <span className="font-mono">teacher</span> role. Ask an admin to set it.
-            </p>
-          </div>
-        ) : (
-          <>
-            {/* Create class */}
-            <form onSubmit={createClass} className="rounded-2xl border border-gray-200 bg-white p-5 mb-6">
-              <p className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                <Plus size={16} /> Create a class
-              </p>
-              <div className="flex flex-col sm:flex-row gap-2">
-                <input
-                  value={newName}
-                  onChange={(e) => setNewName(e.target.value)}
-                  placeholder="Class name (e.g. Year 5 Falcons)"
-                  className="flex-1 rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
-                />
-                <input
-                  value={newSchool}
-                  onChange={(e) => setNewSchool(e.target.value)}
-                  placeholder="School (optional)"
-                  className="flex-1 rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
+      {message && <p className="mt-4 rounded-xl bg-rose-50 px-4 py-2.5 text-sm font-medium text-rose-700">{message}</p>}
+
+      <form onSubmit={createClass} className="mt-5 rounded-2xl border border-slate-200 bg-white p-5">
+        <p className="mb-3 flex items-center gap-2 font-bold">
+          <Plus size={16} /> Create a class
+        </p>
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <input
+            value={newName}
+            onChange={(e) => setNewName(e.target.value)}
+            placeholder="Class name, such as 5 Falcons"
+            className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
+          />
+          <input
+            value={newSchool}
+            onChange={(e) => setNewSchool(e.target.value)}
+            placeholder="School (optional)"
+            className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
+          />
+          <button
+            type="submit"
+            disabled={creating || !newName.trim()}
+            className="rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+          >
+            {creating ? "Creating…" : "Create"}
+          </button>
+        </div>
+      </form>
+
+      {classes.length === 0 ? (
+        <p className="py-10 text-center text-slate-500">No classes yet. Create one above.</p>
+      ) : (
+        <div className="mt-5 space-y-5">
+          {classes.map((c) => (
+            <section key={c.id} className="rounded-2xl border border-slate-200 bg-white p-5">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h2 className="flex items-center gap-2 text-lg font-bold">
+                    <Users size={17} className="text-indigo-600" /> {c.name}
+                  </h2>
+                  <p className="text-xs text-slate-500">
+                    {c.school ? `${c.school} · ` : ""}
+                    {c.members.length} {c.members.length === 1 ? "pupil" : "pupils"}
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => navigator.clipboard?.writeText(c.join_code)}
+                    className="flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 font-mono text-sm font-bold tracking-widest text-slate-800 hover:bg-slate-200"
+                    title="Class code. Press to copy."
+                  >
+                    {c.join_code} <Copy size={13} />
+                  </button>
+                  <Link
+                    href={`/teacher/assign?classId=${c.id}`}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-700"
+                  >
+                    <ClipboardList size={14} /> Set homework
+                  </Link>
+                  <Link
+                    href={`/teacher/classes/${c.id}`}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+                  >
+                    <BarChart3 size={14} /> Results
+                  </Link>
+                </div>
+              </div>
+
+              {c.members.length > 0 && (
+                <ul className="mt-4 divide-y divide-slate-100 rounded-xl border border-slate-100">
+                  {c.members.map((m) => (
+                    <li key={m.id} className="flex items-center gap-3 px-3 py-2">
+                      <Link href={`/teacher/classes/${c.id}/pupil/${m.id}`} className="min-w-0 flex-1 truncate text-sm font-medium text-slate-900 hover:text-indigo-700 hover:underline">
+                        {m.name}
+                      </Link>
+                      {m.hasLogin && (
+                        <button
+                          type="button"
+                          onClick={() => newPasscode(c, m)}
+                          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-100"
+                          title="For a pupil who has lost their passcode"
+                        >
+                          <KeyRound size={13} /> New passcode
+                        </button>
+                      )}
+                      <button type="button" onClick={() => removePupil(c, m)} className="rounded-lg p-1.5 text-slate-300 hover:bg-rose-50 hover:text-rose-600" title="Remove from class">
+                        <Trash2 size={15} />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <div className="mt-4">
+                <label htmlFor={`names-${c.id}`} className="flex items-center gap-2 text-sm font-semibold text-slate-800">
+                  <UserPlus size={15} /> Add pupils
+                </label>
+                <p className="mt-0.5 text-xs text-slate-500">
+                  One name on each line. First name and the first letter of the surname is enough, such as &quot;Amara K&quot;.
+                </p>
+                <textarea
+                  id={`names-${c.id}`}
+                  value={names[c.id] || ""}
+                  onChange={(e) => setNames((n) => ({ ...n, [c.id]: e.target.value }))}
+                  rows={3}
+                  placeholder={"Amara K\nBen T\nChloe W"}
+                  className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
                 />
                 <button
-                  type="submit"
-                  disabled={creating || !newName.trim()}
-                  className="rounded-xl bg-indigo-600 text-white px-5 py-2 text-sm font-semibold hover:bg-indigo-700 disabled:opacity-50"
+                  type="button"
+                  onClick={() => addPupils(c)}
+                  disabled={adding === c.id || !(names[c.id] || "").trim()}
+                  className="mt-2 rounded-xl bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 disabled:opacity-50"
                 >
-                  {creating ? "Creating…" : "Create"}
+                  {adding === c.id ? "Adding…" : "Add and make login slips"}
                 </button>
               </div>
-            </form>
+            </section>
+          ))}
+        </div>
+      )}
 
-            {classes.length === 0 ? (
-              <p className="text-center text-gray-500 py-10">No classes yet. Create one above.</p>
-            ) : (
-              <div className="space-y-5">
-                {classes.map((c) => (
-                  <section key={c.id} className="rounded-2xl border border-gray-200 bg-white p-5">
-                    <div className="flex items-center justify-between mb-3">
-                      <div>
-                        <h2 className="font-bold text-gray-900 flex items-center gap-2">
-                          <Users size={16} className="text-indigo-600" /> {c.name}
-                        </h2>
-                        {c.school && <p className="text-[12px] text-gray-400">{c.school}</p>}
-                      </div>
-                      <button
-                        onClick={() => navigator.clipboard?.writeText(c.join_code)}
-                        className="flex items-center gap-1.5 rounded-lg bg-gray-100 px-3 py-1.5 text-sm font-mono text-gray-700 hover:bg-gray-200"
-                        title="Copy join code"
-                      >
-                        {c.join_code} <Copy size={13} />
-                      </button>
-                    </div>
-
-                    {/* Members */}
-                    {c.members.length === 0 ? (
-                      <p className="text-sm text-gray-400 mb-3">No students yet.</p>
-                    ) : (
-                      <div className="divide-y divide-gray-100 mb-3">
-                        {c.members.map((m) => (
-                          <div key={m.id} className="flex items-center gap-3 py-2">
-                            <div className="flex-1 min-w-0">
-                              <p className="text-sm font-medium text-gray-800 truncate">{m.name}</p>
-                              <p className="text-[12px] text-gray-400 truncate">
-                                {m.email}
-                                {m.yearGroup ? ` · ${m.yearGroup}` : ""}
-                              </p>
-                            </div>
-                            <div className="flex items-center gap-3 shrink-0 text-[13px]">
-                              <span className="text-gray-500">{m.attempted} practised</span>
-                              <span className="flex items-center gap-1 text-amber-600 font-semibold">
-                                <Star size={13} className="fill-amber-400 text-amber-400" /> {m.mastered}
-                              </span>
-                              <button
-                                onClick={() => removeMember(c.id, m.id)}
-                                className="text-gray-300 hover:text-rose-500"
-                                title="Remove from class"
-                              >
-                                <Trash2 size={15} />
-                              </button>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    {/* Add member */}
-                    <div className="flex gap-2">
-                      <input
-                        value={addEmail[c.id] || ""}
-                        onChange={(e) => setAddEmail((mm) => ({ ...mm, [c.id]: e.target.value }))}
-                        onKeyDown={(e) => e.key === "Enter" && addMember(c.id)}
-                        placeholder="Add student by email"
-                        className="flex-1 rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
-                      />
-                      <button
-                        onClick={() => addMember(c.id)}
-                        className="flex items-center gap-1.5 rounded-xl bg-indigo-50 text-indigo-700 px-4 py-2 text-sm font-semibold hover:bg-indigo-100"
-                      >
-                        <UserPlus size={15} /> Add
-                      </button>
-                    </div>
-
-                    {/* Assign work */}
-                    <div className="mt-3 pt-3 border-t border-gray-100">
-                      <Link
-                        href={`/teacher/assign?classId=${c.id}`}
-                        className="text-sm text-indigo-600 hover:text-indigo-800 font-medium"
-                      >
-                        Assign work to this class →
-                      </Link>
-                    </div>
-                  </section>
-                ))}
-              </div>
-            )}
-          </>
-        )}
-      </main>
-    </div>
+      {slips && <LoginSheet {...slips} onClose={() => setSlips(null)} />}
+    </TeacherShell>
   );
 }

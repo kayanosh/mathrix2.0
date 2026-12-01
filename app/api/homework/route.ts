@@ -1,0 +1,171 @@
+import { NextRequest, NextResponse } from "next/server";
+import { supabaseAdmin } from "@/lib/supabase/admin";
+import { allowRequest } from "@/lib/rate-limit";
+import { getKS2TopicById, KS2_SUBJECT_META } from "@/lib/ks2";
+import { draftHomework } from "@/lib/homework/generate";
+import { cleanQuestions } from "@/lib/homework/marking";
+import {
+  attemptsFor,
+  classOwnedBy,
+  classesOfPupil,
+  forbidden,
+  getCaller,
+  homeworkForClasses,
+  isSetupMissing,
+  notFound,
+  pupilsOfClass,
+  setupNeeded,
+  unauthorised,
+} from "@/lib/homework/store";
+import { homeworkResults, pupilHomeworkList } from "@/lib/homework/summary";
+
+const noStore = { headers: { "Cache-Control": "private, no-store" } };
+
+/**
+ * GET /api/homework
+ *   a teacher, ?classId=   the homework set for that class, with how many have handed in
+ *   a pupil                their own homework: what is still to do, and their scores
+ */
+export async function GET(req: NextRequest) {
+  const caller = await getCaller();
+  if (!caller) return unauthorised();
+
+  if (caller.isStaff) {
+    const cls = await classOwnedBy(caller.id, req.nextUrl.searchParams.get("classId") || "");
+    if (!cls) return notFound("Class not found");
+    const { homework, error } = await homeworkForClasses([cls.id]);
+    if (isSetupMissing(error)) return setupNeeded();
+    const pupils = await pupilsOfClass(cls.id);
+    const attempts = await attemptsFor(homework.map((h) => h.id));
+    return NextResponse.json(
+      {
+        homework: homework.map((hw) => {
+          const results = homeworkResults(hw, pupils, attempts);
+          return {
+            id: hw.id,
+            title: hw.title,
+            topicName: hw.topicName,
+            dueDate: hw.dueDate,
+            createdAt: hw.createdAt,
+            questionCount: hw.questions.length,
+            setFor: results.setFor,
+            handedIn: results.handedIn,
+            average: results.average,
+          };
+        }),
+      },
+      noStore,
+    );
+  }
+
+  const classIds = await classesOfPupil(caller.id);
+  const { homework, error } = await homeworkForClasses(classIds);
+  if (isSetupMissing(error)) return NextResponse.json({ homework: [] }, noStore);
+  const attempts = await attemptsFor(homework.map((h) => h.id), caller.id);
+  return NextResponse.json(
+    {
+      // The questions and their answers stay on the server.
+      homework: pupilHomeworkList(
+        caller.id,
+        homework.map(({ questions, ...hw }) => ({ ...hw, questionCount: questions.length })),
+        attempts,
+      ),
+    },
+    noStore,
+  );
+}
+
+/**
+ * POST /api/homework   (teachers)
+ *   { action: "draft", topicId, skills, tier, count }          writes questions to look over
+ *   { action: "set", classId, topicId, title, skills, tier, dueDate, pupilIds, questions }
+ *   { action: "delete", id }
+ */
+export async function POST(req: NextRequest) {
+  const caller = await getCaller();
+  if (!caller) return unauthorised();
+  if (!caller.isStaff) return forbidden();
+
+  const body = await req.json().catch(() => ({}));
+
+  if (body.action === "delete") {
+    // The questions and every attempt go with it.
+    const { error } = await supabaseAdmin.from("assignments").delete().eq("id", String(body.id || "")).eq("teacher_id", caller.id);
+    if (error) return NextResponse.json({ error: "Could not delete it." }, { status: 500 });
+    return NextResponse.json({ ok: true });
+  }
+
+  const context = getKS2TopicById(String(body.topicId || ""));
+  if (!context) return NextResponse.json({ error: "Choose a topic." }, { status: 400 });
+  const chosen: string[] = Array.isArray(body.skills)
+    ? body.skills.map((s: unknown) => String(s)).filter((s: string) => context.topic.subtopics.includes(s))
+    : [];
+  const skills = chosen.length ? chosen : context.topic.subtopics;
+  const tier = ["developing", "secure", "greater_depth"].includes(body.tier) ? String(body.tier) : "secure";
+  const subject = KS2_SUBJECT_META[context.subject.id]?.name ?? context.subject.name;
+
+  if (body.action === "draft") {
+    // Each draft is two paid calls. Twenty an hour is more than a teacher needs.
+    if (!allowRequest(`homework-draft:${caller.id}`, 20, 3_600_000)) {
+      return NextResponse.json({ error: "That is a lot of homework for one hour. Try again later." }, { status: 429 });
+    }
+    const count = Math.min(Math.max(Number(body.count) || 8, 3), 12);
+    try {
+      const questions = await draftHomework({ subject, topic: context.topic.name, year: context.year, skills, tier, count });
+      return NextResponse.json({ questions }, noStore);
+    } catch (err) {
+      console.error("homework draft error:", (err as Error).message);
+      return NextResponse.json({ error: "Could not write the questions. Try again." }, { status: 502 });
+    }
+  }
+
+  if (body.action === "set") {
+    const cls = await classOwnedBy(caller.id, String(body.classId || ""));
+    if (!cls) return notFound("Class not found");
+    const questions = cleanQuestions(body.questions, 20);
+    if (questions.length === 0) return NextResponse.json({ error: "The homework has no questions." }, { status: 400 });
+
+    const classPupils = new Set((await pupilsOfClass(cls.id)).map((p) => p.id));
+    const pupilIds: string[] = Array.isArray(body.pupilIds)
+      ? body.pupilIds.map((id: unknown) => String(id)).filter((id: string) => classPupils.has(id))
+      : [];
+    const dueDate = /^\d{4}-\d{2}-\d{2}$/.test(String(body.dueDate || "")) ? String(body.dueDate) : null;
+
+    const { data: row, error } = await supabaseAdmin
+      .from("assignments")
+      .insert({
+        teacher_id: caller.id,
+        class_id: cls.id,
+        kind: "questions",
+        title: String(body.title || "").trim().slice(0, 120) || context.topic.name,
+        topic_id: context.topic.id,
+        topic_name: context.topic.name,
+        subject,
+        target: context.section,
+        tier,
+        skills,
+        // Empty means everyone; the column holds null for that.
+        pupil_ids: pupilIds.length > 0 && pupilIds.length < classPupils.size ? pupilIds : null,
+        due_date: dueDate,
+      })
+      .select("id")
+      .single();
+    if (isSetupMissing(error)) return setupNeeded();
+    if (error || !row) {
+      console.error("homework set error:", error?.message);
+      return NextResponse.json({ error: "Could not set the homework." }, { status: 500 });
+    }
+
+    const { error: setError } = await supabaseAdmin.from("homework_questions").insert({ assignment_id: row.id, questions });
+    if (setError) {
+      // Homework with no questions would show to pupils as work they cannot do.
+      await supabaseAdmin.from("assignments").delete().eq("id", row.id);
+      if (isSetupMissing(setError)) return setupNeeded();
+      console.error("homework set error (questions):", setError.message);
+      return NextResponse.json({ error: "Could not set the homework." }, { status: 500 });
+    }
+    return NextResponse.json({ id: row.id });
+  }
+
+  return NextResponse.json({ error: "Unknown action" }, { status: 400 });
+}

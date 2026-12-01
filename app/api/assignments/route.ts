@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { ks2SkillKey } from "@/lib/ks2";
+import { topicMastered } from "@/lib/homework/topic-progress";
 
 async function getCaller() {
   const supabase = await createClient();
@@ -13,6 +13,32 @@ async function getCaller() {
     .eq("id", user.id)
     .single();
   return { user, role: profile?.role ?? "student" };
+}
+
+interface AssignmentRow {
+  id: string;
+  class_id: string;
+  topic_id: string;
+  topic_name: string;
+  subject: string | null;
+  target: string | null;
+  tier: string | null;
+  due_date: string | null;
+  created_at: string;
+  kind?: string | null;
+}
+
+/**
+ * Marked homework is kept in the same table and has its own routes
+ * (/api/homework). Here it is left out, read from the row so this still works
+ * on a database where the "kind" column has not been added yet.
+ */
+function topicWorkOnly(rows: AssignmentRow[] | null): AssignmentRow[] {
+  return (rows || [])
+    .filter((row) => row.kind !== "questions")
+    .map(({ id, class_id, topic_id, topic_name, subject, target, tier, due_date, created_at }) => ({
+      id, class_id, topic_id, topic_name, subject, target, tier, due_date, created_at,
+    }));
 }
 
 /**
@@ -28,11 +54,12 @@ export async function GET(req: NextRequest) {
     const classId = req.nextUrl.searchParams.get("classId");
     let q = supabaseAdmin
       .from("assignments")
-      .select("id, class_id, topic_id, topic_name, subject, target, tier, due_date, created_at")
+      .select("*")
       .eq("teacher_id", user.id)
       .order("created_at", { ascending: false });
     if (classId) q = q.eq("class_id", classId);
-    const { data: assignments, error } = await q;
+    const { data: rows, error } = await q;
+    const assignments = topicWorkOnly(rows);
     if (error) {
       console.error("assignments GET (teacher) error:", error);
       return NextResponse.json({ error: "Internal error" }, { status: 500 });
@@ -51,24 +78,23 @@ export async function GET(req: NextRequest) {
     }
 
     const allStudentIds = Array.from(new Set((members || []).map((m) => m.student_id)));
-    const masteryKeys = Array.from(new Set((assignments || []).map((a) => ks2SkillKey(a.topic_name, "Mastery quiz"))));
-    const { data: progress } = allStudentIds.length && masteryKeys.length
+    // A star is saved under "Topic — the skill the quiz was on". This used to
+    // look for "Topic — Mastery quiz", a name the quiz only uses for a topic
+    // with no skills, so the count stayed at nought whatever pupils did.
+    const { data: progress } = allStudentIds.length && (assignments || []).length
       ? await supabaseAdmin
           .from("skill_progress")
           .select("user_id, skill_key, mastered_at")
           .in("user_id", allStudentIds)
-          .in("skill_key", masteryKeys)
+          .not("mastered_at", "is", null)
       : { data: [] as { user_id: string; skill_key: string; mastered_at: string | null }[] };
 
-    // Set of "studentId|skillKey" that are mastered.
-    const masteredSet = new Set(
-      (progress || []).filter((p) => p.mastered_at).map((p) => `${p.user_id}|${p.skill_key}`)
-    );
+    const masteredBy = new Map<string, string[]>();
+    for (const p of progress || []) masteredBy.set(p.user_id, [...(masteredBy.get(p.user_id) || []), p.skill_key]);
 
     const shaped = (assignments || []).map((a) => {
       const memberIds = membersByClass.get(a.class_id) || [];
-      const key = ks2SkillKey(a.topic_name, "Mastery quiz");
-      const completed = memberIds.filter((sid) => masteredSet.has(`${sid}|${key}`)).length;
+      const completed = memberIds.filter((sid) => topicMastered(a.topic_name, masteredBy.get(sid) || [])).length;
       return { ...a, total: memberIds.length, completed };
     });
 
@@ -83,13 +109,17 @@ export async function GET(req: NextRequest) {
   const classIds = (myClasses || []).map((m) => m.class_id);
   if (classIds.length === 0) return NextResponse.json({ assignments: [] });
 
-  const { data: assignments } = await supabaseAdmin
+  const { data: rows } = await supabaseAdmin
     .from("assignments")
-    .select("id, class_id, topic_id, topic_name, subject, target, tier, due_date")
+    .select("*")
     .in("class_id", classIds)
     .order("created_at", { ascending: false });
 
-  return NextResponse.json({ assignments: assignments || [] });
+  return NextResponse.json({
+    assignments: topicWorkOnly(rows).map(({ id, class_id, topic_id, topic_name, subject, target, tier, due_date }) => ({
+      id, class_id, topic_id, topic_name, subject, target, tier, due_date,
+    })),
+  });
 }
 
 /**

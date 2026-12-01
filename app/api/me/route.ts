@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCallerProfile } from "@/lib/centre";
 import { isStaffRole } from "@/lib/ks2-staff-content";
+import { supabaseAdmin } from "@/lib/supabase/admin";
 
 /**
  * The caller's own role.
@@ -17,11 +18,18 @@ import { isStaffRole } from "@/lib/ks2-staff-content";
  */
 export async function GET() {
   const profile = await getCallerProfile().catch(() => null);
+  // A pupil made by a teacher: signs in with a class code, has no email of
+  // their own, and is shown by the name their teacher typed.
+  const { data: pupil } = profile
+    ? await supabaseAdmin.from("pupil_logins").select("display_name").eq("pupil_id", profile.id).maybeSingle()
+    : { data: null };
   return NextResponse.json(
     {
       signedIn: !!profile,
       role: profile?.role ?? null,
       isStaff: isStaffRole(profile?.role),
+      isPupil: !!pupil,
+      name: pupil?.display_name ?? profile?.full_name ?? null,
     },
     // Per-user data — must never land in a shared or CDN cache.
     { headers: { "Cache-Control": "private, no-store" } },

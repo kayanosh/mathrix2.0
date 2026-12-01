@@ -56,6 +56,22 @@ export function getSkillData(): SkillData {
   }
 }
 
+/**
+ * Forget the progress kept in this browser.
+ *
+ * A classroom tablet is used by one pupil after another. What is kept here has
+ * no name on it, so when a pupil signs in or out it is cleared: their own
+ * record is on the server, under their login.
+ */
+export function clearSkillData(): void {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.removeItem(SKILLS_KEY);
+  } catch {
+    // ignore storage errors
+  }
+}
+
 function writeSkillData(data: SkillData): void {
   try {
     localStorage.setItem(SKILLS_KEY, JSON.stringify(data));

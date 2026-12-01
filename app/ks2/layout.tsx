@@ -12,7 +12,10 @@ export default function KS2Layout({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const onSchoolPage = pathname === "/ks2/school";
+    // Signing in and doing homework do not wait on a school being chosen: a
+    // pupil following the address on their slip goes straight to the page.
+    const onSchoolPage =
+      pathname === "/ks2/school" || pathname === "/ks2/login" || pathname.startsWith("/ks2/homework/");
     const school = getKS2School();
 
     if (!school && !onSchoolPage) {
