@@ -12,6 +12,7 @@ import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { cleanQuestions, type HomeworkQuestion, type MarkedAnswer } from "./marking";
 import type { Attempt, Homework, Pupil } from "./summary";
+import type { Stars } from "./learn";
 
 export interface Caller {
   id: string;
@@ -113,9 +114,13 @@ interface AssignmentRow {
 const ASSIGNMENT_COLUMNS =
   "id, class_id, teacher_id, title, topic_id, topic_name, subject, tier, skills, pupil_ids, due_date, created_at, kind";
 
-function toHomework(row: AssignmentRow, questions: HomeworkQuestion[]): Homework & { classId: string; topicId: string; subject: string | null; tier: string | null; skills: string[] } {
+/** The kinds of homework this file reads: marked questions, and a skill to earn the star for. */
+const KINDS = ["questions", "learn"];
+
+function toHomework(row: AssignmentRow, questions: HomeworkQuestion[]): Homework & { classId: string; topicId: string; subject: string | null; tier: string | null; skills: string[]; kind: "questions" | "learn" } {
   return {
     id: row.id,
+    kind: row.kind === "learn" ? "learn" : "questions",
     classId: row.class_id,
     title: row.title || row.topic_name,
     topicId: row.topic_id,
@@ -141,7 +146,7 @@ export async function homeworkForClasses(
     .from("assignments")
     .select(ASSIGNMENT_COLUMNS)
     .in("class_id", classIds)
-    .eq("kind", "questions")
+    .in("kind", KINDS)
     .order("created_at", { ascending: false });
   if (error) return { homework: [], error };
 
@@ -157,7 +162,8 @@ export async function homeworkForClasses(
 
 export async function homeworkById(id: string): Promise<StoredHomework | null> {
   const { data: row } = await supabaseAdmin.from("assignments").select(ASSIGNMENT_COLUMNS).eq("id", id).maybeSingle();
-  if (!row || row.kind !== "questions") return null;
+  if (!row || !KINDS.includes(String(row.kind))) return null;
+  if (row.kind === "learn") return toHomework(row as AssignmentRow, []);
   const { data: set } = await supabaseAdmin.from("homework_questions").select("questions").eq("assignment_id", id).maybeSingle();
   return toHomework(row as AssignmentRow, cleanQuestions(set?.questions, 40));
 }
@@ -202,4 +208,47 @@ export async function attemptsFor(homeworkIds: string[], pupilId?: string): Prom
 export async function classesOfPupil(pupilId: string): Promise<string[]> {
   const { data } = await supabaseAdmin.from("class_members").select("class_id").eq("student_id", pupilId);
   return (data ?? []).map((m) => m.class_id as string);
+}
+
+/**
+ * The stars these pupils have earned: for each pupil, each skill and when.
+ * A star is written by the server when it marks a mastery quiz that was passed.
+ */
+export async function starsOf(pupilIds: string[]): Promise<Stars> {
+  const stars: Stars = {};
+  if (pupilIds.length === 0) return stars;
+  const { data } = await supabaseAdmin
+    .from("skill_progress")
+    .select("user_id, skill_key, mastered_at")
+    .in("user_id", pupilIds)
+    .not("mastered_at", "is", null);
+  for (const row of data ?? []) {
+    (stars[row.user_id as string] ??= {})[row.skill_key as string] = row.mastered_at as string;
+  }
+  return stars;
+}
+
+export interface QuizMark {
+  topicName: string;
+  skill: string;
+  tier: string | null;
+  score: number;
+  total: number;
+  passed: boolean;
+  takenAt: string;
+}
+
+/**
+ * A pupil's mastery quiz marks, newest first. Empty when the optional table
+ * (scripts/sql/ks2-school.sql) has not been created: the stars still work.
+ */
+export async function quizMarksOf(pupilId: string): Promise<QuizMark[]> {
+  const { data, error } = await supabaseAdmin
+    .from("ks2_quiz_results")
+    .select("topic_name, skill, tier, score, total, passed, created_at")
+    .eq("user_id", pupilId)
+    .order("created_at", { ascending: false })
+    .limit(60);
+  if (error || !data) return [];
+  return data.map((r) => ({ topicName: r.topic_name, skill: r.skill, tier: r.tier, score: r.score, total: r.total, passed: r.passed, takenAt: r.created_at }));
 }

@@ -1,13 +1,16 @@
 "use client";
 
 import { use, useEffect, useState } from "react";
-import PupilReportView from "@/components/homework/PupilReportView";
+import PupilReportView, { type LearnLine, type QuizLine, type StarLine } from "@/components/homework/PupilReportView";
 import TeacherShell, { stateFor, type PageState } from "@/components/homework/TeacherShell";
 import type { PupilReport } from "@/lib/homework/summary";
 
 interface Data {
   class: { id: string; name: string };
   report: PupilReport;
+  learn?: LearnLine[];
+  stars?: StarLine[];
+  quizzes?: QuizLine[];
   practice: Array<{ skill_key: string; attempts: number; correct: number; mastered_at: string | null; last_seen: string | null }>;
 }
 
@@ -40,6 +43,9 @@ export default function PupilPage({ params }: { params: Promise<{ classId: strin
           report={data.report}
           className={data.class.name}
           practice={data.practice}
+          learn={data.learn}
+          stars={data.stars}
+          quizzes={data.quizzes}
           homeworkHref={(id) => `/teacher/homework/${id}`}
         />
       )}

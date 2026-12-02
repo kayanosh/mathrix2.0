@@ -39,7 +39,7 @@ export default function SectionPage({ section }: Props) {
           <span className="font-bold text-gray-900">Mathrix · KS2</span>
         </Link>
         <div className="flex items-center gap-3">
-          <Link href="/progress" className="flex min-h-[44px] items-center gap-1.5 rounded-full bg-white px-4 text-[15px] font-bold text-indigo-600 shadow-sm ring-1 ring-indigo-100 hover:ring-indigo-300 transition-all">
+          <Link href="/ks2/progress" className="flex min-h-[44px] items-center gap-1.5 rounded-full bg-white px-4 text-[15px] font-bold text-indigo-600 shadow-sm ring-1 ring-indigo-100 hover:ring-indigo-300 transition-all">
             <TrendingUp size={14} /> My Progress
           </Link>
           <Link href="/" className="flex min-h-[44px] items-center rounded-full px-3.5 text-[15px] font-semibold text-gray-500 hover:text-gray-900 transition-colors">

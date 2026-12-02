@@ -1,17 +1,33 @@
 "use client";
 
 import { use, useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Trash2 } from "lucide-react";
+import { CalendarDays, Check, Download, Printer, Star, Trash2 } from "lucide-react";
 import ResultsGrid from "@/components/homework/ResultsGrid";
 import TeacherShell, { stateFor, type PageState } from "@/components/homework/TeacherShell";
+import { downloadText, fileName } from "@/lib/homework/download";
+import { toCsv, type LearnResults } from "@/lib/homework/learn";
 import type { HomeworkResults, ResultRow } from "@/lib/homework/summary";
 
 interface Data {
-  homework: { id: string; title: string; topicName: string; dueDate: string | null; wholeClass: boolean };
+  homework: {
+    id: string;
+    kind: "questions" | "learn";
+    title: string;
+    topicId: string;
+    topicName: string;
+    skills: string[];
+    dueDate: string | null;
+    wholeClass: boolean;
+  };
   class: { id: string; name: string };
-  results: HomeworkResults;
+  results?: HomeworkResults;
+  learn?: LearnResults;
 }
+
+const longDate = (date: string) => new Date(`${date}T12:00:00`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+const dayOf = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "");
 
 /** The results of one piece of homework. */
 export default function HomeworkResultsPage({ params }: { params: Promise<{ id: string }> }) {
@@ -19,6 +35,8 @@ export default function HomeworkResultsPage({ params }: { params: Promise<{ id: 
   const router = useRouter();
   const [state, setState] = useState<PageState>("loading");
   const [data, setData] = useState<Data | null>(null);
+  const [editingDate, setEditingDate] = useState(false);
+  const [newDate, setNewDate] = useState("");
 
   const load = useCallback(async () => {
     const res = await fetch(`/api/homework/${encodeURIComponent(id)}`);
@@ -32,31 +50,60 @@ export default function HomeworkResultsPage({ params }: { params: Promise<{ id: 
     queueMicrotask(() => void load());
   }, [load]);
 
+  const post = (body: Record<string, unknown>) =>
+    fetch(`/api/homework/${encodeURIComponent(id)}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+
   async function override(row: ResultRow, questionId: string, correct: boolean) {
     if (!row.firstAttemptId) return;
-    await fetch(`/api/homework/${encodeURIComponent(id)}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "override", attemptId: row.firstAttemptId, questionId, correct }),
-    });
+    await post({ action: "override", attemptId: row.firstAttemptId, questionId, correct });
+    void load();
+  }
+
+  async function saveDate(date: string) {
+    await post({ action: "dueDate", dueDate: date });
+    setEditingDate(false);
     void load();
   }
 
   async function remove() {
     if (!data) return;
-    const sure = window.confirm(`Delete "${data.homework.title}"?\n\nEvery pupil's answers to it will be deleted too. This cannot be undone.`);
+    const sure = window.confirm(
+      data.homework.kind === "learn"
+        ? `Delete "${data.homework.title}"?\n\nPupils keep any stars they have earned. This cannot be undone.`
+        : `Delete "${data.homework.title}"?\n\nEvery pupil's answers to it will be deleted too. This cannot be undone.`,
+    );
     if (!sure) return;
-    await fetch("/api/homework", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "delete", id }),
-    });
+    await fetch("/api/homework", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "delete", id }) });
     router.push(`/teacher/classes/${data.class.id}`);
   }
 
+  /** Every pupil against every question, for a mark book. */
+  function downloadMarks() {
+    if (!data?.results) return;
+    const { rows, questions } = data.results;
+    const table = [
+      ["Pupil", ...questions.map((_, i) => `Q${i + 1}`), "First go", "Out of", "Best", "Goes", "Status"],
+      ...rows.map((row) => [
+        row.pupil.name,
+        ...row.marks.map((mark) => (mark === null ? "" : mark ? 1 : 0)),
+        row.first?.score ?? "",
+        row.first?.total ?? questions.length,
+        row.best?.score ?? "",
+        row.attempts,
+        row.status === "not_started" ? "not handed in" : row.status === "done_late" ? "late" : "handed in",
+      ]),
+      [],
+      ["Question", "Answer", "Right", "Answered"],
+      ...questions.map((q, i) => [`Q${i + 1}. ${q.question}`, q.answer, q.right, q.answered]),
+    ];
+    downloadText(`${fileName(data.class.name, data.homework.title)}.csv`, toCsv(table));
+  }
+
+  const hw = data?.homework;
+
   return (
     <TeacherShell
-      title={data?.homework.title ?? "Homework"}
+      title={hw?.title ?? "Homework"}
       back={{ href: data ? `/teacher/classes/${data.class.id}` : "/teacher/classes", label: data?.class.name ?? "My classes" }}
       state={state}
       wide
@@ -68,25 +115,169 @@ export default function HomeworkResultsPage({ params }: { params: Promise<{ id: 
         )
       }
     >
-      {data && (
+      {data && hw && (
         <div className="space-y-5">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight">{data.homework.title}</h1>
-            <p className="mt-1 text-sm text-slate-600">
-              {data.class.name} · {data.homework.topicName}
-              {data.homework.dueDate
-                ? ` · due ${new Date(`${data.homework.dueDate}T12:00:00`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}`
-                : ""}
-              {data.homework.wholeClass ? "" : " · set for chosen pupils"}
-            </p>
+          {/* On paper only the worksheet is wanted: these are taken out, not just hidden, so they leave no blank pages. */}
+          <div className="flex flex-wrap items-end justify-between gap-3 print:hidden">
+            <div>
+              <h1 className="text-2xl font-bold tracking-tight">{hw.title}</h1>
+              <p className="mt-1 text-sm text-slate-600">
+                {data.class.name} · {hw.topicName}
+                {hw.dueDate ? ` · due ${longDate(hw.dueDate)}` : " · no due date"}
+                {hw.wholeClass ? "" : " · set for chosen pupils"}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {editingDate ? (
+                <form
+                  className="flex items-center gap-2"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    void saveDate(newDate);
+                  }}
+                >
+                  <input type="date" value={newDate} onChange={(e) => setNewDate(e.target.value)} aria-label="New due date" className="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                  <button type="submit" className="rounded-xl bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
+                    Save
+                  </button>
+                  <button type="button" onClick={() => setEditingDate(false)} className="rounded-xl px-2.5 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100">
+                    Cancel
+                  </button>
+                </form>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setNewDate(hw.dueDate ?? "");
+                    setEditingDate(true);
+                  }}
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+                >
+                  <CalendarDays size={15} /> Change due date
+                </button>
+              )}
+              {data.results && (
+                <>
+                  <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+                    <Printer size={15} /> Print as a worksheet
+                  </button>
+                  <button type="button" onClick={downloadMarks} className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+                    <Download size={15} /> Download marks
+                  </button>
+                </>
+              )}
+            </div>
           </div>
-          <ResultsGrid
-            results={data.results}
-            pupilHref={(pupilId) => `/teacher/classes/${data.class.id}/pupil/${pupilId}`}
-            onOverride={override}
-          />
+
+          {data.results && (
+            <div className="print:hidden">
+              <ResultsGrid results={data.results} pupilHref={(pupilId) => `/teacher/classes/${data.class.id}/pupil/${pupilId}`} onOverride={override} />
+            </div>
+          )}
+
+          {/* A skill to learn: who has the star. */}
+          {data.learn && (
+            <>
+              <div className="grid grid-cols-3 gap-3">
+                <Figure label="Done" value={`${data.learn.done} of ${data.learn.setFor}`} />
+                <Figure label="Started" value={String(data.learn.started)} />
+                <Figure label="Not started" value={String(data.learn.setFor - data.learn.done - data.learn.started)} />
+              </div>
+              <p className="text-sm text-slate-600">
+                A pupil finishes this by earning the star for {hw.skills.length === 1 ? "this skill" : "each of these skills"}: they pass its Mastery Quiz, three right of four.{" "}
+                <Link href={`/teacher/teach/${hw.topicId}`} className="font-semibold text-indigo-600 hover:underline">
+                  Teach it to the class
+                </Link>
+              </p>
+              <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+                <table className="w-full min-w-[480px] border-collapse text-sm">
+                  <thead>
+                    <tr className="border-b border-slate-200 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      <th className="px-4 py-3">Pupil</th>
+                      {hw.skills.map((skill) => (
+                        <th key={skill} className="px-3 py-3 text-center normal-case tracking-normal">
+                          {skill}
+                        </th>
+                      ))}
+                      <th className="px-3 py-3">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.learn.rows.map((row) => (
+                      <tr key={row.pupil.id} className="border-b border-slate-100 last:border-0">
+                        <td className="px-4 py-2.5 font-medium">
+                          <Link href={`/teacher/classes/${data.class.id}/pupil/${row.pupil.id}`} className="text-slate-900 hover:text-indigo-700 hover:underline">
+                            {row.pupil.name}
+                          </Link>
+                        </td>
+                        {row.skills.map((s) => (
+                          <td key={s.skill} className="px-3 py-2 text-center">
+                            {s.starredAt ? (
+                              <span className="inline-flex items-center gap-1 rounded-lg bg-amber-100 px-2 py-1 text-xs font-bold text-amber-800" title={`Star earned ${dayOf(s.starredAt)}`}>
+                                <Star size={12} className="fill-amber-500 text-amber-500" /> {dayOf(s.starredAt)}
+                              </span>
+                            ) : (
+                              <span className="inline-block rounded-lg border border-dashed border-rose-300 px-2 py-1 text-xs font-semibold text-rose-500">not yet</span>
+                            )}
+                          </td>
+                        ))}
+                        <td className="px-3 py-2">
+                          {row.status === "not_started" ? (
+                            <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-500">{row.starred > 0 ? "Started" : "Not started"}</span>
+                          ) : (
+                            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${row.status === "done_late" ? "bg-amber-50 text-amber-700" : "bg-emerald-50 text-emerald-700"}`}>
+                              <Check size={12} strokeWidth={3} /> {row.status === "done_late" ? "Done, late" : "Done"}
+                            </span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
+
+          {/* On paper: the questions for pupils, then the answers on a page of their own. */}
+          {data.results && (
+            <div className="tutor-print-root hidden print:block">
+              <h1 style={{ fontSize: "20px", fontWeight: 700 }}>{hw.title}</h1>
+              <p style={{ fontSize: "12px", margin: "2px 0 14px" }}>
+                {data.class.name}
+                {hw.dueDate ? ` · due ${longDate(hw.dueDate)}` : ""}
+                {"  ·  Name: ______________________"}
+              </p>
+              <ol style={{ paddingLeft: "22px", fontSize: "15px", lineHeight: 1.5 }}>
+                {data.results.questions.map((q) => (
+                  <li key={q.id} style={{ marginBottom: "30px", breakInside: "avoid" }}>
+                    {q.question}
+                    <div style={{ marginTop: "22px", borderBottom: "1px solid #999", width: "60%" }} />
+                  </li>
+                ))}
+              </ol>
+              <div style={{ breakBefore: "page" }}>
+                <h2 style={{ fontSize: "16px", fontWeight: 700, marginBottom: "8px" }}>Answers: {hw.title}</h2>
+                <ol style={{ paddingLeft: "22px", fontSize: "14px", lineHeight: 1.6 }}>
+                  {data.results.questions.map((q) => (
+                    <li key={q.id}>
+                      {q.question} <strong>{q.answer}</strong>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          )}
         </div>
       )}
     </TeacherShell>
+  );
+}
+
+function Figure({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3">
+      <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">{label}</p>
+      <p className="mt-1 text-2xl font-bold tabular-nums text-slate-900">{value}</p>
+    </div>
   );
 }

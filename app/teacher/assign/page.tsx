@@ -28,6 +28,7 @@ interface Draft {
 
 interface SetHomework {
   id: string;
+  kind?: "questions" | "learn";
   title: string;
   topicName: string;
   dueDate: string | null;
@@ -71,6 +72,8 @@ function AssignInner() {
   const [setting, setSetting] = useState(false);
   const [message, setMessage] = useState("");
   const [existing, setExisting] = useState<SetHomework[]>([]);
+  // Questions to answer, marked by the site; or a skill to learn, done when its star is earned.
+  const [mode, setMode] = useState<"questions" | "learn">("questions");
 
   const topic = useMemo(() => (topicId ? getKS2TopicById(topicId) : null), [topicId]);
   const current = classes.find((c) => c.id === classId) ?? null;
@@ -200,6 +203,55 @@ function AssignInner() {
     router.push(`/teacher/homework/${body.id}`);
   }
 
+  async function setLearn() {
+    if (!topic || skills.length === 0) return;
+    setSetting(true);
+    setMessage("");
+    const res = await fetch("/api/homework", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "setLearn", classId, topicId, title: learnTitle, skills, tier, dueDate, pupilIds: everyone ? [] : chosen }),
+    });
+    const body = await res.json().catch(() => ({}));
+    setSetting(false);
+    if (!res.ok) {
+      if (res.status === 503 && body.setupNeeded) setState("setup");
+      else setMessage(body.error || "Could not set the homework.");
+      return;
+    }
+    router.push(`/teacher/homework/${body.id}`);
+  }
+
+  // What pupils see a learn homework called, unless the teacher types their own.
+  const learnTitle = title && title !== topic?.topic.name ? title : skills.length === 1 ? `Learn: ${skills[0]}` : topic ? `Learn: ${topic.topic.name}` : "";
+  const who = (
+    <>
+      <fieldset className="text-sm font-medium text-slate-700">
+        <legend>Who it is for</legend>
+        <div className="mt-2 flex gap-4 font-normal">
+          <label className="flex cursor-pointer items-center gap-2">
+            <input type="radio" checked={everyone} onChange={() => setEveryone(true)} className="h-4 w-4 text-indigo-600" />
+            The whole class
+          </label>
+          <label className="flex cursor-pointer items-center gap-2">
+            <input type="radio" checked={!everyone} onChange={() => setEveryone(false)} className="h-4 w-4 text-indigo-600" />
+            Chosen pupils
+          </label>
+        </div>
+      </fieldset>
+    </>
+  );
+  const chosenPupils = !everyone && current && (
+    <div className="mt-3 grid grid-cols-2 gap-1 rounded-xl border border-slate-200 p-2 sm:grid-cols-3">
+      {current.members.map((m) => (
+        <label key={m.id} className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-slate-50">
+          <input type="checkbox" checked={chosen.includes(m.id)} onChange={() => setChosen((list) => toggle(list, m.id))} className="h-4 w-4 rounded border-slate-300 text-indigo-600" />
+          <span className="truncate">{m.name}</span>
+        </label>
+      ))}
+    </div>
+  );
+
   return (
     <TeacherShell title="Set homework" back={{ href: "/teacher/classes", label: "My classes" }} state={state}>
       <h1 className="text-2xl font-bold tracking-tight">Set homework</h1>
@@ -218,7 +270,30 @@ function AssignInner() {
       ) : (
         <>
           <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-5">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-500">1. What it is on</p>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Kind of homework">
+              {(
+                [
+                  ["questions", "Questions to answer", "A set of questions on the topic. Every pupil gets the same ones, and the site marks them."],
+                  ["learn", "A skill to learn", "Pupils work through the lesson and earn the skill's star by passing its Mastery Quiz."],
+                ] as const
+              ).map(([value, label, blurb]) => (
+                <button
+                  key={value}
+                  type="button"
+                  role="radio"
+                  aria-checked={mode === value}
+                  onClick={() => {
+                    setMode(value);
+                    setMessage("");
+                  }}
+                  className={`rounded-xl border-2 px-4 py-3 text-left ${mode === value ? "border-indigo-500 bg-indigo-50" : "border-slate-200 bg-white hover:border-slate-300"}`}
+                >
+                  <span className="block text-sm font-bold text-slate-900">{label}</span>
+                  <span className="mt-0.5 block text-xs leading-snug text-slate-600">{blurb}</span>
+                </button>
+              ))}
+            </div>
+            <p className="mt-5 text-xs font-bold uppercase tracking-wider text-slate-500">1. What it is on</p>
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <label className="text-sm font-medium text-slate-700">
                 Class
@@ -252,7 +327,10 @@ function AssignInner() {
               <>
                 <fieldset className="mt-4">
                   <legend className="text-sm font-medium text-slate-700">
-                    Skills <span className="font-normal text-slate-500">(leave all unticked for the whole topic)</span>
+                    Skills{" "}
+                    <span className="font-normal text-slate-500">
+                      {mode === "learn" ? "(tick the skill or skills to learn, up to four)" : "(leave all unticked for the whole topic)"}
+                    </span>
                   </legend>
                   <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                     {topic.topic.subtopics.map((s) => (
@@ -280,38 +358,75 @@ function AssignInner() {
                       ))}
                     </select>
                   </label>
-                  <label className="text-sm font-medium text-slate-700">
-                    Questions
-                    <select value={count} onChange={(e) => setCount(Number(e.target.value))} className={field}>
-                      {COUNTS.map((n) => (
-                        <option key={n} value={n}>
-                          {n}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                  {mode === "questions" && (
+                    <label className="text-sm font-medium text-slate-700">
+                      Questions
+                      <select value={count} onChange={(e) => setCount(Number(e.target.value))} className={field}>
+                        {COUNTS.map((n) => (
+                          <option key={n} value={n}>
+                            {n}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
                   <label className="text-sm font-medium text-slate-700">
                     Due <span className="font-normal text-slate-500">(optional)</span>
                     <input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} className={field} />
                   </label>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={write}
-                  disabled={writing}
-                  className="mt-4 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
-                >
-                  {writing ? <Loader2 size={15} className="animate-spin" /> : <Sparkles size={15} />}
-                  {writing ? "Writing and checking the questions…" : drafts ? "Write a new set" : "Write the questions"}
-                </button>
+                {mode === "questions" && (
+                  <button
+                    type="button"
+                    onClick={write}
+                    disabled={writing}
+                    className="mt-4 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+                  >
+                    {writing ? <Loader2 size={15} className="animate-spin" /> : <Sparkles size={15} />}
+                    {writing ? "Writing and checking the questions…" : drafts ? "Write a new set" : "Write the questions"}
+                  </button>
+                )}
               </>
             )}
           </section>
 
           {message && <p className="mt-4 rounded-xl bg-rose-50 px-4 py-2.5 text-sm font-medium text-rose-700">{message}</p>}
 
-          {drafts && topic && (
+          {mode === "learn" && topic && (
+            <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-5">
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">2. Set it</p>
+              <p className="mt-1 text-sm text-slate-600">
+                Pupils see it in their homework list. It opens the lesson for the skill, and it is done when they have earned{" "}
+                {skills.length > 1 ? "every star" : "the star"}.
+              </p>
+              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <label className="text-sm font-medium text-slate-700">
+                  What pupils see it called
+                  <input value={learnTitle} onChange={(e) => setTitle(e.target.value)} maxLength={120} className={field} />
+                </label>
+                {who}
+              </div>
+              {chosenPupils}
+              {skills.length > 4 && <p className="mt-3 text-sm text-amber-800">Up to four skills at a time. Untick {skills.length - 4}.</p>}
+              <button
+                type="button"
+                onClick={setLearn}
+                disabled={setting || skills.length === 0 || skills.length > 4 || nobodyChosen}
+                className="mt-4 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+              >
+                {setting
+                  ? "Setting…"
+                  : skills.length === 0
+                    ? "Tick a skill above first"
+                    : `Set this to learn: ${skills.length} ${skills.length === 1 ? "skill" : "skills"} for ${
+                        everyone ? (current?.name ?? "the class") : `${chosen.length} ${chosen.length === 1 ? "pupil" : "pupils"}`
+                      }`}
+              </button>
+            </section>
+          )}
+
+          {mode === "questions" && drafts && topic && (
             <>
               <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-5">
                 <p className="text-xs font-bold uppercase tracking-wider text-slate-500">2. Read the questions</p>
@@ -403,36 +518,10 @@ function AssignInner() {
                     What pupils see it called
                     <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} className={field} />
                   </label>
-                  <fieldset className="text-sm font-medium text-slate-700">
-                    <legend>Who it is for</legend>
-                    <div className="mt-2 flex gap-4 font-normal">
-                      <label className="flex cursor-pointer items-center gap-2">
-                        <input type="radio" checked={everyone} onChange={() => setEveryone(true)} className="h-4 w-4 text-indigo-600" />
-                        The whole class
-                      </label>
-                      <label className="flex cursor-pointer items-center gap-2">
-                        <input type="radio" checked={!everyone} onChange={() => setEveryone(false)} className="h-4 w-4 text-indigo-600" />
-                        Chosen pupils
-                      </label>
-                    </div>
-                  </fieldset>
+                  {who}
                 </div>
 
-                {!everyone && current && (
-                  <div className="mt-3 grid grid-cols-2 gap-1 rounded-xl border border-slate-200 p-2 sm:grid-cols-3">
-                    {current.members.map((m) => (
-                      <label key={m.id} className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-slate-50">
-                        <input
-                          type="checkbox"
-                          checked={chosen.includes(m.id)}
-                          onChange={() => setChosen((list) => toggle(list, m.id))}
-                          className="h-4 w-4 rounded border-slate-300 text-indigo-600"
-                        />
-                        <span className="truncate">{m.name}</span>
-                      </label>
-                    ))}
-                  </div>
-                )}
+                {chosenPupils}
 
                 {noPupils && (
                   <p className="mt-3 text-sm text-amber-800">
@@ -470,16 +559,20 @@ function AssignInner() {
                       <div className="min-w-0 flex-1">
                         <p className="truncate font-semibold text-slate-900">{hw.title}</p>
                         <p className="text-xs text-slate-500">
-                          {hw.questionCount} questions
+                          {hw.kind === "learn" ? "a skill to learn" : `${hw.questionCount} questions`}
                           {hw.dueDate ? ` · due ${new Date(`${hw.dueDate}T12:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : ""}
                         </p>
                       </div>
                       <span className="flex-shrink-0 text-sm tabular-nums text-slate-600">
-                        {hw.handedIn} of {hw.setFor} in
+                        {hw.handedIn} of {hw.setFor} {hw.kind === "learn" ? "done" : "in"}
                       </span>
-                      <span className={`flex-shrink-0 rounded-lg px-2 py-1 text-xs font-bold tabular-nums ${scoreTone(hw.average)}`}>
-                        {hw.average === null ? "—" : `${hw.average}%`}
-                      </span>
+                      {hw.kind === "learn" ? (
+                        <span className="flex-shrink-0 rounded-lg bg-amber-100 px-2 py-1 text-xs font-bold text-amber-800">★ Star</span>
+                      ) : (
+                        <span className={`flex-shrink-0 rounded-lg px-2 py-1 text-xs font-bold tabular-nums ${scoreTone(hw.average)}`}>
+                          {hw.average === null ? "—" : `${hw.average}%`}
+                        </span>
+                      )}
                     </Link>
                   </li>
                 ))}

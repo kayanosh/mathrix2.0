@@ -15,9 +15,12 @@ import {
   notFound,
   pupilsOfClass,
   setupNeeded,
+  starsOf,
   unauthorised,
+  type StoredHomework,
 } from "@/lib/homework/store";
-import { homeworkResults, pupilHomeworkList } from "@/lib/homework/summary";
+import { homeworkResults, pupilHomeworkList, type Attempt, type Pupil } from "@/lib/homework/summary";
+import { asLearn, learnResults, learnRow, type Stars } from "@/lib/homework/learn";
 
 const noStore = { headers: { "Cache-Control": "private, no-store" } };
 
@@ -37,48 +40,68 @@ export async function GET(req: NextRequest) {
     if (isSetupMissing(error)) return setupNeeded();
     const pupils = await pupilsOfClass(cls.id);
     const attempts = await attemptsFor(homework.map((h) => h.id));
-    return NextResponse.json(
-      {
-        homework: homework.map((hw) => {
-          const results = homeworkResults(hw, pupils, attempts);
-          return {
-            id: hw.id,
-            title: hw.title,
-            topicName: hw.topicName,
-            dueDate: hw.dueDate,
-            createdAt: hw.createdAt,
-            questionCount: hw.questions.length,
-            setFor: results.setFor,
-            handedIn: results.handedIn,
-            average: results.average,
-          };
-        }),
-      },
-      noStore,
-    );
+    const stars = homework.some((h) => h.kind === "learn") ? await starsOf(pupils.map((p) => p.id)) : {};
+    return NextResponse.json({ homework: homework.map((hw) => homeworkLine(hw, pupils, attempts, stars)) }, noStore);
   }
 
   const classIds = await classesOfPupil(caller.id);
   const { homework, error } = await homeworkForClasses(classIds);
   if (isSetupMissing(error)) return NextResponse.json({ homework: [] }, noStore);
   const attempts = await attemptsFor(homework.map((h) => h.id), caller.id);
+  const marked = homework.filter((h) => h.kind !== "learn");
+  const toLearn = homework.filter((h) => h.kind === "learn" && (!h.pupilIds || h.pupilIds.includes(caller.id)));
+  const stars = toLearn.length ? await starsOf([caller.id]) : {};
+  const me = { id: caller.id, name: "" };
   return NextResponse.json(
     {
       // The questions and their answers stay on the server.
-      homework: pupilHomeworkList(
-        caller.id,
-        homework.map(({ questions, ...hw }) => ({ ...hw, questionCount: questions.length })),
-        attempts,
-      ),
+      homework: [
+        ...pupilHomeworkList(
+          caller.id,
+          marked.map(({ questions, ...hw }) => ({ ...hw, questionCount: questions.length })),
+          attempts,
+        ).map((item) => ({ ...item, kind: "questions" as const })),
+        // A skill to learn: done when the star is earned, and it opens the lesson.
+        ...toLearn.map((hw) => {
+          const row = learnRow(asLearn(hw), me, stars);
+          return {
+            id: hw.id,
+            kind: "learn" as const,
+            title: hw.title,
+            topicName: hw.topicName,
+            topicId: hw.topicId,
+            tier: hw.tier,
+            skills: row.skills.map((s) => ({ skill: s.skill, starred: !!s.starredAt })),
+            dueDate: hw.dueDate,
+            questionCount: 0,
+            done: row.status !== "not_started",
+            best: null,
+            starred: row.starred,
+            total: row.total,
+          };
+        }),
+      ].sort((a, b) => Number(a.done) - Number(b.done) || (a.dueDate ?? "9999").localeCompare(b.dueDate ?? "9999")),
     },
     noStore,
   );
+}
+
+/** One line of a teacher's list of homework: what it is and how many have done it. */
+function homeworkLine(hw: StoredHomework, pupils: Pupil[], attempts: Attempt[], stars: Stars) {
+  const common = { id: hw.id, kind: hw.kind, title: hw.title, topicName: hw.topicName, topicId: hw.topicId, dueDate: hw.dueDate, createdAt: hw.createdAt };
+  if (hw.kind === "learn") {
+    const results = learnResults(asLearn(hw), pupils, stars);
+    return { ...common, skills: hw.skills, questionCount: 0, setFor: results.setFor, handedIn: results.done, average: null };
+  }
+  const results = homeworkResults(hw, pupils, attempts);
+  return { ...common, questionCount: hw.questions.length, setFor: results.setFor, handedIn: results.handedIn, average: results.average };
 }
 
 /**
  * POST /api/homework   (teachers)
  *   { action: "draft", topicId, skills, tier, count }          writes questions to look over
  *   { action: "set", classId, topicId, title, skills, tier, dueDate, pupilIds, questions }
+ *   { action: "setLearn", classId, topicId, title, skills, tier, dueDate, pupilIds }   a skill to earn the star for
  *   { action: "delete", id }
  */
 export async function POST(req: NextRequest) {
@@ -117,6 +140,46 @@ export async function POST(req: NextRequest) {
       console.error("homework draft error:", (err as Error).message);
       return NextResponse.json({ error: "Could not write the questions. Try again." }, { status: 502 });
     }
+  }
+
+  if (body.action === "setLearn") {
+    // A skill to learn: no questions. It is done when the pupil has the star
+    // for every skill named, which the mastery quiz gives.
+    const cls = await classOwnedBy(caller.id, String(body.classId || ""));
+    if (!cls) return notFound("Class not found");
+    if (chosen.length === 0) return NextResponse.json({ error: "Choose at least one skill to learn." }, { status: 400 });
+    if (chosen.length > 4) return NextResponse.json({ error: "Set up to four skills at a time." }, { status: 400 });
+
+    const classPupils = new Set((await pupilsOfClass(cls.id)).map((p) => p.id));
+    const pupilIds: string[] = Array.isArray(body.pupilIds)
+      ? body.pupilIds.map((id: unknown) => String(id)).filter((id: string) => classPupils.has(id))
+      : [];
+    const dueDate = /^\d{4}-\d{2}-\d{2}$/.test(String(body.dueDate || "")) ? String(body.dueDate) : null;
+    const fallbackTitle = chosen.length === 1 ? `Learn: ${chosen[0]}` : `Learn: ${context.topic.name}`;
+    const { data: row, error } = await supabaseAdmin
+      .from("assignments")
+      .insert({
+        teacher_id: caller.id,
+        class_id: cls.id,
+        kind: "learn",
+        title: String(body.title || "").trim().slice(0, 120) || fallbackTitle.slice(0, 120),
+        topic_id: context.topic.id,
+        topic_name: context.topic.name,
+        subject,
+        target: context.section,
+        tier,
+        skills: chosen,
+        pupil_ids: pupilIds.length > 0 && pupilIds.length < classPupils.size ? pupilIds : null,
+        due_date: dueDate,
+      })
+      .select("id")
+      .single();
+    if (isSetupMissing(error)) return setupNeeded();
+    if (error || !row) {
+      console.error("homework setLearn error:", error?.message);
+      return NextResponse.json({ error: "Could not set the homework." }, { status: 500 });
+    }
+    return NextResponse.json({ id: row.id });
   }
 
   if (body.action === "set") {

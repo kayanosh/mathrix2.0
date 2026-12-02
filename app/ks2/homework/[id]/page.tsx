@@ -7,10 +7,15 @@ import { ArrowLeft, Loader2 } from "lucide-react";
 import HomeworkRunner, { type RunnerQuestion, type RunnerResult } from "@/components/homework/HomeworkRunner";
 
 interface Data {
-  homework: { id: string; title: string; topicName: string; dueDate: string | null };
+  homework: { id: string; kind?: "questions" | "learn"; title: string; topicId?: string; topicName: string; dueDate: string | null };
   questions: RunnerQuestion[];
   attempts: number;
   best: { score: number; total: number } | null;
+  first?: { score: number; total: number } | null;
+  /** The pupil's last go, to look back over: what they wrote and what was right. */
+  review?: { attemptNo: number; score: number; total: number; results: Array<{ id: string; question: string; response: string; correct: boolean; answer: string }> } | null;
+  /** A skill to learn: which stars are earned. */
+  learn?: { done: boolean; starred: number; total: number; skills: Array<{ skill: string; starred: boolean }> };
   canTryAgain: boolean;
 }
 
@@ -23,6 +28,7 @@ export default function PupilHomeworkPage({ params }: { params: Promise<{ id: st
   const [state, setState] = useState<State>("loading");
   const [data, setData] = useState<Data | null>(null);
   const [started, setStarted] = useState(false);
+  const [showAnswers, setShowAnswers] = useState(false);
 
   useEffect(() => {
     let live = true;
@@ -31,7 +37,7 @@ export default function PupilHomeworkPage({ params }: { params: Promise<{ id: st
       .then(({ res, body }) => {
         if (!live) return;
         if (res.status === 401) setState("signed_out");
-        else if (!res.ok || !Array.isArray(body?.questions)) setState("missing");
+        else if (!res.ok || (!Array.isArray(body?.questions) && !body?.learn)) setState("missing");
         else {
           setData(body);
           setState("ready");
@@ -54,7 +60,8 @@ export default function PupilHomeworkPage({ params }: { params: Promise<{ id: st
     return body;
   }
 
-  const doneBefore = !!data && data.attempts > 0 && !started;
+  const doneBefore = !!data && !data.learn && data.attempts > 0 && !started;
+  const nextSkill = data?.learn?.skills.find((sk) => !sk.starred)?.skill ?? data?.learn?.skills[0]?.skill;
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-sky-50 via-indigo-50/40 to-white px-4 py-6 text-slate-900">
@@ -87,23 +94,94 @@ export default function PupilHomeworkPage({ params }: { params: Promise<{ id: st
           </Card>
         )}
 
-        {state === "ready" && data && doneBefore && (
+        {/* A skill to learn: the lesson is where the work is done. */}
+        {state === "ready" && data?.learn && (
           <Card
             title={data.homework.title}
-            body={`You have handed this in. Your best score is ${data.best?.score ?? 0} out of ${data.best?.total ?? data.questions.length}.`}
+            body={
+              data.learn.done
+                ? "You have earned the star. Well done!"
+                : data.learn.total === 1
+                  ? "Work through the lesson, then pass the Mastery Quiz to earn the star."
+                  : `Earn a star for each skill. You have ${data.learn.starred} of ${data.learn.total} so far.`
+            }
           >
-            {data.canTryAgain && (
-              <button type="button" onClick={() => setStarted(true)} className="rounded-2xl border-2 border-indigo-200 bg-white px-5 py-3 text-base font-bold text-indigo-700 hover:bg-indigo-50">
-                Try it again
-              </button>
+            <ul className="mb-1 w-full space-y-2 text-left">
+              {data.learn.skills.map((sk) => (
+                <li key={sk.skill} className={`flex items-center gap-2 rounded-2xl px-4 py-3 text-lg font-semibold ${sk.starred ? "bg-amber-50 text-amber-900" : "bg-slate-50 text-slate-700"}`}>
+                  <span aria-hidden>{sk.starred ? "⭐" : "⚪"}</span> {sk.skill}
+                  <span className="sr-only">{sk.starred ? ": star earned" : ": star not earned yet"}</span>
+                </li>
+              ))}
+            </ul>
+            {data.homework.topicId && (
+              <Link
+                href={`/ks2/topic/${data.homework.topicId}${nextSkill ? `?skill=${encodeURIComponent(nextSkill)}` : ""}`}
+                className="rounded-2xl bg-indigo-600 px-5 py-3 text-lg font-bold text-white hover:bg-indigo-700"
+              >
+                {data.learn.done ? "Open the lesson" : "Go to the lesson"}
+              </Link>
             )}
-            <Link href="/ks2" className="rounded-2xl bg-indigo-600 px-5 py-3 text-base font-bold text-white hover:bg-indigo-700">
-              Back to my homework
-            </Link>
           </Card>
         )}
 
-        {state === "ready" && data && !doneBefore && (
+        {state === "ready" && data && doneBefore && (
+          <>
+            <Card
+              title={data.homework.title}
+              body={`You have handed this in. Your best score is ${data.best?.score ?? 0} out of ${data.best?.total ?? data.questions.length}.`}
+            >
+              {data.review && (
+                <button
+                  type="button"
+                  onClick={() => setShowAnswers((open) => !open)}
+                  aria-expanded={showAnswers}
+                  className="rounded-2xl border-2 border-indigo-200 bg-white px-5 py-3 text-base font-bold text-indigo-700 hover:bg-indigo-50"
+                >
+                  {showAnswers ? "Hide my answers" : "See my answers"}
+                </button>
+              )}
+              {data.canTryAgain && (
+                <button type="button" onClick={() => setStarted(true)} className="rounded-2xl border-2 border-indigo-200 bg-white px-5 py-3 text-base font-bold text-indigo-700 hover:bg-indigo-50">
+                  Try it again
+                </button>
+              )}
+              <Link href="/ks2" className="rounded-2xl bg-indigo-600 px-5 py-3 text-base font-bold text-white hover:bg-indigo-700">
+                Back to my homework
+              </Link>
+            </Card>
+
+            {showAnswers && data.review && (
+              <div className="mx-auto mt-4 max-w-xl">
+                <p className="text-base font-bold text-slate-700">
+                  {data.attempts > 1 ? `Your last go (number ${data.review.attemptNo}): ` : "Your answers: "}
+                  {data.review.score} out of {data.review.total}
+                </p>
+                <ol className="mt-2 space-y-2.5">
+                  {data.review.results.map((r, i) => (
+                    <li key={r.id} className={`rounded-2xl border-2 px-4 py-3 ${r.correct ? "border-emerald-200 bg-emerald-50" : "border-rose-200 bg-rose-50"}`}>
+                      <p className="text-lg font-semibold text-slate-900">
+                        <span aria-hidden>{r.correct ? "✅ " : "❌ "}</span>
+                        {i + 1}. {r.question}
+                      </p>
+                      <p className="mt-1 text-base text-slate-700">
+                        You wrote: <span className="font-semibold">{r.response || "nothing"}</span>
+                        <span className="sr-only">{r.correct ? " (right)" : " (wrong)"}</span>
+                      </p>
+                      {!r.correct && (
+                        <p className="text-base text-slate-700">
+                          The answer: <span className="font-semibold text-emerald-700">{r.answer}</span>
+                        </p>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+          </>
+        )}
+
+        {state === "ready" && data && !data.learn && !doneBefore && (
           <HomeworkRunner title={data.homework.title} questions={data.questions} onSubmit={handIn} onDone={() => router.push("/ks2")} />
         )}
       </div>

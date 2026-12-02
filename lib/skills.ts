@@ -15,6 +15,12 @@ export interface SkillRecord {
   attempts: number;
   correct: number;
   lastSeen: number; // Date.now() timestamp
+  /**
+   * The star: true once the mastery quiz for this skill has been passed.
+   * Missing on records written before the star was kept separately; see
+   * `hasStar`.
+   */
+  mastered?: boolean;
 }
 
 export type SkillData = Record<string, SkillRecord>;
@@ -38,6 +44,24 @@ export function getMastery(record: SkillRecord | undefined): MasteryLevel {
   if (record.attempts <= 2) return "learning";
   if (record.attempts <= 4) return accuracy >= 0.6 ? "confident" : "practiced";
   return accuracy >= 0.7 ? "mastered" : "confident";
+}
+
+/**
+ * Whether a pupil has the star for a skill.
+ *
+ * A star is for passing the mastery quiz. It used to be worked out from the
+ * attempt counts ("five attempts, 70% right"), so answering guided or practice
+ * questions could award one without the quiz ever being taken, and a star that
+ * was earned could vanish on another device when the counts came back from
+ * the server a little differently.
+ *
+ * Records from before the star was kept separately have no flag, and for
+ * those the old rule still applies, so nobody loses a star they could see.
+ */
+export function hasStar(record: SkillRecord | undefined): boolean {
+  if (!record) return false;
+  if (typeof record.mastered === "boolean") return record.mastered;
+  return getMastery(record) === "mastered";
 }
 
 /** Convenience: get accuracy as a 0-100 percentage */
@@ -80,6 +104,9 @@ function writeSkillData(data: SkillData): void {
   }
 }
 
+/** A skill met for the first time: no attempts, and no star. */
+const NEW_RECORD: SkillRecord = { attempts: 0, correct: 0, lastSeen: 0, mastered: false };
+
 /** Fire-and-forget POST to the progress API. Silently no-ops for anon users (401). */
 function persistToServer(
   skillKey: string,
@@ -104,8 +131,8 @@ function persistToServer(
 export function recordSkillAttempt(topic: string | undefined, meta?: SkillMeta): void {
   if (!topic || typeof window === "undefined") return;
   const data = getSkillData();
-  const existing = data[topic] || { attempts: 0, correct: 0, lastSeen: 0 };
-  data[topic] = { attempts: existing.attempts + 1, correct: existing.correct, lastSeen: Date.now() };
+  const existing = data[topic] || NEW_RECORD;
+  data[topic] = { ...existing, attempts: existing.attempts + 1, correct: existing.correct, lastSeen: Date.now() };
   writeSkillData(data);
   persistToServer(topic, "attempt", meta);
 }
@@ -113,8 +140,8 @@ export function recordSkillAttempt(topic: string | undefined, meta?: SkillMeta):
 export function recordCorrect(topic: string, meta?: SkillMeta): void {
   if (!topic || typeof window === "undefined") return;
   const data = getSkillData();
-  const existing = data[topic] || { attempts: 0, correct: 0, lastSeen: 0 };
-  data[topic] = { attempts: existing.attempts + 1, correct: existing.correct + 1, lastSeen: Date.now() };
+  const existing = data[topic] || NEW_RECORD;
+  data[topic] = { ...existing, attempts: existing.attempts + 1, correct: existing.correct + 1, lastSeen: Date.now() };
   writeSkillData(data);
   persistToServer(topic, "correct", meta);
 }
@@ -122,39 +149,27 @@ export function recordCorrect(topic: string, meta?: SkillMeta): void {
 export function recordIncorrect(topic: string, meta?: SkillMeta): void {
   if (!topic || typeof window === "undefined") return;
   const data = getSkillData();
-  const existing = data[topic] || { attempts: 0, correct: 0, lastSeen: 0 };
-  data[topic] = { attempts: existing.attempts + 1, correct: existing.correct, lastSeen: Date.now() };
+  const existing = data[topic] || NEW_RECORD;
+  data[topic] = { ...existing, attempts: existing.attempts + 1, correct: existing.correct, lastSeen: Date.now() };
   writeSkillData(data);
   persistToServer(topic, "incorrect", meta);
 }
 
 /**
- * Mark a topic as mastered at a given target/tier. Records locally and on the
- * server (the server stores the highest standard reached — see /api/progress).
+ * Give this browser the star for a skill, once the mastery quiz says it was
+ * passed.
+ *
+ * This only records it here, for the pupil to see at once and for visitors who
+ * are not signed in. For a signed-in pupil the star that counts is written by
+ * the server when it marks the quiz (app/api/ks2-quiz), and comes back through
+ * `syncSkillsFromServer`. The browser can no longer ask for one.
  */
-export function markTopicMastered(topicKey: string, meta?: SkillMeta): void {
+export function markTopicMastered(topicKey: string): void {
   if (!topicKey || typeof window === "undefined") return;
   const data = getSkillData();
-  const existing = data[topicKey] || { attempts: 0, correct: 0, lastSeen: 0 };
-  // Ensure the topic registers as attempted/mastered locally.
-  data[topicKey] = {
-    attempts: Math.max(existing.attempts, 5),
-    correct: Math.max(existing.correct, 5),
-    lastSeen: Date.now(),
-  };
+  const existing = data[topicKey] || NEW_RECORD;
+  data[topicKey] = { ...existing, mastered: true, lastSeen: Date.now() };
   writeSkillData(data);
-  if (typeof window !== "undefined") {
-    try {
-      void fetch("/api/progress", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ skillKey: topicKey, kind: "mastered", ...meta }),
-        keepalive: true,
-      }).catch(() => {});
-    } catch {
-      /* ignore */
-    }
-  }
 }
 
 /** A progress row as returned by GET /api/progress. */
@@ -186,13 +201,12 @@ export async function syncSkillsFromServer(): Promise<SkillData | null> {
     for (const row of progress) {
       const existing = local[row.skill_key];
       // Server wins when it has at least as many attempts (cross-device truth).
-      if (!existing || row.attempts >= existing.attempts) {
-        local[row.skill_key] = {
-          attempts: row.attempts,
-          correct: row.correct,
-          lastSeen: new Date(row.last_seen).getTime(),
-        };
-      }
+      const counts =
+        !existing || row.attempts >= existing.attempts
+          ? { attempts: row.attempts, correct: row.correct, lastSeen: new Date(row.last_seen).getTime() }
+          : existing;
+      // The star is the server's to say: it is set there when a quiz is passed.
+      local[row.skill_key] = { ...counts, mastered: !!row.mastered_at };
     }
     writeSkillData(local);
     return local;

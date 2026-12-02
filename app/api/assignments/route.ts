@@ -35,7 +35,7 @@ interface AssignmentRow {
  */
 function topicWorkOnly(rows: AssignmentRow[] | null): AssignmentRow[] {
   return (rows || [])
-    .filter((row) => row.kind !== "questions")
+    .filter((row) => row.kind !== "questions" && row.kind !== "learn")
     .map(({ id, class_id, topic_id, topic_name, subject, target, tier, due_date, created_at }) => ({
       id, class_id, topic_id, topic_name, subject, target, tier, due_date, created_at,
     }));

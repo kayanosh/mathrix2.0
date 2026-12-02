@@ -20,6 +20,10 @@ export interface Homework {
   /** Null: the whole class. */
   pupilIds: string[] | null;
   questions: HomeworkQuestion[];
+  /** "learn" is a skill to earn the star for, with no questions. See ./learn.ts. */
+  kind?: "questions" | "learn";
+  /** For learn homework: the skills to earn a star for. */
+  skills?: string[];
 }
 
 export interface Attempt {
@@ -161,6 +165,8 @@ export interface OverviewCell {
   /** Null: this homework was not set for this pupil. */
   status: HomeworkStatus | null;
   percent: number | null;
+  /** For learn homework, which has no score: how many of its stars are earned, "1/2". */
+  stars?: string;
 }
 
 export interface OverviewRow {
@@ -172,13 +178,30 @@ export interface OverviewRow {
   missing: number;
 }
 
-/** The class at a glance: one row for each pupil, one cell for each piece of homework. */
-export function classOverview(homeworks: Homework[], classPupils: Pupil[], attempts: Attempt[]): OverviewRow[] {
-  const results = homeworks.map((hw) => ({ hw, rows: new Map(homeworkResults(hw, classPupils, attempts).rows.map((r) => [r.pupil.id, r])) }));
+/**
+ * The class at a glance: one row for each pupil, one cell for each piece of homework.
+ *
+ * `learnCells` gives the cells for learn homework, which is tracked by stars
+ * and has no score: for each such homework, a cell for each pupil it was set for.
+ */
+export function classOverview(
+  homeworks: Homework[],
+  classPupils: Pupil[],
+  attempts: Attempt[],
+  learnCells: Record<string, Record<string, { status: HomeworkStatus; stars: string }>> = {},
+): OverviewRow[] {
+  const results = homeworks.map((hw) => ({
+    hw,
+    rows: hw.kind === "learn" ? null : new Map(homeworkResults(hw, classPupils, attempts).rows.map((r) => [r.pupil.id, r])),
+  }));
   return [...classPupils]
     .sort((a, b) => a.name.localeCompare(b.name))
     .map((pupil) => {
-      const cells = results.map(({ hw, rows }) => {
+      const cells: OverviewCell[] = results.map(({ hw, rows }) => {
+        if (!rows) {
+          const cell = learnCells[hw.id]?.[pupil.id];
+          return { homeworkId: hw.id, status: cell ? cell.status : null, percent: null, ...(cell ? { stars: cell.stars } : {}) };
+        }
         const row = rows.get(pupil.id);
         return { homeworkId: hw.id, status: row ? row.status : null, percent: row?.first?.percent ?? null };
       });
@@ -225,6 +248,7 @@ export function pupilReport(pupil: Pupil, homeworks: Homework[], attempts: Attem
   const homework: PupilReport["homework"] = [];
 
   for (const hw of [...homeworks].sort((a, b) => b.createdAt.localeCompare(a.createdAt))) {
+    if (hw.kind === "learn") continue; // tracked by stars; see ./learn.ts
     const row = homeworkResults(hw, [pupil], attempts).rows[0];
     if (!row) continue; // not set for this pupil
     const wrong: PupilReport["homework"][number]["wrong"] = [];

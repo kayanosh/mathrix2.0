@@ -7,17 +7,8 @@ import { TrendingUp, GraduationCap, ArrowRight, Star, Check, LogOut } from "luci
 import { KS2_SECTIONS, ks2SectionPath, type KS2Section } from "@/lib/ks2";
 import { getKS2SchoolMeta, type KS2SchoolMeta } from "@/lib/ks2-school";
 import { clearSkillData } from "@/lib/skills";
+import { homeworkHref, isOverdue, type PupilHomeworkItem as HomeworkItem } from "@/lib/ks2-homework-item";
 import { createClient } from "@/lib/supabase/client";
-
-interface HomeworkItem {
-  id: string;
-  title: string;
-  topicName: string;
-  dueDate: string | null;
-  questionCount: number;
-  done: boolean;
-  best: { score: number; total: number } | null;
-}
 
 interface Me {
   signedIn: boolean;
@@ -27,9 +18,6 @@ interface Me {
 
 const dueLabel = (date: string) =>
   new Date(`${date}T12:00:00`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
-
-/** Due before today, and not handed in. */
-const isOverdue = (date: string | null) => !!date && new Date(`${date}T23:59:59`).getTime() < Date.now();
 
 const SECTION_CARDS: Record<
   KS2Section,
@@ -103,7 +91,7 @@ export default function KS2Page() {
         </Link>
         <div className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
           <Link
-            href="/progress"
+            href="/ks2/progress"
             className="flex items-center gap-1.5 rounded-full bg-white px-4 py-2.5 min-h-[44px] text-[15px] font-bold text-indigo-600 shadow-sm ring-1 ring-indigo-100 hover:ring-indigo-300 transition-all"
           >
             <TrendingUp size={14} /> My Progress
@@ -191,7 +179,7 @@ export default function KS2Page() {
               {[...toDo, ...handedIn].map((h) => (
                 <motion.div key={h.id} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
                   <Link
-                    href={`/ks2/homework/${h.id}`}
+                    href={homeworkHref(h)}
                     className={`flex h-full items-center gap-3 rounded-2xl bg-white p-3.5 ring-1 transition-all hover:shadow-md ${
                       h.done ? "ring-emerald-200 hover:ring-emerald-300" : "ring-amber-200 hover:ring-amber-300"
                     }`}
@@ -199,13 +187,13 @@ export default function KS2Page() {
                     <div className="min-w-0 flex-1">
                       <p className="font-bold text-gray-800 text-sm truncate">{h.title}</p>
                       <p className={`text-sm ${!h.done && isOverdue(h.dueDate) ? "font-semibold text-rose-600" : "text-gray-500"}`}>
-                        {h.questionCount} questions
+                        {h.kind === "learn" ? (h.total === 1 ? "Earn the star" : `Earn ${h.total} stars (${h.starred} so far)`) : `${h.questionCount} questions`}
                         {h.dueDate ? ` · ${!h.done && isOverdue(h.dueDate) ? "was due" : "due"} ${dueLabel(h.dueDate)}` : ""}
                       </p>
                     </div>
                     {h.done ? (
                       <span className="flex flex-shrink-0 items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-sm font-extrabold text-emerald-800">
-                        <Check size={13} strokeWidth={3} /> {h.best ? `${h.best.score}/${h.best.total}` : "Done"}
+                        <Check size={13} strokeWidth={3} /> {h.kind === "learn" ? "Star" : h.best ? `${h.best.score}/${h.best.total}` : "Done"}
                       </span>
                     ) : (
                       <span className="flex-shrink-0 rounded-full bg-amber-500 px-3 py-1 text-sm font-extrabold text-white">Start</span>

@@ -10,8 +10,10 @@ import {
   homeworkById,
   notFound,
   pupilsOfClass,
+  starsOf,
   unauthorised,
 } from "@/lib/homework/store";
+import { asLearn, learnResults, learnRow } from "@/lib/homework/learn";
 import { homeworkResults } from "@/lib/homework/summary";
 
 const noStore = { headers: { "Cache-Control": "private, no-store" } };
@@ -42,36 +44,69 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
     const cls = homework ? await classOwnedBy(caller.id, homework.classId) : null;
     if (!homework || !cls) return notFound("Homework not found");
     const pupils = await pupilsOfClass(cls.id);
+    const about = {
+      id: homework.id,
+      kind: homework.kind,
+      title: homework.title,
+      topicId: homework.topicId,
+      topicName: homework.topicName,
+      subject: homework.subject,
+      tier: homework.tier,
+      skills: homework.skills,
+      dueDate: homework.dueDate,
+      createdAt: homework.createdAt,
+      wholeClass: !homework.pupilIds,
+    };
+    if (homework.kind === "learn") {
+      // A skill to learn: who has the star, and for which of its skills.
+      const stars = await starsOf(pupils.map((p) => p.id));
+      return NextResponse.json({ homework: about, class: { id: cls.id, name: cls.name }, learn: learnResults(asLearn(homework), pupils, stars) }, noStore);
+    }
     const attempts = await attemptsFor([homework.id]);
-    return NextResponse.json(
-      {
-        homework: {
-          id: homework.id,
-          title: homework.title,
-          topicName: homework.topicName,
-          subject: homework.subject,
-          tier: homework.tier,
-          dueDate: homework.dueDate,
-          createdAt: homework.createdAt,
-          wholeClass: !homework.pupilIds,
-        },
-        class: { id: cls.id, name: cls.name },
-        results: homeworkResults(homework, pupils, attempts),
-      },
-      noStore,
-    );
+    return NextResponse.json({ homework: about, class: { id: cls.id, name: cls.name }, results: homeworkResults(homework, pupils, attempts) }, noStore);
   }
 
   const homework = await homeworkForPupil(id, caller.id);
   if (!homework) return notFound("Homework not found");
+  if (homework.kind === "learn") {
+    const row = learnRow(asLearn(homework), { id: caller.id, name: "" }, await starsOf([caller.id]));
+    return NextResponse.json(
+      {
+        homework: { id: homework.id, kind: "learn", title: homework.title, topicId: homework.topicId, topicName: homework.topicName, tier: homework.tier, dueDate: homework.dueDate },
+        learn: { done: row.status !== "not_started", starred: row.starred, total: row.total, skills: row.skills.map((s) => ({ skill: s.skill, starred: !!s.starredAt })) },
+      },
+      noStore,
+    );
+  }
   const mine = (await attemptsFor([homework.id], caller.id)).sort((a, b) => a.attemptNo - b.attemptNo);
   const best = mine.reduce<(typeof mine)[number] | null>((top, a) => (!top || a.score > top.score ? a : top), null);
+  // Once it has been handed in the answers are no secret from this pupil, so
+  // they can look back over their last go: what they wrote and what was right.
+  const last = mine[mine.length - 1];
+  const given = new Map((last?.answers ?? []).map((a) => [a.id, a]));
+  const review = last
+    ? {
+        attemptNo: last.attemptNo,
+        score: last.score,
+        total: last.total,
+        submittedAt: last.submittedAt,
+        results: homework.questions.map((q) => ({
+          id: q.id,
+          question: q.question,
+          response: given.get(q.id)?.response ?? "",
+          correct: given.get(q.id)?.correct ?? false,
+          answer: q.answer,
+        })),
+      }
+    : null;
   return NextResponse.json(
     {
-      homework: { id: homework.id, title: homework.title, topicName: homework.topicName, dueDate: homework.dueDate },
+      homework: { id: homework.id, kind: "questions", title: homework.title, topicName: homework.topicName, dueDate: homework.dueDate },
       questions: forPupil(homework.questions),
       attempts: mine.length,
       best: best ? { score: best.score, total: best.total } : null,
+      first: mine[0] ? { score: mine[0].score, total: mine[0].total } : null,
+      review,
       canTryAgain: mine.length < MAX_ATTEMPTS,
     },
     noStore,
@@ -82,6 +117,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
  * POST /api/homework/[id]
  *   a pupil     { answers: [{ id, response }] }   hands in, and is told what was right
  *   a teacher   { action: "override", attemptId, questionId, correct }   changes one mark
+ *               { action: "dueDate", dueDate }                           changes or clears the date
  */
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const caller = await getCaller();
@@ -90,10 +126,18 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const body = await req.json().catch(() => ({}));
 
   if (caller.isStaff) {
-    if (body.action !== "override") return NextResponse.json({ error: "Unknown action" }, { status: 400 });
     const homework = await homeworkById(id);
     const cls = homework ? await classOwnedBy(caller.id, homework.classId) : null;
     if (!homework || !cls) return notFound("Homework not found");
+
+    if (body.action === "dueDate") {
+      // Give the class longer, or take the date off.
+      const dueDate = /^\d{4}-\d{2}-\d{2}$/.test(String(body.dueDate || "")) ? String(body.dueDate) : null;
+      const { error } = await supabaseAdmin.from("assignments").update({ due_date: dueDate }).eq("id", homework.id).eq("teacher_id", caller.id);
+      if (error) return NextResponse.json({ error: "Could not change the date." }, { status: 500 });
+      return NextResponse.json({ ok: true, dueDate });
+    }
+    if (body.action !== "override") return NextResponse.json({ error: "Unknown action" }, { status: 400 });
 
     const { data: attempt } = await supabaseAdmin
       .from("homework_attempts")
@@ -120,6 +164,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   }
   const homework = await homeworkForPupil(id, caller.id);
   if (!homework) return notFound("Homework not found");
+  if (homework.kind === "learn") return NextResponse.json({ error: "This homework is a skill to learn. Earn its star to finish it." }, { status: 400 });
   if (homework.questions.length === 0) return NextResponse.json({ error: "This homework has no questions." }, { status: 400 });
 
   const earlier = await attemptsFor([homework.id], caller.id);

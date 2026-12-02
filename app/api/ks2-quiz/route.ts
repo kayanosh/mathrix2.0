@@ -4,6 +4,8 @@ import { englishQuizExtra } from "@/lib/ks2-english";
 import { allowRequest, requestClientKey } from "@/lib/rate-limit";
 import { withOpenAIModelFallback } from "@/lib/openai-retry";
 import { MARKED_QUIZ_RULES } from "@/lib/ks2-quiz-marking";
+import { newQuiz, questionsForPupil, sealQuiz } from "@/lib/ks2-quiz-session";
+import { createClient } from "@/lib/supabase/server";
 
 const QUIZ_MODEL = process.env.OPENAI_KS2_QUIZ_MODEL || "gpt-5.6-luna";
 const QUIZ_FALLBACK_MODEL =
@@ -18,8 +20,12 @@ interface QuizQuestion {
 
 /**
  * POST /api/ks2-quiz
- * Body: { subject, topic, subtopics?, target, tier, count?, marked? }
+ * Body: { subject, topic, subtopics?, target, tier, count?, marked?, session? }
  * Returns: { questions: { question, answer, accept? }[] }
+ *      or, with `session`: { session: true, token, questions: { question }[] }
+ *
+ * \`session\` is sent by the mastery quiz. The answers are then kept out of the
+ * reply altogether and each one is marked by /api/ks2-quiz/answer.
  *
  * \`marked\` is sent by the mastery quiz for maths, where the pupil types an
  * answer and the page marks it: every question then has one short answer.
@@ -43,6 +49,8 @@ export async function POST(req: NextRequest) {
     const tier: string = body.tier || "secure";
     const count: number = Math.min(Math.max(Number(body.count) || 4, 1), 8);
     const marked = body.marked === true;
+    // A mastery quiz: the answers are sealed and marked here, never sent.
+    const session = body.session === true;
 
     const targetPhrase =
       target === "eleven_plus"
@@ -113,6 +121,28 @@ ${englishQuizExtra(subject, topic, subtopics)}`;
 
     if (questions.length === 0) {
       return NextResponse.json({ error: "Could not generate quiz" }, { status: 502 });
+    }
+
+    if (session) {
+      const supabase = await createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      const state = newQuiz({
+        uid: user?.id ?? null,
+        topicName: topic,
+        skill: subtopics[0] || "Mastery quiz",
+        subject,
+        target,
+        tier,
+        autoMark: marked,
+        questions: questions.filter((q) => q.answer.trim() !== ""),
+      });
+      if (state.questions.length === 0) return NextResponse.json({ error: "Could not generate quiz" }, { status: 502 });
+      return NextResponse.json(
+        { session: true, token: sealQuiz(state), questions: questionsForPupil(state) },
+        { headers: { "Cache-Control": "private, no-store" } },
+      );
     }
 
     return NextResponse.json({ questions });

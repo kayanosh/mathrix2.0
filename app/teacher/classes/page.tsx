@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { BarChart3, ClipboardList, Copy, KeyRound, Plus, Trash2, UserPlus, Users } from "lucide-react";
+import { BarChart3, ClipboardList, Copy, KeyRound, Pencil, Plus, Printer, Trash2, UserPlus, Users } from "lucide-react";
 import AdminTeachersLink from "@/components/homework/AdminTeachersLink";
 import LoginSheet from "@/components/homework/LoginSheet";
 import TeacherShell, { stateFor, type PageState } from "@/components/homework/TeacherShell";
@@ -19,6 +19,9 @@ interface ClassRow {
   join_code: string;
   school: string | null;
   members: Member[];
+  /** How many pieces of homework are set, and how many hand-ins are still to come. */
+  homeworkSet?: number;
+  toComeIn?: number;
 }
 
 interface Slips {
@@ -101,6 +104,45 @@ export default function TeacherClassesPage() {
     setSlips({ className: c.name, joinCode: data.joinCode, pupils: [data.pupil] });
   }
 
+  async function renamePupil(c: ClassRow, pupil: Member) {
+    const name = window.prompt(`Change ${pupil.name}'s name to:`, pupil.name);
+    if (name === null || !name.trim() || name.trim() === pupil.name) return;
+    const { ok, data } = await post({ action: "renamePupil", classId: c.id, pupilId: pupil.id, name });
+    if (!ok) setMessage(data.error || "Could not change the name.");
+    void load();
+  }
+
+  async function renameClass(c: ClassRow) {
+    const name = window.prompt("Class name:", c.name);
+    if (name === null || !name.trim() || name.trim() === c.name) return;
+    const { ok, data } = await post({ action: "renameClass", classId: c.id, name });
+    if (!ok) setMessage(data.error || "Could not rename the class.");
+    void load();
+  }
+
+  async function newSlipsForAll(c: ClassRow) {
+    const sure = window.confirm(
+      `Make new passcodes for all ${c.members.length} pupils in ${c.name}?\n\nTheir old passcodes will stop working. You will get a new set of slips to print.`,
+    );
+    if (!sure) return;
+    const { ok, data } = await post({ action: "resetAllPasscodes", classId: c.id });
+    if (!ok) {
+      setMessage(data.error || "Could not make new passcodes.");
+      return;
+    }
+    setSlips({ className: c.name, joinCode: data.joinCode, pupils: data.pupils });
+  }
+
+  async function deleteClass(c: ClassRow) {
+    const typed = window.prompt(
+      `Delete ${c.name}?\n\nThis deletes its ${c.members.length} pupils' logins, all their homework answers and their stars. It cannot be undone.\n\nType the class name to confirm:`,
+    );
+    if (typed === null) return;
+    const { ok, data } = await post({ action: "deleteClass", classId: c.id, confirm: typed });
+    if (!ok) setMessage(data.error || "Could not delete the class.");
+    void load();
+  }
+
   async function removePupil(c: ClassRow, pupil: Member) {
     const sure = window.confirm(
       `Remove ${pupil.name} from ${c.name}?\n\nTheir login and all of their homework results will be deleted. This cannot be undone.`,
@@ -116,6 +158,10 @@ export default function TeacherClassesPage() {
       <h1 className="text-2xl font-bold tracking-tight">My classes</h1>
       <p className="mt-1 text-sm text-slate-600">
         Add your pupils by name. Each gets a login slip with the class code and a passcode: no email needed.
+      </p>
+      <p className="mt-1 text-xs text-slate-500">
+        What is kept about a pupil: the name you type, a scrambled passcode, their homework answers and marks, and their stars. Removing a pupil or deleting a class deletes
+        all of it.
       </p>
 
       {message && <p className="mt-4 rounded-xl bg-rose-50 px-4 py-2.5 text-sm font-medium text-rose-700">{message}</p>}
@@ -161,7 +207,13 @@ export default function TeacherClassesPage() {
                   <p className="text-xs text-slate-500">
                     {c.school ? `${c.school} · ` : ""}
                     {c.members.length} {c.members.length === 1 ? "pupil" : "pupils"}
+                    {c.homeworkSet ? ` · ${c.homeworkSet} homework set` : ""}
                   </p>
+                  {!!c.toComeIn && (
+                    <p className="mt-1 inline-block rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700">
+                      {c.toComeIn} still to come in
+                    </p>
+                  )}
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <button
@@ -194,6 +246,15 @@ export default function TeacherClassesPage() {
                       <Link href={`/teacher/classes/${c.id}/pupil/${m.id}`} className="min-w-0 flex-1 truncate text-sm font-medium text-slate-900 hover:text-indigo-700 hover:underline">
                         {m.name}
                       </Link>
+                      <button
+                        type="button"
+                        onClick={() => renamePupil(c, m)}
+                        className="rounded-lg p-1.5 text-slate-300 hover:bg-slate-100 hover:text-slate-700"
+                        title="Change this pupil's name"
+                        aria-label={`Change ${m.name}'s name`}
+                      >
+                        <Pencil size={14} />
+                      </button>
                       {m.hasLogin && (
                         <button
                           type="button"
@@ -234,6 +295,20 @@ export default function TeacherClassesPage() {
                   className="mt-2 rounded-xl bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 disabled:opacity-50"
                 >
                   {adding === c.id ? "Adding…" : "Add and make login slips"}
+                </button>
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center gap-x-1 gap-y-1 border-t border-slate-100 pt-3 text-xs font-semibold text-slate-600">
+                <button type="button" onClick={() => renameClass(c)} className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 hover:bg-slate-100">
+                  <Pencil size={13} /> Rename class
+                </button>
+                {c.members.length > 0 && (
+                  <button type="button" onClick={() => newSlipsForAll(c)} className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 hover:bg-slate-100">
+                    <Printer size={13} /> New slips for everyone
+                  </button>
+                )}
+                <button type="button" onClick={() => deleteClass(c)} className="ml-auto inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600">
+                  <Trash2 size={13} /> Delete class
                 </button>
               </div>
             </section>

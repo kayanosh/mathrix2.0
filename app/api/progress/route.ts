@@ -50,7 +50,7 @@ export async function GET() {
 /**
  * POST /api/progress
  * Records a single skill attempt for the signed-in user.
- * Body: { skillKey, kind: "attempt" | "correct" | "incorrect" | "mastered",
+ * Body: { skillKey, kind: "attempt" | "correct" | "incorrect",
  *         section?, subject?, year?, target?, tier? }
  */
 export async function POST(req: NextRequest) {
@@ -67,10 +67,14 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Missing skillKey" }, { status: 400 });
     }
 
-    const allowed = ["correct", "incorrect", "mastered", "attempt"];
+    // "mastered" is no longer taken from the browser: any signed-in pupil
+    // could send it and give themselves a star. A star is written by the
+    // server when it marks a mastery quiz that was passed (app/api/ks2-quiz).
+    // An old page still sending it is counted as an attempt, not refused.
+    const allowed = ["correct", "incorrect", "attempt"];
     const kind: string = allowed.includes(body.kind) ? body.kind : "attempt";
     const correctDelta = kind === "correct" ? 1 : 0;
-    const mastered = kind === "mastered";
+    const mastered = false;
 
     const { error } = await supabaseAdmin.rpc("record_skill_attempt", {
       p_user_id: user.id,

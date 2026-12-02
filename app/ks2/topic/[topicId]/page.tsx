@@ -22,6 +22,7 @@ import {
   getSkillData,
   syncSkillsFromServer,
   getMastery,
+  hasStar,
   recordSkillAttempt,
   type SkillData,
   type SkillMeta,
@@ -68,10 +69,13 @@ export default function KS2TopicPage({ params }: { params: Promise<{ topicId: st
     } catch {
       /* ignore */
     }
+    // A link from homework or from "My progress" names the skill to open on.
+    const asked = new URLSearchParams(window.location.search).get("skill");
     queueMicrotask(() => {
       if (!active) return;
       setSkillData(localSkills);
       if (storedTier) setTier(storedTier);
+      if (asked && getKS2TopicById(topicId)?.topic.subtopics.includes(asked)) setSkillSelection({ topicId, skill: asked });
     });
     syncSkillsFromServer().then((m) => {
       if (active && m) setSkillData(m);
@@ -79,7 +83,7 @@ export default function KS2TopicPage({ params }: { params: Promise<{ topicId: st
     return () => {
       active = false;
     };
-  }, []);
+  }, [topicId]);
 
   if (!ctx) {
     return (
@@ -117,10 +121,10 @@ export default function KS2TopicPage({ params }: { params: Promise<{ topicId: st
   // Topic mastery: derived from the mastery-quiz skill record.
   const masteryKey = ks2SkillKey(topic.name, selectedSkill);
   const masteryRec = skillData[masteryKey];
-  const isMastered = getMastery(masteryRec) === "mastered";
+  const isMastered = hasStar(masteryRec);
 
   const masteredCount = topic.subtopics.filter(
-    (sub) => getMastery(skillData[ks2SkillKey(topic.name, sub)]) === "mastered",
+    (sub) => hasStar(skillData[ks2SkillKey(topic.name, sub)]),
   ).length;
 
   function setTierPersist(t: KS2Tier) {
@@ -262,7 +266,8 @@ export default function KS2TopicPage({ params }: { params: Promise<{ topicId: st
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-8">
           {topic.subtopics.map((sub) => {
             const rec = skillData[ks2SkillKey(topic.name, sub)];
-            const m = getMastery(rec);
+            // A star, or started, or not yet: the star is for passing the quiz.
+            const m = hasStar(rec) ? "mastered" : getMastery(rec) === "unseen" ? "unseen" : "learning";
             const selected = selectedSkill === sub;
             return (
               <motion.button

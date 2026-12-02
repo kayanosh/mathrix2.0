@@ -6,7 +6,7 @@ import { Star } from "lucide-react";
 import type { KS2Topic, KS2SubjectId } from "@/lib/ks2";
 import { ks2SkillKey } from "@/lib/ks2";
 import { getTopicVisual } from "@/lib/ks2-visuals";
-import { getMastery, type SkillData } from "@/lib/skills";
+import { hasStar, type SkillData } from "@/lib/skills";
 import { RadialProgress } from "@/components/ProgressChart";
 
 interface Props {
@@ -28,7 +28,7 @@ export default function TopicCard({ topic, subjectId, href, skillData }: Props) 
     const rec = skillData[ks2SkillKey(topic.name, sub)];
     if (rec && rec.attempts > 0) {
       started += 1;
-      if (getMastery(rec) === "mastered") mastered += 1;
+      if (hasStar(rec)) mastered += 1;
     }
   }
   const percent = total ? Math.round((started / total) * 100) : 0;
