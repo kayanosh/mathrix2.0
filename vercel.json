@@ -1,0 +1,5 @@
+{
+  "crons": [
+    { "path": "/api/live/prepare", "schedule": "0 15 * * *" }
+  ]
+}

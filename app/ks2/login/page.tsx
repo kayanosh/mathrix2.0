@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, GraduationCap, Loader2 } from "lucide-react";
@@ -34,6 +34,24 @@ export default function PupilLoginPage() {
   const [passcode, setPasscode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  // Someone already signed in here who is not a pupil: a teacher showing the
+  // class how to sign in, say. Signing a pupil in replaces their session on
+  // this browser, so they are told first and asked.
+  const [signedInAs, setSignedInAs] = useState<string | null>(null);
+  const [goAhead, setGoAhead] = useState(false);
+
+  useEffect(() => {
+    let live = true;
+    fetch("/api/me")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((me) => {
+        if (live && me?.signedIn && !me.isPupil) setSignedInAs(me.name || "your account");
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
 
   async function findClass(e: React.FormEvent) {
     e.preventDefault();
@@ -102,6 +120,28 @@ export default function PupilLoginPage() {
         </div>
 
         <div className="mt-8 rounded-3xl bg-white p-6 shadow-lg shadow-indigo-100 ring-1 ring-indigo-100 sm:p-8">
+          {signedInAs && !goAhead ? (
+            <div>
+              <h1 className="text-2xl font-extrabold">You are signed in as {signedInAs}</h1>
+              <p className="mt-2 text-base leading-relaxed text-slate-600">
+                Signing a pupil in on this browser will sign you out of your own account here. To show a class how to sign in, a different browser or a private window
+                keeps you signed in.
+              </p>
+              <div className="mt-5 flex flex-col gap-3">
+                <Link href="/" className="flex min-h-[52px] items-center justify-center rounded-2xl bg-indigo-600 px-5 text-lg font-extrabold text-white hover:bg-indigo-700">
+                  Stay signed in
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setGoAhead(true)}
+                  className="min-h-[52px] rounded-2xl border-2 border-slate-200 bg-white px-5 text-base font-bold text-slate-700 hover:bg-slate-50"
+                >
+                  Sign a pupil in anyway
+                </button>
+              </div>
+            </div>
+          ) : (
+          <>
           {!roster && (
             <form onSubmit={findClass}>
               <h1 className="text-2xl font-extrabold">Sign in to your class</h1>
@@ -180,6 +220,8 @@ export default function PupilLoginPage() {
           )}
 
           {error && <p className="mt-4 rounded-xl bg-rose-50 px-4 py-2.5 text-center text-sm font-semibold text-rose-700">{error}</p>}
+          </>
+          )}
         </div>
 
         <p className="mt-5 text-center text-sm text-slate-500">

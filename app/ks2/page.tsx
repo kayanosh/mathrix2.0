@@ -68,7 +68,8 @@ export default function KS2Page() {
   }, []);
 
   async function signOut() {
-    await createClient().auth.signOut();
+    // Only this tablet: a pupil signed in at home stays signed in there.
+    await createClient().auth.signOut({ scope: "local" });
     // The next pupil on this tablet must not start with this one's progress.
     clearSkillData();
     window.location.href = "/ks2/login";

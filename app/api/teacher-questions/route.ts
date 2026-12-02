@@ -16,6 +16,7 @@ import { TeacherQuestionsResponseSchema } from "@/lib/schemas";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { getOpenAI } from "@/lib/openai";
+import { canAsk, planOf } from "@/lib/plans";
 import { allowRequest, requestClientKey } from "@/lib/rate-limit";
 
 export const maxDuration = 60;
@@ -53,9 +54,9 @@ export async function POST(req: NextRequest) {
         .eq("id", user.id)
         .single();
 
-      const subStatus = profile?.subscription_status || "free";
+      const plan = planOf(profile?.subscription_status);
 
-      if (subStatus !== "pro") {
+      if (plan.dailyPrompts !== null) {
         // Check teacher-mode daily usage (reuse daily_usage, count teacher lessons)
         const today = new Date().toISOString().split("T")[0];
         const { data: usage } = await supabaseAdmin
@@ -65,8 +66,8 @@ export async function POST(req: NextRequest) {
           .eq("usage_date", today)
           .single();
 
-        // Free users: teacher mode counts toward daily limit
-        if ((usage?.prompt_count || 0) >= 5) {
+        // Teacher mode counts towards the plan's daily limit.
+        if (!canAsk(plan, usage?.prompt_count || 0)) {
           return NextResponse.json(
             { error: "limit_reached" },
             { status: 429 }

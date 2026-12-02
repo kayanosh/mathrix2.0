@@ -5,20 +5,7 @@ import { NextRequest } from "next/server";
 export const maxDuration = 120;
 import { classifyQuestion, detectRequiredVisuals, getRequiredBlockTypes } from "@/lib/prompts/classify";
 import { buildSystemPrompt, buildFollowUpPrompt } from "@/lib/prompts/system";
-import { buildTeacherExplanationPrompt, buildLessonPrompt, getTeacherRequiredVisuals } from "@/lib/prompts/teacher";
-import {
-  validateLessonContract,
-  buildLessonRetryMessage,
-} from "@/lib/lesson-contract";
-import {
-  normalizeLessonForDisplay,
-  validateGcseLessonQuality,
-} from "@/lib/gcse-lesson-quality";
-import {
-  hashLessonKey,
-  lookupLessonCache,
-  writeLessonCache,
-} from "@/lib/lesson-cache";
+import { buildTeacherExplanationPrompt, getTeacherRequiredVisuals } from "@/lib/prompts/teacher";
 import {
   buildCriticSystemPrompt,
   buildCriticUserMessage,
@@ -40,10 +27,11 @@ import { claudeSolve, convertToAnthropicMessages, CLAUDE_SOLVER_MODEL } from "@/
 import { logAiUsage } from "@/lib/ai-usage-log";
 import type { CallUsage } from "@/lib/ai-cost";
 import { simplifyLanguage } from "@/lib/plain-language";
+import { canAsk, planOf } from "@/lib/plans";
+import { buildTopicLesson } from "@/lib/topic-lesson";
 import { genZBoard, usesGenZVoice } from "@/lib/gen-z-voice";
 import { drawBareMaths } from "@/lib/maths-text";
 import { settleShapeAnswers } from "@/lib/shape-answers";
-import { planVersionFor } from "@/lib/topic-plans";
 import {
   followUpFallback,
   followUpMessages as buildFollowUpMessages,
@@ -231,9 +219,9 @@ export async function POST(req: NextRequest) {
         .eq("id", user.id)
         .single();
 
-      const subStatus = profile?.subscription_status || "free";
+      const plan = planOf(profile?.subscription_status);
 
-      if (subStatus !== "pro") {
+      if (plan.dailyPrompts !== null) {
         const today = new Date().toISOString().split("T")[0];
         const { data: usage } = await supabaseAdmin
           .from("daily_usage")
@@ -242,8 +230,8 @@ export async function POST(req: NextRequest) {
           .eq("usage_date", today)
           .single();
 
-        if ((usage?.prompt_count || 0) >= 5) {
-          send("error", { error: "limit_reached" });
+        if (!canAsk(plan, usage?.prompt_count || 0)) {
+          send("error", { error: "limit_reached", plan: plan.id, limit: plan.dailyPrompts });
           controller.close();
           return;
         }
@@ -261,7 +249,7 @@ export async function POST(req: NextRequest) {
         send("error", {
           error: "anon_limit_reached",
           message:
-            "You've used today's free questions. Create a free account for more, or upgrade for unlimited.",
+            "You've used today's free question. Create a free account for 2 a day, or choose a plan for more.",
           used: allowance.used,
           limit: allowance.limit,
         });
@@ -628,211 +616,19 @@ export async function POST(req: NextRequest) {
         questionText.replace(/\[LESSON MODE\]/i, "").trim() ||
         "Maths";
 
-      const lessonHash = hashLessonKey(lessonTopic, level || "GCSE", tier, planVersionFor(lessonTopic));
-
-      // Topic-aware visual requirements are part of validation, including cache hits.
-      const visuals = getTeacherRequiredVisuals(lessonTopic);
-
-      // ── Cache lookup: replay a previously generated lesson ──────────────
-      const cachedLesson = await lookupLessonCache(lessonHash);
-      if (cachedLesson) {
-        const cachedValidation = validateResponse(
-          JSON.stringify(cachedLesson.response_json),
-          visuals.blocks,
-          { requireAlgebraArrows: false },
-        );
-        const cachedData = cachedValidation.data
-          ? normalizeLessonForDisplay(cachedValidation.data)
-          : null;
-        const cachedContract = cachedData ? validateLessonContract(cachedData) : null;
-        const cachedQuality = cachedData
-          ? validateGcseLessonQuality(cachedData, lessonTopic)
-          : null;
-        if (
-          cachedValidation.ok &&
-          cachedData &&
-          cachedContract?.teachable &&
-          cachedQuality?.ok
-        ) {
-          console.log(`[LessonMode] Valid cache HIT for "${lessonTopic}"`);
-          send("solver_done", {
-            whiteboard: cachedData,
-            response: {
-              type: "explanation",
-              intro: cachedData.intro,
-              steps: [],
-              conclusion: cachedData.conclusion,
-            },
-            category,
-            validationWarnings: cachedValidation.errors || [],
-          });
-          send("verification_done", {
-            verification: { confidence: "low", casVerified: false, criticVerified: false, toolChecksPassed: false },
-            whiteboard: cachedData,
-          });
-          if (user) {
-            const today = new Date().toISOString().split("T")[0];
-            try {
-              await supabaseAdmin.rpc("increment_usage", { p_user_id: user.id, p_date: today });
-            } catch { /* ignore */ }
-          }
-          controller.close();
-          return;
-        }
-        console.warn(`[LessonMode] Ignoring stale or invalid cache entry for "${lessonTopic}"`);
-      }
-
-      const lessonSystemPrompt = buildLessonPrompt(
-        lessonTopic,
-        level || "GCSE",
-        tier,
-        visuals,
-      ) + injectionGuard;
-
-      const lessonUserMsg = `Teach me a full lesson on: "${lessonTopic}". Follow the lesson contract exactly.`;
-
-      async function runLesson(sys: string, convo: { role: "user" | "assistant"; content: string }[]) {
-        const anthropic = convertToAnthropicMessages(convo);
-        try {
-          // Full lessons need careful reasoning, but not the solver's 4k-token
-          // derivation budget. A smaller budget materially reduces first-load time.
-          const r = await claudeSolve(sys, anthropic, {
-            thinkingBudget: 2048,
-            maxTokens: 10000,
-          });
-          return r.content;
-        } catch {
-          const fb = await getOpenAI().chat.completions.create({
-            model: "gpt-4o",
-            max_tokens: 8192,
-            response_format: { type: "json_object" },
-            messages: [
-              { role: "system" as const, content: sys },
-              ...convo,
-            ],
-          });
-          return fb.choices[0]?.message?.content || "";
-        }
-      }
-
-      let lessonRaw = await runLesson(lessonSystemPrompt, [
-        { role: "user", content: lessonUserMsg },
-      ]);
-      let lessonResult = validateResponse(lessonRaw, visuals.blocks, {
-        requireAlgebraArrows: false,
-      });
-      let lessonData = lessonResult.data
-        ? normalizeLessonForDisplay(lessonResult.data)
-        : null;
-      let contract = validateLessonContract(
-        lessonData ?? { intro: "", blocks: [], conclusion: "" },
-      );
-      let quality = validateGcseLessonQuality(
-        lessonData ?? { intro: "", blocks: [], conclusion: "" },
-        lessonTopic,
-      );
-
-      const initialIssues = [
-        ...(lessonResult.errors || []),
-        ...contract.errors,
-        ...quality.errors,
-      ];
-      const needsRetry = !lessonResult.ok || !lessonData || !contract.ok || !quality.ok;
-
-      // Retry malformed JSON, schema failures, missing stages and inaccurate diagrams.
-      if (needsRetry) {
-        console.log(`[LessonMode] Retrying lesson — ${initialIssues.join(" | ")}`);
-        try {
-          const contractRetry = buildLessonRetryMessage(contract.missing);
-          const qualityRetry = initialIssues.length
-            ? `\n\nFix every validation problem below:\n${initialIssues.map((issue) => `• ${issue}`).join("\n")}`
-            : "";
-          const retryRaw = await runLesson(lessonSystemPrompt, [
-            { role: "user", content: lessonUserMsg },
-            { role: "assistant", content: lessonRaw },
-            { role: "user", content: `${contractRetry}${qualityRetry}\n\nReturn the full corrected lesson as JSON only.` },
-          ]);
-          const retryResult = validateResponse(retryRaw, visuals.blocks, {
-            requireAlgebraArrows: false,
-          });
-          if (retryResult.data) {
-            const retryData = normalizeLessonForDisplay(retryResult.data);
-            const retryContract = validateLessonContract(retryData);
-            const retryQuality = validateGcseLessonQuality(retryData, lessonTopic);
-            if (retryResult.ok && retryContract.teachable && retryQuality.ok) {
-              lessonRaw = retryRaw;
-              lessonResult = retryResult;
-              lessonData = retryData;
-              contract = retryContract;
-              quality = retryQuality;
-            }
-          }
-        } catch {
-          // The safe failure card below handles an unavailable retry.
-        }
-      }
-
-      // Show the lesson when it is TEACHABLE, not only when it is perfect. The
-      // full contract is still demanded of the model and still retried above —
-      // but a lesson whose only flaw is an untagged "vocabulary" heading used to
-      // be replaced wholesale by "I need to rebuild this lesson before teaching
-      // it", so a cosmetic omission cost the pupil the entire lesson. Any missing
-      // supporting section is reported through validationWarnings instead.
-      const lessonIsSafe = !!lessonData && lessonResult.ok && contract.teachable && quality.ok;
-      const pupilLesson: WhiteboardResponse = lessonIsSafe && lessonData
-        ? lessonData
-        : {
-            generationFailed: true,
-            // Pupil-facing copy. The conclusion is no longer rendered for a failed
-            // generation (it was appearing in the green tick "Answer" card), so the
-            // text block has to carry the whole message, including what to do next.
-            intro: "Sorry — I could not put this lesson together properly.",
-            blocks: [{
-              type: "text",
-              heading: "Let us try that again",
-              content:
-                "I check every lesson before teaching it, and this one did not pass, so I have not shown it — I would rather give you nothing than teach you something wrong. Ask for the same topic again and I will build it from scratch.",
-            }],
-            conclusion: "",
-          };
-
-      const lessonWarnings = [
-        ...(lessonResult.errors || []),
-        ...(contract.missing.length > 0
-          ? [`Lesson missing sections: ${contract.missing.join(", ")}`]
-          : []),
-        ...(contract.missingCore.length > 0
-          ? [`Lesson missing core teaching sections: ${contract.missingCore.join(", ")}`]
-          : []),
-        ...contract.errors,
-        ...contract.warnings,
-        ...quality.errors,
-      ];
-
+      // Built, checked and saved in lib/topic-lesson.ts, which the daily live
+      // lesson uses too.
+      const built = await buildTopicLesson({ topic: lessonTopic, level: level || "GCSE", tier, guard: injectionGuard });
       send("solver_done", {
-        whiteboard: pupilLesson,
-        response: { type: "explanation", intro: pupilLesson.intro, steps: [], conclusion: pupilLesson.conclusion },
+        whiteboard: built.lesson,
+        response: { type: "explanation", intro: built.lesson.intro, steps: [], conclusion: built.lesson.conclusion },
         category,
-        validationWarnings: lessonWarnings,
+        validationWarnings: built.warnings,
       });
       send("verification_done", {
         verification: { confidence: "low", casVerified: false, criticVerified: false, toolChecksPassed: false },
-        whiteboard: pupilLesson,
+        whiteboard: built.lesson,
       });
-
-      // ── Persist the lesson — only cache complete, structurally-valid lessons ──
-      if (lessonIsSafe && lessonData) {
-        writeLessonCache({
-          lessonHash,
-          topic: lessonTopic,
-          level: level || "GCSE",
-          tier: tier || null,
-          responseJson: lessonData,
-          contractJson: contract,
-        }).catch((err) => {
-          console.warn("[LessonCache] Write failed:", (err as Error).message);
-        });
-      }
 
       if (user) {
         const today = new Date().toISOString().split("T")[0];

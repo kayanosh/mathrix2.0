@@ -33,9 +33,9 @@ import { wrapLatexForSend } from "@/lib/latex-input";
 import { useSpeechRecognition } from "@/lib/hooks/useSpeechRecognition";
 import { answerView, failureMessage, TEACHER_NAME, type AnswerKind } from "@/lib/answer-view";
 import TeachCard from "./whiteboard/TeachCard";
+import { PLANS, planOf, type PlanId } from "@/lib/plans";
 
 const ANON_PROMPT_KEY = "mathrix_anon_prompts";
-const FREE_DAILY_LIMIT = 5;
 
 /* ─────────────────────────────────────────────────────── */
 /*  Intro slides — matches mathrix.co.uk boot animation   */
@@ -176,6 +176,9 @@ export default function ChatInterface() {
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [showPaywall, setShowPaywall] = useState(false);
   const [promptsUsed, setPromptsUsed] = useState(0);
+  // Today's limit from the server. Null: no limit (Unlimited).
+  const [promptsLimit, setPromptsLimit] = useState<number | null>(PLANS.free.dailyPrompts);
+  const plan = planOf(subscriptionStatus);
   const [pendingSendText, setPendingSendText] = useState<string | undefined>();
   const [showPricing, setShowPricing] = useState(false);
 
@@ -212,9 +215,10 @@ export default function ChatInterface() {
     if (urlQ) {
       setInput(urlQ);
     }
-    // Handle ?upgraded=true after Stripe checkout — poll until webhook processes
-    if (params.get("upgraded") === "true") {
-      // Clean the URL param immediately
+    // Back from Stripe checkout (?upgraded=plus or unlimited; "true" from the
+    // old checkout). Wait for the webhook to save the plan, then show it.
+    const upgraded = params.get("upgraded");
+    if (upgraded) {
       const clean = new URL(window.location.href);
       clean.searchParams.delete("upgraded");
       window.history.replaceState({}, "", clean.pathname + clean.search);
@@ -228,9 +232,9 @@ export default function ChatInterface() {
           const res = await fetch("/api/usage");
           if (res.ok) {
             const data = await res.json();
-            if (data.subscriptionStatus === "pro") {
-              setSubscriptionStatus("pro");
-              setPromptsUsed(data.promptsUsed);
+            const arrived = upgraded === "plus" || upgraded === "unlimited" ? data.plan === upgraded : data.plan !== "free";
+            if (arrived) {
+              applyUsage(data);
               setShowPaywall(false);
               setActivatingPro(false);
               clearInterval(poll);
@@ -260,19 +264,19 @@ export default function ChatInterface() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Listen for auth state changes
+  // Who is signed in, for the page. The first event (INITIAL_SESSION) comes
+  // from the saved session. This used to check with the server as well, and
+  // when that check failed for a moment (a laptop waking up, a train tunnel)
+  // the page showed "Sign in" to someone who was still signed in. Only a real
+  // sign-out, or no session at all, now shows them as signed out.
   useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (session?.user) {
-        fetchUsage();
+        setUser(session.user);
+        if (event !== "TOKEN_REFRESHED") fetchUsage();
+      } else if (event === "SIGNED_OUT" || event === "INITIAL_SESSION") {
+        setUser(null);
       }
-    });
-
-    // Check initial session
-    supabase.auth.getUser().then(({ data: { user: u } }) => {
-      setUser(u);
-      if (u) fetchUsage();
     });
 
     return () => subscription.unsubscribe();
@@ -308,15 +312,25 @@ export default function ChatInterface() {
     return () => window.removeEventListener("mathrix:practice", handler);
   }, [level]);
 
+  function applyUsage(data: { promptsUsed?: number; promptsLimit?: number | null; subscriptionStatus?: string }) {
+    setPromptsUsed(data.promptsUsed ?? 0);
+    setSubscriptionStatus(data.subscriptionStatus ?? "free");
+    const fallback = planOf(data.subscriptionStatus).dailyPrompts;
+    setPromptsLimit(data.promptsLimit === undefined ? fallback : data.promptsLimit);
+  }
+
   const fetchUsage = async () => {
     try {
-      const res = await fetch("/api/usage");
-      if (res.ok) {
-        const data = await res.json();
-        setPromptsUsed(data.promptsUsed);
-        setSubscriptionStatus(data.subscriptionStatus);
-      }
+      const res = await fetch("/api/usage", { cache: "no-store" });
+      if (res.ok) applyUsage(await res.json());
     } catch { /* ignore */ }
+  };
+
+  /** A paying person moved plan from the pricing screen: show the new one now. */
+  const onPlanSwitched = (_next: PlanId) => {
+    setShowPricing(false);
+    setShowPaywall(false);
+    fetchUsage();
   };
 
   const getAnonPromptCount = (): number => {
@@ -466,12 +480,10 @@ export default function ChatInterface() {
         setShowAuthModal(true);
         return;
       }
-    } else if (subscriptionStatus !== "pro") {
-      // Free user: check daily limit
-      if (promptsUsed >= FREE_DAILY_LIMIT) {
-        setShowPaywall(true);
-        return;
-      }
+    } else if (promptsLimit !== null && promptsUsed >= promptsLimit) {
+      // Today's questions on this plan are used up.
+      setShowPaywall(true);
+      return;
     }
 
     const imageUrl = pendingImage || undefined;
@@ -549,6 +561,11 @@ export default function ChatInterface() {
 
           if (eventName === "error") {
             if (parsed.error === "limit_reached") {
+              // The server counts; trust it over what this page thought.
+              if (typeof parsed.limit === "number") {
+                setPromptsLimit(parsed.limit);
+                setPromptsUsed(parsed.limit);
+              }
               setShowPaywall(true);
               setMessages((prev) => prev.filter((m) => m.id !== userMsg.id));
               return;
@@ -653,10 +670,14 @@ export default function ChatInterface() {
   };
 
   const handleSignOut = async () => {
-    await supabase.auth.signOut();
+    // Only this browser. The library's default signs the account out on every
+    // device at once, which is why people found themselves signed out at
+    // random: signing out on a phone ended the session on their laptop too.
+    await supabase.auth.signOut({ scope: "local" });
     setUser(null);
     setSubscriptionStatus("free");
     setPromptsUsed(0);
+    setPromptsLimit(PLANS.free.dailyPrompts);
     setMessages([]);
   };
 
@@ -704,7 +725,7 @@ export default function ChatInterface() {
       {/* ── Paywall Modal ──────────────────────────────────── */}
       <AnimatePresence>
         {showPaywall && (
-          <PaywallModal onClose={() => setShowPaywall(false)} />
+          <PaywallModal onClose={() => setShowPaywall(false)} currentPlan={plan.id} onSwitched={onPlanSwitched} />
         )}
       </AnimatePresence>
 
@@ -719,7 +740,7 @@ export default function ChatInterface() {
           >
             <div className="bg-white rounded-2xl p-8 flex flex-col items-center gap-4 shadow-xl">
               <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
-              <p className="text-gray-800 font-semibold text-lg">Activating your Pro subscription...</p>
+              <p className="text-gray-800 font-semibold text-lg">Activating your plan...</p>
               <p className="text-gray-500 text-sm">This may take a few seconds</p>
             </div>
           </motion.div>
@@ -732,8 +753,9 @@ export default function ChatInterface() {
           <PricingModal
             onClose={() => setShowPricing(false)}
             onUpgrade={() => { setShowPricing(false); setShowAuthModal(true); }}
+            onSwitched={onPlanSwitched}
             isLoggedIn={!!user}
-            currentPlan={subscriptionStatus}
+            currentPlan={plan.id}
           />
         )}
       </AnimatePresence>
@@ -777,6 +799,7 @@ export default function ChatInterface() {
 
           {/* Pro / tutor tools */}
           <Link href="/teacher" className="hidden md:inline-flex px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors">Teacher</Link>
+          <Link href="/live" className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-medium text-red-600 hover:text-red-700 hover:bg-red-50 transition-colors"><span className="w-1.5 h-1.5 rounded-full bg-red-500" />Live</Link>
           <Link
             href="/portal"
             className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors"
@@ -810,10 +833,10 @@ export default function ChatInterface() {
           </button>
           {user ? (
             <div className="flex items-center gap-1 sm:gap-2">
-              {subscriptionStatus === "pro" && (
-                <span className="hidden sm:inline text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">PRO</span>
+              {plan.id !== "free" && (
+                <span className="hidden sm:inline text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">{plan.name}</span>
               )}
-              {subscriptionStatus === "pro" && (
+              {plan.id !== "free" && (
                 <button
                   onClick={handleManageSubscription}
                   className="hidden sm:grid xl:hidden 2xl:grid w-8 h-8 rounded-full place-items-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
@@ -885,6 +908,7 @@ export default function ChatInterface() {
                   <Link href="/exam-papers" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Past Papers</Link>
                   <div className="my-1 h-px bg-gray-100" />
                   <Link href="/teacher" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Teacher</Link>
+                  <Link href="/live" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50">Live lesson, 6pm daily</Link>
                   <Link href="/portal" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-indigo-700 hover:bg-indigo-50">Tutor Portal</Link>
                   <button
                     onClick={() => {
@@ -895,7 +919,7 @@ export default function ChatInterface() {
                   >
                     Pricing
                   </button>
-                  {user && subscriptionStatus === "pro" && (
+                  {user && plan.id !== "free" && (
                     <button
                       onClick={() => {
                         handleManageSubscription();

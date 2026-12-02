@@ -180,7 +180,8 @@ export default function PortalShell({ children }: { children: (ctx: PortalContex
             </button>
             <button
               onClick={async () => {
-                await createClient().auth.signOut();
+                // Only this browser, not every device the account is signed in on.
+                await createClient().auth.signOut({ scope: "local" });
                 setStatus("unauth");
               }}
               className="flex-1 rounded-xl border border-gray-200 text-gray-700 py-2.5 font-semibold hover:bg-gray-50"

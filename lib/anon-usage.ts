@@ -24,7 +24,8 @@ import { allowRequest, requestClientKey } from "@/lib/rate-limit";
  */
 
 /** Anonymous visitors per day, per IP. Signing in (free) raises this to 5. */
-export const ANON_DAILY_LIMIT = 3;
+/** A visitor who is not signed in: one question to try it. Signing up gives the Free plan's 2 (lib/plans.ts). */
+export const ANON_DAILY_LIMIT = 1;
 
 function hashIp(ip: string): string {
   // Falls back to a build-time constant if unset. Logged loudly rather than

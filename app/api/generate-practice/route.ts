@@ -1,4 +1,5 @@
 import { getOpenAI } from "@/lib/openai";
+import { canAsk, planOf } from "@/lib/plans";
 import { NextRequest, NextResponse } from "next/server";
 import { allowRequest, requestClientKey } from "@/lib/rate-limit";
 import { createClient } from "@/lib/supabase/server";
@@ -22,7 +23,6 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
  */
 
 /** Matches the free chat allowance in app/api/chat/route.ts. */
-const FREE_DAILY_LIMIT = 5;
 
 export async function POST(req: NextRequest) {
   try {
@@ -55,16 +55,17 @@ export async function POST(req: NextRequest) {
       .eq("id", user.id)
       .maybeSingle();
 
-    if (profile?.subscription_status !== "pro") {
+    const plan = planOf(profile?.subscription_status);
+    if (plan.dailyPrompts !== null) {
       const { data: usage } = await supabaseAdmin
         .from("daily_usage")
         .select("prompt_count")
         .eq("user_id", user.id)
         .eq("usage_date", today)
         .maybeSingle();
-      if ((usage?.prompt_count ?? 0) >= FREE_DAILY_LIMIT) {
+      if (!canAsk(plan, usage?.prompt_count ?? 0)) {
         return NextResponse.json(
-          { error: "Daily limit reached. Upgrade for unlimited practice.", reason: "limit_reached" },
+          { error: `You have used today's ${plan.dailyPrompts} questions. Choose a bigger plan for more.`, reason: "limit_reached" },
           { status: 429 },
         );
       }

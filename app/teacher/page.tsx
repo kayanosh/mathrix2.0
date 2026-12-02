@@ -101,7 +101,8 @@ export default function TeacherModePage() {
     fetch("/api/usage")
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (data?.subscriptionStatus === "pro") {
+        // Either paid plan; their questions are still counted by /api/chat.
+        if (data?.plan && data.plan !== "free") {
           setIsPro(true);
         }
       })
@@ -111,7 +112,7 @@ export default function TeacherModePage() {
   // ── Topic Explanation ───────────────────────────────────────────
   const handleSelectSubtopic = useCallback(
     async (topicName: string, subtopic: string) => {
-      // Check usage limit — Pro users are unlimited
+      // The free plan has one lesson a day here; paid plans go by their daily questions
       if (!isPro && getLessonsToday() >= DAILY_LIMIT) {
         setLimitReached(true);
         return;
@@ -338,7 +339,7 @@ export default function TeacherModePage() {
                 You&apos;ve reached the free limit of {DAILY_LIMIT} lesson per day.
               </p>
               <p className="text-sm text-amber-600 mt-1">
-                Upgrade to Pro for unlimited Teacher Mode lessons.
+                Plus and Unlimited have more Teacher Mode lessons each day.
               </p>
               <Link
                 href="/account"

@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { getStripe } from "@/lib/stripe";
 import { supabaseAdmin } from "@/lib/supabase/admin";
+import { PLANS, paidPlan } from "@/lib/plans";
+import { isPaying, planOfSubscription } from "@/lib/stripe-plans";
 
 export async function POST(req: NextRequest) {
   const body = await req.text();
@@ -30,54 +32,36 @@ export async function POST(req: NextRequest) {
         const session = event.data.object as Stripe.Checkout.Session;
         const userId = session.metadata?.supabase_user_id;
         if (userId && session.subscription) {
-          await supabaseAdmin
-            .from("profiles")
-            .update({
-              subscription_status: "pro",
-              stripe_subscription_id: session.subscription as string,
-              stripe_customer_id: session.customer as string,
-            })
-            .eq("id", userId);
-          console.log(`[Stripe] User ${userId} upgraded to pro`);
+          const subscription = await getStripe().subscriptions.retrieve(session.subscription as string);
+          // The plan bought, from the checkout itself or else from the subscription.
+          const plan = paidPlan(session.metadata?.mathrix_plan) ?? planOfSubscription(subscription) ?? PLANS.plus;
+          await save(userId, {
+            subscription_status: plan.status,
+            stripe_subscription_id: subscription.id,
+            stripe_customer_id: session.customer as string,
+          });
+          console.log(`[Stripe] User ${userId} subscribed to ${plan.name}`);
         }
         break;
       }
 
       case "customer.subscription.deleted": {
         const subscription = event.data.object as Stripe.Subscription;
-        const { data: profile } = await supabaseAdmin
-          .from("profiles")
-          .select("id")
-          .eq("stripe_subscription_id", subscription.id)
-          .single();
-
-        if (profile) {
-          await supabaseAdmin
-            .from("profiles")
-            .update({
-              subscription_status: "free",
-              stripe_subscription_id: null,
-            })
-            .eq("id", profile.id);
-          console.log(`[Stripe] User ${profile.id} subscription cancelled`);
+        const userId = await userOfSubscription(subscription.id);
+        if (userId) {
+          await save(userId, { subscription_status: "free", stripe_subscription_id: null });
+          console.log(`[Stripe] User ${userId} subscription cancelled`);
         }
         break;
       }
 
       case "customer.subscription.updated": {
+        // A change of plan, a renewal, or a payment problem.
         const subscription = event.data.object as Stripe.Subscription;
-        const { data: profile } = await supabaseAdmin
-          .from("profiles")
-          .select("id")
-          .eq("stripe_subscription_id", subscription.id)
-          .single();
-
-        if (profile) {
-          const status = subscription.status === "active" ? "pro" : "free";
-          await supabaseAdmin
-            .from("profiles")
-            .update({ subscription_status: status })
-            .eq("id", profile.id);
+        const userId = await userOfSubscription(subscription.id);
+        if (userId) {
+          const plan = isPaying(subscription.status) ? planOfSubscription(subscription) : null;
+          await save(userId, { subscription_status: plan ? plan.status : "free" });
         }
         break;
       }
@@ -89,26 +73,33 @@ export async function POST(req: NextRequest) {
           .from("profiles")
           .select("id")
           .eq("stripe_customer_id", customerId)
-          .single();
+          .maybeSingle();
 
         if (profile) {
-          await supabaseAdmin
-            .from("profiles")
-            .update({
-              subscription_status: "free",
-            })
-            .eq("id", profile.id);
-          console.log(
-            `[Stripe] Payment failed for user ${profile.id} — downgraded to free`
-          );
+          await save(profile.id, { subscription_status: "free" });
+          console.log(`[Stripe] Payment failed for user ${profile.id} — downgraded to free`);
         }
         break;
       }
     }
   } catch (error) {
+    // A 500 makes Stripe send the event again later, so a change that could
+    // not be saved (the database down, or "unlimited" not yet allowed by
+    // scripts/sql/plans.sql) is saved on a later try rather than lost.
     console.error("Webhook handler error:", error);
     return NextResponse.json({ error: "Webhook handler failed" }, { status: 500 });
   }
 
   return NextResponse.json({ received: true });
+}
+
+/** Saves to a profile, and throws if it could not, so Stripe tries again. */
+async function save(userId: string, values: Record<string, unknown>): Promise<void> {
+  const { error } = await supabaseAdmin.from("profiles").update(values).eq("id", userId);
+  if (error) throw new Error(`could not save the plan: ${error.message}`);
+}
+
+async function userOfSubscription(subscriptionId: string): Promise<string | null> {
+  const { data } = await supabaseAdmin.from("profiles").select("id").eq("stripe_subscription_id", subscriptionId).maybeSingle();
+  return (data?.id as string | undefined) ?? null;
 }

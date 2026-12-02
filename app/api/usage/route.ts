@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
-const FREE_DAILY_LIMIT = 5;
+import { canAsk, planOf } from "@/lib/plans";
 
 export async function GET() {
   try {
@@ -21,34 +21,30 @@ export async function GET() {
       .single();
 
     const subscriptionStatus = profile?.subscription_status || "free";
+    const plan = planOf(subscriptionStatus);
 
-    if (subscriptionStatus === "pro") {
-      return NextResponse.json({
-        canPrompt: true,
-        promptsUsed: 0,
-        promptsLimit: Infinity,
-        subscriptionStatus: "pro",
-      });
-    }
-
-    // Free user — check daily usage
+    // Counted for every plan, so a limit shown is always today's real count.
     const today = new Date().toISOString().split("T")[0];
-
     const { data: usage } = await supabaseAdmin
       .from("daily_usage")
       .select("prompt_count")
       .eq("user_id", user.id)
       .eq("usage_date", today)
-      .single();
-
+      .maybeSingle();
     const promptsUsed = usage?.prompt_count || 0;
 
-    return NextResponse.json({
-      canPrompt: promptsUsed < FREE_DAILY_LIMIT,
-      promptsUsed,
-      promptsLimit: FREE_DAILY_LIMIT,
-      subscriptionStatus,
-    });
+    return NextResponse.json(
+      {
+        canPrompt: canAsk(plan, promptsUsed),
+        promptsUsed,
+        // Null: no limit. (Infinity used to be sent, which JSON turns into null anyway.)
+        promptsLimit: plan.dailyPrompts,
+        plan: plan.id,
+        liveLessons: plan.liveLessons,
+        subscriptionStatus,
+      },
+      { headers: { "Cache-Control": "private, no-store" } },
+    );
   } catch (error) {
     console.error("Usage API error:", error);
     return NextResponse.json({ error: "Internal error" }, { status: 500 });
