@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { UserMinus, UserPlus } from "lucide-react";
+import { Loader2, UserMinus, UserPlus } from "lucide-react";
+import ActionDialog from "@/components/homework/ActionDialog";
 import TeacherShell, { stateFor, type PageState } from "@/components/homework/TeacherShell";
+import type { DialogSpec } from "@/lib/homework/dialog";
 
 interface Teacher {
   id: string;
@@ -18,6 +20,7 @@ export default function AdminTeachersPage() {
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ good: boolean; text: string } | null>(null);
+  const [dialog, setDialog] = useState<DialogSpec | null>(null);
 
   async function load() {
     const res = await fetch("/api/admin/teachers");
@@ -31,23 +34,27 @@ export default function AdminTeachersPage() {
     queueMicrotask(() => void load());
   }, []);
 
-  async function change(address: string, teacher: boolean) {
+  /** Makes an account a teacher, or stops it being one. Resolves with an error to show, or null. */
+  async function change(address: string, teacher: boolean): Promise<string | null> {
     setBusy(true);
     setMessage(null);
     const res = await fetch("/api/admin/teachers", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email: address, teacher }),
-    });
-    const body = await res.json().catch(() => ({}));
-    setBusy(false);
-    if (!res.ok) {
-      setMessage({ good: false, text: body.error || "Could not change that account." });
-      return;
+    }).catch(() => null);
+    const body = res ? await res.json().catch(() => ({})) : {};
+    if (!res?.ok) {
+      setBusy(false);
+      const text = body.error || "Could not change that account.";
+      setMessage({ good: false, text });
+      return text;
     }
+    await load();
+    setBusy(false);
     setMessage({ good: true, text: teacher ? `${address} is now a teacher.` : `${address} is no longer a teacher.` });
     if (teacher) setEmail("");
-    void load();
+    return null;
   }
 
   return (
@@ -78,7 +85,7 @@ export default function AdminTeachersPage() {
           disabled={busy || !email.trim()}
           className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
         >
-          <UserPlus size={15} /> Make a teacher
+          {busy ? <Loader2 size={15} className="animate-spin" /> : <UserPlus size={15} />} {busy ? "Saving…" : "Make a teacher"}
         </button>
       </form>
 
@@ -105,9 +112,16 @@ export default function AdminTeachersPage() {
               <button
                 type="button"
                 disabled={busy}
-                onClick={() => {
-                  if (window.confirm(`Stop ${t.email} being a teacher?\n\nTheir classes and homework are kept, but they will not be able to open them.`)) void change(t.email, false);
-                }}
+                onClick={() =>
+                  setDialog({
+                    title: `Stop ${t.full_name || t.email} being a teacher?`,
+                    body: <p>Their classes and homework are kept, but they cannot open them until they are made a teacher again.</p>,
+                    confirmLabel: "Stop being a teacher",
+                    busyLabel: "Saving…",
+                    danger: true,
+                    onConfirm: () => change(t.email, false),
+                  })
+                }
                 className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-500 hover:bg-rose-50 hover:text-rose-600"
               >
                 <UserMinus size={13} /> Remove
@@ -116,6 +130,7 @@ export default function AdminTeachersPage() {
           ))}
         </ul>
       )}
+      <ActionDialog spec={dialog} onClose={() => setDialog(null)} />
     </TeacherShell>
   );
 }

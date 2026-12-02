@@ -2,7 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { notFound } from "next/navigation";
+import ActionDialog from "@/components/homework/ActionDialog";
 import ClassOverview from "@/components/homework/ClassOverview";
+import type { DialogSpec } from "@/lib/homework/dialog";
 import HomeworkRunner from "@/components/homework/HomeworkRunner";
 import LoginSheet from "@/components/homework/LoginSheet";
 import PupilReportView from "@/components/homework/PupilReportView";
@@ -110,7 +112,10 @@ function buildAttempts(): Attempt[] {
   return out;
 }
 
-const VIEWS = ["results", "overview", "pupil", "slips", "runner"] as const;
+const VIEWS = ["results", "overview", "pupil", "slips", "runner", "dialogs"] as const;
+
+/** Stands in for the server on this page: answers after a pause, as the live site does. */
+const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 type View = (typeof VIEWS)[number];
 
 export default function HomeworkDevPage() {
@@ -123,6 +128,9 @@ export default function HomeworkDevPage() {
     if (asked && VIEWS.includes(asked)) queueMicrotask(() => setView(asked));
   }, []);
   const [attempts, setAttempts] = useState<Attempt[]>(buildAttempts);
+  const [dialog, setDialog] = useState<DialogSpec | null>(null);
+  const [className, setClassName] = useState("5 Falcons");
+  const [lastAction, setLastAction] = useState("");
   const fractions = HOMEWORK[1];
   const results = useMemo(() => homeworkResults(fractions, PUPILS, attempts), [fractions, attempts]);
   const overview = useMemo(() => classOverview(HOMEWORK, PUPILS, attempts), [attempts]);
@@ -154,15 +162,16 @@ export default function HomeworkDevPage() {
             <ResultsGrid
               results={results}
               pupilHref={() => "#"}
-              onOverride={(row, questionId, correct) =>
+              onOverride={async (row, questionId, correct) => {
+                await pause(900);
                 setAttempts((list) =>
                   list.map((a) => {
                     if (a.id !== row.firstAttemptId) return a;
                     const answers = a.answers.map((x) => (x.id === questionId ? { ...x, correct, overridden: true } : x));
                     return { ...a, answers, score: answers.filter((x) => x.correct).length };
                   }),
-                )
-              }
+                );
+              }}
             />
           </div>
         )}
@@ -193,6 +202,83 @@ export default function HomeworkDevPage() {
             pupils={PUPILS.map((p, i) => ({ ...p, passcode: ["blue-fox-27", "red-owl-53", "green-bee-41", "gold-cat-88", "pink-yak-19", "grey-elk-64", "teal-ant-35", "lime-hen-72"][i] }))}
             onClose={() => setView("results")}
           />
+        )}
+
+        {view === "dialogs" && (
+          <div className="space-y-4">
+            <h1 className="text-2xl font-bold tracking-tight">{className}</h1>
+            <p className="text-sm text-slate-600">The boxes teachers see before a change. Each one waits a moment, as the live site does.</p>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  setDialog({
+                    title: "Rename class",
+                    body: <p>Pupils see the new name when they sign in. The class code stays the same.</p>,
+                    input: { label: "Class name", initial: className, mustChange: true },
+                    confirmLabel: "Rename",
+                    onConfirm: async (name) => {
+                      await pause(900);
+                      setClassName(name);
+                      setLastAction(`Renamed to ${name}`);
+                      return null;
+                    },
+                  })
+                }
+                className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold"
+              >
+                Rename class
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setDialog({
+                    title: `Delete ${className}?`,
+                    body: (
+                      <>
+                        <p>This deletes the class, its 8 pupils&apos; logins, all their homework answers and their stars.</p>
+                        <p className="font-semibold text-rose-700">It cannot be undone.</p>
+                      </>
+                    ),
+                    input: { label: `Type the class name, ${className}, to confirm`, placeholder: className, mustMatch: className },
+                    confirmLabel: "Delete class",
+                    busyLabel: "Deleting…",
+                    danger: true,
+                    onConfirm: async () => {
+                      await pause(900);
+                      setLastAction("Deleted");
+                      return null;
+                    },
+                  })
+                }
+                className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold"
+              >
+                Delete class
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setDialog({
+                    title: "New passcodes for 5 Falcons?",
+                    body: <p>All 8 pupils get a new passcode, and their old ones stop working.</p>,
+                    confirmLabel: "Make new passcodes",
+                    busyLabel: "Making passcodes…",
+                    onConfirm: async () => {
+                      await pause(900);
+                      return "Could not make new passcodes.";
+                    },
+                  })
+                }
+                className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold"
+              >
+                New slips (fails)
+              </button>
+            </div>
+            <p role="status" className="text-sm font-semibold text-emerald-700">
+              {lastAction}
+            </p>
+            <ActionDialog spec={dialog} onClose={() => setDialog(null)} />
+          </div>
         )}
 
         {view === "runner" && (

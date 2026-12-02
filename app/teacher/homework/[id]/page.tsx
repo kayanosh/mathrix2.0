@@ -3,8 +3,10 @@
 import { use, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { CalendarDays, Check, Download, Printer, Star, Trash2 } from "lucide-react";
+import { CalendarDays, Check, Download, Loader2, Printer, Star, Trash2 } from "lucide-react";
+import ActionDialog from "@/components/homework/ActionDialog";
 import ResultsGrid from "@/components/homework/ResultsGrid";
+import type { DialogSpec } from "@/lib/homework/dialog";
 import TeacherShell, { stateFor, type PageState } from "@/components/homework/TeacherShell";
 import { downloadText, fileName } from "@/lib/homework/download";
 import { toCsv, type LearnResults } from "@/lib/homework/learn";
@@ -37,6 +39,9 @@ export default function HomeworkResultsPage({ params }: { params: Promise<{ id: 
   const [data, setData] = useState<Data | null>(null);
   const [editingDate, setEditingDate] = useState(false);
   const [newDate, setNewDate] = useState("");
+  const [savingDate, setSavingDate] = useState(false);
+  const [dateError, setDateError] = useState("");
+  const [dialog, setDialog] = useState<DialogSpec | null>(null);
 
   const load = useCallback(async () => {
     const res = await fetch(`/api/homework/${encodeURIComponent(id)}`);
@@ -53,28 +58,52 @@ export default function HomeworkResultsPage({ params }: { params: Promise<{ id: 
   const post = (body: Record<string, unknown>) =>
     fetch(`/api/homework/${encodeURIComponent(id)}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
+  /**
+   * Changes one mark. Resolves once the results show it, so the button can
+   * say it is saving until then. Throws when the change was refused.
+   */
   async function override(row: ResultRow, questionId: string, correct: boolean) {
     if (!row.firstAttemptId) return;
-    await post({ action: "override", attemptId: row.firstAttemptId, questionId, correct });
-    void load();
+    const res = await post({ action: "override", attemptId: row.firstAttemptId, questionId, correct });
+    if (!res.ok) throw new Error("not saved");
+    await load();
   }
 
   async function saveDate(date: string) {
-    await post({ action: "dueDate", dueDate: date });
+    setSavingDate(true);
+    setDateError("");
+    const res = await post({ action: "dueDate", dueDate: date }).catch(() => null);
+    if (!res?.ok) {
+      setDateError("Could not change the date. Try again.");
+      setSavingDate(false);
+      return;
+    }
+    await load();
+    setSavingDate(false);
     setEditingDate(false);
-    void load();
   }
 
-  async function remove() {
+  function remove() {
     if (!data) return;
-    const sure = window.confirm(
-      data.homework.kind === "learn"
-        ? `Delete "${data.homework.title}"?\n\nPupils keep any stars they have earned. This cannot be undone.`
-        : `Delete "${data.homework.title}"?\n\nEvery pupil's answers to it will be deleted too. This cannot be undone.`,
-    );
-    if (!sure) return;
-    await fetch("/api/homework", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "delete", id }) });
-    router.push(`/teacher/classes/${data.class.id}`);
+    const { homework: hw, class: cls } = data;
+    setDialog({
+      title: `Delete "${hw.title}"?`,
+      body: (
+        <>
+          <p>{hw.kind === "learn" ? "It is taken off every pupil's list. Pupils keep any stars they have earned." : "It is taken off every pupil's list, and every pupil's answers to it are deleted."}</p>
+          <p className="font-semibold text-rose-700">It cannot be undone.</p>
+        </>
+      ),
+      confirmLabel: "Delete homework",
+      busyLabel: "Deleting…",
+      danger: true,
+      onConfirm: async () => {
+        const res = await fetch("/api/homework", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "delete", id }) });
+        if (!res.ok) return "Could not delete it. Try again.";
+        router.push(`/teacher/classes/${cls.id}`);
+        return null;
+      },
+    });
   }
 
   /** Every pupil against every question, for a mark book. */
@@ -136,13 +165,39 @@ export default function HomeworkResultsPage({ params }: { params: Promise<{ id: 
                     void saveDate(newDate);
                   }}
                 >
-                  <input type="date" value={newDate} onChange={(e) => setNewDate(e.target.value)} aria-label="New due date" className="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-                  <button type="submit" className="rounded-xl bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
-                    Save
+                  <input
+                    type="date"
+                    value={newDate}
+                    onChange={(e) => setNewDate(e.target.value)}
+                    disabled={savingDate}
+                    aria-label="New due date"
+                    className="rounded-xl border border-slate-300 px-3 py-2 text-sm disabled:bg-slate-50"
+                  />
+                  <button
+                    type="submit"
+                    disabled={savingDate}
+                    aria-busy={savingDate}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-70"
+                  >
+                    {savingDate && <Loader2 size={14} className="animate-spin" />}
+                    {savingDate ? "Saving…" : newDate ? "Save" : "Save with no date"}
                   </button>
-                  <button type="button" onClick={() => setEditingDate(false)} className="rounded-xl px-2.5 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingDate(false);
+                      setDateError("");
+                    }}
+                    disabled={savingDate}
+                    className="rounded-xl px-2.5 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-50"
+                  >
                     Cancel
                   </button>
+                  {dateError && (
+                    <span role="alert" className="text-sm font-medium text-rose-700">
+                      {dateError}
+                    </span>
+                  )}
                 </form>
               ) : (
                 <button
@@ -237,6 +292,8 @@ export default function HomeworkResultsPage({ params }: { params: Promise<{ id: 
               </div>
             </>
           )}
+
+          <ActionDialog spec={dialog} onClose={() => setDialog(null)} />
 
           {/* On paper: the questions for pupils, then the answers on a page of their own. */}
           {data.results && (

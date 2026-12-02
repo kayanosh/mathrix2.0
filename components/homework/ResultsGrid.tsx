@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Check, Minus, X } from "lucide-react";
+import { Check, Loader2, Minus, X } from "lucide-react";
 import type { HomeworkResults, ResultRow } from "@/lib/homework/summary";
 
 interface Props {
@@ -35,6 +35,9 @@ export function scoreTone(percent: number | null): string {
  */
 export default function ResultsGrid({ results, pupilHref, onOverride }: Props) {
   const [open, setOpen] = useState<{ pupilId: string; index: number } | null>(null);
+  // A mark being changed: the button says so, and cannot be pressed twice.
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
   const openRow = open ? results.rows.find((r) => r.pupil.id === open.pupilId) : null;
   const openQuestion = open ? results.questions[open.index] : null;
   const notIn = results.rows.filter((r) => r.status === "not_started");
@@ -94,7 +97,11 @@ export default function ResultsGrid({ results, pupilHref, onOverride }: Props) {
                     <button
                       type="button"
                       disabled={mark === null}
-                      onClick={() => setOpen({ pupilId: row.pupil.id, index: i })}
+                      onClick={() => {
+                        if (saving) return;
+                        setOpen({ pupilId: row.pupil.id, index: i });
+                        setSaveError("");
+                      }}
                       aria-label={`${row.pupil.name}, question ${i + 1}: ${mark === null ? "not answered" : mark ? "right" : "wrong"}`}
                       className={`inline-flex h-7 w-7 items-center justify-center rounded-lg transition-transform enabled:hover:scale-110 ${
                         mark === null
@@ -157,11 +164,28 @@ export default function ResultsGrid({ results, pupilHref, onOverride }: Props) {
               <span className="text-slate-600">Marked {openRow.marks[open.index] ? "right" : "wrong"}. Not what you would give it?</span>
               <button
                 type="button"
-                onClick={() => onOverride(openRow, openQuestion.id, !openRow.marks[open.index])}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-semibold text-slate-800 hover:bg-slate-50"
+                disabled={saving}
+                aria-busy={saving}
+                onClick={async () => {
+                  setSaving(true);
+                  setSaveError("");
+                  try {
+                    await onOverride(openRow, openQuestion.id, !openRow.marks[open.index]);
+                  } catch {
+                    setSaveError("Could not change the mark. Try again.");
+                  }
+                  setSaving(false);
+                }}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-70"
               >
-                Mark it {openRow.marks[open.index] ? "wrong" : "right"}
+                {saving && <Loader2 size={14} className="animate-spin" />}
+                {saving ? "Saving…" : `Mark it ${openRow.marks[open.index] ? "wrong" : "right"}`}
               </button>
+              {saveError && (
+                <span role="alert" className="font-medium text-rose-700">
+                  {saveError}
+                </span>
+              )}
             </div>
           )}
         </div>

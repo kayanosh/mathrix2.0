@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { BarChart3, ClipboardList, Copy, KeyRound, Pencil, Plus, Printer, Trash2, UserPlus, Users } from "lucide-react";
+import { BarChart3, ClipboardList, Copy, KeyRound, Loader2, Pencil, Plus, Printer, Trash2, UserPlus, Users } from "lucide-react";
 import AdminTeachersLink from "@/components/homework/AdminTeachersLink";
+import ActionDialog from "@/components/homework/ActionDialog";
 import LoginSheet from "@/components/homework/LoginSheet";
+import type { DialogSpec } from "@/lib/homework/dialog";
 import TeacherShell, { stateFor, type PageState } from "@/components/homework/TeacherShell";
 
 interface Member {
@@ -51,6 +53,9 @@ export default function TeacherClassesPage() {
   const [adding, setAdding] = useState<string | null>(null);
   const [message, setMessage] = useState("");
   const [slips, setSlips] = useState<Slips | null>(null);
+  // The box asking to confirm a change, or to type a name; and a pupil whose new passcode is being made.
+  const [dialog, setDialog] = useState<DialogSpec | null>(null);
+  const [busyPupil, setBusyPupil] = useState<string | null>(null);
 
   async function load() {
     const res = await fetch("/api/classes");
@@ -95,8 +100,12 @@ export default function TeacherClassesPage() {
     void load();
   }
 
+  /** One pupil's new passcode. No box to confirm: the old slip just stops working. */
   async function newPasscode(c: ClassRow, pupil: Member) {
+    setBusyPupil(pupil.id);
+    setMessage("");
     const { ok, data } = await post({ action: "resetPasscode", classId: c.id, pupilId: pupil.id });
+    setBusyPupil(null);
     if (!ok) {
       setMessage(data.error || "Could not make a new passcode.");
       return;
@@ -104,53 +113,92 @@ export default function TeacherClassesPage() {
     setSlips({ className: c.name, joinCode: data.joinCode, pupils: [data.pupil] });
   }
 
-  async function renamePupil(c: ClassRow, pupil: Member) {
-    const name = window.prompt(`Change ${pupil.name}'s name to:`, pupil.name);
-    if (name === null || !name.trim() || name.trim() === pupil.name) return;
-    const { ok, data } = await post({ action: "renamePupil", classId: c.id, pupilId: pupil.id, name });
-    if (!ok) setMessage(data.error || "Could not change the name.");
-    void load();
+  /**
+   * Sends a change, then reloads the classes before the box closes, so what
+   * the teacher sees afterwards already shows it. Resolves with the error to
+   * show in the box, or null.
+   */
+  async function change(body: Record<string, unknown>, failed: string): Promise<string | null> {
+    const { ok, data } = await post(body);
+    if (!ok) return data.error || failed;
+    await load();
+    return null;
   }
 
-  async function renameClass(c: ClassRow) {
-    const name = window.prompt("Class name:", c.name);
-    if (name === null || !name.trim() || name.trim() === c.name) return;
-    const { ok, data } = await post({ action: "renameClass", classId: c.id, name });
-    if (!ok) setMessage(data.error || "Could not rename the class.");
-    void load();
+  function renamePupil(c: ClassRow, pupil: Member) {
+    setDialog({
+      title: `Change ${pupil.name}'s name`,
+      body: <p>This is the name they pick when they sign in, and the name on your results.</p>,
+      input: { label: "Name", initial: pupil.name, mustChange: true },
+      confirmLabel: "Change name",
+      onConfirm: (name) => change({ action: "renamePupil", classId: c.id, pupilId: pupil.id, name }, "Could not change the name."),
+    });
   }
 
-  async function newSlipsForAll(c: ClassRow) {
-    const sure = window.confirm(
-      `Make new passcodes for all ${c.members.length} pupils in ${c.name}?\n\nTheir old passcodes will stop working. You will get a new set of slips to print.`,
-    );
-    if (!sure) return;
-    const { ok, data } = await post({ action: "resetAllPasscodes", classId: c.id });
-    if (!ok) {
-      setMessage(data.error || "Could not make new passcodes.");
-      return;
-    }
-    setSlips({ className: c.name, joinCode: data.joinCode, pupils: data.pupils });
+  function renameClass(c: ClassRow) {
+    setDialog({
+      title: "Rename class",
+      body: <p>Pupils see the new name when they sign in. The class code stays the same.</p>,
+      input: { label: "Class name", initial: c.name, mustChange: true },
+      confirmLabel: "Rename",
+      onConfirm: (name) => change({ action: "renameClass", classId: c.id, name }, "Could not rename the class."),
+    });
   }
 
-  async function deleteClass(c: ClassRow) {
-    const typed = window.prompt(
-      `Delete ${c.name}?\n\nThis deletes its ${c.members.length} pupils' logins, all their homework answers and their stars. It cannot be undone.\n\nType the class name to confirm:`,
-    );
-    if (typed === null) return;
-    const { ok, data } = await post({ action: "deleteClass", classId: c.id, confirm: typed });
-    if (!ok) setMessage(data.error || "Could not delete the class.");
-    void load();
+  function newSlipsForAll(c: ClassRow) {
+    setDialog({
+      title: `New passcodes for ${c.name}?`,
+      body: (
+        <p>
+          All {c.members.length} {c.members.length === 1 ? "pupil" : "pupils"} get a new passcode, and their old ones stop working. You will get a new set of slips to print.
+        </p>
+      ),
+      confirmLabel: "Make new passcodes",
+      busyLabel: "Making passcodes…",
+      onConfirm: async () => {
+        const { ok, data } = await post({ action: "resetAllPasscodes", classId: c.id });
+        if (!ok) return data.error || "Could not make new passcodes.";
+        setSlips({ className: c.name, joinCode: data.joinCode, pupils: data.pupils });
+        return null;
+      },
+    });
   }
 
-  async function removePupil(c: ClassRow, pupil: Member) {
-    const sure = window.confirm(
-      `Remove ${pupil.name} from ${c.name}?\n\nTheir login and all of their homework results will be deleted. This cannot be undone.`,
-    );
-    if (!sure) return;
-    const { ok, data } = await post({ action: "removePupil", classId: c.id, pupilId: pupil.id });
-    if (!ok) setMessage(data.error || "Could not remove the pupil.");
-    void load();
+  function deleteClass(c: ClassRow) {
+    setDialog({
+      title: `Delete ${c.name}?`,
+      body: (
+        <>
+          <p>
+            This deletes the class, its {c.members.length} {c.members.length === 1 ? "pupil's login" : "pupils' logins"}, all their homework answers and their stars.
+          </p>
+          <p className="font-semibold text-rose-700">It cannot be undone.</p>
+        </>
+      ),
+      input: { label: `Type the class name, ${c.name}, to confirm`, placeholder: c.name, mustMatch: c.name },
+      confirmLabel: "Delete class",
+      busyLabel: "Deleting…",
+      danger: true,
+      onConfirm: (typed) => change({ action: "deleteClass", classId: c.id, confirm: typed }, "Could not delete the class."),
+    });
+  }
+
+  function removePupil(c: ClassRow, pupil: Member) {
+    setDialog({
+      title: `Remove ${pupil.name}?`,
+      body: (
+        <>
+          <p>
+            {pupil.name} is taken out of {c.name}. Their login, their homework answers and their stars are deleted.
+          </p>
+          <p className="font-semibold text-rose-700">It cannot be undone.</p>
+        </>
+      ),
+      confirmLabel: "Remove pupil",
+      busyLabel: "Removing…",
+      danger: true,
+      onConfirm: () => change({ action: "removePupil", classId: c.id, pupilId: pupil.id }, "Could not remove the pupil."),
+    });
   }
 
   return (
@@ -259,13 +307,15 @@ export default function TeacherClassesPage() {
                         <button
                           type="button"
                           onClick={() => newPasscode(c, m)}
-                          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-100"
+                          disabled={busyPupil === m.id}
+                          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-60"
                           title="For a pupil who has lost their passcode"
                         >
-                          <KeyRound size={13} /> New passcode
+                          {busyPupil === m.id ? <Loader2 size={13} className="animate-spin" /> : <KeyRound size={13} />}
+                          {busyPupil === m.id ? "Making…" : "New passcode"}
                         </button>
                       )}
-                      <button type="button" onClick={() => removePupil(c, m)} className="rounded-lg p-1.5 text-slate-300 hover:bg-rose-50 hover:text-rose-600" title="Remove from class">
+                      <button type="button" onClick={() => removePupil(c, m)} className="rounded-lg p-1.5 text-slate-300 hover:bg-rose-50 hover:text-rose-600" title="Remove from class" aria-label={`Remove ${m.name} from the class`}>
                         <Trash2 size={15} />
                       </button>
                     </li>
@@ -317,6 +367,7 @@ export default function TeacherClassesPage() {
       )}
 
       {slips && <LoginSheet {...slips} onClose={() => setSlips(null)} />}
+      <ActionDialog spec={dialog} onClose={() => setDialog(null)} />
     </TeacherShell>
   );
 }
