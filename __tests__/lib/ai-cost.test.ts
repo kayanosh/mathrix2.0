@@ -68,3 +68,19 @@ describe("aggregateUsage", () => {
     });
   });
 });
+
+describe("cached input", () => {
+  it("charges tokens read from the prompt cache at the cached price", () => {
+    // 1M input of which 600k cached on gpt-4o: 400k at $2.50/M + 600k at $1.25/M = $1.75.
+    expect(estimateCost("gpt-4o", 1_000_000, 0, 600_000)).toBeCloseTo(1.75, 6);
+    expect(aggregateUsage([{ model: "gpt-4o", inputTokens: 1_000_000, outputTokens: 0, cachedInputTokens: 600_000 }]).estCostUsd).toBeCloseTo(1.75, 6);
+  });
+
+  it("never counts more cached tokens than were sent", () => {
+    expect(estimateCost("gpt-4o", 1000, 0, 5000)).toBeCloseTo(estimateCost("gpt-4o", 0, 0) + 1000 * 1.25e-6, 9);
+  });
+
+  it("costs the same as before when nothing was cached", () => {
+    expect(estimateCost("gpt-4o", 1_000_000, 1_000_000, 0)).toBe(estimateCost("gpt-4o", 1_000_000, 1_000_000));
+  });
+});

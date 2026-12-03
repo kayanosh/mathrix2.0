@@ -135,20 +135,32 @@ describe("an answer is not thrown away over an arrow that cannot be drawn", () =
       subject: "Maths",
     });
 
+  // The 12 is in two places on the line after, so the app cannot tell which
+  // one the arrow ends on and does not add that anchor (see anchorArrows).
+  const AFTER_TWICE = "x = 12 \\times \\sin(35) \\approx 12 \\times 0.574";
+
   it("an arrow with no anchors fails the check, as before", () => {
-    const result = validateResponse(withArrow("\\sin(35) = \\frac{x}{12}", "x = 12 \\times \\sin(35)"), []);
+    const result = validateResponse(withArrow("\\sin(35) = \\frac{x}{12}", AFTER_TWICE), []);
     expect(result.ok).toBe(false);
     expect(result.data).toBeDefined();
   });
 
   it("the working is kept and only that arrow is dropped", () => {
-    const result = validateResponse(withArrow("\\sin(35) = \\frac{x}{12}", "x = 12 \\times \\sin(35)"), []);
+    const result = validateResponse(withArrow("\\sin(35) = \\frac{x}{12}", AFTER_TWICE), []);
     const kept = withoutBrokenArrows(result.data as WhiteboardResponse);
     const block = kept.blocks[1] as EquationStepBlock;
     expect(block.steps).toHaveLength(1);
     expect(block.steps[0].arrows).toBeUndefined();
-    expect(block.steps[0].latexAfter).toBe("x = 12 \\times \\sin(35)");
+    expect(block.steps[0].latexAfter).toBe(AFTER_TWICE);
     expect(kept.blocks[0].type).toBe("labeled_shape");
+  });
+
+  it("an arrow whose term is in one place on each line is anchored, not dropped", () => {
+    const result = validateResponse(withArrow("\\sin(35) = \\frac{x}{12}", "x = 12 \\times \\sin(35)"), []);
+    expect(result.ok).toBe(true);
+    const step = (result.data!.blocks[1] as EquationStepBlock).steps[0];
+    expect(step.latexBefore).toBe("\\sin(35) = \\frac{x}{\\htmlId{arrow-1-from}{12}}");
+    expect(step.latexAfter).toBe("x = \\htmlId{arrow-1-to}{12} \\times \\sin(35)");
   });
 
   it("an arrow that has both anchors is left alone", () => {

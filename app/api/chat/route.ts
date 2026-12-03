@@ -198,12 +198,20 @@ export async function POST(req: NextRequest) {
     };
     const recordOpenAI = (
       model: string,
-      resp: { usage?: { prompt_tokens?: number; completion_tokens?: number } | null },
+      resp: {
+        usage?: {
+          prompt_tokens?: number;
+          completion_tokens?: number;
+          prompt_tokens_details?: { cached_tokens?: number } | null;
+        } | null;
+      },
     ) => {
       aiCalls.push({
         model,
         inputTokens: resp.usage?.prompt_tokens ?? 0,
         outputTokens: resp.usage?.completion_tokens ?? 0,
+        // OpenAI caches the start of a prompt it has just seen, at half price.
+        cachedInputTokens: resp.usage?.prompt_tokens_details?.cached_tokens ?? 0,
       });
     };
 

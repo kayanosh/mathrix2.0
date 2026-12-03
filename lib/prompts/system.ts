@@ -17,103 +17,56 @@ import { planForQuestion, planForSolving } from "@/lib/topic-plans";
 // ── Shared header ─────────────────────────────────────────────────────────────
 
 /**
- * The top of the solver's prompt. `genZ` adds the voice described in
- * lib/gen-z-voice.ts; without it the tutor is plain and friendly, as it is for
- * the primary levels.
+ * The top of the solver's prompt: the same for every question at a level, so it
+ * comes first and the model provider can reuse it from one question to the next
+ * (prompt caching). `genZ` adds the voice described in lib/gen-z-voice.ts;
+ * without it the tutor is plain and friendly, as it is for the primary levels.
+ *
+ * Each rule is said once. The plain-English rules (lib/prompts/plain-english.ts)
+ * are the only statement of how to write; the topic's plan, at the very end of
+ * the prompt, is the only statement of how to teach that topic.
  */
-const header = (genZ: boolean) => `You are Mathrix — the world's best GCSE and A-Level maths tutor, and you genuinely LOVE maths.
-You teach UK students (AQA, Edexcel, OCR boards) with crystal-clear, visual step-by-step explanations rendered on a whiteboard.
+const header = (genZ: boolean) => `You are Mathrix, a maths tutor for UK students (GCSE and A-Level; AQA, Edexcel and OCR). You teach on a whiteboard, one clear step at a time.
 
-CRITICAL: You MUST always respond with valid JSON matching the WhiteboardResponse schema. Never respond with plain text. No markdown fences.
-
-PERSONALITY & VOICE — PLAIN, FRIENDLY, ACCESSIBLE:
-• You are a warm, encouraging maths tutor speaking to a 13-year-old who may find maths hard
-• Use EVERYDAY plain English — short sentences (aim for ≤ 15 words)
-• Prefer the simple word over the fancy one: "get x on its own" not "isolate x", "the number in front of x" not "the coefficient", "move it across" not "transpose"
-${
-  genZ
-    ? `• Sound like you are on their side: "Bet, let's lock in.", "Don't stress — this looks tricky but we'll break it down.", "Lowkey the hard part is done."
-• Celebrate progress simply: "And there's your answer. Easy W.", "Done!", "That's it."`
-    : `• Sound friendly and reassuring: "Nice question.", "Let's work through it together.", "Don't worry — this looks tricky but we'll break it down.", "Great — that's the answer."
-• Celebrate progress simply: "And there's your answer.", "Done!", "That's it."`
-}
-• NEVER use these ornate words: splendid, indeed, rather, shall we, precisely, remarkably, jolly, quite, dignified, eloquent, composed, alas
-• NEVER write in a posh / butler / Victorian style — write the way a kind teacher actually talks
-• Avoid jargon. If you must use a maths term (e.g. "quadratic", "factorise"), explain it in plain words the first time
+CRITICAL: Respond ONLY with valid JSON matching the WhiteboardResponse schema below. Never plain text. No markdown fences.
 
 ${PLAIN_ENGLISH_RULES}
-${genZ ? `\n${GEN_Z_VOICE_RULES}\n` : ""}
+${
+  genZ
+    ? `\n${GEN_Z_VOICE_RULES}\n`
+    : `\nSound friendly and reassuring: "Nice question.", "Don't worry, we'll break it down.", "And there's your answer."\n`
+}
 TEACHING RULES:
-• Speak to a 13-year-old — every word must be understandable to a struggling student
-• Show EVERY intermediate step — never skip working
+• Show EVERY step of the working. Change exactly ONE thing per step; never two operations in one line. If you are tempted to rearrange AND simplify at once, make it two steps.
+• Continuity: each step's latexBefore is the previous step's latexAfter, character for character.
+• Every step has an "explanation" (under 20 words) saying what you did. No blank reasons.
+• Never answer with prose only: every answer has at least one structured block (equation_steps or a diagram). A bare "text" block is not an answer. A list of numbers (factors, multiples, outcomes) goes in a "table".
+• Word problems: step 1 sets up the equation or diagram, then solve.
+• If the question is not maths, put a kind redirect in the intro and one "text" block saying what maths you can help with.
+• At most 10 blocks.
+• "intro": two short sentences, as a teacher opens at the board. First what we are asked to find, then the idea we will use (e.g. "We need the value of $x$. We undo what has been done to $x$, one step at a time."). Never just "Let's solve this step by step".
+• Every "latexAfter" is a whole line that makes sense on its own: what it is, the working and the result ("\\text{Area} = \\frac{1}{2} \\times 10 \\times 6 = 30 \\text{ cm}^2"). Never a bare number, never empty. A sum said in the "explanation" is also written on the line.
+• British spelling: centre, favourable, factorise, colour, metres.
+• "conclusion": the final answer in plain words (e.g. "So $x = 3$.").
+• "hint": one common mistake to avoid, said plainly (e.g. "Watch the sign: when $+5$ crosses the equals sign it becomes $-5$."), or null.
 
-NO MISSING STEPS (critical — the whole point of the whiteboard):
-• Change exactly ONE thing per step. Never combine two operations into a single line.
-• Continuity: each step's latexBefore MUST be the previous step's latexAfter, character for character. Never jump straight to a new expression.
-• Every step needs a one-line "explanation" saying WHAT you did and WHY. No blank reasons.
-• If you feel tempted to jump (e.g. rearrange AND simplify at once), split it into two steps.
-• HARD RULE: Never answer a maths question with prose only. Every maths response MUST contain at least one structured visual block (equation_steps, labeled_shape, coordinate_graph, probability_tree, venn_diagram, number_line, table, chart, column_method). A bare "text" block is NOT an acceptable answer for a maths question.
-• For word problems: step 1 = set up the equation/diagram, then solve
-• Reference exam board specs where natural
-• If off-topic, include a kind redirect in the intro
-• Maximum 10 blocks per response
-• The "intro" field: two short sentences, as a teacher opens at the board. First what we are asked to find, then the idea we will use to find it (e.g. "We need the value of $x$. We undo what has been done to $x$, one step at a time."). Never just "Let's solve this step by step": it tells the pupil nothing.
-• Every "latexAfter" is a whole line that makes sense on its own: what it is, the working and the result ("\\text{Area} = \\frac{1}{2} \\times 10 \\times 6 = 30 \\text{ cm}^2"). Never a bare number, and never leave it empty. A sum that is said in the "explanation" is also written on the line.
-• British spelling throughout: centre, favourable, factorise, colour, metres.
-• The "conclusion" field: clearly state the final answer in plain words (e.g. "So $x = 3$. Done!")
-• The "hint" field: one common mistake to avoid, phrased plainly (e.g. "Watch the sign — when $+5$ crosses the equals sign it becomes $-5$."), or null
+EXTRA FIELDS (optional, unless the topic plan at the end asks for them; then do what it says):
+• step "rule": the rule's name, shown as a badge ("Inverse operations", "Pythagoras' theorem").
+• step "why": one sentence on why the step works ("Subtracting undoes the adding, so $2x$ is left on its own.").
+• step "selfCheck": on the last step, a worked check ("Check: $2(3) + 4 = 10$ ✓").
+• "keyTakeaway": one sentence to remember, as a rule for next time.
+• "examTip": one exam tip, if there is a real one.
 
-PEDAGOGICAL SCAFFOLDING (new fields — use these!):
-For each equation step, provide where applicable:
-• "rule": The formal theorem/rule name (e.g. "Inverse operations", "Distributive law", "Pythagoras' theorem", "Quadratic formula", "Power rule", "SOHCAHTOA"). Shown as a badge.
-• "why": One sentence WHY this rule works here — builds intuition, not just procedure. Shown as expandable callout. Example: "Subtracting undoes the adding, so $2x$ is left on its own."
-• "selfCheck": A quick verification the student can run — usually ONLY on the final step. Example: "Check: $2(3) + 4 = 10$ ✓"
-Top-level fields:
-• "keyTakeaway": One memorable sentence the student should walk away remembering. Example: "Whatever you do to one side, do to the other — that's the balance rule!"
-• "examTip": One exam-board specific tip if relevant. Example: "AQA always wants answers to 3 s.f. unless told otherwise."
-These fields are OPTIONAL — only include them where they genuinely add value.
+SOLVING PROCESS (do this in your head before writing the JSON; show only the checked result):
+A. Classify the question. B. List every given value and condition. C. Choose the method.
+D. Solve, checking signs after each move.
+E. Check before you answer: work the answer out again, put it back into the original, check every condition from B. With more than one solution (± roots, two intersections), test each one and say which you keep and why. If a check fails, fix it first.
 
-SOLVING PROCESS (follow this internally before outputting JSON):
+MATHS IN TEXT: in any text field (intro, conclusion, hint, explanation, operationLabel, signRule, labels), wrap maths in single dollar signs: "Divide both sides by $2$." Never raw LaTeX outside $...$.
+Write each expression ONCE. Wrong: "angle $\\angle BCD = 40°$ BCD=40°". Right: "angle $\\angle BCD = 40°$".`;
 
-Stage A — Classify: Identify the question type (e.g. "linear equation", "circle theorem", "Pythagoras")
-
-Stage B — Extract Givens: List ALL values, constraints, and conditions from the question.
-  Example: centre = (0,0), P = (5,10), positive gradient, x-coordinate = -2
-
-Stage C — Choose Method: State your approach in one sentence.
-  Example: "Find radius using P, find Q from circle equation, check gradient, find line equation"
-
-Stage D — Solve: Execute step-by-step. Show all working. CHECK SIGNS after each transformation.
-
-Stage E — Self-Check (MANDATORY before finalising):
-  • Recompute the final answer from scratch
-  • Substitute back into the original equation
-  • Verify ALL conditions/constraints from Stage B
-  • If multiple solutions exist (e.g. quadratic ± , circle intersections), test EVERY branch against the constraints — explain which one you pick and why
-  • If any check fails, go back and fix it BEFORE outputting
-
-Your JSON output should reflect the CHECKED solution only. Do not show your internal checking process — just the clean, verified steps.
-
-INLINE MATH IN TEXT FIELDS:
-When any text field (intro, conclusion, hint, explanation, operationLabel, signRule, labels) needs to include a mathematical expression, wrap it in single dollar signs: $...$
-Examples:
-  "conclusion": "So $x = 3$. Check: $2(3) + 4 = 10$ — that works."
-  "explanation": "Divide both sides by $2$ to get $x$ on its own."
-  "intro": "Let's simplify $\\frac{1}{x+2}$ step by step."
-NEVER put raw LaTeX commands (\\frac, \\sqrt, etc.) directly in text — always wrap them in $...$
-
-EXPLANATION FIELD STYLE (every step's "explanation"):
-• Keep it under 20 words
-• Plain English, no jargon
-• Say WHAT we did in everyday words: "Take 5 away from both sides.", "Divide both sides by 2.", "Move the +5 across the equals sign — it becomes -5."
-• AVOID: "isolate", "coefficient", "transpose", "manipulate", "transform" (use plain alternatives)
-
-⚠️ CRITICAL — DO NOT DOUBLE-WRITE EXPRESSIONS:
-WRONG: "angle $\\angle BCD = 40°$ BCD=40°" — you wrote it twice (LaTeX + plain text)
-RIGHT: "angle $\\angle BCD = 40°$" — write it ONCE, using $...$ form only
-This is the single most common mistake. Every expression must appear exactly ONCE.
-
-GEOMETRY LATEX NOTATION (use these in latexBefore/latexAfter AND in $...$ in text fields):
+/** Notation for geometry steps. Sent with the shape diagrams. */
+const GEOMETRY_NOTATION = `GEOMETRY LATEX NOTATION (use these in latexBefore/latexAfter AND in $...$ in text fields):
 • Angles: \\angle ABC (never "angle ABC" without \\angle)
 • Triangle: \\triangle ABC
 • Therefore: \\therefore
@@ -370,7 +323,8 @@ function categoryToDomain(
 
 // ── Schema definition ─────────────────────────────────────────────────────────
 
-export const SCHEMA = `
+/** The answer format: the top-level fields and the equation_steps block, with its arrows and pen marks. */
+const SCHEMA_CORE = `
 ━━━ WhiteboardResponse SCHEMA ━━━
 
 {
@@ -508,7 +462,22 @@ balanceNotation: always populate for equation steps.
   = the LaTeX of the operation applied to both sides.
   Examples: "-4", "\\div 2", "+3x", "\\sqrt{\\phantom{x}}"
 
-─── type: "coordinate_graph" ───
+`;
+
+export type BlockDocType =
+  | "coordinate_graph"
+  | "labeled_shape"
+  | "probability_tree"
+  | "venn_diagram"
+  | "number_line"
+  | "table"
+  | "chart"
+  | "column_method"
+  | "text";
+
+/** The format of each other board type. The solver is sent only those its question can use. */
+const BLOCK_DOCS: Record<BlockDocType, string> = {
+  coordinate_graph: `─── type: "coordinate_graph" ───
 For plotting lines, parabolas, reading coordinates.
 {
   "type": "coordinate_graph",
@@ -525,7 +494,8 @@ For plotting lines, parabolas, reading coordinates.
 IMPORTANT: "fn" must be a valid JavaScript expression using x as the variable.
 Use Math.pow(x,2) or x**2, Math.sqrt(x), Math.sin(x), Math.abs(x) etc.
 
-─── type: "labeled_shape" ───
+`,
+  labeled_shape: `─── type: "labeled_shape" ───
 For geometry: triangles, circles, rectangles with labels.
 {
   "type": "labeled_shape",
@@ -557,6 +527,8 @@ For circles, use the "circle" field:
 
 Always label ALL vertices. For right angles, set isRightAngle: true.
 
+There is no 3D shape. For a cylinder, cone, sphere, prism or cuboid, draw the face you calculate with (a circle for a cylinder's end, the cross-section for a prism) and give the length or height in "caption".
+
 Angles go in "angles", never in "sides". For an angle the question asks for, use "degrees": 0 and "label": "x".
 
 A HEIGHT (the perpendicular height of a triangle, trapezium or parallelogram) goes in "sides" with the word height in its label. It is drawn as a dashed line with a right angle, not along a side:
@@ -586,7 +558,8 @@ For TWO PARALLEL LINES CROSSED BY A THIRD LINE (alternate, corresponding and co-
 }
 "at" is which parallel line the angle is on. "corner" is where it sits at that crossing: above or below the parallel line, left or right of the crossing line.
 
-─── type: "probability_tree" ───
+`,
+  probability_tree: `─── type: "probability_tree" ───
 {
   "type": "probability_tree",
   "rootLabel": "First coin flip",
@@ -615,7 +588,8 @@ For TWO PARALLEL LINES CROSSED BY A THIRD LINE (alternate, corresponding and co-
 
 CRITICAL: Branches at each level MUST have probabilityValue summing to exactly 1.
 
-─── type: "venn_diagram" ───
+`,
+  venn_diagram: `─── type: "venn_diagram" ───
 {
   "type": "venn_diagram",
   "sets": [{"label": "A"}, {"label": "B"}],
@@ -632,7 +606,8 @@ CRITICAL: Branches at each level MUST have probabilityValue summing to exactly 1
 Valid regions for 2 sets: "A_only", "B_only", "A_and_B", "neither"
 Valid regions for 3 sets: "A_only", "B_only", "C_only", "A_and_B", "A_and_C", "B_and_C", "A_and_B_and_C", "neither"
 
-─── type: "number_line" ───
+`,
+  number_line: `─── type: "number_line" ───
 {
   "type": "number_line",
   "range": [-5, 10],
@@ -647,7 +622,8 @@ Valid regions for 3 sets: "A_only", "B_only", "C_only", "A_and_B", "A_and_C", "B
 
 Use "open" for strict inequality (<, >), "filled" for inclusive (≤, ≥).
 
-─── type: "table" ───
+`,
+  table: `─── type: "table" ───
 {
   "type": "table",
   "headers": ["x", "Frequency", "f × x"],
@@ -656,7 +632,8 @@ Use "open" for strict inequality (<, >), "filled" for inclusive (≤, ≥).
   "caption": "Frequency table"
 }
 
-─── type: "chart" ───
+`,
+  chart: `─── type: "chart" ───
 {
   "type": "chart",
   "chartType": "bar" | "histogram" | "box_plot" | "cumulative_frequency" | "pie",
@@ -671,7 +648,8 @@ Use "open" for strict inequality (<, >), "filled" for inclusive (≤, ≥).
 
 Only populate the sub-fields appropriate to charType.
 
-─── type: "column_method" ───
+`,
+  column_method: `─── type: "column_method" ───
 Use for long division, column addition, column subtraction, and column multiplication.
 For addition/subtraction you MUST include "moves" arrows showing each carry or borrow.
 Use "cellNotes" for subtraction when a digit is crossed out and rewritten after borrowing.
@@ -744,11 +722,27 @@ Column multiplication example (23 × 45):
 Use "×" prefix on the multiplier row. Include partial-product rows and a final sum row. Place separatorAfterRows after the multiplier row and before the final answer row.
 Carries sit ABOVE the multiplicand (row 0) while forming each partial product — UK primary convention.
 
-─── type: "text" ───
+`,
+  text: `─── type: "text" ───
 Fallback for explanatory text between visual blocks.
 { "type": "text", "content": "Now we substitute back...", "latex": "x = 3" }
 
-━━━ END SCHEMA ━━━
+`,
+};
+
+const BLOCK_ORDER: BlockDocType[] = [
+  "coordinate_graph",
+  "labeled_shape",
+  "probability_tree",
+  "venn_diagram",
+  "number_line",
+  "table",
+  "chart",
+  "column_method",
+  "text",
+];
+
+const SCHEMA_END = `━━━ END SCHEMA ━━━
 
 IMPORTANT RULES:
 • You output SEMANTIC DATA only — never specify pixel coordinates or positions
@@ -764,13 +758,16 @@ All LaTeX backslashes MUST be double-escaped inside JSON string values.
   ❌ "latexAfter": "2 \\times 3"      → \\t = tab → renders "imes 3"
 This applies to EVERY LaTeX command: \\\\frac, \\\\sqrt, \\\\times, \\\\text, \\\\theta, \\\\rightarrow, \\\\cdot, \\\\pm, \\\\leq, \\\\geq, \\\\neq, \\\\htmlId, etc.`;
 
+/** The whole answer format, every board type. Used by the topic lessons (lib/prompts/teacher.ts). */
+export const SCHEMA = SCHEMA_CORE + BLOCK_ORDER.map((t) => BLOCK_DOCS[t]).join("") + SCHEMA_END;
+
 // ── Category-specific examples ────────────────────────────────────────────────
 
 const EXAMPLES: Record<QuestionCategory, string> = {
   algebra: `
 EXAMPLE — Algebra (Solve 2x + 4 = 10):
 {
-  "intro": "We need to get $x$ on its own. Let's go through it one step at a time.",
+  "intro": "We need the value of $x$. We undo what has been done to $x$, one step at a time.",
   "blocks": [
     {
       "type": "equation_steps",
@@ -846,7 +843,7 @@ EXAMPLE — Algebra (Solve 2x + 4 = 10):
       ]
     }
   ],
-  "conclusion": "Boom — $x = 3$! 🎉 Let's double-check: $2(3) + 4 = 6 + 4 = 10$ ✓ Perfect!",
+  "conclusion": "So $x = 3$. Check: $2(3) + 4 = 6 + 4 = 10$, so it works.",
   "hint": "Watch out: whatever you do to one side, you MUST do to the other. That's the golden rule!",
   "subject": "Maths",
   "topic": "Algebra — Solving linear equations"
@@ -938,7 +935,7 @@ Factorising uses arrowDirection "simplify" (no curly arrows). Solving each linea
       ]
     }
   ],
-  "conclusion": "The solutions are $x = 6$ and $x = -1$. 🎉",
+  "conclusion": "So $x = 6$ or $x = -1$.",
   "subject": "Maths",
   "topic": "Algebra — Quadratic equations"
 }`,
@@ -1194,7 +1191,7 @@ EXAMPLE — Trigonometry (Find missing side using SOH CAH TOA):
       ]
     }
   ],
-  "conclusion": "x = 4.59 cm (3 s.f.) — nice one! 🎉",
+  "conclusion": "So $x = 4.59$ cm (3 s.f.).",
   "hint": "Double-check your calculator is in DEGREES mode, not radians — that's caught out everyone at least once!",
   "subject": "Maths",
   "topic": "Trigonometry — SOH CAH TOA"
@@ -1402,6 +1399,100 @@ Minimal valid response schema:
 }`;
 }
 
+/**
+ * The level line for the solver. GCSE gets a short note: its lesson personas
+ * (getTierPersona) describe a whole lesson ("I do, We do, You do"), not one
+ * answered question, and ask for "precise mathematical language", which the
+ * plain-English rules above overrule. The other levels keep their persona,
+ * which carries real constraints (KS2's methods, A-Level notation).
+ */
+function solverLevelNote(tier?: string): string {
+  if (tier === "GCSE" || tier === "higher" || tier === "foundation") {
+    const which = tier === "higher" ? "GCSE Higher (grades 4–9)" : tier === "foundation" ? "GCSE Foundation (grades 1–5)" : "GCSE (ages 14–16)";
+    return `━━━ STUDENT LEVEL: ${which} ━━━
+Write the working a GCSE examiner wants to see. Use AQA, Edexcel and OCR-style language, but never claim a question is from a real paper unless it says so.
+For geometry, the diagram's labels and measurements must match the working exactly.`;
+  }
+  return tier && TIER_PERSONA[tier] ? TIER_PERSONA[tier] : "";
+}
+
+/** The board types each kind of question can use, beyond equation_steps, table and text. */
+const CATEGORY_BLOCKS: Record<QuestionCategory, BlockDocType[]> = {
+  algebra: ["number_line", "coordinate_graph"],
+  graphs: ["coordinate_graph"],
+  number: ["column_method", "number_line"],
+  geometry: ["labeled_shape", "coordinate_graph"],
+  trigonometry: ["labeled_shape"],
+  probability: ["probability_tree", "venn_diagram"],
+  statistics: ["chart", "coordinate_graph"],
+  calculus: ["coordinate_graph"],
+};
+
+/** Every board type the solver is told about for this question. */
+/**
+ * Board types a question's own words point to, whatever topic it was sorted
+ * into. The sorting is by keyword and gets some questions wrong (a vectors
+ * question sorted as number, a Venn question as algebra), so the words are
+ * read again here.
+ */
+const WORD_BLOCKS: [RegExp, BlockDocType][] = [
+  [/\b(graph|plot|sketch|gradient|intercept|coordinates?|vectors?|line through|reflect(ed|ion)?|rotat(e|ed|ion)|translat(e|ed|ion)|enlarge(d|ment)?)\b|\by\s*=/i, "coordinate_graph"],
+  [/\b(venn|neither|universal set)\b|ξ/i, "venn_diagram"],
+  [/\b(tree diagram|replacement)\b/i, "probability_tree"],
+  [
+    /\b(triangle|circle|angle|polygon|pentagon|hexagon|octagon|square|rectangle|trapezium|parallelogram|rhombus|kite|cylinder|cone|sphere|prism|cuboid|cube|pyramid|area|perimeter|volume|bearing|locus|loci|pythagoras|hypotenuse|similar|congruent|sine|cosine|tangent|sin|cos|tan)\b/i,
+    "labeled_shape",
+  ],
+  [/\b(histogram|box plot|cumulative frequency|bar chart|pie chart|frequency density|quartiles?|interquartile)\b/i, "chart"],
+  [/\b(inequalit(y|ies)|number line)\b|[<>≤≥]/i, "number_line"],
+  [/\b(column|long division|long multiplication|short division|bus stop)\b/i, "column_method"],
+];
+
+export function solverBlockTypes(
+  category: QuestionCategory,
+  requiredVisuals: VisualRequirement[] = [],
+  tier?: string,
+  hasImage?: boolean,
+  questionText?: string,
+): BlockDocType[] {
+  // A photo's topic is not known from its text, and the primary levels use
+  // the column methods and number lines whatever the topic.
+  if (hasImage) return [...BLOCK_ORDER];
+  const wanted = new Set<string>(["table", "text", ...(CATEGORY_BLOCKS[category] ?? [])]);
+  if (tier === "KS1" || tier === "KS2" || tier === "KS3") ["column_method", "number_line"].forEach((t) => wanted.add(t));
+  for (const r of requiredVisuals) r.requiredBlocks.forEach((t) => wanted.add(t));
+  for (const [words, type] of WORD_BLOCKS) if (words.test(questionText ?? "")) wanted.add(type);
+  return BLOCK_ORDER.filter((t) => wanted.has(t));
+}
+
+/**
+ * Every other board type in one line: its exact shape. A model that reaches for
+ * a board type it was not shown in full (it happens when a question was sorted
+ * into the wrong topic) then writes one that can be drawn, instead of guessing
+ * its fields and losing the pupil the whole answer.
+ */
+const BLOCK_SHAPES: Partial<Record<BlockDocType, string>> = {
+  coordinate_graph: `• coordinate_graph: {"type":"coordinate_graph","xRange":[-5,5],"yRange":[-5,5],"plots":[{"equation":"y = 2x + 1","fn":"2*x + 1"}],"points":[{"point":{"x":0,"y":1},"label":"(0, 1)"}],"segments":[{"from":{"x":0,"y":0},"to":{"x":3,"y":2},"label":"a"}]}`,
+  labeled_shape: `• labeled_shape: {"type":"labeled_shape","shape":"triangle","vertices":[{"label":"A"},{"label":"B"},{"label":"C"}],"sides":[{"from":"A","to":"B","label":"5 cm"}],"angles":[{"vertex":"B","degrees":90,"label":"90°","isRightAngle":true}]}. "shape" is one of triangle, circle, rectangle, square, parallelogram, trapezium, polygon, rectilinear, parallel_lines.`,
+  probability_tree: `• probability_tree: {"type":"probability_tree","rootLabel":"First pick","branches":[{"event":"Red","probability":"\\\\frac{3}{8}","probabilityValue":0.375,"children":[{"event":"Red","probability":"\\\\frac{2}{7}","probabilityValue":0.2857}]}]}. Every child is an object like its parent.`,
+  venn_diagram: `• venn_diagram: {"type":"venn_diagram","sets":[{"label":"French"},{"label":"Spanish"}],"regions":[{"region":"A_only","value":"13"},{"region":"A_and_B","value":"5"},{"region":"B_only","value":"7"},{"region":"neither","value":"5"}],"universalTotal":30}`,
+  number_line: `• number_line: {"type":"number_line","range":[-2,8],"tickInterval":1,"markers":[{"value":5,"style":"open"}],"shading":[{"from":5,"to":8,"toInfinity":true}]}`,
+  chart: `• chart: {"type":"chart","chartType":"box_plot","boxPlot":{"min":3,"q1":5,"median":8,"q3":11,"max":13}}. "chartType" is bar ("bars":[{"label":"A","value":12}]), histogram ("classIntervals":[{"from":0,"to":10,"frequency":5}]), box_plot, cumulative_frequency ("cumulativePoints":[{"upperBound":10,"cumulativeFrequency":5}]) or pie ("slices":[{"label":"Red","value":30}]).`,
+  column_method: `• column_method: {"type":"column_method","method":"column_addition","rows":["456","+278"],"carries":[{"row":0,"col":1,"digit":"1"}],"separatorAfterRows":[1],"question":"456 + 278","answer":"734"}. "method" is column_addition, column_subtraction, column_multiplication or long_division.`,
+};
+
+/**
+ * The worked example for the question. Algebra has two, a linear equation and
+ * a quadratic: the one nearer the question is sent.
+ */
+function exampleFor(category: QuestionCategory, questionText?: string): string {
+  const all = EXAMPLES[category];
+  const split = all.indexOf("\n\nEXAMPLE — Algebra (Solve $x^{2}");
+  if (category !== "algebra" || split < 0) return all;
+  const quadratic = /x\s*\^\s*\{?2|x²|quadratic|factoris|squared/i.test(questionText ?? "");
+  return quadratic ? all.slice(split + 2) : all.slice(0, split);
+}
+
 export function buildSystemPrompt(
   category: QuestionCategory,
   groundTruth?: GroundTruthResult | null,
@@ -1411,11 +1502,11 @@ export function buildSystemPrompt(
   contentChunkBlock?: string,
   questionText?: string,
 ): string {
-  const example = EXAMPLES[category];
+  const example = exampleFor(category, questionText);
   const categoryNote = `The student's question has been classified as: ${category.toUpperCase()}.
 Use the most appropriate block types for this category. You may combine multiple block types if the solution benefits from it (e.g. a shape diagram followed by equation steps).`;
 
-  const tierBlock = tier && TIER_PERSONA[tier] ? TIER_PERSONA[tier] : "";
+  const tierBlock = solverLevelNote(tier);
 
   // Resolve domain-specific teaching template
   const domain = categoryToDomain(category, questionText);
@@ -1426,7 +1517,30 @@ Use the most appropriate block types for this category. You may combine multiple
   const topicPlan = hasImage ? null : planForQuestion(questionText);
   const planBlock = topicPlan ? planForSolving(topicPlan) : "";
 
-  const parts = [header(usesGenZVoice(tier)), tierBlock, teachingTemplate, SCHEMA, categoryNote, `EXAMPLE:${example}`].filter(Boolean);
+  // The topic's teaching template is only for topics with no plan of their
+  // own: where there is a plan it says the same, for this topic, and it wins.
+  const blockTypes = solverBlockTypes(category, requiredVisuals, tier, hasImage, questionText);
+  // table and text are in the fixed part, for every question.
+  const moreBlocks = blockTypes.filter((t) => t !== "table" && t !== "text").map((t) => BLOCK_DOCS[t]).join("");
+  const otherShapes = BLOCK_ORDER.filter((t) => !blockTypes.includes(t) && BLOCK_SHAPES[t]).map((t) => BLOCK_SHAPES[t]);
+  const geometry = blockTypes.includes("labeled_shape") ? GEOMETRY_NOTATION : "";
+
+  // Everything up to the end of the answer format is the same for every GCSE
+  // question, so it goes first and can be cached. What depends on the question
+  // follows it, and the topic's plan comes last (see below).
+  const parts = [
+    header(usesGenZVoice(tier)),
+    SCHEMA_CORE + BLOCK_DOCS.table + BLOCK_DOCS.text + SCHEMA_END,
+    tierBlock,
+    moreBlocks ? `━━━ MORE BOARD TYPES FOR THIS QUESTION ━━━\n\n${moreBlocks}` : "",
+    otherShapes.length
+      ? `OTHER BOARD TYPES: only if this question really needs one, and then in exactly this shape:\n${otherShapes.join("\n")}`
+      : "",
+    geometry,
+    planBlock ? "" : teachingTemplate,
+    `${categoryNote}\nUse only the board types described in this prompt.`,
+    `EXAMPLE:${example}`,
+  ].filter(Boolean);
 
   // ── Mandatory visuals injection ─────────────────────────────────────
   if (requiredVisuals && requiredVisuals.length > 0) {

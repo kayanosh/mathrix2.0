@@ -100,7 +100,9 @@ export const AngleArcSchema = z.object({
 export const SideLabelSchema = z.object({
   from: z.string(),
   to: z.string(),
-  label: z.string(),
+  // A side drawn with no measurement on it: "" draws nothing, where a missing
+  // label used to reject the whole answer.
+  label: z.string().default(""),
   parallelMarks: z.number().int().min(0).optional(),
 });
 

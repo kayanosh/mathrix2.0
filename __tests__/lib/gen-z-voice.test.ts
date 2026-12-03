@@ -31,7 +31,8 @@ describe("what the model is told", () => {
 
   it("gives the voice to a GCSE answer and not to a KS2 one", () => {
     expect(gcse).toContain("GEN-Z VOICE");
-    expect(gcse).toContain("Bet, let's lock in.");
+    // Its examples, from GEN_Z_VOICE_RULES (the voice is described once).
+    expect(gcse).toContain("so let's lock in.");
     expect(ks2).not.toContain("GEN-Z VOICE");
     expect(ks2).toContain("Nice question.");
     expect(ks2).not.toMatch(/lowkey|no cap/i);

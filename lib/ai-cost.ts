@@ -13,16 +13,22 @@ export interface ModelPrice {
   inputPerM: number;
   /** USD per 1,000,000 output tokens. */
   outputPerM: number;
+  /**
+   * USD per 1,000,000 input tokens read from the provider's prompt cache: the
+   * start of a request that matches a recent one (lib/prompts/system.ts puts
+   * the fixed instructions first for this). Missing: charged as normal input.
+   */
+  cachedInputPerM?: number;
 }
 
 /** Prices per 1M tokens. Keep in sync with provider pricing pages. */
 export const MODEL_PRICING: Record<string, ModelPrice> = {
   // Anthropic
-  "claude-sonnet-4-6": { inputPerM: 3, outputPerM: 15 },
-  "claude-sonnet-4": { inputPerM: 3, outputPerM: 15 },
-  // OpenAI
-  "gpt-4o": { inputPerM: 2.5, outputPerM: 10 },
-  "gpt-4o-mini": { inputPerM: 0.15, outputPerM: 0.6 },
+  "claude-sonnet-4-6": { inputPerM: 3, outputPerM: 15, cachedInputPerM: 0.3 },
+  "claude-sonnet-4": { inputPerM: 3, outputPerM: 15, cachedInputPerM: 0.3 },
+  // OpenAI: cached input is half price.
+  "gpt-4o": { inputPerM: 2.5, outputPerM: 10, cachedInputPerM: 1.25 },
+  "gpt-4o-mini": { inputPerM: 0.15, outputPerM: 0.6, cachedInputPerM: 0.075 },
 };
 
 export function isKnownModel(model: string): boolean {
@@ -37,20 +43,30 @@ export function estimateCost(
   model: string,
   inputTokens: number,
   outputTokens: number,
+  /** How many of `inputTokens` were read from the prompt cache. */
+  cachedInputTokens = 0,
 ): number {
   const price = MODEL_PRICING[model];
   if (!price) return 0;
   const inTok = Math.max(0, inputTokens || 0);
   const outTok = Math.max(0, outputTokens || 0);
-  const cost = (inTok / 1_000_000) * price.inputPerM + (outTok / 1_000_000) * price.outputPerM;
+  const cached = Math.min(inTok, Math.max(0, cachedInputTokens || 0));
+  const cachedPrice = price.cachedInputPerM ?? price.inputPerM;
+  const cost =
+    ((inTok - cached) / 1_000_000) * price.inputPerM +
+    (cached / 1_000_000) * cachedPrice +
+    (outTok / 1_000_000) * price.outputPerM;
   // Round to 6 dp (micro-dollars) to avoid float noise.
   return Math.round(cost * 1_000_000) / 1_000_000;
 }
 
 export interface CallUsage {
   model: string;
+  /** All input tokens, cached ones included. */
   inputTokens: number;
   outputTokens: number;
+  /** Input tokens read from the prompt cache, charged at the cached price. */
+  cachedInputTokens?: number;
 }
 
 export interface AggregatedUsage {
@@ -74,7 +90,7 @@ export function aggregateUsage(calls: CallUsage[]): AggregatedUsage {
   for (const call of calls) {
     inputTokens += Math.max(0, call.inputTokens || 0);
     outputTokens += Math.max(0, call.outputTokens || 0);
-    estCostUsd += estimateCost(call.model, call.inputTokens, call.outputTokens);
+    estCostUsd += estimateCost(call.model, call.inputTokens, call.outputTokens, call.cachedInputTokens);
     if (!isKnownModel(call.model)) allModelsKnown = false;
   }
 

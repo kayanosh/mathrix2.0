@@ -159,9 +159,45 @@ function semanticChecks(
 
 // ── Algebra arrow / step-block / language checks ──────────────────────────────
 
+/**
+ * Replace each `\name{first}{second}` with its second argument, braces matched
+ * properly. The old pattern stopped at the first "}", so a tagged fraction,
+ * `\htmlId{a-to}{\frac{15}{3}}`, kept its tag and a line that only added an
+ * arrow looked different from the line it continues.
+ */
+function unwrapTwoArgCommand(s: string, name: string): string {
+  const open = `\\${name}{`;
+  let out = s;
+  let at = out.indexOf(open);
+  while (at >= 0) {
+    // Skip the first argument.
+    let i = at + open.length;
+    let depth = 1;
+    while (i < out.length && depth > 0) {
+      if (out[i] === "{") depth++;
+      else if (out[i] === "}") depth--;
+      i++;
+    }
+    if (out[i] !== "{") break;
+    // Take the second.
+    const start = i + 1;
+    let j = start;
+    depth = 1;
+    while (j < out.length && depth > 0) {
+      if (out[j] === "{") depth++;
+      else if (out[j] === "}") depth--;
+      j++;
+    }
+    if (depth !== 0) break;
+    out = out.slice(0, at) + out.slice(start, j - 1) + out.slice(j);
+    at = out.indexOf(open, at);
+  }
+  return out;
+}
+
 /** Strip \htmlId{id}{...} wrappers so we can compare bare LaTeX strings. */
 function stripHtmlIds(s: string): string {
-  return s.replace(/\\htmlId\{[^}]*\}\{([^}]*)\}/g, "$1");
+  return unwrapTwoArgCommand(s, "htmlId");
 }
 
 /** Split a LaTeX equation on the FIRST `=` into [lhs, rhs]. */
@@ -280,11 +316,76 @@ export function validateAlgebraArrows(block: EquationStepBlock): string[] {
   return errors;
 }
 
+/**
+ * Where a term sits in a line, when it sits in exactly one place. The term is
+ * what an arrow names ("+4", "-4", "\\times 2", "\\div 2"): its sign or operator
+ * is optional in the line, spaces are ignored, and a number never matches part
+ * of a longer number. Tags and colours already in the line are not searched.
+ */
+function onlyPlaceOf(latex: string, term: string): { start: number; end: number } | null {
+  const bare = term
+    .trim()
+    .replace(/^\\(times|div|cdot)\s*/, "")
+    .replace(/^[×÷]\s*/, "")
+    .replace(/^\+\s*/, "")
+    .trim();
+  if (!bare) return null;
+  // Hide the first argument of \htmlId{...} and \textcolor{...}: ids and colours hold digits.
+  const masked = latex.replace(/\\(htmlId|textcolor)\{[^}]*\}/g, (m) => "#".repeat(m.length));
+  const body = bare
+    .split("")
+    .map((ch) => (/\s/.test(ch) ? "" : ch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")))
+    .filter(Boolean)
+    .join("\\s*");
+  const re = new RegExp(`(?<![0-9.A-Za-z])${body}(?![0-9.])`, "g");
+  const hits = [...masked.matchAll(re)];
+  if (hits.length !== 1) return null;
+  const start = hits[0].index ?? 0;
+  return { start, end: start + hits[0][0].length };
+}
+
+/**
+ * Add an arrow's missing \htmlId anchors when its term can only be one place
+ * in the line: "2x + 4 = 10" has one 4, so the arrow for "+4" starts there.
+ * Models often declare the arrow and leave the anchors out, which used to send
+ * the whole answer back to be written again. Where the term is not found, or
+ * found more than once, nothing is guessed and the check below still applies.
+ */
+export function anchorArrows(data: WhiteboardResponse): WhiteboardResponse {
+  let changed = false;
+  const blocks = data.blocks.map((block) => {
+    if (block.type !== "equation_steps") return block;
+    const steps = block.steps.map((step) => {
+      if (!step.arrows?.length) return step;
+      let before = step.latexBefore ?? "";
+      let after = step.latexAfter;
+      for (const arrow of step.arrows) {
+        const fromTag = `\\htmlId{${arrow.id}-from}`;
+        const toTag = `\\htmlId{${arrow.id}-to}`;
+        if (before && !before.includes(fromTag)) {
+          const at = onlyPlaceOf(before, arrow.fromTerm);
+          if (at) before = `${before.slice(0, at.start)}${fromTag}{${before.slice(at.start, at.end)}}${before.slice(at.end)}`;
+        }
+        if (!after.includes(toTag)) {
+          const at = onlyPlaceOf(after, arrow.toTerm);
+          if (at) after = `${after.slice(0, at.start)}${toTag}{${after.slice(at.start, at.end)}}${after.slice(at.end)}`;
+        }
+      }
+      if (before === (step.latexBefore ?? "") && after === step.latexAfter) return step;
+      changed = true;
+      return { ...step, latexBefore: before, latexAfter: after };
+    });
+    return { ...block, steps };
+  });
+  return changed ? { ...data, blocks } : data;
+}
+
 // ── Step continuity ("no missing steps") ──────────────────────────────────────
 
 /** Normalise a LaTeX expression so two "identical" steps compare equal. */
 function normalizeLatexForCompare(s: string): string {
-  return stripHtmlIds(s)
+  // Arrow tags and highlight colours mark a line up; they do not change it.
+  return unwrapTwoArgCommand(stripHtmlIds(s), "textcolor")
     .replace(/\\left|\\right/g, "")
     .replace(/\\,|\\;|\\!|\\quad|\\qquad|~/g, "")
     .replace(/\\cdot/g, "*")
@@ -303,8 +404,106 @@ function normalizeLatexForCompare(s: string): string {
  * These are returned as non-blocking warnings so the critic/retry loop can
  * nudge the model without hard-failing an otherwise-correct solution.
  */
+/** A line with its \\text{} labels unwrapped and "≈" or ":" read as "=". */
+function lineForMatching(latex: string): string {
+  return normalizeLatexForCompare(latex)
+    .replace(/\\(?:text|mathrm)\{(?:or|and)\}/g, "|")
+    .replace(/\\(?:text|mathrm|textbf)\{([^{}]*)\}/g, "$1")
+    .replace(/\\approx|≈/g, "=")
+    .replace(/:/g, "=");
+}
+
+/** The parts of a line that says two things: "x - 6 = 0 \\text{or} x + 1 = 0", "4, 7". */
+function partsOf(line: string): string[] {
+  return line.split(/[|;,]/).map((p) => p.trim()).filter(Boolean);
+}
+
+/**
+ * What a later line may start from without a missing step, given the lines
+ * written so far: any whole line, any part of one, and the result of one
+ * (its last "=" part, alone or with its label).
+ */
+function startingPoints(lines: string[]): Set<string> {
+  const known = new Set<string>();
+  for (const raw of lines) {
+    const line = lineForMatching(raw);
+    for (const piece of [line, ...partsOf(line)]) {
+      known.add(piece);
+      const segs = piece.split("=").filter(Boolean);
+      if (segs.length >= 2) {
+        known.add(segs[segs.length - 1]);
+        known.add(`${segs[0]}=${segs[segs.length - 1]}`);
+      }
+    }
+  }
+  return known;
+}
+
+/** The result a line ends on, when it is a plain value (a number, a fraction, an angle). */
+function resultOf(line: string): string | null {
+  const segs = lineForMatching(line).split("=").filter(Boolean);
+  const last = segs[segs.length - 1] ?? "";
+  if (!/^-?(\d+(\.\d+)?|\\frac\{\d+\}\{\d+\})(\^\{?\\?circ\}?|\^\{°\}|°|cm|m|kg|g)?$/.test(last)) return null;
+  if (/^-?0(\.0+)?$/.test(last)) return null; // "= 0" is where equations end, not a result to build on
+  return last;
+}
+
+/**
+ * Whether a step's first line follows from the working above it.
+ *
+ * It does when it is the line above, or a part or the result of any earlier
+ * line: the second bracket of a quadratic picked up after the first is solved,
+ * "Total = 23/20" carried on as "23/20". It also does when it builds on the
+ * line above: starts with it ("0.15" then "0.15 × 240"), uses its result
+ * ("4 + 7 + 9 + 12 = 32" then "Mean = 32/4"), or substitutes into the same
+ * labelled formula ("Speed = Distance/Time" then "Speed = 150/2.5"). And a bare
+ * number starts a new piece of working ("2 × 2 × 3 × 3" for 36, then "60").
+ *
+ * What it still catches is the jump that matters: a line in x that the line
+ * above does not lead to ("2x + 4 = 10" then "2x = 6").
+ */
+function followsFrom(before: string, earlier: string[]): boolean {
+  const line = lineForMatching(before);
+  if (!line) return true;
+  const known = startingPoints(earlier);
+  if (known.has(line)) return true;
+  const parts = partsOf(line);
+  if (parts.length > 1 && parts.every((p) => known.has(p))) return true;
+
+  const prev = lineForMatching(earlier[earlier.length - 1] ?? "");
+  if (prev && line.startsWith(prev)) return true;
+
+  const result = resultOf(earlier[earlier.length - 1] ?? "");
+  if (result) {
+    const escaped = result.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    if (new RegExp(`(^|[^0-9.])${escaped}([^0-9.]|$)`).test(line)) return true;
+  }
+
+  // The same labelled quantity, worked on: "Speed = ...", then "Speed = ...".
+  const label = (l: string) => l.split("=")[0];
+  if (line.includes("=") && prev.includes("=") && label(line) === label(prev) && /[A-Za-z]{2,}/.test(label(line))) return true;
+
+  // A bare number: the start of a new piece of working.
+  if (/^-?\d+(\.\d+)?$/.test(line)) return true;
+
+  // A formula being stated, in words: "Density = Mass/Volume". It has no
+  // numbers in it, so it cannot have skipped a calculation.
+  if (line.includes("=") && /[A-Za-z]{3,}/.test(line) && !/\d/.test(line.replace(/_\{?[A-Za-z0-9]+\}?/g, ""))) return true;
+
+  // A part of an earlier line, worked on by itself: "\\sqrt{49}" out of
+  // "2^5 + \\sqrt{49}", "3a - a" out of "(3a - a) + (4b + 2b)". It has to stand
+  // whole in that line, so "x = 3" is not found inside "2x = 36".
+  if (line.length >= 3) {
+    const escaped = line.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const whole = new RegExp(`(^|[^A-Za-z0-9.])${escaped}($|[^A-Za-z0-9.])`);
+    if (earlier.some((l) => whole.test(lineForMatching(l)))) return true;
+  }
+  return false;
+}
+
 export function validateStepContinuity(block: EquationStepBlock): string[] {
   const warnings: string[] = [];
+  const written: string[] = [];
 
   block.steps.forEach((step, i) => {
     const isFirst = i === 0;
@@ -316,24 +515,24 @@ export function validateStepContinuity(block: EquationStepBlock): string[] {
       );
     }
 
-    // (2) latexBefore must continue the previous step's latexAfter.
+    // (2) latexBefore must follow from the working above it.
     if (!isFirst) {
       const prev = block.steps[i - 1];
       if (
         step.latexBefore &&
         step.latexBefore.trim().length > 0 &&
         prev.latexAfter &&
-        prev.latexAfter.trim().length > 0
+        prev.latexAfter.trim().length > 0 &&
+        !followsFrom(step.latexBefore, written)
       ) {
-        const before = normalizeLatexForCompare(step.latexBefore);
-        const prevAfter = normalizeLatexForCompare(prev.latexAfter);
-        if (before && prevAfter && before !== prevAfter) {
-          warnings.push(
-            `Step ${step.stepNumber}: jumps from the previous line. Its latexBefore ("${step.latexBefore}") should match Step ${prev.stepNumber}'s latexAfter ("${prev.latexAfter}") — show the missing step in between.`,
-          );
-        }
+        warnings.push(
+          `Step ${step.stepNumber}: jumps from the previous line. Its latexBefore ("${step.latexBefore}") should match Step ${prev.stepNumber}'s latexAfter ("${prev.latexAfter}") — show the missing step in between.`,
+        );
       }
     }
+
+    if (isFirst && step.latexBefore) written.push(step.latexBefore);
+    if (step.latexAfter) written.push(step.latexAfter);
   });
 
   return warnings;
@@ -576,8 +775,8 @@ export function validateResponse(
     return { ok: false, errors: zodErrors };
   }
 
-  // 4. Repair mangled LaTeX
-  const data = sanitizeWhiteboardResponse(result.data as WhiteboardResponse);
+  // 4. Repair mangled LaTeX, and anchor arrows whose term can only be one place
+  const data = anchorArrows(sanitizeWhiteboardResponse(result.data as WhiteboardResponse));
 
   // 5. Semantic validation
   const semanticErrors = semanticChecks(

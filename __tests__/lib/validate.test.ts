@@ -352,8 +352,11 @@ describe("validateResponse", () => {
   });
 
   it("rejects a step that declares an arrow without matching \\htmlId tags", () => {
+    // The 5 is in two places on the first line, so anchorArrows cannot tell
+    // which one the arrow starts from and leaves that tag out; the check must
+    // still fail. (On the second line "- 5" is in one place, so it is tagged.)
     const missingTags = JSON.stringify({
-      intro: "Solve x + 5 = 12.",
+      intro: "Solve 5x + 5 = 12.",
       blocks: [
         {
           type: "equation_steps",
@@ -362,8 +365,8 @@ describe("validateResponse", () => {
               stepNumber: 1,
               operationLabel: "Move +5",
               explanation: "Move +5 across — it becomes -5.",
-              latexBefore: "x + 5 = 12",
-              latexAfter: "x = 12 - 5",
+              latexBefore: "5x + 5 = 12",
+              latexAfter: "5x = 12 - 5",
               arrowDirection: "both_sides",
               arrows: [
                 {
@@ -388,7 +391,7 @@ describe("validateResponse", () => {
     ).toBe(true);
     expect(
       result.errors!.some((e) => e.includes("missing `\\htmlId{a1-to}`")),
-    ).toBe(true);
+    ).toBe(false);
   });
 
   it("accepts a step with a properly tagged arrow", () => {
