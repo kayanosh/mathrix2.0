@@ -64,6 +64,9 @@ export default function TopicsPage() {
           <span className="font-bold text-gray-900">Mathrix</span>
         </Link>
         <div className="flex items-center gap-3">
+          <Link href="/grades" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">
+            By grade
+          </Link>
           <Link href="/exam-papers" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">
             Past papers
           </Link>

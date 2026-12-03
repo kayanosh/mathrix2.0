@@ -1,0 +1,196 @@
+/**
+ * GCSE Maths topics by the grade they are usually first met at, for the
+ * "Topics by grade" page (/grades).
+ *
+ * A grade is where a topic typically sits on the 9–1 scale: a pupil aiming
+ * for a 5 should be secure on grades 1 to 5. Grades 8 and 9 are one group,
+ * as the hardest topics stretch across both. Tier says which paper it is on:
+ * grades 1–3 are Foundation only, 4–5 are on both, 6 and above are Higher.
+ *
+ * The list is ours, written from the GCSE subject content; the grade of a
+ * topic is a guide, not a rule, and boards differ a little.
+ */
+
+export type Grade = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+export type Strand = "Number" | "Algebra" | "Ratio" | "Geometry" | "Probability" | "Statistics";
+export type GradeTier = "foundation" | "both" | "higher";
+
+export interface GradeTopic {
+  id: string;
+  name: string;
+  grade: Grade;
+  strand: Strand;
+  /** What the questions cover, given to the question writer. */
+  covers: string;
+}
+
+/** "Grade 8–9" for the last group. */
+export function gradeLabel(grade: Grade): string {
+  return grade === 8 ? "Grade 8–9" : `Grade ${grade}`;
+}
+
+export function gradeTier(grade: Grade): GradeTier {
+  return grade <= 3 ? "foundation" : grade <= 5 ? "both" : "higher";
+}
+
+export const GRADES: Grade[] = [1, 2, 3, 4, 5, 6, 7, 8];
+
+const t = (grade: Grade, strand: Strand, name: string, covers: string): GradeTopic => ({
+  id: name
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, ""),
+  name,
+  grade,
+  strand,
+  covers,
+});
+
+export const GRADE_TOPICS: GradeTopic[] = [
+  // ── Grade 1
+  t(1, "Number", "Place value", "reading, writing and ordering whole numbers and decimals; the value of a digit"),
+  t(1, "Number", "Adding and subtracting", "written methods for adding and subtracting whole numbers and decimals, and word problems"),
+  t(1, "Number", "Multiplying and dividing", "written multiplication and short and long division of whole numbers, and word problems"),
+  t(1, "Number", "Negative numbers", "ordering negative numbers and adding, subtracting, multiplying and dividing with them, including temperature"),
+  t(1, "Number", "Rounding", "rounding to the nearest 10, 100, 1000, to decimal places and to significant figures"),
+  t(1, "Number", "Squares, cubes and roots", "square numbers, cube numbers, square roots and cube roots"),
+  t(1, "Number", "Order of operations", "BIDMAS with whole numbers, brackets and powers"),
+  t(1, "Number", "Factors, multiples and primes", "listing factors and multiples and spotting prime numbers"),
+  t(1, "Number", "Time", "reading and converting times, the 24-hour clock and timetables"),
+  t(1, "Number", "Metric units", "converting between mm, cm, m, km, g, kg, ml and l"),
+  t(1, "Number", "Simple fractions", "fractions of shapes, equivalent fractions, simplifying and ordering fractions"),
+  t(1, "Geometry", "Coordinates", "plotting and reading coordinates in all four quadrants"),
+  t(1, "Statistics", "Tables and pictograms", "reading and completing tables, tally charts and pictograms"),
+
+  // ── Grade 2
+  t(2, "Number", "Fractions of an amount", "finding a fraction of an amount, including in context"),
+  t(2, "Number", "Fractions, decimals and percentages", "converting between fractions, decimals and percentages and ordering them"),
+  t(2, "Number", "Using a calculator", "using a calculator with brackets, powers and roots, and interpreting the display"),
+  t(2, "Algebra", "Simplifying expressions", "collecting like terms and simplifying products like 3a × 4b"),
+  t(2, "Algebra", "Writing expressions", "writing an expression or formula from words"),
+  t(2, "Algebra", "Function machines", "using one- and two-step function machines, forwards and backwards"),
+  t(2, "Algebra", "One-step equations", "solving equations like x + 7 = 12, 3x = 18 and x ÷ 4 = 5"),
+  t(2, "Geometry", "Angle facts", "angles on a straight line, around a point, in a triangle and vertically opposite"),
+  t(2, "Geometry", "Area and perimeter", "area and perimeter of rectangles, triangles and parallelograms"),
+  t(2, "Probability", "Probability basics", "the probability scale, probabilities of single events, and probabilities that add to 1"),
+  t(2, "Statistics", "Averages and range", "mean, median, mode and range of a list of numbers"),
+  t(2, "Statistics", "Bar charts and pie charts", "reading and drawing bar charts and working out pie chart angles"),
+  t(2, "Statistics", "Stem and leaf diagrams", "reading stem and leaf diagrams and finding averages from them"),
+
+  // ── Grade 3
+  t(3, "Number", "Adding and subtracting fractions", "adding and subtracting fractions and mixed numbers"),
+  t(3, "Number", "Multiplying and dividing fractions", "multiplying and dividing fractions and mixed numbers"),
+  t(3, "Number", "Estimating", "estimating answers by rounding each number to 1 significant figure"),
+  t(3, "Number", "Error intervals", "writing error intervals for rounded and truncated numbers using inequalities"),
+  t(3, "Number", "Percentages of amounts", "finding a percentage of an amount with and without a calculator"),
+  t(3, "Number", "Percentage change", "increasing and decreasing by a percentage, and finding a percentage change"),
+  t(3, "Ratio", "Simplifying ratio", "writing and simplifying ratios, including with different units"),
+  t(3, "Ratio", "Sharing in a ratio", "sharing an amount in a given ratio and finding a total from one share"),
+  t(3, "Ratio", "Best buys", "comparing value for money using price per unit"),
+  t(3, "Ratio", "Exchange rates", "converting between currencies using an exchange rate"),
+  t(3, "Algebra", "Substitution", "substituting positive and negative numbers into expressions and formulae"),
+  t(3, "Algebra", "Solving equations", "solving two-step equations and equations with brackets"),
+  t(3, "Algebra", "Straight line graphs", "completing a table of values for y = mx + c and reading points from a line"),
+  t(3, "Geometry", "Circles: area and circumference", "the area and circumference of circles and semicircles"),
+  t(3, "Geometry", "Compound shapes", "the area and perimeter of shapes made from rectangles and triangles"),
+  t(3, "Geometry", "Transformations", "describing reflections, rotations and translations, and the image of a point"),
+  t(3, "Statistics", "Two-way tables and frequency trees", "completing two-way tables and frequency trees and using them"),
+
+  // ── Grade 4
+  t(4, "Number", "Index laws", "multiplying and dividing powers, powers of powers and the zero index"),
+  t(4, "Number", "Prime factors, HCF and LCM", "writing a number as a product of primes and finding the HCF and LCM"),
+  t(4, "Number", "Compound interest and depreciation", "compound interest and depreciation over several years"),
+  t(4, "Algebra", "Expanding and factorising", "expanding single brackets and factorising into a single bracket"),
+  t(4, "Algebra", "Forming and solving equations", "forming an equation from a problem and solving it, including unknowns on both sides"),
+  t(4, "Algebra", "Inequalities", "solving linear inequalities and showing them on a number line"),
+  t(4, "Algebra", "Sequences and the nth term", "finding and using the nth term of a linear sequence"),
+  t(4, "Algebra", "Distance-time graphs", "reading distance-time graphs and working out speeds from them"),
+  t(4, "Geometry", "Pythagoras' theorem", "finding the hypotenuse or a shorter side of a right-angled triangle"),
+  t(4, "Geometry", "Angles in parallel lines", "alternate, corresponding and co-interior angles, with reasons"),
+  t(4, "Geometry", "Angles in polygons", "interior and exterior angles of polygons and regular polygons"),
+  t(4, "Geometry", "Volume of prisms and cylinders", "the volume of cuboids, prisms and cylinders"),
+  t(4, "Geometry", "Surface area", "the surface area of cuboids, prisms and cylinders"),
+  t(4, "Geometry", "Bearings", "measuring and working out bearings, including back bearings"),
+  t(4, "Statistics", "Averages from frequency tables", "the mean, median and mode from frequency tables, including grouped data"),
+  t(4, "Statistics", "Scatter graphs", "correlation, lines of best fit and making estimates"),
+  t(4, "Probability", "Relative frequency", "relative frequency and expected outcomes"),
+
+  // ── Grade 5
+  t(5, "Ratio", "Direct and inverse proportion", "direct and inverse proportion problems, including recipes and workers"),
+  t(5, "Number", "Reverse percentages", "finding the original amount before a percentage change"),
+  t(5, "Number", "Standard form", "writing numbers in standard form and calculating with them"),
+  t(5, "Ratio", "Speed, distance and time", "calculating speed, distance and time, including changing units"),
+  t(5, "Ratio", "Density and pressure", "density = mass ÷ volume and pressure = force ÷ area"),
+  t(5, "Algebra", "Changing the subject", "rearranging formulae to change the subject"),
+  t(5, "Algebra", "Expanding double brackets", "expanding and simplifying two brackets"),
+  t(5, "Algebra", "Factorising quadratics", "factorising quadratics x² + bx + c and the difference of two squares"),
+  t(5, "Algebra", "Solving quadratics by factorising", "solving quadratic equations by factorising"),
+  t(5, "Algebra", "Simultaneous equations", "solving linear simultaneous equations by elimination and substitution"),
+  t(5, "Algebra", "Gradient and equation of a line", "the gradient of a line, y = mx + c and the equation of a line through two points"),
+  t(5, "Geometry", "Arcs and sectors", "arc length and sector area"),
+  t(5, "Geometry", "Similar shapes", "finding missing lengths in similar shapes using a scale factor"),
+  t(5, "Geometry", "Trigonometry", "SOH CAH TOA to find a missing side or angle in a right-angled triangle"),
+  t(5, "Geometry", "Exact trig values", "the exact values of sin, cos and tan of 0°, 30°, 45°, 60° and 90°"),
+  t(5, "Geometry", "Vectors", "adding, subtracting and multiplying column vectors"),
+  t(5, "Probability", "Tree diagrams", "tree diagrams for independent events and for events without replacement"),
+  t(5, "Probability", "Venn diagrams", "Venn diagrams with two sets and the probabilities from them"),
+
+  // ── Grade 6
+  t(6, "Number", "Recurring decimals to fractions", "converting recurring decimals into fractions"),
+  t(6, "Number", "Fractional and negative indices", "evaluating powers with fractional and negative indices"),
+  t(6, "Number", "The product rule for counting", "counting the number of ways using the product rule"),
+  t(6, "Number", "Repeated percentage change", "growth and decay over several steps using multipliers"),
+  t(6, "Algebra", "Expanding triple brackets", "expanding and simplifying three brackets"),
+  t(6, "Algebra", "Parallel and perpendicular lines", "the equations of parallel and perpendicular lines"),
+  t(6, "Geometry", "Similar shapes: area and volume", "area and volume scale factors of similar shapes"),
+  t(6, "Geometry", "Circle theorems", "the circle theorems, with reasons"),
+  t(6, "Statistics", "Cumulative frequency", "cumulative frequency tables and reading the median and quartiles"),
+  t(6, "Statistics", "Box plots", "drawing and comparing box plots, the median and interquartile range"),
+  t(6, "Statistics", "Capture-recapture", "estimating a population with the capture-recapture method"),
+
+  // ── Grade 7
+  t(7, "Number", "Surds", "simplifying surds, multiplying them and rationalising the denominator"),
+  t(7, "Number", "Upper and lower bounds", "upper and lower bounds of calculations"),
+  t(7, "Algebra", "The quadratic formula", "solving quadratic equations with the quadratic formula"),
+  t(7, "Algebra", "Harder factorising", "factorising quadratics ax² + bx + c where a is not 1"),
+  t(7, "Algebra", "Algebraic fractions", "simplifying, adding and solving with algebraic fractions"),
+  t(7, "Algebra", "Functions", "function notation, inverse functions and composite functions"),
+  t(7, "Algebra", "Iteration", "using an iteration formula to find approximate solutions"),
+  t(7, "Geometry", "Area of any triangle", "the area of a triangle as ½ab sin C"),
+  t(7, "Geometry", "The sine rule", "using the sine rule to find a missing side or angle"),
+  t(7, "Geometry", "The cosine rule", "using the cosine rule to find a missing side or angle"),
+  t(7, "Geometry", "3D Pythagoras and trigonometry", "Pythagoras and trigonometry in cuboids and pyramids"),
+  t(7, "Statistics", "Histograms", "frequency density and drawing and reading histograms with unequal widths"),
+  t(7, "Probability", "Conditional probability", "conditional probability from tables, Venn diagrams and tree diagrams"),
+
+  // ── Grades 8–9
+  t(8, "Algebra", "Completing the square", "completing the square and using it to find turning points and solve equations"),
+  t(8, "Algebra", "Quadratic inequalities", "solving quadratic inequalities"),
+  t(8, "Algebra", "Quadratic simultaneous equations", "solving a linear and a quadratic equation simultaneously"),
+  t(8, "Algebra", "Quadratic sequences", "finding the nth term of a quadratic sequence"),
+  t(8, "Algebra", "Algebraic proof", "proving statements about odd, even and consecutive numbers with algebra"),
+  t(8, "Algebra", "Graph transformations", "translations and reflections of y = f(x)"),
+  t(8, "Algebra", "Equation of a tangent to a circle", "the equation of a circle centred at the origin and the tangent at a point"),
+  t(8, "Algebra", "Gradients and areas under graphs", "estimating gradients of curves and areas under velocity-time graphs"),
+  t(8, "Geometry", "Vector proof", "proving that points lie on a straight line or that lines are parallel using vectors"),
+  t(8, "Probability", "Harder probability", "probability problems that lead to an equation, including without replacement"),
+];
+
+export function topicsInGrade(grade: Grade): GradeTopic[] {
+  return GRADE_TOPICS.filter((topic) => topic.grade === grade);
+}
+
+export function gradeTopicById(id: string): GradeTopic | null {
+  return GRADE_TOPICS.find((topic) => topic.id === id) ?? null;
+}
+
+/** The three sets of questions in a topic, from its one sheet of ten. */
+export type PracticeSet = "warm-up" | "practice" | "exam";
+
+export const PRACTICE_SETS: { id: PracticeSet; name: string; difficulties: Array<"easy" | "medium" | "hard" | "exam"> }[] = [
+  { id: "warm-up", name: "Warm-up", difficulties: ["easy"] },
+  { id: "practice", name: "Practice", difficulties: ["medium"] },
+  { id: "exam", name: "Exam-style", difficulties: ["hard", "exam"] },
+];

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Footer from "@/components/Footer";
-import { COMPANY, LEGAL_LAST_UPDATED } from "@/lib/company";
+import { COMPANY, TERMS_LAST_UPDATED } from "@/lib/company";
 
 export const metadata = {
   title: "Terms & Conditions — Mathrix",
@@ -23,7 +23,7 @@ export default function TermsPage() {
       <main className="flex-1">
         <article className="max-w-3xl mx-auto px-6 py-12">
           <h1 className="text-3xl font-bold mb-2">Terms &amp; Conditions</h1>
-          <p className="text-sm text-gray-500 mb-8">Last updated: {LEGAL_LAST_UPDATED}</p>
+          <p className="text-sm text-gray-500 mb-8">Last updated: {TERMS_LAST_UPDATED}</p>
 
           <section className="space-y-4 text-gray-700 leading-relaxed">
             <p>
@@ -65,6 +65,12 @@ export default function TermsPage() {
               shown before purchase. Payments are processed securely by our payment provider. Unless
               stated otherwise, subscriptions renew automatically until cancelled. You may cancel at
               any time, and cancellation takes effect at the end of the current billing period.
+            </p>
+            <p>
+              <strong>Fair use.</strong> The Unlimited plan has no set daily limit on questions, but it
+              is subject to fair use of up to 50 questions a day per account. This keeps the service
+              fast and affordable for everyone. If you reach it, you can ask again the next day, and
+              the plan&rsquo;s other features, including the live lessons, stay available.
             </p>
 
             <h2 className="text-xl font-semibold pt-4 text-gray-900">5. Refunds and cancellation</h2>

@@ -802,6 +802,7 @@ export default function ChatInterface() {
             <Link href="/revision" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Revision</Link>
             <Link href="/syllabus" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Syllabus</Link>
             <Link href="/topics" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Topic Tests</Link>
+            <Link href="/grades" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">By Grade</Link>
             <Link href="/exam-papers" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Past Papers</Link>
           </nav>
 
@@ -915,6 +916,7 @@ export default function ChatInterface() {
                   <Link href="/revision" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Revision</Link>
                   <Link href="/syllabus" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Syllabus</Link>
                   <Link href="/topics" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Topic Tests</Link>
+                  <Link href="/grades" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Topics by grade</Link>
                   <Link href="/exam-papers" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Past Papers</Link>
                   <div className="my-1 h-px bg-gray-100" />
                   <Link href="/teacher" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Teacher</Link>

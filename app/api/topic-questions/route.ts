@@ -1,20 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getOpenAI } from "@/lib/openai";
-import { claudeSolve } from "@/lib/claude-solver";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { allowRequest, requestClientKey } from "@/lib/rate-limit";
+import { checkSheetQuestions, writeSheetQuestions } from "@/lib/sheet-generation";
 import {
   SHEET_MIN_QUESTIONS,
   assembleSheet,
-  buildCheckPrompt,
   buildSheetPrompt,
-  checkInput,
-  parseSheetQuestions,
-  passedChecks,
   readSavedSheet,
   resolveSheetRequest,
   topicSheetKey,
-  type SheetQuestion,
   type SheetRequest,
   type TopicSheet,
 } from "@/lib/topic-sheets";
@@ -64,55 +58,6 @@ async function saveSheet(key: string, request: SheetRequest, sheet: TopicSheet):
   }
 }
 
-async function writeQuestions(request: SheetRequest): Promise<SheetQuestion[]> {
-  const completion = await getOpenAI().chat.completions.create({
-    model: "gpt-4o",
-    response_format: { type: "json_object" },
-    messages: [
-      { role: "system", content: buildSheetPrompt(request) },
-      { role: "user", content: `Write the ${request.subtopic} question sheet now.` },
-    ],
-    max_tokens: 4500,
-    temperature: 0.6,
-  });
-  return parseSheetQuestions(completion.choices[0]?.message?.content || "");
-}
-
-/**
- * A second opinion on every answer, from a different model where possible.
- * Returns null when no check could be made at all.
- */
-async function checkQuestions(questions: SheetQuestion[]): Promise<Set<number> | null> {
-  const system = buildCheckPrompt();
-  const input = checkInput(questions);
-  try {
-    const result = await claudeSolve(system, [{ role: "user", content: input }], {
-      thinkingBudget: 4096,
-      maxTokens: 9000,
-    });
-    const passed = passedChecks(result.content, questions);
-    if (passed) return passed;
-  } catch {
-    // Fall through to the other model.
-  }
-  try {
-    const completion = await getOpenAI().chat.completions.create({
-      model: "gpt-4o",
-      response_format: { type: "json_object" },
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content: input },
-      ],
-      max_tokens: 3000,
-      temperature: 0,
-    });
-    return passedChecks(completion.choices[0]?.message?.content || "", questions);
-  } catch (err) {
-    console.error("[TopicSheet] Check failed:", (err as Error).message);
-    return null;
-  }
-}
-
 /**
  * POST /api/topic-questions
  * Body: { board, tier, topic, subtopic } — a place in the GCSE syllabus.
@@ -139,12 +84,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const written = await writeQuestions(request);
+    const written = await writeSheetQuestions(buildSheetPrompt(request), `Write the ${request.subtopic} question sheet now.`);
     if (written.length < SHEET_MIN_QUESTIONS) {
       return NextResponse.json({ error: "Could not write that sheet. Please try again." }, { status: 502 });
     }
 
-    const passed = await checkQuestions(written);
+    const passed = await checkSheetQuestions(written, "TopicSheet");
     const sheet = assembleSheet(request, written, passed);
     if (sheet.questions.length < SHEET_MIN_QUESTIONS) {
       return NextResponse.json(

@@ -26,5 +26,8 @@ export const COMPANY: CompanyInfo = {
   website: "https://mathrix.co.uk",
 };
 
-/** ISO date used as the "last updated" stamp on legal pages. */
+/** The "last updated" stamp on the privacy policy. */
 export const LEGAL_LAST_UPDATED = "9 June 2026";
+
+/** The "last updated" stamp on the terms: changed for the Unlimited fair-use line. */
+export const TERMS_LAST_UPDATED = "3 December 2026";
