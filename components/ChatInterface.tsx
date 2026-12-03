@@ -178,6 +178,8 @@ export default function ChatInterface() {
   const [promptsUsed, setPromptsUsed] = useState(0);
   // Today's limit from the server. Null: no limit (Unlimited).
   const [promptsLimit, setPromptsLimit] = useState<number | null>(PLANS.free.dailyPrompts);
+  // Unlimited's fair-use cap (lib/plans.ts): the most it allows in a day.
+  const [fairUseCap, setFairUseCap] = useState<number | null>(null);
   const plan = planOf(subscriptionStatus);
   const [pendingSendText, setPendingSendText] = useState<string | undefined>();
   const [showPricing, setShowPricing] = useState(false);
@@ -312,11 +314,17 @@ export default function ChatInterface() {
     return () => window.removeEventListener("mathrix:practice", handler);
   }, [level]);
 
-  function applyUsage(data: { promptsUsed?: number; promptsLimit?: number | null; subscriptionStatus?: string }) {
+  function applyUsage(data: {
+    promptsUsed?: number;
+    promptsLimit?: number | null;
+    fairUseCap?: number | null;
+    subscriptionStatus?: string;
+  }) {
     setPromptsUsed(data.promptsUsed ?? 0);
     setSubscriptionStatus(data.subscriptionStatus ?? "free");
     const fallback = planOf(data.subscriptionStatus).dailyPrompts;
     setPromptsLimit(data.promptsLimit === undefined ? fallback : data.promptsLimit);
+    setFairUseCap(data.fairUseCap ?? null);
   }
 
   const fetchUsage = async () => {
@@ -480,8 +488,8 @@ export default function ChatInterface() {
         setShowAuthModal(true);
         return;
       }
-    } else if (promptsLimit !== null && promptsUsed >= promptsLimit) {
-      // Today's questions on this plan are used up.
+    } else if ((promptsLimit ?? fairUseCap) !== null && promptsUsed >= (promptsLimit ?? fairUseCap ?? Infinity)) {
+      // Today's questions on this plan are used up (or Unlimited's fair-use cap).
       setShowPaywall(true);
       return;
     }
@@ -563,7 +571,8 @@ export default function ChatInterface() {
             if (parsed.error === "limit_reached") {
               // The server counts; trust it over what this page thought.
               if (typeof parsed.limit === "number") {
-                setPromptsLimit(parsed.limit);
+                if (parsed.plan === "unlimited") setFairUseCap(parsed.limit);
+                else setPromptsLimit(parsed.limit);
                 setPromptsUsed(parsed.limit);
               }
               setShowPaywall(true);
@@ -678,6 +687,7 @@ export default function ChatInterface() {
     setSubscriptionStatus("free");
     setPromptsUsed(0);
     setPromptsLimit(PLANS.free.dailyPrompts);
+    setFairUseCap(null);
     setMessages([]);
   };
 

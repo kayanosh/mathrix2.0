@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, Zap, Mail } from "lucide-react";
 import { COMPANY } from "@/lib/company";
 import PlanCards from "./PlanCards";
-import { PLANS, isUpgrade, type PlanId } from "@/lib/plans";
+import { PLANS, dailyCap, isUpgrade, type PlanId } from "@/lib/plans";
 
 interface PaywallModalProps {
   onClose: () => void;
@@ -17,7 +17,9 @@ interface PaywallModalProps {
 export default function PaywallModal({ onClose, currentPlan, onSwitched }: PaywallModalProps) {
   const plan = PLANS[currentPlan];
   const better = (Object.keys(PLANS) as PlanId[]).filter((id) => isUpgrade(plan, PLANS[id]));
-  const limit = plan.dailyPrompts ?? 0;
+  const limit = dailyCap(plan) ?? 0;
+  // Unlimited, at its fair-use cap: there is no bigger plan to offer.
+  const fairUse = plan.dailyPrompts === null;
 
   return (
     <AnimatePresence>
@@ -57,16 +59,29 @@ export default function PaywallModal({ onClose, currentPlan, onSwitched }: Paywa
                 <Zap size={24} className="text-white" />
               </div>
               <h2 className="text-xl font-bold text-gray-900 mb-2">
-                You&apos;ve used today&apos;s {limit} {limit === 1 ? "question" : "questions"}
+                {fairUse
+                  ? "You've reached today's fair-use limit"
+                  : `You've used today's ${limit} ${limit === 1 ? "question" : "questions"}`}
               </h2>
               <p className="text-gray-500 text-sm mb-6">
-                {plan.id === "free"
-                  ? "They come back tomorrow. Or choose a plan for more, starting today."
-                  : "They come back tomorrow. Or go Unlimited and keep going now."}
+                {fairUse
+                  ? `Unlimited covers up to ${limit} questions a day, so it stays fair for everyone. You can ask again tomorrow, and the live lesson is still on today.`
+                  : plan.id === "free"
+                    ? "They come back tomorrow. Or choose a plan for more, starting today."
+                    : "They come back tomorrow. Or go Unlimited and keep going now."}
               </p>
             </div>
 
-            <PlanCards currentPlan={currentPlan} isLoggedIn onNeedAccount={() => {}} onSwitched={onSwitched} show={better} />
+            {fairUse ? (
+              <a
+                href="/live"
+                className="block w-full py-3 rounded-xl text-sm font-semibold text-center text-white bg-red-600 hover:bg-red-700"
+              >
+                Go to the live lesson
+              </a>
+            ) : (
+              <PlanCards currentPlan={currentPlan} isLoggedIn onNeedAccount={() => {}} onSwitched={onSwitched} show={better} />
+            )}
 
             <a
               href={`mailto:${COMPANY.paidPlanEmail}`}
@@ -75,9 +90,11 @@ export default function PaywallModal({ onClose, currentPlan, onSwitched }: Paywa
               <Mail size={13} />
               {COMPANY.paidPlanEmail}
             </a>
-            <p className="text-[11px] text-gray-400 text-center mt-2">
-              Recurring monthly charge. Cancel anytime from your account.
-            </p>
+            {!fairUse && (
+              <p className="text-[11px] text-gray-400 text-center mt-2">
+                Recurring monthly charge. Cancel anytime from your account.
+              </p>
+            )}
           </div>
         </motion.div>
       </motion.div>

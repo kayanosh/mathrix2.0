@@ -1,4 +1,4 @@
-import { PLANS, canAsk, isUpgrade, paidPlan, planFromAmount, planOf, priceLabel } from "@/lib/plans";
+import { PLANS, canAsk, dailyCap, isUpgrade, paidPlan, planFromAmount, planOf, priceLabel } from "@/lib/plans";
 import { isPaying, planOfSubscription } from "@/lib/stripe-plans";
 import { ANON_DAILY_LIMIT } from "@/lib/anon-usage";
 
@@ -39,7 +39,16 @@ describe("the three plans", () => {
     expect(canAsk(PLANS.free, 2)).toBe(false);
     expect(canAsk(PLANS.plus, 9)).toBe(true);
     expect(canAsk(PLANS.plus, 10)).toBe(false);
-    expect(canAsk(PLANS.unlimited, 10_000)).toBe(true);
+    expect(canAsk(PLANS.unlimited, 49)).toBe(true);
+  });
+
+  it("hold Unlimited to a fair-use cap of 50 a day, while selling it with no set limit", () => {
+    expect(PLANS.unlimited.dailyPrompts).toBeNull();
+    expect(dailyCap(PLANS.unlimited)).toBe(50);
+    expect(canAsk(PLANS.unlimited, 50)).toBe(false);
+    expect(dailyCap(PLANS.free)).toBe(2);
+    expect(dailyCap(PLANS.plus)).toBe(10);
+    expect(PLANS.unlimited.features[0]).toBe("Unlimited questions (fair use: up to 50 a day)");
   });
 
   it("only sell the paid plans", () => {

@@ -27,7 +27,7 @@ import { claudeSolve, convertToAnthropicMessages, CLAUDE_SOLVER_MODEL } from "@/
 import { logAiUsage } from "@/lib/ai-usage-log";
 import type { CallUsage } from "@/lib/ai-cost";
 import { simplifyLanguage } from "@/lib/plain-language";
-import { canAsk, planOf } from "@/lib/plans";
+import { canAsk, dailyCap, planOf } from "@/lib/plans";
 import { buildTopicLesson } from "@/lib/topic-lesson";
 import { genZBoard, usesGenZVoice } from "@/lib/gen-z-voice";
 import { drawBareMaths } from "@/lib/maths-text";
@@ -229,7 +229,7 @@ export async function POST(req: NextRequest) {
 
       const plan = planOf(profile?.subscription_status);
 
-      if (plan.dailyPrompts !== null) {
+      if (dailyCap(plan) !== null) {
         const today = new Date().toISOString().split("T")[0];
         const { data: usage } = await supabaseAdmin
           .from("daily_usage")
@@ -239,7 +239,7 @@ export async function POST(req: NextRequest) {
           .single();
 
         if (!canAsk(plan, usage?.prompt_count || 0)) {
-          send("error", { error: "limit_reached", plan: plan.id, limit: plan.dailyPrompts });
+          send("error", { error: "limit_reached", plan: plan.id, limit: dailyCap(plan) });
           controller.close();
           return;
         }

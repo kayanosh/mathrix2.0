@@ -138,7 +138,9 @@ export default function AccountPage() {
           </div>
 
           {promptsLimit === null ? (
-            <p className="text-gray-600 mb-1">Unlimited questions, every day</p>
+            <p className="text-gray-600 mb-1">
+              Unlimited questions (fair use: up to {plan.fairUseCap ?? 50} a day). {promptsUsed} asked today.
+            </p>
           ) : (
             <>
               <p className="text-gray-600 mb-1">

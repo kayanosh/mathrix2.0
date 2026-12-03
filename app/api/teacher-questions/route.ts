@@ -16,7 +16,7 @@ import { TeacherQuestionsResponseSchema } from "@/lib/schemas";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { getOpenAI } from "@/lib/openai";
-import { canAsk, planOf } from "@/lib/plans";
+import { canAsk, dailyCap, planOf } from "@/lib/plans";
 import { allowRequest, requestClientKey } from "@/lib/rate-limit";
 
 export const maxDuration = 60;
@@ -56,7 +56,7 @@ export async function POST(req: NextRequest) {
 
       const plan = planOf(profile?.subscription_status);
 
-      if (plan.dailyPrompts !== null) {
+      if (dailyCap(plan) !== null) {
         // Check teacher-mode daily usage (reuse daily_usage, count teacher lessons)
         const today = new Date().toISOString().split("T")[0];
         const { data: usage } = await supabaseAdmin

@@ -14,7 +14,7 @@ const products = new Map<PaidPlanId, string>();
 
 const DESCRIPTIONS: Record<PaidPlanId, string> = {
   plus: "10 questions a day with Mr Mathrix, step-by-step solutions and whiteboard lessons",
-  unlimited: "Unlimited questions, everything in Mathrix, and a live lesson with Mr Mathrix every day",
+  unlimited: "Unlimited questions (fair use: up to 50 a day), everything in Mathrix, and a live lesson with Mr Mathrix every day",
 };
 
 /** The Stripe product for a paid plan, made if there is none yet. */

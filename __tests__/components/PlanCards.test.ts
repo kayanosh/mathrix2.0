@@ -19,7 +19,7 @@ describe("PlanCards", () => {
     expect(screen.getByText("£29.99")).toBeInTheDocument();
     expect(screen.getByText("2 questions a day")).toBeInTheDocument();
     expect(screen.getByText("10 questions a day")).toBeInTheDocument();
-    expect(screen.getByText("Unlimited questions")).toBeInTheDocument();
+    expect(screen.getByText("Unlimited questions (fair use: up to 50 a day)")).toBeInTheDocument();
     expect(screen.getByText(/Live lesson with Mr Mathrix every day/)).toBeInTheDocument();
     expect(screen.getByText("Your plan")).toBeInTheDocument();
   });

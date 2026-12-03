@@ -4,7 +4,7 @@
  *
  *   Free       £0       2 questions a day
  *   Plus       £19.99   10 questions a day
- *   Unlimited  £29.99   no daily limit, and the daily live lesson (streamed, see /live)
+ *   Unlimited  £29.99   no set limit (fair use: 50 a day), and the daily live lesson (see /live)
  *
  * A visitor who is not signed in gets 1 question a day (lib/anon-usage.ts).
  *
@@ -21,8 +21,15 @@ export interface Plan {
   name: string;
   /** Pence a month. */
   pricePence: number;
-  /** Questions a day. Null: no limit. */
+  /** Questions a day, as sold. Null: no set limit. */
   dailyPrompts: number | null;
+  /**
+   * For a plan sold with no set limit: the most questions a day it still allows,
+   * so one account cannot cost more than the plan brings in. About 4p of AI a
+   * question makes 50 a day roughly £60 a month at most, against £29.99, and
+   * far more than any pupil asks.
+   */
+  fairUseCap?: number;
   /** The live lesson every day. */
   liveLessons: boolean;
   /** What the pricing screen lists. */
@@ -55,9 +62,10 @@ export const PLANS: Record<PlanId, Plan> = {
     name: "Unlimited",
     pricePence: 2999,
     dailyPrompts: null,
+    fairUseCap: 50,
     liveLessons: true,
     features: [
-      "Unlimited questions",
+      "Unlimited questions (fair use: up to 50 a day)",
       "Access to everything",
       "Live lesson with Mr Mathrix every day: a full hour on one topic",
       "Watch past live lessons again",
@@ -87,9 +95,15 @@ export function planFromAmount(pence: number | null | undefined): Plan | null {
   return null;
 }
 
+/** The most questions a day a plan allows: its limit, or its fair-use cap. Null: none. */
+export function dailyCap(plan: Plan): number | null {
+  return plan.dailyPrompts ?? plan.fairUseCap ?? null;
+}
+
 /** Whether another question may be asked today. */
 export function canAsk(plan: Plan, usedToday: number): boolean {
-  return plan.dailyPrompts === null || usedToday < plan.dailyPrompts;
+  const cap = dailyCap(plan);
+  return cap === null || usedToday < cap;
 }
 
 /** "£19.99" */

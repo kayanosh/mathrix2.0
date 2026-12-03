@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
-import { canAsk, planOf } from "@/lib/plans";
+import { canAsk, dailyCap, planOf } from "@/lib/plans";
 
 export async function GET() {
   try {
@@ -39,6 +39,8 @@ export async function GET() {
         promptsUsed,
         // Null: no limit. (Infinity used to be sent, which JSON turns into null anyway.)
         promptsLimit: plan.dailyPrompts,
+        // Unlimited's fair-use cap: the most it allows, though it is sold with no limit.
+        fairUseCap: plan.dailyPrompts === null ? dailyCap(plan) : null,
         plan: plan.id,
         liveLessons: plan.liveLessons,
         subscriptionStatus,

@@ -1,5 +1,5 @@
 import { getOpenAI } from "@/lib/openai";
-import { canAsk, planOf } from "@/lib/plans";
+import { canAsk, dailyCap, planOf } from "@/lib/plans";
 import { NextRequest, NextResponse } from "next/server";
 import { allowRequest, requestClientKey } from "@/lib/rate-limit";
 import { createClient } from "@/lib/supabase/server";
@@ -56,7 +56,7 @@ export async function POST(req: NextRequest) {
       .maybeSingle();
 
     const plan = planOf(profile?.subscription_status);
-    if (plan.dailyPrompts !== null) {
+    if (dailyCap(plan) !== null) {
       const { data: usage } = await supabaseAdmin
         .from("daily_usage")
         .select("prompt_count")
@@ -65,7 +65,13 @@ export async function POST(req: NextRequest) {
         .maybeSingle();
       if (!canAsk(plan, usage?.prompt_count ?? 0)) {
         return NextResponse.json(
-          { error: `You have used today's ${plan.dailyPrompts} questions. Choose a bigger plan for more.`, reason: "limit_reached" },
+          {
+            error:
+              plan.dailyPrompts === null
+                ? `You have reached today's fair-use limit of ${dailyCap(plan)} questions. It resets tomorrow.`
+                : `You have used today's ${plan.dailyPrompts} questions. Choose a bigger plan for more.`,
+            reason: "limit_reached",
+          },
           { status: 429 },
         );
       }
