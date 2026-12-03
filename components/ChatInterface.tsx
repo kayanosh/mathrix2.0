@@ -908,7 +908,7 @@ export default function ChatInterface() {
                   <Link href="/exam-papers" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Past Papers</Link>
                   <div className="my-1 h-px bg-gray-100" />
                   <Link href="/teacher" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Teacher</Link>
-                  <Link href="/live" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50">Live lesson, 6pm daily</Link>
+                  <Link href="/live" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50">Live lessons</Link>
                   <Link href="/portal" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-indigo-700 hover:bg-indigo-50">Tutor Portal</Link>
                   <button
                     onClick={() => {

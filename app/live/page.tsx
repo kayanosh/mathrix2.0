@@ -1,110 +1,67 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence } from "framer-motion";
-import { ArrowLeft, Loader2, MessageCircle, PlayCircle, Radio, Lock, RotateCcw } from "lucide-react";
-import WhiteboardTutor from "@/components/WhiteboardTutor";
+import { ArrowLeft, Loader2, Lock, PlayCircle, Radio, Trash2 } from "lucide-react";
 import AuthModal from "@/components/AuthModal";
 import PlanCards from "@/components/PlanCards";
-import { LIVE_PART_MINUTES, liveStateAt, ukClock, waitLabel, type LiveState } from "@/lib/live-lesson";
+import { streamTimeLabel, waitLabel, youtubeId, type StreamState } from "@/lib/live-stream";
 import type { PlanId } from "@/lib/plans";
-import type { WhiteboardResponse } from "@/types/whiteboard";
 
-interface LivePart {
-  title: string;
+interface Stream {
+  id: string;
+  topic: string;
   startsAt: string;
-  open: boolean;
-  ready: boolean;
-  lesson: WhiteboardResponse | null;
+  state: StreamState;
+  /** Minutes until it starts (0 once started), as of when it was loaded. */
+  startsInMinutes: number;
+  /** Only sent to someone who may watch. */
+  youtubeId: string | null;
 }
 
-interface LiveDay {
-  date: string;
-  topic: string;
-  state: LiveState;
+interface LiveData {
   canWatch: boolean;
   isAdmin: boolean;
   plan: PlanId;
-  parts: LivePart[];
+  setupNeeded: boolean;
+  current: Stream | null;
+  recorded: Stream[];
+  all: Stream[];
 }
 
-type Load = { kind: "loading" } | { kind: "signed-out" } | { kind: "error" } | { kind: "ready"; day: LiveDay };
-
-/** Opens the chat in a new tab with a question ready to send, so the lesson keeps its place. */
-function askInChat(question: string) {
-  window.open(`/?q=${encodeURIComponent(question)}`, "_blank", "noopener");
-}
+type Load = { kind: "loading" } | { kind: "signed-out" } | { kind: "error" } | { kind: "ready"; data: LiveData };
 
 export default function LivePage() {
   const [load, setLoad] = useState<Load>({ kind: "loading" });
-  // The clock on this page, so the countdown moves without asking the server.
-  const [state, setState] = useState<LiveState>(() => liveStateAt(ukClock(new Date()).minute));
-  const [watching, setWatching] = useState<number | null>(null);
-  const [preparing, setPreparing] = useState<Record<number, "busy" | "failed">>({});
   const [showAuth, setShowAuth] = useState(false);
-  const lastKey = useRef("");
+  // A recording picked from the list; otherwise the current stream plays.
+  const [picked, setPicked] = useState<Stream | null>(null);
 
-  const fetchDay = useCallback(async () => {
+  const fetchData = useCallback(async () => {
     try {
       const res = await fetch("/api/live", { cache: "no-store" });
       if (res.status === 401) return setLoad({ kind: "signed-out" });
       if (!res.ok) return setLoad({ kind: "error" });
-      const day = (await res.json()) as LiveDay;
-      setLoad({ kind: "ready", day });
-      setState(day.state);
+      setLoad({ kind: "ready", data: (await res.json()) as LiveData });
     } catch {
       setLoad({ kind: "error" });
     }
   }, []);
 
+  // Load now, then once a minute, so "starts in" counts down and a lesson
+  // goes live on time.
   useEffect(() => {
-    fetchDay();
-  }, [fetchDay]);
+    const first = setTimeout(fetchData, 0);
+    const tick = setInterval(fetchData, 60_000);
+    return () => {
+      clearTimeout(first);
+      clearInterval(tick);
+    };
+  }, [fetchData]);
 
-  // Every 20 seconds: move the clock on, and ask again when a new part starts.
-  useEffect(() => {
-    const tick = setInterval(() => {
-      const next = liveStateAt(ukClock(new Date()).minute);
-      setState(next);
-      const key = `${ukClock(new Date()).date}:${next.kind}:${next.kind === "live" ? next.part : ""}`;
-      if (lastKey.current && key !== lastKey.current) fetchDay();
-      lastKey.current = key;
-    }, 20_000);
-    return () => clearInterval(tick);
-  }, [fetchDay]);
-
-  const prepare = async (part: number) => {
-    setPreparing((p) => ({ ...p, [part]: "busy" }));
-    try {
-      const res = await fetch("/api/live/prepare", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ part }),
-      });
-      if (!res.ok) throw new Error();
-      await fetchDay();
-      setPreparing((p) => {
-        const rest = { ...p };
-        delete rest[part];
-        return rest;
-      });
-    } catch {
-      setPreparing((p) => ({ ...p, [part]: "failed" }));
-    }
-  };
-
-  const day = load.kind === "ready" ? load.day : null;
-  const watchingPart = day && watching !== null ? day.parts[watching] : null;
-
-  // A part that has started but is not ready yet: get it ready now.
-  useEffect(() => {
-    if (!day?.canWatch) return;
-    day.parts.forEach((part, i) => {
-      if (part.open && !part.ready && !preparing[i]) prepare(i);
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [day]);
+  const data = load.kind === "ready" ? load.data : null;
+  const playing = picked ?? data?.current ?? null;
 
   return (
     <div className="min-h-screen bg-white">
@@ -116,19 +73,15 @@ export default function LivePage() {
         <img src="/logo.png" alt="Mathrix" className="h-6 sm:h-8" />
       </header>
 
-      <main className="max-w-3xl mx-auto px-4 py-8 sm:py-12">
+      <main className="max-w-5xl mx-auto px-4 py-8 sm:py-12">
         <div className="flex items-center gap-2 text-sm font-semibold text-red-600">
           <Radio size={16} /> Live with Mr Mathrix
         </div>
-        <h1 className="mt-2 text-2xl sm:text-3xl font-bold text-gray-900">
-          {day ? day.topic : "Today's live lesson"}
-        </h1>
-        <p className="mt-2 text-gray-600">
-          Every day from 6pm to 7pm (UK time), Mr Mathrix teaches one topic for an hour: four parts of {LIVE_PART_MINUTES}{" "}
-          minutes, each a full lesson with questions to try. Missed it? Watch it again until midnight.
+        <h1 className="mt-2 text-2xl sm:text-3xl font-bold text-gray-900">Live lessons</h1>
+        <p className="mt-2 text-gray-600 max-w-2xl">
+          Every day Mr Mathrix teaches one topic live for an hour. Watch here, ask your questions in the live chat, and
+          catch up on any you missed.
         </p>
-
-        <StatusBanner state={state} />
 
         {load.kind === "loading" && (
           <div className="mt-10 flex justify-center">
@@ -138,8 +91,8 @@ export default function LivePage() {
 
         {load.kind === "error" && (
           <p role="alert" className="mt-8 text-red-600">
-            The live lesson didn&apos;t load. Check your connection and{" "}
-            <button className="underline" onClick={fetchDay}>
+            The live lessons didn&apos;t load. Check your connection and{" "}
+            <button className="underline" onClick={fetchData}>
               try again
             </button>
             .
@@ -148,7 +101,7 @@ export default function LivePage() {
 
         {load.kind === "signed-out" && (
           <div className="mt-8 rounded-2xl border border-gray-200 p-6">
-            <p className="text-gray-700">Sign in to see today&apos;s live lesson.</p>
+            <p className="text-gray-700">Sign in to see the live lessons.</p>
             <button
               onClick={() => setShowAuth(true)}
               className="mt-4 px-5 py-2.5 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700"
@@ -158,119 +111,66 @@ export default function LivePage() {
           </div>
         )}
 
-        {day && (
+        {data && (
           <>
-            {day.isAdmin && day.plan !== "unlimited" && (
-              <p className="mt-6 text-sm rounded-lg bg-amber-50 border border-amber-200 text-amber-800 px-4 py-2">
-                Admin view: you can open every part at any time, to check it before it goes out.
-              </p>
+            {data.isAdmin && <AdminBox data={data} onChanged={fetchData} />}
+
+            {playing ? (
+              <section className="mt-8">
+                <div className="flex flex-wrap items-center gap-3">
+                  <StateBadge stream={playing} isRecording={!!picked} />
+                  <span className="text-sm text-gray-500">{streamTimeLabel(playing.startsAt)}</span>
+                </div>
+                <h2 className="mt-2 text-xl sm:text-2xl font-bold text-gray-900">{playing.topic}</h2>
+
+                {data.canWatch && playing.youtubeId ? (
+                  <Player stream={playing} isRecording={!!picked} />
+                ) : (
+                  <Locked plan={data.plan} onChanged={fetchData} />
+                )}
+                {picked && data.current && (
+                  <button onClick={() => setPicked(null)} className="mt-3 text-sm font-semibold text-blue-600 hover:text-blue-700">
+                    Back to {data.current.state === "live" ? "the live lesson" : "the next lesson"}
+                  </button>
+                )}
+              </section>
+            ) : (
+              <section className="mt-8 rounded-2xl border border-gray-200 p-6">
+                <p className="font-semibold text-gray-900">The next live lesson will appear here.</p>
+                <p className="mt-1 text-sm text-gray-600">Check back later today.</p>
+                {!data.canWatch && <Locked plan={data.plan} onChanged={fetchData} />}
+              </section>
             )}
 
-            <ol className="mt-8 space-y-3">
-              {day.parts.map((part, i) => {
-                const onNow = state.kind === "live" && state.part === i;
-                const busy = preparing[i] === "busy";
-                const failed = preparing[i] === "failed";
-                return (
-                  <li
-                    key={part.title + i}
-                    data-part={i}
-                    className={`rounded-xl border p-4 flex flex-col sm:flex-row sm:items-center gap-3 ${
-                      onNow ? "border-red-300 bg-red-50" : "border-gray-200"
-                    }`}
-                  >
-                    <div className="flex-1 min-w-0">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
-                        Part {i + 1} · {part.startsAt}
-                        {onNow && <span className="ml-2 text-red-600">On now</span>}
-                      </p>
-                      <p className="mt-0.5 text-lg font-semibold text-gray-900">{part.title}</p>
-                    </div>
-                    {day.canWatch &&
-                      (part.lesson ? (
-                        <button
-                          onClick={() => setWatching(i)}
-                          className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-white ${
-                            onNow ? "bg-red-600 hover:bg-red-700" : "bg-blue-600 hover:bg-blue-700"
-                          }`}
-                        >
-                          {onNow ? <Radio size={16} /> : state.kind === "replay" ? <RotateCcw size={16} /> : <PlayCircle size={16} />}
-                          {onNow ? "Join live" : state.kind === "replay" ? "Watch again" : "Watch"}
-                        </button>
-                      ) : part.open ? (
-                        failed ? (
-                          <button
-                            onClick={() => prepare(i)}
-                            className="px-4 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold text-gray-700 hover:bg-gray-50"
-                          >
-                            Not ready. Try again
-                          </button>
-                        ) : (
-                          <span className="inline-flex items-center gap-2 text-sm text-gray-600">
-                            <Loader2 size={16} className={busy ? "animate-spin" : ""} /> Mr Mathrix is getting this part ready
-                          </span>
-                        )
-                      ) : (
-                        <span className="text-sm text-gray-500">Starts at {part.startsAt}</span>
-                      ))}
-                  </li>
-                );
-              })}
-            </ol>
-
-            {day.canWatch ? (
-              <div className="mt-8 rounded-2xl bg-gray-50 p-5">
-                <p className="font-semibold text-gray-900">Got a question during the lesson?</p>
-                <p className="mt-1 text-sm text-gray-600">
-                  Ask Mr Mathrix. It opens in a new tab, so the lesson keeps its place.
-                </p>
-                <button
-                  onClick={() => askInChat(`In today's live lesson on ${day.topic}, I didn't understand: `)}
-                  className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-gray-300 text-sm font-semibold text-gray-700 hover:bg-white"
-                >
-                  <MessageCircle size={16} /> Ask Mr Mathrix
-                </button>
-              </div>
-            ) : (
-              <div className="mt-8 rounded-2xl border border-gray-200 p-6">
-                <div className="flex items-center gap-2 font-semibold text-gray-900">
-                  <Lock size={16} /> The live lesson is part of Unlimited
-                </div>
-                <p className="mt-1 text-sm text-gray-600">
-                  Unlimited gives you every question you want, everything in Mathrix, and this lesson every day.
-                </p>
-                <div className="mt-5">
-                  <PlanCards
-                    currentPlan={day.plan}
-                    isLoggedIn
-                    onNeedAccount={() => setShowAuth(true)}
-                    onSwitched={fetchDay}
-                    show={["unlimited"]}
-                  />
-                </div>
-              </div>
+            {data.canWatch && data.recorded.length > 0 && (
+              <section className="mt-10">
+                <h2 className="text-lg font-semibold text-gray-900">Missed one? Watch it again</h2>
+                <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                  {data.recorded.map((s) => (
+                    <li key={s.id}>
+                      <button
+                        onClick={() => {
+                          setPicked(s);
+                          window.scrollTo({ top: 0, behavior: "smooth" });
+                        }}
+                        className={`w-full text-left rounded-xl border p-4 flex items-center gap-3 hover:bg-gray-50 ${
+                          picked?.id === s.id ? "border-blue-400 bg-blue-50" : "border-gray-200"
+                        }`}
+                      >
+                        <PlayCircle size={22} className="text-blue-600 flex-shrink-0" />
+                        <span className="min-w-0">
+                          <span className="block font-semibold text-gray-900 truncate">{s.topic}</span>
+                          <span className="block text-xs text-gray-500">{streamTimeLabel(s.startsAt)}</span>
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             )}
           </>
         )}
       </main>
-
-      <AnimatePresence>
-        {watchingPart?.lesson && (
-          <WhiteboardTutor
-            key={`${day?.date}:${watching}`}
-            data={watchingPart.lesson}
-            onClose={() => setWatching(null)}
-            onTryAnother={(topic) => askInChat(`Give me a practice question on: ${topic}`)}
-            onAskAbout={(step) =>
-              askInChat(
-                step
-                  ? `I didn't understand the step "${step.replace(/\$/g, "")}". Can you explain it another way?`
-                  : `In today's live lesson on ${watchingPart.title}, I didn't understand part of it. Can you explain it another way?`,
-              )
-            }
-          />
-        )}
-      </AnimatePresence>
 
       <AnimatePresence>
         {showAuth && (
@@ -279,7 +179,7 @@ export default function LivePage() {
             onAuthenticated={() => {
               setShowAuth(false);
               setLoad({ kind: "loading" });
-              fetchDay();
+              fetchData();
             }}
           />
         )}
@@ -288,25 +188,221 @@ export default function LivePage() {
   );
 }
 
-function StatusBanner({ state }: { state: LiveState }) {
-  if (state.kind === "soon") {
-    return (
-      <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-blue-50 text-blue-800 px-4 py-1.5 text-sm font-semibold">
-        Starts at 6pm, in {waitLabel(state.startsInMinutes)}
-      </p>
-    );
+function StateBadge({ stream, isRecording }: { stream: Stream; isRecording: boolean }) {
+  if (isRecording || stream.state === "recorded") {
+    return <span className="rounded-full bg-gray-100 text-gray-700 px-3 py-1 text-xs font-semibold">Recording</span>;
   }
-  if (state.kind === "live") {
+  if (stream.state === "live") {
     return (
-      <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-red-600 text-white px-4 py-1.5 text-sm font-semibold">
-        <span className="w-2 h-2 rounded-full bg-white animate-pulse" /> Live now: part {state.part + 1} of 4
-        {state.nextPartInMinutes !== null && <span className="font-normal">· next part in {waitLabel(state.nextPartInMinutes)}</span>}
-      </p>
+      <span className="inline-flex items-center gap-2 rounded-full bg-red-600 text-white px-3 py-1 text-xs font-semibold">
+        <span className="w-2 h-2 rounded-full bg-white animate-pulse" /> Live now
+      </span>
     );
   }
   return (
-    <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-gray-100 text-gray-700 px-4 py-1.5 text-sm font-semibold">
-      Today&apos;s lesson has finished. Watch it again until midnight; the next one is tomorrow at 6pm.
-    </p>
+    <span className="rounded-full bg-blue-50 text-blue-800 px-3 py-1 text-xs font-semibold">
+      Starts in {waitLabel(stream.startsInMinutes)}
+    </span>
+  );
+}
+
+function Player({ stream, isRecording }: { stream: Stream; isRecording: boolean }) {
+  // Only drawn after the lessons have loaded in the browser, so window is there.
+  const host = typeof window === "undefined" ? "" : window.location.hostname;
+  const withChat = !isRecording && stream.state !== "recorded" && !!host;
+  return (
+    <div className={`mt-4 grid gap-4 ${withChat ? "lg:grid-cols-3" : ""}`}>
+      <div className={withChat ? "lg:col-span-2" : ""}>
+        <div className="relative w-full overflow-hidden rounded-2xl bg-black" style={{ aspectRatio: "16 / 9" }}>
+          <iframe
+            title={`Live lesson: ${stream.topic}`}
+            src={`https://www.youtube-nocookie.com/embed/${stream.youtubeId}?rel=0&modestbranding=1`}
+            className="absolute inset-0 w-full h-full"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          />
+        </div>
+        {stream.state === "upcoming" && !isRecording && (
+          <p className="mt-2 text-sm text-gray-500">The video starts here when Mr Mathrix goes live. Keep this page open.</p>
+        )}
+      </div>
+      {withChat && (
+        <div className="flex flex-col">
+          <iframe
+            title="Live chat"
+            src={`https://www.youtube.com/live_chat?v=${stream.youtubeId}&embed_domain=${host}`}
+            className="w-full rounded-2xl border border-gray-200 min-h-[420px] flex-1"
+          />
+          <p className="mt-2 text-xs text-gray-500">Ask Mr Mathrix in the chat. You need to be signed in to YouTube to type.</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Locked({ plan, onChanged }: { plan: PlanId; onChanged: () => void }) {
+  return (
+    <div className="mt-5 rounded-2xl border border-gray-200 p-6">
+      <div className="flex items-center gap-2 font-semibold text-gray-900">
+        <Lock size={16} /> Live lessons are part of Unlimited
+      </div>
+      <p className="mt-1 text-sm text-gray-600">
+        Unlimited gives you every question you want, everything in Mathrix, and a live lesson with Mr Mathrix every day.
+      </p>
+      <div className="mt-5 max-w-sm">
+        <PlanCards currentPlan={plan} isLoggedIn onNeedAccount={() => {}} onSwitched={onChanged} show={["unlimited"]} />
+      </div>
+    </div>
+  );
+}
+
+/** Today at 6pm, as a date-time box wants it. */
+function todayAtSix(): string {
+  const d = new Date();
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T18:00`;
+}
+
+function AdminBox({ data, onChanged }: { data: LiveData; onChanged: () => void }) {
+  const [link, setLink] = useState("");
+  const [topic, setTopic] = useState("");
+  const [when, setWhen] = useState(todayAtSix);
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const [confirming, setConfirming] = useState<string | null>(null);
+  const [removing, setRemoving] = useState<string | null>(null);
+
+  const linkOk = !!youtubeId(link);
+  const canSave = linkOk && topic.trim().length > 0 && !!when && !saving;
+
+  const save = async () => {
+    setSaving(true);
+    setMessage(null);
+    try {
+      const res = await fetch("/api/live", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ link, topic, startsAt: new Date(when).toISOString() }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || "Could not save it. Try again.");
+      setLink("");
+      setTopic("");
+      setMessage({ ok: true, text: "Saved. Unlimited members can see it now." });
+      onChanged();
+    } catch (err) {
+      setMessage({ ok: false, text: (err as Error).message });
+    }
+    setSaving(false);
+  };
+
+  const remove = async (id: string) => {
+    setRemoving(id);
+    try {
+      const res = await fetch(`/api/live?id=${encodeURIComponent(id)}`, { method: "DELETE" });
+      if (!res.ok) throw new Error();
+      setConfirming(null);
+      onChanged();
+    } catch {
+      setMessage({ ok: false, text: "Could not remove it. Try again." });
+    }
+    setRemoving(null);
+  };
+
+  return (
+    <section className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-5" aria-label="Add a live lesson">
+      <h2 className="font-semibold text-amber-900">Add a live lesson (admins only)</h2>
+      {data.setupNeeded ? (
+        <p className="mt-2 text-sm text-amber-800">
+          Run <code>scripts/sql/live-streams.sql</code> in the Supabase SQL editor first.
+        </p>
+      ) : (
+        <>
+          <p className="mt-1 text-sm text-amber-800">
+            On YouTube, schedule the stream as <strong>Unlisted</strong>, copy its link and paste it here. Only Unlimited
+            members will see it.
+          </p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <label className="text-sm font-medium text-gray-800 sm:col-span-2">
+              YouTube link
+              <input
+                value={link}
+                onChange={(e) => setLink(e.target.value)}
+                placeholder="https://youtube.com/live/..."
+                className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm"
+              />
+              {link && !linkOk && <span className="mt-1 block text-xs text-red-600">That isn&apos;t a YouTube video link.</span>}
+            </label>
+            <label className="text-sm font-medium text-gray-800">
+              Topic
+              <input
+                value={topic}
+                onChange={(e) => setTopic(e.target.value)}
+                maxLength={120}
+                placeholder="e.g. Simultaneous equations"
+                className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm"
+              />
+            </label>
+            <label className="text-sm font-medium text-gray-800">
+              Starts (UK time)
+              <input
+                type="datetime-local"
+                value={when}
+                onChange={(e) => setWhen(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm"
+              />
+            </label>
+          </div>
+          <button
+            onClick={save}
+            disabled={!canSave}
+            className="mt-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 text-white text-sm font-semibold hover:bg-amber-700 disabled:opacity-50"
+          >
+            {saving && <Loader2 size={16} className="animate-spin" />} Save live lesson
+          </button>
+          {message && (
+            <p role={message.ok ? "status" : "alert"} className={`mt-2 text-sm ${message.ok ? "text-green-700" : "text-red-600"}`}>
+              {message.text}
+            </p>
+          )}
+
+          {data.all.length > 0 && (
+            <ul className="mt-5 divide-y divide-amber-200 border-t border-amber-200">
+              {data.all.map((s) => (
+                <li key={s.id} className="py-2.5 flex flex-wrap items-center gap-2 text-sm">
+                  <span className="flex-1 min-w-0">
+                    <span className="font-medium text-gray-900">{s.topic}</span>
+                    <span className="text-gray-600"> · {streamTimeLabel(s.startsAt)}</span>
+                  </span>
+                  {confirming === s.id ? (
+                    <span className="flex items-center gap-2">
+                      <span className="text-gray-700">Remove it?</span>
+                      <button
+                        onClick={() => remove(s.id)}
+                        disabled={removing === s.id}
+                        className="px-3 py-1 rounded-lg bg-red-600 text-white font-semibold disabled:opacity-50"
+                      >
+                        {removing === s.id ? "Removing..." : "Remove"}
+                      </button>
+                      <button onClick={() => setConfirming(null)} className="px-3 py-1 rounded-lg border border-gray-300 bg-white">
+                        Keep
+                      </button>
+                    </span>
+                  ) : (
+                    <button
+                      onClick={() => setConfirming(s.id)}
+                      aria-label={`Remove ${s.topic}`}
+                      className="inline-flex items-center gap-1 text-gray-600 hover:text-red-600"
+                    >
+                      <Trash2 size={14} /> Remove
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      )}
+    </section>
   );
 }

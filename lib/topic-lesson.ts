@@ -3,9 +3,7 @@
  * otherwise written, checked against the lesson contract and the GCSE quality
  * rules, retried once with the problems listed, and saved when it passes.
  *
- * Used by the chat ("Teach me") and by the daily live lesson, so a lesson the
- * live hour teaches is exactly what a pupil asking for that topic would get.
- * Moved here unchanged from app/api/chat/route.ts.
+ * Used by the chat ("Teach me"). Moved here unchanged from app/api/chat/route.ts.
  */
 import { getOpenAI } from "@/lib/openai";
 import { claudeSolve, convertToAnthropicMessages } from "@/lib/claude-solver";

@@ -1,6 +1,6 @@
 /**
- * Who may watch the live lesson: the Unlimited plan, and admins (so the lesson
- * can be checked before it goes out).
+ * Who may watch the live lessons: the Unlimited plan, and admins (who also
+ * add each day's stream).
  */
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";

@@ -155,7 +155,7 @@ export default function AccountPage() {
           {paying && <p className="text-gray-400 text-sm mt-1">{priceLabel(plan)}/month</p>}
           {plan.liveLessons && (
             <Link href="/live" className="inline-block mt-3 text-sm font-semibold text-red-600 hover:text-red-700">
-              Today&apos;s live lesson &rarr;
+              Live lessons &rarr;
             </Link>
           )}
 

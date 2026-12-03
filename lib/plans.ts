@@ -4,7 +4,7 @@
  *
  *   Free       £0       2 questions a day
  *   Plus       £19.99   10 questions a day
- *   Unlimited  £29.99   no daily limit, and the daily live lesson
+ *   Unlimited  £29.99   no daily limit, and the daily live lesson (streamed, see /live)
  *
  * A visitor who is not signed in gets 1 question a day (lib/anon-usage.ts).
  *
@@ -60,7 +60,7 @@ export const PLANS: Record<PlanId, Plan> = {
       "Unlimited questions",
       "Access to everything",
       "Live lesson with Mr Mathrix every day: a full hour on one topic",
-      "Watch today's live lesson again until midnight",
+      "Watch past live lessons again",
       "Priority support",
       "Cancel anytime",
     ],
