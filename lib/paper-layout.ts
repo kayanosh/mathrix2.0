@@ -1,0 +1,428 @@
+/**
+ * Where each worked solution goes on the printed exam paper.
+ *
+ * The question paper's own text, read with pdf.js, says where everything is:
+ * every part starts with its question number and "(a)", "(b)" at the left
+ * margin, and every answer has a line to write it on: a dotted line
+ * (Edexcel, OCR) or an "Answer" label (AQA). So for each solution:
+ *
+ *   - its part is found by its reference ("7", "12(a)", "3(b)(ii)");
+ *   - its answer goes on the last answer line before the next part;
+ *   - its working goes in the space between the part's own text and that line.
+ *
+ * That space can hold a diagram, which the text cannot show. The page
+ * (components/exam/HandwrittenPaper.tsx) looks at the drawn page within this
+ * space for the largest blank area before writing in it.
+ *
+ * Positions are in PDF points from the top left of the page (595 × 842 for A4).
+ */
+
+export interface PdfText {
+  str: string;
+  x: number;
+  /** The text's baseline, from the top of the page. */
+  y: number;
+  w: number;
+  h: number;
+}
+
+export interface PdfPage {
+  width: number;
+  height: number;
+  items: PdfText[];
+}
+
+export interface Box {
+  page: number;
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+}
+
+/** One of several answers on labelled lines: "x = ____   y = ____". */
+export interface AnswerSlot {
+  label: string;
+  x: number;
+  y: number;
+  maxRight: number;
+}
+
+export interface AnswerSpot {
+  page: number;
+  /** Where the writing starts, and the furthest right it may go. */
+  x: number;
+  maxRight: number;
+  /** The line it is written on (its baseline), and any lines below it to carry on. */
+  lines: number[];
+  /** AQA's "Answer (    ,    )": the brackets are printed, so the answer's own are left off. */
+  insideBrackets: boolean;
+  /** Labelled lines, when the answer is given in parts ("x =", "y ="). */
+  slots?: AnswerSlot[];
+  /** Words and symbols printed on the line itself ("£", "pence", "cm"), not to be written again. */
+  printed?: string[];
+}
+
+export interface Placement {
+  ref: string;
+  /** "Circle your answer": the printed option to draw a ring round. */
+  circle?: { page: number; x: number; y: number; w: number; h: number };
+  /** "Tick one box": where the tick goes, in the box beside the right statement. */
+  tick?: { page: number; x: number; y: number };
+  /** Where the working may go, before looking at the drawn page. Null: the part was not found. */
+  working: Box | null;
+  /** The blank space below the answer line, for working that does not fit above it. */
+  spare?: Box;
+  /** Where the answer goes. Null: there is no line for it (complete a diagram, say). */
+  answer: AnswerSpot | null;
+}
+
+interface Start {
+  ref: string;
+  page: number;
+  y: number;
+}
+
+interface Anchor {
+  kind: "dots" | "answer" | "slot";
+  label?: string;
+  page: number;
+  x: number;
+  y: number;
+  w: number;
+  maxRight: number;
+  insideBrackets: boolean;
+  printed: string[];
+}
+
+const DOTS = /\.{8,}/;
+const ANSWER_LABEL = /^Answer\b/;
+/** Marks and margin notes: not the part's own words. */
+const NOT_QUESTION_TEXT =
+  /^\(\d+\)$|^\[\d+(?: marks?)?\]$|^\(Total for Question|^Do not write|^outside the$|^box$|^Turn over|^Total for|^DO NOT WRITE/i;
+
+/** Page furniture at the very top and bottom: page numbers, barcodes, codes. */
+function inBody(page: PdfPage, item: PdfText): boolean {
+  return item.y > page.height * 0.035 && item.y < page.height * 0.925 && item.str.trim().length > 0;
+}
+
+/** Items in reading order: by line, then left to right. */
+function readingOrder(items: PdfText[]): PdfText[] {
+  return [...items].sort((a, b) => (Math.abs(a.y - b.y) < 3 ? a.x - b.x : a.y - b.y));
+}
+
+/** Where "(a)" labels sit on this paper, from the left of the page. */
+export function partLabelColumn(pages: PdfPage[]): number {
+  const xs = pages
+    .flatMap((p) => p.items.filter((i) => /^\([a-h]\)$/.test(i.str.trim()) && i.x < p.width * 0.25).map((i) => i.x))
+    .sort((a, b) => a - b);
+  return xs.length ? xs[Math.floor(xs.length / 2)] : 80;
+}
+
+/** Every question and part, where it starts. */
+export function findStarts(pages: PdfPage[]): Start[] {
+  const partX = partLabelColumn(pages);
+  const starts: Start[] = [];
+  let q = 0;
+  let part: string | null = null;
+  pages.forEach((page, p) => {
+    for (const item of readingOrder(page.items.filter((i) => inBody(page, i)))) {
+      const s = item.str.trim();
+      if (/^\d{1,2}$/.test(s) && item.x < partX - 6 && item.x < page.width * 0.2) {
+        const n = Number(s);
+        // The first question seen, then the next one or close to it (a
+        // question can be left off a list), so a stray number is not taken.
+        if (q === 0 || (n > q && n <= q + 3)) {
+          q = n;
+          part = null;
+          starts.push({ ref: String(q), page: p, y: item.y });
+        }
+        continue;
+      }
+      // AQA prints a later part as one piece: "11 (b)".
+      const both = s.match(/^(\d{1,2})\s*\(([a-h])\)$/);
+      if (both && item.x < page.width * 0.2 && (q === 0 || (Number(both[1]) >= q && Number(both[1]) <= q + 3))) {
+        if (Number(both[1]) !== q) {
+          q = Number(both[1]);
+          starts.push({ ref: String(q), page: p, y: item.y });
+        }
+        part = both[2];
+        starts.push({ ref: `${q}(${part})`, page: p, y: item.y });
+        continue;
+      }
+      const letter = s.match(/^\(([a-h])\)$/);
+      if (letter && q && Math.abs(item.x - partX) < 12) {
+        part = letter[1];
+        starts.push({ ref: `${q}(${part})`, page: p, y: item.y });
+        continue;
+      }
+      const roman = s.match(/^\((i{1,3}|iv|vi{0,3})\)$/);
+      if (roman && q && part && item.x > partX - 2 && item.x < partX + 45) {
+        starts.push({ ref: `${q}(${part})(${roman[1]})`, page: p, y: item.y });
+      }
+    }
+  });
+  return starts;
+}
+
+/** Every line an answer is written on. */
+export function findAnchors(pages: PdfPage[]): Anchor[] {
+  const anchors: Anchor[] = [];
+  pages.forEach((page, p) => {
+    const body = page.items.filter((i) => inBody(page, i));
+    for (const item of body) {
+      const s = item.str.trim();
+      if (DOTS.test(s) && s.replace(/[.\s]/g, "").length === 0) {
+        const printed = body
+          .filter((o) => o !== item && Math.abs(o.y - item.y) < 4 && !DOTS.test(o.str) && Math.abs(o.x - (item.x + item.w / 2)) < item.w)
+          .map((o) => o.str.trim())
+          .filter((t) => t && !/^\(?[a-z]\)$|^\[\d+\]$|^\(\d+\)$/i.test(t));
+        anchors.push({ kind: "dots", page: p, x: item.x, y: item.y, w: item.w, maxRight: item.x + item.w, insideBrackets: false, printed });
+      } else if (/^[a-z]$/i.test(s) && item.x > page.width * 0.25) {
+        // "x =" with nothing else on the line but other "y =" labels: a labelled answer line.
+        const eq = body.find((o) => o.str.trim() === "=" && Math.abs(o.y - item.y) < 3 && o.x > item.x && o.x - item.x < 20);
+        const line = body.filter((o) => Math.abs(o.y - item.y) < 3);
+        const onlyLabels = line.every((o) => /^[a-z]$|^=$/i.test(o.str.trim()));
+        if (eq && onlyLabels) {
+          const nextLabel = line.filter((o) => /^[a-z]$/i.test(o.str.trim()) && o.x > item.x).sort((a, b) => a.x - b.x)[0];
+          const start = eq.x + eq.w + 6;
+          const maxRight = nextLabel ? nextLabel.x - 10 : page.width * 0.82;
+          anchors.push({ kind: "slot", label: s, page: p, x: start, y: item.y, w: maxRight - start, maxRight, insideBrackets: false, printed: [] });
+        }
+      } else if (ANSWER_LABEL.test(s)) {
+        // The line runs right from the label, up to any units printed on it ("cm²", "°").
+        const start = item.x + item.w + 8;
+        const onLine = body.filter((o) => o !== item && Math.abs(o.y - item.y) < 4 && o.x > start + 10);
+        const units = onLine.filter((o) => !/^[,()]$/.test(o.str.trim()));
+        const maxRight = Math.min(page.width * 0.82, ...units.map((o) => o.x - 6));
+        const printed = [
+          // "Answer £" is printed as one piece: the "£" is on the line.
+          s.replace(ANSWER_LABEL, "").replace(/[(\s]/g, ""),
+          ...body.filter((o) => o !== item && Math.abs(o.y - item.y) < 4 && o.x > item.x).map((o) => o.str.trim()),
+        ].filter((t) => t && !/^[,()]$/.test(t));
+        anchors.push({ kind: "answer", page: p, x: start, y: item.y, w: maxRight - start, maxRight, insideBrackets: /\($/.test(s), printed });
+      }
+    }
+  });
+  return anchors.sort((a, b) => a.page - b.page || a.y - b.y || a.x - b.x);
+}
+
+const before = (a: { page: number; y: number }, b: { page: number; y: number }) =>
+  a.page < b.page || (a.page === b.page && a.y < b.y - 1);
+
+/** "Q 12 (b)(ii)" → "12(b)(ii)", "02" → "2", "12b" → "12(b)". */
+export function normaliseRef(ref: string): string {
+  return ref
+    .replace(/^q(?:uestion)?\s*/i, "")
+    .replace(/\s+/g, "")
+    .toLowerCase()
+    .replace(/^0+(?=\d)/, "")
+    .replace(/^(\d{1,2})\.?([a-h])(?![a-z])/, "$1($2)");
+}
+
+/** Where every solution goes. */
+export function planPlacements(pages: PdfPage[], refs: string[]): Placement[] {
+  const starts = findStarts(pages);
+  const anchors = findAnchors(pages);
+  const partX = partLabelColumn(pages);
+  const totals = pages.flatMap((pg, p) =>
+    pg.items.filter((i) => /^\(Total for Question/i.test(i.str.trim())).map((i) => ({ page: p, y: i.y - 4 })),
+  );
+  const end = { page: pages.length - 1, y: pages.length ? pages[pages.length - 1].height : 0 };
+
+  return refs.map((rawRef) => {
+    // The part itself, or the nearest part it belongs to ("12(b)(ii)" → "12(b)" → "12").
+    let ref = normaliseRef(rawRef);
+    let startIndex = -1;
+    while (startIndex < 0 && ref) {
+      startIndex = starts.findIndex((s) => s.ref === ref);
+      if (startIndex < 0) ref = ref.replace(/\([^()]*\)$/, "") === ref ? "" : ref.replace(/\([^()]*\)$/, "");
+    }
+    if (startIndex < 0) return { ref: rawRef, working: null, answer: null };
+
+    const start = starts[startIndex];
+    // A question's own start and its "(a)" are on one line; the region runs to
+    // the next part below it, or to the question's "(Total for Question …)" line.
+    const nextStart = starts.slice(startIndex + 1).find((s) => before(start, s)) ?? end;
+    const total = totals.find((t) => before(start, t) && before(t, nextStart));
+    const next = total ?? nextStart;
+    const inRegion = (a: { page: number; y: number }) => before(start, a) && before(a, next);
+    const own = anchors.filter(inRegion);
+
+    // The answer line: the last one in the part, with any lines straight below it.
+    let answer: AnswerSpot | null = null;
+    let lineTop: { page: number; y: number } | null = null;
+    const slots = own.filter((a) => a.kind === "slot");
+    if (slots.length && slots[slots.length - 1] === own[own.length - 1]) {
+      // The labelled lines at the end of the part, together.
+      const lastY = slots[slots.length - 1].y;
+      const group = slots.filter((a) => a.page === slots[slots.length - 1].page && lastY - a.y < 60);
+      answer = {
+        page: group[0].page,
+        x: group[0].x,
+        maxRight: Math.max(...group.map((g) => g.maxRight)),
+        lines: [group[0].y],
+        insideBrackets: false,
+        slots: group.map((g) => ({ label: g.label ?? "", x: g.x, y: g.y, maxRight: g.maxRight })),
+      };
+      lineTop = { page: group[0].page, y: Math.min(...group.map((g) => g.y)) };
+    } else if (own.length >= 3 && new Set(own.map((a) => Math.round(a.x / 40))).size >= 2 && own.every((a) => a.kind === "dots")) {
+      // Dotted lines scattered over a diagram (a tree diagram to complete):
+      // no one line for the answer, so it is written with the working, below.
+      lineTop = null;
+      const lastLine = own[own.length - 1];
+      const pg = pages[lastLine.page];
+      const bottom = next.page === lastLine.page ? next.y - 8 : pg.height * 0.92;
+      if (bottom - lastLine.y > 30) {
+        return {
+          ref: rawRef,
+          working: { page: lastLine.page, top: lastLine.y + 14, bottom, left: Math.max(partX + 18, pg.width * 0.15), right: pg.width * 0.88 },
+          answer: null,
+        };
+      }
+    } else if (own.length) {
+      const last = own[own.length - 1];
+      const group = [last];
+      for (let i = own.length - 2; i >= 0; i--) {
+        const a = own[i];
+        if (a.page === last.page && a.kind === "dots" && last.kind === "dots" && group[0].y - a.y < 36 && Math.abs(a.x - last.x) < 30) group.unshift(a);
+        else break;
+      }
+      const first = group[0];
+      answer = {
+        page: first.page,
+        x: first.x + 2,
+        maxRight: Math.max(...group.map((g) => g.maxRight)),
+        lines: group.map((g) => g.y),
+        insideBrackets: first.insideBrackets,
+        printed: first.printed,
+      };
+      lineTop = { page: first.page, y: first.y };
+    }
+
+    // The working: below the part's own words, above its answer line. With no
+    // line, in the part's own page, down to the next part or the page's foot.
+    const page = lineTop ? lineTop.page : start.page;
+    const pg = pages[page];
+    const regionTop = page === start.page ? start.y : 0;
+    const regionBottom = lineTop ? lineTop.y : next.page === page ? next.y : pg.height * 0.92;
+    const words = pg.items.filter(
+      (i) =>
+        inBody(pg, i) &&
+        i.y >= regionTop - 1 &&
+        i.y < regionBottom - 2 &&
+        !NOT_QUESTION_TEXT.test(i.str.trim()) &&
+        !(DOTS.test(i.str) && i.str.replace(/[.\s]/g, "") === "") &&
+        i.x < pg.width * 0.88 &&
+        // Printed just above the answer line on the right: part of the line
+        // itself (a vector's big brackets, a units label), not the question.
+        !(lineTop && i.x > pg.width * 0.5 && i.y > regionBottom - 45),
+    );
+    const top = Math.max(regionTop + 6, ...words.map((w) => w.y + 8));
+    // Room above the line for the answer itself.
+    const bottom = regionBottom - (lineTop ? 22 : 8);
+    const working: Box | null =
+      bottom - top >= 10
+        ? { page, top, bottom, left: Math.max(partX + 18, pg.width * 0.15), right: pg.width * 0.88 }
+        : null;
+    // Below the answer line, down to the next part: often empty.
+    let spare: Box | undefined;
+    if (answer) {
+      const ap = pages[answer.page];
+      const spareTop = answer.lines[answer.lines.length - 1] + 12;
+      const spareBottom = next.page === answer.page ? next.y - 14 : ap.height * 0.9;
+      if (spareBottom - spareTop >= 24) {
+        spare = { page: answer.page, top: spareTop, bottom: spareBottom, left: Math.max(partX + 18, ap.width * 0.15), right: ap.width * 0.88 };
+      }
+    }
+    return { ref: rawRef, working, answer, ...(spare ? { spare } : {}) };
+  });
+}
+
+/**
+ * The answer without what the line already prints: "£154" on "Answer £ ____"
+ * is written "154"; "38 pence" on "____ pence" is written "38".
+ */
+export function withoutPrinted(answer: string, printed: string[] = []): string {
+  let out = answer.trim();
+  for (const word of printed) {
+    const w = word.trim();
+    if (!w) continue;
+    const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    out = out.replace(new RegExp(`^${escaped}\\s*`), "").replace(new RegExp(`\\s*${escaped}$`), "");
+  }
+  return out.trim() || answer.trim();
+}
+
+/** Text compared loosely: "Turn right" and "turn right", "£3.55" and "3.55". */
+function loose(text: string): string {
+  return text
+    .replace(/\$|\\text\{([^{}]*)\}/g, "$1")
+    .replace(/[£\s]/g, "")
+    .toLowerCase();
+}
+
+/** The items of a region joined into whole printed lines. */
+function asLines(region: PdfText[]): PdfText[] {
+  const lines: PdfText[] = [];
+  for (const it of readingOrder(region)) {
+    const last = lines[lines.length - 1];
+    if (last && Math.abs(last.y - it.y) < 3) lines[lines.length - 1] = { ...last, str: `${last.str} ${it.str}`, w: it.x + it.w - last.x };
+    else lines.push({ ...it });
+  }
+  return lines;
+}
+
+/**
+ * For a "Tick one box" part: the box beside the statement that is the answer.
+ * The box is printed just left of the statement's words. Null when the part is
+ * not one, or no statement matches.
+ */
+export function findTick(pages: PdfPage[], placement: Placement, answer: string): Placement["tick"] {
+  const starts = findStarts(pages);
+  const i = starts.findIndex((s) => s.ref === normaliseRef(placement.ref));
+  if (i < 0) return undefined;
+  const start = starts[i];
+  const next = starts.slice(i + 1).find((s) => before(start, s));
+  const page = pages[start.page];
+  const region = page.items.filter((it) => inBody(page, it) && it.y >= start.y - 1 && (!next || next.page !== start.page || it.y < next.y));
+  // Each printed line as one piece: "Tick one box" is printed with "one" in bold, apart.
+  const lines = asLines(region);
+  if (!lines.some((l) => /tick (?:one|a|the correct) box/i.test(l.str))) return undefined;
+  const want = loose(answer);
+  if (want.length < 3) return undefined;
+  const statement = lines.find((l) => !/tick/i.test(l.str) && (loose(l.str).includes(want) || (loose(l.str).length > 5 && want.includes(loose(l.str)))));
+  if (!statement) return undefined;
+  // The box sits just left of the words; the tick is drawn inside it.
+  return { page: start.page, x: statement.x - 33, y: statement.y - 12 };
+}
+
+/**
+ * For a "Circle your answer" part: the printed option that is the answer, to
+ * ring in pen as a pupil would. Null when the part is not one, or the option
+ * cannot be found exactly.
+ */
+export function findCircle(pages: PdfPage[], placement: Placement, answer: string, startRef?: string): Placement["circle"] {
+  const starts = findStarts(pages);
+  const ref = normaliseRef(startRef ?? placement.ref);
+  const i = starts.findIndex((s) => s.ref === ref);
+  if (i < 0) return undefined;
+  const start = starts[i];
+  const next = starts.slice(i + 1).find((s) => before(start, s));
+  const page = pages[start.page];
+  const region = page.items.filter((it) => inBody(page, it) && it.y >= start.y - 1 && (!next || next.page !== start.page || it.y < next.y));
+  if (!asLines(region).some((l) => /circle (?:your|the) answer/i.test(l.str))) return undefined;
+  const want = loose(answer).replace(/[–−]/g, "-");
+  if (!want) return undefined;
+  // An option can be printed in pieces ("–" then "2"): join pieces that touch.
+  const tokens: PdfText[] = [];
+  for (const it of readingOrder(region)) {
+    const last = tokens[tokens.length - 1];
+    if (last && Math.abs(last.y - it.y) < 3 && it.x - (last.x + last.w) < 2.5) {
+      tokens[tokens.length - 1] = { ...last, str: last.str + it.str, w: it.x + it.w - last.x };
+    } else tokens.push({ ...it });
+  }
+  const option = tokens.find((t) => loose(t.str).replace(/[–−]/g, "-") === want && !/circle/i.test(t.str));
+  if (!option) return undefined;
+  return { page: start.page, x: option.x, y: option.y, w: option.w, h: Math.max(option.h, 10) };
+}

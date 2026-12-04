@@ -80,17 +80,27 @@ describe("asking Luna and Sol", () => {
 });
 
 describe("Claude's check without a key", () => {
-  const saved = process.env.ANTHROPIC_API_KEY;
+  const saved = { a: process.env.ANTHROPIC_API_KEY, c: process.env.CLAUDE_API_KEY };
   afterEach(() => {
-    if (saved === undefined) delete process.env.ANTHROPIC_API_KEY;
-    else process.env.ANTHROPIC_API_KEY = saved;
+    if (saved.a === undefined) delete process.env.ANTHROPIC_API_KEY;
+    else process.env.ANTHROPIC_API_KEY = saved.a;
+    if (saved.c === undefined) delete process.env.CLAUDE_API_KEY;
+    else process.env.CLAUDE_API_KEY = saved.c;
   });
 
   it("says so at once, so the caller asks Sol", async () => {
     delete process.env.ANTHROPIC_API_KEY;
+    delete process.env.CLAUDE_API_KEY;
     const { claudeCheck, claudeCheckerAvailable } = await import("@/lib/claude-checker");
     expect(claudeCheckerAvailable()).toBe(false);
-    await expect(claudeCheck({ system: "x", input: [{ type: "text", text: "y" }] })).rejects.toThrow("ANTHROPIC_API_KEY is not set");
+    await expect(claudeCheck({ system: "x", input: [{ type: "text", text: "y" }] })).rejects.toThrow("No Claude key");
+  });
+
+  it("accepts the key under the name it was given in Vercel", async () => {
+    delete process.env.ANTHROPIC_API_KEY;
+    process.env.CLAUDE_API_KEY = "test-key";
+    const { claudeCheckerAvailable } = await import("@/lib/claude-checker");
+    expect(claudeCheckerAvailable()).toBe(true);
   });
 });
 

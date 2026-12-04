@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, Download, Loader2, Printer, ShieldCheck } from "lucide-react";
 import InlineMath from "@/components/InlineMath";
+import HandwrittenPaper from "@/components/exam/HandwrittenPaper";
 import { findPaper, paperTitle, type PaperSolutions } from "@/lib/paper-solutions";
 
 type Stage = "loading" | "writing" | "checking";
@@ -41,6 +42,8 @@ function Solutions() {
   const [stage, setStage] = useState<Stage>("loading");
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
+  // On the paper (handwriting on the board's own pages) or written out as a list.
+  const [view, setView] = useState<"paper" | "list">("paper");
 
   const valid = paper !== null;
   useEffect(() => {
@@ -102,7 +105,7 @@ function Solutions() {
     "text-sm px-3 py-2 rounded-lg font-medium bg-white text-gray-600 hover:text-gray-900 border border-gray-200 inline-flex items-center gap-1.5";
 
   return (
-    <div className="max-w-3xl mx-auto px-6 py-8">
+    <div className="max-w-4xl mx-auto px-6 py-8">
       <div className="print-hide flex flex-wrap items-center gap-2 mb-6">
         <Link href="/exam-papers" className="text-sm text-gray-500 hover:text-gray-900 inline-flex items-center gap-1 mr-auto">
           <ArrowLeft size={14} /> All past papers
@@ -149,11 +152,34 @@ function Solutions() {
             <h1 className="text-2xl font-extrabold text-gray-900 mt-1">
               {solutions.month} {solutions.year} {solutions.paperName} — Worked solutions
             </h1>
+            <div role="tablist" aria-label="How to show the solutions" className="print-hide mt-3 flex gap-1 rounded-xl bg-gray-100 p-1 w-fit">
+              {(
+                [
+                  ["paper", "On the paper"],
+                  ["list", "Written out"],
+                ] as const
+              ).map(([id, name]) => (
+                <button
+                  key={id}
+                  role="tab"
+                  aria-selected={view === id}
+                  onClick={() => setView(id)}
+                  className={`px-3.5 py-1.5 rounded-lg text-sm font-semibold ${view === id ? "bg-white text-gray-900 shadow-sm" : "text-gray-600 hover:text-gray-900"}`}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
             <p className="text-sm text-gray-600 mt-2">
-              Use these next to the {solutions.board} question paper. Each solution is numbered to match.
+              {view === "paper"
+                ? `The ${solutions.board} question paper, with every answer worked out on it.`
+                : `Use these next to the ${solutions.board} question paper. Each solution is numbered to match.`}
             </p>
           </header>
 
+          {view === "paper" ? (
+            <HandwrittenPaper paperId={solutions.paperId} items={solutions.items} />
+          ) : (
           <ol className="space-y-4">
             {solutions.items.map((item) => (
               <li key={item.ref} className="print-avoid rounded-lg border border-gray-200 p-4">
@@ -184,6 +210,7 @@ function Solutions() {
               </li>
             ))}
           </ol>
+          )}
 
           <footer className="mt-8 pt-3 border-t border-gray-200 text-xs text-gray-500 space-y-1">
             <p>

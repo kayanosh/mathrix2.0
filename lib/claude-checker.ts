@@ -19,15 +19,20 @@ import * as Sentry from "@sentry/nextjs";
 export const CLAUDE_CHECKER_MODEL = process.env.CLAUDE_CHECKER_MODEL || "claude-opus-5-5";
 const EFFORT = (process.env.CLAUDE_CHECKER_EFFORT || "high") as "low" | "medium" | "high" | "xhigh" | "max";
 
+/** The key, under the SDK's usual name or CLAUDE_API_KEY (as set in Vercel). */
+function claudeKey(): string | undefined {
+  return process.env.ANTHROPIC_API_KEY || process.env.CLAUDE_API_KEY || undefined;
+}
+
 let client: Anthropic | null = null;
 function anthropic(): Anthropic {
-  if (!client) client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  if (!client) client = new Anthropic({ apiKey: claudeKey() });
   return client;
 }
 
 /** Whether Claude can be asked at all: without a key, callers go straight to Sol. */
 export function claudeCheckerAvailable(): boolean {
-  return Boolean(process.env.ANTHROPIC_API_KEY);
+  return Boolean(claudeKey());
 }
 
 /** Models the API can rescue from a refusal with "fallbacks": "default". */
@@ -61,7 +66,7 @@ function block(part: CheckerInput): Anthropic.Beta.BetaContentBlockParam | null 
 
 /** One check by Claude. Throws when Claude cannot be asked or declines. */
 export async function claudeCheck(opts: { system: string; input: CheckerInput[]; maxTokens?: number }): Promise<CheckerReply> {
-  if (!claudeCheckerAvailable()) throw new Error("ANTHROPIC_API_KEY is not set");
+  if (!claudeCheckerAvailable()) throw new Error("No Claude key: set ANTHROPIC_API_KEY or CLAUDE_API_KEY");
   const content = opts.input.map(block).filter((b): b is Anthropic.Beta.BetaContentBlockParam => b !== null);
   const fallback = HAS_SERVER_FALLBACK.test(CLAUDE_CHECKER_MODEL);
   const params = {
