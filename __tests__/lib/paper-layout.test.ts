@@ -1,4 +1,4 @@
-import { findCircle, findStarts, findTick, normaliseRef, planPlacements, withoutPrinted, type PdfPage, type PdfText } from "@/lib/paper-layout";
+import { findCircle, findStarts, findTick, findTreeFills, normaliseRef, planPlacements, withoutPrinted, type PdfPage, type PdfText } from "@/lib/paper-layout";
 
 // Text as pdf.js reads it from real papers: [baseline from the top, x, width, text].
 const page = (rows: Array<[number, number, number, string]>): PdfPage => ({
@@ -144,5 +144,70 @@ describe("circling and ticking", () => {
     expect(tick).toBeDefined();
     expect(tick!.y).toBeLessThan(660);
     expect(tick!.y).toBeGreaterThan(640);
+  });
+});
+
+describe("filling in a tree diagram", () => {
+  const dots = "....................";
+  // Edexcel November 2024 Higher Paper 3, page 4, as pdf.js reads it.
+  const dan = page([
+    [70, 43, 6, "4"],
+    [70, 61, 102, "Dan is playing cards."],
+    [94, 61, 263, "The probability that he will win a game of cards is 0.3"],
+    [118, 61, 149, "Dan plays two games of cards."],
+    [142, 61, 13, "(a)"],
+    [142, 79, 187, "Complete the probability tree diagram."],
+    [167, 225, 40, "Game 1"],
+    [168, 415, 40, "Game 2"],
+    [196, 416, 23, "wins"],
+    [214, 323, 41, dots],
+    [263, 224, 23, "wins"],
+    [290, 145, 15, "0.3"],
+    [317, 323, 41, dots],
+    [328, 416, 22, "does not win"],
+    [381, 416, 23, "wins"],
+    [401, 323, 41, dots],
+    [430, 132, 41, dots],
+    [449, 224, 22, "does not win"],
+    [502, 323, 41, dots],
+    [541, 496, 14, "(2)"],
+    [565, 61, 14, "(b)"],
+  ]);
+  const solution = "Game 1: the lower branch is 1 - 0.3 = 0.7. Game 2: 0.3 for wins and 0.7 for does not win, on both pairs.";
+
+  it("writes every branch of Dan's tree: 0.7 under 0.3, and 0.3 over 0.7 for each second game", () => {
+    const fills = findTreeFills([dan], "4(a)", solution);
+    const at = (y: number) => fills.find((f) => f.y === y)?.text;
+    expect(fills).toHaveLength(5);
+    expect(at(430)).toBe("0.7");
+    expect([at(214), at(317), at(401), at(502)]).toEqual(["0.3", "0.7", "0.3", "0.7"]);
+  });
+
+  it("writes nothing the solution does not arrive at", () => {
+    expect(findTreeFills([dan], "4(a)", "The answer is 0.25")).toEqual([]);
+  });
+
+  it("does not copy the first game onto the second when the events are not independent", () => {
+    const counters = page([
+      [70, 43, 6, "5"],
+      [70, 61, 300, "A bag has 3 red and 5 blue counters. Two are taken without replacement."],
+      [142, 61, 13, "(a)"],
+      [142, 79, 187, "Complete the probability tree diagram."],
+      [280, 145, 6, "3"],
+      [294, 145, 6, "8"],
+      [430, 132, 41, dots],
+      [214, 323, 41, dots],
+      [317, 323, 41, dots],
+      [401, 323, 41, dots],
+      [502, 323, 41, dots],
+      [565, 61, 14, "(b)"],
+    ]);
+    const fills = findTreeFills([counters], "5(a)", "First pick: 3/8 red, 5/8 blue. Second: 2/7, 5/7, 3/7, 4/7.");
+    // Only the first stage can be worked out from the pairs alone, as a fraction.
+    expect(fills.map((f) => [f.y, f.text])).toEqual([[430, "5/8"]]);
+  });
+
+  it("is not used on a part that is not a tree diagram", () => {
+    expect(findTreeFills([edexcel], "4(a)", "0.3 0.7")).toEqual([]);
   });
 });

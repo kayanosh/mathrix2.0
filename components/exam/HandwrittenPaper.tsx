@@ -15,7 +15,7 @@ import { Kalam } from "next/font/google";
 import { Loader2 } from "lucide-react";
 import InlineMath from "@/components/InlineMath";
 import type { SolutionItem } from "@/lib/paper-solutions";
-import { findCircle, findTick, planPlacements, withoutPrinted, type Box, type PdfPage, type Placement } from "@/lib/paper-layout";
+import { findCircle, findTick, findTreeFills, planPlacements, withoutPrinted, type Box, type Fill, type PdfPage, type Placement } from "@/lib/paper-layout";
 import { handwritingText } from "@/lib/handwriting-text";
 
 const hand = Kalam({ weight: ["400"], subsets: ["latin"], display: "swap" });
@@ -170,7 +170,7 @@ function notesFor(
   img: ImageData,
   scale: number,
   items: SolutionItem[],
-  plan: Placement[],
+  plan: Array<Placement & { fills: Fill[] }>,
   family: string,
   ctx: CanvasRenderingContext2D,
   leftovers: Map<number, Leftover>,
@@ -182,14 +182,27 @@ function notesFor(
     const answerText = handwritingText(item.answer);
 
     if (p.tick && p.tick.page === pageIndex) notes.push({ kind: "tick", x: p.tick.x, y: p.tick.y });
+    // A tree diagram's probabilities, each on its own dotted line, centred.
+    for (const fill of p.fills.filter((f) => f.page === pageIndex)) {
+      let size = 14;
+      ctx.font = `${size}px ${family}`;
+      while (ctx.measureText(fill.text).width > fill.w + 16 && size > 9) {
+        size -= 0.5;
+        ctx.font = `${size}px ${family}`;
+      }
+      const width = ctx.measureText(fill.text).width;
+      notes.push({ kind: "text", x: fill.x + (fill.w - width) / 2, y: fill.y - size * 1.05, size, text: fill.text });
+    }
     if (p.circle && p.circle.page === pageIndex) {
       notes.push({ kind: "circle", x: p.circle.x - 7, y: p.circle.y - p.circle.h - 4, w: p.circle.w + 14, h: p.circle.h + 10 });
     }
 
     // The working, and the answer with it when there is no line for the answer:
     // above the answer line, or below it where there is more room.
-    const lines = item.working.map(handwritingText).filter(Boolean);
-    if (!p.answer && !p.circle && !p.tick && answerText) lines.push(`Answer: ${answerText}`);
+    // A filled-in tree diagram is its own answer, as on a pupil's paper; the
+    // reasoning is under "Written out".
+    const lines = p.fills.length >= 2 ? [] : item.working.map(handwritingText).filter(Boolean);
+    if (!p.answer && !p.circle && !p.tick && !p.fills.length && answerText) lines.push(`Answer: ${answerText}`);
     const boxes = [p.working, p.spare].filter((b): b is Box => !!b && b.page === pageIndex);
     if (boxes.length && lines.length) {
       const fits = boxes
@@ -277,6 +290,7 @@ export default function HandwrittenPaper({ paperId, items }: { paperId: string; 
           ...p,
           circle: findCircle(text, p, items[k].answer.replace(/\$/g, "")),
           tick: findTick(text, p, items[k].answer.replace(/\$/g, "")),
+          fills: findTreeFills(text, p.ref, handwritingText([items[k].answer, ...items[k].working].join(" "))),
         }));
 
         const family = hand.style.fontFamily;
@@ -284,7 +298,7 @@ export default function HandwrittenPaper({ paperId, items }: { paperId: string; 
         const ctx = document.createElement("canvas").getContext("2d")!;
         const left = new Map<number, Leftover>();
         plan.forEach((p, k) => {
-          if (!withheld(items[k]) && !p.working && !p.answer && !p.circle && !p.tick) left.set(k, { item: items[k], why: "not found on the paper" });
+          if (!withheld(items[k]) && !p.working && !p.answer && !p.circle && !p.tick && !p.fills.length) left.set(k, { item: items[k], why: "not found on the paper" });
         });
 
         for (let n = 1; n <= doc.numPages; n++) {

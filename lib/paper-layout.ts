@@ -426,3 +426,160 @@ export function findCircle(pages: PdfPage[], placement: Placement, answer: strin
   if (!option) return undefined;
   return { page: start.page, x: option.x, y: option.y, w: option.w, h: Math.max(option.h, 10) };
 }
+
+// ── Tree diagrams ───────────────────────────────────────────────────────────
+
+/** A probability written on one of a diagram's dotted lines. */
+export interface Fill {
+  page: number;
+  /** The dotted line: where it starts, how long it is, its baseline. */
+  x: number;
+  w: number;
+  y: number;
+  text: string;
+}
+
+interface Prob {
+  num: number;
+  den: number;
+  /** Decimal places, when it was printed as a decimal; null for a fraction. */
+  places: number | null;
+}
+
+const DECIMAL = /^(?:0?\.\d+|0|1)$/;
+
+function parseProb(text: string): Prob | null {
+  const t = text.trim();
+  if (DECIMAL.test(t)) {
+    const places = (t.split(".")[1] ?? "").length;
+    const den = 10 ** places;
+    return { num: Math.round(Number(t) * den), den, places };
+  }
+  const f = t.match(/^(\d+)\s*\/\s*(\d+)$/);
+  if (f && Number(f[2]) > 0 && Number(f[1]) <= Number(f[2])) return { num: Number(f[1]), den: Number(f[2]), places: null };
+  return null;
+}
+
+const value = (p: Prob) => p.num / p.den;
+
+function formatProb(p: Prob): string {
+  if (p.places === null) return `${p.num}/${p.den}`;
+  return (p.num / p.den).toFixed(Math.max(1, p.places)).replace(/(\.\d*?[1-9])0+$/, "$1");
+}
+
+/** The other branch of a pair: they add up to 1. */
+function complement(p: Prob): Prob {
+  return { num: p.den - p.num, den: p.den, places: p.places };
+}
+
+/** Every probability a solution's text mentions, as numbers. */
+function mentioned(text: string): number[] {
+  const out: number[] = [];
+  for (const m of text.matchAll(/(\d+)\s*\/\s*(\d+)/g)) if (Number(m[2]) > 0) out.push(Number(m[1]) / Number(m[2]));
+  for (const m of text.matchAll(/(?<![\d/])(0?\.\d+|[01])(?![\d/])/g)) out.push(Number(m[1]));
+  return out;
+}
+
+/**
+ * The probabilities for a "complete the tree diagram" part's dotted lines.
+ *
+ * A tree's branches come in pairs from each fork, and each pair adds up to 1.
+ * The dotted lines and the probabilities already printed are grouped into
+ * columns (one per stage), and into pairs down each column. A blank whose
+ * partner is known is 1 minus the partner. A pair with both blank takes the
+ * values of a known pair: in its own column, or, for independent events (the
+ * question does not say "without replacement"), the stage before.
+ *
+ * Only a value that the worked solution itself arrives at is written, so
+ * the diagram never shows a number the solution does not.
+ */
+export function findTreeFills(pages: PdfPage[], ref: string, solutionText: string): Fill[] {
+  const starts = findStarts(pages);
+  const i = starts.findIndex((s) => s.ref === normaliseRef(ref));
+  if (i < 0) return [];
+  const start = starts[i];
+  const next = starts.slice(i + 1).find((s) => before(start, s));
+  const page = pages[start.page];
+  const region = page.items.filter((it) => inBody(page, it) && it.y >= start.y - 1 && (!next || next.page !== start.page || it.y < next.y));
+  // The question's opening words too, where "without replacement" is said.
+  const qStart = starts.filter((s) => s.ref === String(Number.parseInt(start.ref, 10)))[0] ?? start;
+  const stem = pages[qStart.page].items
+    .filter((it) => qStart.page !== start.page || (it.y >= qStart.y - 1 && it.y <= start.y + 30))
+    .map((it) => it.str)
+    .join(" ");
+  if (!/tree diagram/i.test(stem + region.map((r) => r.str).join(" "))) return [];
+  const dependent = /without replacement|not replaced|does not (?:put|replace)|doesn'?t (?:put|replace)|not put back/i.test(stem);
+
+  const blanks = region.filter((it) => DOTS.test(it.str) && it.str.replace(/[.\s]/g, "") === "");
+  if (blanks.length < 2) return [];
+
+  // Probabilities printed on the diagram: a number on its own (not in a
+  // sentence), or a fraction printed as a number above another.
+  const onItsOwn = (it: PdfText) =>
+    !region.some((o) => o !== it && Math.abs(o.y - it.y) < 3 && Math.abs(o.x - it.x) < 140 && /[a-z]{2,}/i.test(o.str));
+  const ints = region.filter((it) => /^\d+$/.test(it.str.trim()) && onItsOwn(it));
+  const used = new Set<PdfText>();
+  const printed: Array<{ x: number; y: number; p: Prob }> = [];
+  for (const top of ints) {
+    const bottom = ints.find((b) => b !== top && !used.has(b) && b.y - top.y > 6 && b.y - top.y < 18 && Math.abs(b.x + b.w / 2 - (top.x + top.w / 2)) < 6);
+    if (bottom && !used.has(top)) {
+      const p = parseProb(`${top.str}/${bottom.str}`);
+      if (p) {
+        used.add(top).add(bottom);
+        printed.push({ x: top.x + top.w / 2, y: (top.y + bottom.y) / 2, p });
+      }
+    }
+  }
+  for (const it of region) {
+    if (used.has(it) || !onItsOwn(it)) continue;
+    const p = DECIMAL.test(it.str.trim()) && it.str.trim() !== "0" && it.str.trim() !== "1" ? parseProb(it.str) : null;
+    if (p) printed.push({ x: it.x + it.w / 2, y: it.y, p });
+  }
+
+  type Entry = { x: number; y: number; p: Prob | null; blank?: PdfText };
+  const entries: Entry[] = [...printed, ...blanks.map((b) => ({ x: b.x + b.w / 2, y: b.y, p: null, blank: b }))];
+  // Columns: one per stage of the tree.
+  entries.sort((a, b) => a.x - b.x);
+  const columns: Entry[][] = [];
+  for (const e of entries) {
+    const col = columns[columns.length - 1];
+    if (col && e.x - col[col.length - 1].x < 60) col.push(e);
+    else columns.push([e]);
+  }
+  if (columns.some((c) => c.length % 2 !== 0)) return [];
+  const pairs = columns.map((c) => {
+    c.sort((a, b) => a.y - b.y);
+    const out: Entry[][] = [];
+    for (let k = 0; k < c.length; k += 2) out.push([c[k], c[k + 1]]);
+    return out;
+  });
+
+  // Fill in until nothing more can be worked out.
+  for (let changed = true; changed; ) {
+    changed = false;
+    pairs.forEach((col, ci) => {
+      for (const [a, b] of col) {
+        if (a.p && !b.p) {
+          b.p = complement(a.p);
+          changed = true;
+        } else if (b.p && !a.p) {
+          a.p = complement(b.p);
+          changed = true;
+        } else if (!a.p && !b.p) {
+          const model =
+            col.find(([c, d]) => c.p && d.p) ?? (!dependent && ci > 0 && pairs[ci - 1].length === 1 ? pairs[ci - 1][0] : undefined);
+          if (model && model[0].p && model[1].p) {
+            a.p = { ...model[0].p };
+            b.p = { ...model[1].p };
+            changed = true;
+          }
+        }
+      }
+    });
+  }
+
+  const said = mentioned(solutionText);
+  return entries
+    .filter((e) => e.blank && e.p && said.some((v) => Math.abs(v - value(e.p as Prob)) < 1e-9))
+    .map((e) => ({ page: start.page, x: e.blank!.x, w: e.blank!.w, y: e.blank!.y, text: formatProb(e.p as Prob) }));
+}
