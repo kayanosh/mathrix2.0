@@ -145,6 +145,22 @@ describe("compareWithGroundTruth — solutions of equations", () => {
   it("is unsure when no value is stated for the unknown", () => {
     expect(compareWithGroundTruth(prose("And that is the solution."), ["x = 5"])).toBe("unknown");
   });
+
+  // A right answer was once marked "Not fully verified": a line like these was
+  // read as a value of x and held against the correct one.
+  it("does not take a value of x from a line that still has x on both sides or a coefficient", () => {
+    const truth = ["x = -12"];
+    expect(compareWithGroundTruth(steps("-x = 12", "So $x = -12$. Easy W."), truth)).toBe("agree");
+    expect(compareWithGroundTruth(steps("3x = 2x - 12", "So $x = -12$. Easy W."), truth)).toBe("agree");
+    expect(compareWithGroundTruth(steps("x = 2x - 12", "So $x = -12$."), truth)).toBe("agree");
+    expect(compareWithGroundTruth(steps("2x = -24", "So $x = -12$."), truth)).toBe("agree");
+    expect(compareWithGroundTruth(steps("y - x = 3", "So $x = -12$."), truth)).toBe("agree");
+    // With nothing else on the board, there is no value to compare.
+    expect(compareWithGroundTruth(steps("-x = 12"), truth)).toBe("unknown");
+    expect(compareWithGroundTruth(steps("x = 2\\sqrt{3}"), ["x = 5"])).toBe("unknown");
+    // A wrong answer is still caught.
+    expect(compareWithGroundTruth(steps("3x = 2x - 12", "So $x = 12$."), truth)).toBe("disagree");
+  });
 });
 
 describe("compareWithGroundTruth — expressions", () => {

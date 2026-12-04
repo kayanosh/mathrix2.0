@@ -43,7 +43,12 @@ export function numbersIn(text: string): Array<{ raw: string; value: Rational }>
 /** Values assigned to `variable` in text: "x = 6 or -1", "x = ±4", "x = 20 - 15 = 5". */
 export function assignedValues(text: string, variable: string): Rational[] | "unreadable" {
   const values: Rational[] = [];
-  const start = new RegExp(String.raw`(?<![a-zA-Z])${variable}\s*=\s*`, "g");
+  // The variable on its own on the left: not "2x = 24", "-x = 12", "3x = 2x - 12"
+  // or "y - x = 3", which give no value of x however they are read.
+  const start = new RegExp(
+    String.raw`(?<![a-zA-Z\d)}\].^])(?<![+\-−–*/×÷·]\s*)${variable}\s*=\s*`,
+    "g",
+  );
   const one = new RegExp(String.raw`^\s*(±|\+\s*-|\+\/-)?\s*(-?(?:${NUMBER}))`);
   let sawUnreadable = false;
 
@@ -64,6 +69,14 @@ export function assignedValues(text: string, variable: string): Rational[] | "un
         break;
       }
       rest = rest.slice(value[0].length);
+
+      // "x = 2x - 12", "x = 2y + 1", "x = 2\sqrt{3}": the 2 is a coefficient,
+      // not the value.
+      if (/^[a-zA-Z(\\√π]/.test(rest)) {
+        sawUnreadable = true;
+        here.length = 0;
+        break;
+      }
 
       // "x = 20 - 15 = 5" and "x = 10 = 10": the value is whatever the chain
       // of working ends on, so skip to the last equals sign in the run.
