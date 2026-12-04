@@ -3,7 +3,9 @@
 import { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, ClipboardCheck, FileText, Loader2, Printer, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowLeft, ClipboardCheck, FileText, Loader2, MonitorPlay, Printer, ShieldCheck, Sparkles } from "lucide-react";
+import { AnimatePresence } from "framer-motion";
+import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
 import InlineMath from "@/components/InlineMath";
 import { resolveSheetRequest, sheetHref, type TopicSheet } from "@/lib/topic-sheets";
 
@@ -28,6 +30,8 @@ function Sheet() {
   const [sheet, setSheet] = useState<TopicSheet | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
+  // Mr Mathrix on the whiteboard, over this page: teaching the topic, or solving one question.
+  const [whiteboard, setWhiteboard] = useState<{ question: string; mode: "teach" | "solve" } | null>(null);
 
   const valid = request !== null;
   useEffect(() => {
@@ -92,7 +96,14 @@ function Sheet() {
         <Link href="/topics" className="text-sm text-gray-500 hover:text-gray-900 inline-flex items-center gap-1">
           <ArrowLeft size={14} /> All topics
         </Link>
-        <div className="flex gap-2 ml-auto">
+        <div className="flex flex-wrap gap-2 ml-auto">
+          <button
+            type="button"
+            onClick={() => setWhiteboard({ question: title, mode: "teach" })}
+            className="text-sm px-4 py-2 rounded-lg font-medium inline-flex items-center gap-1.5 bg-white border border-indigo-200 text-indigo-700 hover:bg-indigo-50"
+          >
+            <MonitorPlay size={14} /> Teach me this topic
+          </button>
           <Link href={sheetHref(request.board, request.tier, request.topic.id, title, "questions")} className={tab("questions")}>
             <FileText size={14} /> Questions
           </Link>
@@ -161,6 +172,13 @@ function Sheet() {
                       <p className="text-gray-900 leading-relaxed">
                         <InlineMath text={q.question} />
                       </p>
+                      <button
+                        type="button"
+                        onClick={() => setWhiteboard({ question: q.question.replace(/\$/g, ""), mode: "solve" })}
+                        className="print-hide mt-2 inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700"
+                      >
+                        <MonitorPlay size={12} /> Stuck? Watch Mr Mathrix work it out
+                      </button>
                       {/* Room to work, sized to the marks, as on an exam paper. */}
                       <div aria-hidden style={{ height: `${Math.min(9, 2 + q.marks * 1.4)}rem` }} />
                       <div className="flex items-end justify-between gap-4">
@@ -184,6 +202,13 @@ function Sheet() {
                       <p className="text-sm text-gray-500">
                         <InlineMath text={q.question} />
                       </p>
+                      <button
+                        type="button"
+                        onClick={() => setWhiteboard({ question: q.question.replace(/\$/g, ""), mode: "solve" })}
+                        className="print-hide mt-1 inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700"
+                      >
+                        <MonitorPlay size={12} /> Watch Mr Mathrix teach this one
+                      </button>
                       {q.method.length > 0 && (
                         <ol className="mt-3 space-y-1 text-gray-800 list-decimal list-inside marker:text-gray-400">
                           {q.method.map((step, i) => (
@@ -237,6 +262,17 @@ function Sheet() {
           </footer>
         </article>
       )}
+      <AnimatePresence>
+        {whiteboard && (
+          <PracticeWhiteboardModal
+            mode={whiteboard.mode}
+            question={whiteboard.question}
+            tier={request.tier}
+            topic={whiteboard.mode === "solve" ? title : undefined}
+            onClose={() => setWhiteboard(null)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

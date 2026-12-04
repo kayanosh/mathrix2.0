@@ -2,7 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, ClipboardCheck, FileText, Search, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, ClipboardCheck, FileText, MonitorPlay, Search, Sparkles } from "lucide-react";
+import { AnimatePresence } from "framer-motion";
+import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
 import { SHEET_BOARDS, sheetHref, sheetsFor, type SheetBoard, type SheetTier } from "@/lib/topic-sheets";
 
 const chip = (active: boolean, activeClass = "bg-indigo-600 text-white") =>
@@ -14,6 +16,8 @@ export default function TopicsPage() {
   const [board, setBoard] = useState<SheetBoard>("AQA");
   const [tier, setTier] = useState<SheetTier>("higher");
   const [search, setSearch] = useState("");
+  // The topic Mr Mathrix is teaching on the whiteboard, over this page.
+  const [teaching, setTeaching] = useState<string | null>(null);
 
   // Start on the board and tier the pupil already chose in the tutor. Read
   // after hydration so the first render matches the server's.
@@ -154,6 +158,14 @@ export default function TopicsPage() {
                             </span>
                           )}
                         </div>
+                        <button
+                          type="button"
+                          onClick={() => setTeaching(sub.name)}
+                          className="text-xs bg-white border border-indigo-200 hover:bg-indigo-50 text-indigo-700 px-3 py-2 rounded-lg transition-colors inline-flex items-center gap-1.5"
+                        >
+                          <MonitorPlay size={12} />
+                          Teach me
+                        </button>
                         <Link
                           href={sheetHref(board, tier, topic.id, sub.name, "questions")}
                           className="text-xs bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-2 rounded-lg transition-colors inline-flex items-center gap-1.5"
@@ -176,6 +188,12 @@ export default function TopicsPage() {
             </div>
           </>
         )}
+
+        <AnimatePresence>
+          {teaching && (
+            <PracticeWhiteboardModal mode="teach" question={teaching} tier={tier} onClose={() => setTeaching(null)} />
+          )}
+        </AnimatePresence>
 
         <p className="text-xs text-gray-400 mt-10 max-w-3xl">
           These questions are written by AI in the style of {board} papers and every answer is checked

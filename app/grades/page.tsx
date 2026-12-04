@@ -2,7 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ChevronDown, GraduationCap, Search } from "lucide-react";
+import { ArrowLeft, ChevronDown, GraduationCap, MonitorPlay, Search } from "lucide-react";
+import { AnimatePresence } from "framer-motion";
+import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
 import {
   GRADES,
   GRADE_TOPICS,
@@ -53,7 +55,19 @@ function ProgressRing({ value, size = 22 }: { value: number; size?: number }) {
   );
 }
 
-function TopicRow({ topic, progress, open, onToggle }: { topic: GradeTopic; progress: GradeProgress; open: boolean; onToggle: () => void }) {
+function TopicRow({
+  topic,
+  progress,
+  open,
+  onToggle,
+  onTeach,
+}: {
+  topic: GradeTopic;
+  progress: GradeProgress;
+  open: boolean;
+  onToggle: () => void;
+  onTeach: () => void;
+}) {
   const score = topicScore(progress, topic.id, SET_IDS);
   return (
     <li className="border-b border-gray-100 last:border-0" data-topic={topic.id}>
@@ -93,12 +107,13 @@ function TopicRow({ topic, progress, open, onToggle }: { topic: GradeTopic; prog
               );
             })}
           </div>
-          <Link
-            href={`/?q=${encodeURIComponent(`Teach me ${topic.name}`)}`}
-            className="mt-3 inline-block text-sm font-semibold text-indigo-600 hover:text-indigo-700"
+          <button
+            type="button"
+            onClick={onTeach}
+            className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700"
           >
-            Learn it first with Mr Mathrix &rarr;
-          </Link>
+            <MonitorPlay size={15} /> Learn it first with Mr Mathrix
+          </button>
         </div>
       )}
     </li>
@@ -110,6 +125,8 @@ export default function GradesPage() {
   const [progress, setProgress] = useState<GradeProgress>({});
   const [openTopic, setOpenTopic] = useState<string | null>(null);
   const [closedGrades, setClosedGrades] = useState<Set<Grade>>(new Set());
+  // The topic Mr Mathrix is teaching on the whiteboard, over this page.
+  const [teaching, setTeaching] = useState<string | null>(null);
 
   // Progress lives in this browser; read it after the first render so the
   // server's page and the browser's first paint are the same.
@@ -228,6 +245,7 @@ export default function GradesPage() {
                         progress={progress}
                         open={openTopic === topic.id}
                         onToggle={() => setOpenTopic((cur) => (cur === topic.id ? null : topic.id))}
+                        onTeach={() => setTeaching(topic.name)}
                       />
                     ))}
                   </ul>
@@ -237,6 +255,10 @@ export default function GradesPage() {
           })}
         </div>
       </main>
+
+      <AnimatePresence>
+        {teaching && <PracticeWhiteboardModal mode="teach" question={teaching} onClose={() => setTeaching(null)} />}
+      </AnimatePresence>
     </div>
   );
 }

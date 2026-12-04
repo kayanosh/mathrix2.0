@@ -3,7 +3,9 @@
 import { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check, Loader2, MessageCircle, ShieldCheck, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Loader2, MonitorPlay, ShieldCheck, X } from "lucide-react";
+import { AnimatePresence } from "framer-motion";
+import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
 import InlineMath from "@/components/InlineMath";
 import {
   PRACTICE_SETS,
@@ -24,11 +26,14 @@ function QuestionCard({
   number,
   alreadyRight,
   onResult,
+  onAsk,
 }: {
   q: SheetQuestion;
   number: number;
   alreadyRight: boolean;
   onResult: (right: boolean) => void;
+  /** Opens Mr Mathrix on the whiteboard, over this page, to work the question out. */
+  onAsk: () => void;
 }) {
   const [answer, setAnswer] = useState("");
   const [result, setResult] = useState<Result>(null);
@@ -41,8 +46,6 @@ function QuestionCard({
     setResult(right ? "right" : "wrong");
     onResult(right);
   };
-
-  const ask = `Help me with this GCSE question: ${q.question.replace(/\$/g, "")}`;
 
   return (
     <li className="rounded-2xl border border-gray-200 p-4 sm:p-5" data-question={q.id}>
@@ -98,14 +101,9 @@ function QuestionCard({
         <button onClick={() => setShowWorking((s) => !s)} className="font-semibold text-indigo-600 hover:text-indigo-700">
           {showWorking ? "Hide the working" : "Show the working"}
         </button>
-        <a
-          href={`/?q=${encodeURIComponent(ask)}`}
-          target="_blank"
-          rel="noopener"
-          className="inline-flex items-center gap-1 text-gray-600 hover:text-gray-900"
-        >
-          <MessageCircle size={14} /> Ask Mr Mathrix
-        </a>
+        <button type="button" onClick={onAsk} className="inline-flex items-center gap-1 text-gray-600 hover:text-gray-900">
+          <MonitorPlay size={14} /> Watch Mr Mathrix work it out
+        </button>
       </div>
 
       {showWorking && (
@@ -168,6 +166,8 @@ function TopicPractice() {
   const [error, setError] = useState("");
   const [progress, setProgress] = useState<GradeProgress>({});
   const [attempt, setAttempt] = useState(0);
+  // Mr Mathrix on the whiteboard, over this page: teaching the topic, or one question.
+  const [whiteboard, setWhiteboard] = useState<{ question: string; mode: "teach" | "solve" } | null>(null);
 
   useEffect(() => {
     const first = setTimeout(() => setProgress(loadProgress()), 0);
@@ -225,7 +225,16 @@ function TopicPractice() {
       <p className="text-sm font-semibold text-indigo-600">
         {gradeLabel(topic.grade)} · {topic.strand}
       </p>
-      <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-gray-900">{topic.name}</h1>
+      <div className="mt-1 flex flex-wrap items-center gap-3">
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">{topic.name}</h1>
+        <button
+          type="button"
+          onClick={() => setWhiteboard({ question: topic.name, mode: "teach" })}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 px-3 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-50"
+        >
+          <MonitorPlay size={15} /> Teach me this topic
+        </button>
+      </div>
 
       <div role="tablist" aria-label="Question sets" className="mt-5 flex gap-1 rounded-xl bg-gray-100 p-1 w-fit">
         {PRACTICE_SETS.map((s) => (
@@ -282,6 +291,7 @@ function TopicPractice() {
                 number={i + 1}
                 alreadyRight={!!mine?.right.includes(q.id)}
                 onResult={(right) => record(q.id, right)}
+                onAsk={() => setWhiteboard({ question: q.question.replace(/\$/g, ""), mode: "solve" })}
               />
             ))}
           </ol>
@@ -317,6 +327,16 @@ function TopicPractice() {
           </div>
         </>
       )}
+      <AnimatePresence>
+        {whiteboard && (
+          <PracticeWhiteboardModal
+            mode={whiteboard.mode}
+            question={whiteboard.question}
+            topic={whiteboard.mode === "solve" ? topic.name : undefined}
+            onClose={() => setWhiteboard(null)}
+          />
+        )}
+      </AnimatePresence>
     </main>
   );
 }

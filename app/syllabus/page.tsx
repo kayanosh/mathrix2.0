@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Sparkles, ArrowRight, BookOpen, Filter, GraduationCap } from "lucide-react";
+import { AnimatePresence } from "framer-motion";
+import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
 import { GCSE_SYLLABUS, getSubtopicsForTier, isHigherOnly } from "@/lib/syllabus";
 import type { ExamBoard, GCSETier } from "@/types";
 
@@ -19,6 +21,8 @@ export default function SyllabusPage() {
   const [board, setBoard] = useState<Extract<ExamBoard, "AQA" | "Edexcel" | "OCR">>("AQA");
   const [tier, setTier] = useState<GCSETier>("higher");
   const [expandedTopics, setExpandedTopics] = useState<Set<string>>(new Set());
+  // The subtopic Mr Mathrix is teaching on the whiteboard, over this page.
+  const [teaching, setTeaching] = useState<string | null>(null);
 
   const topics = GCSE_SYLLABUS[board];
 
@@ -208,11 +212,11 @@ export default function SyllabusPage() {
                         const higher = isHigherOnly(topic, sub);
                         return (
                           <li key={sub}>
-                            <Link
-                              href={`/chat?q=${encodeURIComponent(
-                                `Explain: ${sub}`
-                              )}&subject=maths&tier=${tier}&examBoard=${board}`}
-                              className="flex items-center gap-2 text-xs py-1.5 px-2 rounded-lg hover:bg-gray-50 transition-colors group"
+                            <button
+                              type="button"
+                              onClick={() => setTeaching(sub)}
+                              title={`Mr Mathrix teaches ${sub} on the whiteboard`}
+                              className="w-full text-left flex items-center gap-2 text-xs py-1.5 px-2 rounded-lg hover:bg-gray-50 transition-colors group"
                             >
                               <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 flex-shrink-0" />
                               <span className="text-gray-600 group-hover:text-indigo-600 transition-colors">
@@ -227,7 +231,7 @@ export default function SyllabusPage() {
                                 size={10}
                                 className="text-gray-300 group-hover:text-indigo-500 transition-colors flex-shrink-0"
                               />
-                            </Link>
+                            </button>
                           </li>
                         );
                       })}
@@ -259,6 +263,10 @@ export default function SyllabusPage() {
           </Link>
         </div>
       </div>
+
+      <AnimatePresence>
+        {teaching && <PracticeWhiteboardModal mode="teach" question={teaching} tier={tier} onClose={() => setTeaching(null)} />}
+      </AnimatePresence>
     </div>
   );
 }

@@ -1,0 +1,140 @@
+/** @jest-environment jsdom */
+
+import { createElement as h } from "react";
+import { TextDecoder, TextEncoder } from "util";
+import "@testing-library/jest-dom";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+
+Object.assign(global, { TextDecoder, TextEncoder });
+
+jest.mock("@/components/WhiteboardTutor", () => ({
+  __esModule: true,
+  default: ({ data }: { data: { intro: string } }) => h("div", { "data-testid": "tutor" }, data.intro),
+}));
+jest.mock("@/components/whiteboard/WhiteboardRenderer", () => ({
+  __esModule: true,
+  default: ({ data }: { data: { intro: string } }) => h("div", { "data-testid": "written" }, data.intro),
+}));
+jest.mock("@/components/AuthModal", () => ({
+  __esModule: true,
+  default: ({ onAuthenticated }: { onAuthenticated: () => void }) =>
+    h("button", { onClick: onAuthenticated }, "finish signing in"),
+}));
+jest.mock("next/link", () => ({
+  __esModule: true,
+  default: ({ href, children }: { href: string; children: unknown }) => h("a", { href }, children as never),
+}));
+
+import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
+
+const board = { intro: "We are learning ratio.", blocks: [], conclusion: "" };
+
+/** A chat reply made of server-sent events, as /api/chat sends them. */
+function stream(events: Array<[string, unknown]>) {
+  const text = events.map(([e, d]) => `event: ${e}\ndata: ${JSON.stringify(d)}\n\n`).join("");
+  const bytes = new TextEncoder().encode(text);
+  let sent = false;
+  return {
+    ok: true,
+    body: {
+      getReader: () => ({
+        read: async () => {
+          if (sent) return { done: true, value: undefined };
+          sent = true;
+          return { done: false, value: bytes };
+        },
+      }),
+    },
+  };
+}
+
+function serve(...replies: Array<Array<[string, unknown]>>) {
+  const bodies: Record<string, unknown>[] = [];
+  let i = 0;
+  global.fetch = jest.fn((_url: string, init: RequestInit) => {
+    bodies.push(JSON.parse(String(init.body)));
+    return Promise.resolve(stream(replies[Math.min(i++, replies.length - 1)]));
+  }) as never;
+  return bodies;
+}
+
+describe("Mr Mathrix on the whiteboard, over the page", () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it("teaches a whole topic, starting when the pupil is ready", async () => {
+    const bodies = serve([
+      ["solver_done", { whiteboard: board }],
+      ["verification_done", { whiteboard: board }],
+    ]);
+    render(h(PracticeWhiteboardModal, { mode: "teach", question: "Sharing in a ratio", onClose: () => {} }));
+    expect(screen.getByText(/getting your lesson on Sharing in a ratio ready/)).toBeInTheDocument();
+
+    fireEvent.click(await screen.findByRole("button", { name: "Start the lesson" }));
+    expect(screen.getByTestId("tutor")).toHaveTextContent("We are learning ratio.");
+
+    expect(bodies[0]).toMatchObject({
+      lessonMode: true,
+      topic: "Sharing in a ratio",
+      messages: [{ role: "user", content: "Teach me: Sharing in a ratio" }],
+    });
+  });
+
+  it("solves a question with the working written out, and the lesson a tap away", async () => {
+    const bodies = serve([["solver_done", { whiteboard: board }]]);
+    render(h(PracticeWhiteboardModal, { question: "Share £120 in the ratio 3:5", onClose: () => {} }));
+    expect(await screen.findByTestId("written")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Watch Mr Mathrix teach this/ }));
+    expect(screen.getByTestId("tutor")).toBeInTheDocument();
+    expect(bodies[0].lessonMode).toBeUndefined();
+  });
+
+  it("says plainly when the day's questions are used up, and where the plans are", async () => {
+    serve([["error", { error: "limit_reached", plan: "free", limit: 2 }]]);
+    render(h(PracticeWhiteboardModal, { mode: "teach", question: "Surds", onClose: () => {} }));
+    expect(await screen.findByText(/used today's questions with Mr Mathrix/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "See the plans" })).toHaveAttribute("href", "/account");
+    expect(screen.queryByText("limit_reached")).not.toBeInTheDocument();
+  });
+
+  it("asks a visitor to sign in, then carries on with the same lesson", async () => {
+    const bodies = serve(
+      [["error", { error: "anon_limit_reached" }]],
+      [
+        ["solver_done", { whiteboard: board }],
+        ["verification_done", { whiteboard: board }],
+      ],
+    );
+    render(h(PracticeWhiteboardModal, { mode: "teach", question: "Surds", onClose: () => {} }));
+    fireEvent.click(await screen.findByRole("button", { name: "Sign in" }));
+    fireEvent.click(screen.getByRole("button", { name: "finish signing in" }));
+    expect(await screen.findByRole("button", { name: "Start the lesson" })).toBeInTheDocument();
+    await waitFor(() => expect(bodies).toHaveLength(2));
+    expect(bodies[1].topic).toBe("Surds");
+  });
+});
+
+describe("a request that is started again", () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it("keeps the loading screen while the new request runs", async () => {
+    let release: () => void = () => {};
+    const slow = new Promise<void>((resolve) => (release = resolve));
+    let calls = 0;
+    global.fetch = jest.fn((_url: string, init: RequestInit) => {
+      calls++;
+      if (calls === 1) {
+        // The first request is cancelled, as React does when it starts an effect twice.
+        return new Promise((_, reject) => {
+          init.signal?.addEventListener("abort", () => reject(new DOMException("Aborted", "AbortError")));
+        });
+      }
+      return slow.then(() => stream([["solver_done", { whiteboard: board }], ["verification_done", { whiteboard: board }]]));
+    }) as never;
+    const { rerender } = render(h(PracticeWhiteboardModal, { mode: "teach", question: "Surds", onClose: () => {} }));
+    rerender(h(PracticeWhiteboardModal, { mode: "teach", question: "Bounds", onClose: () => {} }));
+    await new Promise((r) => setTimeout(r, 20));
+    expect(screen.getByText(/getting your lesson on Bounds ready/)).toBeInTheDocument();
+    release();
+    expect(await screen.findByRole("button", { name: "Start the lesson" })).toBeInTheDocument();
+  });
+});

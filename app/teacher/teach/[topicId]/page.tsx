@@ -2,8 +2,9 @@
 
 import { use, useMemo, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ArrowLeft, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { AnimatePresence } from "framer-motion";
+import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
 import { getKS2TopicById, sectionUsesYear } from "@/lib/ks2";
 import { getTopicVisual } from "@/lib/ks2-visuals";
 import {
@@ -21,12 +22,13 @@ import {
  */
 export default function TeachPage({ params }: { params: Promise<{ topicId: string }> }) {
   const { topicId } = use(params);
-  const router = useRouter();
   const ctx = useMemo(() => getKS2TopicById(topicId), [topicId]);
 
   const [step, setStep] = useState(0);
   const [target, setTarget] = useState<KS2Target>("curriculum");
   const [tier, setTier] = useState<KS2Tier>("secure");
+  // The lesson Mr Mathrix is teaching on the whiteboard, over this page.
+  const [lesson, setLesson] = useState<string | null>(null);
 
   if (!ctx) {
     return (
@@ -52,12 +54,9 @@ export default function TeachPage({ params }: { params: Promise<{ topicId: strin
     const std = targetTierPhrase(target, tier);
     const focus = isIntro ? topic.name : `${topic.name}: ${current}`;
     const prompt = `Teach the whole class "${focus}" in ${subject.name} at ${std}. Explain clearly with a worked example suitable for showing on a board to Year 5/6 pupils.`;
-    try {
-      localStorage.setItem("mathrix_tier", "KS2");
-    } catch {
-      /* ignore */
-    }
-    router.push(`/?q=${encodeURIComponent(prompt)}`);
+    // Taught on the whiteboard over this page, so the teacher can carry on
+    // through the slides afterwards.
+    setLesson(prompt);
   }
 
   return (
@@ -151,6 +150,17 @@ export default function TeachPage({ params }: { params: Promise<{ topicId: strin
           Next <ChevronRight size={22} />
         </button>
       </footer>
+      <AnimatePresence>
+        {lesson && (
+          <PracticeWhiteboardModal
+            question={lesson}
+            level="KS2"
+            subject={subject.name}
+            topic={topic.name}
+            onClose={() => setLesson(null)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

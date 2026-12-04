@@ -2,14 +2,43 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { X, Loader2, MonitorPlay } from "lucide-react";
 import type { WhiteboardResponse } from "@/types/whiteboard";
 import WhiteboardRenderer from "./whiteboard/WhiteboardRenderer";
 import WhiteboardTutor from "./WhiteboardTutor";
+import AuthModal from "./AuthModal";
+
+/** Why Mr Mathrix could not answer: the day's questions are used up, the pupil must sign in, or something else. */
+type Problem = { kind: "limit" | "signin" | "other"; message: string };
+
+/** The chat's error codes, in words a pupil understands. */
+function problemFor(code: string, plan?: string): Problem {
+  if (code === "limit_reached") {
+    return {
+      kind: "limit",
+      message:
+        plan === "unlimited"
+          ? "You've reached today's fair-use limit. You can ask Mr Mathrix again tomorrow."
+          : "You've used today's questions with Mr Mathrix. They come back tomorrow, or choose a plan for more.",
+    };
+  }
+  if (code === "anon_limit_reached" || code === "auth_required") {
+    return { kind: "signin", message: "Sign in (it's free) to keep learning with Mr Mathrix." };
+  }
+  return { kind: "other", message: code || "Something went wrong" };
+}
 
 interface Props {
+  /** The question to solve, or in "teach" mode the topic to teach. */
   question: string;
   onClose: () => void;
+  /**
+   * "solve" (the default): a worked solution, with a button to watch it taught.
+   * "teach": a full whiteboard lesson on the topic, which opens from a
+   * "Start the lesson" button (the tap lets the browser play Mr Mathrix's voice).
+   */
+  mode?: "solve" | "teach";
   /** Student level for the tutor prompt (e.g. "GCSE", "KS2"). Defaults to "GCSE". */
   level?: string;
   /** Difficulty tier. Defaults to the saved GCSE tier (or "higher"). */
@@ -45,6 +74,7 @@ function primeSpeech() {
 export default function PracticeWhiteboardModal({
   question,
   onClose,
+  mode = "solve",
   level = "GCSE",
   tier: tierProp,
   topic,
@@ -54,7 +84,10 @@ export default function PracticeWhiteboardModal({
   const [whiteboardData, setWhiteboardData] = useState<WhiteboardResponse | null>(null);
   const [playbackData, setPlaybackData] = useState<WhiteboardResponse | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [problem, setProblem] = useState<Problem | null>(null);
+  const [signingIn, setSigningIn] = useState(false);
+  const error = problem?.message ?? null;
+  const teach = mode === "teach";
   const [watchMode, setWatchMode] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const isKS2 = level === "KS2";
@@ -65,7 +98,7 @@ export default function PracticeWhiteboardModal({
     abortRef.current = controller;
 
     setLoading(true);
-    setError(null);
+    setProblem(null);
     setWhiteboardData(null);
     setPlaybackData(null);
     setWatchMode(false);
@@ -81,7 +114,9 @@ export default function PracticeWhiteboardModal({
             ? "secure"
             : "higher");
 
-      const messageContent = buildQuestionWithContext(question, { level, subject, topic, subtopics });
+      const messageContent = teach
+        ? `Teach me: ${question}`
+        : buildQuestionWithContext(question, { level, subject, topic, subtopics });
 
       const res = await fetch("/api/chat", {
         method: "POST",
@@ -91,8 +126,9 @@ export default function PracticeWhiteboardModal({
           level,
           tier,
           subject: subject || (level === "KS2" ? "Mathematics" : undefined),
-          topic,
+          topic: teach ? topic ?? question : topic,
           subtopics,
+          lessonMode: teach || undefined,
         }),
         signal: controller.signal,
       });
@@ -125,15 +161,16 @@ export default function PracticeWhiteboardModal({
           const parsed = JSON.parse(eventData);
 
           if (eventName === "error") {
-            throw new Error(parsed.error || "Request failed");
+            setProblem(problemFor(String(parsed.error ?? ""), parsed.plan));
+            return;
           }
 
           if (eventName === "solver_done" && parsed.whiteboard) {
             latestBoard = parsed.whiteboard as WhiteboardResponse;
             setWhiteboardData(latestBoard);
-            // KS2 waits for the critic/verification pass so playback opens once
-            // with a stable, checked snapshot instead of changing mid-lesson.
-            if (!isKS2) setLoading(false);
+            // KS2 and a taught lesson wait for the verification pass so
+            // playback opens once, with a stable, checked board.
+            if (!isKS2 && !teach) setLoading(false);
           }
 
           if (eventName === "verification_done" && parsed.whiteboard) {
@@ -144,6 +181,8 @@ export default function PracticeWhiteboardModal({
               setPlaybackData(verifiedBoard);
               primeSpeech();
               setWatchMode(true);
+              setLoading(false);
+            } else if (teach) {
               setLoading(false);
             }
           }
@@ -159,19 +198,22 @@ export default function PracticeWhiteboardModal({
       }
     } catch (err: unknown) {
       if (err instanceof DOMException && err.name === "AbortError") return;
-      setError(err instanceof Error ? err.message : "Something went wrong");
+      setProblem({ kind: "other", message: err instanceof Error ? err.message : "Something went wrong" });
     } finally {
-      setLoading(false);
+      // Only the request still in use may end the loading state: a cancelled
+      // one (a restart, or React's double start in development) used to switch
+      // it off while its replacement was still running, leaving a blank screen.
+      if (abortRef.current === controller) setLoading(false);
     }
-  }, [question, level, tierProp, topic, subtopics, subject, isKS2]);
+  }, [question, level, tierProp, topic, subtopics, subject, isKS2, teach]);
 
   useEffect(() => {
     fetchSolution();
     return () => abortRef.current?.abort();
   }, [fetchSolution]);
 
-  // KS2: once ready, teach with WhiteboardTutor (same as main site chat)
-  if (isKS2 && watchMode && playbackData) {
+  // KS2 or a taught lesson: once ready, teach with WhiteboardTutor (same as the main site chat)
+  if ((isKS2 || teach) && watchMode && playbackData) {
     return (
       <WhiteboardTutor
         data={playbackData}
@@ -180,8 +222,41 @@ export default function PracticeWhiteboardModal({
     );
   }
 
-  // KS2 loading / error shell (before tutor opens)
-  if (isKS2) {
+  // What a pupil does about a problem: sign in, see the plans, or try again.
+  const problemActions = problem && (
+    <div className="flex flex-wrap items-center justify-center gap-3">
+      {problem.kind === "signin" && (
+        <button
+          onClick={() => setSigningIn(true)}
+          className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+        >
+          Sign in
+        </button>
+      )}
+      {problem.kind === "limit" && (
+        <Link href="/account" className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
+          See the plans
+        </Link>
+      )}
+      {problem.kind === "other" && (
+        <button onClick={fetchSolution} className="text-sm font-semibold text-indigo-600 hover:underline">
+          Try again
+        </button>
+      )}
+    </div>
+  );
+  const signIn = signingIn && (
+    <AuthModal
+      onClose={() => setSigningIn(false)}
+      onAuthenticated={() => {
+        setSigningIn(false);
+        fetchSolution();
+      }}
+    />
+  );
+
+  // KS2, or a taught lesson: a loading shell, then the narrated whiteboard
+  if (isKS2 || teach) {
     return (
       <motion.div
         initial={{ opacity: 0 }}
@@ -199,23 +274,23 @@ export default function PracticeWhiteboardModal({
         {loading && (
           <div className="flex flex-col items-center gap-3">
             <Loader2 size={28} className="animate-spin text-blue-600" />
-            <p className="text-sm font-medium text-slate-600">Getting your teacher ready…</p>
+            <p className="text-sm font-medium text-slate-600">
+              {teach ? `Mr Mathrix is getting your lesson on ${question} ready…` : "Getting your teacher ready…"}
+            </p>
             <p className="text-[12px] text-slate-400 text-center max-w-xs">
-              Same whiteboard lesson as the rest of Mathrix — step by step.
+              {teach
+                ? "A full whiteboard lesson, step by step. It can take up to a minute the first time."
+                : "Same whiteboard lesson as the rest of Mathrix — step by step."}
             </p>
           </div>
         )}
         {error && (
-          <div className="flex flex-col items-center gap-3 text-center">
-            <p className="text-sm text-red-500">{error}</p>
-            <button
-              onClick={fetchSolution}
-              className="text-sm font-semibold text-blue-600 hover:underline"
-            >
-              Try again
-            </button>
+          <div role="alert" className="flex flex-col items-center gap-3 text-center max-w-sm">
+            <p className={`text-sm ${problem?.kind === "other" ? "text-red-500" : "text-slate-700"}`}>{error}</p>
+            {problemActions}
           </div>
         )}
+        {signIn}
         {!loading && !error && whiteboardData && !watchMode && (
           <button
             onClick={() => {
@@ -225,7 +300,7 @@ export default function PracticeWhiteboardModal({
             }}
             className="inline-flex items-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-200"
           >
-            <MonitorPlay size={16} /> Watch the teacher
+            <MonitorPlay size={16} /> {teach ? "Start the lesson" : "Watch the teacher"}
           </button>
         )}
       </motion.div>
@@ -284,13 +359,12 @@ export default function PracticeWhiteboardModal({
           )}
 
           {error && (
-            <div className="flex flex-col items-center justify-center py-20 gap-3">
-              <p className="text-sm text-red-500">{error}</p>
-              <button onClick={fetchSolution} className="text-sm text-indigo-600 hover:underline">
-                Try again
-              </button>
+            <div role="alert" className="flex flex-col items-center justify-center py-20 gap-3 px-6 text-center">
+              <p className={`text-sm ${problem?.kind === "other" ? "text-red-500" : "text-gray-700"}`}>{error}</p>
+              {problemActions}
             </div>
           )}
+          {signIn}
 
           {whiteboardData && (
             <div className="p-4">

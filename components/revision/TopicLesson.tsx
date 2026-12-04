@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
@@ -19,6 +18,8 @@ import {
   X,
 } from "lucide-react";
 import InlineMath from "@/components/InlineMath";
+import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
+import { AnimatePresence } from "framer-motion";
 import RevisionContentRenderer from "@/components/RevisionContentRenderer";
 import type { RevisionSubtopic, RevisionTopic } from "@/lib/revision-data";
 import { mainIdeaFor } from "@/lib/revision-ideas";
@@ -89,6 +90,8 @@ export default function TopicLesson({ topic, subtopic, onBack, next, onScored }:
   const [marks, setMarks] = useState<Record<number, Mark>>({});
   const [showNotes, setShowNotes] = useState(false);
   const [printMenu, setPrintMenu] = useState(false);
+  // A question Mr Mathrix is working through on the whiteboard, over this page.
+  const [watching, setWatching] = useState<string | null>(null);
   const [printWith, setPrintWith] = useState<PrintWith>("questions");
   const questionsTop = useRef<HTMLDivElement | null>(null);
 
@@ -450,12 +453,13 @@ export default function TopicLesson({ topic, subtopic, onBack, next, onScored }:
                           >
                             <X size={14} /> Not yet
                           </button>
-                          <Link
-                            href={`/chat?q=${encodeURIComponent(q.question)}&autoSend=true&fromPractice=true`}
+                          <button
+                            type="button"
+                            onClick={() => setWatching(q.question)}
                             className="ml-auto inline-flex items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-500"
                           >
                             <Sparkles size={13} /> Watch Mr Mathrix teach this
-                          </Link>
+                          </button>
                           <a href={reportHref(q)} className="inline-flex items-center gap-1 text-xs text-gray-400 hover:text-gray-600" title="Tell us if this answer looks wrong">
                             <Flag size={12} /> Looks wrong?
                           </a>
@@ -541,6 +545,16 @@ export default function TopicLesson({ topic, subtopic, onBack, next, onScored }:
           Mathrix revision questions, written by AI and checked before you see them. If an answer looks wrong, tell us.
         </footer>
       </article>
+      <AnimatePresence>
+        {watching && (
+          <PracticeWhiteboardModal
+            question={watching.replace(/\$/g, "")}
+            tier={tier}
+            topic={subtopic.name}
+            onClose={() => setWatching(null)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
