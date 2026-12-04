@@ -188,20 +188,30 @@ jest.mock("@/lib/supabase/admin", () => ({
 
 let writerReply = written(TWELVE);
 let checkerReply: string | Error = "";
+// Sol writes the solutions (OpenAI); Claude checks them against the mark scheme.
 const model = jest.fn(async (system: string) => {
   if (/checking a worked-solutions paper/.test(system)) {
     if (checkerReply instanceof Error) throw checkerReply;
-    return { content: checkerReply };
+    return checkerReply;
   }
-  return { content: writerReply };
+  return writerReply;
 });
-jest.mock("@/lib/claude-solver", () => ({ claudeSolve: (system: string) => model(system) }));
+jest.mock("@/lib/claude-checker", () => ({
+  claudeCheck: async ({ system }: { system: string }) => ({
+    text: await model(system),
+    model: "claude-opus-5-5",
+    usage: { inputTokens: 0, outputTokens: 0, cachedInputTokens: 0 },
+  }),
+}));
 jest.mock("@/lib/openai", () => ({
   getOpenAI: () => ({
     chat: {
       completions: {
-        create: async () => {
-          throw new Error("fallback model unavailable in this test");
+        create: async (request: { messages: Array<{ content: string }> }) => {
+          const system = request.messages[0].content;
+          // Sol standing in for Claude's check is not part of these tests.
+          if (/checking a worked-solutions paper/.test(system)) throw new Error("fallback checker unavailable in this test");
+          return { choices: [{ message: { content: await model(system) } }] };
         },
       },
     },

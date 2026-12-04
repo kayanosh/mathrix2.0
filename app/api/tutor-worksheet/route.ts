@@ -1,4 +1,5 @@
 import { getOpenAI } from "@/lib/openai";
+import { LUNA_MODEL, openAIRequest } from "@/lib/ai-models";
 import { NextRequest, NextResponse } from "next/server";
 import {
   tutorWorksheetCacheKey,
@@ -94,16 +95,21 @@ export async function POST(req: NextRequest) {
             .join("\n")}`
         : `Create the ${count}-question worksheet on "${topicName}" now.`;
 
-    const completion = await getOpenAI().chat.completions.create({
-      model: "gpt-4o",
-      response_format: { type: "json_object" },
-      messages: [
-        { role: "system", content: sys },
-        { role: "user", content: request },
-      ],
-      max_tokens: 3500,
-      temperature: force ? 0.9 : 0.7,
-    });
+    // Luna, reasoning a little so the answers are right (lib/ai-models.ts).
+    // A forced new worksheet differs because the reasoning models answer with
+    // their own variety; they take no temperature.
+    const completion = await getOpenAI().chat.completions.create(
+      openAIRequest({
+        model: LUNA_MODEL,
+        json: true,
+        messages: [
+          { role: "system", content: sys },
+          { role: "user", content: request },
+        ],
+        maxTokens: 10000,
+        effort: "low",
+      }),
+    );
 
     const raw = completion.choices[0]?.message?.content || "{}";
     let questions: TutorSolutionQuestion[] = [];

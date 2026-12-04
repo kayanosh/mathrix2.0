@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getOpenAI } from "@/lib/openai";
-import { claudeSolve } from "@/lib/claude-solver";
+import { claudeCheck } from "@/lib/claude-checker";
+import { LUNA_MODEL, SOL_MODEL, askOpenAI, openAIRequest } from "@/lib/ai-models";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { allowRequest, requestClientKey } from "@/lib/rate-limit";
 import { runToolChecks } from "@/lib/verification-tools";
@@ -81,9 +82,9 @@ async function writeQuestions(
   request: RevisionRequest,
   only?: Array<{ level: number; problem: string }>,
 ): Promise<RevisionQuestion[]> {
-  const completion = await getOpenAI().chat.completions.create({
-    model: "gpt-4o",
-    response_format: { type: "json_object" },
+  const completion = await getOpenAI().chat.completions.create(openAIRequest({
+    model: LUNA_MODEL,
+    json: true,
     messages: [
       { role: "system", content: buildSetPrompt(request, only) },
       {
@@ -93,10 +94,12 @@ async function writeQuestions(
           : `Write the six questions on ${request.subtopic.name} now.`,
       },
     ],
-    max_tokens: 5000,
-    // A later set has to differ from the first, so it is given more freedom.
-    temperature: request.set === 0 ? 0.5 : 0.8,
-  });
+    // Room for Luna's reasoning as well as the six questions. A later set
+    // differs from the first because it is told what to avoid, and the
+    // reasoning models answer with their own variety (no temperature).
+    maxTokens: 12000,
+    effort: "low",
+  }));
   return parseSetQuestions(completion.choices[0]?.message?.content || "");
 }
 
@@ -154,26 +157,17 @@ function knownAnswer(question: string): string | null {
   return null;
 }
 
-/** One question to a model, as JSON, from a different model where there is one. */
+/** One check, as JSON: Claude, or Sol when Claude cannot be asked (lib/ai-models.ts). */
 async function ask(system: string, input: string, maxTokens: number): Promise<string | null> {
   try {
-    const result = await claudeSolve(system, [{ role: "user", content: input }], { thinkingBudget: 4096, maxTokens: maxTokens * 2 });
-    if (result.content.trim()) return result.content;
+    const reply = await claudeCheck({ system, input: [{ type: "text", text: input }], maxTokens: Math.max(maxTokens * 2, 16000) });
+    if (reply.text.trim()) return reply.text;
   } catch {
-    // Fall through to the other model.
+    // Reported by claudeCheck. Sol checks instead.
   }
   try {
-    const completion = await getOpenAI().chat.completions.create({
-      model: "gpt-4o",
-      response_format: { type: "json_object" },
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content: input },
-      ],
-      max_tokens: maxTokens,
-      temperature: 0,
-    });
-    return completion.choices[0]?.message?.content || null;
+    const reply = await askOpenAI({ model: SOL_MODEL, system, messages: [{ role: "user", content: input }], json: true, maxTokens: maxTokens * 3 });
+    return reply.content || null;
   } catch (err) {
     console.error("[RevisionSet] Check failed:", (err as Error).message);
     return null;

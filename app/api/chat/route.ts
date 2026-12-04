@@ -1,4 +1,7 @@
-import { getOpenAI } from "@/lib/openai";
+import type OpenAI from "openai";
+import { LUNA_MODEL, SOL_MODEL, askOpenAI } from "@/lib/ai-models";
+import { questionDifficulty } from "@/lib/question-difficulty";
+import { claudeCheck, CLAUDE_CHECKER_MODEL, type CheckerInput } from "@/lib/claude-checker";
 import { NextRequest } from "next/server";
 
 // Allow longer execution time for multi-stage solving and verification.
@@ -23,7 +26,6 @@ import {
 import { casSolve } from "@/lib/cas-solver";
 import { sympySolve, inferSympyTask } from "@/lib/sympy-solver";
 import { buildGroundTruth } from "@/lib/ground-truth";
-import { claudeSolve, convertToAnthropicMessages, CLAUDE_SOLVER_MODEL } from "@/lib/claude-solver";
 import { logAiUsage } from "@/lib/ai-usage-log";
 import type { CallUsage } from "@/lib/ai-cost";
 import { simplifyLanguage } from "@/lib/plain-language";
@@ -60,9 +62,10 @@ import { mathsAnswersEquivalent } from "@/lib/ks2-maths-accuracy";
 /* ── Model configuration ─────────────────────────────────────────────────── */
 
 /** Critic model — GPT-4o: cross-model verification (solver = Claude, critic = GPT-4o) */
-const CRITIC_MODEL = "gpt-4o";
+
 /** Max tokens for critic responses (much smaller — just JSON verdict) */
-const CRITIC_MAX_TOKENS = 2048;
+/** Room for Sol's check, reasoning included, when Claude cannot be asked. */
+const CRITIC_MAX_TOKENS = 8000;
 
 /**
  * POST /api/chat
@@ -184,35 +187,22 @@ export async function POST(req: NextRequest) {
 
     // ── AI cost telemetry: accumulate every model call this request makes ──
     const aiCalls: CallUsage[] = [];
-    const recordClaude = (r: {
-      usage?: { inputTokens: number; outputTokens: number };
-      model?: string;
-    }) => {
-      if (r.usage) {
-        aiCalls.push({
-          model: r.model || CLAUDE_SOLVER_MODEL,
-          inputTokens: r.usage.inputTokens,
-          outputTokens: r.usage.outputTokens,
-        });
-      }
-    };
-    const recordOpenAI = (
+    /** One request to Luna or Sol (lib/ai-models.ts), its tokens recorded. Returns the reply text. */
+    const ask = async (
       model: string,
-      resp: {
-        usage?: {
-          prompt_tokens?: number;
-          completion_tokens?: number;
-          prompt_tokens_details?: { cached_tokens?: number } | null;
-        } | null;
-      },
-    ) => {
+      system: string,
+      msgs: OpenAI.Chat.ChatCompletionMessageParam[],
+      maxTokens: number,
+    ): Promise<string> => {
+      const reply = await askOpenAI({ model, system, messages: msgs, json: true, maxTokens });
       aiCalls.push({
-        model,
-        inputTokens: resp.usage?.prompt_tokens ?? 0,
-        outputTokens: resp.usage?.completion_tokens ?? 0,
-        // OpenAI caches the start of a prompt it has just seen, at half price.
-        cachedInputTokens: resp.usage?.prompt_tokens_details?.cached_tokens ?? 0,
+        model: reply.model,
+        inputTokens: reply.usage.inputTokens,
+        outputTokens: reply.usage.outputTokens,
+        cachedInputTokens: reply.usage.cachedInputTokens,
       });
+      if (reply.truncated) console.warn(`[AI] ${model} ran out of room (${maxTokens} tokens)`);
+      return reply.content;
     };
 
     // ── Auth & Usage Enforcement ─────────────────────────────────
@@ -453,25 +443,8 @@ export async function POST(req: NextRequest) {
       // working they were given — not the bare opening and closing lines, which
       // is all it used to get.
       const followUpMessages = buildFollowUpMessages(turn);
-      const anthropicFollowUp = convertToAnthropicMessages(followUpMessages);
-      let followUpRaw = "";
-      try {
-        const r = await claudeSolve(followUpSystemPrompt, anthropicFollowUp);
-        followUpRaw = r.content;
-        recordClaude(r);
-      } catch {
-        const fb = await getOpenAI().chat.completions.create({
-          model: "gpt-4o",
-          max_tokens: 1024,
-          response_format: { type: "json_object" },
-          messages: [
-            { role: "system" as const, content: followUpSystemPrompt },
-            ...followUpMessages,
-          ],
-        });
-        followUpRaw = fb.choices[0]?.message?.content || "";
-        recordOpenAI("gpt-4o", fb);
-      }
+      // Luna: a short answer about working already on the board.
+      const followUpRaw = await ask(LUNA_MODEL, followUpSystemPrompt, followUpMessages as OpenAI.Chat.ChatCompletionMessageParam[], 4000);
       // The checks in validateResponse are written for a full solution: one of
       // them fails any answer that is all words and mentions an equation, which
       // is what a good answer to "why did you subtract 5?" looks like. A reply
@@ -520,29 +493,8 @@ export async function POST(req: NextRequest) {
         visuals,
       ) + injectionGuard;
 
-      const teacherMessages = convertToAnthropicMessages([
-        { role: "user" as const, content: questionText },
-      ]);
-
-      // First attempt
-      let teacherRaw = "";
-      try {
-        const r = await claudeSolve(teacherSystemPrompt, teacherMessages);
-        teacherRaw = r.content;
-        recordClaude(r);
-      } catch {
-        const fb = await getOpenAI().chat.completions.create({
-          model: "gpt-4o",
-          max_tokens: 8192,
-          response_format: { type: "json_object" },
-          messages: [
-            { role: "system" as const, content: teacherSystemPrompt },
-            { role: "user" as const, content: questionText },
-          ],
-        });
-        teacherRaw = fb.choices[0]?.message?.content || "";
-        recordOpenAI("gpt-4o", fb);
-      }
+      // Luna writes it; a retry for missing drawings goes to Sol.
+      const teacherRaw = await ask(LUNA_MODEL, teacherSystemPrompt, [{ role: "user", content: questionText }], 16000);
 
       let teacherResult = validateResponse(teacherRaw, requiredBlocks);
 
@@ -551,15 +503,13 @@ export async function POST(req: NextRequest) {
         const missingVisuals = (teacherResult.errors || []).filter(e => e.includes("Missing required visual block"));
         if (missingVisuals.length > 0) {
           console.log(`[TeacherMode] Retrying — missing visuals: ${missingVisuals.join("; ")}`);
-          const retryMessages = convertToAnthropicMessages([
-            { role: "user" as const, content: questionText },
-            { role: "assistant" as const, content: teacherRaw },
-            { role: "user" as const, content: `Your response was rejected because: ${missingVisuals.join(". ")}. You MUST include ${requiredBlocks.map(b => `a "${b}" block`).join(" and ")}. Please regenerate the full response with the required visual diagram(s).` },
-          ]);
           try {
-            const r2 = await claudeSolve(teacherSystemPrompt, retryMessages);
-            recordClaude(r2);
-            const retryResult = validateResponse(r2.content, requiredBlocks);
+            const retried = await ask(SOL_MODEL, teacherSystemPrompt, [
+              { role: "user", content: questionText },
+              { role: "assistant", content: teacherRaw },
+              { role: "user", content: `Your response was rejected because: ${missingVisuals.join(". ")}. You MUST include ${requiredBlocks.map(b => `a "${b}" block`).join(" and ")}. Please regenerate the full response with the required visual diagram(s).` },
+            ], 16000);
+            const retryResult = validateResponse(retried, requiredBlocks);
             if (retryResult.ok || retryResult.data) {
               teacherResult = retryResult;
             }
@@ -756,39 +706,19 @@ export async function POST(req: NextRequest) {
     }
 
     // ══════════════════════════════════════════════════════════════════
-    //  PASS 1 — SOLVER: Claude Sonnet with extended thinking
+    //  PASS 1 — SOLVER: Luna, or Sol for a hard question
     // ══════════════════════════════════════════════════════════════════
 
-    console.log(`[Pass 1] Solver: calling Claude Sonnet (extended thinking)...`);
-
-    // Convert OpenAI-format messages to Anthropic format
-    const anthropicMessages = convertToAnthropicMessages(formattedMessages);
-
-    let rawContent = "";
-    // Which model actually wrote the solution on the board. The critic is
-    // GPT-4o, so a GPT-4o fallback here means the answer is NOT cross-checked
-    // by a second model, whatever the pipeline was designed to do.
-    let solverModel: string = CLAUDE_SOLVER_MODEL;
-    try {
-      const solverResult = await claudeSolve(systemPrompt, anthropicMessages);
-      rawContent = solverResult.content;
-      recordClaude(solverResult);
-    } catch (claudeErr) {
-      // Fallback to GPT-4o if Claude is unavailable
-      solverModel = "gpt-4o";
-      console.warn(`[Pass 1] Claude failed, falling back to GPT-4o: ${(claudeErr as Error).message}`);
-      const fallbackResponse = await getOpenAI().chat.completions.create({
-        model: "gpt-4o",
-        max_tokens: 8192,
-        response_format: { type: "json_object" },
-        messages: [
-          { role: "system" as const, content: systemPrompt },
-          ...formattedMessages,
-        ],
-      });
-      rawContent = fallbackResponse.choices[0]?.message?.content || "";
-      recordOpenAI("gpt-4o", fallbackResponse);
-    }
+    // Sol for a question known to be hard; Luna for the rest. Luna's answer
+    // still goes to Sol if it fails (the retry and the correction below), so
+    // Sol is paid for only where it is needed. See lib/question-difficulty.ts.
+    const difficulty = questionDifficulty({ question: questionText, category, level, hasImage });
+    // Which model wrote the solution on the board.
+    let solverModel: string = difficulty.hard ? SOL_MODEL : LUNA_MODEL;
+    console.log(
+      `[Pass 1] Solver: ${solverModel}${difficulty.hard ? ` (hard: ${difficulty.reasons.join(", ")})` : ""}`,
+    );
+    let rawContent = await ask(solverModel, systemPrompt, formattedMessages, 16000);
 
     // ── Hint mode: a hint is not a solution, and is not checked as one ──
     //
@@ -819,44 +749,35 @@ export async function POST(req: NextRequest) {
     // ── Validate solver output (Zod + required visuals) ───────────────
     let result = validateResponse(rawContent, requiredBlockTypes);
 
-    // Retry once on schema validation failure (Claude retry)
+    // An answer whose only fault is a missing or untagged arrow is kept, without
+    // that arrow: the maths is fine and the board draws it. It used to be sent
+    // back to be written again, which now means Sol and about 15 seconds, for
+    // a decoration. (The same answer was already kept after a failed retry.)
+    if (
+      !result.ok &&
+      result.data &&
+      !(result.errors ?? []).some((e) => /Missing required visual|only text blocks/.test(e))
+    ) {
+      console.log(`[Pass 1] Keeping the answer without its broken arrows: ${(result.errors ?? []).join("; ").slice(0, 200)}`);
+      result = { ok: true, data: withoutBrokenArrows(result.data), errors: result.errors };
+    }
+
+    // Retry once on schema validation failure
     if (!result.ok && result.errors) {
       console.log(`[Pass 1] Validation failed, retrying: ${result.errors.join("; ")}`);
 
       const fixRequest = `Your JSON had validation errors:\n${result.errors.join("\n")}\n\nFix these and output corrected JSON matching the WhiteboardResponse schema. Output ONLY valid JSON.`;
-      const retryAnthropicMessages = convertToAnthropicMessages([
-        ...formattedMessages,
-        { role: "assistant" as const, content: rawContent },
-        { role: "user" as const, content: fixRequest },
-      ]);
-
+      // Sol writes it again: an answer that failed once is a sign the
+      // question is harder than it looked.
       let retried = "";
       try {
-        const retryResult = await claudeSolve(systemPrompt, retryAnthropicMessages);
-        retried = retryResult.content;
-        solverModel = CLAUDE_SOLVER_MODEL;
-        recordClaude(retryResult);
+        retried = await ask(SOL_MODEL, systemPrompt, [
+          ...formattedMessages,
+          { role: "assistant", content: rawContent },
+          { role: "user", content: fixRequest },
+        ], 16000);
       } catch {
-        // Claude is unavailable. The retry used to stop here, so with Claude
-        // down every answer that failed a check first time got no second go
-        // and reached the pupil as a block of text.
-        try {
-          const retryResponse = await getOpenAI().chat.completions.create({
-            model: "gpt-4o",
-            max_tokens: 8192,
-            response_format: { type: "json_object" },
-            messages: [
-              { role: "system" as const, content: systemPrompt },
-              ...formattedMessages,
-              { role: "assistant" as const, content: rawContent },
-              { role: "user" as const, content: fixRequest },
-            ],
-          });
-          retried = retryResponse.choices[0]?.message?.content || "";
-          recordOpenAI("gpt-4o", retryResponse);
-        } catch {
-          // Keep the first attempt.
-        }
+        // Keep the first attempt.
       }
 
       // Keep the retry only if it is no worse than the first attempt.
@@ -865,6 +786,7 @@ export async function POST(req: NextRequest) {
         if (retriedResult.ok || !result.data) {
           rawContent = retried;
           result = retriedResult;
+          solverModel = SOL_MODEL;
         }
       }
     }
@@ -879,15 +801,16 @@ export async function POST(req: NextRequest) {
         console.log(
           `[Pass 1] ${continuityIssues.length} continuity gap(s) — retrying for missing steps`,
         );
-        const continuityMessages = convertToAnthropicMessages([
-          ...formattedMessages,
-          { role: "assistant" as const, content: rawContent },
-          { role: "user" as const, content: buildContinuityRetryMessage(continuityIssues) },
-        ]);
-
+        // The same model fills the gaps: a skipped step is a gap in the
+        // writing, not a sign that the question is harder than it looked.
+        // (This used to go to Claude only, so with no Claude key it never ran.)
         try {
-          const retry = await claudeSolve(systemPrompt, continuityMessages);
-          const retryResult = validateResponse(retry.content, requiredBlockTypes);
+          const retry = await ask(solverModel, systemPrompt, [
+            ...formattedMessages,
+            { role: "assistant", content: rawContent },
+            { role: "user", content: buildContinuityRetryMessage(continuityIssues) },
+          ], 16000);
+          const retryResult = validateResponse(retry, requiredBlockTypes);
           if (retryResult.ok && retryResult.data) {
             const retryIssues = validateNoMissingSteps(retryResult.data);
             if (retryIssues.length < continuityIssues.length) {
@@ -895,8 +818,7 @@ export async function POST(req: NextRequest) {
                 `[Pass 1] Continuity retry improved: ${continuityIssues.length} → ${retryIssues.length} gap(s)`,
               );
               result = retryResult;
-              rawContent = retry.content;
-              solverModel = CLAUDE_SOLVER_MODEL;
+              rawContent = retry;
             }
           }
         } catch {
@@ -1047,10 +969,11 @@ export async function POST(req: NextRequest) {
       // The answer is only "SymPy verified" if SymPy's answer was the one it
       // was compared with AND they agreed — set below, with the CAS checks.
       sympyVerified: false,
-      // True only when the solver really was a different model from the
-      // critic. It used to be hard-coded true while a bad model ID sent every
-      // solve to the GPT-4o fallback, i.e. GPT-4o marking its own work.
-      crossModelVerified: solverModel !== CRITIC_MODEL,
+      // True only when the checker really was a different model from the one
+      // that wrote the answer (set once the check has run). It used to be
+      // hard-coded true while a bad model ID sent every solve to the GPT-4o
+      // fallback, i.e. GPT-4o marking its own work.
+      crossModelVerified: false,
     };
 
     // Attach ground-truth metadata to solution
@@ -1094,7 +1017,7 @@ export async function POST(req: NextRequest) {
     //  PASS 2 — CRITIC: Independent verification
     // ══════════════════════════════════════════════════════════════════
 
-    console.log(`[Pass 2] Critic: calling ${CRITIC_MODEL} (cross-model)...`);
+    console.log(`[Pass 2] Critic: asking ${CLAUDE_CHECKER_MODEL} (Sol if Claude cannot be asked)...`);
 
     const criticSystemPrompt = buildCriticSystemPrompt();
 
@@ -1113,6 +1036,10 @@ export async function POST(req: NextRequest) {
      * reviewed", never as approval. (A failure here used to throw out of the
      * whole request, after the solution had already been sent to the pupil.)
      */
+    // Who checked: Claude, or Sol when Claude could not be asked (no key, an
+    // outage, a refusal). Recorded so "checked by a second model" is only
+    // claimed when the checker is not the model that wrote the answer.
+    let criticModel: string = CLAUDE_CHECKER_MODEL;
     const runCritic = async (draftJSON: string): Promise<CriticResult | null> => {
       const text = buildCriticUserMessage(
         questionText,
@@ -1121,14 +1048,27 @@ export async function POST(req: NextRequest) {
         groundTruth.verified ? groundTruth : null,
       );
       try {
-        const response = await getOpenAI().chat.completions.create({
-          model: CRITIC_MODEL,
-          max_tokens: CRITIC_MAX_TOKENS,
-          response_format: { type: "json_object" },
-          messages: [
-            { role: "system" as const, content: criticSystemPrompt },
+        const input: CheckerInput[] = [
+          ...questionImages.map((dataUrl) => ({ type: "image" as const, dataUrl })),
+          { type: "text", text },
+        ];
+        const reply = await claudeCheck({ system: criticSystemPrompt, input });
+        criticModel = reply.model;
+        aiCalls.push({ model: reply.model, ...reply.usage });
+        const parsed = parseCriticResponse(reply.text);
+        if (parsed) return parsed;
+        console.warn("[Pass 2] Claude's check could not be read; asking Sol");
+      } catch {
+        // Reported by claudeCheck. Sol checks instead.
+      }
+      try {
+        criticModel = SOL_MODEL;
+        const content = await ask(
+          SOL_MODEL,
+          criticSystemPrompt,
+          [
             {
-              role: "user" as const,
+              role: "user",
               content:
                 questionImages.length > 0
                   ? [
@@ -1141,9 +1081,9 @@ export async function POST(req: NextRequest) {
                   : text,
             },
           ],
-        });
-        recordOpenAI(CRITIC_MODEL, response);
-        return parseCriticResponse(response.choices[0]?.message?.content || "");
+          CRITIC_MAX_TOKENS,
+        );
+        return parseCriticResponse(content);
       } catch (criticErr) {
         console.warn(`[Pass 2] Critic call failed: ${(criticErr as Error).message}`);
         return null;
@@ -1151,6 +1091,7 @@ export async function POST(req: NextRequest) {
     };
 
     const criticResult = await runCritic(rawContent);
+    verification.crossModelVerified = criticResult !== null && criticModel !== solverModel;
 
     // Photo questions: re-run the CAS checks against the critic's own reading
     // of the image. Two models have then read the photo independently, and the
@@ -1201,34 +1142,18 @@ export async function POST(req: NextRequest) {
 
         const correctionMsg = buildCorrectionMessage(criticResult);
 
-        const correctionAnthropicMessages = convertToAnthropicMessages([
-          ...formattedMessages,
-          { role: "assistant" as const, content: rawContent },
-          { role: "user" as const, content: correctionMsg },
-        ]);
-
+        // Sol puts it right, whichever model wrote it: the checker has shown
+        // this question is harder than it looked.
+        const correctionModel = SOL_MODEL;
         let correctedContent = "";
-        let correctionModel: string = CLAUDE_SOLVER_MODEL;
         try {
-          const correctionResult = await claudeSolve(systemPrompt, correctionAnthropicMessages);
-          correctedContent = correctionResult.content;
-          recordClaude(correctionResult);
-        } catch {
-          // Fall back to GPT-4o for correction
-          correctionModel = "gpt-4o";
-          const fallback = await getOpenAI().chat.completions.create({
-            model: "gpt-4o",
-            max_tokens: 8192,
-            response_format: { type: "json_object" },
-            messages: [
-              { role: "system" as const, content: systemPrompt },
-              ...formattedMessages,
-              { role: "assistant" as const, content: rawContent },
-              { role: "user" as const, content: correctionMsg },
-            ],
-          });
-          correctedContent = fallback.choices[0]?.message?.content || "";
-          recordOpenAI("gpt-4o", fallback);
+          correctedContent = await ask(correctionModel, systemPrompt, [
+            ...formattedMessages,
+            { role: "assistant", content: rawContent },
+            { role: "user", content: correctionMsg },
+          ], 16000);
+        } catch (err) {
+          console.warn(`[Pass 2] Correction failed: ${(err as Error).message}`);
         }
         const correctedResult = validateResponse(
           correctedContent,
@@ -1260,7 +1185,7 @@ export async function POST(req: NextRequest) {
                 : "The rewritten solution could not be re-reviewed",
             );
           }
-          verification.crossModelVerified = solverModel !== CRITIC_MODEL;
+          verification.crossModelVerified = criticModel !== solverModel;
 
           // Re-run the CAS checks against the corrected answer. This used to
           // re-stamp casVerified because the CAS had solved the QUESTION,

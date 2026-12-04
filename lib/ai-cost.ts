@@ -26,6 +26,12 @@ export const MODEL_PRICING: Record<string, ModelPrice> = {
   // Anthropic
   "claude-sonnet-4-6": { inputPerM: 3, outputPerM: 15, cachedInputPerM: 0.3 },
   "claude-sonnet-4": { inputPerM: 3, outputPerM: 15, cachedInputPerM: 0.3 },
+  "claude-opus-5-5": { inputPerM: 4, outputPerM: 20, cachedInputPerM: 0.2 },
+  "claude-sonnet-5-5": { inputPerM: 2, outputPerM: 10, cachedInputPerM: 0.1 },
+  "claude-haiku-5-5": { inputPerM: 0.1, outputPerM: 0.5 },
+  // OpenAI Luna and Sol (lib/ai-models.ts). Output includes their hidden reasoning.
+  "gpt-6-luna": { inputPerM: 0.1, outputPerM: 0.5, cachedInputPerM: 0.01 },
+  "gpt-6.2-sol": { inputPerM: 1, outputPerM: 5, cachedInputPerM: 0.05 },
   // OpenAI: cached input is half price.
   "gpt-4o": { inputPerM: 2.5, outputPerM: 10, cachedInputPerM: 1.25 },
   "gpt-4o-mini": { inputPerM: 0.15, outputPerM: 0.6, cachedInputPerM: 0.075 },

@@ -235,7 +235,7 @@ let checkerReply: string | Error = JSON.stringify({
 const writer = jest.fn(async () => ({ choices: [{ message: { content: writerReply } }] }));
 const checker = jest.fn(async () => {
   if (checkerReply instanceof Error) throw checkerReply;
-  return { content: checkerReply };
+  return { text: checkerReply, model: "claude-opus-5-5", usage: { inputTokens: 0, outputTokens: 0, cachedInputTokens: 0 } };
 });
 
 jest.mock("@/lib/openai", () => ({
@@ -254,7 +254,7 @@ jest.mock("@/lib/openai", () => ({
     },
   }),
 }));
-jest.mock("@/lib/claude-solver", () => ({ claudeSolve: () => checker() }));
+jest.mock("@/lib/claude-checker", () => ({ claudeCheck: () => checker() }));
 
 let caller = 0;
 async function ask(body: Record<string, unknown>) {

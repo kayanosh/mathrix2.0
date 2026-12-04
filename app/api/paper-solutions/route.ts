@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getOpenAI } from "@/lib/openai";
-import { claudeSolve } from "@/lib/claude-solver";
+import { claudeCheck } from "@/lib/claude-checker";
+import { SOL_MODEL, askOpenAI } from "@/lib/ai-models";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { allowRequest, requestClientKey } from "@/lib/rate-limit";
 import type { PastPaper } from "@/lib/past-papers";
@@ -85,34 +85,28 @@ interface Pdf {
   data: string;
 }
 
-/** Ask a model that can read PDFs. Claude first, GPT-4o if it is unavailable. */
-async function askWithPdfs(system: string, pdfs: Pdf[], text: string, maxTokens: number): Promise<string> {
-  try {
-    const result = await claudeSolve(
-      system,
-      [
-        {
-          role: "user",
-          content: [
-            ...pdfs.map((pdf) => ({
-              type: "document" as const,
-              source: { type: "base64" as const, media_type: "application/pdf" as const, data: pdf.data },
-            })),
-            { type: "text" as const, text },
-          ],
-        },
-      ],
-      { thinkingBudget: 3000, maxTokens },
-    );
-    if (result.content.trim()) return result.content;
-  } catch {
-    // Reported by claudeSolve; fall through to the other model.
+/**
+ * Ask a model that reads PDFs. Writing the worked solutions to a whole paper is
+ * hard work, so Sol does it; checking them against the mark scheme is Claude's
+ * job, with Sol standing in when Claude cannot be asked (lib/ai-models.ts).
+ */
+async function askWithPdfs(role: "write" | "check", system: string, pdfs: Pdf[], text: string, maxTokens: number): Promise<string> {
+  if (role === "check") {
+    try {
+      const reply = await claudeCheck({
+        system,
+        input: [...pdfs.map((pdf) => ({ type: "pdf" as const, data: pdf.data })), { type: "text", text }],
+        maxTokens: Math.max(maxTokens, 16000),
+      });
+      if (reply.text.trim()) return reply.text;
+    } catch {
+      // Reported by claudeCheck. Sol checks instead.
+    }
   }
-  const completion = await getOpenAI().chat.completions.create({
-    model: "gpt-4o",
-    response_format: { type: "json_object" },
+  const reply = await askOpenAI({
+    model: SOL_MODEL,
+    system,
     messages: [
-      { role: "system", content: system },
       {
         role: "user",
         content: [
@@ -124,10 +118,11 @@ async function askWithPdfs(system: string, pdfs: Pdf[], text: string, maxTokens:
         ],
       },
     ],
-    max_tokens: Math.min(maxTokens, 16_000),
-    temperature: 0.2,
+    json: true,
+    // Room for the reasoning as well as the written solutions.
+    maxTokens: Math.min(maxTokens * 2, 64_000),
   });
-  return completion.choices[0]?.message?.content || "";
+  return reply.content;
 }
 
 async function write(paper: PastPaper): Promise<SolutionItem[]> {
@@ -135,7 +130,7 @@ async function write(paper: PastPaper): Promise<SolutionItem[]> {
     fetchPdf(paper, paper.questionPaper),
     fetchPdf(paper, paper.markScheme as string),
   ]);
-  const raw = await askWithPdfs(
+  const raw = await askWithPdfs("write", 
     buildSolutionsPrompt(paper),
     [
       { name: "question-paper.pdf", data: questionPaper },
@@ -150,7 +145,7 @@ async function write(paper: PastPaper): Promise<SolutionItem[]> {
 async function check(paper: PastPaper, items: SolutionItem[]): Promise<Set<string> | null> {
   try {
     const markScheme = await fetchPdf(paper, paper.markScheme as string);
-    const raw = await askWithPdfs(
+    const raw = await askWithPdfs("check", 
       buildSolutionsCheckPrompt(paper),
       [{ name: "mark-scheme.pdf", data: markScheme }],
       `These are the final answers from our worked solutions:\n${solutionsCheckInput(items)}`,

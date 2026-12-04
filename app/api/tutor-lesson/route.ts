@@ -1,4 +1,5 @@
 import { getOpenAI } from "@/lib/openai";
+import { LUNA_MODEL, openAIRequest } from "@/lib/ai-models";
 import { NextRequest, NextResponse } from "next/server";
 import {
   tutorLessonCacheKey,
@@ -64,9 +65,10 @@ export async function POST(req: NextRequest) {
       scienceTrack,
     });
 
-    const completion = await getOpenAI().chat.completions.create({
-      model: "gpt-4o",
-      response_format: { type: "json_object" },
+    // Luna, reasoning a little (lib/ai-models.ts); no temperature on these models.
+    const completion = await getOpenAI().chat.completions.create(openAIRequest({
+      model: LUNA_MODEL,
+      json: true,
       messages: [
         { role: "system", content: sys },
         {
@@ -76,9 +78,9 @@ export async function POST(req: NextRequest) {
             : `Create the lesson on "${topicName}" now.`,
         },
       ],
-      max_tokens: 2200,
-      temperature: force ? 0.8 : 0.5,
-    });
+      maxTokens: 8000,
+      effort: "low",
+    }));
 
     const raw = completion.choices[0]?.message?.content || "{}";
     let lesson: TutorLesson | null = null;

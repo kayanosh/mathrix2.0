@@ -1,6 +1,7 @@
 import { createHash } from "crypto";
 import * as Sentry from "@sentry/nextjs";
 import { getOpenAI } from "@/lib/openai";
+import { LUNA_MODEL } from "@/lib/ai-models";
 import { KS2_PROMPT_VERSION } from "@/lib/ks2-lesson-version";
 import { BLOCKING_LESSON_ISSUES } from "@/lib/ks2-lesson-issues";
 import { getCallerProfile } from "@/lib/centre";
@@ -84,7 +85,7 @@ function plainLesson<T extends Record<string, unknown>>(
 }
 
 const LESSON_MODEL = process.env.OPENAI_KS2_LESSON_MODEL || "gpt-5.6-terra";
-const FAST_MODEL = process.env.OPENAI_KS2_FAST_MODEL || "gpt-5.6-luna";
+const FAST_MODEL = process.env.OPENAI_KS2_FAST_MODEL || LUNA_MODEL;
 const LESSON_FALLBACK_MODEL =
   process.env.OPENAI_KS2_LESSON_FALLBACK_MODEL || "gpt-5.5";
 const FAST_FALLBACK_MODEL =

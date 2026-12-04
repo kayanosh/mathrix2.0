@@ -12,10 +12,11 @@
  * is told to look at that question before setting it.
  */
 import { getOpenAI } from "@/lib/openai";
+import { LUNA_MODEL } from "../ai-models";
 import { withOpenAIModelFallback } from "@/lib/openai-retry";
 import { cleanQuestions, isCorrect, type HomeworkQuestion } from "./marking";
 
-const MODEL = process.env.OPENAI_KS2_QUIZ_MODEL || "gpt-5.6-luna";
+const MODEL = process.env.OPENAI_KS2_QUIZ_MODEL || LUNA_MODEL;
 const FALLBACK_MODEL = process.env.OPENAI_KS2_QUIZ_FALLBACK_MODEL || "gpt-5.4-mini";
 
 export interface DraftQuestion extends HomeworkQuestion {

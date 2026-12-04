@@ -6,9 +6,8 @@
  * pupil (and the developer) nothing about which of validateResponse,
  * validateLessonContract or validateGcseLessonQuality actually failed.
  *
- * Falls back to gpt-4o exactly as app/api/chat/route.ts does when
- * ANTHROPIC_API_KEY is absent, so the generator may differ from production —
- * the VALIDATOR behaviour it reports does not.
+ * Writes with Luna, as lib/topic-lesson.ts does for a routine topic (a hard
+ * topic, or the retry, uses Sol there).
  *
  * Usage: npx tsx scripts/diagnose-lesson-generation.ts "<topic>" [GCSE|A-Level]
  */
@@ -18,7 +17,7 @@ import { validateResponse } from "@/lib/validate";
 import { validateLessonContract } from "@/lib/lesson-contract";
 import { validateGcseLessonQuality, normalizeLessonForDisplay } from "@/lib/gcse-lesson-quality";
 
-import { claudeSolve, convertToAnthropicMessages } from "@/lib/claude-solver";
+import { LUNA_MODEL, askOpenAI } from "@/lib/ai-models";
 import type { WhiteboardResponse } from "@/types/whiteboard";
 
 const topic = process.argv[2] || "circle theorm";
@@ -31,27 +30,9 @@ console.log(`prompt requires blocks: [${visuals.blocks.join(", ") || "none"}]`);
 
 const sys = buildLessonPrompt(topic, level, undefined, visuals);
 const userMsg = `Teach me a full lesson on: "${topic}". Follow the lesson contract exactly.`;
-// Mirrors runLesson() in app/api/chat/route.ts, including its OpenAI fallback.
-let raw = "";
-try {
-  const r = await claudeSolve(sys, convertToAnthropicMessages([{ role: "user", content: userMsg }]), {
-    thinkingBudget: 2048,
-    maxTokens: 10000,
-  });
-  raw = r.content;
-  console.log("(generator: claude)");
-} catch {
-  const OpenAI = (await import("openai")).default;
-  const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-  const fb = await client.chat.completions.create({
-    model: "gpt-4o",
-    max_tokens: 8192,
-    response_format: { type: "json_object" },
-    messages: [{ role: "system", content: sys }, { role: "user", content: userMsg }],
-  });
-  raw = fb.choices[0]?.message?.content || "";
-  console.log("(generator: gpt-4o fallback — no ANTHROPIC_API_KEY locally)");
-}
+// Mirrors runLesson() in lib/topic-lesson.ts.
+const raw = (await askOpenAI({ model: LUNA_MODEL, system: sys, messages: [{ role: "user", content: userMsg }], json: true, maxTokens: 16000 })).content;
+console.log(`(generator: ${LUNA_MODEL})`);
 const r = { content: raw };
 
 const res = validateResponse(r.content, visuals.blocks, { requireAlgebraArrows: false });

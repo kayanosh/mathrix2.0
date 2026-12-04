@@ -5,8 +5,8 @@
  *
  * Used by the chat ("Teach me"). Moved here unchanged from app/api/chat/route.ts.
  */
-import { getOpenAI } from "@/lib/openai";
-import { claudeSolve, convertToAnthropicMessages } from "@/lib/claude-solver";
+import { LUNA_MODEL, SOL_MODEL, askOpenAI } from "@/lib/ai-models";
+import { questionDifficulty } from "@/lib/question-difficulty";
 import { getTeacherRequiredVisuals, buildLessonPrompt } from "@/lib/prompts/teacher";
 import { validateLessonContract, buildLessonRetryMessage } from "@/lib/lesson-contract";
 import { normalizeLessonForDisplay, validateGcseLessonQuality } from "@/lib/gcse-lesson-quality";
@@ -92,25 +92,15 @@ export async function buildTopicLesson(options: {
   const lessonSystemPrompt = buildLessonPrompt(lessonTopic, level, tier, visuals) + guard;
   const lessonUserMsg = `Teach me a full lesson on: "${lessonTopic}". Follow the lesson contract exactly.`;
 
-  async function runLesson(sys: string, convo: { role: "user" | "assistant"; content: string }[]) {
-    const anthropic = convertToAnthropicMessages(convo);
-    try {
-      // Full lessons need careful reasoning, but not the solver's 4k-token
-      // derivation budget. A smaller budget materially reduces first-load time.
-      const r = await claudeSolve(sys, anthropic, { thinkingBudget: 2048, maxTokens: 10000 });
-      return r.content;
-    } catch {
-      const fb = await getOpenAI().chat.completions.create({
-        model: "gpt-4o",
-        max_tokens: 8192,
-        response_format: { type: "json_object" },
-        messages: [{ role: "system" as const, content: sys }, ...convo],
-      });
-      return fb.choices[0]?.message?.content || "";
-    }
+  // Luna writes the lesson, Sol for a hard topic (lib/question-difficulty.ts).
+  // A lesson that fails its checks is rewritten by Sol.
+  const firstModel = questionDifficulty({ question: lessonTopic, level }).hard ? SOL_MODEL : LUNA_MODEL;
+  async function runLesson(sys: string, convo: { role: "user" | "assistant"; content: string }[], model: string) {
+    const reply = await askOpenAI({ model, system: sys, messages: convo, json: true, maxTokens: 16000 });
+    return reply.content;
   }
 
-  let lessonRaw = await runLesson(lessonSystemPrompt, [{ role: "user", content: lessonUserMsg }]);
+  let lessonRaw = await runLesson(lessonSystemPrompt, [{ role: "user", content: lessonUserMsg }], firstModel);
   let lessonResult = validateResponse(lessonRaw, visuals.blocks, { requireAlgebraArrows: false });
   let lessonData = lessonResult.data ? normalizeLessonForDisplay(lessonResult.data) : null;
   let contract = validateLessonContract(lessonData ?? EMPTY);
@@ -131,7 +121,7 @@ export async function buildTopicLesson(options: {
         { role: "user", content: lessonUserMsg },
         { role: "assistant", content: lessonRaw },
         { role: "user", content: `${contractRetry}${qualityRetry}\n\nReturn the full corrected lesson as JSON only.` },
-      ]);
+      ], SOL_MODEL);
       const retryResult = validateResponse(retryRaw, visuals.blocks, { requireAlgebraArrows: false });
       if (retryResult.data) {
         const retryData = normalizeLessonForDisplay(retryResult.data);

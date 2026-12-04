@@ -68,3 +68,31 @@ describe("anchoring an arrow the model left untagged", () => {
     expect(result.errors?.filter((e) => e.includes("htmlId")) ?? []).toEqual([]);
   });
 });
+
+describe("repairing a shape or a bar model", () => {
+  it("draws a hexagon as a polygon instead of rejecting it", () => {
+    const raw = JSON.stringify({
+      intro: "A hexagon.",
+      blocks: [
+        { type: "labeled_shape", shape: "hexagon", vertices: [{ label: "A" }, { label: "B" }, { label: "C" }, { label: "D" }, { label: "E" }, { label: "F" }] },
+        { type: "equation_steps", steps: [{ stepNumber: 1, operationLabel: "Angle sum", explanation: "Work out the total.", latexBefore: "(6 - 2) \\times 180", latexAfter: "(6 - 2) \\times 180 = 720", arrowDirection: "simplify" }] },
+      ],
+      conclusion: "720",
+    });
+    const result = validateResponse(raw, []);
+    expect(result.data?.blocks[0]).toMatchObject({ type: "labeled_shape", shape: "polygon" });
+  });
+
+  it("reads a bar model's numbers written as text", () => {
+    const raw = JSON.stringify({
+      intro: "Sharing £120.",
+      blocks: [
+        { type: "bar_model", parts: [{ label: "Amy", value: "45" }, { label: "Ben", value: "£75" }] },
+        { type: "equation_steps", steps: [{ stepNumber: 1, operationLabel: "One part", explanation: "Divide by 8.", latexBefore: "120 \\div 8", latexAfter: "120 \\div 8 = 15", arrowDirection: "simplify" }] },
+      ],
+      conclusion: "£45 and £75",
+    });
+    const result = validateResponse(raw, []);
+    expect(result.data?.blocks[0]).toMatchObject({ parts: [{ value: 45 }, { value: 75 }] });
+  });
+});

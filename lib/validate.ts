@@ -721,6 +721,39 @@ function repairAngleArcs(value: unknown): unknown {
   return out;
 }
 
+const SHAPE_NAMES = new Set([
+  "triangle", "circle", "rectangle", "square", "parallelogram", "trapezium",
+  "polygon", "rectilinear", "straight_line", "around_point", "parallel_lines",
+]);
+
+/**
+ * Two slips models make that cost the pupil the whole drawing: naming a shape
+ * the board does not have by name ("hexagon", "pentagon"), which it draws as a
+ * "polygon", and writing a bar model's numbers as text ("45"). Both are put
+ * right here; anything else unknown is left for the schema to reject.
+ */
+function repairShapesAndNumbers(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(repairShapesAndNumbers);
+  if (!value || typeof value !== "object") return value;
+  const record = value as Record<string, unknown>;
+  const out: Record<string, unknown> = {};
+  for (const [key, entry] of Object.entries(record)) out[key] = repairShapesAndNumbers(entry);
+  if (out.type === "labeled_shape" && typeof out.shape === "string" && !SHAPE_NAMES.has(out.shape)) {
+    if (/gon$|^(?:hexagon|pentagon|octagon|heptagon|nonagon|decagon|kite|rhombus|quadrilateral)$/i.test(out.shape)) {
+      out.shape = "polygon";
+    }
+  }
+  if (out.type === "bar_model" && Array.isArray(out.parts)) {
+    out.parts = (out.parts as unknown[]).map((part) => {
+      if (!part || typeof part !== "object") return part;
+      const p = part as Record<string, unknown>;
+      const fix = (v: unknown) => (typeof v === "string" && /^-?\d+(?:\.\d+)?$/.test(v.replace(/[£,\s]/g, "")) ? Number(v.replace(/[£,\s]/g, "")) : v);
+      return { ...p, value: fix(p.value), weight: fix(p.weight) };
+    });
+  }
+  return out;
+}
+
 /**
  * Validate Claude's raw text response into a typed WhiteboardResponse.
  *
@@ -764,7 +797,7 @@ export function validateResponse(
 
   // 2b. Repair the two things models reliably get wrong about the schema, so a
   // cosmetic mismatch cannot cost the pupil the whole lesson.
-  parsed = repairAngleArcs(dropNullFields(parsed));
+  parsed = repairShapesAndNumbers(repairAngleArcs(dropNullFields(parsed)));
 
   // 3. Zod validation
   const result = WhiteboardResponseSchema.safeParse(parsed);

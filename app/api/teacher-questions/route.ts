@@ -10,12 +10,11 @@
  */
 
 import { NextRequest, NextResponse } from "next/server";
-import { claudeSolve, convertToAnthropicMessages } from "@/lib/claude-solver";
+import { LUNA_MODEL, askOpenAI } from "@/lib/ai-models";
 import { buildTeacherQuestionsPrompt } from "@/lib/prompts/teacher";
 import { TeacherQuestionsResponseSchema } from "@/lib/schemas";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { getOpenAI } from "@/lib/openai";
 import { canAsk, dailyCap, planOf } from "@/lib/plans";
 import { allowRequest, requestClientKey } from "@/lib/rate-limit";
 
@@ -81,28 +80,16 @@ export async function POST(req: NextRequest) {
 
     const userMessage = `Generate 20 practice questions for "${topic} — ${subtopic}" at ${level} level. Return valid JSON only.`;
 
-    const anthropicMessages = convertToAnthropicMessages([
-      { role: "user" as const, content: userMessage },
-    ]);
-
-    let rawContent = "";
-    try {
-      const result = await claudeSolve(systemPrompt, anthropicMessages);
-      rawContent = result.content;
-    } catch {
-      // Fallback to GPT-4o
-      console.warn("[TeacherQuestions] Claude failed, falling back to GPT-4o");
-      const fallback = await getOpenAI().chat.completions.create({
-        model: "gpt-4o",
-        max_tokens: 4096,
-        response_format: { type: "json_object" },
-        messages: [
-          { role: "system" as const, content: systemPrompt },
-          { role: "user" as const, content: userMessage },
-        ],
-      });
-      rawContent = fallback.choices[0]?.message?.content || "";
-    }
+    // Luna writes the questions (lib/ai-models.ts).
+    const rawContent = (
+      await askOpenAI({
+        model: LUNA_MODEL,
+        system: systemPrompt,
+        messages: [{ role: "user", content: userMessage }],
+        json: true,
+        maxTokens: 16000,
+      })
+    ).content;
 
     // ── Parse & Validate ────────────────────────────────────────────
     const stripped = rawContent

@@ -1,4 +1,5 @@
 import { getOpenAI } from "@/lib/openai";
+import { LUNA_MODEL, openAIRequest } from "@/lib/ai-models";
 import { canAsk, dailyCap, planOf } from "@/lib/plans";
 import { NextRequest, NextResponse } from "next/server";
 import { allowRequest, requestClientKey } from "@/lib/rate-limit";
@@ -101,15 +102,19 @@ Difficulty: ${resolvedDifficulty}. ${difficultyGuide}
 It must be self-contained — include all necessary numbers and context.
 Return ONLY the question text — no answer, no explanation, no preamble.`;
 
-    const completion = await getOpenAI().chat.completions.create({
-      model: "gpt-4o-mini",
-      messages: [
-        { role: "system", content: systemPrompt },
-        { role: "user", content: `Generate a ${resolvedTier} maths practice question on: ${resolvedTopic}` },
-      ],
-      max_tokens: 120,
-      temperature: 0.9,
-    });
+    // Luna with its reasoning off: one short question, varied by temperature.
+    const completion = await getOpenAI().chat.completions.create(
+      openAIRequest({
+        model: LUNA_MODEL,
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: `Generate a ${resolvedTier} maths practice question on: ${resolvedTopic}` },
+        ],
+        maxTokens: 160,
+        effort: "none",
+        temperature: 0.9,
+      }),
+    );
 
     const question = completion.choices[0]?.message?.content?.trim() || "";
 
