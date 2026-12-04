@@ -29,6 +29,10 @@ export const MODEL_PRICING: Record<string, ModelPrice> = {
   "claude-opus-5-5": { inputPerM: 4, outputPerM: 20, cachedInputPerM: 0.2 },
   "claude-sonnet-5-5": { inputPerM: 2, outputPerM: 10, cachedInputPerM: 0.1 },
   "claude-haiku-5-5": { inputPerM: 0.1, outputPerM: 0.5 },
+  // Google Gemini, the checker (lib/checker.ts). Output includes its thinking.
+  // Half these prices until 31 December 2026.
+  "gemini-3.8-flash": { inputPerM: 1.5, outputPerM: 7.5, cachedInputPerM: 0.15 },
+  "gemini-3.5-flash-lite": { inputPerM: 0.3, outputPerM: 2.5, cachedInputPerM: 0.03 },
   // OpenAI Luna and Sol (lib/ai-models.ts). Output includes their hidden reasoning.
   "gpt-6-luna": { inputPerM: 0.1, outputPerM: 0.5, cachedInputPerM: 0.01 },
   "gpt-6.2-sol": { inputPerM: 1, outputPerM: 5, cachedInputPerM: 0.05 },

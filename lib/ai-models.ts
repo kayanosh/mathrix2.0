@@ -4,10 +4,10 @@
  *   Luna (OpenAI, gpt-6-luna)      everyday writing: answers, lessons, question sheets
  *   Sol  (OpenAI, gpt-6.2-sol)     hard questions (lib/question-difficulty.ts), photos,
  *                                   and putting right an answer the checker rejected
- *   Claude (Anthropic)             checking answers (lib/claude-checker.ts)
+ *   Gemini Flash (Google)          checking answers (lib/checker.ts)
  *
  * Each can be changed without a code change, with OPENAI_LUNA_MODEL,
- * OPENAI_SOL_MODEL and CLAUDE_CHECKER_MODEL.
+ * OPENAI_SOL_MODEL and CHECKER_MODEL.
  *
  * Luna and Sol are reasoning models and are asked differently from GPT-4o:
  * "max_completion_tokens", which also covers their hidden reasoning, in

@@ -196,8 +196,8 @@ const model = jest.fn(async (system: string) => {
   }
   return writerReply;
 });
-jest.mock("@/lib/claude-checker", () => ({
-  claudeCheck: async ({ system }: { system: string }) => ({
+jest.mock("@/lib/checker", () => ({
+  check: async ({ system }: { system: string }) => ({
     text: await model(system),
     model: "claude-opus-5-5",
     usage: { inputTokens: 0, outputTokens: 0, cachedInputTokens: 0 },

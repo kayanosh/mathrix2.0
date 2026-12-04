@@ -1,7 +1,7 @@
 import type OpenAI from "openai";
 import { LUNA_MODEL, SOL_MODEL, askOpenAI } from "@/lib/ai-models";
 import { questionDifficulty } from "@/lib/question-difficulty";
-import { claudeCheck, CLAUDE_CHECKER_MODEL, type CheckerInput } from "@/lib/claude-checker";
+import { check, CHECKER_MODEL, type CheckerInput } from "@/lib/checker";
 import { NextRequest } from "next/server";
 
 // Allow longer execution time for multi-stage solving and verification.
@@ -57,14 +57,9 @@ import { checkInputSafety, INJECTION_GUARD } from "@/lib/input-safety";
 import { checkAnonAllowance, recordAnonUse } from "@/lib/anon-usage";
 import { mathsAnswersEquivalent } from "@/lib/ks2-maths-accuracy";
 
-// Critic still uses GPT-4o for cross-model verification (decorrelated errors)
-
 /* ── Model configuration ─────────────────────────────────────────────────── */
 
-/** Critic model — GPT-4o: cross-model verification (solver = Claude, critic = GPT-4o) */
-
-/** Max tokens for critic responses (much smaller — just JSON verdict) */
-/** Room for Sol's check, reasoning included, when Claude cannot be asked. */
+/** Room for Sol's check, reasoning included, when the checker (lib/checker.ts) cannot be asked. */
 const CRITIC_MAX_TOKENS = 8000;
 
 /**
@@ -1017,7 +1012,7 @@ export async function POST(req: NextRequest) {
     //  PASS 2 — CRITIC: Independent verification
     // ══════════════════════════════════════════════════════════════════
 
-    console.log(`[Pass 2] Critic: asking ${CLAUDE_CHECKER_MODEL} (Sol if Claude cannot be asked)...`);
+    console.log(`[Pass 2] Critic: asking ${CHECKER_MODEL} (Sol if it cannot be asked)...`);
 
     const criticSystemPrompt = buildCriticSystemPrompt();
 
@@ -1036,10 +1031,10 @@ export async function POST(req: NextRequest) {
      * reviewed", never as approval. (A failure here used to throw out of the
      * whole request, after the solution had already been sent to the pupil.)
      */
-    // Who checked: Claude, or Sol when Claude could not be asked (no key, an
+    // Who checked: the checker, or Sol when it could not be asked (no key, an
     // outage, a refusal). Recorded so "checked by a second model" is only
     // claimed when the checker is not the model that wrote the answer.
-    let criticModel: string = CLAUDE_CHECKER_MODEL;
+    let criticModel: string = CHECKER_MODEL;
     const runCritic = async (draftJSON: string): Promise<CriticResult | null> => {
       const text = buildCriticUserMessage(
         questionText,
@@ -1052,14 +1047,14 @@ export async function POST(req: NextRequest) {
           ...questionImages.map((dataUrl) => ({ type: "image" as const, dataUrl })),
           { type: "text", text },
         ];
-        const reply = await claudeCheck({ system: criticSystemPrompt, input });
+        const reply = await check({ system: criticSystemPrompt, input });
         criticModel = reply.model;
         aiCalls.push({ model: reply.model, ...reply.usage });
         const parsed = parseCriticResponse(reply.text);
         if (parsed) return parsed;
-        console.warn("[Pass 2] Claude's check could not be read; asking Sol");
+        console.warn(`[Pass 2] ${reply.model}'s check could not be read; asking Sol`);
       } catch {
-        // Reported by claudeCheck. Sol checks instead.
+        // Reported by the checker. Sol checks instead.
       }
       try {
         criticModel = SOL_MODEL;

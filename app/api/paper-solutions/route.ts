@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { claudeCheck } from "@/lib/claude-checker";
+import { check as askChecker } from "@/lib/checker";
 import { SOL_MODEL, askOpenAI } from "@/lib/ai-models";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { allowRequest, requestClientKey } from "@/lib/rate-limit";
@@ -87,20 +87,20 @@ interface Pdf {
 
 /**
  * Ask a model that reads PDFs. Writing the worked solutions to a whole paper is
- * hard work, so Sol does it; checking them against the mark scheme is Claude's
- * job, with Sol standing in when Claude cannot be asked (lib/ai-models.ts).
+ * hard work, so Sol does it; checking them against the mark scheme is the
+ * checker's job, with Sol standing in when it cannot be asked (lib/ai-models.ts).
  */
 async function askWithPdfs(role: "write" | "check", system: string, pdfs: Pdf[], text: string, maxTokens: number): Promise<string> {
   if (role === "check") {
     try {
-      const reply = await claudeCheck({
+      const reply = await askChecker({
         system,
         input: [...pdfs.map((pdf) => ({ type: "pdf" as const, data: pdf.data })), { type: "text", text }],
         maxTokens: Math.max(maxTokens, 16000),
       });
       if (reply.text.trim()) return reply.text;
     } catch {
-      // Reported by claudeCheck. Sol checks instead.
+      // Reported by the checker. Sol checks instead.
     }
   }
   const reply = await askOpenAI({

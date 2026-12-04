@@ -5,7 +5,7 @@
  * the solver's draft solution. It checks arithmetic, algebra, sign handling,
  * constraint satisfaction, and branch selection.
  *
- * Cross-model verification: solver = Claude Sonnet, critic = GPT-4o.
+ * Cross-model verification: Luna or Sol solves, Gemini Flash checks (lib/checker.ts).
  * Different models have decorrelated error patterns, making this more robust
  * than same-model critique.
  *

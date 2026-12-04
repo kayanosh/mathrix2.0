@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getOpenAI } from "@/lib/openai";
-import { claudeCheck } from "@/lib/claude-checker";
+import { check as askChecker } from "@/lib/checker";
 import { LUNA_MODEL, SOL_MODEL, askOpenAI, openAIRequest } from "@/lib/ai-models";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { allowRequest, requestClientKey } from "@/lib/rate-limit";
@@ -157,13 +157,13 @@ function knownAnswer(question: string): string | null {
   return null;
 }
 
-/** One check, as JSON: Claude, or Sol when Claude cannot be asked (lib/ai-models.ts). */
+/** One check, as JSON: the checker, or Sol when it cannot be asked (lib/ai-models.ts). */
 async function ask(system: string, input: string, maxTokens: number): Promise<string | null> {
   try {
-    const reply = await claudeCheck({ system, input: [{ type: "text", text: input }], maxTokens: Math.max(maxTokens * 2, 16000) });
+    const reply = await askChecker({ system, input: [{ type: "text", text: input }], maxTokens: Math.max(maxTokens * 2, 16000) });
     if (reply.text.trim()) return reply.text;
   } catch {
-    // Reported by claudeCheck. Sol checks instead.
+    // Reported by the checker. Sol checks instead.
   }
   try {
     const reply = await askOpenAI({ model: SOL_MODEL, system, messages: [{ role: "user", content: input }], json: true, maxTokens: maxTokens * 3 });

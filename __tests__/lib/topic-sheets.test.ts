@@ -254,7 +254,7 @@ jest.mock("@/lib/openai", () => ({
     },
   }),
 }));
-jest.mock("@/lib/claude-checker", () => ({ claudeCheck: () => checker() }));
+jest.mock("@/lib/checker", () => ({ check: () => checker() }));
 
 let caller = 0;
 async function ask(body: Record<string, unknown>) {
