@@ -143,6 +143,13 @@ describe("reading what the model wrote", () => {
     expect(questions).toHaveLength(2);
   });
 
+  it("keeps a rounding question that says \"significant figure\"", () => {
+    const questions = parseSheetQuestions(
+      written(2, (i) => (i === 0 ? { question: "Round $48.7$ to $1$ significant figure." } : { question: "In the figure, find $x$." })),
+    );
+    expect(questions.map((q) => q.question)).toEqual(["Round $48.7$ to $1$ significant figure."]);
+  });
+
   it("drops a question with no answer", () => {
     expect(parseSheetQuestions(written(2, (i) => (i === 0 ? { answer: "" } : {})))).toHaveLength(1);
   });

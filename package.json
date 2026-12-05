@@ -13,6 +13,7 @@
     "audit:ks2-maths-runtime": "npx tsx scripts/audit-ks2-maths-runtime.ts",
     "regenerate:ks2-lessons": "npx tsx scripts/regenerate-ks2-lessons.ts",
     "warm:ks2-lessons": "npx tsx scripts/warm-ks2-lessons.ts",
+    "write:topic-exams": "npx tsx scripts/write-topic-exams.ts",
     "audit:ks2-health": "npx tsx scripts/audit-ks2-cache-health.ts",
     "audit:ks2-health:check": "npx tsx scripts/audit-ks2-cache-health.ts --check",
     "accuracy": "npx tsx scripts/accuracy-check.ts",

@@ -152,11 +152,12 @@ RULES FOR THE QUESTIONS
 • Every question must be complete in words and symbols. There are NO diagrams in this exam, so never write "the diagram shows", "in the figure" or "as shown". If a shape, graph or table is needed, describe it fully in words with every value given.
 • Choose numbers so the working is clean and the answer is exact, unless the question tells the student how to round.
 • Plain, short sentences, the way a real exam paper is worded. UK spelling and units.
+• For a sequence, say what kind it is ("a linear sequence", "an arithmetic sequence", "a geometric sequence"), as exam papers do, so there is only one right answer.
 • Each question is worth 1 to 5 marks.
 • Wrap all maths in $...$ (for example $3x + 7 = 25$, $\\frac{3}{4}$, $x^2$). Use double backslashes inside JSON strings.
 
 RULES FOR THE MARK SCHEME
-• "answer" is the final answer only, exactly as it would be written on the answer line, with units.
+• "answer" is the final answer only, exactly as it would be written on the answer line, with units. If the question asks for more than one thing, the answer gives every one, labelled (a), (b) and so on.
 • "method" is the full working, one short step per item, so a student can follow it. Write each step in plain everyday words: "work out" (not calculate or evaluate), "the number in front" (not the coefficient), "the power" (not the exponent). Say what you do, then show it.
 • Give each answer in its simplest usual form. A number that is not large or small is written as an ordinary number, not as something times $10^0$.
 • "markScheme" lists each mark as on a real mark scheme: M1 for a correct method step, A1 for a correct answer that follows from it, B1 for a correct statement or value on its own. The number of items must equal "marks".
