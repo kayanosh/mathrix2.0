@@ -50,3 +50,18 @@ describe("units and letters", () => {
     expect(answerMatches("3m+2", "$3m + 2$")).toBe(true);
   });
 });
+
+describe("mixed numbers and square roots", () => {
+  it("reads a mixed number as a whole and a fraction, not as one number", () => {
+    expect(answerMatches("17/12", "1 5/12")).toBe(true);
+    expect(answerMatches("1 5/12", "$1\\frac{5}{12}$")).toBe(true);
+    expect(answerMatches("2.5", "2 1/2")).toBe(true);
+    // "1 5/12" once read as 15/12, so 15/12 (which is 1.25) passed and 17/12 failed.
+    expect(answerMatches("15/12", "1 5/12")).toBe(false);
+  });
+
+  it("accepts a square root typed as √, sqrt or root", () => {
+    for (const typed of ["2√3", "2sqrt3", "2 sqrt(3)", "2root3"]) expect(answerMatches(typed, "$2\\sqrt{3}$")).toBe(true);
+    expect(answerMatches("3√2", "$2\\sqrt{3}$")).toBe(false);
+  });
+});

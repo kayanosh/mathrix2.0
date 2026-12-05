@@ -11,6 +11,7 @@ import {
   paperSeries,
   paperYears,
   seriesNotLinked,
+  tierName,
   type PaperBoard,
   type PaperTier,
   type PastPaper,
@@ -21,6 +22,9 @@ const BOARD_COLORS: Record<string, string> = {
   AQA: "bg-blue-100 text-blue-700",
   Edexcel: "bg-pink-100 text-pink-700",
   OCR: "bg-amber-100 text-amber-700",
+  Eduqas: "bg-teal-100 text-teal-700",
+  "Edexcel IGCSE": "bg-fuchsia-100 text-fuchsia-700",
+  "Cambridge IGCSE": "bg-sky-100 text-sky-700",
 };
 
 const TIER_COLORS: Record<PaperTier, string> = {
@@ -140,10 +144,10 @@ export default function ExamPapersPage() {
             <FileText size={16} />
             Past Papers
           </div>
-          <h1 className="text-4xl font-extrabold text-gray-900 mb-3">GCSE Maths Past Papers</h1>
+          <h1 className="text-4xl font-extrabold text-gray-900 mb-3">GCSE and IGCSE Maths Past Papers</h1>
           <p className="text-gray-500 max-w-2xl">
-            {PAST_PAPERS.length} question papers from AQA, Edexcel and OCR, each with its mark scheme
-            and a worked-solutions paper. The question paper and mark scheme open as PDFs on the exam
+            {PAST_PAPERS.length} question papers from AQA, Edexcel, OCR and Eduqas, and the Edexcel and
+            Cambridge International GCSEs, each with its mark scheme and a worked-solutions paper. The question paper and mark scheme open as PDFs on the exam
             board&apos;s own website, where you can download or print them.
           </p>
         </div>
@@ -179,14 +183,14 @@ export default function ExamPapersPage() {
               className={chip(tier === "foundation", "bg-emerald-600 text-white")}
               aria-pressed={tier === "foundation"}
             >
-              Foundation
+              {board === "Cambridge IGCSE" ? "Core" : "Foundation"}
             </button>
             <button
               onClick={() => setTier("higher")}
               className={chip(tier === "higher", "bg-purple-600 text-white")}
               aria-pressed={tier === "higher"}
             >
-              Higher
+              {board === "Cambridge IGCSE" ? "Extended" : "Higher"}
             </button>
           </div>
 
@@ -241,10 +245,8 @@ export default function ExamPapersPage() {
                     </div>
                     {tiers.map((t) => (
                       <div key={t} className="mt-3">
-                        <span
-                          className={`text-[11px] px-2 py-0.5 rounded-full font-medium capitalize ${TIER_COLORS[t]}`}
-                        >
-                          {t}
+                        <span className={`text-[11px] px-2 py-0.5 rounded-full font-medium ${TIER_COLORS[t]}`}>
+                          {tierName(s.board, t)}
                         </span>
                         <ul className="divide-y divide-gray-100 mt-1">
                           {s.papers
@@ -316,7 +318,8 @@ export default function ExamPapersPage() {
         )}
 
         <p className="text-xs text-gray-400 mt-10 max-w-3xl">
-          Past papers and mark schemes belong to AQA, Pearson Edexcel and OCR. Mathrix does not copy
+          Past papers and mark schemes belong to AQA, Pearson Edexcel, OCR, Eduqas (WJEC) and Cambridge
+          University Press &amp; Assessment. Mathrix does not copy
           them: every link goes to the exam board&apos;s own published file. Links were last checked on{" "}
           {checked}. The worked solutions are written by Mathrix using AI and checked against the mark
           scheme; they are not published or endorsed by the exam boards.

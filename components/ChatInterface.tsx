@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { historyForRequest, loadConversation, saveConversation } from "@/lib/chat-memory";
 import { motion, AnimatePresence } from "framer-motion";
-import { Loader2, User, Sparkles, RotateCcw, ArrowUp, ImagePlus, X, Camera, Mic, ArrowRight, ArrowLeft, LogOut, CreditCard, GraduationCap, Menu, Sigma } from "lucide-react";
+import { Loader2, User, Sparkles, RotateCcw, ArrowUp, ImagePlus, X, Camera, Mic, ArrowRight, ArrowLeft, LogOut, CreditCard, GraduationCap, Menu, Sigma, Gauge } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { ChatMessage, TutorResponse, ExamLevel, ExamBoard } from "@/types";
@@ -987,6 +987,7 @@ export default function ChatInterface() {
           micListening={micListening}
           onMicToggle={handleMicToggle}
           onShowSkillMap={() => setShowSkillMap(true)}
+          showGradeTest={level === "GCSE"}
         />
       ) : (
         <>
@@ -1172,6 +1173,8 @@ interface InputProps {
   micListening: boolean;
   onMicToggle: () => void;
   onShowSkillMap?: () => void;
+  /** The grade test is for GCSE, so only shown when GCSE is chosen. */
+  showGradeTest?: boolean;
 }
 
 /* Segmented mode toggle: Solve it · Hint · Teach me a topic */
@@ -1216,7 +1219,7 @@ function HeroLanding(props: InputProps) {
     input, setInput, loading, pendingImage, pendingExtraCount, clearPendingImage,
     fileInputRef, cameraInputRef, inputRef, handleKeyDown, sendMessage,
     hintMode, setHintMode, teachMode, setTeachMode, latexMode, setLatexMode, fileBusy,
-    micSupported, micListening, onMicToggle, onShowSkillMap,
+    micSupported, micListening, onMicToggle, onShowSkillMap, showGradeTest,
   } = props;
 
   return (
@@ -1415,6 +1418,24 @@ function HeroLanding(props: InputProps) {
             </button>
           )}
         </motion.div>
+
+        {showGradeTest && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.6, duration: 0.4 }}
+            className="mt-5"
+          >
+            <Link
+              href="/grade-test"
+              className="flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition-colors"
+            >
+              <Gauge size={15} />
+              What grade am I? Take the 25-question test
+              <ArrowRight size={14} />
+            </Link>
+          </motion.div>
+        )}
       </motion.div>
 
       {/* Bottom section */}

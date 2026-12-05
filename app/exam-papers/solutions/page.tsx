@@ -7,6 +7,7 @@ import { ArrowLeft, Download, Loader2, Printer, ShieldCheck } from "lucide-react
 import InlineMath from "@/components/InlineMath";
 import HandwrittenPaper from "@/components/exam/HandwrittenPaper";
 import { findPaper, paperTitle, type PaperSolutions } from "@/lib/paper-solutions";
+import { tierName } from "@/lib/past-papers";
 
 type Stage = "loading" | "writing" | "checking";
 
@@ -147,7 +148,7 @@ function Solutions() {
         <article className="tutor-print-root bg-white">
           <header className="border-b-2 border-gray-900 pb-3 mb-6">
             <p className="text-xs uppercase tracking-wide text-gray-500">
-              {solutions.board} GCSE Maths · {solutions.tier === "higher" ? "Higher" : "Foundation"} · {solutions.note}
+              {solutions.board} {/IGCSE/.test(solutions.board) ? "" : "GCSE "}Maths · {tierName(solutions.board, solutions.tier)} · {solutions.note}
             </p>
             <h1 className="text-2xl font-extrabold text-gray-900 mt-1">
               {solutions.month} {solutions.year} {solutions.paperName} — Worked solutions

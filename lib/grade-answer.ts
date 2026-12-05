@@ -11,13 +11,21 @@ import { mathsAnswersEquivalent } from "./ks2-maths-accuracy";
 const UNITS =
   /(?<=[\d)])(?:km\/h|m\/s|g\/cm\^?3|cm\^?[23]|m\^?[23]|cm|mm|km|kg|ml|mph|litres?|metres?|seconds?|minutes?|mins?|hours?|hrs?|degrees?|units?|pupils?|people)(?![a-z])|(?<=[\d)])[mglsh]$|°|\^\\?circ|\^°/gi;
 
+/** "1 5/12" or "1\frac{5}{12}" as "17/12": once spaces go, a mixed number would read as 15/12. */
+function improper(_: string, sign: string, whole: string, num: string, den: string): string {
+  return `${sign}${Number(whole) * Number(den) + Number(num)}/${den}`;
+}
+
 /** An answer as plain text: no $...$, no \text{}, \frac{a}{b} as a/b, no spaces. */
 export function plainAnswer(text: string): string {
   return String(text ?? "")
     .replace(/\$/g, "")
+    .replace(/(-?)(\d+)\s*\\[dt]?frac\{(\d+)\}\{(\d+)\}/g, improper)
+    .replace(/(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)/g, improper)
     .replace(/\\(?:text|mathrm|textbf)\{([^{}]*)\}/g, "$1")
     .replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, "($1)/($2)")
     .replace(/\\sqrt\{([^{}]*)\}/g, "√($1)")
+    .replace(/\\sqrt|sqrt|root/gi, "√")
     .replace(/\\times|×|\\cdot|·/g, "*")
     .replace(/\\div|÷/g, "/")
     .replace(/\\leq?|≤/g, "<=")
@@ -30,8 +38,9 @@ export function plainAnswer(text: string): string {
     .toLowerCase();
 }
 
-/** "(1)/(2)" as "1/2", for a fraction of plain numbers. */
-const simpleFractions = (s: string) => s.replace(/\((-?\d+(?:\.\d+)?)\)\/\((\d+(?:\.\d+)?)\)/g, "$1/$2");
+/** "(1)/(2)" as "1/2", for a fraction of plain numbers; "√(3)" as "√3". */
+const simpleFractions = (s: string) =>
+  s.replace(/\((-?\d+(?:\.\d+)?)\)\/\((\d+(?:\.\d+)?)\)/g, "$1/$2").replace(/√\((\d+)\)/g, "√$1");
 
 /** What follows the last "=", for answers like "x = 4". */
 function afterEquals(s: string): string {

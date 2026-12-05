@@ -27,7 +27,9 @@ import {
   PAST_PAPERS,
   paperSeries,
   seriesNotLinked,
+  tierName,
 } from "@/lib/past-papers";
+import { findPaper, paperId } from "@/lib/paper-solutions";
 
 const question = (id: number, over: Partial<SheetQuestion> = {}): SheetQuestion => ({
   id,
@@ -351,7 +353,7 @@ describe("/api/topic-questions", () => {
 });
 
 describe("the past-paper list", () => {
-  it("has papers for all three boards, each with a question paper", () => {
+  it("has papers for every board, each with a question paper", () => {
     for (const { board } of PAPER_BOARDS) {
       expect(PAST_PAPERS.filter((p) => p.board === board).length).toBeGreaterThan(0);
     }
@@ -363,6 +365,9 @@ describe("the past-paper list", () => {
       AQA: /^https:\/\/(filestore\.aqa\.org\.uk|cdn\.sanity\.io\/files\/p28bar15)\//,
       Edexcel: /^https:\/\/qualifications\.pearson\.com\//,
       OCR: /^https:\/\/www\.ocr\.org\.uk\//,
+      Eduqas: /^https:\/\/pastpapers\.download\.wjec\.co\.uk\//,
+      "Edexcel IGCSE": /^https:\/\/qualifications\.pearson\.com\//,
+      "Cambridge IGCSE": /^https:\/\/www\.cambridgeinternational\.org\//,
     };
     for (const paper of PAST_PAPERS) {
       expect(paper.questionPaper).toMatch(hosts[paper.board]);
@@ -378,6 +383,35 @@ describe("the past-paper list", () => {
     for (const series of paperSeries({ board: "AQA" })) {
       expect(series.papers.map((p) => `${p.tier[0]}${p.paper}`)).toEqual(["f1", "f2", "f3", "h1", "h2", "h3"]);
     }
+    for (const series of paperSeries({ board: "Eduqas" })) {
+      expect(series.papers.map((p) => `${p.tier[0]}${p.paper} ${p.note}`)).toEqual([
+        "f1 Non-calculator",
+        "f2 Calculator",
+        "h1 Non-calculator",
+        "h2 Calculator",
+      ]);
+    }
+    for (const series of paperSeries({ board: "Edexcel IGCSE" })) {
+      expect(series.papers.map((p) => p.name)).toEqual(["Paper 1F", "Paper 2F", "Paper 1H", "Paper 2H"]);
+    }
+  });
+
+  it("calls Cambridge's tiers Core and Extended, and keeps January series in order", () => {
+    expect(tierName("Cambridge IGCSE", "foundation")).toBe("Core");
+    expect(tierName("Cambridge IGCSE", "higher")).toBe("Extended");
+    expect(tierName("Eduqas", "higher")).toBe("Higher");
+    const core = PAST_PAPERS.filter((p) => p.board === "Cambridge IGCSE" && p.tier === "foundation").map((p) => p.paper);
+    expect(core.every((n) => n % 2 === 1)).toBe(true);
+    const labels = paperSeries({ board: "Edexcel IGCSE", year: 2023 }).map((s) => s.label);
+    expect(labels).toEqual(["November 2023", "June 2023", "January 2023"]);
+  });
+
+  it("gives every paper a different id that finds it again", () => {
+    const ids = PAST_PAPERS.map((p) => paperId(p));
+    expect(new Set(ids).size).toBe(ids.length);
+    const igcse = PAST_PAPERS.find((p) => p.board === "Edexcel IGCSE")!;
+    expect(paperId(igcse)).not.toMatch(/\s/);
+    expect(findPaper(paperId(igcse))).toBe(igcse);
   });
 
   it("filters by board, tier and year, newest first", () => {
@@ -387,7 +421,7 @@ describe("the past-paper list", () => {
   });
 
   it("says which series are not linked instead of leaving them out silently", () => {
-    for (const { board } of PAPER_BOARDS) {
+    for (const { board } of PAPER_BOARDS.filter((b) => b.listMissing)) {
       const linked = new Set(paperSeries({ board }).map((s) => s.label));
       const missing = seriesNotLinked(board);
       expect(linked.size + missing.length).toBe(ALL_SERIES.length);

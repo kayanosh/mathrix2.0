@@ -22,7 +22,7 @@
  * only documents a model is ever sent are the two official PDFs of a paper on
  * that list.
  */
-import { PAST_PAPERS, type PastPaper } from "./past-papers";
+import { PAST_PAPERS, tierName, type PastPaper } from "./past-papers";
 import { mathsInDollars } from "./maths-text";
 import { plainLanguage } from "./plain-language";
 import { PLAIN_ENGLISH_RULES } from "./prompts/plain-english";
@@ -60,7 +60,7 @@ export interface PaperSolutions {
 }
 
 export function paperId(paper: Pick<PastPaper, "board" | "year" | "month" | "tier" | "paper">): string {
-  return [paper.board, paper.year, paper.month, paper.tier, paper.paper].join("-").toLowerCase();
+  return [paper.board.replace(/\s+/g, "-"), paper.year, paper.month, paper.tier, paper.paper].join("-").toLowerCase();
 }
 
 /** The paper with this id, if it is on the list and has a mark scheme to check against. */
@@ -82,6 +82,9 @@ const OFFICIAL_HOSTS: Record<PastPaper["board"], RegExp> = {
   AQA: /^https:\/\/(?:filestore\.aqa\.org\.uk|cdn\.sanity\.io\/files\/p28bar15)\//,
   Edexcel: /^https:\/\/qualifications\.pearson\.com\//,
   OCR: /^https:\/\/www\.ocr\.org\.uk\//,
+  Eduqas: /^https:\/\/pastpapers\.download\.wjec\.co\.uk\//,
+  "Edexcel IGCSE": /^https:\/\/qualifications\.pearson\.com\//,
+  "Cambridge IGCSE": /^https:\/\/www\.cambridgeinternational\.org\//,
 };
 
 export function isOfficialUrl(board: PastPaper["board"], url: string): boolean {
@@ -89,7 +92,7 @@ export function isOfficialUrl(board: PastPaper["board"], url: string): boolean {
 }
 
 export function paperTitle(paper: Pick<PastPaper, "board" | "year" | "month" | "tier" | "name">): string {
-  return `${paper.board} ${paper.month} ${paper.year} ${paper.tier === "higher" ? "Higher" : "Foundation"} ${paper.name}`;
+  return `${paper.board} ${paper.month} ${paper.year} ${tierName(paper.board, paper.tier)} ${paper.name}`;
 }
 
 // ── Writing ─────────────────────────────────────────────────────────────────
