@@ -152,6 +152,14 @@ describe("reading what the model wrote", () => {
     expect(q.markScheme.map((m) => m.mark)).toEqual(["M1", "M1", "A1"]);
   });
 
+  it("puts back a \\frac whose backslash JSON read as a form feed", () => {
+    // What arrives when the model writes "\frac" with one backslash in JSON.
+    const raw = '{"questions":[{"question":"Simplify $\\frac{12x}{18}$.","answer":"$\\frac{2x}{3}$","marks":1,"markScheme":[{"mark":"B1","award":"for $\\frac{2x}{3}$"}]}]}';
+    const [q] = parseSheetQuestions(raw);
+    expect(q.question).toBe("Simplify $\\frac{12x}{18}$.");
+    expect(q.answer).toBe("$\\frac{2x}{3}$");
+  });
+
   it("returns nothing for a reply it cannot read", () => {
     expect(parseSheetQuestions("sorry, I cannot do that")).toEqual([]);
     expect(parseSheetQuestions(JSON.stringify({ questions: "none" }))).toEqual([]);

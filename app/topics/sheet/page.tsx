@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { ArrowLeft, ClipboardCheck, FileText, Loader2, MonitorPlay, Printer, ShieldCheck, Sparkles } from "lucide-react";
 import { AnimatePresence } from "framer-motion";
 import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
-import InlineMath from "@/components/InlineMath";
+import { PaperMarkScheme, PaperQuestions, asWhiteboardQuestion } from "@/components/topics/PaperQuestions";
 import { resolveSheetRequest, sheetHref, type TopicSheet } from "@/lib/topic-sheets";
 
 type View = "questions" | "mark-scheme";
@@ -72,6 +72,8 @@ function Sheet() {
   }, [sheet, view]);
 
   const print = useCallback(() => window.print(), []);
+  const watch = (q: TopicSheet["questions"][number]) =>
+    setWhiteboard({ question: asWhiteboardQuestion(q), mode: "solve" });
 
   if (!request) {
     return (
@@ -163,86 +165,9 @@ function Sheet() {
           </header>
 
           {view === "questions" ? (
-            <ol className="space-y-7">
-              {sheet.questions.map((q) => (
-                <li key={q.id} className="print-avoid">
-                  <div className="flex gap-3">
-                    <span className="font-bold text-gray-900 w-6 shrink-0">{q.id}.</span>
-                    <div className="flex-1">
-                      <p className="text-gray-900 leading-relaxed">
-                        <InlineMath text={q.question} />
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => setWhiteboard({ question: q.question.replace(/\$/g, ""), mode: "solve" })}
-                        className="print-hide mt-2 inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700"
-                      >
-                        <MonitorPlay size={12} /> Stuck? Watch Mr Mathrix work it out
-                      </button>
-                      {/* Room to work, sized to the marks, as on an exam paper. */}
-                      <div aria-hidden style={{ height: `${Math.min(9, 2 + q.marks * 1.4)}rem` }} />
-                      <div className="flex items-end justify-between gap-4">
-                        <span className="flex-1 border-b border-dotted border-gray-400 max-w-xs ml-auto" />
-                        <span className="text-sm font-medium text-gray-700 whitespace-nowrap">
-                          ({q.marks} {q.marks === 1 ? "mark" : "marks"})
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <PaperQuestions questions={sheet.questions} onWatch={watch} />
           ) : (
-            <ol className="space-y-6">
-              {sheet.questions.map((q) => (
-                <li key={q.id} className="print-avoid rounded-lg border border-gray-200 p-4">
-                  <div className="flex gap-3">
-                    <span className="font-bold text-gray-900 w-6 shrink-0">{q.id}.</span>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm text-gray-500">
-                        <InlineMath text={q.question} />
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => setWhiteboard({ question: q.question.replace(/\$/g, ""), mode: "solve" })}
-                        className="print-hide mt-1 inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700"
-                      >
-                        <MonitorPlay size={12} /> Watch Mr Mathrix teach this one
-                      </button>
-                      {q.method.length > 0 && (
-                        <ol className="mt-3 space-y-1 text-gray-800 list-decimal list-inside marker:text-gray-400">
-                          {q.method.map((step, i) => (
-                            <li key={i}>
-                              <InlineMath text={step} />
-                            </li>
-                          ))}
-                        </ol>
-                      )}
-                      <p className="mt-3 font-semibold text-gray-900">
-                        Answer: <InlineMath text={q.answer} />
-                      </p>
-                      <table className="mt-3 w-full text-sm">
-                        <tbody>
-                          {q.markScheme.map((point, i) => (
-                            <tr key={i} className="border-t border-gray-100">
-                              <td className="py-1 pr-3 font-semibold text-gray-900 w-10 align-top">{point.mark}</td>
-                              <td className="py-1 text-gray-700">
-                                <InlineMath text={point.award} />
-                              </td>
-                            </tr>
-                          ))}
-                          <tr className="border-t border-gray-200">
-                            <td colSpan={2} className="pt-1 text-right text-gray-500">
-                              Total: {q.marks} {q.marks === 1 ? "mark" : "marks"}
-                            </td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <PaperMarkScheme questions={sheet.questions} onWatch={watch} />
           )}
 
           <footer className="mt-8 pt-3 border-t border-gray-200 text-xs text-gray-500 flex flex-wrap items-center gap-x-2 gap-y-1">

@@ -8,9 +8,9 @@ import { check } from "./checker";
 import { buildCheckPrompt, checkInput, parseSheetQuestions, passedChecks, type SheetQuestion } from "./topic-sheets";
 
 /** The questions Luna writes for a sheet, those that can be used. */
-export async function writeSheetQuestions(system: string, ask: string): Promise<SheetQuestion[]> {
+export async function writeSheetQuestions(system: string, ask: string, limit?: number): Promise<SheetQuestion[]> {
   const reply = await askOpenAI({ model: LUNA_MODEL, system, messages: [{ role: "user", content: ask }], json: true, maxTokens: 16000 });
-  return parseSheetQuestions(reply.content);
+  return parseSheetQuestions(reply.content, limit);
 }
 
 /**

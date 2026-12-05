@@ -2,10 +2,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, ClipboardCheck, FileText, MonitorPlay, Search, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, ClipboardCheck, FileText, GraduationCap, MonitorPlay, Search, Sparkles } from "lucide-react";
 import { AnimatePresence } from "framer-motion";
 import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
 import { SHEET_BOARDS, sheetHref, sheetsFor, type SheetBoard, type SheetTier } from "@/lib/topic-sheets";
+import { EXAM_QUESTION_COUNT, examHref } from "@/lib/topic-exams";
 
 const chip = (active: boolean, activeClass = "bg-indigo-600 text-white") =>
   `text-xs px-3 py-1.5 rounded-lg font-medium transition-colors ${
@@ -95,7 +96,8 @@ export default function TopicsPage() {
           <h1 className="text-4xl font-extrabold text-gray-900 mb-3">GCSE Maths Topic Questions</h1>
           <p className="text-gray-500 max-w-2xl">
             Every topic on the GCSE Maths syllabus, each with a sheet of exam-style questions and a
-            full mark scheme you can download or print.
+            full mark scheme you can download or print. When you have finished a topic, test
+            yourself with its {EXAM_QUESTION_COUNT}-question end of topic exam.
           </p>
         </div>
 
@@ -146,7 +148,16 @@ export default function TopicsPage() {
             <div className="space-y-8">
               {topics.map(({ topic, subtopics }) => (
                 <section key={topic.id} aria-label={topic.name}>
-                  <h2 className="text-lg font-bold text-gray-900 mb-3">{topic.name}</h2>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h2 className="text-lg font-bold text-gray-900">{topic.name}</h2>
+                    <Link
+                      href={examHref(board, tier, topic.id)}
+                      className="text-xs bg-gray-900 hover:bg-gray-700 text-white px-3 py-2 rounded-lg transition-colors inline-flex items-center gap-1.5"
+                    >
+                      <GraduationCap size={13} />
+                      End of topic exam · {EXAM_QUESTION_COUNT} questions
+                    </Link>
+                  </div>
                   <ul className="rounded-xl border border-gray-200 divide-y divide-gray-100">
                     {subtopics.map((sub) => (
                       <li key={sub.name} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">

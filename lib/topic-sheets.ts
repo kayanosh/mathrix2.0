@@ -15,7 +15,7 @@
  *     off the sheet. A wrong mark scheme is worse than a shorter sheet.
  */
 import { GCSE_SYLLABUS, getSubtopicsForTier, isHigherOnly } from "./syllabus";
-import { mathsInDollars } from "./maths-text";
+import { mathsInDollars, restoreLatex } from "./maths-text";
 import { plainLanguage } from "./plain-language";
 import type { SyllabusTopic } from "@/types";
 
@@ -46,6 +46,10 @@ export interface SheetQuestion {
   /** The working, one step per line. */
   method: string[];
   markScheme: MarkPoint[];
+  /** On an end-of-topic exam, the subtopic the question tests. */
+  subtopic?: string;
+  /** While an exam is being written: the place in its plan the question fills. */
+  slot?: number;
 }
 
 export interface TopicSheet {
@@ -187,7 +191,7 @@ const DIFFICULTIES = ["easy", "medium", "hard", "exam"] as const;
 const NEEDS_A_PICTURE = /\b(?:diagram|figure|shown (?:below|above|here)|as shown|the graph (?:shows|below)|the table below|the picture)\b/i;
 
 /** The model's reply as questions, dropping any that cannot be used. */
-export function parseSheetQuestions(raw: string): SheetQuestion[] {
+export function parseSheetQuestions(raw: string, limit = SHEET_QUESTION_COUNT): SheetQuestion[] {
   let parsed: unknown;
   try {
     parsed = JSON.parse(raw.replace(/^```(?:json)?|```$/gim, "").trim());
@@ -196,7 +200,8 @@ export function parseSheetQuestions(raw: string): SheetQuestion[] {
   }
   const list = (parsed as { questions?: unknown })?.questions;
   if (!Array.isArray(list)) return [];
-  const text = (value: unknown) => (typeof value === "string" ? mathsInDollars(value.trim()) : "");
+  // restoreLatex: a "\frac" written with one backslash reaches here as a form feed and "rac".
+  const text = (value: unknown) => (typeof value === "string" ? mathsInDollars(restoreLatex(value).trim()) : "");
 
   const questions: SheetQuestion[] = [];
   for (const item of list) {
@@ -222,6 +227,7 @@ export function parseSheetQuestions(raw: string): SheetQuestion[] {
     if (marks < 1 || marks > 6) continue;
 
     const difficulty = DIFFICULTIES.find((d) => d === text(q.difficulty).toLowerCase()) ?? "medium";
+    const slot = Math.round(Number(q.slot));
     questions.push({
       id: questions.length + 1,
       question,
@@ -241,9 +247,10 @@ export function parseSheetQuestions(raw: string): SheetQuestion[] {
                 ? { mark: "A1", award: `for ${answer}` }
                 : { mark: "M1", award: "for a correct method step" },
             ),
+      ...(Number.isInteger(slot) && slot > 0 ? { slot } : {}),
     });
   }
-  return questions.slice(0, SHEET_QUESTION_COUNT);
+  return questions.slice(0, limit);
 }
 
 // ── Checking ────────────────────────────────────────────────────────────────
@@ -255,12 +262,13 @@ For each question you are given, do this:
 1. Solve it yourself from scratch. Do not look at the given answer until you have your own.
 2. Compare your answer with the given answer. Equivalent forms are the same answer ($0.5$ and $\\frac{1}{2}$; $x = 3$ and $3$).
 3. Decide whether the question can be answered as written: it must be complete, unambiguous, and have exactly the answer given.
+4. Decide whether it is a real question: it must not state its own answer (for example "3 pupils play both. How many play both?").
 
 Be strict. If you are not sure the given answer is right, mark it wrong.
 
 Return ONLY valid JSON, no markdown fences, with one entry per question:
 { "checks": [{ "id": 1, "myAnswer": "your own answer", "correct": true, "problem": "" }] }
-Set "correct" to false if the given answer is wrong, or the question is unclear, impossible, or needs a diagram. Say why in "problem".`;
+Set "correct" to false if the given answer is wrong, or the question is unclear, impossible, gives its own answer away, or needs a diagram. Say why in "problem".`;
 }
 
 export function checkInput(questions: SheetQuestion[]): string {

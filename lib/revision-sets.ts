@@ -28,7 +28,9 @@ import { REVISION_TOPICS, type RevisionSubtopic, type RevisionTopic } from "./re
 import { REVISION_CONTENT, type RevisionNote } from "./revision-content";
 import { mainIdeaFor } from "./revision-ideas";
 import { higherStretchFor } from "./revision-stretch";
-import { mathsInDollars } from "./maths-text";
+import { mathsInDollars, restoreLatex } from "./maths-text";
+
+export { restoreLatex };
 import { plainLanguage } from "./plain-language";
 import { evaluate, tidy, valuesIn } from "./accuracy/grade";
 
@@ -379,27 +381,6 @@ Return ONLY valid JSON, no markdown fences:
     }
   ]
 }`;
-}
-
-/**
- * LaTeX commands put back after JSON has eaten their backslash.
- *
- * In JSON "\t" is a tab and "\f" a form feed, so a model that writes "\text"
- * or "\frac" with one backslash sends a tab followed by "ext". A field was
- * shown as "84 	ext{ m}^2". The control character is turned back into the
- * backslash and letter it came from, and a "\n" typed as two characters is a
- * line break the model meant, shown as a space.
- */
-export function restoreLatex(text: string): string {
-  return text
-    .replace(/\t(?=ext|imes|frac|heta|an(?![a-z])|o(?![a-z])|riangle|herefore)/g, "\\t")
-    .replace(/\f(?=rac|orall)/g, "\\f")
-    .replace(/\x08(?=eta|egin|inom|ar(?![a-z])|ullet)/g, "\\b")
-    .replace(/\r(?=ight|ho(?![a-z])|angle)/g, "\\r")
-    .replace(/\n(?=eq(?![a-z])|abla|ot(?:in)?(?![a-z])|u(?![a-z]))/g, "\\n")
-    .replace(/\\n(?!eq(?![a-z])|abla|ot(?:in)?(?![a-z])|u(?![a-z])|e(?![a-z]))/g, " ")
-    .replace(/[\t\f\x08\r\n]+/g, " ")
-    .replace(/ {2,}/g, " ");
 }
 
 // Pointing at a picture that is not there. "Draw a tree diagram" and "use a
