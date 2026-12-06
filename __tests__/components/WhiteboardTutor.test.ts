@@ -7,6 +7,9 @@ import WhiteboardTutor from "@/components/WhiteboardTutor";
 import { estimateTextWriteMs } from "@/lib/handwriting";
 import type { WhiteboardResponse } from "@/types/whiteboard";
 
+let plays = 0;
+const playCount = () => plays;
+
 class FakeAudio {
   readyState = 1;
   duration = 0.02;
@@ -18,6 +21,7 @@ class FakeAudio {
   addEventListener() {}
   removeEventListener() {}
   play() {
+    plays += 1;
     setTimeout(() => this.onended?.(), 20);
     return Promise.resolve();
   }
@@ -129,13 +133,20 @@ describe("WhiteboardTutor playback", () => {
       "write",
     );
 
-    await tick(estimateTextWriteMs(data.teachingSteps![0].explanation));
+    // The explanation is spoken while the line is written, starting once the
+    // first word is on the board: the voice is heard before writing ends.
+    await tick(400);
     expect(screen.getByRole("dialog")).toHaveAttribute(
       "data-playback-phase",
-      "explain",
+      "write",
     );
+    expect(playCount()).toBeGreaterThan(0);
 
-    await tick(25);
+    // After the writing and the explanation, the check.
+    await tick(estimateTextWriteMs(data.teachingSteps![0].explanation));
+    for (let i = 0; i < 10 && screen.getByRole("dialog").getAttribute("data-playback-phase") !== "check"; i++) {
+      await tick(25);
+    }
     expect(screen.getByRole("dialog")).toHaveAttribute(
       "data-playback-phase",
       "check",

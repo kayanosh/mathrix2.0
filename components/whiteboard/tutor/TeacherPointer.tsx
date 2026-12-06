@@ -26,6 +26,12 @@ interface Props {
    * where coming from below would lay the barrel across the line under it.
    */
   side?: "below" | "above";
+  /**
+   * Reading along a sentence word by word: the pen moves quickly and settles
+   * at once, so it keeps up with the voice (a word every quarter second)
+   * instead of gliding between words.
+   */
+  reading?: boolean;
 }
 
 const INK = { point: "#1d4ed8", write: "#1e293b", check: "#059669" } as const;
@@ -50,6 +56,7 @@ export default function TeacherPointer({
   mode = "point",
   highlight = null,
   side = "below",
+  reading = false,
 }: Props) {
   const tipX = useMotionValue(x);
   const tipY = useMotionValue(y);
@@ -73,14 +80,16 @@ export default function TeacherPointer({
   // Otherwise travel to the target and point at it.
   useEffect(() => {
     if (writing) return;
-    const spring = { type: "spring" as const, stiffness: 210, damping: 26, mass: 0.7 };
+    const spring = reading
+      ? { type: "spring" as const, stiffness: 700, damping: 48, mass: 0.5 }
+      : { type: "spring" as const, stiffness: 210, damping: 26, mass: 0.7 };
     const moveX = animate(tipX, x, spring);
     const moveY = animate(tipY, y, spring);
     return () => {
       moveX.stop();
       moveY.stop();
     };
-  }, [x, y, writing, tipX, tipY]);
+  }, [x, y, writing, tipX, tipY, reading]);
 
   const ink = writing ? INK.write : INK[mode];
   const pointing = visible && !writing;

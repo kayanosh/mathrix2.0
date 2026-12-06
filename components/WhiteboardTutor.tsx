@@ -48,6 +48,7 @@ import TeacherPointer, {
 import { termDetail, visibleTerms, TERM_ATTRIBUTE } from "@/lib/board-terms";
 import { spokenTermIndex } from "@/lib/spoken-terms";
 import ProgressRail from "@/components/whiteboard/tutor/ProgressRail";
+import { matchSpokenToShown, narrationWords, shownWordFor } from "@/lib/speech-timing";
 import SpeechHighlighter, {
   wordIndexAtProgress,
   countWords,
@@ -75,6 +76,9 @@ const WRITE_MS = 900;
  * The speed button's settings. 0.75× is for a pupil who wants the teacher to
  * slow right down: the voice and the writing both go at three-quarter pace.
  */
+/** How long the pen takes to put the first word on the board; the voice starts then. */
+const FIRST_WORD_MS = 350;
+
 const PLAYBACK_SPEEDS = [1, 1.5, 2, 0.75] as const;
 type PlaybackSpeed = (typeof PLAYBACK_SPEEDS)[number];
 
@@ -226,6 +230,8 @@ export default function WhiteboardTutor({ data: given, onClose, onTryAnother, on
     prose: isProseLine,
   });
   const schedulePointerPlaceRef = useRef<() => void>(() => undefined);
+  // Which written word each spoken word is, per sentence (see the pointer below).
+  const proseMatches = useRef(new Map<string, Array<number | null>>());
   const lastBoardScroll = useRef(0);
 
   useEffect(() => {
@@ -239,6 +245,12 @@ export default function WhiteboardTutor({ data: given, onClose, onTryAnother, on
   }, [activeWord, phase, pointerSpeechText, pointerFocusIds, isProseLine]);
 
   const { speak, prepare, cancel } = useWhiteboardSpeech();
+  // Which step's explanation has been spoken to the end (see the narration effect).
+  const [narrated, setNarrated] = useState<string | null>(null);
+  const narrationKey = `${activeCue}:${runId}`;
+  const explanationSpoken = narrated === narrationKey;
+  const narrating = isPlaying && (phase === "write" || phase === "explain");
+  const phaseRef = useRef<PlaybackPhase>(phase);
   const phaseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const mutedFrame = useRef<number | null>(null);
   const celebrateTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -472,9 +484,38 @@ export default function WhiteboardTutor({ data: given, onClose, onTryAnother, on
         playback.activeWord,
         playback.phase,
       );
-      // A sentence is underlined as it is read. The pen used to travel through
-      // the middle of the writing, so its barrel lay across the words being
-      // read out. Now its tip runs along underneath the row it has reached.
+      // A sentence is read along word by word: the pen's tip goes under the
+      // word being said. It used to sweep along each row at an even pace, as
+      // if every word were the same length, so it sat under "value" while the
+      // voice said "digit". The spoken words are matched to the written ones
+      // in order, so a word the voice adds, or one it skips, throws nothing.
+      if (playback.prose && targets.length === 1 && playback.activeWord >= 0) {
+        const written = Array.from(target.querySelectorAll<HTMLElement>(".wb-word"));
+        if (written.length > 0) {
+          const key = `${playback.narration}\u0000${written.length}`;
+          let matches = proseMatches.current.get(key);
+          if (!matches) {
+            matches = matchSpokenToShown(
+              narrationWords(playback.narration),
+              written.map((w) => w.textContent || ""),
+            );
+            proseMatches.current.set(key, matches);
+          }
+          const at = shownWordFor(matches, playback.activeWord);
+          if (at !== null && written[at]) {
+            const word = written[at].getBoundingClientRect();
+            const next = { x: word.left + word.width / 2, y: word.bottom + 2 };
+            setPointerSide("below");
+            setPointerPos((current) =>
+              Math.abs(current.x - next.x) < 0.5 && Math.abs(current.y - next.y) < 0.5 ? current : next,
+            );
+            setPointerVisible(true);
+            return;
+          }
+        }
+      }
+      // No written words to follow (or none said yet): run along underneath
+      // the row the reading has reached.
       if (playback.prose && targets.length === 1) {
         const lineHeight = parseFloat(getComputedStyle(target).lineHeight) || 34;
         const rows = Math.max(1, Math.round(rect.height / lineHeight));
@@ -585,13 +626,13 @@ export default function WhiteboardTutor({ data: given, onClose, onTryAnother, on
 
   useEffect(() => {
     clearTimers();
-    cancel();
     if (!isPlaying) return;
 
     let disposed = false;
     const moveTo = (next: PlaybackPhase) => {
       if (!disposed) {
-        setActiveWord(-1);
+        // From writing to explaining the voice carries on, so its word stays.
+        if (next !== "explain") setActiveWord(-1);
         setPhase(next);
       }
     };
@@ -615,9 +656,12 @@ export default function WhiteboardTutor({ data: given, onClose, onTryAnother, on
         "explain",
         ((writeMsPlan[activeCue] ?? WRITE_MS) + noteMs) / speed,
       );
-    } else if (phase === "explain" || phase === "check") {
-      const text =
-        phase === "check" ? speechParts.check || "" : speechParts.explanation;
+    } else if (phase === "explain") {
+      // The explanation began while the line was being written (see the
+      // narration below). The step goes on once the voice has finished.
+      if (explanationSpoken || !speechParts.explanation) schedule(nextPlaybackPhase(phase, !!speechParts.check), 0);
+    } else if (phase === "check") {
+      const text = speechParts.check || "";
       const next = nextPlaybackPhase(phase, !!speechParts.check);
 
       if (!text) {
@@ -658,7 +702,9 @@ export default function WhiteboardTutor({ data: given, onClose, onTryAnother, on
 
     return () => {
       disposed = true;
-      cancel();
+      // The explanation's voice belongs to the narration below, which outlives
+      // the move from writing to explaining; only the check is stopped here.
+      if (phase === "check") cancel();
       clearTimers();
     };
   }, [
@@ -667,6 +713,7 @@ export default function WhiteboardTutor({ data: given, onClose, onTryAnother, on
     cancel,
     clearTimers,
     currentStep,
+    explanationSpoken,
     isMuted,
     isPlaying,
     phase,
@@ -675,6 +722,52 @@ export default function WhiteboardTutor({ data: given, onClose, onTryAnother, on
     speed,
     writeMsPlan,
   ]);
+
+  // The explanation is spoken while the line is written, from the moment its
+  // first word is on the board, the way a teacher talks while writing. It used
+  // to wait until the whole line was written: three or four silent seconds on
+  // every step. Once the writing is done the pen points along with the voice.
+  useEffect(() => {
+    phaseRef.current = phase;
+  }, [phase]);
+  useEffect(() => {
+    if (!narrating) return;
+    const text = speechParts.explanation;
+    const key = narrationKey;
+    let disposed = false;
+    let frame = 0;
+    const finish = () => {
+      if (!disposed) setNarrated(key);
+    };
+    if (!text) {
+      finish();
+      return;
+    }
+    const startDelay = phaseRef.current === "write" ? FIRST_WORD_MS / speed : 0;
+    const timer = setTimeout(() => {
+      if (disposed) return;
+      if (isMuted) {
+        const durationMs = Math.max(1300, countWords(text) * 285) / speed;
+        const startedAt = performance.now();
+        const tick = () => {
+          if (disposed) return;
+          const elapsed = performance.now() - startedAt;
+          setActiveWord(wordIndexAtProgress(text, elapsed, durationMs));
+          if (elapsed < durationMs) frame = requestAnimationFrame(tick);
+          else finish();
+        };
+        frame = requestAnimationFrame(tick);
+      } else {
+        speak(text, speed, finish, setActiveWord);
+      }
+    }, startDelay);
+    return () => {
+      disposed = true;
+      clearTimeout(timer);
+      if (frame) cancelAnimationFrame(frame);
+      cancel();
+    };
+  }, [cancel, isMuted, narrating, narrationKey, speak, speechParts.explanation, speed]);
 
   useEffect(() => {
     return () => {
@@ -786,7 +879,7 @@ export default function WhiteboardTutor({ data: given, onClose, onTryAnother, on
 
   const isLast = activeCue === totalCues - 1;
   const isSpeaking =
-    isPlaying && (phase === "explain" || phase === "check");
+    isPlaying && (phase === "write" || phase === "explain" || phase === "check");
   const narrationText =
     phase === "check"
       ? speechParts.check || speechParts.explanation
@@ -978,6 +1071,7 @@ export default function WhiteboardTutor({ data: given, onClose, onTryAnother, on
         mode={isPlaying ? pointerMode : "point"}
         highlight={isPlaying ? highlight : null}
         side={pointerSide}
+        reading={isPlaying && isProseLine && (phase === "explain" || phase === "check")}
       />
 
       {/* Controls */}

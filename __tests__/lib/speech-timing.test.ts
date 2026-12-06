@@ -7,7 +7,15 @@
  * differ a little, and a streamed reply read correctly however it is cut up.
  */
 import { NextRequest } from "next/server";
-import { AlignmentCollector, JsonObjectSplitter, wordAtTime, wordStartTimes, wordTimesFromTranscript } from "@/lib/speech-timing";
+import {
+  AlignmentCollector,
+  JsonObjectSplitter,
+  matchSpokenToShown,
+  shownWordFor,
+  wordAtTime,
+  wordStartTimes,
+  wordTimesFromTranscript,
+} from "@/lib/speech-timing";
 import { SAID_AS_A_LETTER } from "@/lib/speech-text";
 
 const align = (text: string, perChar = 0.05) => ({
@@ -75,6 +83,31 @@ describe("word times from a transcription, for clips with none of their own", ()
       { word: "five.", start: 1.2 },
     ];
     expect(wordTimesFromTranscript("Write 6 and carry 5.", heard)).toEqual([0, 400, 600, 900, 1200]);
+  });
+});
+
+describe("which written word the pen goes under", () => {
+  const shown = "Where a digit sits tells its value.".split(" ");
+
+  it("is the same word when the voice reads the board's sentence", () => {
+    const spoken = "Where a digit sits tells its value.".split(" ");
+    expect(matchSpokenToShown(spoken, shown)).toEqual([0, 1, 2, 3, 4, 5, 6]);
+  });
+
+  it("stays on the last written word while the voice says words that are not on the board", () => {
+    const spoken = "Where a digit sits tells its value. This is called place value.".split(" ");
+    const matches = matchSpokenToShown(spoken, shown);
+    expect(matches.slice(0, 7)).toEqual([0, 1, 2, 3, 4, 5, 6]);
+    expect(shownWordFor(matches, 9)).toBe(6);
+  });
+
+  it("skips a word the voice leaves out, without slipping", () => {
+    const spoken = "Where a digit sits tells value.".split(" ");
+    expect(matchSpokenToShown(spoken, shown)).toEqual([0, 1, 2, 3, 4, 6]);
+  });
+
+  it("points nowhere before the first written word is said", () => {
+    expect(shownWordFor([null, null, 0], 1)).toBeNull();
   });
 });
 

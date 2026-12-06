@@ -62,11 +62,11 @@ export function wordStartTimes(text: string, chars: string[], startsSec: number[
   });
   // Spoken and caption have the same words (forVoice only removes an invisible
   // marker), but never trust that blindly.
-  return filledInOrder(words.map((_, i) => starts[i]));
+  return fillWordTimes(words.map((_, i) => starts[i]));
 }
 
-/** Fill the words with no time between their neighbours, and keep the times in order. */
-function filledInOrder(out: Array<number | undefined>): number[] {
+/** Fill the words with no time between their neighbours, and keep the times in order (ms). */
+export function fillWordTimes(out: Array<number | undefined>): number[] {
   for (let i = 0; i < out.length; i++) {
     if (out[i] !== undefined) continue;
     let next = i + 1;
@@ -82,7 +82,7 @@ function filledInOrder(out: Array<number | undefined>): number[] {
 }
 
 const DIGIT_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
-const plainToken = (word: string) => {
+export const plainToken = (word: string) => {
   const t = word.toLowerCase().replace(/[^a-z0-9]/g, "");
   const n = DIGIT_WORDS.indexOf(t);
   return n >= 0 ? String(n) : t;
@@ -128,7 +128,7 @@ export function wordTimesFromTranscript(text: string, heard: Array<{ word: strin
       j++;
     }
   }
-  return filledInOrder(out);
+  return fillWordTimes(out);
 }
 
 /**
@@ -226,4 +226,37 @@ export class JsonObjectSplitter {
     this.buffer = this.buffer.slice(consumed);
     return out;
   }
+}
+
+/**
+ * Which written word (on the board) each spoken word is, matched in order:
+ * the narration and the board's sentence are usually the same words, but the
+ * narration can add some ("This is called…") or say a symbol as words. A
+ * spoken word with no written match within a few words is null.
+ */
+export function matchSpokenToShown(spoken: string[], shown: string[]): Array<number | null> {
+  const want = shown.map(plainToken);
+  const out: Array<number | null> = [];
+  let j = 0;
+  for (const word of spoken) {
+    const token = plainToken(word);
+    let found: number | null = null;
+    if (token) {
+      for (let k = j; k < Math.min(want.length, j + 6); k++) {
+        if (want[k] === token) {
+          found = k;
+          break;
+        }
+      }
+    }
+    out.push(found);
+    if (found !== null) j = found + 1;
+  }
+  return out;
+}
+
+/** The written word to point at for spoken word `index`: its own match, or the last one before it. */
+export function shownWordFor(matches: Array<number | null>, index: number): number | null {
+  for (let i = Math.min(index, matches.length - 1); i >= 0; i--) if (matches[i] !== null) return matches[i];
+  return null;
 }
