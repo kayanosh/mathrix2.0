@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getOrGenerateTtsAudio } from "@/lib/tts-cache";
 import { allowRequest, requestClientKey } from "@/lib/rate-limit";
 import { TTS_SPEED, TTS_VOICE } from "@/lib/tts-voice";
+import { withUsage } from "@/lib/usage-context";
 
 const CACHE_HEADER = {
   memory: "MEMORY",
@@ -9,7 +10,7 @@ const CACHE_HEADER = {
   generated: "MISS",
 } as const;
 
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   try {
     if (!allowRequest(`tts:${requestClientKey(req.headers)}`, 120, 60_000)) {
       return NextResponse.json({ error: "Too many narration requests" }, { status: 429 });
@@ -39,4 +40,9 @@ export async function POST(req: NextRequest) {
     console.error("[TTS]", err);
     return NextResponse.json({ error: "TTS failed" }, { status: 500 });
   }
+}
+
+/** Every AI call made for this request is logged against "tts" (lib/ai-call-log.ts). */
+export function POST(req: NextRequest) {
+  return withUsage({ feature: "tts" }, () => handlePOST(req));
 }

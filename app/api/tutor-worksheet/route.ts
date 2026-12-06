@@ -10,6 +10,7 @@ import { buildTutorWorksheetPrompt } from "@/lib/prompts/tutor";
 import { requireTutor, isAuthErr } from "@/lib/centre";
 import { allowRequest } from "@/lib/rate-limit";
 import type { TutorSolutionQuestion, TutorWorksheet } from "@/types";
+import { withUsage } from "@/lib/usage-context";
 
 
 export const maxDuration = 60;
@@ -31,7 +32,7 @@ const REGENERATION_WINDOW_MS = 600_000;
  * visitor run paid model calls and — with `force` — overwrite the worksheet
  * every tutor is served for a topic.
  */
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   try {
     const auth = await requireTutor();
     if (isAuthErr(auth)) return auth.error;
@@ -174,4 +175,9 @@ export async function POST(req: NextRequest) {
     console.error("tutor-worksheet error:", err);
     return NextResponse.json({ error: "Failed to generate worksheet" }, { status: 500 });
   }
+}
+
+/** Every AI call made for this request is logged against "tutor-worksheet" (lib/ai-call-log.ts). */
+export function POST(req: NextRequest) {
+  return withUsage({ feature: "tutor-worksheet" }, () => handlePOST(req));
 }

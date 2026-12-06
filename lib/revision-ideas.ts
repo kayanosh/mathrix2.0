@@ -169,6 +169,10 @@ export const REVISION_IDEAS: Record<string, string> = {
     "A scatter graph shows whether two things are linked. If the points rise together the correlation is positive, if one falls as the other rises it is negative, and a line of best fit lets you estimate.",
   "statistics::Sampling Methods":
     "A sample is a small group chosen to stand for everyone. It is only fair if every person has the same chance of being picked, and a stratified sample takes the same fraction from each group.",
+  "number::Sets and Set Notation":
+    "A set is a list of things in curly brackets. $A \\cup B$ is everything in either set, $A \\cap B$ only what is in both, and $A'$ everything outside $A$. A Venn diagram shows all of it at once.",
+  "algebra::Differentiation":
+    "Differentiating gives the gradient of a curve anywhere: multiply by the power, then take one off the power. Where the curve turns it is flat, so the gradient there is zero.",
 };
 
 /** The main idea for a subtopic, or an empty string if none has been written. */

@@ -56,6 +56,7 @@ import { boardReady } from "@/lib/board-ready";
 import { checkInputSafety, INJECTION_GUARD } from "@/lib/input-safety";
 import { checkAnonAllowance, recordAnonUse } from "@/lib/anon-usage";
 import { mathsAnswersEquivalent } from "@/lib/ks2-maths-accuracy";
+import { setUsageUser, withUsage } from "@/lib/usage-context";
 
 /* ── Model configuration ─────────────────────────────────────────────────── */
 
@@ -76,7 +77,7 @@ const CRITIC_MAX_TOKENS = 8000;
  *   - "verification_done" → { verification, whiteboard? (if corrected) }
  *   - "error"             → { error: string }
  */
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   // We'll build an SSE stream and return it immediately
   const encoder = new TextEncoder();
 
@@ -203,6 +204,7 @@ export async function POST(req: NextRequest) {
     // ── Auth & Usage Enforcement ─────────────────────────────────
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
+    setUsageUser(user?.id);
 
     if (user) {
       // Authenticated user — check subscription & daily usage
@@ -1489,4 +1491,9 @@ function whiteboardToLegacy(wb: WhiteboardResponse) {
     conclusion: wb.conclusion,
     hint: wb.hint || undefined,
   };
+}
+
+/** Every AI call made for this request is logged against "chat" (lib/ai-call-log.ts). */
+export function POST(req: NextRequest) {
+  return withUsage({ feature: "chat" }, () => handlePOST(req));
 }

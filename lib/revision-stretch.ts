@@ -462,6 +462,18 @@ export const HIGHER_STRETCH: Record<string, string[]> = {
     "say why a method of sampling is biased and how to improve it",
     "describe how to take a random sample from a numbered list",
   ],
+  "number::Sets and Set Notation": [
+    "a Venn diagram with three sets, filled in from the centre outwards, then $n(A \\cap B')$ or similar read off it",
+    "shade or describe regions such as $(A \\cup B)'$ and $A' \\cap B$ in words and in set notation",
+    "a problem where one region is unknown, $x$, and the totals lead to an equation",
+    "list a set defined by a rule, such as $\\{x : x \\text{ is a prime number}, 10 < x < 30\\}$",
+  ],
+  "algebra::Differentiation": [
+    "find a turning point and use the second derivative to say whether it is a maximum or a minimum",
+    "differentiate terms with negative or fractional powers, such as $\\frac{4}{x}$ or $\\sqrt{x}$",
+    "find the value of $x$ where the gradient of a curve has a given value",
+    "a real-life maximum or minimum: the largest area or volume for a given length",
+  ],
 };
 
 /** The kinds of hard question on a topic at Higher, or an empty list. */

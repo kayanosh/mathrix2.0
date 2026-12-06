@@ -14,7 +14,7 @@
  *   - A question whose answer the checking model does not agree with is taken
  *     off the sheet. A wrong mark scheme is worse than a shorter sheet.
  */
-import { GCSE_SYLLABUS, getSubtopicsForTier, isHigherOnly } from "./syllabus";
+import { GCSE_SYLLABUS, getSubtopicsForTier, isHigherOnly, qualificationFor, tierLabel } from "./syllabus";
 import { mathsInDollars, restoreLatex } from "./maths-text";
 import { plainLanguage } from "./plain-language";
 import type { SyllabusTopic } from "@/types";
@@ -144,13 +144,15 @@ export function sheetsFor(board: SheetBoard, tier: SheetTier) {
 // ── Writing ─────────────────────────────────────────────────────────────────
 
 export function buildSheetPrompt(request: SheetRequest): string {
+  const tier = tierLabel(request.board, request.tier);
   const tierLine =
     request.tier === "higher"
-      ? "Higher tier (grades 4–9). The easy questions are grade 4–5. The hard and exam-style questions must be grade 7–9 standard, the kind found near the end of a Higher paper."
-      : "Foundation tier (grades 1–5). Nothing beyond grade 5.";
-  return `You write GCSE Mathematics exam questions for UK students, in the style of ${request.board} papers.
+      ? `${tier} tier (grades 4–9). The easy questions are grade 4–5. The hard and exam-style questions must be grade 7–9 standard, the kind found near the end of a ${tier} paper.`
+      : `${tier} tier (grades 1–5). Nothing beyond grade 5.`;
+  const qualification = qualificationFor(request.board);
+  return `You write ${qualification} Mathematics exam questions, in the style of ${request.board} papers.
 
-Write a question sheet on this one subtopic of the ${request.board} GCSE Maths syllabus:
+Write a question sheet on this one subtopic of the ${request.board} ${qualification} Maths syllabus:
 Topic: ${request.topic.name}
 Subtopic: ${request.subtopic}
 ${tierLine}

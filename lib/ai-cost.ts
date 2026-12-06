@@ -39,7 +39,31 @@ export const MODEL_PRICING: Record<string, ModelPrice> = {
   // OpenAI: cached input is half price.
   "gpt-4o": { inputPerM: 2.5, outputPerM: 10, cachedInputPerM: 1.25 },
   "gpt-4o-mini": { inputPerM: 0.15, outputPerM: 0.6, cachedInputPerM: 0.075 },
+  // OpenAI embeddings (lib/rag.ts): input only.
+  "text-embedding-3-small": { inputPerM: 0.02, outputPerM: 0 },
+  "text-embedding-3-large": { inputPerM: 0.13, outputPerM: 0 },
 };
+
+/**
+ * Speech, priced per million characters read aloud. OpenAI's are its list
+ * prices; ElevenLabs bills by plan, so its rate is ELEVENLABS_USD_PER_1K_CHARS
+ * (what the plan costs divided by its characters), $0.22 per 1,000 unless set.
+ */
+const TTS_PER_M_CHARS: Record<string, number> = {
+  "tts-1": 15,
+  "tts-1-hd": 30,
+  "gpt-4o-mini-tts": 15,
+};
+
+/** The cost of reading `characters` aloud, or null when the price is not known. */
+export function ttsCost(provider: string, model: string, characters: number): number | null {
+  if (provider === "elevenlabs") {
+    const perThousand = Number(process.env.ELEVENLABS_USD_PER_1K_CHARS || 0.22);
+    return (characters / 1000) * (Number.isFinite(perThousand) ? perThousand : 0.22);
+  }
+  const perM = TTS_PER_M_CHARS[model];
+  return perM === undefined ? null : (characters / 1_000_000) * perM;
+}
 
 export function isKnownModel(model: string): boolean {
   return Object.prototype.hasOwnProperty.call(MODEL_PRICING, model);

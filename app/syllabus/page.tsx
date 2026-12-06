@@ -5,20 +5,23 @@ import Link from "next/link";
 import { Sparkles, ArrowRight, BookOpen, Filter, GraduationCap } from "lucide-react";
 import { AnimatePresence } from "framer-motion";
 import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
-import { GCSE_SYLLABUS, getSubtopicsForTier, isHigherOnly } from "@/lib/syllabus";
-import type { ExamBoard, GCSETier } from "@/types";
+import { GCSE_SYLLABUS, getSubtopicsForTier, isHigherOnly, tierLabel, type SyllabusBoard } from "@/lib/syllabus";
+import type { GCSETier } from "@/types";
 
-const BOARDS: Array<Extract<ExamBoard, "AQA" | "Edexcel" | "OCR">> = ["AQA", "Edexcel", "OCR"];
+const BOARDS = Object.keys(GCSE_SYLLABUS) as SyllabusBoard[];
 const TIERS: GCSETier[] = ["foundation", "higher"];
 
 const BOARD_LABELS: Record<string, string> = {
   AQA: "AQA (8300)",
   Edexcel: "Edexcel (1MA1)",
   OCR: "OCR (J560)",
+  Eduqas: "Eduqas (C300)",
+  "Edexcel IGCSE": "Edexcel IGCSE (4MA1)",
+  "Cambridge IGCSE": "Cambridge IGCSE (0580)",
 };
 
 export default function SyllabusPage() {
-  const [board, setBoard] = useState<Extract<ExamBoard, "AQA" | "Edexcel" | "OCR">>("AQA");
+  const [board, setBoard] = useState<SyllabusBoard>("AQA");
   const [tier, setTier] = useState<GCSETier>("higher");
   const [expandedTopics, setExpandedTopics] = useState<Set<string>>(new Set());
   // The subtopic Mr Mathrix is teaching on the whiteboard, over this page.
@@ -84,7 +87,8 @@ export default function SyllabusPage() {
             GCSE Maths Syllabus
           </h1>
           <p className="text-gray-500 max-w-xl">
-            Browse the full GCSE Maths syllabus for AQA, Edexcel and OCR.
+            Browse the full GCSE Maths syllabus for AQA, Edexcel, OCR and Eduqas, and the Edexcel and
+            Cambridge International GCSEs.
             Filter by exam board and tier. Click any subtopic to start learning with the AI tutor.
           </p>
         </div>
@@ -97,7 +101,7 @@ export default function SyllabusPage() {
           </div>
 
           {/* Exam Board selector */}
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             {BOARDS.map((b) => (
               <button
                 key={b}
@@ -127,7 +131,7 @@ export default function SyllabusPage() {
                     : "bg-white text-gray-500 hover:text-gray-900 border border-gray-200"
                 }`}
               >
-                {t}
+                {tierLabel(board, t)}
               </button>
             ))}
           </div>
@@ -142,7 +146,7 @@ export default function SyllabusPage() {
                 : "bg-emerald-100 text-emerald-700"
             }`}
           >
-            {tier === "higher" ? "Higher Tier" : "Foundation Tier"}
+            {tierLabel(board, tier)} Tier
           </span>
           <span className="text-xs text-gray-600">
             {tier === "higher"

@@ -12,7 +12,7 @@
  * (planExam), not from the model, so every subtopic is covered and the paper
  * climbs from easy to exam-style the way a real one does.
  */
-import { GCSE_SYLLABUS, getSubtopicsForTier } from "./syllabus";
+import { GCSE_SYLLABUS, getSubtopicsForTier, qualificationFor, tierLabel } from "./syllabus";
 import { SHEET_BOARDS, type SheetBoard, type SheetQuestion, type SheetTier } from "./topic-sheets";
 import type { SyllabusTopic } from "@/types";
 
@@ -129,18 +129,20 @@ export function buildExamPrompt(
   /** Questions already in the exam, when writing replacements. */
   existing: string[] = [],
 ): string {
+  const tier = tierLabel(request.board, request.tier);
   const tierLine =
     request.tier === "higher"
-      ? "Higher tier (grades 4–9). Easy questions are grade 4–5; hard and exam-style questions are grade 7–9, the kind near the end of a Higher paper."
-      : "Foundation tier (grades 1–5). Nothing beyond grade 5; hard and exam-style questions are grade 4–5.";
+      ? `${tier} tier (grades 4–9). Easy questions are grade 4–5; hard and exam-style questions are grade 7–9, the kind near the end of a ${tier} paper.`
+      : `${tier} tier (grades 1–5). Nothing beyond grade 5; hard and exam-style questions are grade 4–5.`;
+  const qualification = qualificationFor(request.board);
   const plan = slots.map((s) => `${s.slot}. [${DIFFICULTY_TEXT[s.difficulty]}] ${s.subtopic}`).join("\n");
   const already =
     existing.length > 0
       ? `\nThese questions are already in the exam. Yours must be different from all of them: a different situation and different numbers.\n${existing.map((q) => `- ${q}`).join("\n")}\n`
       : "";
-  return `You write GCSE Mathematics exam questions for UK students, in the style of ${request.board} papers.
+  return `You write ${qualification} Mathematics exam questions, in the style of ${request.board} papers.
 
-Write questions for an end-of-topic exam on "${request.topic.name}" for the ${request.board} GCSE Maths syllabus.
+Write questions for an end-of-topic exam on "${request.topic.name}" for the ${request.board} ${qualification} Maths syllabus.
 ${tierLine}
 
 Write exactly ${slots.length} questions, one for each line of this plan. Each line gives the question's number ("slot"), how hard it is, and the subtopic it must test:

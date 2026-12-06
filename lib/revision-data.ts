@@ -12,6 +12,8 @@ export interface RevisionSubtopic {
   startPage: number;
   endPage: number;
   higherOnly?: boolean;
+  /** Only on these boards (International GCSE topics). Missing: on every board. */
+  boards?: string[];
 }
 
 export interface RevisionTopic {
@@ -46,6 +48,7 @@ export const REVISION_TOPICS: RevisionTopic[] = [
       { name: "Upper and Lower Bounds", startPage: 0, endPage: 0, higherOnly: true },
       { name: "Recurring Decimals to Fractions", startPage: 0, endPage: 0, higherOnly: true },
       { name: "Growth and Decay", startPage: 0, endPage: 0, higherOnly: true },
+      { name: "Sets and Set Notation", startPage: 0, endPage: 0, boards: ["Edexcel IGCSE", "Cambridge IGCSE"] },
     ],
   },
   {
@@ -77,6 +80,7 @@ export const REVISION_TOPICS: RevisionTopic[] = [
       { name: "Completing the Square", startPage: 0, endPage: 0, higherOnly: true },
       { name: "Algebraic Fractions", startPage: 0, endPage: 0, higherOnly: true },
       { name: "Equation of a Circle", startPage: 0, endPage: 0, higherOnly: true },
+      { name: "Differentiation", startPage: 0, endPage: 0, higherOnly: true, boards: ["Edexcel IGCSE", "Cambridge IGCSE"] },
     ],
   },
   {

@@ -75,6 +75,7 @@ import {
   hardenKS2MathsPracticeAnswers,
   mathsAnswersEquivalent,
 } from "@/lib/ks2-maths-accuracy";
+import { withUsage } from "@/lib/usage-context";
 
 /** A lesson as the caller's role may see it, with its wording made plain. */
 function plainLesson<T extends Record<string, unknown>>(
@@ -820,7 +821,7 @@ function addNegativeNumberVisual(
  * single step-by-step explanation for one question (kind: "explain"). Works for
  * every subject; maths content uses inline $...$ for any symbols/numbers.
  */
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   try {
     if (!allowRequest(`ks2-lesson:${requestClientKey(req.headers)}`, 120, 600_000)) {
       return NextResponse.json({ error: "Too many lesson requests" }, { status: 429 });
@@ -1601,4 +1602,9 @@ Use 3-5 sections, ${teachingSubject ? "3-6" : "2-4"} meaningful worked-example s
     Sentry.captureException(err, { tags: { route: "api/ks2-lesson" } });
     return NextResponse.json({ error: "Failed to generate lesson" }, { status: 500 });
   }
+}
+
+/** Every AI call made for this request is logged against "ks2-lesson" (lib/ai-call-log.ts). */
+export function POST(req: NextRequest) {
+  return withUsage({ feature: "ks2-lesson" }, () => handlePOST(req));
 }

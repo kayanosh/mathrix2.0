@@ -7,6 +7,7 @@ import { withOpenAIModelFallback } from "@/lib/openai-retry";
 import { MARKED_QUIZ_RULES } from "@/lib/ks2-quiz-marking";
 import { newQuiz, questionsForPupil, sealQuiz } from "@/lib/ks2-quiz-session";
 import { createClient } from "@/lib/supabase/server";
+import { withUsage } from "@/lib/usage-context";
 
 const QUIZ_MODEL = process.env.OPENAI_KS2_QUIZ_MODEL || LUNA_MODEL;
 const QUIZ_FALLBACK_MODEL =
@@ -35,7 +36,7 @@ interface QuizQuestion {
  * scheme so the pupil can self-mark (works for all subjects, including English
  * and Arabic where free-text auto-grading is unreliable).
  */
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   try {
     if (!allowRequest(`ks2-quiz:${requestClientKey(req.headers)}`, 180, 600_000)) {
       return NextResponse.json({ error: "Too many quiz requests" }, { status: 429 });
@@ -151,4 +152,9 @@ ${englishQuizExtra(subject, topic, subtopics)}`;
     console.error("ks2-quiz error:", err);
     return NextResponse.json({ error: "Failed to generate quiz" }, { status: 500 });
   }
+}
+
+/** Every AI call made for this request is logged against "ks2-quiz" (lib/ai-call-log.ts). */
+export function POST(req: NextRequest) {
+  return withUsage({ feature: "ks2-quiz" }, () => handlePOST(req));
 }

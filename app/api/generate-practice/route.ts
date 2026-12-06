@@ -5,6 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { allowRequest, requestClientKey } from "@/lib/rate-limit";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
+import { withUsage } from "@/lib/usage-context";
 
 /**
  * Generate one practice question.
@@ -25,7 +26,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 
 /** Matches the free chat allowance in app/api/chat/route.ts. */
 
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   try {
     // 1. Burst guard — cheap, and catches a runaway client before auth work.
     if (!allowRequest(`generate-practice:${requestClientKey(req.headers)}`, 30, 60_000)) {
@@ -131,4 +132,9 @@ Return ONLY the question text — no answer, no explanation, no preamble.`;
     console.error("generate-practice error:", err);
     return NextResponse.json({ error: "Failed to generate question" }, { status: 500 });
   }
+}
+
+/** Every AI call made for this request is logged against "practice" (lib/ai-call-log.ts). */
+export function POST(req: NextRequest) {
+  return withUsage({ feature: "practice" }, () => handlePOST(req));
 }

@@ -5,6 +5,7 @@ import { ks2LessonCacheKey } from "@/lib/ks2-lesson-cache";
 import { hardenKS2MathsPracticeAnswers } from "@/lib/ks2-maths-accuracy";
 import { deepRepairStrings } from "@/lib/validate";
 import { judgeGuided, type GuidedLessonLike, type GuidedSource } from "@/lib/ks2-guided";
+import { withUsage } from "@/lib/usage-context";
 
 /**
  * POST /api/ks2-guided
@@ -20,7 +21,7 @@ import { judgeGuided, type GuidedLessonLike, type GuidedSource } from "@/lib/ks2
  * check it themselves. That is the point of guided practice: it is where a
  * pupil is helped to the answer, not tested on it.
  */
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   if (!allowRequest(`ks2-guided:${requestClientKey(req.headers)}`, 300, 600_000)) {
     return NextResponse.json({ error: "Slow down a little, then try again." }, { status: 429 });
   }
@@ -52,4 +53,9 @@ export async function POST(req: NextRequest) {
   if (!source?.question) return NextResponse.json({ error: "That question is not in this lesson." }, { status: 404 });
 
   return NextResponse.json(judgeGuided(source, response, tries), { headers: { "Cache-Control": "private, no-store" } });
+}
+
+/** Every AI call made for this request is logged against "ks2-guided" (lib/ai-call-log.ts). */
+export function POST(req: NextRequest) {
+  return withUsage({ feature: "ks2-guided" }, () => handlePOST(req));
 }

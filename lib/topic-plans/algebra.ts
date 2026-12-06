@@ -7,6 +7,103 @@ import type { TopicPlan } from "./types";
  * simplifying something.
  */
 export const ALGEBRA_PLANS: TopicPlan[] = [
+  // International GCSE only (Edexcel 4MA1 and Cambridge 0580, Extended/Higher).
+  {
+    id: "differentiation",
+    strand: "algebra",
+    title: "Differentiation",
+    subtopics: ["Differentiation and turning points", "Differentiation"],
+    match: [/differentiat/i, /\bdy\s*\/\s*dx\b|\\frac\s*\{\s*dy\s*\}\s*\{\s*dx\s*\}/i, /\bderivative\b/i, /\bd\^?2y/i],
+    needsFirst: "Working with powers, including $x^0 = 1$, $\\frac{1}{x} = x^{-1}$ and $\\sqrt{x} = x^{\\frac{1}{2}}$.",
+    bigIdea:
+      "Differentiating gives a formula for the gradient of a curve at any point. Where the curve turns, it is flat for a moment, so its gradient there is zero.",
+    method: [
+      "Write every term as a number times a power of $x$.",
+      "Differentiate each term: multiply by the power, then take one off the power. A number on its own goes to zero.",
+      "For the gradient at a point, put that value of $x$ into $\\frac{dy}{dx}$.",
+      "For a turning point, set $\\frac{dy}{dx} = 0$, solve for $x$, then put each $x$ back into the curve's equation for $y$.",
+      "To say which kind it is, differentiate again: a positive $\\frac{d^2y}{dx^2}$ is a minimum, a negative one a maximum.",
+    ],
+    mistake: {
+      wrong: "Differentiating $x^3 + 5$ to $3x^2 + 5$, keeping the number on its own.",
+      right: "A number on its own has no $x$, so its gradient is zero: $x^3 + 5$ differentiates to $3x^2$.",
+    },
+    check: "Put an $x$ a little either side of a turning point into $\\frac{dy}{dx}$: the sign should change from $-$ to $+$ at a minimum, $+$ to $-$ at a maximum.",
+    ask: "What is $\\frac{dy}{dx}$ at the turning point?",
+    marks:
+      "One mark for each term differentiated correctly, a method mark for setting the derivative to zero, and accuracy marks for both coordinates of the turning point.",
+    version: 1,
+  },
+  {
+    id: "graphs-of-functions",
+    strand: "algebra",
+    title: "Graphs of functions",
+    subtopics: ["Quadratic and other graphs", "Graphs of functions", "Sketching curves", "Graphs in practical situations"],
+    match: [
+      /(?:draw|plot|sketch)[^.?!]*graph of\s*y\s*=[^.?!]*(?:x\s*\^|x²|x³|\\frac|\/\s*x\b|\d\s*\^\s*x)/i,
+      /table of values/i,
+      /\b(?:cubic|reciprocal|exponential) (?:graph|curve|function)/i,
+      /conversion graph/i,
+    ],
+    needsFirst: "Substituting positive and negative numbers into an expression, and plotting coordinates.",
+    bigIdea:
+      "A graph is every point that makes the equation true. Its shape comes from the highest power: a quadratic makes a U or an upside-down U, a cubic an S, and $\\frac{1}{x}$ two curves that never touch the axes.",
+    picture: { block: "coordinate_graph", draw: "Plot the points from the table and join them with a smooth curve, not straight lines." },
+    method: [
+      "Make a table of values: put each $x$ into the equation to find $y$, taking care with negative numbers.",
+      "Plot each pair $(x, y)$ on the grid.",
+      "Join the points with one smooth curve. A quadratic has a rounded bottom (or top), never a point.",
+      "To solve an equation from the graph, read off the $x$ values where the curve meets the line or the $x$-axis.",
+    ],
+    mistake: {
+      wrong: "Working out $(-2)^2$ as $-4$ in the table, so one side of the curve goes the wrong way.",
+      right: "A negative number squared is positive: $(-2)^2 = 4$. Use brackets on the calculator.",
+    },
+    check: "Look at the shape: a quadratic should be symmetrical about its lowest or highest point; a point off the curve means a mistake in the table.",
+    ask: "What is $y$ when $x = -2$?",
+    marks: "Marks for a correct table, for plotting the points, and for a smooth curve through them; readings from the graph are marked to a small tolerance.",
+    version: 1,
+  },
+  {
+    id: "straight-line-graphs",
+    strand: "algebra",
+    title: "Straight line graphs",
+    subtopics: [
+      "Straight line graphs",
+      "Coordinates and drawing linear graphs",
+      "Gradient",
+      "Equation of a straight line",
+      "Parallel lines",
+      "Perpendicular lines",
+      "Length and midpoint",
+    ],
+    match: [
+      /(?:draw|plot)[^.?!]*graph of\s*y\s*=\s*-?\d*\.?\d*\s*x\s*[+\-]\s*\d/i,
+      /mid-?point of (?:the )?(?:line|segment|[A-Z]{2}\b)/i,
+      /length of (?:the )?line (?:segment|joining)/i,
+      /perpendicular to (?:the )?line/i,
+      /parallel to (?:the )?line/i,
+      /y-?intercept/i,
+    ],
+    needsFirst: "Plotting coordinates in all four quadrants, and substituting into $y = mx + c$.",
+    bigIdea:
+      "Every straight line is $y = mx + c$: $m$ is how steep it is (up for each one along) and $c$ is where it crosses the $y$-axis. Parallel lines have the same $m$; perpendicular lines have gradients that multiply to $-1$.",
+    picture: { block: "coordinate_graph", draw: "Draw the line through its two points and mark a step one along and $m$ up on it." },
+    method: [
+      "Gradient: divide the change in $y$ by the change in $x$ between two points on the line.",
+      "Equation: put the gradient into $y = mx + c$, then a point on the line, and solve for $c$.",
+      "Parallel line: keep the same gradient. Perpendicular line: use $-1$ divided by the gradient.",
+      "Midpoint: the mean of the $x$ values and the mean of the $y$ values. Length: Pythagoras on the change in $x$ and the change in $y$.",
+    ],
+    mistake: {
+      wrong: "Dividing the change in $x$ by the change in $y$, so the gradient is upside down.",
+      right: "Gradient is up over along: change in $y$ divided by change in $x$.",
+    },
+    check: "Put both points into the equation you found: each should make it true.",
+    ask: "What is the gradient of the line?",
+    marks: "One mark for the gradient, one for the intercept, and one for the full equation; midpoint and length questions give a mark for the method.",
+    version: 1,
+  },
   {
     id: "algebraic-proof",
     strand: "algebra",
@@ -66,7 +163,7 @@ export const ALGEBRA_PLANS: TopicPlan[] = [
     id: "inverse-composite-functions",
     strand: "algebra",
     title: "Inverse and composite functions",
-    subtopics: ["Inverse and composite functions"],
+    subtopics: ["Inverse and composite functions", "Function notation, composite and inverse functions"],
     match: [/\b[fgh]\s*\^\s*\{?-1\}?\s*\(/i, /\binverse (?:function|of [fgh])/i, /\b[fgh]{2}\s*\(/i, /\b[fgh]\s*\(\s*[fgh]\s*\(/i, /composite function/i],
     needsFirst: "Function notation and rearranging a formula.",
     bigIdea:
@@ -139,7 +236,7 @@ export const ALGEBRA_PLANS: TopicPlan[] = [
     id: "quadratic-formula",
     strand: "algebra",
     title: "The quadratic formula",
-    subtopics: ["The quadratic formula"],
+    subtopics: ["The quadratic formula", "The quadratic formula and completing the square"],
     match: [/quadratic formula/i, /solve[^.?!]*x\s*\^\s*\{?2[^.?!]*(?:decimal places?|significant figures?|d\.?p|s\.?f)/i, /solve[^.?!]*x\s*\^\s*\{?2[^.?!]*\.\s*give your answers? (?:correct )?to/i, /discriminant/i],
     needsFirst: "Substituting negative numbers into a formula and using brackets on a calculator.",
     bigIdea:
@@ -165,7 +262,7 @@ export const ALGEBRA_PLANS: TopicPlan[] = [
     id: "simultaneous-equations",
     strand: "algebra",
     title: "Simultaneous equations",
-    subtopics: ["Simultaneous equations", "Simultaneous equations (linear)", "Simultaneous equations (one linear, one quadratic)"],
+    subtopics: ["Simultaneous equations", "Simultaneous equations (linear)", "Simultaneous equations (one linear, one quadratic)", "Simultaneous linear equations", "Simultaneous equations with a quadratic"],
     match: [/simultaneous/i, /\bsolve\b[^?]*\b[a-z]\s*[+\-]\s*\d*[a-z]\s*=[^?]*\band\b[^?]*=/i, /\d*x\s*[+\-]\s*\d*y\s*=\s*-?\d+[^?]*\d*x\s*[+\-]\s*\d*y\s*=\s*-?\d+/i],
     needsFirst: "Solving a linear equation and substituting a value into an expression.",
     bigIdea:
@@ -191,7 +288,7 @@ export const ALGEBRA_PLANS: TopicPlan[] = [
     id: "inequalities",
     strand: "algebra",
     title: "Inequalities",
-    subtopics: ["Inequalities on a number line", "Inequalities"],
+    subtopics: ["Inequalities on a number line", "Inequalities", "Quadratic inequalities"],
     match: [/inequalit/i, /\bsolve\b[^.?!]*[<>≤≥]/i, /(?:\\leq|\\geq|\\le\b|\\ge\b|<=|>=)/i, /integer(?:s| values)?[^.?!]*(?:satisf|such that)/i],
     needsFirst: "Solving linear equations, and reading the signs $<$, $>$, $\\leq$ and $\\geq$.",
     bigIdea:
@@ -221,7 +318,7 @@ export const ALGEBRA_PLANS: TopicPlan[] = [
     id: "sequences",
     strand: "algebra",
     title: "Sequences and the nth term",
-    subtopics: ["Sequences (nth term)", "Sequences and nth term", "Sequences"],
+    subtopics: ["Sequences (nth term)", "Sequences and nth term", "Sequences", "Sequences and the nth term", "Arithmetic series"],
     match: [/n\s*-?\s*th term/i, /\bsequence\b/i, /next (?:two |three )?terms?/i, /term-to-term|arithmetic progression|geometric progression|fibonacci/i],
     needsFirst: "Times tables, and substituting a number for $n$.",
     bigIdea:
@@ -301,7 +398,7 @@ export const ALGEBRA_PLANS: TopicPlan[] = [
     id: "quadratic-equations",
     strand: "algebra",
     title: "Solving quadratic equations",
-    subtopics: ["Solving quadratic equations", "Solving quadratics"],
+    subtopics: ["Solving quadratic equations", "Solving quadratics", "Quadratic equations"],
     match: [/\bsolve\b[^.?!]*x\s*(?:\^\s*\{?2|²)/i, /quadratic equation/i, /\bsolve\b[^.?!]*\([^)]*x[^)]*\)\s*\([^)]*x[^)]*\)\s*=\s*0/i],
     needsFirst: "Factorising a quadratic into two brackets.",
     bigIdea:
@@ -379,7 +476,7 @@ export const ALGEBRA_PLANS: TopicPlan[] = [
     id: "linear-equations",
     strand: "algebra",
     title: "Solving linear equations",
-    subtopics: ["Solving linear equations", "Solving equations (linear)"],
+    subtopics: ["Solving linear equations", "Solving equations (linear)", "Linear equations", "Equations and inequalities"],
     match: [/\bsolve\b[^.?!]*=/i, /find (?:the value of )?[a-z]\b[^.?!]*=/i],
     not: [/\^\s*\{?\s*[2-9]|²|³|simultaneous|quadratic|inequalit|[<>≤≥]|\band\b[^.?!]*=|sin|cos|tan|\\frac\{[^}]*\}\{[^}]*[a-z]/i],
     needsFirst: "Adding and subtracting negative numbers, and that $3x$ means 3 times $x$.",
@@ -406,7 +503,7 @@ export const ALGEBRA_PLANS: TopicPlan[] = [
     id: "simplifying-expressions",
     strand: "algebra",
     title: "Simplifying expressions",
-    subtopics: ["Simplifying expressions", "Simplifying and substituting", "Expressions, equations and formulae"],
+    subtopics: ["Simplifying expressions", "Simplifying and substituting", "Expressions, equations and formulae", "Use of symbols and simplifying", "Expressions and formulae", "Algebraic manipulation"],
     match: [/\bsimplify\b/i, /collect(?:ing)? like terms/i, /\bsubstitut/i, /find the value of[^.?!]*when\s+[a-z]\s*=/i, /write an expression/i],
     needsFirst: "That $3a$ means $3 \\times a$, and adding and subtracting negative numbers.",
     bigIdea:

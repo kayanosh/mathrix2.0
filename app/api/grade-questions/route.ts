@@ -5,6 +5,7 @@ import { gradeTopicById, type GradeTopic } from "@/lib/grade-topics";
 import { assembleGradeSheet, buildGradeSheetPrompt, gradeSheetKey, readSavedGradeSheet, type GradeSheet } from "@/lib/grade-sheets";
 import { SHEET_MIN_QUESTIONS } from "@/lib/topic-sheets";
 import { checkSheetQuestions, writeSheetQuestions } from "@/lib/sheet-generation";
+import { withUsage } from "@/lib/usage-context";
 
 export const maxDuration = 120;
 
@@ -52,7 +53,7 @@ async function saveSheet(key: string, topic: GradeTopic, sheet: GradeSheet): Pro
  * The saved question sheet for a topic on the "Topics by grade" page, written
  * and checked first if nobody has opened that topic before.
  */
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));
     const topic = gradeTopicById(String(body.topic ?? ""));
@@ -82,4 +83,9 @@ export async function POST(req: NextRequest) {
     console.error("[GradeSheet]", err);
     return NextResponse.json({ error: "Could not load those questions. Please try again." }, { status: 500 });
   }
+}
+
+/** Every AI call made for this request is logged against "grade-sheets" (lib/ai-call-log.ts). */
+export function POST(req: NextRequest) {
+  return withUsage({ feature: "grade-sheets" }, () => handlePOST(req));
 }

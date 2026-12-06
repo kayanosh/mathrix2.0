@@ -8,11 +8,12 @@ import { AnimatePresence } from "framer-motion";
 import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
 import { PaperMarkScheme, PaperQuestions, asWhiteboardQuestion } from "@/components/topics/PaperQuestions";
 import { resolveSheetRequest, sheetHref, type TopicSheet } from "@/lib/topic-sheets";
+import { qualificationFor, tierLabel } from "@/lib/syllabus";
 
 type View = "questions" | "mark-scheme";
 
-function tierName(tier: string): string {
-  return tier === "higher" ? "Higher" : "Foundation";
+function tierName(board: string, tier: string): string {
+  return tierLabel(board, tier === "higher" ? "higher" : "foundation");
 }
 
 function Sheet() {
@@ -63,7 +64,7 @@ function Sheet() {
   useEffect(() => {
     if (!sheet) return;
     const previous = document.title;
-    document.title = `${sheet.board} ${tierName(sheet.tier)} - ${sheet.subtopic} - ${
+    document.title = `${sheet.board} ${tierName(sheet.board, sheet.tier)} - ${sheet.subtopic} - ${
       view === "mark-scheme" ? "Mark scheme" : "Questions"
     }`;
     return () => {
@@ -148,7 +149,7 @@ function Sheet() {
         <article className="tutor-print-root bg-white">
           <header className="border-b-2 border-gray-900 pb-3 mb-6">
             <p className="text-xs uppercase tracking-wide text-gray-500">
-              {sheet.board} GCSE Maths · {tierName(sheet.tier)} · {sheet.topicName}
+              {sheet.board} {/IGCSE/.test(sheet.board) ? "" : `${qualificationFor(sheet.board)} `}Maths · {tierName(sheet.board, sheet.tier)} · {sheet.topicName}
             </p>
             <h1 className="text-2xl font-extrabold text-gray-900 mt-1">
               {sheet.subtopic}

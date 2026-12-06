@@ -36,6 +36,7 @@ import {
   type Solution,
 } from "@/lib/revision-sets";
 import type { WhiteboardResponse } from "@/types/whiteboard";
+import { withUsage } from "@/lib/usage-context";
 
 export const maxDuration = 120;
 
@@ -279,7 +280,7 @@ async function check(
  * it before. A question that fails a check is written again once; if it fails
  * again it is left out. A wrong worked answer is worse than a shorter lesson.
  */
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));
     const request = resolveRevisionRequest(body);
@@ -378,4 +379,9 @@ export async function POST(req: NextRequest) {
     console.error("[RevisionSet]", err);
     return NextResponse.json({ error: "Could not load those questions. Please try again." }, { status: 500 });
   }
+}
+
+/** Every AI call made for this request is logged against "revision" (lib/ai-call-log.ts). */
+export function POST(req: NextRequest) {
+  return withUsage({ feature: "revision" }, () => handlePOST(req));
 }

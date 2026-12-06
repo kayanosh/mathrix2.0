@@ -42,6 +42,7 @@ export interface Box {
 
 /** One of several answers on labelled lines: "x = ____   y = ____". */
 export interface AnswerSlot {
+  /** "x" for "x = ....."; empty for one of a row of lines filled in order ("smallest ... largest"). */
   label: string;
   x: number;
   y: number;
@@ -97,6 +98,48 @@ interface Anchor {
 
 const DOTS = /\.{8,}/;
 const ANSWER_LABEL = /^Answer\b/;
+
+export interface DotLine {
+  /** Printed before the dots on the same piece of text: "$", "£", "=". */
+  prefix: string;
+  /** Printed after them: units and the marks, "hectares [3]", "km". */
+  suffix: string;
+  /** Where the dots start and end, as a share of the text's width. */
+  from: number;
+  to: number;
+  /** "( ...... , ...... )": coordinates, written inside the printed brackets. */
+  brackets?: boolean;
+}
+
+/**
+ * A line of dots to write an answer on, as the boards print it: "........",
+ * Eduqas's "… … … . . . .", or with something on the same piece of text, as
+ * Cambridge and Pearson's International GCSE print it: "$........",
+ * "= ........" (a labelled line), "........ km [3]". Null when it is not one.
+ */
+export function dotLine(text: string): DotLine | null {
+  const m = text.match(/[.…](?:\s*[.…]){7,}/);
+  if (!m || m.index === undefined) return null;
+  const prefix = text.slice(0, m.index).trim();
+  const suffix = text.slice(m.index + m[0].length).trim();
+  // A sentence that happens to have dots in it is not an answer line.
+  if (prefix.length > 3 || suffix.length > 30) return null;
+  const length = Math.max(1, text.length);
+  // Coordinates: "( ...... , ...... ) [2]" is one line, from the first dots to the last.
+  const pair = prefix === "(" && suffix.match(/^,\s*(?:[.…]\s*){4,}\)/);
+  if (pair) {
+    const close = text.indexOf(")", m.index + m[0].length) + 1;
+    return { prefix: "", suffix: text.slice(close).trim(), from: m.index / length, to: (close - 1) / length, brackets: true };
+  }
+  return { prefix, suffix, from: m.index / length, to: (m.index + m[0].length) / length };
+}
+
+/** The words of a dot line's suffix that are printed on the line: its units, not its marks. */
+function printedAfter(suffix: string): string[] {
+  return suffix
+    .split(/\s+/)
+    .filter((t) => t && !/^\[\d+\]$|^\(\d+\)$/.test(t));
+}
 /** Marks and margin notes: not the part's own words. */
 const NOT_QUESTION_TEXT =
   /^\(\d+\)$|^\[\d+(?: marks?)?\]$|^\(Total for Question|^Do not write|^outside the$|^box$|^Turn over|^Total for|^DO NOT WRITE/i;
@@ -114,7 +157,7 @@ function readingOrder(items: PdfText[]): PdfText[] {
 /** Where "(a)" labels sit on this paper, from the left of the page. */
 export function partLabelColumn(pages: PdfPage[]): number {
   const xs = pages
-    .flatMap((p) => p.items.filter((i) => /^\([a-h]\)$/.test(i.str.trim()) && i.x < p.width * 0.25).map((i) => i.x))
+    .flatMap((p) => p.items.filter((i) => /^\([a-h]\)(?:\s|$)/.test(i.str.trim()) && i.x < p.width * 0.25).map((i) => i.x))
     .sort((a, b) => a - b);
   return xs.length ? xs[Math.floor(xs.length / 2)] : 80;
 }
@@ -128,8 +171,9 @@ export function findStarts(pages: PdfPage[]): Start[] {
   pages.forEach((page, p) => {
     for (const item of readingOrder(page.items.filter((i) => inBody(page, i)))) {
       const s = item.str.trim();
-      if (/^\d{1,2}$/.test(s) && item.x < partX - 6 && item.x < page.width * 0.2) {
-        const n = Number(s);
+      // "7", or "7." as Eduqas prints it.
+      if (/^\d{1,2}\.?$/.test(s) && item.x < partX - 6 && item.x < page.width * 0.2) {
+        const n = Number(s.replace(".", ""));
         // The first question seen, then the next one or close to it (a
         // question can be left off a list), so a stray number is not taken.
         if (q === 0 || (n > q && n <= q + 3)) {
@@ -150,13 +194,14 @@ export function findStarts(pages: PdfPage[]): Start[] {
         starts.push({ ref: `${q}(${part})`, page: p, y: item.y });
         continue;
       }
-      const letter = s.match(/^\(([a-h])\)$/);
+      // "(b)", or "(b) Work out …" printed as one piece (older International GCSE papers).
+      const letter = s.match(/^\(([a-h])\)(?:\s|$)/);
       if (letter && q && Math.abs(item.x - partX) < 12) {
         part = letter[1];
         starts.push({ ref: `${q}(${part})`, page: p, y: item.y });
         continue;
       }
-      const roman = s.match(/^\((i{1,3}|iv|vi{0,3})\)$/);
+      const roman = s.match(/^\((i{1,3}|iv|vi{0,3})\)(?:\s|$)/);
       if (roman && q && part && item.x > partX - 2 && item.x < partX + 45) {
         starts.push({ ref: `${q}(${part})(${roman[1]})`, page: p, y: item.y });
       }
@@ -172,12 +217,27 @@ export function findAnchors(pages: PdfPage[]): Anchor[] {
     const body = page.items.filter((i) => inBody(page, i));
     for (const item of body) {
       const s = item.str.trim();
-      if (DOTS.test(s) && s.replace(/[.\s]/g, "").length === 0) {
-        const printed = body
-          .filter((o) => o !== item && Math.abs(o.y - item.y) < 4 && !DOTS.test(o.str) && Math.abs(o.x - (item.x + item.w / 2)) < item.w)
-          .map((o) => o.str.trim())
-          .filter((t) => t && !/^\(?[a-z]\)$|^\[\d+\]$|^\(\d+\)$/i.test(t));
-        anchors.push({ kind: "dots", page: p, x: item.x, y: item.y, w: item.w, maxRight: item.x + item.w, insideBrackets: false, printed });
+      const dots = dotLine(s);
+      if (dots) {
+        const x = item.x + item.w * dots.from;
+        const w = item.w * (dots.to - dots.from);
+        // "e = ......" as one piece, with the "e" just before it: a labelled line.
+        const label =
+          dots.prefix === "=" &&
+          body.find((o) => /^[a-z]$/i.test(o.str.trim()) && Math.abs(o.y - item.y) < 4 && item.x - (o.x + o.w) < 15 && item.x >= o.x);
+        if (label) {
+          anchors.push({ kind: "slot", label: label.str.trim(), page: p, x: x + 4, y: item.y, w, maxRight: x + w, insideBrackets: false, printed: [] });
+          continue;
+        }
+        const printed = [
+          ...(dots.prefix && dots.prefix !== "=" ? [dots.prefix] : []),
+          ...printedAfter(dots.suffix),
+          ...body
+            .filter((o) => o !== item && Math.abs(o.y - item.y) < 4 && !dotLine(o.str.trim()) && Math.abs(o.x - (item.x + item.w / 2)) < item.w)
+            .map((o) => o.str.trim())
+            .filter((t) => t && !/^\(?[a-z]\)$|^\[\d+\]$|^\(\d+\)$/i.test(t)),
+        ];
+        anchors.push({ kind: "dots", page: p, x, y: item.y, w, maxRight: x + w, insideBrackets: Boolean(dots.brackets), printed });
       } else if (/^[a-z]$/i.test(s) && item.x > page.width * 0.25) {
         // "x =" with nothing else on the line but other "y =" labels: a labelled answer line.
         const eq = body.find((o) => o.str.trim() === "=" && Math.abs(o.y - item.y) < 3 && o.x > item.x && o.x - item.x < 20);
@@ -253,7 +313,24 @@ export function planPlacements(pages: PdfPage[], refs: string[]): Placement[] {
     let answer: AnswerSpot | null = null;
     let lineTop: { page: number; y: number } | null = null;
     const slots = own.filter((a) => a.kind === "slot");
-    if (slots.length && slots[slots.length - 1] === own[own.length - 1]) {
+    const lastAnchor = own[own.length - 1];
+    // Two or more dotted lines side by side on the part's last line: one value
+    // on each, in order ("smallest .... .... .... largest", "( .... , .... )").
+    const row = lastAnchor
+      ? own.filter((a) => a.kind === "dots" && lastAnchor.kind === "dots" && a.page === lastAnchor.page && Math.abs(a.y - lastAnchor.y) < 4)
+      : [];
+    if (row.length >= 2 && row.length <= 6) {
+      const sorted = [...row].sort((a, b) => a.x - b.x);
+      answer = {
+        page: lastAnchor.page,
+        x: sorted[0].x,
+        maxRight: sorted[sorted.length - 1].maxRight,
+        lines: [lastAnchor.y],
+        insideBrackets: false,
+        slots: sorted.map((a) => ({ label: "", x: a.x + 2, y: a.y, maxRight: a.maxRight })),
+      };
+      lineTop = { page: lastAnchor.page, y: lastAnchor.y };
+    } else if (slots.length && slots[slots.length - 1] === own[own.length - 1]) {
       // The labelled lines at the end of the part, together.
       const lastY = slots[slots.length - 1].y;
       const group = slots.filter((a) => a.page === slots[slots.length - 1].page && lastY - a.y < 60);
@@ -312,7 +389,7 @@ export function planPlacements(pages: PdfPage[], refs: string[]): Placement[] {
         i.y >= regionTop - 1 &&
         i.y < regionBottom - 2 &&
         !NOT_QUESTION_TEXT.test(i.str.trim()) &&
-        !(DOTS.test(i.str) && i.str.replace(/[.\s]/g, "") === "") &&
+        !dotLine(i.str.trim()) &&
         i.x < pg.width * 0.88 &&
         // Printed just above the answer line on the right: part of the line
         // itself (a vector's big brackets, a units label), not the question.
@@ -349,7 +426,9 @@ export function withoutPrinted(answer: string, printed: string[] = []): string {
     const w = word.trim();
     if (!w) continue;
     const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    out = out.replace(new RegExp(`^${escaped}\\s*`), "").replace(new RegExp(`\\s*${escaped}$`), "");
+    // A unit printed without its power ("cm", with the "2" set apart above it) also
+    // takes the power off the answer: "12 cm²" on ".... cm²" is written "12".
+    out = out.replace(new RegExp(`^${escaped}\\s*`), "").replace(new RegExp(`\\s*${escaped}(?:\\^?\\{?[23]\\}?|[²³])?$`), "");
   }
   return out.trim() || answer.trim();
 }

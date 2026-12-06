@@ -1,4 +1,4 @@
-import { findCircle, findStarts, findTick, findTreeFills, normaliseRef, planPlacements, withoutPrinted, type PdfPage, type PdfText } from "@/lib/paper-layout";
+import { dotLine, findCircle, findStarts, findTick, findTreeFills, normaliseRef, planPlacements, withoutPrinted, type PdfPage, type PdfText } from "@/lib/paper-layout";
 
 // Text as pdf.js reads it from real papers: [baseline from the top, x, width, text].
 const page = (rows: Array<[number, number, number, string]>): PdfPage => ({
@@ -92,6 +92,9 @@ describe("where each solution goes", () => {
     const [q5] = planPlacements([edexcel], ["5"]);
     expect(withoutPrinted("24 cm", q5.answer!.printed)).toBe("24");
     expect(withoutPrinted("24", [])).toBe("24");
+    // Cambridge prints ".... cm" with the "2" of cm² set apart.
+    expect(withoutPrinted("12 cm²", ["cm"])).toBe("12");
+    expect(withoutPrinted("12 cm^2", ["cm"])).toBe("12");
   });
 
   it("gives space below the answer line when there is some, and none when it is too small", () => {
@@ -209,5 +212,107 @@ describe("filling in a tree diagram", () => {
 
   it("is not used on a part that is not a tree diagram", () => {
     expect(findTreeFills([edexcel], "4(a)", "0.3 0.7")).toEqual([]);
+  });
+});
+
+describe("the newer boards' papers", () => {
+  it("reads a line of dots with what the board prints on it", () => {
+    expect(dotLine("......................................................")).toMatchObject({ prefix: "", suffix: "" });
+    expect(dotLine("................................... hectares [3]")).toMatchObject({ prefix: "", suffix: "hectares [3]" });
+    expect(dotLine("$......................................................")).toMatchObject({ prefix: "$" });
+    expect(dotLine("= ......................................................")).toMatchObject({ prefix: "=" });
+    expect(dotLine("… … … . . . . . . . . . . . . . . … …")).not.toBeNull();
+    expect(dotLine("( ...................... , ...................... ) [2]")).toMatchObject({ brackets: true, suffix: "[2]" });
+    expect(dotLine("Give your answer correct to 2 decimal places.")).toBeNull();
+  });
+
+  // Eduqas June 2025 Foundation Component 2, page 3.
+  const eduqas = page([
+    [143, 57, 9, "1."],
+    [143, 84, 12, "(a)"],
+    [143, 110, 264, "Write twelve million three hundred thousand in figures."],
+    [143, 526, 11, "[1]"],
+    [229, 83, 13, "(b)"],
+    [229, 110, 179, "Write these numbers in order of size."],
+    [241, 110, 150, "Start with the smallest number."],
+    [265, 211, 30, "2·45   2·07   2·6   2·174"],
+    [301, 157, 56, "… … … . . . . . . . . . . . . . . … …"],
+    [301, 232, 56, "… … … . . . . . . . . . . . . . . … …"],
+    [301, 307, 56, "… … … . . . . . . . . . . . . . . … …"],
+    [301, 382, 56, "… … … . . . . . . . . . . . . . . … …"],
+    [313, 167, 40, "smallest"],
+    [313, 395, 33, "largest"],
+    [349, 84, 12, "(c)"],
+  ]);
+
+  it("reads Eduqas's question numbers, printed with a full stop", () => {
+    expect(findStarts([eduqas]).map((s) => s.ref)).toEqual(["1", "1(a)", "1(b)", "1(c)"]);
+  });
+
+  it("gives each of a row of lines one value, in order", () => {
+    const [b] = planPlacements([eduqas], ["1(b)"]);
+    expect(b.answer!.slots!.map((s) => [s.label, Math.round(s.x)])).toEqual([
+      ["", 159],
+      ["", 234],
+      ["", 309],
+      ["", 384],
+    ]);
+  });
+
+  // Cambridge IGCSE 0580 June 2024 Paper 41, pages 2 and 10.
+  const cambridge = page([
+    [73, 50, 6, "1"],
+    [73, 72, 13, "(a)"],
+    [73, 95, 150, "The table shows the areas of the four largest rainforests."],
+    [649, 383, 163, ".............................................. % [3]"],
+    [658, 72, 13, "(b)"],
+    [684, 118, 106, "Find the coordinates of R."],
+    [775, 376, 170, "( ...................... , ...................... ) [2]"],
+  ]);
+
+  it("writes a Cambridge answer on the dots, before the units and marks printed with them", () => {
+    const [a, b] = planPlacements([cambridge], ["1(a)", "1(b)"]);
+    expect(a.answer).toMatchObject({ page: 0, lines: [649] });
+    expect(a.answer!.maxRight).toBeLessThan(383 + 163);
+    expect(a.answer!.printed).toContain("%");
+    expect(withoutPrinted("23%", a.answer!.printed)).toBe("23");
+    expect(b.answer).toMatchObject({ lines: [775], insideBrackets: true });
+  });
+
+  // Pearson Edexcel International GCSE 4MA1 November 2025 Paper 1H, pages 5 and 6.
+  const igcse = page([
+    [71, 43, 6, "4"],
+    [71, 61, 200, "e, f and g represent integers such that"],
+    [219, 61, 106, "Work out the value of"],
+    [373, 421, 5, "e"],
+    [373, 430, 123, "= ......................................................"],
+    [401, 423, 3, "f"],
+    [401, 430, 123, "= ......................................................"],
+    [430, 421, 6, "g"],
+    [430, 430, 123, "= ......................................................"],
+    [453, 342, 168, "(Total for Question 4 is 3 marks)"],
+    [487, 43, 6, "5"],
+    [487, 61, 200, "Work out the cost."],
+    [753, 434, 119, "$......................................................"],
+    [777, 342, 168, "(Total for Question 5 is 3 marks)"],
+  ]);
+
+  it("reads a part letter printed together with its words, as older International GCSE papers do", () => {
+    // Edexcel International GCSE June 2018 Paper 1F, page 3.
+    const old = page([
+      [162, 42, 6, "1"],
+      [162, 61, 45, "(a) Write"],
+      [263, 61, 51, "(b) Write "],
+      [387, 61, 50, "(c) Write "],
+      [557, 61, 218, "(d) How many of the tickets have been sold?"],
+    ]);
+    expect(findStarts([old]).map((s) => s.ref)).toEqual(["1", "1(a)", "1(b)", "1(c)", "1(d)"]);
+  });
+
+  it("reads International GCSE labelled lines and a line with the money sign printed on it", () => {
+    const [q4, q5] = planPlacements([igcse], ["4", "5"]);
+    expect(q4.answer!.slots!.map((s) => s.label)).toEqual(["e", "f", "g"]);
+    expect(q5.answer).toMatchObject({ lines: [753] });
+    expect(withoutPrinted("$45.60", q5.answer!.printed)).toBe("45.60");
   });
 });

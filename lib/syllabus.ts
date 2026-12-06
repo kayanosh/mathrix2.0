@@ -1,7 +1,8 @@
 import type { ExamBoard, SyllabusTopic } from "@/types";
 
 /**
- * GCSE Maths syllabus data for AQA (8300), Edexcel (1MA1), and OCR (J560).
+ * GCSE Maths syllabus data for AQA (8300), Edexcel (1MA1), OCR (J560) and
+ * Eduqas (C300), and the International GCSEs: Edexcel 4MA1 and Cambridge 0580.
  *
  * Each board maps to an array of topics. Every topic lists all subtopics and
  * marks which ones are **Higher-only**. Foundation = all subtopics minus higherOnly.
@@ -379,18 +380,249 @@ const OCR_TOPICS: SyllabusTopic[] = [
   },
 ];
 
+/* ── Eduqas C300 ───────────────────────────────────────────────────────────── */
+
+// Eduqas teaches the same GCSE subject content as AQA, Edexcel and OCR (the
+// Department for Education sets it for every board), in its own two components.
+const EDUQAS_TOPICS: SyllabusTopic[] = AQA_TOPICS.map((topic) => ({ ...topic }));
+
+/* ── Pearson Edexcel International GCSE Mathematics A, 4MA1 ─────────────────── */
+
+const EDEXCEL_IGCSE_TOPICS: SyllabusTopic[] = [
+  {
+    id: "numbers",
+    name: "Numbers and the Number System",
+    strand: "number",
+    subtopics: [
+      "Integers, factors, multiples and primes",
+      "Fractions",
+      "Decimals and recurring decimals",
+      "Powers and roots",
+      "Set language and notation",
+      "Percentages",
+      "Ratio and proportion",
+      "Direct and inverse proportion",
+      "Degree of accuracy",
+      "Standard form",
+      "Applying number and using a calculator",
+      "Surds",
+      "Upper and lower bounds",
+    ],
+    higherOnly: ["Direct and inverse proportion", "Surds", "Upper and lower bounds"],
+  },
+  {
+    id: "equations",
+    name: "Equations, Formulae and Identities",
+    strand: "algebra",
+    subtopics: [
+      "Use of symbols and simplifying",
+      "Expanding and factorising",
+      "Expressions and formulae",
+      "Linear equations",
+      "Simultaneous linear equations",
+      "Quadratic equations",
+      "Inequalities",
+      "Algebraic fractions",
+      "The quadratic formula and completing the square",
+      "Simultaneous equations with a quadratic",
+      "Quadratic inequalities",
+    ],
+    higherOnly: [
+      "Algebraic fractions",
+      "The quadratic formula and completing the square",
+      "Simultaneous equations with a quadratic",
+      "Quadratic inequalities",
+    ],
+  },
+  {
+    id: "functions",
+    name: "Sequences, Functions and Graphs",
+    strand: "algebra",
+    subtopics: [
+      "Sequences and the nth term",
+      "Straight line graphs",
+      "Quadratic and other graphs",
+      "Function notation, composite and inverse functions",
+      "Arithmetic series",
+      "Differentiation and turning points",
+    ],
+    higherOnly: ["Function notation, composite and inverse functions", "Arithmetic series", "Differentiation and turning points"],
+  },
+  {
+    id: "geometry",
+    name: "Geometry and Trigonometry",
+    subtopics: [
+      "Angles, lines and triangles",
+      "Polygons",
+      "Measures and bearings",
+      "Constructions",
+      "Circle properties",
+      "Pythagoras' theorem and trigonometry",
+      "Perimeter and area of 2D shapes",
+      "Surface area and volume",
+      "Similarity",
+      "Circle theorems",
+      "Sine and cosine rules",
+      "Trigonometry in 3D",
+    ],
+    higherOnly: ["Circle theorems", "Sine and cosine rules", "Trigonometry in 3D"],
+  },
+  {
+    id: "vectors",
+    name: "Vectors and Transformation Geometry",
+    strand: "geometry",
+    subtopics: ["Transformations", "Combined transformations", "Vectors", "Vector geometry"],
+    higherOnly: ["Vectors", "Vector geometry"],
+  },
+  {
+    id: "statistics",
+    name: "Statistics",
+    subtopics: ["Charts and diagrams", "Averages and range", "Histograms", "Cumulative frequency and quartiles"],
+    higherOnly: ["Histograms", "Cumulative frequency and quartiles"],
+  },
+  {
+    id: "probability",
+    name: "Probability",
+    subtopics: ["Probability", "Combined events and tree diagrams", "Conditional probability"],
+    higherOnly: ["Conditional probability"],
+  },
+];
+
+/* ── Cambridge IGCSE Mathematics 0580 ───────────────────────────────────────── */
+
+// Cambridge's tiers are Core and Extended: higherOnly here means Extended only.
+const CAMBRIDGE_IGCSE_TOPICS: SyllabusTopic[] = [
+  {
+    id: "number",
+    name: "Number",
+    subtopics: [
+      "Types of number and sets",
+      "Powers, roots and indices",
+      "Fractions, decimals and percentages",
+      "Standard form",
+      "Estimation and limits of accuracy",
+      "Ratio, proportion and rates",
+      "Percentages and money",
+      "Time and using a calculator",
+      "Direct and inverse proportion",
+      "Exponential growth and decay",
+      "Surds",
+    ],
+    higherOnly: ["Direct and inverse proportion", "Exponential growth and decay", "Surds"],
+  },
+  {
+    id: "algebra",
+    name: "Algebra and Graphs",
+    subtopics: [
+      "Algebraic manipulation",
+      "Equations and inequalities",
+      "Sequences",
+      "Graphs in practical situations",
+      "Graphs of functions",
+      "Algebraic fractions",
+      "Sketching curves",
+      "Functions",
+      "Differentiation",
+    ],
+    higherOnly: ["Algebraic fractions", "Sketching curves", "Functions", "Differentiation"],
+  },
+  {
+    id: "coordinate",
+    name: "Coordinate Geometry",
+    strand: "algebra",
+    subtopics: [
+      "Coordinates and drawing linear graphs",
+      "Gradient",
+      "Equation of a straight line",
+      "Parallel lines",
+      "Length and midpoint",
+      "Perpendicular lines",
+    ],
+    higherOnly: ["Length and midpoint", "Perpendicular lines"],
+  },
+  {
+    id: "geometry",
+    name: "Geometry",
+    subtopics: ["Geometrical terms and constructions", "Scale drawings", "Similarity", "Symmetry", "Angles", "Circle theorems"],
+    higherOnly: [],
+  },
+  {
+    id: "mensuration",
+    name: "Mensuration",
+    strand: "geometry",
+    subtopics: ["Units of measure", "Area and perimeter", "Circles, arcs and sectors", "Surface area and volume", "Compound shapes"],
+    higherOnly: [],
+  },
+  {
+    id: "trigonometry",
+    name: "Trigonometry",
+    strand: "geometry",
+    subtopics: [
+      "Pythagoras' theorem",
+      "Right-angled triangles",
+      "Exact trigonometric values",
+      "Trigonometric functions",
+      "Sine and cosine rules",
+      "Pythagoras and trigonometry in 3D",
+    ],
+    higherOnly: ["Exact trigonometric values", "Trigonometric functions", "Sine and cosine rules", "Pythagoras and trigonometry in 3D"],
+  },
+  {
+    id: "transformations",
+    name: "Transformations and Vectors",
+    strand: "geometry",
+    subtopics: ["Transformations", "Vectors in two dimensions", "Magnitude of a vector", "Vector geometry"],
+    higherOnly: ["Magnitude of a vector", "Vector geometry"],
+  },
+  {
+    id: "probability",
+    name: "Probability",
+    subtopics: ["Introduction to probability", "Relative and expected frequencies", "Combined events", "Conditional probability"],
+    higherOnly: ["Conditional probability"],
+  },
+  {
+    id: "statistics",
+    name: "Statistics",
+    subtopics: [
+      "Classifying and interpreting data",
+      "Averages and range",
+      "Charts and diagrams",
+      "Scatter diagrams",
+      "Cumulative frequency and histograms",
+    ],
+    higherOnly: ["Cumulative frequency and histograms"],
+  },
+];
+
 /* ── Exported syllabus map ─────────────────────────────────────────────────── */
 
-export type GCSESyllabusMap = Record<
-  Extract<ExamBoard, "AQA" | "Edexcel" | "OCR">,
-  SyllabusTopic[]
->;
+/** The boards whose syllabus Mathrix follows: GCSE and International GCSE. */
+export type SyllabusBoard = Extract<ExamBoard, "AQA" | "Edexcel" | "OCR"> | "Eduqas" | "Edexcel IGCSE" | "Cambridge IGCSE";
+
+export type GCSESyllabusMap = Record<SyllabusBoard, SyllabusTopic[]>;
 
 export const GCSE_SYLLABUS: GCSESyllabusMap = {
   AQA: AQA_TOPICS,
   Edexcel: EDEXCEL_TOPICS,
   OCR: OCR_TOPICS,
+  Eduqas: EDUQAS_TOPICS,
+  "Edexcel IGCSE": EDEXCEL_IGCSE_TOPICS,
+  "Cambridge IGCSE": CAMBRIDGE_IGCSE_TOPICS,
 };
+
+/** The International GCSE boards, which have their own syllabuses and wording. */
+export const IGCSE_BOARDS: SyllabusBoard[] = ["Edexcel IGCSE", "Cambridge IGCSE"];
+
+/** "GCSE" or "International GCSE", for a board. */
+export function qualificationFor(board: string): string {
+  return (IGCSE_BOARDS as string[]).includes(board) ? "International GCSE" : "GCSE";
+}
+
+/** Cambridge calls its tiers Core and Extended. */
+export function tierLabel(board: string, tier: "foundation" | "higher"): string {
+  if (board === "Cambridge IGCSE") return tier === "higher" ? "Extended" : "Core";
+  return tier === "higher" ? "Higher" : "Foundation";
+}
 
 /* ── Helpers ───────────────────────────────────────────────────────────────── */
 

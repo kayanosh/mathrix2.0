@@ -78,7 +78,8 @@ export function planGradeTest(tier: GradeTestTier): GradeTestSlot[] {
   const slots: GradeTestSlot[] = [];
   for (const grade of TEST_BANDS[tier]) {
     const byStrand = new Map<Strand, GradeTopic[]>();
-    for (const topic of topicsInGrade(grade).filter((t) => !NOT_TYPED.has(t.id))) {
+    // Board-only (International GCSE) topics are left out: the test is for the GCSE boards.
+    for (const topic of topicsInGrade(grade).filter((t) => !NOT_TYPED.has(t.id) && !t.boards)) {
       byStrand.set(topic.strand, [...(byStrand.get(topic.strand) ?? []), topic]);
     }
     const chosen: GradeTopic[] = [];
@@ -353,6 +354,7 @@ export function buildStudyPlan(tier: GradeTestTier, marked: MarkedQuestion[], cu
   const reach = Math.min(target, 8);
   for (let grade = Math.max(1, current + 1); grade <= reach; grade++) {
     const topics = topicsInGrade(grade as Grade)
+      .filter((t) => !t.boards)
       .map(asPlan)
       .sort((a, b) => order[a.status] - order[b.status]);
     stages.push({

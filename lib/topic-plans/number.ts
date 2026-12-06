@@ -114,7 +114,7 @@ export const NUMBER_PLANS: TopicPlan[] = [
     id: "hcf-lcm",
     strand: "number",
     title: "HCF and LCM",
-    subtopics: ["HCF and LCM", "HCF, LCM, primes"],
+    subtopics: ["HCF and LCM", "HCF, LCM, primes", "Integers, factors, multiples and primes"],
     match: [/\bHCF\b|\bLCM\b/i, /highest common factor|lowest common multiple|least common multiple/i, /(?:buses?|lights?|bells?|trains?)[^?]*\b(?:together|same time)\b[^?]*\bagain\b/i],
     needsFirst: "Listing the factors and the multiples of a number.",
     bigIdea:
@@ -138,7 +138,7 @@ export const NUMBER_PLANS: TopicPlan[] = [
     id: "indices",
     strand: "number",
     title: "Indices and powers",
-    subtopics: ["Indices and powers", "Indices and powers of 10", "Indices"],
+    subtopics: ["Indices and powers", "Indices and powers of 10", "Indices", "Powers and roots", "Powers, roots and indices"],
     match: [/\bindex laws?\b|\blaws of indices\b|\bindices\b/i, /\b(?:negative|fractional|zero) (?:power|index|indices)/i, /(?:simplify|evaluate|work out|write)[^.?!]*\^\s*\{?\s*(?:-|\d+\s*\/)/i, /as a (?:single )?power/i, /[a-z0-9]\s*\^\s*\{?-?\d+\}?\s*(?:×|\\times|\*|÷|\\div)\s*[a-z0-9]\s*\^/i],
     needsFirst: "That $a^3$ means $a \\times a \\times a$.",
     bigIdea:
@@ -162,7 +162,7 @@ export const NUMBER_PLANS: TopicPlan[] = [
     id: "rounding-estimation",
     strand: "number",
     title: "Rounding and estimation",
-    subtopics: ["Rounding and estimation", "Rounding, truncation and estimation", "Rounding, estimation and accuracy"],
+    subtopics: ["Rounding and estimation", "Rounding, truncation and estimation", "Rounding, estimation and accuracy", "Degree of accuracy", "Estimation and limits of accuracy"],
     // Rounding has to be the task itself. "Give your answer to 2 decimal
     // places" ends questions on every topic, and must not bring them here.
     match: [/\bestimate\b[^.?!]*(?:value|answer|cost|total|\d)/i, /\bround\b[^.?!]*(?:significant figure|decimal place|nearest|s\.?f|d\.?p)/i, /\bwrite\b[^.?!]*\b(?:correct )?to \d+ (?:significant figures?|decimal places?)/i],
@@ -189,7 +189,7 @@ export const NUMBER_PLANS: TopicPlan[] = [
     id: "fractions-decimals-percentages",
     strand: "number",
     title: "Fractions, decimals and percentages",
-    subtopics: ["Fractions, decimals and percentages"],
+    subtopics: ["Fractions, decimals and percentages", "Fractions", "Decimals and recurring decimals"],
     match: [
       /\d\s*\/\s*\d+\s*(?:[+\-×*÷]|\\times|\\div)\s*\d+\s*\/\s*\d/,
       /\\frac\{\d+\}\{\d+\}\s*(?:[+\-×*÷]|\\times|\\div)\s*\d*\s*\\frac/,
@@ -225,7 +225,7 @@ export const NUMBER_PLANS: TopicPlan[] = [
     id: "proportion-unitary",
     strand: "number",
     title: "Ratio and proportion (number)",
-    subtopics: ["Ratio and proportion"],
+    subtopics: ["Ratio and proportion", "Ratio, proportion and rates"],
     match: [/\brecipe\b/i, /best (?:buy|value)|better value/i, /\b\d+\s+\w+\s+costs?\s+[£$]?\d+(?:\.\d+)?p?\s*\.\s*(?:how much|work out|find)[^?]*\b\d+\b/i, /exchange rate|£1\s*=|\bcurrency\b/i, /\bunitary\b/i],
     needsFirst: "Dividing to find one, and multiplying to scale up.",
     bigIdea:
@@ -254,7 +254,7 @@ export const NUMBER_PLANS: TopicPlan[] = [
     id: "integers-place-value",
     strand: "number",
     title: "Integers and place value",
-    subtopics: ["Integers and place value"],
+    subtopics: ["Integers and place value", "Applying number and using a calculator", "Time and using a calculator"],
     match: [/place value/i, /negative numbers?/i, /\border of operations\b|\bBIDMAS\b|\bBODMAS\b/i, /value of the (?:digit )?\d|digit \d (?:in|represents?)/i, /(?:work out|calculate)\s+-?\d+\s*[+\-×*÷]\s*\(?-\d/i, /(?:ascending|descending) order/i, /temperature[^.?!]*(?:rise|fall|drop|difference)/i],
     needsFirst: "Counting on a number line, and the four operations with whole numbers.",
     bigIdea:

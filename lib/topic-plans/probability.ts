@@ -35,7 +35,7 @@ export const PROBABILITY_PLANS: TopicPlan[] = [
     id: "set-notation",
     strand: "probability",
     title: "Set notation for probability",
-    subtopics: ["Set notation for probability"],
+    subtopics: ["Set notation for probability", "Set language and notation", "Types of number and sets"],
     match: [/set notation/i, /[∩∪ξ∈]|\\cap|\\cup|\\xi/, /\bunion\b|\bintersection\b|\bcomplement\b/i, /P\s*\(\s*[A-Z]\s*'\s*\)|[A-Z]'/, /universal set/i],
     needsFirst: "Sorting numbers into groups and reading a Venn diagram.",
     bigIdea:
@@ -93,7 +93,7 @@ export const PROBABILITY_PLANS: TopicPlan[] = [
     id: "probability-trees",
     strand: "probability",
     title: "Probability trees",
-    subtopics: ["Probability trees", "Tree diagrams"],
+    subtopics: ["Probability trees", "Tree diagrams", "Combined events and tree diagrams"],
     match: [
       /tree diagram|probability tree/i,
       /probab[^.?!]*(?:without replacement|with replacement|put back|replaced|not replaced)/i,
@@ -157,7 +157,7 @@ export const PROBABILITY_PLANS: TopicPlan[] = [
     id: "relative-frequency",
     strand: "probability",
     title: "Relative frequency",
-    subtopics: ["Relative frequency", "Relative frequency and expected outcomes"],
+    subtopics: ["Relative frequency", "Relative frequency and expected outcomes", "Relative and expected frequencies"],
     match: [/relative frequency/i, /\bexpected (?:number|frequency)\b|how many times would you expect|expect(?:ed)? to/i, /\bexperiment(?:al)?\b[^?]*probab|estimate[^?]*probab/i, /\bbiased\b[^?]*(?:dice|die|coin|spinner)/i],
     needsFirst: "Writing a fraction as a decimal, and finding a fraction of an amount.",
     bigIdea:
@@ -185,7 +185,7 @@ export const PROBABILITY_PLANS: TopicPlan[] = [
     id: "basic-probability",
     strand: "probability",
     title: "Basic probability",
-    subtopics: ["Basic probability", "Basic probability and sample spaces"],
+    subtopics: ["Basic probability", "Basic probability and sample spaces", "Probability", "Introduction to probability"],
     match: [/probab/i, /\bat random\b/i, /\bchance of\b|\blikely\b|\blikelihood\b/i],
     needsFirst: "Writing and simplifying fractions.",
     bigIdea:

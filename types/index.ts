@@ -82,6 +82,11 @@ export interface SyllabusTopic {
   subtopics: string[];
   /** Subtopics exclusive to Higher tier */
   higherOnly: string[];
+  /**
+   * The GCSE strand (number, algebra, ratio, geometry, statistics, probability)
+   * when the id is not one: the International GCSEs group topics their own way.
+   */
+  strand?: "number" | "algebra" | "ratio" | "geometry" | "statistics" | "probability";
 }
 
 /** Exam paper metadata stored in Supabase */

@@ -9,10 +9,11 @@ import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
 import { PaperMarkScheme, PaperQuestions, asWhiteboardQuestion } from "@/components/topics/PaperQuestions";
 import { EXAM_QUESTION_COUNT, examHref, examTime, resolveExamRequest, type TopicExam } from "@/lib/topic-exams";
 import type { SheetQuestion } from "@/lib/topic-sheets";
+import { qualificationFor, tierLabel } from "@/lib/syllabus";
 
 type View = "questions" | "mark-scheme";
 
-const tierName = (tier: string) => (tier === "higher" ? "Higher" : "Foundation");
+const tierName = (board: string, tier: string) => tierLabel(board, tier === "higher" ? "higher" : "foundation");
 
 function Exam() {
   const params = useSearchParams();
@@ -60,7 +61,7 @@ function Exam() {
   useEffect(() => {
     if (!exam) return;
     const previous = document.title;
-    document.title = `${exam.board} ${tierName(exam.tier)} - ${exam.topicName} end of topic exam${
+    document.title = `${exam.board} ${tierName(exam.board, exam.tier)} - ${exam.topicName} end of topic exam${
       view === "mark-scheme" ? " - Mark scheme" : ""
     }`;
     return () => {
@@ -143,7 +144,7 @@ function Exam() {
         <article className="tutor-print-root bg-white">
           <header className="border-b-2 border-gray-900 pb-3 mb-6">
             <p className="text-xs uppercase tracking-wide text-gray-500">
-              {exam.board} GCSE Maths · {tierName(exam.tier)} · End of topic exam
+              {exam.board} {/IGCSE/.test(exam.board) ? "" : `${qualificationFor(exam.board)} `}Maths · {tierName(exam.board, exam.tier)} · End of topic exam
             </p>
             <h1 className="text-2xl font-extrabold text-gray-900 mt-1">
               {exam.topicName}

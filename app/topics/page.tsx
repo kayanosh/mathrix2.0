@@ -7,6 +7,7 @@ import { AnimatePresence } from "framer-motion";
 import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
 import { SHEET_BOARDS, sheetHref, sheetsFor, type SheetBoard, type SheetTier } from "@/lib/topic-sheets";
 import { EXAM_QUESTION_COUNT, examHref } from "@/lib/topic-exams";
+import { tierLabel } from "@/lib/syllabus";
 
 const chip = (active: boolean, activeClass = "bg-indigo-600 text-white") =>
   `text-xs px-3 py-1.5 rounded-lg font-medium transition-colors ${
@@ -93,7 +94,7 @@ export default function TopicsPage() {
             <BookOpen size={16} />
             Topics
           </div>
-          <h1 className="text-4xl font-extrabold text-gray-900 mb-3">GCSE Maths Topic Questions</h1>
+          <h1 className="text-4xl font-extrabold text-gray-900 mb-3">GCSE and IGCSE Maths Topic Questions</h1>
           <p className="text-gray-500 max-w-2xl">
             Every topic on the GCSE Maths syllabus, each with a sheet of exam-style questions and a
             full mark scheme you can download or print. When you have finished a topic, test
@@ -115,14 +116,14 @@ export default function TopicsPage() {
               className={chip(tier === "foundation", "bg-emerald-600 text-white")}
               aria-pressed={tier === "foundation"}
             >
-              Foundation
+              {tierLabel(board, "foundation")}
             </button>
             <button
               onClick={() => setTier("higher")}
               className={chip(tier === "higher", "bg-purple-600 text-white")}
               aria-pressed={tier === "higher"}
             >
-              Higher
+              {tierLabel(board, "higher")}
             </button>
           </div>
           <label className="relative sm:ml-auto w-full sm:w-64">
@@ -143,7 +144,7 @@ export default function TopicsPage() {
         ) : (
           <>
             <p className="text-xs text-gray-400 mb-4">
-              {count} {count === 1 ? "topic" : "topics"} for {board} {tier === "higher" ? "Higher" : "Foundation"}.
+              {count} {count === 1 ? "topic" : "topics"} for {board} {tierLabel(board, tier)}.
             </p>
             <div className="space-y-8">
               {topics.map(({ topic, subtopics }) => (
@@ -165,7 +166,7 @@ export default function TopicsPage() {
                           <span className="text-sm font-medium text-gray-900">{sub.name}</span>
                           {sub.higherOnly && (
                             <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-purple-100 text-purple-700 font-medium">
-                              Higher only
+                              {tierLabel(board, "higher")} only
                             </span>
                           )}
                         </div>

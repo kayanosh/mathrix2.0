@@ -12,6 +12,7 @@ import {
   type SheetRequest,
   type TopicSheet,
 } from "@/lib/topic-sheets";
+import { withUsage } from "@/lib/usage-context";
 
 export const maxDuration = 120;
 
@@ -65,7 +66,7 @@ async function saveSheet(key: string, request: SheetRequest, sheet: TopicSheet):
  * Returns the saved question sheet for that subtopic, writing and checking it
  * first if nobody has asked for it before.
  */
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));
     const request = resolveSheetRequest(body);
@@ -107,4 +108,9 @@ export async function POST(req: NextRequest) {
     console.error("[TopicSheet]", err);
     return NextResponse.json({ error: "Could not load that sheet. Please try again." }, { status: 500 });
   }
+}
+
+/** Every AI call made for this request is logged against "topic-sheets" (lib/ai-call-log.ts). */
+export function POST(req: NextRequest) {
+  return withUsage({ feature: "topic-sheets" }, () => handlePOST(req));
 }

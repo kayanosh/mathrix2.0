@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { allowRequest, requestClientKey } from "@/lib/rate-limit";
 import { gradeTestKey, resolveGradeTest, type GradeTest } from "@/lib/grade-test";
 import { lookupGradeTest, writeGradeTest } from "@/lib/grade-test-writing";
+import { withUsage } from "@/lib/usage-context";
 
 // The first time a test is asked for it is written and checked, which takes a
 // minute or two; after that the saved test comes straight back.
@@ -22,7 +23,7 @@ const inFlight = new Map<string, Promise<GradeTest | null>>();
  * and checking it first if nobody has taken it before. Marking happens in the
  * browser, from the answers in the test.
  */
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));
     const choice = resolveGradeTest(body);
@@ -47,4 +48,9 @@ export async function POST(req: NextRequest) {
     console.error("[GradeTest]", err);
     return NextResponse.json({ error: "Could not load the test. Please try again." }, { status: 500 });
   }
+}
+
+/** Every AI call made for this request is logged against "grade-test" (lib/ai-call-log.ts). */
+export function POST(req: NextRequest) {
+  return withUsage({ feature: "grade-test" }, () => handlePOST(req));
 }

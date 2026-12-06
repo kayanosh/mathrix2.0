@@ -20,7 +20,7 @@ const syllabusNames = () => {
   for (const board of BOARDS) {
     for (const topic of GCSE_SYLLABUS[board]) {
       for (const name of new Set([...getSubtopicsForTier(topic, "higher"), ...getSubtopicsForTier(topic, "foundation")])) {
-        names.push({ board, strand: topic.id, name });
+        names.push({ board, strand: topic.strand ?? topic.id, name });
       }
     }
   }
@@ -28,9 +28,9 @@ const syllabusNames = () => {
 };
 
 describe("the set of plans", () => {
-  it("has 64 plans with ids that are all different", () => {
-    expect(TOPIC_PLANS).toHaveLength(64);
-    expect(new Set(TOPIC_PLANS.map((p) => p.id)).size).toBe(64);
+  it("has 67 plans with ids that are all different", () => {
+    expect(TOPIC_PLANS).toHaveLength(67);
+    expect(new Set(TOPIC_PLANS.map((p) => p.id)).size).toBe(67);
   });
 
   it("covers the six strands", () => {
@@ -42,7 +42,7 @@ describe("the set of plans", () => {
       geometry: count("geometry"),
       statistics: count("statistics"),
       probability: count("probability"),
-    }).toEqual({ number: 10, algebra: 16, ratio: 8, geometry: 16, statistics: 7, probability: 7 });
+    }).toEqual({ number: 10, algebra: 19, ratio: 8, geometry: 16, statistics: 7, probability: 7 });
   });
 
   it.each(TOPIC_PLANS.map((p) => [p.id, p] as const))("%s is complete", (_id, plan) => {
@@ -80,8 +80,12 @@ describe("every subtopic on every board finds its plan", () => {
     expect(plan).not.toBeNull();
     // By its own name, not by a lucky match on a word in it.
     expect(plan!.subtopics).toContain(subtopic.name);
-    // "Ratio and proportion" sits under Number on one board and Ratio on others.
-    const strands = subtopic.strand === "number" || subtopic.strand === "ratio" ? ["number", "ratio"] : [subtopic.strand];
+    // "Ratio and proportion" sits under Number on one board and Ratio on others,
+    // and the International GCSEs teach set notation in Number, not Probability.
+    const strands =
+      subtopic.strand === "number" || subtopic.strand === "ratio"
+        ? ["number", "ratio", ...(/\bsets?\b/i.test(subtopic.name) ? ["probability"] : [])]
+        : [subtopic.strand];
     expect(strands).toContain(plan!.strand);
   });
 

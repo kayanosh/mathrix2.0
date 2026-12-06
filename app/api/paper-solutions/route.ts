@@ -1,24 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
-import { check as askChecker } from "@/lib/checker";
-import { SOL_MODEL, askOpenAI } from "@/lib/ai-models";
-import { supabaseAdmin } from "@/lib/supabase/admin";
 import { allowRequest, requestClientKey } from "@/lib/rate-limit";
-import type { PastPaper } from "@/lib/past-papers";
 import {
   SOLUTIONS_MIN_ITEMS,
   assembleSolutions,
-  buildSolutionsCheckPrompt,
-  buildSolutionsPrompt,
-  confirmedRefs,
   findPaper,
-  isOfficialUrl,
-  parseSolutions,
   readSavedDraft,
   readSavedSolutions,
-  solutionsCheckInput,
   solutionsKey,
-  type SolutionItem,
 } from "@/lib/paper-solutions";
+import { MIN_CONFIRMED_SHARE, check, load, save, write } from "@/lib/paper-solution-writing";
+import { withUsage } from "@/lib/usage-context";
 
 // Reading a whole exam paper and writing out every solution is slow. It is
 // done in two requests ("write", then "check") so that neither has to finish
@@ -28,135 +19,6 @@ export const maxDuration = 300;
 /** New solutions papers one visitor may have written in ten minutes. */
 const NEW_PAPERS_PER_WINDOW = 4;
 const WINDOW_MS = 600_000;
-const MAX_PDF_BYTES = 25 * 1024 * 1024;
-/** Below this share of answers matching the mark scheme, the paper was misread. */
-const MIN_CONFIRMED_SHARE = 0.6;
-
-const TABLE = "tutor_lesson_cache";
-
-async function load(key: string): Promise<unknown> {
-  try {
-    const { data, error } = await supabaseAdmin.from(TABLE).select("lesson_json").eq("cache_key", key).maybeSingle();
-    return error || !data ? null : data.lesson_json;
-  } catch {
-    return null;
-  }
-}
-
-async function save(key: string, paper: PastPaper, kind: string, value: unknown): Promise<void> {
-  try {
-    const { error } = await supabaseAdmin.from(TABLE).upsert(
-      {
-        cache_key: key,
-        stage_id: "gcse",
-        subject: "Maths",
-        exam_board: paper.board,
-        topic_id: `${paper.year}-${paper.month}`.toLowerCase(),
-        topic_name: `${paper.month} ${paper.year} ${paper.name}`,
-        level: paper.tier,
-        kind,
-        lesson_json: value,
-        hit_count: 0,
-      },
-      { onConflict: "cache_key" },
-    );
-    if (error) console.error("[PaperSolutions] Save failed:", error.message);
-  } catch (err) {
-    console.error("[PaperSolutions] Save threw:", (err as Error).message);
-  }
-}
-
-/** One of the paper's official PDFs, as base64. Only ever an address from our own list. */
-async function fetchPdf(paper: PastPaper, url: string): Promise<string> {
-  if (!isOfficialUrl(paper.board, url)) throw new Error("not an official paper address");
-  const res = await fetch(url, {
-    headers: { "User-Agent": "Mozilla/5.0 (compatible; Mathrix)" },
-    signal: AbortSignal.timeout(40_000),
-  });
-  if (!res.ok) throw new Error(`paper fetch answered ${res.status}`);
-  const bytes = Buffer.from(await res.arrayBuffer());
-  if (bytes.length === 0 || bytes.length > MAX_PDF_BYTES) throw new Error("paper is empty or too large");
-  if (bytes.subarray(0, 5).toString("latin1") !== "%PDF-") throw new Error("paper is not a PDF");
-  return bytes.toString("base64");
-}
-
-interface Pdf {
-  name: string;
-  data: string;
-}
-
-/**
- * Ask a model that reads PDFs. Writing the worked solutions to a whole paper is
- * hard work, so Sol does it; checking them against the mark scheme is the
- * checker's job, with Sol standing in when it cannot be asked (lib/ai-models.ts).
- */
-async function askWithPdfs(role: "write" | "check", system: string, pdfs: Pdf[], text: string, maxTokens: number): Promise<string> {
-  if (role === "check") {
-    try {
-      const reply = await askChecker({
-        system,
-        input: [...pdfs.map((pdf) => ({ type: "pdf" as const, data: pdf.data })), { type: "text", text }],
-        maxTokens: Math.max(maxTokens, 16000),
-      });
-      if (reply.text.trim()) return reply.text;
-    } catch {
-      // Reported by the checker. Sol checks instead.
-    }
-  }
-  const reply = await askOpenAI({
-    model: SOL_MODEL,
-    system,
-    messages: [
-      {
-        role: "user",
-        content: [
-          ...pdfs.map((pdf) => ({
-            type: "file" as const,
-            file: { filename: pdf.name, file_data: `data:application/pdf;base64,${pdf.data}` },
-          })),
-          { type: "text" as const, text },
-        ],
-      },
-    ],
-    json: true,
-    // Room for the reasoning as well as the written solutions.
-    maxTokens: Math.min(maxTokens * 2, 64_000),
-  });
-  return reply.content;
-}
-
-async function write(paper: PastPaper): Promise<SolutionItem[]> {
-  const [questionPaper, markScheme] = await Promise.all([
-    fetchPdf(paper, paper.questionPaper),
-    fetchPdf(paper, paper.markScheme as string),
-  ]);
-  const raw = await askWithPdfs("write", 
-    buildSolutionsPrompt(paper),
-    [
-      { name: "question-paper.pdf", data: questionPaper },
-      { name: "mark-scheme.pdf", data: markScheme },
-    ],
-    "The first PDF is the question paper and the second is the mark scheme. Write the worked solutions now.",
-    16_000,
-  );
-  return parseSolutions(raw);
-}
-
-async function check(paper: PastPaper, items: SolutionItem[]): Promise<Set<string> | null> {
-  try {
-    const markScheme = await fetchPdf(paper, paper.markScheme as string);
-    const raw = await askWithPdfs("check", 
-      buildSolutionsCheckPrompt(paper),
-      [{ name: "mark-scheme.pdf", data: markScheme }],
-      `These are the final answers from our worked solutions:\n${solutionsCheckInput(items)}`,
-      8_000,
-    );
-    return confirmedRefs(raw, items);
-  } catch (err) {
-    console.error("[PaperSolutions] Check failed:", (err as Error).message);
-    return null;
-  }
-}
 
 /**
  * POST /api/paper-solutions
@@ -166,7 +28,7 @@ async function check(paper: PastPaper, items: SolutionItem[]): Promise<Set<strin
  *   write  — read the paper and write the solutions (saved as a draft)
  *   check  — compare the draft with the mark scheme and save the finished paper
  */
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));
     const paper = findPaper(body.paper);
@@ -214,4 +76,9 @@ export async function POST(req: NextRequest) {
     console.error("[PaperSolutions]", err);
     return NextResponse.json({ error: "Could not load those solutions. Please try again." }, { status: 500 });
   }
+}
+
+/** Every AI call made for this request is logged against "paper-solutions" (lib/ai-call-log.ts). */
+export function POST(req: NextRequest) {
+  return withUsage({ feature: "paper-solutions" }, () => handlePOST(req));
 }

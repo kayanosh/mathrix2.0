@@ -38,7 +38,7 @@ export const STATISTICS_PLANS: TopicPlan[] = [
     id: "cumulative-frequency-box-plots",
     strand: "statistics",
     title: "Cumulative frequency and box plots",
-    subtopics: ["Cumulative frequency and box plots"],
+    subtopics: ["Cumulative frequency and box plots", "Cumulative frequency and quartiles", "Cumulative frequency and histograms"],
     match: [/cumulative frequency/i, /box plot|box-and-whisker/i, /interquartile range|\bquartiles?\b|\bIQR\b/i],
     needsFirst: "Adding a running total and finding the median of a list.",
     bigIdea:
@@ -68,7 +68,7 @@ export const STATISTICS_PLANS: TopicPlan[] = [
     id: "scatter-graphs",
     strand: "statistics",
     title: "Scatter graphs and correlation",
-    subtopics: ["Scatter graphs and correlation", "Scatter graphs and lines of best fit"],
+    subtopics: ["Scatter graphs and correlation", "Scatter graphs and lines of best fit", "Scatter diagrams"],
     match: [/scatter (?:graph|diagram|plot)/i, /correlation/i, /line of best fit/i, /\boutlier\b/i],
     needsFirst: "Plotting points on a grid and reading values from a graph.",
     bigIdea:
@@ -99,6 +99,8 @@ export const STATISTICS_PLANS: TopicPlan[] = [
     title: "Frequency tables and grouped data",
     subtopics: ["Frequency tables and grouped data"],
     match: [/frequency table/i, /grouped (?:data|frequency)/i, /estimate[^.?!]*\bmean\b/i, /modal class|class interval|\bmidpoints?\b/i, /table shows[^?]*(?:frequency|number of)[^?]*\b(?:mean|median|mode)\b/i],
+    // "The midpoint of the line joining (2, 5) and …" is coordinate geometry.
+    not: [/mid-?point of (?:the )?(?:line|segment)|joining\s*\(/i],
     needsFirst: "Finding the mean of a list of numbers.",
     bigIdea:
       "A frequency table is a list written in shorthand: '3 with frequency 5' means five 3s. So to total the data you multiply each value by how often it appears. With grouped data you do not know the exact values, so you use the middle of each group and the mean is an estimate.",
@@ -152,7 +154,7 @@ export const STATISTICS_PLANS: TopicPlan[] = [
     id: "charts-diagrams",
     strand: "statistics",
     title: "Charts and diagrams",
-    subtopics: ["Charts and diagrams (bar, pie, pictogram)", "Charts and graphs (bar, pie, line)", "Charts and diagrams"],
+    subtopics: ["Charts and diagrams (bar, pie, pictogram)", "Charts and graphs (bar, pie, line)", "Charts and diagrams", "Classifying and interpreting data"],
     match: [/pie chart/i, /bar chart|bar graph/i, /pictogram/i, /stem[- ]and[- ]leaf/i, /frequency polygon|line graph|time series/i, /two-way table/i],
     not: [/probab/i],
     needsFirst: "Reading scales, and finding a fraction of an amount.",

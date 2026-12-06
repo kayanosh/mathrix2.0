@@ -14,6 +14,8 @@ export function gcseMathsSeedsFromSyllabus(): TopicSeed[] {
   const seeds: TopicSeed[] = [];
 
   for (const [board, topics] of Object.entries(GCSE_SYLLABUS)) {
+    // The curriculum graph covers the three boards it was built for.
+    if (!(board in BOARD_MAP)) continue;
     const examBoard = BOARD_MAP[board as keyof typeof BOARD_MAP] as ExamBoardId;
     for (const topic of topics) {
       seeds.push({

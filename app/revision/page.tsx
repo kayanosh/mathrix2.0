@@ -8,6 +8,7 @@ import { REVISION_TOPICS } from "@/lib/revision-data";
 import type { RevisionTopic, RevisionSubtopic } from "@/lib/revision-data";
 import { findSubtopic, revisionHref } from "@/lib/revision-sets";
 import TopicLesson, { readResults, type RevisionResult } from "@/components/revision/TopicLesson";
+import BoardPicker, { onBoard, useStudyBoard } from "@/components/BoardPicker";
 
 const CHECKLIST_KEY = "mathrix-revision-checklist";
 /** A topic is ticked off for the pupil when they get this many of a set right. */
@@ -15,7 +16,12 @@ const MASTERED_AT = 5 / 6;
 
 const keyOf = (topicId: string, subtopic: string) => `${topicId}::${subtopic}`;
 
-function useChecklist() {
+/** The topics on a board: International GCSE boards have a few of their own. */
+function topicsOn(board: string): RevisionTopic[] {
+  return REVISION_TOPICS.map((topic) => ({ ...topic, subtopics: topic.subtopics.filter((s) => onBoard(s.boards, board)) }));
+}
+
+function useChecklist(topics: RevisionTopic[]) {
   const [checked, setChecked] = useState<Set<string>>(new Set());
   const [loaded, setLoaded] = useState(false);
 
@@ -56,8 +62,9 @@ function useChecklist() {
     });
   }, []);
 
-  const total = REVISION_TOPICS.reduce((s, t) => s + t.subtopics.length, 0);
-  const done = checked.size;
+  const keys = new Set(topics.flatMap((t) => t.subtopics.map((s) => keyOf(t.id, s.name))));
+  const total = keys.size;
+  const done = [...checked].filter((key) => keys.has(key)).length;
   const pct = total > 0 ? Math.round((done / total) * 100) : 0;
 
   return { checked, toggle, tick, total, done, pct, loaded };
@@ -86,7 +93,9 @@ function Revision() {
   const [showChecklist, setShowChecklist] = useState(false);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<Record<string, RevisionResult>>({});
-  const checklist = useChecklist();
+  const [board, setBoard] = useStudyBoard();
+  const topics = useMemo(() => topicsOn(board), [board]);
+  const checklist = useChecklist(topics);
 
   // Scores are kept on the device. Read again whenever the list is shown.
   const viewingList = open === null;
@@ -107,8 +116,8 @@ function Revision() {
   const matches = useMemo(() => {
     const wanted = query.trim().toLowerCase();
     if (!wanted) return null;
-    return IN_ORDER.filter(({ subtopic }) => subtopic.name.toLowerCase().includes(wanted));
-  }, [query]);
+    return IN_ORDER.filter(({ subtopic }) => onBoard(subtopic.boards, board) && subtopic.name.toLowerCase().includes(wanted));
+  }, [query, board]);
 
   function toggleTopic(id: string) {
     setExpandedTopics((prev) => {
@@ -171,12 +180,16 @@ function Revision() {
           <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center">
             <BookOpen size={20} className="text-indigo-600" />
           </div>
-          <h1 className="text-2xl font-bold text-gray-900">GCSE Maths Revision</h1>
+          <h1 className="text-2xl font-bold text-gray-900">GCSE and IGCSE Maths Revision</h1>
         </div>
         <p className="text-gray-500 text-sm ml-[52px]">
           Pick a topic. You get its main idea, then six questions that teach it: five that build up a step at a time, and an
           exam question. Every question has a hint and a worked answer, and you can print them or ask for new ones.
         </p>
+      </div>
+
+      <div className="max-w-4xl mx-auto px-6 mb-4">
+        <BoardPicker board={board} onChange={setBoard} />
       </div>
 
       {/* Find a topic */}
@@ -246,7 +259,7 @@ function Revision() {
 
               {showChecklist && (
                 <div className="mt-3 rounded-xl border border-gray-200 bg-white divide-y divide-gray-100 overflow-hidden">
-                  {REVISION_TOPICS.map((topic) => (
+                  {topics.map((topic) => (
                     <div key={topic.id} className="px-5 py-3">
                       <p className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">
                         {topic.icon} {topic.name}
@@ -287,15 +300,15 @@ function Revision() {
             <div className="flex justify-end">
               <button
                 onClick={() => {
-                  const allIds = REVISION_TOPICS.map((t) => t.id);
+                  const allIds = topics.map((t) => t.id);
                   setExpandedTopics((prev) => (prev.size === allIds.length ? new Set() : new Set(allIds)));
                 }}
                 className="text-xs font-medium text-indigo-600 hover:text-indigo-500"
               >
-                {expandedTopics.size === REVISION_TOPICS.length ? "Close all" : "Open all"}
+                {expandedTopics.size === topics.length ? "Close all" : "Open all"}
               </button>
             </div>
-            {REVISION_TOPICS.map((topic) => (
+            {topics.map((topic) => (
               <TopicCard
                 key={topic.id}
                 topic={topic}

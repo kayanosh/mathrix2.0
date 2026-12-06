@@ -11,6 +11,7 @@
  */
 import * as Sentry from "@sentry/nextjs";
 import type { CheckerInput, CheckerReply } from "./checker-types";
+import { recordAiCall } from "./ai-call-log";
 
 const API = "https://generativelanguage.googleapis.com/v1beta/models";
 const THINKING = process.env.GEMINI_CHECKER_THINKING?.toUpperCase();
@@ -94,6 +95,13 @@ export async function geminiCheck(
       .join("");
     if (!text.trim()) throw new Error(`${model} gave no answer (${reason ?? "no candidate"})`);
     const usage = data.usageMetadata ?? {};
+    recordAiCall({
+      provider: "google",
+      model,
+      inputTokens: usage.promptTokenCount ?? 0,
+      outputTokens: (usage.candidatesTokenCount ?? 0) + (usage.thoughtsTokenCount ?? 0),
+      cachedInputTokens: usage.cachedContentTokenCount ?? 0,
+    });
     return {
       text,
       // The name asked for, which is the one priced in lib/ai-cost.ts.

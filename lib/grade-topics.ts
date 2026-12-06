@@ -22,6 +22,8 @@ export interface GradeTopic {
   strand: Strand;
   /** What the questions cover, given to the question writer. */
   covers: string;
+  /** Only on these boards (International GCSE topics). Missing: on every board. */
+  boards?: string[];
 }
 
 /** "Grade 8–9" for the last group. */
@@ -35,7 +37,9 @@ export function gradeTier(grade: Grade): GradeTier {
 
 export const GRADES: Grade[] = [1, 2, 3, 4, 5, 6, 7, 8];
 
-const t = (grade: Grade, strand: Strand, name: string, covers: string): GradeTopic => ({
+const IGCSE = ["Edexcel IGCSE", "Cambridge IGCSE"];
+
+const t = (grade: Grade, strand: Strand, name: string, covers: string, boards?: string[]): GradeTopic => ({
   id: name
     .toLowerCase()
     .replace(/&/g, " and ")
@@ -46,6 +50,7 @@ const t = (grade: Grade, strand: Strand, name: string, covers: string): GradeTop
   grade,
   strand,
   covers,
+  ...(boards ? { boards } : {}),
 });
 
 export const GRADE_TOPICS: GradeTopic[] = [
@@ -116,6 +121,13 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(4, "Statistics", "Averages from frequency tables", "the mean, median and mode from frequency tables, including grouped data"),
   t(4, "Statistics", "Scatter graphs", "correlation, lines of best fit and making estimates"),
   t(4, "Probability", "Relative frequency", "relative frequency and expected outcomes"),
+  t(
+    4,
+    "Number",
+    "Set notation",
+    "set language and notation: elements, the universal set, union, intersection and complement, n(A), and Venn diagrams with two or three sets",
+    IGCSE,
+  ),
 
   // ── Grade 5
   t(5, "Ratio", "Direct and inverse proportion", "direct and inverse proportion problems, including recipes and workers"),
@@ -176,6 +188,13 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(8, "Algebra", "Gradients and areas under graphs", "estimating gradients of curves and areas under velocity-time graphs"),
   t(8, "Geometry", "Vector proof", "proving that points lie on a straight line or that lines are parallel using vectors"),
   t(8, "Probability", "Harder probability", "probability problems that lead to an equation, including without replacement"),
+  t(
+    8,
+    "Algebra",
+    "Differentiation",
+    "differentiating sums of powers of x, the gradient of a curve at a point, and finding and classifying turning points",
+    IGCSE,
+  ),
 ];
 
 export function topicsInGrade(grade: Grade): GradeTopic[] {

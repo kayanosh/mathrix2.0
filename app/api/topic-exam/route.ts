@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { allowRequest, requestClientKey } from "@/lib/rate-limit";
 import { resolveExamRequest, topicExamKey, type TopicExam } from "@/lib/topic-exams";
 import { lookupExam, writeExam } from "@/lib/topic-exam-writing";
+import { withUsage } from "@/lib/usage-context";
 
 // Writing, checking and rewriting the failures takes a minute or two the first
 // time; after that the saved exam comes straight back.
@@ -24,7 +25,7 @@ const inFlight = new Map<string, Promise<TopicExam | null>>();
  * Returns the saved 20-question end-of-topic exam, writing and checking it
  * first if nobody has asked for it before.
  */
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));
     const request = resolveExamRequest(body);
@@ -54,4 +55,9 @@ export async function POST(req: NextRequest) {
     console.error("[TopicExam]", err);
     return NextResponse.json({ error: "Could not load that exam. Please try again." }, { status: 500 });
   }
+}
+
+/** Every AI call made for this request is logged against "topic-exams" (lib/ai-call-log.ts). */
+export function POST(req: NextRequest) {
+  return withUsage({ feature: "topic-exams" }, () => handlePOST(req));
 }

@@ -10,6 +10,7 @@ import { buildTutorLessonPrompt } from "@/lib/prompts/tutor";
 import { requireTutor, isAuthErr } from "@/lib/centre";
 import { allowRequest } from "@/lib/rate-limit";
 import type { TutorLesson } from "@/types";
+import { withUsage } from "@/lib/usage-context";
 
 
 /**
@@ -22,7 +23,7 @@ import type { TutorLesson } from "@/types";
  * visitor run paid model calls and — with `force` — overwrite the lesson every
  * tutor is served for a topic.
  */
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   try {
     const auth = await requireTutor();
     if (isAuthErr(auth)) return auth.error;
@@ -141,4 +142,9 @@ export async function POST(req: NextRequest) {
     console.error("tutor-lesson error:", err);
     return NextResponse.json({ error: "Failed to generate lesson" }, { status: 500 });
   }
+}
+
+/** Every AI call made for this request is logged against "tutor-lesson" (lib/ai-call-log.ts). */
+export function POST(req: NextRequest) {
+  return withUsage({ feature: "tutor-lesson" }, () => handlePOST(req));
 }

@@ -15,6 +15,7 @@ import {
   type GradeTopic,
 } from "@/lib/grade-topics";
 import { loadProgress, setScore, topicScore, type GradeProgress } from "@/lib/grade-progress";
+import BoardPicker, { onBoard, useStudyBoard } from "@/components/BoardPicker";
 
 const SET_IDS = PRACTICE_SETS.map((s) => s.id);
 
@@ -127,6 +128,8 @@ export default function GradesPage() {
   const [closedGrades, setClosedGrades] = useState<Set<Grade>>(new Set());
   // The topic Mr Mathrix is teaching on the whiteboard, over this page.
   const [teaching, setTeaching] = useState<string | null>(null);
+  // International GCSE boards have a few topics of their own (set notation, calculus).
+  const [board, setBoard] = useStudyBoard();
 
   // Progress lives in this browser; read it after the first render so the
   // server's page and the browser's first paint are the same.
@@ -148,10 +151,11 @@ export default function GradesPage() {
         topics: GRADE_TOPICS.filter(
           (t) =>
             t.grade === grade &&
+            onBoard(t.boards, board) &&
             (!term || t.name.toLowerCase().includes(term) || t.strand.toLowerCase().includes(term) || t.covers.toLowerCase().includes(term)),
         ),
       })).filter((g) => g.topics.length > 0),
-    [term],
+    [term, board],
   );
 
   const toggleGrade = (grade: Grade) =>
@@ -182,7 +186,7 @@ export default function GradesPage() {
 
       <main className="max-w-4xl mx-auto px-4 py-8 sm:py-12">
         <div className="flex items-center gap-2 text-sm font-semibold text-indigo-600">
-          <GraduationCap size={16} /> GCSE Maths
+          <GraduationCap size={16} /> GCSE and IGCSE Maths
         </div>
         <h1 className="mt-2 text-2xl sm:text-3xl font-bold text-gray-900">Topics by grade</h1>
         <p className="mt-2 text-gray-600 max-w-2xl">
@@ -190,7 +194,11 @@ export default function GradesPage() {
           on screen and check as you go. Aiming for a 5? Get secure on every topic from grade 1 to grade 5.
         </p>
 
-        <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3">
+        <div className="mt-5">
+          <BoardPicker board={board} onChange={setBoard} />
+        </div>
+
+        <div className="mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
           <label className="relative flex-1 max-w-sm">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
             <input

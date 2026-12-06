@@ -74,15 +74,17 @@ function blankPart(img: ImageData, scale: number, box: Box): Space | null {
     };
     const fraction: number[] = [];
     for (let y = top; y <= bottom; y++) fraction.push(dark(y));
-    // A ruled line: a row mostly dark, with rows clear of ink just above and below it.
+    // A ruled line: a row across most of the width, with rows clear of ink
+    // just above and below it. A dotted line, as Eduqas draws its writing
+    // lines, inks under half the row, so a third is enough.
     const isRule = (i: number) =>
-      fraction[i] > 0.6 &&
+      fraction[i] > 0.33 &&
       (fraction[i - 3] ?? 0) < 0.02 &&
       (fraction[i + 3] ?? 0) < 0.02;
     let best: [number, number] = [0, -1];
     let from = -1;
     for (let i = 0; i < fraction.length; i++) {
-      const clear = fraction[i] === 0 || isRule(i) || (fraction[i] > 0.6 && (isRule(i - 1) || isRule(i + 1)));
+      const clear = fraction[i] === 0 || isRule(i) || (fraction[i] > 0.1 && (isRule(i - 1) || isRule(i + 1)));
       if (!clear) from = -1;
       else {
         if (from < 0) from = i;
@@ -158,6 +160,20 @@ function fitWorking(lines: string[], space: Space, family: string, ctx: CanvasRe
   };
 }
 
+/**
+ * An answer split into the values for a row of lines, in order: "2.07, 2.174,
+ * 2.45, 2.6" over four lines, "(3, -2)" over the two inside a bracket. When the
+ * count does not match, the whole answer goes on the first line.
+ */
+function inOrder(answer: string, count: number): string[] {
+  const parts = answer
+    .replace(/^\((.*)\)$/, "$1")
+    .split(/\s*(?:,|;|\band\b)\s*/)
+    .map((v) => v.trim())
+    .filter(Boolean);
+  return parts.length === count ? parts : [answer];
+}
+
 /** "x = -2, y = -3" → the value after "x =". */
 function slotValue(answer: string, label: string): string | null {
   const m = handwritingText(answer).match(new RegExp(`(?:^|[^a-z])${label}\\s*=\\s*([^,;]+)`, "i"));
@@ -222,8 +238,11 @@ function notesFor(
 
     // The answer, on its line.
     if (p.answer && p.answer.page === pageIndex && answerText) {
+      const values = p.answer.slots?.length && p.answer.slots.every((s) => !s.label) ? inOrder(answerText, p.answer.slots.length) : null;
       const spots = p.answer.slots?.length
-        ? p.answer.slots.map((s) => ({ ...s, text: slotValue(item.answer, s.label) ?? "" })).filter((s) => s.text)
+        ? p.answer.slots
+            .map((s, i) => ({ ...s, text: (values ? values[i] : slotValue(item.answer, s.label)) ?? "" }))
+            .filter((s) => s.text)
         : [
             {
               x: p.answer.x,

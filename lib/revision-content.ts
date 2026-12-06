@@ -30,6 +30,91 @@ export interface RevisionNote {
 
 export const REVISION_CONTENT: RevisionNote[] = [
   // ═══════════════════════════════════════════════════════════════════════
+  //  INTERNATIONAL GCSE ONLY (Edexcel 4MA1 and Cambridge 0580)
+  // ═══════════════════════════════════════════════════════════════════════
+
+  {
+    subtopic: "Sets and Set Notation",
+    topicId: "number",
+    summary: "Describe groups of numbers or objects with set notation, and show them in Venn diagrams.",
+    keyConcepts: [
+      "A set is a collection of things, called elements, written in curly brackets: $A = \\{2, 4, 6, 8\\}$.",
+      "$x \\in A$ means $x$ is an element of $A$; $x \\notin A$ means it is not.",
+      "$\\mathscr{E}$ (or $\\xi$) is the universal set: everything being considered.",
+      "$A \\cup B$ (union) is everything in $A$ or $B$ or both.",
+      "$A \\cap B$ (intersection) is everything in both $A$ and $B$.",
+      "$A'$ (complement) is everything in $\\mathscr{E}$ that is not in $A$.",
+      "$n(A)$ is the number of elements in $A$. $\\varnothing$ is the empty set.",
+      "$B \\subset A$ means every element of $B$ is also in $A$.",
+    ],
+    formulas: ["$n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$"],
+    method: [
+      "Draw a rectangle for $\\mathscr{E}$ and a circle for each set.",
+      "Fill in the overlap (the intersection) first.",
+      "Then the rest of each circle: take the overlap away from each set's total.",
+      "Last, the space outside the circles: take everything in the circles away from $n(\\mathscr{E})$.",
+    ],
+    examples: [
+      {
+        question:
+          "$\\mathscr{E} = \\{1, 2, 3, \\ldots, 10\\}$, $A = \\{\\text{even numbers}\\}$ and $B = \\{\\text{multiples of } 3\\}$. List $A \\cap B$ and find $n(A \\cup B)$.",
+        solution:
+          "$A = \\{2, 4, 6, 8, 10\\}$ and $B = \\{3, 6, 9\\}$. $A \\cap B = \\{6\\}$. $n(A \\cup B) = 5 + 3 - 1 = 7$.",
+        difficulty: "foundation",
+      },
+      {
+        question: "In a class of $30$, $18$ play football, $12$ play tennis and $5$ play both. How many play neither?",
+        solution: "Football only $= 13$, tennis only $= 7$, both $= 5$. In the circles: $13 + 7 + 5 = 25$. Neither $= 30 - 25 = 5$.",
+        difficulty: "intermediate",
+      },
+    ],
+    commonMistakes: [
+      { mistake: "Putting the full total of a set in its circle, then the overlap as well.", correction: "Fill the overlap first, then take it away from each total." },
+      { mistake: "Mixing up $\\cup$ and $\\cap$.", correction: "$\\cup$ is like a cup that holds everything from both sets; $\\cap$ is only the shared part." },
+    ],
+    tips: ["Check your Venn diagram adds up to $n(\\mathscr{E})$ before you answer."],
+  },
+
+  {
+    subtopic: "Differentiation",
+    topicId: "algebra",
+    summary: "Find the gradient of a curve at any point, and use it to find turning points.",
+    keyConcepts: [
+      "Differentiating gives $\\frac{dy}{dx}$: the gradient of the curve at any point.",
+      "For $y = ax^n$, $\\frac{dy}{dx} = nax^{n-1}$: multiply by the power, then take one off the power.",
+      "A number on its own (a constant) differentiates to $0$; $ax$ differentiates to $a$.",
+      "Differentiate a sum one term at a time.",
+      "At a turning point the gradient is zero: solve $\\frac{dy}{dx} = 0$.",
+      "To tell a minimum from a maximum, find $\\frac{d^2y}{dx^2}$: positive means a minimum, negative a maximum.",
+    ],
+    formulas: ["$y = ax^n \\Rightarrow \\frac{dy}{dx} = nax^{n-1}$"],
+    method: [
+      "Write every term as a power of $x$ (for example $\\frac{1}{x} = x^{-1}$).",
+      "Differentiate each term: multiply by the power, then take one off the power.",
+      "For the gradient at a point, put that $x$ into $\\frac{dy}{dx}$.",
+      "For a turning point, solve $\\frac{dy}{dx} = 0$, then put each $x$ back into $y$ to get the coordinates.",
+    ],
+    examples: [
+      {
+        question: "Find the gradient of $y = x^3 - 4x + 1$ at the point where $x = 2$.",
+        solution: "$\\frac{dy}{dx} = 3x^2 - 4$. At $x = 2$: $3 \\times 4 - 4 = 8$.",
+        difficulty: "intermediate",
+      },
+      {
+        question: "Find the turning point of $y = x^2 - 6x + 5$ and say whether it is a maximum or a minimum.",
+        solution:
+          "$\\frac{dy}{dx} = 2x - 6 = 0$, so $x = 3$ and $y = 9 - 18 + 5 = -4$. $\\frac{d^2y}{dx^2} = 2 > 0$, so $(3, -4)$ is a minimum.",
+        difficulty: "higher",
+      },
+    ],
+    commonMistakes: [
+      { mistake: "Forgetting that a number on its own differentiates to $0$.", correction: "In $x^2 + 7$, the $7$ disappears: $\\frac{dy}{dx} = 2x$." },
+      { mistake: "Giving only the $x$ of a turning point.", correction: "Put $x$ back into the equation of the curve to get $y$ too." },
+    ],
+    tips: ["Cambridge and Edexcel International GCSE ask this; it is not on the UK GCSE."],
+  },
+
+  // ═══════════════════════════════════════════════════════════════════════
   //  NUMBER
   // ═══════════════════════════════════════════════════════════════════════
 

@@ -28,6 +28,9 @@ export const PLAN_SAMPLES: PlanSample[] = [
   { plan: "integers-place-value", question: "Work out -7 - (-3)", answer: [/(?:-|−)\s*4\b/] },
 
   // ── Algebra ───────────────────────────────────────────────────────────────
+  { plan: "differentiation", question: "Differentiate y = 4x^3 - 5x^2 + 7.", answer: [/12\s*x\s*\^\s*\{?2\}?\s*(?:-|−)\s*10\s*x/] },
+  { plan: "graphs-of-functions", question: "Complete a table of values for y = x^3 - 4x for x from -3 to 3, then draw its graph.", answer: [/(?:-|−)\s*15/] },
+  { plan: "straight-line-graphs", question: "Find the midpoint of the line segment joining (2, 5) and (8, -1).", answer: [/\(\s*5\s*,\s*2\s*\)/] },
   { plan: "algebraic-proof", question: "Prove that the sum of two consecutive odd numbers is always a multiple of 4.", answer: [/4\s*\(|multiple of 4/i] },
   { plan: "iteration", question: "Use the iteration x_{n+1} = (x_n + 5) / 2 with x_0 = 1 to find x_1, x_2 and x_3.", answer: [/\b3\b/, /\b4\b/, /4\.5/] },
   { plan: "inverse-composite-functions", question: "f(x) = 2x + 3 and g(x) = x^2. Find fg(x).", answer: [/2\s*x\s*\^\s*\{?2\}?\s*\+\s*3/] },

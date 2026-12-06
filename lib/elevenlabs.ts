@@ -7,6 +7,7 @@
  *
  * API reference: https://elevenlabs.io/docs/api-reference/text-to-speech/convert
  */
+import { recordAiCall } from "./ai-call-log";
 
 const API = "https://api.elevenlabs.io";
 
@@ -156,6 +157,7 @@ export async function elevenLabsSpeech(text: string, voiceId: string, model: str
   if (!res.ok) throw new Error(`ElevenLabs answered ${res.status}${await reasonGiven(res)}`);
   const buffer = Buffer.from(await res.arrayBuffer());
   if (buffer.length < 200) throw new Error("ElevenLabs sent back no audio");
+  recordAiCall({ provider: "elevenlabs", model, characters: text.length });
   return buffer;
 }
 

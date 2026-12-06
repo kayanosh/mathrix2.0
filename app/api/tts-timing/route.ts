@@ -8,6 +8,7 @@ import {
 } from "@/lib/tts-cache";
 import { allowRequest, requestClientKey } from "@/lib/rate-limit";
 import { TTS_SPEED, TTS_VOICE } from "@/lib/tts-voice";
+import { withUsage } from "@/lib/usage-context";
 
 /**
  * POST /api/tts-timing — real per-sentence timestamps for a narration clip
@@ -20,7 +21,7 @@ import { TTS_SPEED, TTS_VOICE } from "@/lib/tts-voice";
  * desynchronising every following index). Sentence/segment boundaries are
  * robust to that; see MATHRIX_DEFECT_REGISTER.csv DEF-002.
  */
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   try {
     if (!allowRequest(`tts-timing:${requestClientKey(req.headers)}`, 120, 60_000)) {
       return NextResponse.json({ error: "Too many narration requests" }, { status: 429 });
@@ -64,4 +65,9 @@ export async function POST(req: NextRequest) {
     // this endpoint errors, same as when segments are simply absent.
     return NextResponse.json({ segments: [] }, { status: 200 });
   }
+}
+
+/** Every AI call made for this request is logged against "tts" (lib/ai-call-log.ts). */
+export function POST(req: NextRequest) {
+  return withUsage({ feature: "tts" }, () => handlePOST(req));
 }

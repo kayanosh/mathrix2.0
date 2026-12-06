@@ -21,6 +21,7 @@ import {
 } from "@/lib/homework/store";
 import { homeworkResults, pupilHomeworkList, type Attempt, type Pupil } from "@/lib/homework/summary";
 import { asLearn, learnResults, learnRow, type Stars } from "@/lib/homework/learn";
+import { withUsage } from "@/lib/usage-context";
 
 const noStore = { headers: { "Cache-Control": "private, no-store" } };
 
@@ -104,7 +105,7 @@ function homeworkLine(hw: StoredHomework, pupils: Pupil[], attempts: Attempt[], 
  *   { action: "setLearn", classId, topicId, title, skills, tier, dueDate, pupilIds }   a skill to earn the star for
  *   { action: "delete", id }
  */
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   const caller = await getCaller();
   if (!caller) return unauthorised();
   if (!caller.isStaff) return forbidden();
@@ -231,4 +232,9 @@ export async function POST(req: NextRequest) {
   }
 
   return NextResponse.json({ error: "Unknown action" }, { status: 400 });
+}
+
+/** Every AI call made for this request is logged against "homework" (lib/ai-call-log.ts). */
+export function POST(req: NextRequest) {
+  return withUsage({ feature: "homework" }, () => handlePOST(req));
 }

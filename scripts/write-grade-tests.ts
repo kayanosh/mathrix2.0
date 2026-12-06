@@ -7,6 +7,7 @@
  * Reads .env.local for the OpenAI, checker and Supabase keys.
  */
 import fs from "node:fs";
+import { withUsage } from "../lib/usage-context";
 
 for (const line of fs.existsSync(".env.local") ? fs.readFileSync(".env.local", "utf8").split("\n") : []) {
   const i = line.indexOf("=");
@@ -53,7 +54,8 @@ async function main() {
   }
 }
 
-main().catch((err) => {
+// Logged against this feature on the admin dashboard.
+withUsage({ feature: "batch: grade tests" }, main).catch((err) => {
   console.error(err);
   process.exit(1);
 });

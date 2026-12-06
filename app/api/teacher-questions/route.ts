@@ -17,11 +17,12 @@ import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { canAsk, dailyCap, planOf } from "@/lib/plans";
 import { allowRequest, requestClientKey } from "@/lib/rate-limit";
+import { withUsage } from "@/lib/usage-context";
 
 export const maxDuration = 60;
 
 
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   try {
     const body = await req.json();
     const { topic, subtopic, level = "GCSE", examBoard } = body;
@@ -156,4 +157,9 @@ export async function POST(req: NextRequest) {
       { status: 500 }
     );
   }
+}
+
+/** Every AI call made for this request is logged against "teacher-questions" (lib/ai-call-log.ts). */
+export function POST(req: NextRequest) {
+  return withUsage({ feature: "teacher-questions" }, () => handlePOST(req));
 }

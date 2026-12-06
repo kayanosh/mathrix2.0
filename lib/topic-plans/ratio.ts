@@ -67,7 +67,7 @@ export const RATIO_PLANS: TopicPlan[] = [
     id: "percentage-change",
     strand: "ratio",
     title: "Percentage change",
-    subtopics: ["Percentage change", "Percentage change and reverse percentages"],
+    subtopics: ["Percentage change", "Percentage change and reverse percentages", "Percentages", "Percentages and money"],
     match: [
       /percentage (?:change|increase|decrease|profit|loss)/i,
       /(?:increase[sd]?|decrease[sd]?|reduced|reduction|discount|rise[sn]?|rose|fall[sn]?|fell|\bsale\b|\bVAT\b|profit|loss)[^.?!]*\d+\s*(?:%|percent)/i,

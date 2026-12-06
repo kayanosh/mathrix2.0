@@ -13,6 +13,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import * as Sentry from "@sentry/nextjs";
 import type { CheckerInput, CheckerReply, CheckRequest } from "./checker-types";
+import { recordAiCall } from "./ai-call-log";
 
 const DEFAULT_MODEL = "claude-opus-5-5";
 const EFFORT = (process.env.CLAUDE_CHECKER_EFFORT || "high") as "low" | "medium" | "high" | "xhigh" | "max";
@@ -74,6 +75,16 @@ export async function claudeCheck(opts: CheckRequest & { model?: string }): Prom
       .map((b) => b.text)
       .join("");
     if (!text.trim()) throw new Error(`${model} gave no answer (${response.stop_reason})`);
+    recordAiCall({
+      provider: "anthropic",
+      model: response.model || model,
+      inputTokens:
+        (response.usage?.input_tokens ?? 0) +
+        (response.usage?.cache_read_input_tokens ?? 0) +
+        (response.usage?.cache_creation_input_tokens ?? 0),
+      outputTokens: response.usage?.output_tokens ?? 0,
+      cachedInputTokens: response.usage?.cache_read_input_tokens ?? 0,
+    });
     return {
       text,
       model: response.model || model,
