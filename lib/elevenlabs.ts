@@ -8,6 +8,7 @@
  * API reference: https://elevenlabs.io/docs/api-reference/text-to-speech/convert
  */
 import { recordAiCall } from "./ai-call-log";
+import { JsonObjectSplitter, type CharacterAlignment } from "./speech-timing";
 
 const API = "https://api.elevenlabs.io";
 
@@ -159,6 +160,49 @@ export async function elevenLabsSpeech(text: string, voiceId: string, model: str
   if (buffer.length < 200) throw new Error("ElevenLabs sent back no audio");
   recordAiCall({ provider: "elevenlabs", model, characters: text.length });
   return buffer;
+}
+
+/**
+ * One sentence spoken by the given voice, streamed: each piece of audio as
+ * ElevenLabs makes it, with the time each character in it is spoken. The
+ * first audio arrives well before the sentence is finished, so the pupil hears
+ * the tutor start straight away. Throws with the reason when refused.
+ */
+export async function* elevenLabsSpeechStream(
+  text: string,
+  voiceId: string,
+  model: string,
+): AsyncGenerator<{ audio: Buffer; alignment: CharacterAlignment | null }> {
+  const key = elevenLabsKey();
+  if (!key) throw new Error("no ElevenLabs key");
+  const res = await fetch(
+    `${API}/v1/text-to-speech/${encodeURIComponent(voiceId)}/stream/with-timestamps?output_format=mp3_44100_128`,
+    {
+      method: "POST",
+      headers: { "xi-api-key": key, "Content-Type": "application/json" },
+      body: JSON.stringify({ text, model_id: model }),
+      signal: AbortSignal.timeout(40_000),
+    },
+  );
+  if (!res.ok || !res.body) throw new Error(`ElevenLabs answered ${res.status}${await reasonGiven(res)}`);
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  const splitter = new JsonObjectSplitter();
+  let bytes = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    for (const chunk of splitter.push(decoder.decode(value, { stream: true })) as Array<{
+      audio_base64?: string;
+      alignment?: CharacterAlignment | null;
+    }>) {
+      const audio = chunk.audio_base64 ? Buffer.from(chunk.audio_base64, "base64") : Buffer.alloc(0);
+      bytes += audio.length;
+      yield { audio, alignment: chunk.alignment ?? null };
+    }
+  }
+  if (bytes < 200) throw new Error("ElevenLabs sent back no audio");
+  recordAiCall({ provider: "elevenlabs", model, characters: text.length });
 }
 
 /** For tests: forget the voice that was looked up. */

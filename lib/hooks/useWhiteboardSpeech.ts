@@ -3,6 +3,7 @@
 import { forVoice } from "@/lib/speech-text";
 
 import { useCallback, useEffect, useRef } from "react";
+import { JsonObjectSplitter, wordAtTime } from "@/lib/speech-timing";
 import {
   countWords,
   wordIndexAtProgress,
@@ -10,13 +11,125 @@ import {
   type TranscriptSegment,
 } from "@/components/whiteboard/tutor/SpeechHighlighter";
 
-const audioBlobCache = new Map<string, Blob>();
-const pendingAudio = new Map<string, Promise<Blob>>();
-const MAX_AUDIO_CACHE = 100;
+/**
+ * One sentence of narration, shared by the prefetch and the playback: the
+ * pieces of audio received so far, when each word starts (from the voice),
+ * and whether it has finished. A sentence is fetched once; whoever asks for
+ * it while it is still arriving joins it rather than fetching it again.
+ */
+interface Clip {
+  chunks: Uint8Array[];
+  /** The whole clip, when it came in one piece rather than streamed. */
+  blob?: Blob;
+  /** Start time (ms) of each word, from the voice. Null when it gives none. */
+  words: number[] | null;
+  done: boolean;
+  failed: boolean;
+  listeners: Set<() => void>;
+  ready: Promise<Clip>;
+}
 
-// DEF-002: real per-sentence timestamps, fetched alongside (never blocking)
-// the audio itself. A miss/error just means the linear-estimate fallback in
-// wordIndexAtProgressWithSegments keeps doing what this hook always did.
+const clips = new Map<string, Clip>();
+const MAX_CLIPS = 100;
+
+/**
+ * The pen glides to a new place in about a third of a second, so the word
+ * it follows is taken this much early: it arrives as the word is said.
+ */
+const POINTER_LEAD_MS = 120;
+
+function base64ToBytes(b64: string): Uint8Array {
+  const raw = atob(b64);
+  const out = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+  return out;
+}
+
+function openClip(text: string): Clip {
+  const existing = clips.get(text);
+  if (existing && !existing.failed) return existing;
+
+  let finish!: (clip: Clip) => void;
+  let fail!: (err: Error) => void;
+  const clip: Clip = {
+    chunks: [],
+    words: null,
+    done: false,
+    failed: false,
+    listeners: new Set(),
+    ready: new Promise<Clip>((resolve, reject) => {
+      finish = resolve;
+      fail = reject;
+    }),
+  };
+  // Nobody may be waiting yet; a failure is still handled by whoever asks.
+  clip.ready.catch(() => {});
+  const notify = () => clip.listeners.forEach((listener) => listener());
+
+  if (clips.size >= MAX_CLIPS) {
+    for (const [key, old] of clips) {
+      if (old.done || old.failed) {
+        clips.delete(key);
+        break;
+      }
+    }
+  }
+  clips.set(text, clip);
+
+  void (async () => {
+    try {
+      const res = await fetch("/api/tts/stream", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: forVoice(text) }),
+      });
+      if (!res.ok) throw new Error(`narration answered ${res.status}`);
+      const reader = res.body?.getReader?.();
+      if (!reader) {
+        // No streaming body (an old browser, or a test): take it whole.
+        clip.blob = await res.blob();
+      } else {
+        const decoder = new TextDecoder();
+        const splitter = new JsonObjectSplitter();
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          for (const message of splitter.push(decoder.decode(value, { stream: true })) as Array<{
+            audio?: string;
+            words?: number[];
+            error?: string;
+          }>) {
+            if (message.error) throw new Error(message.error);
+            if (message.audio) clip.chunks.push(base64ToBytes(message.audio));
+            if (Array.isArray(message.words)) clip.words = message.words;
+            notify();
+          }
+        }
+      }
+      if (clip.chunks.length === 0 && !clip.blob) throw new Error("no audio");
+      clip.done = true;
+      notify();
+      finish(clip);
+    } catch (err) {
+      clip.failed = true;
+      notify();
+      fail(err as Error);
+    }
+  })();
+  return clip;
+}
+
+/** Whether this browser can play a clip while it is still arriving. */
+function canStreamAudio(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.MediaSource !== "undefined" &&
+    window.MediaSource.isTypeSupported("audio/mpeg")
+  );
+}
+
+// DEF-002: per-sentence timestamps from a transcription, for clips whose
+// voice reports no word times of its own (the OpenAI voice, older clips).
 const segmentsCache = new Map<string, TranscriptSegment[]>();
 const pendingSegments = new Map<string, Promise<TranscriptSegment[]>>();
 
@@ -38,7 +151,12 @@ export function narrationPlaybackRate(rate: number): number {
   return Math.min(4, Math.max(0.5, wanted));
 }
 
-/** Cloud narration with browser speech fallback and ahead-of-time preloading. */
+/**
+ * The tutor's voice: streamed as it is made, with each word's real start time
+ * from the voice, so the caption highlight and the pen follow it word for
+ * word. Falls back to the browser's own voice when the cloud voice fails, and
+ * fetches the next sentence ahead of time.
+ */
 export function useWhiteboardSpeech() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const blobUrlRef = useRef<string | null>(null);
@@ -62,38 +180,35 @@ export function useWhiteboardSpeech() {
     }
   }, []);
 
+  // The clip being played, so a cancel can stop listening for its pieces.
+  const listeningTo = useRef<{ clip: Clip; listener: () => void } | null>(null);
+
+  const stopListening = useCallback(() => {
+    if (listeningTo.current) {
+      listeningTo.current.clip.listeners.delete(listeningTo.current.listener);
+      listeningTo.current = null;
+    }
+  }, []);
+
+  /** Report the spoken word every 50 ms, from `indexAt(elapsed ms)`. */
   const startWordProgress = useCallback(
     (
-      text: string,
-      durationMs: number,
       generation: number,
       onWord: (idx: number) => void,
-      options?: {
-        // Reads true elapsed ms from an actual <audio> element's
-        // currentTime when one exists, instead of an independent JS timer —
-        // removes drift from setInterval throttling (e.g. a backgrounded
-        // tab) as well as from linear word-position estimation.
-        getElapsedMs?: () => number;
-        segments?: TranscriptSegment[] | null;
-      },
+      getElapsedMs: () => number,
+      indexAt: (elapsedMs: number) => number,
+      stopAfterMs = Infinity,
     ) => {
       clearProgress();
-      const start = performance.now();
-      const getElapsed = options?.getElapsedMs ?? (() => performance.now() - start);
-      const segments = options?.segments ?? null;
       progressTimer.current = setInterval(() => {
         if (generation !== generationRef.current) {
           clearProgress();
           return;
         }
-        const elapsed = getElapsed();
-        onWord(
-          segments
-            ? wordIndexAtProgressWithSegments(text, elapsed, durationMs, segments)
-            : wordIndexAtProgress(text, elapsed, durationMs),
-        );
-        if (elapsed >= durationMs) clearProgress();
-      }, 80);
+        const elapsed = getElapsedMs();
+        onWord(indexAt(elapsed));
+        if (elapsed >= stopAfterMs) clearProgress();
+      }, 50);
     },
     [clearProgress],
   );
@@ -113,7 +228,12 @@ export function useWhiteboardSpeech() {
     })
       .then(async (res) => {
         if (!res.ok) return [];
-        const data = (await res.json()) as { segments?: TranscriptSegment[] };
+        const data = (await res.json()) as { segments?: TranscriptSegment[]; words?: number[] };
+        // A clip with word times answers with those instead; keep them on the clip.
+        if (Array.isArray(data.words)) {
+          const clip = clips.get(key);
+          if (clip) clip.words = data.words;
+        }
         const segments = data.segments || [];
         segmentsCache.set(key, segments);
         return segments;
@@ -125,49 +245,12 @@ export function useWhiteboardSpeech() {
     return request;
   }, []);
 
-  const loadCloudAudio = useCallback(async (text: string) => {
-    const key = text;
-    const cached = audioBlobCache.get(key);
-    if (cached) return cached;
-
-    const existing = pendingAudio.get(key);
-    if (existing) return existing;
-
-    const request = fetch("/api/tts", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: forVoice(text) }),
-    })
-      .then(async (res) => {
-        if (!res.ok) throw new Error("TTS API error");
-        const blob = await res.blob();
-        if (audioBlobCache.size >= MAX_AUDIO_CACHE) {
-          const oldest = audioBlobCache.keys().next().value;
-          if (oldest) audioBlobCache.delete(oldest);
-        }
-        audioBlobCache.set(key, blob);
-        return blob;
-      })
-      .finally(() => pendingAudio.delete(key));
-
-    pendingAudio.set(key, request);
-    return request;
+  const prepare = useCallback(async (text: string): Promise<void> => {
+    if (!text.trim()) return;
+    // Fetch it now, while the pupil is watching the pen write, so it can
+    // start the moment it is needed. Failures are handled when it is spoken.
+    openClip(text);
   }, []);
-
-  const prepare = useCallback(
-    async (text: string): Promise<void> => {
-      if (!text.trim()) return;
-      try {
-        await loadCloudAudio(text);
-        // Best-effort: timing isn't required for playback to start, only for
-        // the improved (segment-aware) sync once it's ready.
-        void loadTiming(text);
-      } catch {
-        // The live speak call will use the browser voice if cloud TTS is down.
-      }
-    },
-    [loadCloudAudio, loadTiming],
-  );
 
   const speakBrowser = useCallback(
     (
@@ -185,7 +268,8 @@ export function useWhiteboardSpeech() {
 
       if (typeof window === "undefined" || !window.speechSynthesis) {
         const durationMs = Math.max(1200, countWords(text) * 280) / rate;
-        startWordProgress(text, durationMs, generation, onWord);
+        const start = performance.now();
+        startWordProgress(generation, onWord, () => performance.now() - start, (t) => wordIndexAtProgress(text, t, durationMs), durationMs);
         fallbackTimer.current = setTimeout(finish, durationMs);
         return;
       }
@@ -197,7 +281,8 @@ export function useWhiteboardSpeech() {
       utterance.volume = 1;
 
       const estimatedMs = Math.max(1400, countWords(text) * 320) / rate;
-      startWordProgress(text, estimatedMs, generation, onWord);
+      const started = performance.now();
+      startWordProgress(generation, onWord, () => performance.now() - started, (t) => wordIndexAtProgress(text, t, estimatedMs), estimatedMs);
       utterance.onend = finish;
       utterance.onerror = finish;
       utterance.onboundary = (event) => {
@@ -240,92 +325,154 @@ export function useWhiteboardSpeech() {
       onWord: (idx: number) => void,
     ) => {
       const generation = ++generationRef.current;
+      stopListening();
+      const clip = openClip(text);
+      const audio = getAudio();
+      audio.pause();
+
+      // Which word is being said: from the voice's own word times when it
+      // gave them (exact), else from a transcription's sentence times, else
+      // spread evenly over the clip.
+      let segments: TranscriptSegment[] | null = null;
+      const estimateMs = () =>
+        Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration * 1000 : Math.max(1400, countWords(text) * 330);
+      const indexAt = (elapsed: number) =>
+        clip.words
+          ? wordAtTime(clip.words, elapsed, POINTER_LEAD_MS)
+          : segments
+            ? wordIndexAtProgressWithSegments(text, elapsed, estimateMs(), segments)
+            : wordIndexAtProgress(text, elapsed, estimateMs());
+
+      const begin = async () => {
+        // Both in the clip's own time, which is what audio.currentTime
+        // reports whatever the playback rate.
+        const getElapsedMs = () => audio.currentTime * 1000;
+        startWordProgress(generation, onWord, getElapsedMs, indexAt);
+        if (!clip.words) {
+          void clip.ready.then(() => {
+            if (generation !== generationRef.current || clip.words) return;
+            void loadTiming(text).then((found) => {
+              if (generation === generationRef.current && found.length) segments = found;
+            });
+          });
+        }
+        audio.onended = () => {
+          if (generation !== generationRef.current) return;
+          clearProgress();
+          stopListening();
+          onEnd();
+        };
+        audio.onerror = () => {
+          if (generation !== generationRef.current) return;
+          clearProgress();
+          stopListening();
+          onEnd();
+        };
+        // The pace is set on the one clip, rather than by fetching a
+        // different clip per speed. A new source resets it, so it is set
+        // after the source and again as the default.
+        const playbackRate = narrationPlaybackRate(rate);
+        audio.defaultPlaybackRate = playbackRate;
+        audio.playbackRate = playbackRate;
+        audio.preservesPitch = true;
+        await audio.play();
+      };
 
       void (async () => {
         try {
-          const blob = await loadCloudAudio(text);
-          if (generation !== generationRef.current) return;
-
           if (blobUrlRef.current) URL.revokeObjectURL(blobUrlRef.current);
-          const url = URL.createObjectURL(blob);
-          blobUrlRef.current = url;
+          blobUrlRef.current = null;
 
-          const audio = getAudio();
-          audio.pause();
-          audio.src = url;
-
-          await new Promise<void>((resolve, reject) => {
-            let settled = false;
-            const finish = (callback: () => void) => {
-              if (settled) return;
-              settled = true;
-              audio.removeEventListener("loadedmetadata", onLoaded);
-              audio.removeEventListener("error", onError);
-              clearTimeout(timeout);
-              callback();
+          if (!clip.done && !clip.blob && canStreamAudio()) {
+            // Play it while it arrives: the first words are heard as soon as
+            // the voice has said them, not when the sentence is finished.
+            const source = new MediaSource();
+            const url = URL.createObjectURL(source);
+            blobUrlRef.current = url;
+            audio.src = url;
+            await new Promise<void>((resolve) => source.addEventListener("sourceopen", () => resolve(), { once: true }));
+            if (generation !== generationRef.current) return;
+            const buffer = source.addSourceBuffer("audio/mpeg");
+            buffer.mode = "sequence";
+            let fed = 0;
+            let closed = false;
+            let started = false;
+            const feed = () => {
+              if (generation !== generationRef.current || closed || source.readyState !== "open" || buffer.updating) return;
+              if (fed < clip.chunks.length) {
+                const pending = clip.chunks.slice(fed);
+                fed = clip.chunks.length;
+                const joined = new Uint8Array(pending.reduce((n, c) => n + c.length, 0));
+                let at = 0;
+                for (const c of pending) {
+                  joined.set(c, at);
+                  at += c.length;
+                }
+                buffer.appendBuffer(joined);
+                return;
+              }
+              if (clip.done || clip.failed) {
+                closed = true;
+                try {
+                  source.endOfStream();
+                } catch {
+                  /* already ended */
+                }
+              }
             };
-            const onLoaded = () => finish(resolve);
-            const onError = () => finish(() => reject(new Error("audio load")));
-            const timeout = setTimeout(() => finish(resolve), 1500);
-            audio.addEventListener("loadedmetadata", onLoaded);
-            audio.addEventListener("error", onError);
-            if (audio.readyState >= 1) finish(resolve);
-          });
-
-          if (generation !== generationRef.current) return;
-
-          // The pace is set here, on the one clip, rather than by fetching a
-          // different clip per speed. Loading a new source resets the rate, so
-          // it is set after the load and again as the default.
-          const playbackRate = narrationPlaybackRate(rate);
-          audio.defaultPlaybackRate = playbackRate;
-          audio.playbackRate = playbackRate;
-          audio.preservesPitch = true;
-
-          // Both of these are in the clip's own time, which is what
-          // audio.currentTime reports whatever the playback rate.
-          const durationMs =
-            Number.isFinite(audio.duration) && audio.duration > 0
-              ? audio.duration * 1000
-              : Math.max(1400, countWords(text) * 330);
-
-          const getElapsedMs = () => audio.currentTime * 1000;
-          startWordProgress(text, durationMs, generation, onWord, { getElapsedMs });
-          // Segments usually arrive well before this (prepare() fetches them
-          // ahead of time for the current AND next step); when they land,
-          // swap to segment-aware tracking without losing playback position —
-          // getElapsedMs reads the real <audio> position, not a restarted timer.
-          void loadTiming(text).then((segments) => {
-            if (generation !== generationRef.current || !segments.length) return;
-            startWordProgress(text, durationMs, generation, onWord, {
-              getElapsedMs,
-              segments,
+            buffer.addEventListener("updateend", () => {
+              feed();
+              if (!started && generation === generationRef.current) {
+                started = true;
+                void begin().catch(() => {
+                  if (generation === generationRef.current) speakBrowser(text, rate, generation, onEnd, onWord);
+                });
+              }
             });
-          });
+            const listener = () => {
+              feed();
+              // It failed before a word was heard: the browser's voice instead.
+              if (clip.failed && fed === 0 && generation === generationRef.current) {
+                stopListening();
+                speakBrowser(text, rate, generation, onEnd, onWord);
+              }
+            };
+            clip.listeners.add(listener);
+            listeningTo.current = { clip, listener };
+            listener();
+            return;
+          }
 
-          audio.onended = () => {
-            if (generation !== generationRef.current) return;
-            clearProgress();
-            onEnd();
-          };
-          audio.onerror = () => {
-            if (generation !== generationRef.current) return;
-            clearProgress();
-            onEnd();
-          };
-          await audio.play();
+          await clip.ready;
+          if (generation !== generationRef.current) return;
+          const url = URL.createObjectURL(clip.blob ?? new Blob(clip.chunks as BlobPart[], { type: "audio/mpeg" }));
+          blobUrlRef.current = url;
+          audio.src = url;
+          await new Promise<void>((resolve) => {
+            if (audio.readyState >= 1) return resolve();
+            const done = () => {
+              audio.removeEventListener("loadedmetadata", done);
+              clearTimeout(timer);
+              resolve();
+            };
+            const timer = setTimeout(done, 1500);
+            audio.addEventListener("loadedmetadata", done);
+          });
+          if (generation !== generationRef.current) return;
+          await begin();
         } catch {
           if (generation !== generationRef.current) return;
           speakBrowser(text, rate, generation, onEnd, onWord);
         }
       })();
     },
-    [clearProgress, getAudio, loadCloudAudio, loadTiming, speakBrowser, startWordProgress],
+    [clearProgress, getAudio, loadTiming, speakBrowser, startWordProgress, stopListening],
   );
 
   const cancel = useCallback(() => {
     generationRef.current += 1;
     clearProgress();
+    stopListening();
     const audio = audioRef.current;
     if (audio) {
       audio.pause();
@@ -336,7 +483,7 @@ export function useWhiteboardSpeech() {
       window.speechSynthesis.cancel();
       window.speechSynthesis.onvoiceschanged = null;
     }
-  }, [clearProgress]);
+  }, [clearProgress, stopListening]);
 
   useEffect(
     () => () => {

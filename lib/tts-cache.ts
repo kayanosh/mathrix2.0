@@ -13,7 +13,8 @@
 import { supabaseAdmin } from "./supabase/admin";
 import { getOpenAI } from "./openai";
 import { normalizeTtsText, normalizeSpeed, hashTtsKey } from "./tts-cache-key";
-import { ELEVENLABS_MODEL, elevenLabsSpeech, elevenLabsVoice } from "./elevenlabs";
+import { ELEVENLABS_MODEL, elevenLabsSpeech, elevenLabsSpeechStream, elevenLabsVoice } from "./elevenlabs";
+import { AlignmentCollector, wordStartTimes } from "./speech-timing";
 import {
   TTS_FALLBACK_MODEL,
   TTS_INSTRUCTIONS,
@@ -59,22 +60,33 @@ export async function voiceChoices(openAiVoice: string): Promise<VoiceChoice[]> 
   return choices;
 }
 
+export type TtsSource = "memory" | "persisted" | "generated";
+
+/** What a streamed clip sends, in order: audio pieces, word times as they become known, then done. */
+export type TtsStreamEvent =
+  | { type: "audio"; data: Buffer }
+  | { type: "words"; words: number[] }
+  | { type: "done"; hash: string; source: TtsSource; spokenBy: string };
+
+/** Word start times (ms) of clips made in this server's lifetime, beside the audio. */
+const memoryWordTimes = new Map<string, number[]>();
+
 /**
- * Get narration audio for a sentence, generating it only on a full miss.
- * Shared by /api/tts and /api/tts-timing so the timing endpoint never pays for
- * (or waits on) a second call for audio the other route already has.
+ * Narration audio for a sentence, streamed: from the cache when it has been
+ * spoken before (with its word times, when they were kept), otherwise from
+ * the voice as it speaks, so the first sound arrives before the sentence is
+ * finished. A new clip is cached with the time each word starts, which is
+ * what lets the board's highlight and pen follow the voice word for word.
  *
  * Each voice in turn is looked for in the cache and, failing that, asked to
  * speak. A voice that is refused (a wrong key, a used-up allowance, a model
  * the account cannot use) is passed over for ten minutes, cached clips and
  * all, so one lesson is not spoken in two voices. The last choice is never
- * passed over: a setting can never silence the tutor.
+ * passed over: a setting can never silence the tutor. Once a voice has
+ * started speaking a sentence, a failure is thrown rather than finishing the
+ * sentence in another voice.
  */
-export async function getOrGenerateTtsAudio(
-  text: string,
-  voice: string,
-  speed: number,
-): Promise<{ buffer: Buffer; hash: string; source: "memory" | "persisted" | "generated"; spokenBy: string }> {
+export async function* streamTtsAudio(text: string, voice: string, speed: number): AsyncGenerator<TtsStreamEvent> {
   const choices = await voiceChoices(voice);
   let lastError: unknown = new Error("no voice available");
 
@@ -87,27 +99,80 @@ export async function getOrGenerateTtsAudio(
     const hash = hashTtsKey(text, choice.voice, speed, choice.keyModel);
     const spokenBy = `${choice.provider}:${choice.voice}`;
     const memoryCached = memoryTtsCache.get(hash);
-    if (memoryCached) return { buffer: memoryCached, hash, source: "memory", spokenBy };
-    const persisted = await lookupTtsAudio(hash);
-    if (persisted) {
-      remember(hash, persisted);
-      return { buffer: persisted, hash, source: "persisted", spokenBy };
+    const persisted = memoryCached ? null : await lookupTtsAudio(hash);
+    const cached = memoryCached ?? persisted;
+    if (cached) {
+      if (persisted) remember(hash, persisted);
+      yield { type: "audio", data: cached };
+      const words = memoryWordTimes.get(hash) ?? (await lookupTtsWordTimes(hash));
+      if (words) yield { type: "words", words };
+      yield { type: "done", hash, source: memoryCached ? "memory" : "persisted", spokenBy };
+      return;
     }
 
+    let started = false;
     try {
-      const buffer = await synthesise(text, choice, speed);
-      remember(hash, buffer);
-      writeTtsAudio({ hash, audio: buffer, text, voice: choice.voice, speed }).catch((err) =>
-        console.warn("[TTSCache] Cache write failed:", (err as Error).message),
-      );
-      return { buffer, hash, source: "generated", spokenBy };
+      if (choice.provider === "elevenlabs") {
+        const collector = new AlignmentCollector();
+        const parts: Buffer[] = [];
+        for await (const piece of elevenLabsSpeechStream(text, choice.voice, choice.model)) {
+          if (piece.audio.length > 0) {
+            parts.push(piece.audio);
+            started = true;
+            yield { type: "audio", data: piece.audio };
+          }
+          if (piece.alignment) {
+            collector.add(piece.alignment);
+            yield { type: "words", words: wordStartTimes(text, collector.chars, collector.starts) };
+          }
+        }
+        const buffer = Buffer.concat(parts);
+        const words = collector.chars.length > 0 ? wordStartTimes(text, collector.chars, collector.starts) : null;
+        remember(hash, buffer);
+        if (words) memoryWordTimes.set(hash, words);
+        writeTtsAudio({ hash, audio: buffer, text, voice: choice.voice, speed, wordTimes: words ?? undefined }).catch((err) =>
+          console.warn("[TTSCache] Cache write failed:", (err as Error).message),
+        );
+      } else {
+        const buffer = await synthesise(text, choice, speed);
+        remember(hash, buffer);
+        writeTtsAudio({ hash, audio: buffer, text, voice: choice.voice, speed }).catch((err) =>
+          console.warn("[TTSCache] Cache write failed:", (err as Error).message),
+        );
+        started = true;
+        yield { type: "audio", data: buffer };
+      }
+      yield { type: "done", hash, source: "generated", spokenBy };
+      return;
     } catch (err) {
+      if (started) throw err;
       lastError = err;
       refusedAt.set(name, Date.now());
       if (!last) console.warn(`[TTS] ${name} failed, trying the next voice:`, (err as Error).message);
     }
   }
   throw lastError;
+}
+
+/**
+ * Get narration audio for a sentence, whole, generating it only on a full
+ * miss: the streamed clip above, collected. Shared by /api/tts and
+ * /api/tts-timing so the timing endpoint never pays for (or waits on) a
+ * second call for audio the other route already has.
+ */
+export async function getOrGenerateTtsAudio(
+  text: string,
+  voice: string,
+  speed: number,
+): Promise<{ buffer: Buffer; hash: string; source: TtsSource; spokenBy: string; words: number[] | null }> {
+  const parts: Buffer[] = [];
+  let words: number[] | null = null;
+  for await (const event of streamTtsAudio(text, voice, speed)) {
+    if (event.type === "audio") parts.push(event.data);
+    else if (event.type === "words") words = event.words;
+    else return { buffer: Buffer.concat(parts), hash: event.hash, source: event.source, spokenBy: event.spokenBy, words };
+  }
+  throw new Error("narration ended without finishing");
 }
 
 function remember(hash: string, buffer: Buffer): void {
@@ -178,6 +243,8 @@ export async function writeTtsAudio(entry: {
   text: string;
   voice: string;
   speed: number;
+  /** When each word starts, in ms, kept with the clip for the board to follow. */
+  wordTimes?: number[];
 }): Promise<void> {
   if (!storageAvailable) return;
   try {
@@ -206,6 +273,7 @@ export async function writeTtsAudio(entry: {
           speed: normalizeSpeed(entry.speed),
           byte_size: entry.audio.length,
           hit_count: 0,
+          ...(entry.wordTimes ? { segments: { words: entry.wordTimes } } : {}),
         },
         { onConflict: "tts_hash", ignoreDuplicates: true },
       )
@@ -239,7 +307,9 @@ export async function lookupTtsSegments(
       .select("segments")
       .eq("tts_hash", hash)
       .single();
-    if (error || !data?.segments) return null;
+    // A clip from a voice that gives its own timings keeps word times here
+    // instead ({ words }), which lookupTtsWordTimes reads.
+    if (error || !Array.isArray(data?.segments)) return null;
     return data.segments as CachedTtsSegment[];
   } catch (err) {
     console.warn("[TTSCache] Segment lookup failed:", (err as Error).message);
@@ -267,4 +337,27 @@ export async function writeTtsSegments(
   } catch (err) {
     console.warn("[TTSCache] Segment write threw:", (err as Error).message);
   }
+}
+
+/**
+ * The start time (ms) of each word of a clip, kept when the clip was made by
+ * a voice that reports its own timings. Null for older clips and for the
+ * OpenAI voice, which the board then follows by estimate.
+ */
+export async function lookupTtsWordTimes(hash: string): Promise<number[] | null> {
+  try {
+    const { data, error } = await supabaseAdmin.from("tts_cache").select("segments").eq("tts_hash", hash).maybeSingle();
+    const words = (data?.segments as { words?: unknown } | null)?.words;
+    if (error || !Array.isArray(words) || !words.every((w) => typeof w === "number")) return null;
+    return words as number[];
+  } catch (err) {
+    console.warn("[TTSCache] Word time lookup failed:", (err as Error).message);
+    return null;
+  }
+}
+
+/** Keep a clip's word times (ms), worked out after it was made, with it. */
+export async function writeTtsWordTimes(hash: string, words: number[]): Promise<void> {
+  const { error } = await supabaseAdmin.from("tts_cache").update({ segments: { words } }).eq("tts_hash", hash);
+  if (error) console.warn("[TTSCache] Word time write failed:", error.message);
 }

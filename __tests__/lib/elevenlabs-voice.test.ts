@@ -32,6 +32,42 @@ jest.mock("@/lib/openai", () => ({
 const BRADY = { voice_id: "brady-id-123", name: "Brady J - Engaging E-Learning Tutor" };
 const AUDIO = "x".repeat(400);
 
+/**
+ * What ElevenLabs's streaming endpoint sends: JSON objects, each with a piece
+ * of the audio and the time each character in it is spoken. The audio comes
+ * in two pieces, the second's times counting from its own start when
+ * `relative` (the docs do not say which), and the objects run together
+ * unless `lines`.
+ */
+function streamedSpeech(text: string, { relative = false, lines = true } = {}): Response {
+  const chars = [...text];
+  const half = Math.ceil(chars.length / 2);
+  const piece = (from: number, to: number, audio: string) => ({
+    audio_base64: Buffer.from(audio).toString("base64"),
+    alignment: {
+      characters: chars.slice(from, to),
+      character_start_times_seconds: chars.slice(from, to).map((_, i) => ((relative && from > 0 ? 0 : from) + i) * 0.05),
+      character_end_times_seconds: chars.slice(from, to).map((_, i) => ((relative && from > 0 ? 0 : from) + i + 1) * 0.05),
+    },
+  });
+  const body = [piece(0, half, AUDIO.slice(0, 200)), piece(half, chars.length, AUDIO.slice(200))]
+    .map((o) => JSON.stringify(o))
+    .join(lines ? "\n" : "");
+  const bytes = new TextEncoder().encode(body);
+  // Cut it up anywhere, as the network does.
+  const cut = Math.floor(bytes.length / 3);
+  return new Response(
+    new ReadableStream({
+      start(controller) {
+        controller.enqueue(bytes.slice(0, cut));
+        controller.enqueue(bytes.slice(cut));
+        controller.close();
+      },
+    }),
+    { status: 200 },
+  );
+}
+
 interface Setup {
   account?: unknown[];
   library?: unknown[];
@@ -47,7 +83,7 @@ function elevenLabsAnswers({ account = [], library = [], speechStatus = 200 }: S
     if (url.includes("/v1/shared-voices")) return new Response(JSON.stringify({ voices: library }), { status: 200 });
     if (url.includes("/v1/text-to-speech/")) {
       return speechStatus === 200
-        ? new Response(AUDIO, { status: 200 })
+        ? streamedSpeech(JSON.parse(String(init?.body)).text)
         : new Response(JSON.stringify({ detail: { status: "quota_exceeded" } }), { status: speechStatus });
     }
     return new Response("not found", { status: 404 });
@@ -118,14 +154,16 @@ describe("with only the key set, as it is on the live site", () => {
       const url = String(input);
       calls.push({ url, init });
       return url.includes("/v1/text-to-speech/")
-        ? new Response(AUDIO, { status: 200 })
+        ? streamedSpeech(JSON.parse(String(init?.body)).text)
         : new Response(JSON.stringify({ detail: { status: "missing_permissions" } }), { status: 401 });
     }) as unknown as typeof fetch;
 
     const out = await getOrGenerateTtsAudio("So x equals 6. Easy W.", "onyx", 1);
     expect(out.spokenBy).toBe("elevenlabs:eVbXsk380msCd98VvvmQ");
     expect(lookUps()).toHaveLength(0);
-    expect(speechCalls()[0].url).toBe("https://api.elevenlabs.io/v1/text-to-speech/eVbXsk380msCd98VvvmQ?output_format=mp3_44100_128");
+    expect(speechCalls()[0].url).toBe(
+      "https://api.elevenlabs.io/v1/text-to-speech/eVbXsk380msCd98VvvmQ/stream/with-timestamps?output_format=mp3_44100_128",
+    );
     expect(openAiSpeech).not.toHaveBeenCalled();
   });
 
@@ -134,6 +172,35 @@ describe("with only the key set, as it is on the live site", () => {
     process.env.ELEVENLABS_VOICE_ID = "another-id";
     elevenLabsAnswers({});
     expect((await getOrGenerateTtsAudio("Another voice.", "onyx", 1)).spokenBy).toBe("elevenlabs:another-id");
+  });
+});
+
+describe("streaming, with the time each word is spoken", () => {
+  it.each([
+    ["one object per line, times from the start of the clip", { relative: false, lines: true }],
+    ["objects run together, times from the start of each piece", { relative: true, lines: false }],
+  ])("keeps the audio whole and works out when each word starts: %s", async (_label, shape) => {
+    const { getOrGenerateTtsAudio } = await freshCache("test-key");
+    elevenLabsAnswers({ account: [BRADY] });
+    global.fetch = jest.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url.includes("/v2/voices")) return new Response(JSON.stringify({ voices: [BRADY] }), { status: 200 });
+      return streamedSpeech(JSON.parse(String(init?.body)).text, shape);
+    }) as unknown as typeof fetch;
+    const out = await getOrGenerateTtsAudio("Add 7 and 8 to make 15.", "onyx", 1);
+    expect(out.buffer.toString()).toBe(AUDIO);
+    // Each character takes 50 ms: "Add" 0, "7" 4 chars in, "and" 6, "8" 10, "to" 12, "make" 15, "15." 20.
+    expect(out.words).toEqual([0, 200, 300, 500, 600, 750, 1000]);
+  });
+
+  it("sends the first audio before the voice has finished", async () => {
+    const { streamTtsAudio } = await freshCache("test-key");
+    elevenLabsAnswers({ account: [BRADY] });
+    const seen: string[] = [];
+    for await (const event of streamTtsAudio("Two pieces of audio.", "onyx", 1)) seen.push(event.type);
+    expect(seen.filter((t) => t === "audio")).toHaveLength(2);
+    expect(seen.indexOf("audio")).toBe(0);
+    expect(seen.at(-1)).toBe("done");
   });
 });
 
@@ -147,7 +214,7 @@ describe("speaking with a voice found by its name", () => {
     expect(out.buffer.toString()).toBe(AUDIO);
     expect(openAiSpeech).not.toHaveBeenCalled();
     const [call] = speechCalls();
-    expect(call.url).toBe("https://api.elevenlabs.io/v1/text-to-speech/brady-id-123?output_format=mp3_44100_128");
+    expect(call.url).toBe("https://api.elevenlabs.io/v1/text-to-speech/brady-id-123/stream/with-timestamps?output_format=mp3_44100_128");
     expect((call.init?.headers as Record<string, string>)["xi-api-key"]).toBe("test-key");
     expect(JSON.parse(String(call.init?.body))).toEqual({ text: "Three x equals eighteen.", model_id: "eleven_multilingual_v2" });
   });
