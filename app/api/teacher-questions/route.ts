@@ -15,7 +15,8 @@ import { buildTeacherQuestionsPrompt } from "@/lib/prompts/teacher";
 import { TeacherQuestionsResponseSchema } from "@/lib/schemas";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { canAsk, dailyCap, planOf } from "@/lib/plans";
+import { canAsk, dailyCap } from "@/lib/plans";
+import { effectivePlan } from "@/lib/schools";
 import { allowRequest, requestClientKey } from "@/lib/rate-limit";
 import { withUsage } from "@/lib/usage-context";
 
@@ -54,7 +55,8 @@ async function handlePOST(req: NextRequest) {
         .eq("id", user.id)
         .single();
 
-      const plan = planOf(profile?.subscription_status);
+      // A school's licence gives its members Unlimited.
+      const { plan } = await effectivePlan(user.id, profile?.subscription_status);
 
       if (dailyCap(plan) !== null) {
         // Check teacher-mode daily usage (reuse daily_usage, count teacher lessons)

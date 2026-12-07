@@ -42,6 +42,8 @@ export default function HomeworkResultsPage({ params }: { params: Promise<{ id: 
   const [savingDate, setSavingDate] = useState(false);
   const [dateError, setDateError] = useState("");
   const [dialog, setDialog] = useState<DialogSpec | null>(null);
+  // Straight after setting it: how many pupils were told.
+  const [sent, setSent] = useState<{ saved: number; emailed: number } | null>(null);
 
   const load = useCallback(async () => {
     const res = await fetch(`/api/homework/${encodeURIComponent(id)}`);
@@ -54,6 +56,13 @@ export default function HomeworkResultsPage({ params }: { params: Promise<{ id: 
   useEffect(() => {
     queueMicrotask(() => void load());
   }, [load]);
+
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search);
+    if (!query.has("sent")) return;
+    queueMicrotask(() => setSent({ saved: Number(query.get("sent")) || 0, emailed: Number(query.get("emailed")) || 0 }));
+    window.history.replaceState(null, "", window.location.pathname);
+  }, []);
 
   const post = (body: Record<string, unknown>) =>
     fetch(`/api/homework/${encodeURIComponent(id)}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -146,6 +155,14 @@ export default function HomeworkResultsPage({ params }: { params: Promise<{ id: 
     >
       {data && hw && (
         <div className="space-y-5">
+          {sent && (
+            <p className="rounded-xl bg-emerald-50 px-4 py-2.5 text-sm font-medium text-emerald-800 print:hidden">
+              Homework set.{" "}
+              {sent.saved > 0
+                ? `${sent.saved} pupil${sent.saved === 1 ? "" : "s"} will see it when they sign in${sent.emailed > 0 ? `, and ${sent.emailed} ${sent.emailed === 1 ? "was" : "were"} emailed` : ""}.`
+                : "Pupils will see it in their homework list."}
+            </p>
+          )}
           {/* On paper only the worksheet is wanted: these are taken out, not just hidden, so they leave no blank pages. */}
           <div className="flex flex-wrap items-end justify-between gap-3 print:hidden">
             <div>

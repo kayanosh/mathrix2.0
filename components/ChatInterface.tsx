@@ -12,6 +12,7 @@ import EquationChain from "./EquationChain";
 import WhiteboardRenderer from "./whiteboard/WhiteboardRenderer";
 import WhiteboardTutor from "./WhiteboardTutor";
 import InlineMath from "./InlineMath";
+import NotificationBell from "@/components/NotificationBell";
 import AuthModal from "./AuthModal";
 import PaywallModal from "./PaywallModal";
 import PricingModal from "./PricingModal";
@@ -181,6 +182,8 @@ export default function ChatInterface() {
   // Unlimited's fair-use cap (lib/plans.ts): the most it allows in a day.
   const [fairUseCap, setFairUseCap] = useState<number | null>(null);
   const plan = planOf(subscriptionStatus);
+  // Set when the plan comes from a school's licence: there is no subscription to manage.
+  const [schoolName, setSchoolName] = useState<string | null>(null);
   const [pendingSendText, setPendingSendText] = useState<string | undefined>();
   const [showPricing, setShowPricing] = useState(false);
 
@@ -319,7 +322,9 @@ export default function ChatInterface() {
     promptsLimit?: number | null;
     fairUseCap?: number | null;
     subscriptionStatus?: string;
+    school?: { name: string } | null;
   }) {
+    setSchoolName(data.school?.name ?? null);
     setPromptsUsed(data.promptsUsed ?? 0);
     setSubscriptionStatus(data.subscriptionStatus ?? "free");
     const fallback = planOf(data.subscriptionStatus).dailyPrompts;
@@ -797,6 +802,7 @@ export default function ChatInterface() {
           {/* Primary navigation */}
           <nav className="hidden xl:flex items-center gap-0.5">
             <Link href="/ks2" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">KS2</Link>
+            {user && <Link href="/homework" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Homework</Link>}
             <Link href="/subjects" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Practice</Link>
             <Link href="/progress" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Progress</Link>
             <Link href="/revision" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Revision</Link>
@@ -810,6 +816,7 @@ export default function ChatInterface() {
 
           {/* Pro / tutor tools */}
           <Link href="/teacher" className="hidden md:inline-flex px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors">Teacher</Link>
+          <Link href="/schools" className="hidden 2xl:inline-flex px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">For schools</Link>
           <Link href="/live" className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-medium text-red-600 hover:text-red-700 hover:bg-red-50 transition-colors"><span className="w-1.5 h-1.5 rounded-full bg-red-500" />Live</Link>
           <Link
             href="/portal"
@@ -844,10 +851,11 @@ export default function ChatInterface() {
           </button>
           {user ? (
             <div className="flex items-center gap-1 sm:gap-2">
+              <NotificationBell />
               {plan.id !== "free" && (
-                <span className="hidden sm:inline text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">{plan.name}</span>
+                <span title={schoolName ? `Through ${schoolName}` : undefined} className="hidden sm:inline text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">{plan.name}</span>
               )}
-              {plan.id !== "free" && (
+              {plan.id !== "free" && !schoolName && (
                 <button
                   onClick={handleManageSubscription}
                   className="hidden sm:grid xl:hidden 2xl:grid w-8 h-8 rounded-full place-items-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
@@ -911,6 +919,7 @@ export default function ChatInterface() {
                     </button>
                   )}
                   <Link href="/ks2" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">KS2</Link>
+                  {user && <Link href="/homework" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">My homework</Link>}
                   <Link href="/subjects" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Practice</Link>
                   <Link href="/progress" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Progress</Link>
                   <Link href="/revision" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Revision</Link>
@@ -920,6 +929,8 @@ export default function ChatInterface() {
                   <Link href="/exam-papers" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Past Papers</Link>
                   <div className="my-1 h-px bg-gray-100" />
                   <Link href="/teacher" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Teacher</Link>
+                  <Link href="/schools" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">For schools</Link>
+                  <Link href="/join" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Join a class</Link>
                   <Link href="/live" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50">Live lessons</Link>
                   <Link href="/portal" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-indigo-700 hover:bg-indigo-50">Tutor Portal</Link>
                   <button
@@ -931,7 +942,7 @@ export default function ChatInterface() {
                   >
                     Pricing
                   </button>
-                  {user && plan.id !== "free" && (
+                  {user && plan.id !== "free" && !schoolName && (
                     <button
                       onClick={() => {
                         handleManageSubscription();

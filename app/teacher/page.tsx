@@ -306,6 +306,9 @@ export default function TeacherModePage() {
             <Link href="/teacher/assign" className="text-sm text-slate-500 hover:text-blue-600 font-medium transition-colors">
               Set Homework
             </Link>
+            <Link href="/school" className="text-sm text-slate-500 hover:text-blue-600 font-medium transition-colors">
+              My School
+            </Link>
             <AdminTeachersLink className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-blue-600 font-medium transition-colors" />
             <Link
               href="/portal"

@@ -29,7 +29,8 @@ import { buildGroundTruth } from "@/lib/ground-truth";
 import { logAiUsage } from "@/lib/ai-usage-log";
 import type { CallUsage } from "@/lib/ai-cost";
 import { simplifyLanguage } from "@/lib/plain-language";
-import { canAsk, dailyCap, planOf } from "@/lib/plans";
+import { canAsk, dailyCap } from "@/lib/plans";
+import { effectivePlan } from "@/lib/schools";
 import { buildTopicLesson } from "@/lib/topic-lesson";
 import { genZBoard, usesGenZVoice } from "@/lib/gen-z-voice";
 import { drawBareMaths } from "@/lib/maths-text";
@@ -214,7 +215,8 @@ async function handlePOST(req: NextRequest) {
         .eq("id", user.id)
         .single();
 
-      const plan = planOf(profile?.subscription_status);
+      // A school's licence gives its members Unlimited.
+      const { plan } = await effectivePlan(user.id, profile?.subscription_status);
 
       if (dailyCap(plan) !== null) {
         const today = new Date().toISOString().split("T")[0];

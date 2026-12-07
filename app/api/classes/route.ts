@@ -18,6 +18,13 @@ import {
 } from "@/lib/homework/store";
 import { classOverview, homeworkResults, pupilReport } from "@/lib/homework/summary";
 import { asLearn, classGaps, learnCells, learnResults, learnRow, starCounts } from "@/lib/homework/learn";
+import { addToSchool, membershipOf } from "@/lib/schools";
+
+/** The school a class belongs to. Null when none, or before scripts/sql/schools.sql is run. */
+async function schoolOfClass(classId: string): Promise<string | null> {
+  const { data, error } = await supabaseAdmin.from("classes").select("school_id").eq("id", classId).maybeSingle();
+  return error ? null : ((data?.school_id as string | null) ?? null);
+}
 
 function makeJoinCode(): string {
   const chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -166,6 +173,9 @@ export async function POST(req: NextRequest) {
   if (action === "create") {
     const name = String(body.name || "").trim().slice(0, 80);
     if (!name) return NextResponse.json({ error: "Give the class a name." }, { status: 400 });
+    // A teacher in a school makes the school's classes.
+    const membership = await membershipOf(caller.id);
+    const school = membership && membership.role !== "student" && membership.school.approvedAt ? membership.school : null;
     // Retry a couple of times in case of a join_code collision.
     for (let attempt = 0; attempt < 3; attempt++) {
       const { data, error } = await supabaseAdmin
@@ -173,8 +183,9 @@ export async function POST(req: NextRequest) {
         .insert({
           teacher_id: caller.id,
           name,
-          school: String(body.school || "").trim().slice(0, 120) || null,
+          school: school?.name ?? (String(body.school || "").trim().slice(0, 120) || null),
           join_code: makeJoinCode(),
+          ...(school ? { school_id: school.id } : {}),
         })
         .select("id, name, join_code, school, created_at")
         .single();
@@ -245,6 +256,8 @@ export async function POST(req: NextRequest) {
     if (names.length === 0) return NextResponse.json({ error: "Type at least one name." }, { status: 400 });
 
     const created: Array<{ id: string; name: string; passcode: string }> = [];
+    // Pupils of a school's class are the school's pupils, with its access.
+    const schoolId = await schoolOfClass(cls.id);
     for (const name of names) {
       const passcode = generatePasscode();
       const { data: made, error: authError } = await supabaseAdmin.auth.admin.createUser({
@@ -276,6 +289,7 @@ export async function POST(req: NextRequest) {
       await supabaseAdmin
         .from("class_members")
         .upsert({ class_id: cls.id, student_id: pupilId }, { onConflict: "class_id,student_id" });
+      if (schoolId) await addToSchool(schoolId, pupilId, "student");
       created.push({ id: pupilId, name, passcode });
     }
 

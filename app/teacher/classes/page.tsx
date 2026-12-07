@@ -202,10 +202,20 @@ export default function TeacherClassesPage() {
   }
 
   return (
-    <TeacherShell title="My classes" back={{ href: "/teacher", label: "Teacher tools" }} state={state} actions={<AdminTeachersLink />}>
+    <TeacherShell title="My classes" back={{ href: "/teacher", label: "Teacher tools" }} state={state}
+      actions={
+        <>
+          <Link href="/school" className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+            My school
+          </Link>
+          <AdminTeachersLink />
+        </>
+      }
+    >
       <h1 className="text-2xl font-bold tracking-tight">My classes</h1>
       <p className="mt-1 text-sm text-slate-600">
-        Add your pupils by name. Each gets a login slip with the class code and a passcode: no email needed.
+        Add your pupils by name. Each gets a login slip with the class code and a passcode: no email needed. Pupils aged 13
+        or over with their own email can instead join at mathrix.co.uk/join with the class code.
       </p>
       <p className="mt-1 text-xs text-slate-500">
         What is kept about a pupil: the name you type, a scrambled passcode, their homework answers and marks, and their stars. Removing a pupil or deleting a class deletes
@@ -294,7 +304,7 @@ export default function TeacherClassesPage() {
                       <Link href={`/teacher/classes/${c.id}/pupil/${m.id}`} className="min-w-0 flex-1 truncate text-sm font-medium text-slate-900 hover:text-indigo-700 hover:underline">
                         {m.name}
                       </Link>
-                      <button
+                      {m.hasLogin && <button
                         type="button"
                         onClick={() => renamePupil(c, m)}
                         className="rounded-lg p-1.5 text-slate-300 hover:bg-slate-100 hover:text-slate-700"
@@ -302,7 +312,7 @@ export default function TeacherClassesPage() {
                         aria-label={`Change ${m.name}'s name`}
                       >
                         <Pencil size={14} />
-                      </button>
+                      </button>}
                       {m.hasLogin && (
                         <button
                           type="button"

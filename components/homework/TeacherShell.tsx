@@ -14,6 +14,8 @@ interface Props {
   wide?: boolean;
   /** What to say to someone who is signed in but not allowed here. */
   forbiddenText?: string;
+  /** What to say when the database script this page needs has not been run. */
+  setupText?: string;
   children: React.ReactNode;
 }
 
@@ -27,7 +29,7 @@ export function stateFor(status: number, body: { setupNeeded?: boolean } | null)
 }
 
 /** The frame every teacher page sits in, and what it says when the page cannot be shown. */
-export default function TeacherShell({ title, back, state, actions, wide = false, forbiddenText, children }: Props) {
+export default function TeacherShell({ title, back, state, actions, wide = false, forbiddenText, setupText, children }: Props) {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <nav className="print-hide flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3.5 sm:px-6">
@@ -62,8 +64,11 @@ export default function TeacherShell({ title, back, state, actions, wide = false
         )}
         {state === "setup" && (
           <Notice
-            title="Homework is not switched on yet"
-            body="The database needs one script run before classes and homework can be used: scripts/sql/homework.sql, in the Supabase SQL editor."
+            title={setupText ? "Not switched on yet" : "Homework is not switched on yet"}
+            body={
+              setupText ??
+              "The database needs one script run before classes and homework can be used: scripts/sql/homework.sql, in the Supabase SQL editor."
+            }
           />
         )}
         {state === "missing" && <Notice title="Not found" body="This page does not exist, or it belongs to another teacher." />}

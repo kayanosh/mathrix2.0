@@ -109,17 +109,19 @@ interface AssignmentRow {
   due_date: string | null;
   created_at: string;
   kind: string | null;
+  target: string | null;
 }
 
 const ASSIGNMENT_COLUMNS =
-  "id, class_id, teacher_id, title, topic_id, topic_name, subject, tier, skills, pupil_ids, due_date, created_at, kind";
+  "id, class_id, teacher_id, title, topic_id, topic_name, subject, tier, skills, pupil_ids, due_date, created_at, kind, target";
 
 /** The kinds of homework this file reads: marked questions, and a skill to earn the star for. */
 const KINDS = ["questions", "learn"];
 
-function toHomework(row: AssignmentRow, questions: HomeworkQuestion[]): Homework & { classId: string; topicId: string; subject: string | null; tier: string | null; skills: string[]; kind: "questions" | "learn" } {
+function toHomework(row: AssignmentRow, questions: HomeworkQuestion[]): Homework & { classId: string; topicId: string; subject: string | null; tier: string | null; skills: string[]; kind: "questions" | "learn"; stage: "ks2" | "gcse" } {
   return {
     id: row.id,
+    stage: row.target === "gcse" ? "gcse" : "ks2",
     kind: row.kind === "learn" ? "learn" : "questions",
     classId: row.class_id,
     title: row.title || row.topic_name,

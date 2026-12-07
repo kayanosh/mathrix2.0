@@ -31,6 +31,10 @@ export interface HomeworkBrief {
   skills: string[];
   tier: string;
   count: number;
+  /** GCSE homework has its own prompt. Missing: KS2. */
+  stage?: "ks2" | "gcse";
+  /** The GCSE board, such as "AQA" or "Cambridge IGCSE". */
+  board?: string;
 }
 
 const LEVELS: Record<string, string> = {
@@ -39,7 +43,37 @@ const LEVELS: Record<string, string> = {
   greater_depth: "Greater Depth: harder, more than one step, reasoning",
 };
 
+const GCSE_LEVELS: Record<string, string> = {
+  foundation: "Foundation tier: grades 1 to 5, mostly one or two steps",
+  higher: "Higher tier: grades 4 to 9, including multi-step and harder questions",
+};
+
+/** The prompt for GCSE maths homework: the same rules for marking, for pupils aged 14 to 16. */
+export function buildGcseQuestionPrompt(brief: HomeworkBrief): string {
+  const skills = brief.skills.length ? brief.skills : [brief.topic];
+  return `You are a UK secondary maths teacher writing ${brief.year} homework for ${brief.board ?? "GCSE"} maths (pupils aged 14 to 16).
+Topic: "${brief.topic}". Level: ${GCSE_LEVELS[brief.tier] ?? GCSE_LEVELS.foundation}.
+Questions should be in the style of ${brief.board ?? "GCSE"} exam questions, using its wording and conventions.
+
+Write exactly ${brief.count} questions, from easier to harder. Spread them across these skills, using each skill's name exactly as written:
+${skills.map((s) => `- ${s}`).join("\n")}
+
+Every question will be marked by a computer, so:
+- The answer must be a number, a short expression, or at most five words. Never a sentence or an explanation.
+- Prefer questions whose answer is a single number. For "solve" questions ask "Find the value of x" and give the number as the answer, with "x = 4" in accept.
+- When the answer is an expression (factorising, expanding, simplifying), write it plainly, like 3x(x + 2) or x^2 + 5x + 6, and list other fair ways to write it in accept.
+- Do not ask the pupil to explain, show, prove, sketch, draw or construct anything.
+- A question must have exactly one right answer. Say how to round when the answer is not exact ("give your answer to 1 decimal place"), and round the answer that way.
+- Put any unit in the answer ("24 cm²"). Do not ask for a reading from a graph or a diagram the pupil cannot see; describe everything in words.
+- The skill's name goes in the "skill" field only. Never start a question with it.
+- Do not use LaTeX or dollar signs. Write fractions as 3/4, powers as x^2, roots as √, multiplication as ×.
+
+Return ONLY JSON:
+{"questions":[{"question":"...","answer":"...","accept":["other correct ways to write the answer"],"skill":"one of the skills above"}]}`;
+}
+
 export function buildQuestionPrompt(brief: HomeworkBrief): string {
+  if (brief.stage === "gcse") return buildGcseQuestionPrompt(brief);
   const skills = brief.skills.length ? brief.skills : [brief.topic];
   return `You are a UK primary school teacher writing homework for ${brief.year} pupils (ages 9 to 11).
 Subject: ${brief.subject}. Topic: "${brief.topic}".
@@ -85,7 +119,7 @@ async function ask(system: string, user: string, maxTokens: number): Promise<unk
 /** The questions answered again without sight of the answers. One answer for each, in order. */
 async function answerBlind(brief: HomeworkBrief, questions: HomeworkQuestion[]): Promise<string[]> {
   const parsed = (await ask(
-    `You are a careful ${brief.year} ${brief.subject} teacher. Answer each question with the answer only: a number, a word, or a short phrase. Include units. Return ONLY JSON: {"answers":["...", "..."]} with one answer for each question, in order.`,
+    `You are a careful ${brief.year} ${brief.subject} teacher. Answer each question with the answer only: a number, a word, a short expression or a short phrase. Include units. Return ONLY JSON: {"answers":["...", "..."]} with one answer for each question, in order.`,
     questions.map((q, i) => `${i + 1}. ${q.question}`).join("\n"),
     700,
   )) as { answers?: unknown };

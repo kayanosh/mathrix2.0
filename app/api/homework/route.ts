@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { allowRequest } from "@/lib/rate-limit";
-import { getKS2TopicById, KS2_SUBJECT_META } from "@/lib/ks2";
+import { resolveHomeworkTopic } from "@/lib/homework/topics";
+import { tellPupilsAboutHomework } from "@/lib/homework/alerts";
 import { draftHomework } from "@/lib/homework/generate";
 import { cleanQuestions } from "@/lib/homework/marking";
 import {
@@ -53,6 +54,7 @@ export async function GET(req: NextRequest) {
   const toLearn = homework.filter((h) => h.kind === "learn" && (!h.pupilIds || h.pupilIds.includes(caller.id)));
   const stars = toLearn.length ? await starsOf([caller.id]) : {};
   const me = { id: caller.id, name: "" };
+  const stage = new Map(homework.map((h) => [h.id, h.stage]));
   return NextResponse.json(
     {
       // The questions and their answers stay on the server.
@@ -61,13 +63,14 @@ export async function GET(req: NextRequest) {
           caller.id,
           marked.map(({ questions, ...hw }) => ({ ...hw, questionCount: questions.length })),
           attempts,
-        ).map((item) => ({ ...item, kind: "questions" as const })),
+        ).map((item) => ({ ...item, kind: "questions" as const, stage: stage.get(item.id) ?? "ks2" })),
         // A skill to learn: done when the star is earned, and it opens the lesson.
         ...toLearn.map((hw) => {
           const row = learnRow(asLearn(hw), me, stars);
           return {
             id: hw.id,
             kind: "learn" as const,
+            stage: hw.stage,
             title: hw.title,
             topicName: hw.topicName,
             topicId: hw.topicId,
@@ -119,14 +122,13 @@ async function handlePOST(req: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
-  const context = getKS2TopicById(String(body.topicId || ""));
-  if (!context) return NextResponse.json({ error: "Choose a topic." }, { status: 400 });
+  const topic = resolveHomeworkTopic(String(body.topicId || ""), body.tier);
+  if (!topic) return NextResponse.json({ error: "Choose a topic." }, { status: 400 });
   const chosen: string[] = Array.isArray(body.skills)
-    ? body.skills.map((s: unknown) => String(s)).filter((s: string) => context.topic.subtopics.includes(s))
+    ? body.skills.map((s: unknown) => String(s)).filter((s: string) => topic.skills.includes(s))
     : [];
-  const skills = chosen.length ? chosen : context.topic.subtopics;
-  const tier = ["developing", "secure", "greater_depth"].includes(body.tier) ? String(body.tier) : "secure";
-  const subject = KS2_SUBJECT_META[context.subject.id]?.name ?? context.subject.name;
+  const skills = chosen.length ? chosen : topic.skills;
+  const { tier, subject } = topic;
 
   if (body.action === "draft") {
     // Each draft is two paid calls. Twenty an hour is more than a teacher needs.
@@ -135,7 +137,16 @@ async function handlePOST(req: NextRequest) {
     }
     const count = Math.min(Math.max(Number(body.count) || 8, 3), 12);
     try {
-      const questions = await draftHomework({ subject, topic: context.topic.name, year: context.year, skills, tier, count });
+      const questions = await draftHomework({
+        subject,
+        topic: topic.name,
+        year: topic.year,
+        skills,
+        tier,
+        count,
+        stage: topic.stage,
+        board: topic.board,
+      });
       return NextResponse.json({ questions }, noStore);
     } catch (err) {
       console.error("homework draft error:", (err as Error).message);
@@ -148,6 +159,8 @@ async function handlePOST(req: NextRequest) {
     // for every skill named, which the mastery quiz gives.
     const cls = await classOwnedBy(caller.id, String(body.classId || ""));
     if (!cls) return notFound("Class not found");
+    // Stars are earned in the KS2 mastery quizzes, so only KS2 skills can be set to learn.
+    if (topic.stage !== "ks2") return NextResponse.json({ error: "Skills to learn are for KS2 topics. Set questions instead." }, { status: 400 });
     if (chosen.length === 0) return NextResponse.json({ error: "Choose at least one skill to learn." }, { status: 400 });
     if (chosen.length > 4) return NextResponse.json({ error: "Set up to four skills at a time." }, { status: 400 });
 
@@ -156,7 +169,7 @@ async function handlePOST(req: NextRequest) {
       ? body.pupilIds.map((id: unknown) => String(id)).filter((id: string) => classPupils.has(id))
       : [];
     const dueDate = /^\d{4}-\d{2}-\d{2}$/.test(String(body.dueDate || "")) ? String(body.dueDate) : null;
-    const fallbackTitle = chosen.length === 1 ? `Learn: ${chosen[0]}` : `Learn: ${context.topic.name}`;
+    const fallbackTitle = chosen.length === 1 ? `Learn: ${chosen[0]}` : `Learn: ${topic.name}`;
     const { data: row, error } = await supabaseAdmin
       .from("assignments")
       .insert({
@@ -164,10 +177,10 @@ async function handlePOST(req: NextRequest) {
         class_id: cls.id,
         kind: "learn",
         title: String(body.title || "").trim().slice(0, 120) || fallbackTitle.slice(0, 120),
-        topic_id: context.topic.id,
-        topic_name: context.topic.name,
+        topic_id: topic.id,
+        topic_name: topic.name,
         subject,
-        target: context.section,
+        target: topic.target,
         tier,
         skills: chosen,
         pupil_ids: pupilIds.length > 0 && pupilIds.length < classPupils.size ? pupilIds : null,
@@ -180,7 +193,15 @@ async function handlePOST(req: NextRequest) {
       console.error("homework setLearn error:", error?.message);
       return NextResponse.json({ error: "Could not set the homework." }, { status: 500 });
     }
-    return NextResponse.json({ id: row.id });
+    const told = await tellPupilsAboutHomework({
+      homeworkId: row.id as string,
+      title: String(body.title || "").trim().slice(0, 120) || fallbackTitle.slice(0, 120),
+      className: cls.name,
+      dueDate,
+      pupilIds: pupilIds.length > 0 && pupilIds.length < classPupils.size ? pupilIds : [...classPupils],
+      origin: req.nextUrl.origin,
+    });
+    return NextResponse.json({ id: row.id, told });
   }
 
   if (body.action === "set") {
@@ -201,11 +222,11 @@ async function handlePOST(req: NextRequest) {
         teacher_id: caller.id,
         class_id: cls.id,
         kind: "questions",
-        title: String(body.title || "").trim().slice(0, 120) || context.topic.name,
-        topic_id: context.topic.id,
-        topic_name: context.topic.name,
+        title: String(body.title || "").trim().slice(0, 120) || (topic.tierName ? `${topic.name} (${topic.tierName})` : topic.name),
+        topic_id: topic.id,
+        topic_name: topic.name,
         subject,
-        target: context.section,
+        target: topic.target,
         tier,
         skills,
         // Empty means everyone; the column holds null for that.
@@ -228,7 +249,17 @@ async function handlePOST(req: NextRequest) {
       console.error("homework set error (questions):", setError.message);
       return NextResponse.json({ error: "Could not set the homework." }, { status: 500 });
     }
-    return NextResponse.json({ id: row.id });
+    // Each pupil it is set for sees it in the bell, and gets an email if they have one.
+    const told = await tellPupilsAboutHomework({
+      homeworkId: row.id as string,
+      title: String(body.title || "").trim().slice(0, 120) || topic.name,
+      className: cls.name,
+      dueDate,
+      questionCount: questions.length,
+      pupilIds: pupilIds.length > 0 && pupilIds.length < classPupils.size ? pupilIds : [...classPupils],
+      origin: req.nextUrl.origin,
+    });
+    return NextResponse.json({ id: row.id, told });
   }
 
   return NextResponse.json({ error: "Unknown action" }, { status: 400 });

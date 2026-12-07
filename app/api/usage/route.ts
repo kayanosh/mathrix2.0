@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
-import { canAsk, dailyCap, planOf } from "@/lib/plans";
+import { canAsk, dailyCap } from "@/lib/plans";
+import { effectivePlan } from "@/lib/schools";
 
 export async function GET() {
   try {
@@ -20,8 +21,9 @@ export async function GET() {
       .eq("id", user.id)
       .single();
 
-    const subscriptionStatus = profile?.subscription_status || "free";
-    const plan = planOf(subscriptionStatus);
+    // A school's licence gives its members Unlimited; the page is told which school.
+    const { plan, school } = await effectivePlan(user.id, profile?.subscription_status);
+    const subscriptionStatus = school ? plan.status : profile?.subscription_status || "free";
 
     // Counted for every plan, so a limit shown is always today's real count.
     const today = new Date().toISOString().split("T")[0];
@@ -44,6 +46,7 @@ export async function GET() {
         plan: plan.id,
         liveLessons: plan.liveLessons,
         subscriptionStatus,
+        school: school ? { name: school.name } : null,
       },
       { headers: { "Cache-Control": "private, no-store" } },
     );

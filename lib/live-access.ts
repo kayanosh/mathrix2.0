@@ -5,6 +5,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { planOf } from "@/lib/plans";
+import { effectivePlan } from "@/lib/schools";
 
 export interface LiveViewer {
   userId: string | null;
@@ -25,7 +26,7 @@ export async function liveViewer(): Promise<LiveViewer> {
     .select("subscription_status, role")
     .eq("id", user.id)
     .maybeSingle();
-  const plan = planOf(profile?.subscription_status);
+  const { plan } = await effectivePlan(user.id, profile?.subscription_status);
   const isAdmin = profile?.role === "admin";
   return { userId: user.id, canWatch: plan.liveLessons || isAdmin, isAdmin, plan };
 }

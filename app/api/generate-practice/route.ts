@@ -1,6 +1,7 @@
 import { getOpenAI } from "@/lib/openai";
 import { LUNA_MODEL, openAIRequest } from "@/lib/ai-models";
-import { canAsk, dailyCap, planOf } from "@/lib/plans";
+import { canAsk, dailyCap } from "@/lib/plans";
+import { effectivePlan } from "@/lib/schools";
 import { NextRequest, NextResponse } from "next/server";
 import { allowRequest, requestClientKey } from "@/lib/rate-limit";
 import { createClient } from "@/lib/supabase/server";
@@ -57,7 +58,7 @@ async function handlePOST(req: NextRequest) {
       .eq("id", user.id)
       .maybeSingle();
 
-    const plan = planOf(profile?.subscription_status);
+    const { plan } = await effectivePlan(user.id, profile?.subscription_status);
     if (dailyCap(plan) !== null) {
       const { data: usage } = await supabaseAdmin
         .from("daily_usage")

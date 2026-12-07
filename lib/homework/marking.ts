@@ -149,6 +149,18 @@ export function plainAnswer(raw: string): string {
     .replace(/^(?:the|a|an) /, "");
 }
 
+/** "x = 4" is the answer 4, when the answer is a number. */
+function withoutVariable(raw: string): string {
+  return raw.replace(/^\s*[a-z]\s*=\s*(?=[-−–.\d])/i, "");
+}
+
+/** Letters and symbols together, as in "3x+2" or "x^2 - 4": an expression, not words or a number. */
+function isExpression(plain: string): boolean {
+  return /[a-z]/.test(plain) && /[\d+\-*/^=×÷]/.test(plain) && !/\b[a-z]{4,}\b/.test(plain);
+}
+
+const squash = (text: string) => text.replace(/\s+/g, "").replace(/\*/g, "");
+
 const YES = new Set(["yes", "y", "true", "t", "correct"]);
 const NO = new Set(["no", "n", "false", "f", "incorrect"]);
 
@@ -192,7 +204,7 @@ export function isCorrect(response: string, question: Pick<HomeworkQuestion, "qu
 
   const expected = [question.answer, ...(question.accept ?? [])].filter((a) => (a ?? "").trim() !== "");
   const plain = plainAnswer(typed);
-  const typedValue = valueOf(withoutLeadIn(typed));
+  const typedValue = valueOf(withoutVariable(withoutLeadIn(typed)));
   const typedParts = partsOf(typed);
 
   for (const answer of expected) {
@@ -201,7 +213,10 @@ export function isCorrect(response: string, question: Pick<HomeworkQuestion, "qu
     if (YES.has(plain) && YES.has(plainExpected)) return true;
     if (NO.has(plain) && NO.has(plainExpected)) return true;
 
-    const expectedValue = valueOf(answer);
+    // Algebra written with or without spaces: "3x(x + 2)" is "3x(x+2)".
+    if (isExpression(plainExpected) && squash(plain) === squash(plainExpected)) return true;
+
+    const expectedValue = valueOf(withoutVariable(answer));
     if (typedValue && expectedValue && sameValue(typedValue, expectedValue, question.question)) return true;
 
     const expectedParts = partsOf(answer);

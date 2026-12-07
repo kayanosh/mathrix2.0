@@ -13,6 +13,8 @@ export default function AccountPage() {
   const supabase = createClient();
   const [user, setUser] = useState<SupabaseUser | null>(null);
   const [subscriptionStatus, setSubscriptionStatus] = useState<string>("free");
+  // Set when the plan comes from a school's licence.
+  const [schoolName, setSchoolName] = useState<string | null>(null);
   const [promptsUsed, setPromptsUsed] = useState(0);
   // Null: no daily limit.
   const [promptsLimit, setPromptsLimit] = useState<number | null>(PLANS.free.dailyPrompts);
@@ -28,6 +30,7 @@ export default function AccountPage() {
           if (res.ok) {
             const data = await res.json();
             setSubscriptionStatus(data.subscriptionStatus);
+            setSchoolName(data.school?.name ?? null);
             setPromptsUsed(data.promptsUsed);
             setPromptsLimit(data.promptsLimit ?? null);
           }
@@ -53,6 +56,7 @@ export default function AccountPage() {
       if (res.ok) {
         const data = await res.json();
         setSubscriptionStatus(data.subscriptionStatus);
+        setSchoolName(data.school?.name ?? null);
         setPromptsUsed(data.promptsUsed);
         setPromptsLimit(data.promptsLimit ?? null);
       }
@@ -90,7 +94,7 @@ export default function AccountPage() {
   }
 
   const plan = planOf(subscriptionStatus);
-  const paying = plan.id !== "free";
+  const paying = plan.id !== "free" && !schoolName;
 
   return (
     <div className="min-h-screen bg-white">
@@ -130,10 +134,10 @@ export default function AccountPage() {
             <h2 className="text-lg font-semibold text-gray-900">Your Plan</h2>
             <span
               className={`flex items-center gap-1.5 text-sm font-semibold px-3 py-1 rounded-full ${
-                paying ? "bg-blue-100 text-blue-700" : "bg-gray-100 text-gray-600"
+                paying || schoolName ? "bg-blue-100 text-blue-700" : "bg-gray-100 text-gray-600"
               }`}
             >
-              {paying && <Crown size={14} />} {plan.name}
+              {(paying || schoolName) && <Crown size={14} />} {plan.name}
             </span>
           </div>
 
@@ -155,6 +159,7 @@ export default function AccountPage() {
             </>
           )}
           {paying && <p className="text-gray-400 text-sm mt-1">{priceLabel(plan)}/month</p>}
+          {schoolName && <p className="text-gray-500 text-sm mt-1">Included with {schoolName}&apos;s school licence.</p>}
           {plan.liveLessons && (
             <Link href="/live" className="inline-block mt-3 text-sm font-semibold text-red-600 hover:text-red-700">
               Live lessons &rarr;

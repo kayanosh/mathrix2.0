@@ -4,8 +4,10 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AlertTriangle, Loader2, Plus, Presentation, Sparkles, Trash2 } from "lucide-react";
-import { getKS2TopicById, listAllKS2Topics } from "@/lib/ks2";
-import { KS2_TIERS, type KS2Tier } from "@/lib/ks2-pathway";
+import { listAllKS2Topics } from "@/lib/ks2";
+import { KS2_TIERS } from "@/lib/ks2-pathway";
+import { GCSE_SYLLABUS, tierLabel, type SyllabusBoard } from "@/lib/syllabus";
+import { GCSE_BOARDS, gcseTopicId, resolveHomeworkTopic, type HomeworkStage } from "@/lib/homework/topics";
 import { scoreTone } from "@/components/homework/ResultsGrid";
 import TeacherShell, { stateFor, type PageState } from "@/components/homework/TeacherShell";
 
@@ -61,7 +63,10 @@ function AssignInner() {
   const [classId, setClassId] = useState(params.get("classId") || "");
   const [topicId, setTopicId] = useState("");
   const [skills, setSkills] = useState<string[]>([]);
-  const [tier, setTier] = useState<KS2Tier>("secure");
+  const [tier, setTier] = useState<string>("secure");
+  // KS2, or GCSE maths on a board's syllabus.
+  const [stage, setStage] = useState<HomeworkStage>(params.get("stage") === "gcse" ? "gcse" : "ks2");
+  const [board, setBoard] = useState<SyllabusBoard>("AQA");
   const [count, setCount] = useState(8);
   const [dueDate, setDueDate] = useState("");
   const [title, setTitle] = useState("");
@@ -75,7 +80,7 @@ function AssignInner() {
   // Questions to answer, marked by the site; or a skill to learn, done when its star is earned.
   const [mode, setMode] = useState<"questions" | "learn">("questions");
 
-  const topic = useMemo(() => (topicId ? getKS2TopicById(topicId) : null), [topicId]);
+  const topic = useMemo(() => (topicId ? resolveHomeworkTopic(topicId, tier) : null), [topicId, tier]);
   const current = classes.find((c) => c.id === classId) ?? null;
   const topicsBySubject = useMemo(() => {
     const groups = new Map<string, typeof allTopics>();
@@ -120,7 +125,21 @@ function AssignInner() {
     setSkills([]);
     setDrafts(null);
     setMessage("");
-    setTitle(getKS2TopicById(id)?.topic.name ?? "");
+    const next = resolveHomeworkTopic(id, tier);
+    setTitle(next ? (next.tierName ? `${next.name} (${next.tierName})` : next.name) : "");
+  }
+
+  function switchStage(next: HomeworkStage) {
+    if (next === stage) return;
+    setStage(next);
+    setTier(next === "gcse" ? "foundation" : "secure");
+    // Stars are earned in KS2 lessons, so GCSE homework is always questions.
+    if (next === "gcse") setMode("questions");
+    setTopicId("");
+    setSkills([]);
+    setDrafts(null);
+    setTitle("");
+    setMessage("");
   }
 
   function chooseClass(id: string) {
@@ -200,7 +219,7 @@ function AssignInner() {
       else setMessage(body.error || "Could not set the homework.");
       return;
     }
-    router.push(`/teacher/homework/${body.id}`);
+    router.push(`/teacher/homework/${body.id}?sent=${body.told?.saved ?? 0}&emailed=${body.told?.emailed ?? 0}`);
   }
 
   async function setLearn() {
@@ -219,11 +238,11 @@ function AssignInner() {
       else setMessage(body.error || "Could not set the homework.");
       return;
     }
-    router.push(`/teacher/homework/${body.id}`);
+    router.push(`/teacher/homework/${body.id}?sent=${body.told?.saved ?? 0}&emailed=${body.told?.emailed ?? 0}`);
   }
 
   // What pupils see a learn homework called, unless the teacher types their own.
-  const learnTitle = title && title !== topic?.topic.name ? title : skills.length === 1 ? `Learn: ${skills[0]}` : topic ? `Learn: ${topic.topic.name}` : "";
+  const learnTitle = title && title !== topic?.name ? title : skills.length === 1 ? `Learn: ${skills[0]}` : topic ? `Learn: ${topic.name}` : "";
   const who = (
     <>
       <fieldset className="text-sm font-medium text-slate-700">
@@ -270,6 +289,26 @@ function AssignInner() {
       ) : (
         <>
           <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-5">
+            <div className="mb-4 inline-flex rounded-xl bg-slate-100 p-1" role="radiogroup" aria-label="Key stage">
+              {(
+                [
+                  ["ks2", "KS2"],
+                  ["gcse", "GCSE maths"],
+                ] as const
+              ).map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  role="radio"
+                  aria-checked={stage === value}
+                  onClick={() => switchStage(value)}
+                  className={`rounded-lg px-4 py-1.5 text-sm font-semibold ${stage === value ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            {stage === "ks2" && (
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Kind of homework">
               {(
                 [
@@ -293,6 +332,7 @@ function AssignInner() {
                 </button>
               ))}
             </div>
+            )}
             <p className="mt-5 text-xs font-bold uppercase tracking-wider text-slate-500">1. What it is on</p>
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <label className="text-sm font-medium text-slate-700">
@@ -305,11 +345,35 @@ function AssignInner() {
                   ))}
                 </select>
               </label>
+              {stage === "gcse" && (
+                <label className="text-sm font-medium text-slate-700">
+                  Exam board
+                  <select
+                    value={board}
+                    onChange={(e) => {
+                      setBoard(e.target.value as SyllabusBoard);
+                      chooseTopic("");
+                    }}
+                    className={field}
+                  >
+                    {GCSE_BOARDS.map((b) => (
+                      <option key={b} value={b}>
+                        {b}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
               <label className="text-sm font-medium text-slate-700">
                 Topic
                 <select value={topicId} onChange={(e) => chooseTopic(e.target.value)} className={field}>
                   <option value="">Choose a topic…</option>
-                  {topicsBySubject.map(([subject, topics]) => (
+                  {stage === "gcse" && GCSE_SYLLABUS[board].map((t) => (
+                    <option key={t.id} value={gcseTopicId(board, t.id)}>
+                      {t.name}
+                    </option>
+                  ))}
+                  {stage === "ks2" && topicsBySubject.map(([subject, topics]) => (
                     <optgroup key={subject} label={subject}>
                       {topics.map((t) => (
                         <option key={t.id} value={t.id}>
@@ -333,7 +397,7 @@ function AssignInner() {
                     </span>
                   </legend>
                   <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-                    {topic.topic.subtopics.map((s) => (
+                    {topic.skills.map((s) => (
                       <label key={s} className="flex cursor-pointer items-start gap-2 rounded-lg px-2 py-1.5 text-sm text-slate-800 hover:bg-slate-50">
                         <input
                           type="checkbox"
@@ -350,12 +414,30 @@ function AssignInner() {
                 <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
                   <label className="text-sm font-medium text-slate-700">
                     Level
-                    <select value={tier} onChange={(e) => setTier(e.target.value as KS2Tier)} className={field}>
-                      {KS2_TIERS.map((t) => (
-                        <option key={t.id} value={t.id}>
-                          {t.standard}
-                        </option>
-                      ))}
+                    <select
+                      value={tier}
+                      onChange={(e) => {
+                        setTier(e.target.value);
+                        // A Foundation topic has fewer skills than Higher: keep only those still there.
+                        if (topic) {
+                          const next = resolveHomeworkTopic(topic.id, e.target.value);
+                          setSkills((list) => list.filter((sk) => next?.skills.includes(sk)));
+                          if (next?.tierName && title === `${topic.name} (${topic.tierName})`) setTitle(`${next.name} (${next.tierName})`);
+                        }
+                      }}
+                      className={field}
+                    >
+                      {stage === "gcse"
+                        ? (["foundation", "higher"] as const).map((t) => (
+                            <option key={t} value={t}>
+                              {tierLabel(board, t)}
+                            </option>
+                          ))
+                        : KS2_TIERS.map((t) => (
+                            <option key={t.id} value={t.id}>
+                              {t.standard}
+                            </option>
+                          ))}
                     </select>
                   </label>
                   {mode === "questions" && (
@@ -578,10 +660,10 @@ function AssignInner() {
                 ))}
               </ul>
             )}
-            {topic && (
+            {topic && topic.stage === "ks2" && (
               <p className="mt-3 text-sm">
-                <Link href={`/teacher/teach/${topic.topic.id}`} className="inline-flex items-center gap-1.5 font-semibold text-indigo-600 hover:underline">
-                  <Presentation size={14} /> Teach {topic.topic.name} to the class first
+                <Link href={`/teacher/teach/${topic.id}`} className="inline-flex items-center gap-1.5 font-semibold text-indigo-600 hover:underline">
+                  <Presentation size={14} /> Teach {topic.name} to the class first
                 </Link>
               </p>
             )}

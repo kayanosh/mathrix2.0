@@ -162,7 +162,10 @@ export default function AdminDashboardPage() {
         <Link href="/" className="text-sm text-gray-500 hover:text-gray-900 inline-flex items-center gap-1">
           <ArrowLeft size={14} /> Mathrix
         </Link>
-        <h1 className="text-lg font-bold mr-auto">Admin dashboard</h1>
+        <h1 className="text-lg font-bold">Admin dashboard</h1>
+        <Link href="/admin/schools" className="mr-auto text-sm font-semibold text-indigo-600 hover:text-indigo-800">
+          Schools
+        </Link>
         <div className="flex gap-1 rounded-xl bg-gray-100 p-1" role="group" aria-label="Period">
           {PERIODS.map((p) => (
             <button
