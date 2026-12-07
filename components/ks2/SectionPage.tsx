@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, GraduationCap, TrendingUp } from "lucide-react";
 import { KS2_SECTIONS, type KS2Section } from "@/lib/ks2";
-import { getKS2SchoolMeta, type KS2SchoolMeta } from "@/lib/ks2-school";
 import SectionBrowser from "@/components/ks2/SectionBrowser";
 
 const SECTION_EMOJI: Record<KS2Section, string> = {
@@ -19,10 +18,17 @@ interface Props {
 
 export default function SectionPage({ section }: Props) {
   const meta = KS2_SECTIONS.find((s) => s.id === section);
-  const [school, setSchool] = useState<KS2SchoolMeta | null>(null);
+  const [school, setSchool] = useState<{ name: string } | null>(null);
 
   useEffect(() => {
-    queueMicrotask(() => setSchool(getKS2SchoolMeta()));
+    let live = true;
+    fetch("/api/me")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((me) => live && setSchool(me?.school ?? null))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
   }, []);
 
   const title =

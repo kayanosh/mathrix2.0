@@ -14,7 +14,7 @@ const POINTS = [
   { icon: Users, title: "Every teacher and pupil", body: "Full access to everything on Mathrix for your whole school, with no limit on questions." },
   { icon: ClipboardList, title: "Homework, set and marked", body: "Teachers choose a topic, check the questions, and set them. Mathrix marks every answer." },
   { icon: BellRing, title: "Sent straight to pupils", body: "Pupils see new homework when they sign in, get an email, and a reminder on the day it is due." },
-  { icon: GraduationCap, title: "KS2 to GCSE", body: "KS2 maths and English, and GCSE maths for AQA, Edexcel, OCR, Eduqas and the IGCSEs." },
+  { icon: GraduationCap, title: "KS2 or GCSE", body: "Choose KS2 (maths, English, science and more) or GCSE maths for AQA, Edexcel, OCR, Eduqas and the IGCSEs." },
 ];
 
 /** Where a school signs up. The person who fills it in becomes the school's admin. */
@@ -23,6 +23,7 @@ export default function SchoolsPage() {
   const [stage, setStage] = useState<Stage>("loading");
   const [schoolName, setSchoolName] = useState("");
   const [showAuth, setShowAuth] = useState(false);
+  const [keyStage, setKeyStage] = useState<"ks2" | "gcse" | "">("");
   const [form, setForm] = useState({ name: "", urn: "", postcode: "", contactName: "", contactRole: "", contactPhone: "", pupilEstimate: "" });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -57,7 +58,7 @@ export default function SchoolsPage() {
     const res = await fetch("/api/schools", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
+      body: JSON.stringify({ ...form, stage: keyStage }),
     }).catch(() => null);
     const body = res ? await res.json().catch(() => ({})) : {};
     setBusy(false);
@@ -71,8 +72,8 @@ export default function SchoolsPage() {
         <Link href="/" className="flex items-center gap-2 text-sm font-semibold text-indigo-600 hover:text-indigo-800">
           <ArrowLeft size={16} /> Mathrix
         </Link>
-        <Link href="/join" className="text-sm font-semibold text-slate-600 hover:text-slate-900">
-          Pupil with a class code?
+        <Link href="/school" className="text-sm font-semibold text-slate-600 hover:text-slate-900">
+          Already signed up? Sign in
         </Link>
       </nav>
 
@@ -98,7 +99,7 @@ export default function SchoolsPage() {
           <ol className="mt-8 space-y-2 text-sm text-slate-700">
             <li><b>1.</b> Fill in the form. We check it and approve your school, usually the same day.</li>
             <li><b>2.</b> Invite your teachers by email. Each one makes their classes.</li>
-            <li><b>3.</b> Pupils join with their class code, or teachers make logins for younger pupils.</li>
+            <li><b>3.</b> Teachers invite their pupils by email: a pupil&apos;s own, or a parent&apos;s for younger pupils.</li>
           </ol>
         </section>
 
@@ -137,7 +138,29 @@ export default function SchoolsPage() {
 
           {stage === "form" && (
             <form onSubmit={submit}>
-              <p className="text-lg font-bold">Your school</p>
+              <p className="text-lg font-bold">What will you use Mathrix for?</p>
+              <div className="mt-3 grid grid-cols-2 gap-2" role="radiogroup" aria-label="Key stage">
+                {(
+                  [
+                    ["ks2", "KS2", "Years 3 to 6: maths, English, science and more, with SATs and 11+"],
+                    ["gcse", "GCSE", "Years 9 to 11: GCSE and IGCSE maths for every board"],
+                  ] as const
+                ).map(([value, label, blurb]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    role="radio"
+                    aria-checked={keyStage === value}
+                    onClick={() => setKeyStage(value)}
+                    className={`rounded-xl border-2 p-3 text-left ${keyStage === value ? "border-indigo-500 bg-indigo-50" : "border-slate-200 hover:border-slate-300"}`}
+                  >
+                    <span className="block text-base font-extrabold">{label}</span>
+                    <span className="mt-0.5 block text-xs leading-snug text-slate-600">{blurb}</span>
+                  </button>
+                ))}
+              </div>
+
+              <p className="mt-6 text-lg font-bold">Your school</p>
               <label className="mt-4 block text-sm font-medium text-slate-700">
                 School name
                 <input required value={form.name} onChange={set("name")} className={field} placeholder="e.g. Hillside Academy" />
@@ -176,10 +199,10 @@ export default function SchoolsPage() {
               {error && <p className="mt-4 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
               <button
                 type="submit"
-                disabled={busy}
+                disabled={busy || !keyStage}
                 className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white hover:bg-indigo-700 disabled:opacity-60"
               >
-                {busy && <Loader2 className="h-4 w-4 animate-spin" />} Sign up my school
+                {busy && <Loader2 className="h-4 w-4 animate-spin" />} {keyStage ? "Sign up my school" : "Choose KS2 or GCSE first"}
               </button>
               <p className="mt-3 text-center text-xs text-slate-500">
                 By signing up you agree to our <Link href="/terms" className="underline">terms</Link> and{" "}

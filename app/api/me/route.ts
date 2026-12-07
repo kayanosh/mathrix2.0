@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getCallerProfile } from "@/lib/centre";
 import { isStaffRole } from "@/lib/ks2-staff-content";
 import { supabaseAdmin } from "@/lib/supabase/admin";
+import { licenceActive, stageAccess } from "@/lib/schools";
 
 /**
  * The caller's own role.
@@ -23,6 +24,17 @@ export async function GET() {
   const { data: pupil } = profile
     ? await supabaseAdmin.from("pupil_logins").select("display_name").eq("pupil_id", profile.id).maybeSingle()
     : { data: null };
+  // The school decides what the account sees: KS2 is only for KS2 schools.
+  const access = await stageAccess(profile?.id, profile?.role);
+  const school = access.membership
+    ? {
+        name: access.membership.school.name,
+        stage: access.membership.school.stage,
+        role: access.membership.role,
+        status: access.membership.school.status,
+        access: licenceActive(access.membership.school),
+      }
+    : null;
   return NextResponse.json(
     {
       signedIn: !!profile,
@@ -30,6 +42,8 @@ export async function GET() {
       isStaff: isStaffRole(profile?.role),
       isPupil: !!pupil,
       name: pupil?.display_name ?? profile?.full_name ?? null,
+      ks2: access.ks2,
+      school,
     },
     // Per-user data — must never land in a shared or CDN cache.
     { headers: { "Cache-Control": "private, no-store" } },

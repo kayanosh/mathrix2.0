@@ -10,10 +10,12 @@ type Tab = "signin" | "signup";
 interface AuthModalProps {
   onClose: () => void;
   onAuthenticated: () => void;
+  /** Which tab it opens on. Sign-up unless told. */
+  initialTab?: Tab;
 }
 
-export default function AuthModal({ onClose, onAuthenticated }: AuthModalProps) {
-  const [tab, setTab] = useState<Tab>("signup");
+export default function AuthModal({ onClose, onAuthenticated, initialTab = "signup" }: AuthModalProps) {
+  const [tab, setTab] = useState<Tab>(initialTab);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");

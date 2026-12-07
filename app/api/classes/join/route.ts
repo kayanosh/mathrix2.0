@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { allowRequest } from "@/lib/rate-limit";
-import { addToSchool, cleanJoinCode, signedInAccount } from "@/lib/schools";
+import { signedInAccount } from "@/lib/schools";
 
 const noStore = { headers: { "Cache-Control": "private, no-store" } };
 
@@ -32,12 +31,10 @@ export async function GET() {
 }
 
 /**
- * POST { code, over13: true }      join the class with that code
- * POST { action: "leave", classId } leave a class
+ * POST { action: "leave", classId }   leave a class
  *
- * For pupils with their own account and email, aged 13 or over: they agree to
- * join by typing the code. Younger pupils are given a login by their teacher
- * (app/api/classes, addPupils), which needs no email at all.
+ * Pupils used to join a class here by typing its code. They now join only by
+ * their teacher's email invitation (app/api/school/invite).
  */
 export async function POST(req: NextRequest) {
   const account = await signedInAccount();
@@ -54,40 +51,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
-  if (account.role !== "student") {
-    return NextResponse.json({ error: "This is for pupils. Staff accounts make classes from Teacher tools." }, { status: 400 });
-  }
-  const { data: login } = await supabaseAdmin.from("pupil_logins").select("pupil_id").eq("pupil_id", account.id).maybeSingle();
-  if (login) return NextResponse.json({ error: "Your login was made by your teacher for your class, so it cannot join other classes." }, { status: 400 });
-  if (body.over13 !== true) {
-    return NextResponse.json({ error: "Tick the box to say you are 13 or over. If you are younger, ask your teacher for a login." }, { status: 400 });
-  }
-  // Six letters from 31 make guessing a code hopeless, but only at a slow rate.
-  if (!allowRequest(`class-join:${account.id}`, 10, 3_600_000)) {
-    return NextResponse.json({ error: "Too many tries. Check the code with your teacher and try again later." }, { status: 429 });
-  }
-
-  const code = cleanJoinCode(body.code);
-  if (code.length < 4) return NextResponse.json({ error: "Type the class code your teacher gave you." }, { status: 400 });
-  const { data: cls } = await supabaseAdmin.from("classes").select("id, name, school").eq("join_code", code).maybeSingle();
-  if (!cls) return NextResponse.json({ error: "No class has that code. Check it with your teacher." }, { status: 404 });
-
-  const { count } = await supabaseAdmin.from("class_members").select("student_id", { count: "exact", head: true }).eq("class_id", cls.id);
-  if ((count ?? 0) >= 60) return NextResponse.json({ error: "That class is full. Tell your teacher." }, { status: 409 });
-
-  const { error } = await supabaseAdmin
-    .from("class_members")
-    .upsert({ class_id: cls.id, student_id: account.id }, { onConflict: "class_id,student_id" });
-  if (error) return NextResponse.json({ error: "Could not join the class. Try again." }, { status: 500 });
-
-  // A school's class makes its pupils the school's pupils, with its access.
-  const { data: schoolRow, error: schoolError } = await supabaseAdmin.from("classes").select("school_id").eq("id", cls.id).maybeSingle();
-  let school: string | null = (cls.school as string | null) ?? null;
-  if (!schoolError && schoolRow?.school_id) {
-    const added = await addToSchool(schoolRow.school_id as string, account.id, "student");
-    if (!added) school = null;
-  }
-  if (school) await supabaseAdmin.from("profiles").update({ school }).eq("id", account.id);
-
-  return NextResponse.json({ ok: true, class: { id: cls.id, name: cls.name, school } });
+  // Joining by class code has been switched off: pupils join by their teacher's email invitation.
+  return NextResponse.json({ error: "Classes are joined by invitation now. Ask your teacher to invite your email.", switchedOff: true }, { status: 410 });
 }

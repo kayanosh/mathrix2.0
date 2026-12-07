@@ -5,7 +5,6 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { TrendingUp, GraduationCap, ArrowRight, Star, Check, LogOut } from "lucide-react";
 import { KS2_SECTIONS, ks2SectionPath, type KS2Section } from "@/lib/ks2";
-import { getKS2SchoolMeta, type KS2SchoolMeta } from "@/lib/ks2-school";
 import { clearSkillData } from "@/lib/skills";
 import { homeworkHref, isOverdue, type PupilHomeworkItem as HomeworkItem } from "@/lib/ks2-homework-item";
 import { createClient } from "@/lib/supabase/client";
@@ -14,6 +13,7 @@ interface Me {
   signedIn: boolean;
   isPupil: boolean;
   name: string | null;
+  school?: { name: string; stage: string; role: "admin" | "teacher" | "student" } | null;
 }
 
 const dueLabel = (date: string) =>
@@ -50,10 +50,9 @@ const HOW_IT_WORKS = [
 export default function KS2Page() {
   const [homework, setHomework] = useState<HomeworkItem[]>([]);
   const [me, setMe] = useState<Me | null>(null);
-  const [school, setSchool] = useState<KS2SchoolMeta | null>(null);
+  const school = me?.school ?? null;
 
   useEffect(() => {
-    queueMicrotask(() => setSchool(getKS2SchoolMeta()));
     fetch("/api/me")
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
@@ -72,7 +71,7 @@ export default function KS2Page() {
     await createClient().auth.signOut({ scope: "local" });
     // The next pupil on this tablet must not start with this one's progress.
     clearSkillData();
-    window.location.href = "/ks2/login";
+    window.location.href = "/school";
   }
 
   const toDo = homework.filter((h) => !h.done);
@@ -97,7 +96,7 @@ export default function KS2Page() {
           >
             <TrendingUp size={14} /> My Progress
           </Link>
-          {me?.isPupil ? (
+          {me?.signedIn && me.school?.role === "student" ? (
             <button
               type="button"
               onClick={signOut}
@@ -107,12 +106,12 @@ export default function KS2Page() {
             </button>
           ) : (
             <>
-              {me && !me.signedIn && (
+              {me?.school && (
                 <Link
-                  href="/ks2/login"
+                  href="/school"
                   className="rounded-full bg-indigo-600 px-4 py-2.5 min-h-[44px] inline-flex items-center text-[15px] font-bold text-white shadow-sm hover:bg-indigo-700 transition-colors"
                 >
-                  Class sign in
+                  My school
                 </Link>
               )}
               <Link

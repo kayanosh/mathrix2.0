@@ -801,7 +801,6 @@ export default function ChatInterface() {
           )}
           {/* Primary navigation */}
           <nav className="hidden xl:flex items-center gap-0.5">
-            <Link href="/ks2" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">KS2</Link>
             {user && <Link href="/homework" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Homework</Link>}
             <Link href="/subjects" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Practice</Link>
             <Link href="/progress" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Progress</Link>
@@ -815,8 +814,7 @@ export default function ChatInterface() {
           <span className="hidden xl:block h-5 w-px bg-gray-200 mx-1" aria-hidden />
 
           {/* Pro / tutor tools */}
-          <Link href="/teacher" className="hidden md:inline-flex px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors">Teacher</Link>
-          <Link href="/schools" className="hidden 2xl:inline-flex px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">For schools</Link>
+          <Link href="/school" className="hidden md:inline-flex px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors">School</Link>
           <Link href="/live" className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-medium text-red-600 hover:text-red-700 hover:bg-red-50 transition-colors"><span className="w-1.5 h-1.5 rounded-full bg-red-500" />Live</Link>
           <Link
             href="/portal"
@@ -918,7 +916,6 @@ export default function ChatInterface() {
                       <RotateCcw size={16} /> New chat
                     </button>
                   )}
-                  <Link href="/ks2" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">KS2</Link>
                   {user && <Link href="/homework" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">My homework</Link>}
                   <Link href="/subjects" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Practice</Link>
                   <Link href="/progress" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Progress</Link>
@@ -928,9 +925,7 @@ export default function ChatInterface() {
                   <Link href="/grades" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Topics by grade</Link>
                   <Link href="/exam-papers" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Past Papers</Link>
                   <div className="my-1 h-px bg-gray-100" />
-                  <Link href="/teacher" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Teacher</Link>
-                  <Link href="/schools" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">For schools</Link>
-                  <Link href="/join" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Join a class</Link>
+                  <Link href="/school" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">School</Link>
                   <Link href="/live" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50">Live lessons</Link>
                   <Link href="/portal" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-indigo-700 hover:bg-indigo-50">Tutor Portal</Link>
                   <button

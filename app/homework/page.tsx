@@ -62,8 +62,8 @@ export default function HomeworkListPage() {
           <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600">
             <ArrowLeft size={16} /> Mathrix
           </Link>
-          <Link href="/join" className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-slate-900">
-            <Users size={15} /> Join a class
+          <Link href="/school" className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-slate-900">
+            <Users size={15} /> My school
           </Link>
         </div>
         <h1 className="mt-5 flex items-center gap-2 text-3xl font-extrabold tracking-tight">
@@ -76,11 +76,8 @@ export default function HomeworkListPage() {
           <div className="mt-8 rounded-3xl border border-slate-200 bg-white p-7 text-center">
             <p className="text-lg font-bold">Sign in to see your homework</p>
             <div className="mt-4 flex flex-col justify-center gap-2 sm:flex-row">
-              <Link href="/join" className="rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-indigo-700">
-                Sign in with your email
-              </Link>
-              <Link href="/ks2/login" className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-50">
-                I have a login slip
+              <Link href="/school" className="rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-indigo-700">
+                Sign in
               </Link>
             </div>
           </div>
@@ -100,11 +97,8 @@ export default function HomeworkListPage() {
           <div className="mt-8 rounded-3xl border border-dashed border-slate-300 bg-white p-8 text-center">
             <p className="text-lg font-bold">No homework yet</p>
             <p className="mt-2 text-sm text-slate-600">
-              When your teacher sets homework it appears here, and you get a notification. Not in a class yet?{" "}
-              <Link href="/join" className="font-semibold text-indigo-600 underline">
-                Join with your class code
-              </Link>
-              .
+              When your teacher sets homework it appears here, and you get a notification. Not in a class yet? Ask your teacher to
+              invite your email.
             </p>
           </div>
         )}

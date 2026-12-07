@@ -2,10 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { BarChart3, ClipboardList, Copy, KeyRound, Loader2, Pencil, Plus, Printer, Trash2, UserPlus, Users } from "lucide-react";
+import { BarChart3, Check, ClipboardList, Copy, Mail, Pencil, Plus, Trash2, UserPlus, Users } from "lucide-react";
 import AdminTeachersLink from "@/components/homework/AdminTeachersLink";
 import ActionDialog from "@/components/homework/ActionDialog";
-import LoginSheet from "@/components/homework/LoginSheet";
 import type { DialogSpec } from "@/lib/homework/dialog";
 import TeacherShell, { stateFor, type PageState } from "@/components/homework/TeacherShell";
 
@@ -24,12 +23,16 @@ interface ClassRow {
   /** How many pieces of homework are set, and how many hand-ins are still to come. */
   homeworkSet?: number;
   toComeIn?: number;
+  /** Pupils invited who have not joined yet. */
+  invites?: Array<{ id: string; email: string; name: string; expired: boolean }>;
 }
 
-interface Slips {
-  className: string;
-  joinCode: string;
-  pupils: Array<{ id: string; name: string; passcode: string }>;
+interface InviteResult {
+  email: string;
+  name: string;
+  link?: string;
+  emailed?: boolean;
+  skipped?: string;
 }
 
 async function post(body: Record<string, unknown>) {
@@ -42,27 +45,33 @@ async function post(body: Record<string, unknown>) {
   return { ok: res.ok, status: res.status, data };
 }
 
-/** A teacher's classes: make a class, add pupils by name, hand out their logins. */
+/** A teacher's classes: make a class, invite its pupils by email, follow their homework. */
 export default function TeacherClassesPage() {
   const [state, setState] = useState<PageState>("loading");
   const [classes, setClasses] = useState<ClassRow[]>([]);
   const [newName, setNewName] = useState("");
-  const [newSchool, setNewSchool] = useState("");
+  const [school, setSchool] = useState<{ name: string; stage: string; approved: boolean } | null>(null);
+  const [siteAdmin, setSiteAdmin] = useState(false);
   const [creating, setCreating] = useState(false);
   const [names, setNames] = useState<Record<string, string>>({});
   const [adding, setAdding] = useState<string | null>(null);
   const [message, setMessage] = useState("");
-  const [slips, setSlips] = useState<Slips | null>(null);
-  // The box asking to confirm a change, or to type a name; and a pupil whose new passcode is being made.
+  // What happened to each invitation just sent, by class.
+  const [sent, setSent] = useState<Record<string, InviteResult[]>>({});
+  const [copied, setCopied] = useState<string | null>(null);
+  // The box asking to confirm a change, or to type a name.
   const [dialog, setDialog] = useState<DialogSpec | null>(null);
-  const [busyPupil, setBusyPupil] = useState<string | null>(null);
 
   async function load() {
     const res = await fetch("/api/classes");
     const data = await res.json().catch(() => null);
     const next = stateFor(res.status, data);
     setState(next);
-    if (next === "ready") setClasses(data?.classes ?? []);
+    if (next === "ready") {
+      setClasses(data?.classes ?? []);
+      setSchool(data?.school ?? null);
+      setSiteAdmin(!!data?.siteAdmin);
+    }
   }
 
   useEffect(() => {
@@ -74,43 +83,52 @@ export default function TeacherClassesPage() {
     if (!newName.trim()) return;
     setCreating(true);
     setMessage("");
-    const { ok, data } = await post({ action: "create", name: newName.trim(), school: newSchool.trim() });
+    const { ok, data } = await post({ action: "create", name: newName.trim() });
     if (!ok) setMessage(data.error || "Could not create the class.");
     setNewName("");
-    setNewSchool("");
     setCreating(false);
     void load();
   }
 
-  async function addPupils(c: ClassRow) {
+  async function invite(c: ClassRow) {
     const typed = (names[c.id] || "").trim();
     if (!typed) return;
     setAdding(c.id);
     setMessage("");
-    const { ok, status, data } = await post({ action: "addPupils", classId: c.id, names: typed });
+    const { ok, status, data } = await post({ action: "invitePupils", classId: c.id, pupils: typed });
     setAdding(null);
     if (!ok) {
       if (status === 503 && data.setupNeeded) setState("setup");
-      else setMessage(data.error || "Could not add those pupils.");
+      else setMessage(data.error || "Could not send those invitations.");
       return;
     }
     setNames((n) => ({ ...n, [c.id]: "" }));
-    setSlips({ className: c.name, joinCode: data.joinCode, pupils: data.created });
-    if (data.notAdded > 0) setMessage(`${data.notAdded} could not be added. Try those again.`);
+    setSent((all) => ({ ...all, [c.id]: data.results ?? [] }));
     void load();
   }
 
-  /** One pupil's new passcode. No box to confirm: the old slip just stops working. */
-  async function newPasscode(c: ClassRow, pupil: Member) {
-    setBusyPupil(pupil.id);
-    setMessage("");
-    const { ok, data } = await post({ action: "resetPasscode", classId: c.id, pupilId: pupil.id });
-    setBusyPupil(null);
-    if (!ok) {
-      setMessage(data.error || "Could not make a new passcode.");
-      return;
-    }
-    setSlips({ className: c.name, joinCode: data.joinCode, pupils: [data.pupil] });
+  async function copy(link: string) {
+    await navigator.clipboard?.writeText(link).catch(() => undefined);
+    setCopied(link);
+    setTimeout(() => setCopied(null), 1500);
+  }
+
+  /** A pupil who used a passcode: invite an email for the same account, so their work is kept. */
+  function moveToEmail(c: ClassRow, pupil: Member) {
+    setDialog({
+      title: `Invite ${pupil.name} by email`,
+      body: <p>Passcodes are switched off. Type the pupil&apos;s email, or a parent&apos;s. Opening the invitation sets a password for {pupil.name}&apos;s account, and keeps their homework and stars.</p>,
+      input: { label: "Email", placeholder: "parent@example.com", mustChange: true },
+      confirmLabel: "Send invitation",
+      busyLabel: "Sending…",
+      onConfirm: async (email) => {
+        const { ok, data } = await post({ action: "invitePupil", classId: c.id, pupilId: pupil.id, email });
+        if (!ok) return data.error || "Could not send the invitation.";
+        setSent((all) => ({ ...all, [c.id]: data.results ?? [] }));
+        await load();
+        return null;
+      },
+    });
   }
 
   /**
@@ -145,32 +163,13 @@ export default function TeacherClassesPage() {
     });
   }
 
-  function newSlipsForAll(c: ClassRow) {
-    setDialog({
-      title: `New passcodes for ${c.name}?`,
-      body: (
-        <p>
-          All {c.members.length} {c.members.length === 1 ? "pupil" : "pupils"} get a new passcode, and their old ones stop working. You will get a new set of slips to print.
-        </p>
-      ),
-      confirmLabel: "Make new passcodes",
-      busyLabel: "Making passcodes…",
-      onConfirm: async () => {
-        const { ok, data } = await post({ action: "resetAllPasscodes", classId: c.id });
-        if (!ok) return data.error || "Could not make new passcodes.";
-        setSlips({ className: c.name, joinCode: data.joinCode, pupils: data.pupils });
-        return null;
-      },
-    });
-  }
-
   function deleteClass(c: ClassRow) {
     setDialog({
       title: `Delete ${c.name}?`,
       body: (
         <>
           <p>
-            This deletes the class, its {c.members.length} {c.members.length === 1 ? "pupil's login" : "pupils' logins"}, all their homework answers and their stars.
+            This deletes the class, its homework and every answer to it. Pupils who joined by email keep their own accounts.
           </p>
           <p className="font-semibold text-rose-700">It cannot be undone.</p>
         </>
@@ -189,7 +188,7 @@ export default function TeacherClassesPage() {
       body: (
         <>
           <p>
-            {pupil.name} is taken out of {c.name}. Their login, their homework answers and their stars are deleted.
+            {pupil.name} is taken out of {c.name} and stops getting its homework.
           </p>
           <p className="font-semibold text-rose-700">It cannot be undone.</p>
         </>
@@ -202,7 +201,7 @@ export default function TeacherClassesPage() {
   }
 
   return (
-    <TeacherShell title="My classes" back={{ href: "/teacher", label: "Teacher tools" }} state={state}
+    <TeacherShell title="My classes" back={{ href: "/school", label: "School" }} state={state}
       actions={
         <>
           <Link href="/school" className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-800 hover:bg-slate-50">
@@ -214,13 +213,19 @@ export default function TeacherClassesPage() {
     >
       <h1 className="text-2xl font-bold tracking-tight">My classes</h1>
       <p className="mt-1 text-sm text-slate-600">
-        Add your pupils by name. Each gets a login slip with the class code and a passcode: no email needed. Pupils aged 13
-        or over with their own email can instead join at mathrix.co.uk/join with the class code.
+        Invite your pupils by email: the pupil&apos;s own, or a parent&apos;s for younger pupils. Each gets a link to set a password, then sees
+        the class&apos;s homework{school?.stage === "ks2" ? " and the KS2 pages" : ""}, with a notification each time you set some.
       </p>
-      <p className="mt-1 text-xs text-slate-500">
-        What is kept about a pupil: the name you type, a scrambled passcode, their homework answers and marks, and their stars. Removing a pupil or deleting a class deletes
-        all of it.
-      </p>
+      {!school?.approved && !siteAdmin && (
+        <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          {school ? `${school.name} is waiting for approval. You can make classes once it is approved.` : "Your account is not in a school yet. Ask your school's Mathrix admin to invite you, or "}
+          {!school && (
+            <Link href="/schools" className="font-semibold underline">
+              sign your school up
+            </Link>
+          )}
+        </p>
+      )}
 
       {message && <p className="mt-4 rounded-xl bg-rose-50 px-4 py-2.5 text-sm font-medium text-rose-700">{message}</p>}
 
@@ -232,13 +237,7 @@ export default function TeacherClassesPage() {
           <input
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
-            placeholder="Class name, such as 5 Falcons"
-            className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
-          />
-          <input
-            value={newSchool}
-            onChange={(e) => setNewSchool(e.target.value)}
-            placeholder="School (optional)"
+            placeholder={school?.stage === "ks2" ? "Class name, such as 5 Falcons" : "Class name, such as 10X Maths"}
             className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
           />
           <button
@@ -274,14 +273,6 @@ export default function TeacherClassesPage() {
                   )}
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => navigator.clipboard?.writeText(c.join_code)}
-                    className="flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 font-mono text-sm font-bold tracking-widest text-slate-800 hover:bg-slate-200"
-                    title="Class code. Press to copy."
-                  >
-                    {c.join_code} <Copy size={13} />
-                  </button>
                   <Link
                     href={`/teacher/assign?classId=${c.id}`}
                     className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-700"
@@ -316,13 +307,11 @@ export default function TeacherClassesPage() {
                       {m.hasLogin && (
                         <button
                           type="button"
-                          onClick={() => newPasscode(c, m)}
-                          disabled={busyPupil === m.id}
-                          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-60"
-                          title="For a pupil who has lost their passcode"
+                          onClick={() => moveToEmail(c, m)}
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-amber-50 px-2 py-1 text-xs font-semibold text-amber-800 hover:bg-amber-100"
+                          title="Passcodes are switched off: invite this pupil by email to keep their work"
                         >
-                          {busyPupil === m.id ? <Loader2 size={13} className="animate-spin" /> : <KeyRound size={13} />}
-                          {busyPupil === m.id ? "Making…" : "New passcode"}
+                          <Mail size={13} /> Passcode off: invite by email
                         </button>
                       )}
                       <button type="button" onClick={() => removePupil(c, m)} className="rounded-lg p-1.5 text-slate-300 hover:bg-rose-50 hover:text-rose-600" title="Remove from class" aria-label={`Remove ${m.name} from the class`}>
@@ -333,40 +322,88 @@ export default function TeacherClassesPage() {
                 </ul>
               )}
 
+              {(c.invites?.length ?? 0) > 0 && (
+                <div className="mt-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Invited, not joined yet</p>
+                  <ul className="mt-1.5 divide-y divide-slate-100 rounded-xl border border-slate-100">
+                    {c.invites!.map((i) => (
+                      <li key={i.id} className="flex items-center gap-3 px-3 py-2 text-sm">
+                        <span className="min-w-0 flex-1 truncate">
+                          {i.name && <span className="font-medium text-slate-900">{i.name} </span>}
+                          <span className="text-slate-500">{i.email}</span>
+                          {i.expired && <span className="ml-2 text-xs font-semibold text-red-600">link ran out</span>}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            const { ok } = await post({ action: "revokePupilInvite", classId: c.id, id: i.id });
+                            if (ok) void load();
+                          }}
+                          className="text-xs font-semibold text-slate-400 hover:text-rose-600"
+                        >
+                          Cancel
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
               <div className="mt-4">
                 <label htmlFor={`names-${c.id}`} className="flex items-center gap-2 text-sm font-semibold text-slate-800">
-                  <UserPlus size={15} /> Add pupils
+                  <UserPlus size={15} /> Invite pupils
                 </label>
                 <p className="mt-0.5 text-xs text-slate-500">
-                  One name on each line. First name and the first letter of the surname is enough, such as &quot;Amara K&quot;.
+                  One pupil on each line: their name, then the email to invite (the pupil&apos;s own, or a parent&apos;s).
                 </p>
                 <textarea
                   id={`names-${c.id}`}
                   value={names[c.id] || ""}
                   onChange={(e) => setNames((n) => ({ ...n, [c.id]: e.target.value }))}
                   rows={3}
-                  placeholder={"Amara K\nBen T\nChloe W"}
+                  placeholder={"Amara Khan, amara.parent@example.com\nBen Taylor, ben.t@example.com"}
                   className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
                 />
                 <button
                   type="button"
-                  onClick={() => addPupils(c)}
+                  onClick={() => invite(c)}
                   disabled={adding === c.id || !(names[c.id] || "").trim()}
-                  className="mt-2 rounded-xl bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 disabled:opacity-50"
+                  className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 disabled:opacity-50"
                 >
-                  {adding === c.id ? "Adding…" : "Add and make login slips"}
+                  <Mail size={14} /> {adding === c.id ? "Sending…" : "Send invitations"}
                 </button>
+                {(sent[c.id]?.length ?? 0) > 0 && (
+                  <ul className="mt-3 divide-y divide-slate-100 rounded-xl border border-slate-200">
+                    {sent[c.id].map((r) => (
+                      <li key={r.email} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-sm">
+                        <span>
+                          {r.name && <span className="font-medium">{r.name} </span>}
+                          <span className="text-slate-500">{r.email}</span>
+                        </span>
+                        {r.skipped ? (
+                          <span className="text-xs text-slate-500">{r.skipped}</span>
+                        ) : (
+                          <span className="flex items-center gap-2">
+                            <span className={`text-xs font-semibold ${r.emailed ? "text-emerald-700" : "text-amber-700"}`}>{r.emailed ? "Emailed" : "Not emailed: send the link"}</span>
+                            <button
+                              type="button"
+                              onClick={() => r.link && copy(r.link)}
+                              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2 py-1 text-xs font-semibold hover:bg-slate-50"
+                            >
+                              {copied === r.link ? <Check size={12} /> : <Copy size={12} />} {copied === r.link ? "Copied" : "Copy link"}
+                            </button>
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
 
               <div className="mt-4 flex flex-wrap items-center gap-x-1 gap-y-1 border-t border-slate-100 pt-3 text-xs font-semibold text-slate-600">
                 <button type="button" onClick={() => renameClass(c)} className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 hover:bg-slate-100">
                   <Pencil size={13} /> Rename class
                 </button>
-                {c.members.length > 0 && (
-                  <button type="button" onClick={() => newSlipsForAll(c)} className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 hover:bg-slate-100">
-                    <Printer size={13} /> New slips for everyone
-                  </button>
-                )}
                 <button type="button" onClick={() => deleteClass(c)} className="ml-auto inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600">
                   <Trash2 size={13} /> Delete class
                 </button>
@@ -376,7 +413,6 @@ export default function TeacherClassesPage() {
         </div>
       )}
 
-      {slips && <LoginSheet {...slips} onClose={() => setSlips(null)} />}
       <ActionDialog spec={dialog} onClose={() => setDialog(null)} />
     </TeacherShell>
   );

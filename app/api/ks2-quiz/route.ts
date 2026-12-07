@@ -8,6 +8,7 @@ import { MARKED_QUIZ_RULES } from "@/lib/ks2-quiz-marking";
 import { newQuiz, questionsForPupil, sealQuiz } from "@/lib/ks2-quiz-session";
 import { createClient } from "@/lib/supabase/server";
 import { withUsage } from "@/lib/usage-context";
+import { ks2Refusal } from "@/lib/schools";
 
 const QUIZ_MODEL = process.env.OPENAI_KS2_QUIZ_MODEL || LUNA_MODEL;
 const QUIZ_FALLBACK_MODEL =
@@ -38,6 +39,9 @@ interface QuizQuestion {
  */
 async function handlePOST(req: NextRequest) {
   try {
+    // KS2 is for KS2 schools on Mathrix.
+    const refused = await ks2Refusal();
+    if (refused) return refused;
     if (!allowRequest(`ks2-quiz:${requestClientKey(req.headers)}`, 180, 600_000)) {
       return NextResponse.json({ error: "Too many quiz requests" }, { status: 429 });
     }

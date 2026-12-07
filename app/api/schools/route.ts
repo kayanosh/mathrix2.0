@@ -6,6 +6,7 @@ import { emailLayout, sendEmail } from "@/lib/email";
 import { notify } from "@/lib/notifications";
 import {
   SCHOOL_COLUMNS,
+  STAGE_NAMES,
   cleanPostcode,
   cleanUrn,
   escapeHtml,
@@ -20,7 +21,8 @@ import {
 
 /**
  * POST /api/schools   a school signs up. The caller becomes its first admin.
- *   { name, urn?, postcode, contactName, contactRole, contactPhone?, pupilEstimate? }
+ *   { name, stage, urn?, postcode, contactName, contactRole, contactPhone?, pupilEstimate? }
+ *   stage: "ks2" or "gcse", what the school will use Mathrix for.
  *
  * The school waits for Mathrix to approve it (app/admin/schools); until then
  * it has no extra access. Mathrix is told by email and in the bell.
@@ -42,6 +44,7 @@ export async function POST(req: NextRequest) {
   if (!postcode) return NextResponse.json({ error: "Type the school's postcode." }, { status: 400 });
   if (!contactName) return NextResponse.json({ error: "Type your name." }, { status: 400 });
   if (!contactRole) return NextResponse.json({ error: "Type your role at the school." }, { status: 400 });
+  if (body.stage !== "ks2" && body.stage !== "gcse") return NextResponse.json({ error: "Choose KS2 or GCSE." }, { status: 400 });
   const estimate = Math.round(Number(body.pupilEstimate));
 
   const existing = await membershipOf(account.id);
@@ -64,6 +67,7 @@ export async function POST(req: NextRequest) {
       contact_phone: text(body.contactPhone, 30) || null,
       pupil_estimate: Number.isFinite(estimate) && estimate > 0 ? Math.min(estimate, 10_000) : null,
       status: "pending",
+      stage: body.stage,
       created_by: account.id,
     })
     .select(SCHOOL_COLUMNS)
@@ -92,7 +96,7 @@ export async function POST(req: NextRequest) {
   await notify((admins ?? []).map((a) => a.id as string), {
     kind: "school_signup",
     title: `New school: ${school.name}`,
-    body: `${contactName} (${contactRole}) is waiting for approval.`,
+    body: `${STAGE_NAMES[school.stage]} school. ${contactName} (${contactRole}) is waiting for approval.`,
     href: "/admin/schools",
   });
   await sendEmail({
@@ -102,7 +106,7 @@ export async function POST(req: NextRequest) {
       heading: `${escapeHtml(school.name)} has signed up`,
       paragraphs: [
         `${escapeHtml(contactName)}, ${escapeHtml(contactRole)} (${escapeHtml(account.email)})`,
-        `Postcode ${escapeHtml(postcode)}${school.urn ? `, URN ${school.urn}` : ""}${school.pupilEstimate ? `, about ${school.pupilEstimate} pupils` : ""}.`,
+        `${STAGE_NAMES[school.stage]}. Postcode ${escapeHtml(postcode)}${school.urn ? `, URN ${school.urn}` : ""}${school.pupilEstimate ? `, about ${school.pupilEstimate} pupils` : ""}.`,
       ],
       button: { label: "Review it", href: `${origin}/admin/schools` },
     }),

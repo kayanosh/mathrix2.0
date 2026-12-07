@@ -62,7 +62,7 @@ export default function KS2ProgressPage() {
           <ArrowLeft size={16} /> Back
         </Link>
         {me && !me.signedIn && (
-          <Link href="/ks2/login" className="flex min-h-[44px] items-center rounded-full bg-indigo-600 px-4 text-[15px] font-bold text-white shadow-sm hover:bg-indigo-700">
+          <Link href="/school" className="flex min-h-[44px] items-center rounded-full bg-indigo-600 px-4 text-[15px] font-bold text-white shadow-sm hover:bg-indigo-700">
             Class sign in
           </Link>
         )}
@@ -81,7 +81,7 @@ export default function KS2ProgressPage() {
         {me && !me.signedIn && (
           <p className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-base text-amber-900">
             These stars are saved on this device only.{" "}
-            <Link href="/ks2/login" className="font-bold underline">
+            <Link href="/school" className="font-bold underline">
               Sign in with your class code
             </Link>{" "}
             to keep them and see your homework.

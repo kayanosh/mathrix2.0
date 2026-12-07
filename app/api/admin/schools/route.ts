@@ -27,6 +27,7 @@ const adminsOnly = () => NextResponse.json({ error: "Admins only." }, { status: 
  *   POST { id, action: "extend", days }          add days to the trial
  *   POST { id, action: "activate", until? }      paid licence, until a date (yyyy-mm-dd) or with no end
  *   POST { id, action: "suspend" | "decline" }   no access
+ *   POST { id, action: "setStage", stage }       "ks2" or "gcse"
  */
 export async function GET() {
   const caller = await getCaller();
@@ -113,6 +114,10 @@ export async function POST(req: NextRequest) {
     }
     case "suspend":
       update = { status: "suspended" };
+      break;
+    case "setStage":
+      if (body.stage !== "ks2" && body.stage !== "gcse") return NextResponse.json({ error: "Choose KS2 or GCSE." }, { status: 400 });
+      update = { stage: body.stage };
       break;
     case "decline":
       update = { status: "declined" };

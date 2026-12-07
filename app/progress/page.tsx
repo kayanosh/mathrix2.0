@@ -175,17 +175,12 @@ export default function ProgressPage() {
         ) : !signedIn ? (
           <div className="rounded-2xl border border-gray-200 p-8 text-center">
             <p className="text-gray-600 mb-5">Sign in to see your progress.</p>
-            {/* A primary pupil has a class code, not an email: the home page's
-                sign-in was a dead end for them. */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Link
-                href="/ks2/login"
-                className="rounded-xl bg-indigo-600 px-5 py-3 text-base font-semibold text-white hover:bg-indigo-700"
-              >
-                Sign in with my class code
+              <Link href="/" className="rounded-xl bg-indigo-600 px-5 py-3 text-base font-semibold text-white hover:bg-indigo-700">
+                Sign in
               </Link>
-              <Link href="/" className="rounded-xl px-5 py-3 text-base font-medium text-indigo-600 hover:text-indigo-800">
-                Sign in with email
+              <Link href="/school" className="rounded-xl px-5 py-3 text-base font-medium text-indigo-600 hover:text-indigo-800">
+                Sign in with your school
               </Link>
             </div>
           </div>
@@ -196,10 +191,6 @@ export default function ProgressPage() {
               Practise some questions and your mastery will appear here for parents to see.
             </p>
             <div className="flex items-center justify-center gap-3">
-              <Link href="/ks2" className="text-indigo-600 hover:text-indigo-800 font-medium">
-                Start KS2 practice
-              </Link>
-              <span className="text-gray-300">·</span>
               <Link href="/subjects" className="text-indigo-600 hover:text-indigo-800 font-medium">
                 Practice hub
               </Link>

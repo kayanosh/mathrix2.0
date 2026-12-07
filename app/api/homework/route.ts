@@ -3,6 +3,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { allowRequest } from "@/lib/rate-limit";
 import { resolveHomeworkTopic } from "@/lib/homework/topics";
 import { tellPupilsAboutHomework } from "@/lib/homework/alerts";
+import { membershipOf, STAGE_NAMES } from "@/lib/schools";
 import { draftHomework } from "@/lib/homework/generate";
 import { cleanQuestions } from "@/lib/homework/marking";
 import {
@@ -124,6 +125,15 @@ async function handlePOST(req: NextRequest) {
 
   const topic = resolveHomeworkTopic(String(body.topicId || ""), body.tier);
   if (!topic) return NextResponse.json({ error: "Choose a topic." }, { status: 400 });
+  // A teacher sets homework on their school's stage: KS2 or GCSE. The site's
+  // own admins, who belong to no school, may set either.
+  const membership = await membershipOf(caller.id);
+  if (!membership && caller.role !== "admin") {
+    return NextResponse.json({ error: "Your account needs to belong to a school to set homework." }, { status: 403 });
+  }
+  if (membership && membership.school.stage !== topic.stage) {
+    return NextResponse.json({ error: `${membership.school.name} is a ${STAGE_NAMES[membership.school.stage]} school: choose a ${STAGE_NAMES[membership.school.stage]} topic.` }, { status: 400 });
+  }
   const chosen: string[] = Array.isArray(body.skills)
     ? body.skills.map((s: unknown) => String(s)).filter((s: string) => topic.skills.includes(s))
     : [];

@@ -58,7 +58,7 @@ export default function AdminTeachersPage() {
   }
 
   return (
-    <TeacherShell title="Teachers" back={{ href: "/teacher", label: "Teacher tools" }} state={state} forbiddenText="This page is for the site's admins.">
+    <TeacherShell title="Teachers" back={{ href: "/admin/schools", label: "Schools" }} state={state} forbiddenText="This page is for the site's admins.">
       <h1 className="text-2xl font-bold tracking-tight">Teachers</h1>
       <p className="mt-1 text-sm text-slate-600">
         A teacher can make classes, add pupils and set homework. The teacher signs up on the site first; then add the

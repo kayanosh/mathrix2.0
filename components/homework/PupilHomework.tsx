@@ -82,7 +82,7 @@ export default function PupilHomework({ id, home }: { id: string; home: "/ks2" |
 
         {state === "signed_out" && (
           <Card title="Sign in first" body="Sign in to your class to do your homework.">
-            <Link href={home === "/ks2" ? "/ks2/login" : "/join"} className="rounded-2xl bg-indigo-600 px-5 py-3 text-base font-bold text-white hover:bg-indigo-700">
+            <Link href="/school" className="rounded-2xl bg-indigo-600 px-5 py-3 text-base font-bold text-white hover:bg-indigo-700">
               Sign in
             </Link>
           </Card>

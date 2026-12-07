@@ -1,7 +1,8 @@
-import { randomBytes } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { generatePasscode, hashPasscode, pupilAccountEmail, pupilNames } from "@/lib/homework/passcode";
+import { pupilNames } from "@/lib/homework/passcode";
+import { allowRequest } from "@/lib/rate-limit";
+import { invitePupils } from "@/lib/homework/invites";
 import {
   attemptsFor,
   classOwnedBy,
@@ -18,7 +19,7 @@ import {
 } from "@/lib/homework/store";
 import { classOverview, homeworkResults, pupilReport } from "@/lib/homework/summary";
 import { asLearn, classGaps, learnCells, learnResults, learnRow, starCounts } from "@/lib/homework/learn";
-import { addToSchool, membershipOf } from "@/lib/schools";
+import { membershipOf, parsePupilLines, siteOrigin } from "@/lib/schools";
 
 /** The school a class belongs to. Null when none, or before scripts/sql/schools.sql is run. */
 async function schoolOfClass(classId: string): Promise<string | null> {
@@ -128,6 +129,19 @@ export async function GET(req: NextRequest) {
   const ids = (classes ?? []).map((c) => c.id as string);
   const { homework } = await homeworkForClasses(ids);
   const attempts = await attemptsFor(homework.map((h) => h.id));
+  // Invitations sent to pupils who have not joined yet.
+  const { data: invites } = ids.length
+    ? await supabaseAdmin
+        .from("school_invites")
+        .select("id, class_id, email, name, expires_at")
+        .in("class_id", ids)
+        .is("accepted_at", null)
+        .order("created_at", { ascending: true })
+    : { data: [] };
+  const invitesOf = (classId: string) =>
+    (invites ?? [])
+      .filter((i) => i.class_id === classId)
+      .map((i) => ({ id: i.id as string, email: i.email as string, name: (i.name as string | null) ?? "", expired: new Date(i.expires_at as string) < new Date() }));
   const shaped = await Promise.all(
     (classes ?? []).map(async (c) => {
       const members = await pupilsOfClass(c.id as string);
@@ -140,27 +154,34 @@ export async function GET(req: NextRequest) {
             ? learnResults(asLearn(hw), members, stars).rows.filter((r) => r.status === "not_started").length
             : homeworkResults(hw, members, attempts).rows.filter((r) => r.status === "not_started").length;
       }
-      return { ...c, members, homeworkSet: mine.length, toComeIn };
+      return { ...c, members, homeworkSet: mine.length, toComeIn, invites: invitesOf(c.id as string) };
     }),
   );
-  return NextResponse.json({ classes: shaped }, { headers: { "Cache-Control": "private, no-store" } });
+  // The school decides which topics homework can be set on.
+  const membership = await membershipOf(caller.id);
+  return NextResponse.json(
+    {
+      classes: shaped,
+      school: membership ? { name: membership.school.name, stage: membership.school.stage, approved: !!membership.school.approvedAt } : null,
+      siteAdmin: caller.role === "admin",
+    },
+    { headers: { "Cache-Control": "private, no-store" } },
+  );
 }
 
 /**
  * POST /api/classes
- *   { action: "create", name, school }
- *   { action: "addPupils", classId, names }       names: one to a line
- *   { action: "resetPasscode", classId, pupilId }
+ *   { action: "create", name }
+ *   { action: "invitePupils", classId, pupils }     pupils: one to a line, "Name, email" or just the email
+ *   { action: "invitePupil", classId, pupilId, email }   moves a pupil from a passcode to an email sign-in
+ *   { action: "revokePupilInvite", classId, id }
  *   { action: "removePupil", classId, pupilId }
  *   { action: "renamePupil", classId, pupilId, name }
- *   { action: "renameClass", classId, name, school? }
- *   { action: "resetAllPasscodes", classId }        new slips for the whole class
+ *   { action: "renameClass", classId, name }
  *   { action: "deleteClass", classId, confirm }     confirm is the class's name, typed
  *
- * A pupil used to be added by typing the email of an account that already
- * existed. Primary pupils have no email, and it let a teacher attach anyone's
- * account to their class and read its progress without that person agreeing.
- * Pupils are now made here, by name, and belong to the class that made them.
+ * Pupils join a class only by an emailed invitation from its teacher, sent to
+ * their own email or a parent's. Passcode logins have been switched off.
  */
 export async function POST(req: NextRequest) {
   const caller = await getCaller();
@@ -173,9 +194,13 @@ export async function POST(req: NextRequest) {
   if (action === "create") {
     const name = String(body.name || "").trim().slice(0, 80);
     if (!name) return NextResponse.json({ error: "Give the class a name." }, { status: 400 });
-    // A teacher in a school makes the school's classes.
+    // A teacher in a school makes the school's classes. Only the site's own
+    // admins may make a class outside a school.
     const membership = await membershipOf(caller.id);
     const school = membership && membership.role !== "student" && membership.school.approvedAt ? membership.school : null;
+    if (!school && caller.role !== "admin") {
+      return NextResponse.json({ error: "Your school needs to be approved before you can make classes." }, { status: 403 });
+    }
     // Retry a couple of times in case of a join_code collision.
     for (let attempt = 0; attempt < 3; attempt++) {
       const { data, error } = await supabaseAdmin
@@ -232,73 +257,26 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, pupilsRemoved: (logins ?? []).length });
   }
 
-  if (action === "resetAllPasscodes") {
-    // New slips for everyone: at the start of a term, or when the old ones are lost.
-    const { data: logins, error: listError } = await supabaseAdmin.from("pupil_logins").select("pupil_id, display_name").eq("class_id", cls.id).order("display_name");
-    if (isSetupMissing(listError)) return setupNeeded();
-    const pupils: Array<{ id: string; name: string; passcode: string }> = [];
-    for (const login of logins ?? []) {
-      const passcode = generatePasscode();
-      const { error } = await supabaseAdmin
-        .from("pupil_logins")
-        .update({ passcode_hash: hashPasscode(passcode), failed_attempts: 0, locked_until: null })
-        .eq("pupil_id", login.pupil_id);
-      if (!error) pupils.push({ id: login.pupil_id as string, name: login.display_name as string, passcode });
-    }
-    if (pupils.length === 0) return NextResponse.json({ error: "This class has no pupils to make slips for." }, { status: 400 });
-    return NextResponse.json({ pupils, joinCode: cls.join_code, notDone: (logins ?? []).length - pupils.length }, { headers: { "Cache-Control": "private, no-store" } });
+  if (action === "addPupils" || action === "resetPasscode" || action === "resetAllPasscodes") {
+    return NextResponse.json({ error: "Passcodes have been switched off. Invite pupils by email instead." }, { status: 410 });
   }
 
-  if (action === "addPupils") {
-    const existing = await pupilsOfClass(cls.id);
-    if (existing.length >= 60) return NextResponse.json({ error: "A class can have up to 60 pupils." }, { status: 400 });
-    const names = pupilNames(String(body.names || ""), existing.map((p) => p.name), 60 - existing.length);
-    if (names.length === 0) return NextResponse.json({ error: "Type at least one name." }, { status: 400 });
-
-    const created: Array<{ id: string; name: string; passcode: string }> = [];
-    // Pupils of a school's class are the school's pupils, with its access.
+  if (action === "invitePupils") {
+    // Pupils join by an emailed invitation: their own email, or a parent's.
     const schoolId = await schoolOfClass(cls.id);
-    for (const name of names) {
-      const passcode = generatePasscode();
-      const { data: made, error: authError } = await supabaseAdmin.auth.admin.createUser({
-        email: pupilAccountEmail(),
-        // Never used: a pupil signs in with their passcode, checked by this site.
-        password: randomBytes(24).toString("base64url"),
-        email_confirm: true,
-        user_metadata: { full_name: name, pupil: true },
-      });
-      const pupilId = made?.user?.id;
-      if (authError || !pupilId) {
-        console.error("addPupils: could not create account:", authError?.message);
-        break;
-      }
-      const { error: loginError } = await supabaseAdmin.from("pupil_logins").insert({
-        pupil_id: pupilId,
-        class_id: cls.id,
-        display_name: name,
-        passcode_hash: hashPasscode(passcode),
-      });
-      if (loginError) {
-        // Do not leave an account behind that nobody can sign in to.
-        await supabaseAdmin.auth.admin.deleteUser(pupilId).catch(() => undefined);
-        if (isSetupMissing(loginError)) return setupNeeded();
-        console.error("addPupils: could not save login:", loginError.message);
-        break;
-      }
-      await supabaseAdmin.from("profiles").update({ full_name: name, role: "student", school: cls.school }).eq("id", pupilId);
-      await supabaseAdmin
-        .from("class_members")
-        .upsert({ class_id: cls.id, student_id: pupilId }, { onConflict: "class_id,student_id" });
-      if (schoolId) await addToSchool(schoolId, pupilId, "student");
-      created.push({ id: pupilId, name, passcode });
+    if (!schoolId) return NextResponse.json({ error: "This class is not in a school, so pupils cannot be invited to it." }, { status: 409 });
+    const pupils = parsePupilLines(String(body.pupils || ""));
+    if (pupils.length === 0) return NextResponse.json({ error: "Type at least one email address." }, { status: 400 });
+    if (!allowRequest(`pupil-invite:${caller.id}`, 200, 3_600_000)) {
+      return NextResponse.json({ error: "That is a lot of invitations for one hour. Try again later." }, { status: 429 });
     }
+    const results = await invitePupils({ classId: cls.id, className: cls.name, schoolId, teacherId: caller.id, pupils, origin: siteOrigin(req.nextUrl.origin) });
+    return NextResponse.json({ results }, { headers: { "Cache-Control": "private, no-store" } });
+  }
 
-    if (created.length === 0) return NextResponse.json({ error: "Could not add pupils. Try again." }, { status: 500 });
-    // The passcodes are sent once, here. Only their hashes are kept.
-    return NextResponse.json(
-      { created, notAdded: names.length - created.length, joinCode: cls.join_code },
-      { headers: { "Cache-Control": "private, no-store" } },
-    );
+  if (action === "revokePupilInvite") {
+    await supabaseAdmin.from("school_invites").delete().eq("id", String(body.id || "")).eq("class_id", cls.id).is("accepted_at", null);
+    return NextResponse.json({ ok: true });
   }
 
   const pupilId = String(body.pupilId || body.studentId || "");
@@ -322,18 +300,23 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, name });
   }
 
-  if (action === "resetPasscode") {
+  if (action === "invitePupil") {
+    // A pupil who signed in with a passcode: the invitation gives the same
+    // account an email and password, so their homework and stars are kept.
     if (!login || login.class_id !== cls.id) return notFound("Pupil not found");
-    const passcode = generatePasscode();
-    const { error } = await supabaseAdmin
-      .from("pupil_logins")
-      .update({ passcode_hash: hashPasscode(passcode), failed_attempts: 0, locked_until: null })
-      .eq("pupil_id", pupilId);
-    if (error) return NextResponse.json({ error: "Could not reset the passcode." }, { status: 500 });
-    return NextResponse.json(
-      { pupil: { id: pupilId, name: login.display_name, passcode }, joinCode: cls.join_code },
-      { headers: { "Cache-Control": "private, no-store" } },
-    );
+    const schoolId = await schoolOfClass(cls.id);
+    if (!schoolId) return NextResponse.json({ error: "This class is not in a school, so pupils cannot be invited to it." }, { status: 409 });
+    const [pupil] = parsePupilLines(String(body.email || ""), 1);
+    if (!pupil) return NextResponse.json({ error: "Type an email address." }, { status: 400 });
+    const results = await invitePupils({
+      classId: cls.id,
+      className: cls.name,
+      schoolId,
+      teacherId: caller.id,
+      pupils: [{ name: login.display_name as string, email: pupil.email, pupilId }],
+      origin: siteOrigin(req.nextUrl.origin),
+    });
+    return NextResponse.json({ results }, { headers: { "Cache-Control": "private, no-store" } });
   }
 
   if (action === "removePupil" || action === "removeMember") {

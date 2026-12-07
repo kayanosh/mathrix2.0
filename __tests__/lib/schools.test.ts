@@ -16,6 +16,7 @@ import {
   licenceLabel,
   newInviteToken,
   parseEmails,
+  parsePupilLines,
 } from "@/lib/schools";
 import { gcseTopicId, resolveHomeworkTopic, stageOf } from "@/lib/homework/topics";
 import { buildQuestionPrompt } from "@/lib/homework/generate";
@@ -68,6 +69,17 @@ describe("what a school types in", () => {
       "a.khan@school.org.uk",
     ]);
     expect(parseEmails("<head@school.org.uk>")).toEqual(["head@school.org.uk"]);
+  });
+
+  it("reads pupils a teacher typed: a name and an email on each line", () => {
+    expect(
+      parsePupilLines("Amara Khan, Amara.Parent@Example.com\nBen Taylor <ben@example.com>\nchloe@example.com\nno email here\nAmara again, amara.parent@example.com\np-1@pupil.mathrix.co.uk"),
+    ).toEqual([
+      { name: "Amara Khan", email: "amara.parent@example.com" },
+      { name: "Ben Taylor", email: "ben@example.com" },
+      { name: "", email: "chloe@example.com" },
+    ]);
+    expect(parsePupilLines("a@x.com\nb@x.com\nc@x.com", 2)).toHaveLength(2);
   });
 
   it("keeps a URN only when it is six or seven digits", () => {

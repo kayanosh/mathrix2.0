@@ -6,6 +6,7 @@ import { hardenKS2MathsPracticeAnswers } from "@/lib/ks2-maths-accuracy";
 import { deepRepairStrings } from "@/lib/validate";
 import { judgeGuided, type GuidedLessonLike, type GuidedSource } from "@/lib/ks2-guided";
 import { withUsage } from "@/lib/usage-context";
+import { ks2Refusal } from "@/lib/schools";
 
 /**
  * POST /api/ks2-guided
@@ -22,6 +23,9 @@ import { withUsage } from "@/lib/usage-context";
  * pupil is helped to the answer, not tested on it.
  */
 async function handlePOST(req: NextRequest) {
+  // KS2 is for KS2 schools on Mathrix.
+  const refused = await ks2Refusal();
+  if (refused) return refused;
   if (!allowRequest(`ks2-guided:${requestClientKey(req.headers)}`, 300, 600_000)) {
     return NextResponse.json({ error: "Slow down a little, then try again." }, { status: 429 });
   }

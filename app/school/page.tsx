@@ -2,13 +2,15 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Check, ClipboardList, Copy, Loader2, Mail, School, Shield, Trash2, Users } from "lucide-react";
+import { BookOpen, Check, ClipboardList, Copy, GraduationCap, Loader2, Mail, Presentation, School, Shield, Trash2, Users } from "lucide-react";
+import AuthModal from "@/components/AuthModal";
 import TeacherShell, { stateFor, type PageState } from "@/components/homework/TeacherShell";
 
 interface SchoolInfo {
   id: string;
   name: string;
   status: "pending" | "trial" | "active" | "suspended" | "declined";
+  stage: "ks2" | "gcse";
   access: boolean;
   label: string;
 }
@@ -73,6 +75,7 @@ export default function SchoolPage() {
   const [message, setMessage] = useState<{ good: boolean; text: string } | null>(null);
   const [results, setResults] = useState<InviteResult[]>([]);
   const [copied, setCopied] = useState<string | null>(null);
+  const [showAuth, setShowAuth] = useState(false);
 
   const load = useCallback(async () => {
     const res = await fetch("/api/school", { cache: "no-store" });
@@ -125,10 +128,52 @@ export default function SchoolPage() {
   const isAdmin = data?.role === "admin";
   const isStaff = data?.role === "admin" || data?.role === "teacher";
 
+  /** After signing in here: a KS2 school's pupils go straight to KS2, a GCSE school's to their homework. */
+  async function afterSignIn() {
+    setShowAuth(false);
+    setState("loading");
+    const res = await fetch("/api/school", { cache: "no-store" });
+    const body = await res.json().catch(() => null);
+    if (body?.role === "student" && body.school?.access) {
+      window.location.href = body.school.stage === "ks2" ? "/ks2" : "/homework";
+      return;
+    }
+    setData(body);
+    setState(stateFor(res.status, body));
+  }
+
+  if (state === "signed_out") {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-indigo-50 to-white px-4 text-slate-900">
+        <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-7 text-center shadow-sm">
+          <School className="mx-auto h-9 w-9 text-indigo-600" />
+          <h1 className="mt-4 text-2xl font-extrabold tracking-tight">Mathrix for schools</h1>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            Teachers and pupils: sign in with the email your school invited. New to Mathrix? Sign your school up for a free 30-day trial.
+          </p>
+          <button
+            type="button"
+            onClick={() => setShowAuth(true)}
+            className="mt-5 w-full rounded-xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white hover:bg-indigo-700"
+          >
+            Sign in
+          </button>
+          <Link href="/schools" className="mt-2 block w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-800 hover:bg-slate-50">
+            Sign up your school
+          </Link>
+          <Link href="/" className="mt-4 inline-block text-sm font-semibold text-slate-500 hover:text-slate-800">
+            Back to Mathrix
+          </Link>
+        </div>
+        {showAuth && <AuthModal initialTab="signin" onClose={() => setShowAuth(false)} onAuthenticated={() => void afterSignIn()} />}
+      </div>
+    );
+  }
+
   return (
     <TeacherShell
       title={school?.name ?? "Your school"}
-      back={{ href: "/teacher", label: "Teacher tools" }}
+      back={{ href: "/", label: "Mathrix" }}
       state={state}
       wide
       setupText="Schools need one script run first: scripts/sql/schools.sql, in the Supabase SQL editor."
@@ -138,15 +183,14 @@ export default function SchoolPage() {
           <School className="mx-auto h-8 w-8 text-indigo-600" />
           <p className="mt-3 text-lg font-bold">You are not in a school yet</p>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            Teachers join when their school&apos;s admin invites them by email. Pupils join with their class code.
+            Teachers join when their school&apos;s admin invites them by email, and pupils when their teacher does. Open the link in your
+            invitation email to join.
           </p>
           <div className="mt-5 flex flex-col justify-center gap-2 sm:flex-row">
             <Link href="/schools" className="rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-indigo-700">
               Sign up a school
             </Link>
-            <Link href="/join" className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-50">
-              Join a class with a code
-            </Link>
+
           </div>
         </div>
       )}
@@ -175,10 +219,43 @@ export default function SchoolPage() {
             </p>
           )}
 
-          {!isStaff && (
-            <Link href="/homework" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-indigo-700">
-              <ClipboardList size={16} /> My homework
-            </Link>
+          {school.access && (
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              {school.stage === "ks2" ? (
+                <Link href="/ks2" className="flex items-center gap-3 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 p-5 text-white shadow-sm hover:shadow-md">
+                  <GraduationCap className="h-8 w-8 shrink-0" />
+                  <span>
+                    <span className="block text-lg font-extrabold">KS2</span>
+                    <span className="text-sm text-indigo-100">The KS2 syllabus: lessons, practice, SATs and 11+</span>
+                  </span>
+                </Link>
+              ) : (
+                <Link href="/topics" className="flex items-center gap-3 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 p-5 text-white shadow-sm hover:shadow-md">
+                  <GraduationCap className="h-8 w-8 shrink-0" />
+                  <span>
+                    <span className="block text-lg font-extrabold">GCSE maths</span>
+                    <span className="text-sm text-indigo-100">Topic tests, past papers and revision for every board</span>
+                  </span>
+                </Link>
+              )}
+              {!isStaff ? (
+                <Link href="/homework" className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-5 hover:border-indigo-300">
+                  <ClipboardList className="h-7 w-7 shrink-0 text-indigo-600" />
+                  <span>
+                    <span className="block text-lg font-extrabold">My homework</span>
+                    <span className="text-sm text-slate-600">What your teachers have set</span>
+                  </span>
+                </Link>
+              ) : (
+                <Link href={school.stage === "ks2" ? "/ks2/curriculum" : "/syllabus"} className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-5 hover:border-indigo-300">
+                  <BookOpen className="h-7 w-7 shrink-0 text-indigo-600" />
+                  <span>
+                    <span className="block text-lg font-extrabold">{school.stage === "ks2" ? "KS2 curriculum" : "GCSE syllabus"}</span>
+                    <span className="text-sm text-slate-600">{school.stage === "ks2" ? "Every subject, year by year" : "Every board's topics, by tier"}</span>
+                  </span>
+                </Link>
+              )}
+            </div>
           )}
 
           {isStaff && (
@@ -202,6 +279,9 @@ export default function SchoolPage() {
                 </Link>
                 <Link href="/teacher/assign" className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
                   <ClipboardList size={15} /> Set homework
+                </Link>
+                <Link href="/teacher" className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50">
+                  <Presentation size={15} /> Teach a lesson
                 </Link>
               </div>
 
@@ -353,7 +433,7 @@ export default function SchoolPage() {
                   </Link>
                 </div>
                 {(data?.classes ?? []).length === 0 ? (
-                  <p className="mt-2 text-sm text-slate-500">No classes yet. Each teacher makes their own from &quot;My classes&quot;.</p>
+                  <p className="mt-2 text-sm text-slate-500">No classes yet. Each teacher makes their own from &quot;My classes&quot; and invites their pupils there.</p>
                 ) : (
                   <table className="mt-3 w-full text-left text-sm">
                     <thead className="text-xs uppercase tracking-wider text-slate-500">
@@ -361,7 +441,6 @@ export default function SchoolPage() {
                         <th className="py-1.5 font-semibold">Class</th>
                         <th className="py-1.5 font-semibold">Teacher</th>
                         <th className="py-1.5 font-semibold">Pupils</th>
-                        <th className="py-1.5 font-semibold">Join code</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
@@ -378,7 +457,6 @@ export default function SchoolPage() {
                           </td>
                           <td className="py-2 text-slate-700">{c.teacher}</td>
                           <td className="py-2 text-slate-700">{c.pupils}</td>
-                          <td className="py-2 font-mono text-slate-700">{c.joinCode ?? "—"}</td>
                         </tr>
                       ))}
                     </tbody>

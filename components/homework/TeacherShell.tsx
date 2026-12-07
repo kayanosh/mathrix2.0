@@ -47,9 +47,9 @@ export default function TeacherShell({ title, back, state, actions, wide = false
           </div>
         )}
         {state === "signed_out" && (
-          <Notice title="Sign in first" body="Sign in with your teacher account, then come back to this page.">
-            <Link href="/" className="font-semibold text-indigo-600 hover:underline">
-              Go to sign in
+          <Notice title="Sign in first" body="Sign in with your school account, then come back to this page.">
+            <Link href="/school" className="font-semibold text-indigo-600 hover:underline">
+              Sign in
             </Link>
           </Notice>
         )}
@@ -58,7 +58,7 @@ export default function TeacherShell({ title, back, state, actions, wide = false
             title={forbiddenText ? "Not for this account" : "Teacher access only"}
             body={
               forbiddenText ??
-              "Your account has not been approved as a teacher yet. Ask the person who runs Mathrix for your school to approve the email you signed in with."
+              "This is for teachers at a school on Mathrix. Ask your school's Mathrix admin to invite the email you signed in with."
             }
           />
         )}

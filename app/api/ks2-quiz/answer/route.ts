@@ -4,6 +4,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { allowRequest, requestClientKey } from "@/lib/rate-limit";
 import { ks2SkillKey } from "@/lib/ks2";
 import { answerQuiz, openQuiz, quizOutcome, sealQuiz, selfMarkQuiz } from "@/lib/ks2-quiz-session";
+import { ks2Refusal } from "@/lib/schools";
 
 /**
  * POST /api/ks2-quiz/answer
@@ -16,6 +17,9 @@ import { answerQuiz, openQuiz, quizOutcome, sealQuiz, selfMarkQuiz } from "@/lib
  * See lib/ks2-quiz-session.ts.
  */
 export async function POST(req: NextRequest) {
+  // KS2 is for KS2 schools on Mathrix.
+  const refused = await ks2Refusal();
+  if (refused) return refused;
   if (!allowRequest(`ks2-quiz-answer:${requestClientKey(req.headers)}`, 400, 600_000)) {
     return NextResponse.json({ error: "Slow down a little, then try again." }, { status: 429 });
   }

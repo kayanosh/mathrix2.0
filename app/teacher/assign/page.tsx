@@ -67,6 +67,8 @@ function AssignInner() {
   // KS2, or GCSE maths on a board's syllabus.
   const [stage, setStage] = useState<HomeworkStage>(params.get("stage") === "gcse" ? "gcse" : "ks2");
   const [board, setBoard] = useState<SyllabusBoard>("AQA");
+  // The school's stage, when the teacher belongs to one: then there is no choosing.
+  const [schoolStage, setSchoolStage] = useState<HomeworkStage | null>(null);
   const [count, setCount] = useState(8);
   const [dueDate, setDueDate] = useState("");
   const [title, setTitle] = useState("");
@@ -98,6 +100,12 @@ function AssignInner() {
         if (next === "ready") {
           const list: ClassRow[] = body?.classes ?? [];
           setClasses(list);
+          // A school sets homework on its own stage only.
+          if (body?.school?.stage === "ks2" || body?.school?.stage === "gcse") {
+            setSchoolStage(body.school.stage);
+            setStage(body.school.stage);
+            setTier(body.school.stage === "gcse" ? "foundation" : "secure");
+          }
           setClassId((id) => (list.some((c) => c.id === id) ? id : (list[0]?.id ?? "")));
         }
         setState(next);
@@ -289,6 +297,7 @@ function AssignInner() {
       ) : (
         <>
           <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-5">
+            {!schoolStage && (
             <div className="mb-4 inline-flex rounded-xl bg-slate-100 p-1" role="radiogroup" aria-label="Key stage">
               {(
                 [
@@ -308,6 +317,7 @@ function AssignInner() {
                 </button>
               ))}
             </div>
+            )}
             {stage === "ks2" && (
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Kind of homework">
               {(

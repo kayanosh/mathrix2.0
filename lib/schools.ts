@@ -18,6 +18,10 @@ import { PLANS, planOf, type Plan } from "@/lib/plans";
 
 export type SchoolStatus = "pending" | "trial" | "active" | "suspended" | "declined";
 export type SchoolRole = "admin" | "teacher" | "student";
+/** What a school teaches on Mathrix: KS2, or GCSE maths. */
+export type SchoolStage = "ks2" | "gcse";
+
+export const STAGE_NAMES: Record<SchoolStage, string> = { ks2: "KS2", gcse: "GCSE" };
 
 export const SCHOOL_STATUSES: SchoolStatus[] = ["pending", "trial", "active", "suspended", "declined"];
 
@@ -32,6 +36,7 @@ export interface School {
   urn: string | null;
   postcode: string | null;
   status: SchoolStatus;
+  stage: SchoolStage;
   trialEndsAt: string | null;
   licenceEndsAt: string | null;
   contactName: string | null;
@@ -44,7 +49,7 @@ export interface School {
 }
 
 export const SCHOOL_COLUMNS =
-  "id, name, urn, postcode, status, trial_ends_at, licence_ends_at, contact_name, contact_role, contact_email, contact_phone, pupil_estimate, created_at, approved_at";
+  "id, name, urn, postcode, status, stage, trial_ends_at, licence_ends_at, contact_name, contact_role, contact_email, contact_phone, pupil_estimate, created_at, approved_at";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function toSchool(row: any): School {
@@ -54,6 +59,7 @@ export function toSchool(row: any): School {
     urn: row.urn ?? null,
     postcode: row.postcode ?? null,
     status: (SCHOOL_STATUSES as string[]).includes(row.status) ? row.status : "pending",
+    stage: row.stage === "ks2" ? "ks2" : "gcse",
     trialEndsAt: row.trial_ends_at ?? null,
     licenceEndsAt: row.licence_ends_at ?? null,
     contactName: row.contact_name ?? null,
@@ -189,6 +195,31 @@ export function cleanJoinCode(value: unknown): string {
   return String(value ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
 }
 
+/**
+ * The pupils a teacher typed, one to a line: "Amara Khan, parent@example.com",
+ * "Amara Khan <parent@example.com>" or just the email. Each email once.
+ */
+export function parsePupilLines(text: string, max = 60): Array<{ name: string; email: string }> {
+  const out: Array<{ name: string; email: string }> = [];
+  const seen = new Set<string>();
+  for (const line of String(text || "").split(/\r?\n/)) {
+    const match = line.match(/[^\s<>,;]+@[^\s<>,;]+\.[^\s<>,;]+/);
+    if (!match) continue;
+    const email = match[0].toLowerCase();
+    if (seen.has(email) || isPupilLoginEmail(email)) continue;
+    seen.add(email);
+    const name = line
+      .replace(match[0], "")
+      .replace(/[<>(),;]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 60);
+    out.push({ name, email });
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
 /** A URN is six or seven digits. Anything else is dropped. */
 export function cleanUrn(value: unknown): string | null {
   const digits = String(value ?? "").replace(/\D/g, "");
@@ -282,4 +313,27 @@ export async function linkTeacherClasses(schoolId: string, teacherId: string): P
     await addToSchool(schoolId, pupilId, "student");
   }
   return ids.length;
+}
+
+export interface StageAccess {
+  /** May open the KS2 pages: a site admin, or anyone in a KS2 school whose licence is live. */
+  ks2: boolean;
+  membership: Membership | null;
+}
+
+/** What the signed-in account may see. KS2 is only for KS2 schools now. */
+export async function stageAccess(userId: string | null | undefined, siteRole?: string | null): Promise<StageAccess> {
+  if (!userId) return { ks2: false, membership: null };
+  const membership = await membershipOf(userId).catch(() => null);
+  const inKs2School = !!membership && membership.school.stage === "ks2" && licenceActive(membership.school);
+  return { ks2: siteRole === "admin" || inKs2School, membership };
+}
+
+/** For a KS2 route: null when the caller may use it, otherwise the response to send. */
+export async function ks2Refusal(): Promise<NextResponse | null> {
+  const account = await signedInAccount().catch(() => null);
+  if (!account) return NextResponse.json({ error: "KS2 is for schools. Sign in with your school account." }, { status: 401 });
+  const access = await stageAccess(account.id, account.role);
+  if (access.ks2) return null;
+  return NextResponse.json({ error: "KS2 is for KS2 schools on Mathrix." }, { status: 403 });
 }

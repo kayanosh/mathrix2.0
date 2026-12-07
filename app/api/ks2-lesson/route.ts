@@ -76,6 +76,7 @@ import {
   mathsAnswersEquivalent,
 } from "@/lib/ks2-maths-accuracy";
 import { withUsage } from "@/lib/usage-context";
+import { ks2Refusal } from "@/lib/schools";
 
 /** A lesson as the caller's role may see it, with its wording made plain. */
 function plainLesson<T extends Record<string, unknown>>(
@@ -823,6 +824,9 @@ function addNegativeNumberVisual(
  */
 async function handlePOST(req: NextRequest) {
   try {
+    // KS2 is for KS2 schools on Mathrix.
+    const refused = await ks2Refusal();
+    if (refused) return refused;
     if (!allowRequest(`ks2-lesson:${requestClientKey(req.headers)}`, 120, 600_000)) {
       return NextResponse.json({ error: "Too many lesson requests" }, { status: 429 });
     }

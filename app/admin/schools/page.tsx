@@ -10,6 +10,7 @@ interface SchoolRow {
   urn: string | null;
   postcode: string | null;
   status: "pending" | "trial" | "active" | "suspended" | "declined";
+  stage: "ks2" | "gcse";
   trialEndsAt: string | null;
   licenceEndsAt: string | null;
   contactName: string | null;
@@ -130,7 +131,12 @@ export default function AdminSchoolsPage() {
           <div key={s.id} className="rounded-2xl border border-slate-200 bg-white p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="text-lg font-bold">{s.name}</p>
+                <p className="flex items-center gap-2 text-lg font-bold">
+                  {s.name}
+                  <span className={`rounded-md px-2 py-0.5 text-xs font-bold ${s.stage === "ks2" ? "bg-violet-100 text-violet-800" : "bg-indigo-100 text-indigo-800"}`}>
+                    {s.stage === "ks2" ? "KS2" : "GCSE"}
+                  </span>
+                </p>
                 <p className="text-sm text-slate-600">
                   {[s.postcode, s.urn ? `URN ${s.urn}` : null, s.pupilEstimate ? `about ${s.pupilEstimate} pupils` : null].filter(Boolean).join(" · ")}
                 </p>
@@ -182,6 +188,14 @@ export default function AdminSchoolsPage() {
                   Suspend
                 </button>
               )}
+              <button
+                type="button"
+                disabled={!!busy}
+                onClick={() => act(s, "setStage", { stage: s.stage === "ks2" ? "gcse" : "ks2" })}
+                className={`${button} border-slate-300 text-slate-700`}
+              >
+                Change to {s.stage === "ks2" ? "GCSE" : "KS2"}
+              </button>
               {s.status === "pending" && (
                 <button type="button" disabled={!!busy} onClick={() => act(s, "decline")} className={`${button} border-red-300 text-red-700`}>
                   Decline
