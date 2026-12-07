@@ -195,6 +195,7 @@ export default function WhiteboardRenderer({
       style={paper ? undefined : ({ "--font-caveat": PLAIN_TYPE } as CSSProperties)}
     >
       {paper ? (
+        <>
         <PaperBoard
           board={board}
           answerOnTop={answerOnTop}
@@ -204,6 +205,18 @@ export default function WhiteboardRenderer({
           checking={checking}
           write={write}
         />
+        {/* The paper has the working; the explaining is the teacher's, offered right under it. */}
+        {showTeachCard && onWatch && (
+          <div className="mt-4">
+            <TeachCard
+              onWatch={onWatch}
+              title={view.watchTitle}
+              line={view.watchLine}
+              steps={kind === "solve" ? stepsToTeach(data) : null}
+            />
+          </div>
+        )}
+        </>
       ) : (
       <div className="flex flex-col gap-3">
         {/* A solved question: the answer, then the offer to be taught, and only
@@ -286,7 +299,7 @@ export default function WhiteboardRenderer({
               <ArrowRight size={15} aria-hidden />
             </button>
           )}
-          {canWatch && onWatch && <TeachCard compact onWatch={onWatch} title={view.watchTitle} />}
+          {canWatch && onWatch && !(paper && showTeachCard) && <TeachCard compact onWatch={onWatch} title={view.watchTitle} />}
           {view.offerPractice && (
             <button
               type="button"

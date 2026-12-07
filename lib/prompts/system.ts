@@ -876,7 +876,7 @@ Factorising uses arrowDirection "simplify" (no curly arrows). Solving each linea
         },
         {
           "stepNumber": 3,
-          "operationLabel": "Zero product property",
+          "operationLabel": "Each bracket equals zero",
           "explanation": "A product is zero only if a factor is zero.",
           "rule": "Zero product property",
           "latexBefore": "(x - 6)(x + 1) = 0",

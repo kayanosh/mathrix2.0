@@ -56,16 +56,18 @@ type Part =
   | { kind: "intro"; card: Extract<Card, { kind: "intro" }> }
   | { kind: "step"; card: Extract<Card, { kind: "step" }> }
   | { kind: "visual"; card: Extract<Card, { kind: "visual" }> }
-  | { kind: "insight"; card: Extract<Card, { kind: "insight" }> };
+  | { kind: "insight"; card: Extract<Card, { kind: "insight" }> }
+  /** Under the working of a solved question: whether the answer was checked. */
+  | { kind: "check"; card: Extract<Card, { kind: "answer" }> };
 
 /** How long writing a paragraph takes, sentence by sentence. */
 const proseMs = (text: string) => sentencesOf(text).reduce((ms, sentence) => ms + inlineWriteMs(sentence, PAPER_CHAR_MS), 0);
 
 /** How long each piece of a step takes, and when each starts. */
-function stepTimes(card: Extract<Card, { kind: "step" }>) {
+function stepTimes(card: Extract<Card, { kind: "step" }>, working = false) {
   const label = card.number === null ? 0 : inlineWriteMs(card.step.operationLabel || `Step ${card.number}`, PAPER_CHAR_MS);
   const maths = card.step.latexAfter ? estimateMathWriteMs(card.step.latexAfter) : 0;
-  const explanation = card.step.explanation ? proseMs(card.step.explanation) : 0;
+  const explanation = !working && card.step.explanation ? proseMs(card.step.explanation) : 0;
   return { mathsAt: label + 150, explanationAt: label + 150 + maths + 150, total: label + maths + explanation + 300 };
 }
 
@@ -78,8 +80,10 @@ function insightNotes(card: Extract<Card, { kind: "insight" }>) {
 }
 
 /** How long writing a part takes. */
-function partMs(part: Part): number {
+function partMs(part: Part, working = false): number {
   switch (part.kind) {
+    case "check":
+      return 300;
     case "answer":
     case "closing":
       return inlineWriteMs(part.card.conclusion, PAPER_CHAR_MS) + 250;
@@ -88,7 +92,7 @@ function partMs(part: Part): number {
     case "intro":
       return proseMs(part.card.intro);
     case "step":
-      return stepTimes(part.card).total;
+      return stepTimes(part.card, working).total;
     case "visual":
       return 900;
     case "insight":
@@ -113,8 +117,23 @@ interface Props {
 }
 
 export default function PaperBoard({ board, answerOnTop, workingHeading, closingLabel, solves, checking, write }: Props) {
+  // A solved question is answered with the working alone: each line of maths
+  // and what it does, ending on the solution. The explaining is the whiteboard
+  // teacher's, who is offered right under the paper. Without lines of working
+  // to show (a question answered in words), the paper is written out in full.
+  const working = solves && board.body.some((card) => card.kind === "step");
+
   const parts = useMemo<Part[]>(() => {
     const out: Part[] = [];
+    if (working) {
+      for (const card of board.body) {
+        if (card.kind === "step") out.push({ kind: "step", card });
+        // Pictures and tables are working too; a paragraph of text is not.
+        else if (card.block.type !== "text") out.push({ kind: "visual", card });
+      }
+      if (board.answer) out.push({ kind: "check", card: board.answer });
+      return out;
+    }
     const closing = (card: Extract<Card, { kind: "answer" }>): Part =>
       solves ? { kind: "answer", card } : { kind: "closing", card, label: closingLabel };
     if (answerOnTop && board.answer) out.push(closing(board.answer));
@@ -124,7 +143,7 @@ export default function PaperBoard({ board, answerOnTop, workingHeading, closing
     if (!answerOnTop && board.answer) out.push(closing(board.answer));
     if (board.insight) out.push({ kind: "insight", card: board.insight });
     return out;
-  }, [board, answerOnTop, workingHeading, closingLabel, solves]);
+  }, [board, answerOnTop, workingHeading, closingLabel, solves, working]);
 
   // Writing it out: how many parts are on the page so far.
   const [animating, setAnimating] = useState(() => write && !prefersReducedMotion());
@@ -137,12 +156,12 @@ export default function PaperBoard({ board, answerOnTop, workingHeading, closing
   useEffect(() => {
     if (!animating) return;
     if (shown >= parts.length) {
-      const done = setTimeout(() => setAnimating(false), partMs(parts[parts.length - 1]) + PART_GAP_MS);
+      const done = setTimeout(() => setAnimating(false), partMs(parts[parts.length - 1], working) + PART_GAP_MS);
       return () => clearTimeout(done);
     }
-    const next = setTimeout(() => setShown((n) => n + 1), partMs(partsRef.current[shown - 1]) + PART_GAP_MS);
+    const next = setTimeout(() => setShown((n) => n + 1), partMs(partsRef.current[shown - 1], working) + PART_GAP_MS);
     return () => clearTimeout(next);
-  }, [animating, shown, parts]);
+  }, [animating, shown, parts, working]);
 
   const showAll = () => {
     setAnimating(false);
@@ -157,19 +176,19 @@ export default function PaperBoard({ board, answerOnTop, workingHeading, closing
     if (!animating) return;
     const root = rootRef.current;
     if (!root) return;
-    const scroller = scrollParent(root);
     let following = true;
     let lastMove = 0;
     const stopFollowing = () => {
       following = false;
     };
-    const target: EventTarget = scroller ?? window;
+    const target: EventTarget = scrollParent(root) ?? window;
     target.addEventListener("wheel", stopFollowing, { passive: true });
     target.addEventListener("touchmove", stopFollowing, { passive: true });
     const unsubscribe = inkPen.subscribe((point) => {
       if (!point || !following) return;
       const now = performance.now();
       if (now - lastMove < 350) return;
+      const scroller = scrollParent(root);
       const bottom = scroller ? scroller.getBoundingClientRect().bottom : window.innerHeight;
       // Room under the pen for its barrel and the next line or two.
       const over = point.y - (bottom - 150);
@@ -204,7 +223,7 @@ export default function PaperBoard({ board, answerOnTop, workingHeading, closing
       <div className="flex flex-col gap-6 py-7 pl-14 pr-5 sm:pl-16 sm:pr-10">
         {parts.slice(0, Math.min(shown, parts.length)).map((part, i) => (
           <motion.div key={`${part.kind}-${i}`} initial={{ opacity: animating ? 1 : 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
-            <PaperPart part={part} animate={animating} checking={checking} />
+            <PaperPart part={part} animate={animating} checking={checking} working={working} />
           </motion.div>
         ))}
       </div>
@@ -228,11 +247,16 @@ function Prose({ text, animate, startDelay = 0 }: { text: string; animate: boole
   );
 }
 
-/** The scrolling box something is in: the chat's message list, or null for the page itself. */
+/**
+ * The scrolling box something is in: the chat's message list, or null for the
+ * page itself. Taken whether or not it overflows yet: when the chat's list was
+ * passed over for not overflowing (a new answer starts short), the page was
+ * scrolled instead, which does not move, and the pen wrote on out of sight.
+ */
 function scrollParent(el: HTMLElement): HTMLElement | null {
   for (let node = el.parentElement; node; node = node.parentElement) {
     const overflow = getComputedStyle(node).overflowY;
-    if ((overflow === "auto" || overflow === "scroll") && node.scrollHeight > node.clientHeight) return node;
+    if (overflow === "auto" || overflow === "scroll") return node;
   }
   return null;
 }
@@ -247,8 +271,20 @@ function Hand({ text, animate, startDelay = 0, className }: { text: string; anim
   );
 }
 
-function PaperPart({ part, animate, checking }: { part: Part; animate: boolean; checking: boolean }) {
+function PaperPart({ part, animate, checking, working }: { part: Part; animate: boolean; checking: boolean; working: boolean }) {
   switch (part.kind) {
+    case "check":
+      return (
+        <div className="font-sans">
+          {checking ? (
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+              <Loader2 size={13} className="animate-spin" /> Double-checking this answer…
+            </span>
+          ) : (
+            part.card.badge && <VerificationLine badge={part.card.badge} />
+          )}
+        </div>
+      );
     case "answer":
       return <PaperAnswer card={part.card} animate={animate} checking={checking} />;
     case "closing":
@@ -293,7 +329,7 @@ function PaperPart({ part, animate, checking }: { part: Part; animate: boolean; 
         </div>
       );
     case "step":
-      return <PaperStep card={part.card} animate={animate} />;
+      return <PaperStep card={part.card} animate={animate} working={working} />;
     case "visual":
       return <PaperVisual card={part.card} animate={animate} />;
     case "insight":
@@ -323,12 +359,12 @@ function PaperAnswer({ card, animate, checking }: { card: Extract<Card, { kind: 
   );
 }
 
-function PaperStep({ card, animate }: { card: Extract<Card, { kind: "step" }>; animate: boolean }) {
+function PaperStep({ card, animate, working }: { card: Extract<Card, { kind: "step" }>; animate: boolean; working: boolean }) {
   const { step, number, isFinal } = card;
   const isStart = number === null;
   const stockLine = /^this is what we start with\.?$/i.test((step.explanation || "").trim());
   const mathsRef = useRef<HTMLDivElement>(null);
-  const times = stepTimes(card);
+  const times = stepTimes(card, working);
   const markDelay = animate ? (times.mathsAt + estimateMathWriteMs(step.latexAfter || "")) / 1000 + 0.2 : 0.35;
 
   return (
@@ -379,22 +415,23 @@ function PaperStep({ card, animate }: { card: Extract<Card, { kind: "step" }>; a
         ))}
       </div>
 
-      {step.explanation && !(isStart && stockLine) && (
+      {/* The working alone: the explaining is the whiteboard teacher's. */}
+      {!working && step.explanation && !(isStart && stockLine) && (
         <div className={PROSE}>
           <Prose text={step.explanation} animate={animate} startDelay={isStart ? estimateMathWriteMs(step.latexAfter || "") + 150 : times.explanationAt} />
         </div>
       )}
-      {step.balanceNotation && !isStart && (
+      {!working && step.balanceNotation && !isStart && (
         <p className="mt-1 font-sans text-sm text-slate-500">
           Done to both sides: <MathRenderer latex={step.balanceNotation} />
         </p>
       )}
-      {step.why && !isStart && (
+      {!working && step.why && !isStart && (
         <div className="-ml-1 mt-1 font-sans">
           <WhyExpander text={step.why} />
         </div>
       )}
-      {step.selfCheck && (
+      {!working && step.selfCheck && (
         <p className={`mt-1 text-emerald-700 ${PROSE}`}>
           <InlineMath text={step.selfCheck} />
         </p>

@@ -306,7 +306,9 @@ export function buildQuadraticFactorSolve(
 
   steps.push({
     stepNumber: stepNumber++,
-    operationLabel: "Zero product property",
+    // A short label: "Zero product property" is put into plain words for pupils,
+    // and its plain words are a whole sentence, far too long for a heading.
+    operationLabel: "Each bracket equals zero",
     explanation: `If two things multiply to make zero, at least one of them must be zero. So either $${v} ${signedCoeff(p)} = 0$ or $${v} ${signedCoeff(q)} = 0$.`,
     rule: "Zero product property",
     why: "A product is zero only when one of the factors is zero.",

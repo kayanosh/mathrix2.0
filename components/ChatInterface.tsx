@@ -1126,7 +1126,7 @@ export default function ChatInterface() {
 
       {/* The pen that writes the answers out on their paper. It shows only while
           it is writing; the whiteboard lesson has its own. */}
-      {!whiteboardData && <TeacherPointer x={0} y={0} visible={false} mode="write" />}
+      {!whiteboardData && <TeacherPointer x={0} y={0} visible={false} mode="write" writeOnly />}
 
       {/* ── Whiteboard overlay ─────────────────────────────── */}
       <AnimatePresence>

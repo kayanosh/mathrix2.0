@@ -32,6 +32,12 @@ interface Props {
    * instead of gliding between words.
    */
   reading?: boolean;
+  /**
+   * Only ever writes: when it lifts, it fades where it is. On the chat's paper
+   * there is nothing to point at, and gliding to (x, y) flew the pen across to
+   * the corner of the screen between one line and the next.
+   */
+  writeOnly?: boolean;
 }
 
 const INK = { point: "#1d4ed8", write: "#1e293b", check: "#059669" } as const;
@@ -57,6 +63,7 @@ export default function TeacherPointer({
   highlight = null,
   side = "below",
   reading = false,
+  writeOnly = false,
 }: Props) {
   const tipX = useMotionValue(x);
   const tipY = useMotionValue(y);
@@ -79,7 +86,7 @@ export default function TeacherPointer({
 
   // Otherwise travel to the target and point at it.
   useEffect(() => {
-    if (writing) return;
+    if (writing || writeOnly) return;
     const spring = reading
       ? { type: "spring" as const, stiffness: 700, damping: 48, mass: 0.5 }
       : { type: "spring" as const, stiffness: 210, damping: 26, mass: 0.7 };
@@ -89,7 +96,7 @@ export default function TeacherPointer({
       moveX.stop();
       moveY.stop();
     };
-  }, [x, y, writing, tipX, tipY, reading]);
+  }, [x, y, writing, tipX, tipY, reading, writeOnly]);
 
   const ink = writing ? INK.write : INK[mode];
   const pointing = visible && !writing;

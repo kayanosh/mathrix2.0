@@ -90,7 +90,7 @@ export default function WhiteboardDevPage() {
       {paper && (
         <>
           <WhiteboardRenderer key={`${question}-${writes}`} data={data} answerFirst paper write />
-          <TeacherPointer x={0} y={0} visible={false} mode="write" />
+          <TeacherPointer x={0} y={0} visible={false} mode="write" writeOnly />
         </>
       )}
       {open && <WhiteboardTutor key={question} data={data} onClose={() => setOpen(false)} />}
