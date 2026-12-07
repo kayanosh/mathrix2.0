@@ -77,6 +77,68 @@ export function findFactorPair(
   return pairs[0];
 }
 
+/** A number as written after an operator: −6 becomes (−6). */
+const bracketed = (n: number) => (n < 0 ? `(${n})` : `${n}`);
+
+export interface PairRow {
+  first: number;
+  second: number;
+  sum: number;
+  /** The pair that adds to b. */
+  works: boolean;
+}
+
+/**
+ * The factor pairs a pupil tries, in the order they would write them down:
+ * each pair of numbers that multiplies to |c|, smallest first, given the signs
+ * that can work. Multiplying to a negative, one of the two is negative, and it
+ * is the bigger one when they must add to a negative. Multiplying to a
+ * positive, both have the sign of b. So for c = −6, b = −5:
+ *   1 × (−6), adding to −5 ✓    2 × (−3), adding to −1
+ */
+export function factorPairRows(b: number, c: number, max = 8): PairRow[] {
+  const size = Math.abs(c);
+  const rows: PairRow[] = [];
+  for (let i = 1; i * i <= size; i++) {
+    if (size % i !== 0) continue;
+    const j = size / i;
+    let first: number;
+    let second: number;
+    if (c > 0) {
+      first = b < 0 ? -i : i;
+      second = b < 0 ? -j : j;
+    } else if (b < 0) {
+      first = i;
+      second = -j;
+    } else {
+      first = -i;
+      second = j;
+    }
+    rows.push({ first, second, sum: first + second, works: first + second === b });
+  }
+  if (rows.length <= max) return rows;
+  // Keep the pair that works, and as many of the first ones as fit.
+  const working = rows.findIndex((r) => r.works);
+  const kept = rows.slice(0, max - (working >= max ? 1 : 0));
+  return working >= max ? [...kept, rows[working]] : kept;
+}
+
+/** The pairs as a table to write on the board. */
+function pairTableLatex(rows: PairRow[], b: number, c: number): string {
+  const lines = rows.map(
+    (r) =>
+      `${r.first} \\times ${bracketed(r.second)} & ${r.first} + ${bracketed(r.second)} = ${r.sum}${r.works ? " \\checkmark" : ""}`,
+  );
+  // Braces keep "−6" one number: bare, the minus read as taking 6 away from the words before it.
+  return `\\begin{array}{c|c} \\text{multiply to } {${c}} & \\text{add to } {${b}} \\\\ \\hline ${lines.join(" \\\\ ")} \\end{array}`;
+}
+
+/** "1 and 6, and 2 and 3" */
+function saidList(items: string[]): string {
+  if (items.length <= 1) return items[0] ?? "";
+  return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
+}
+
 /** Parse monic quadratics: x^2 - 5x - 6 = 0, x²+3x+2=0 */
 export function parseQuadraticEquation(text: string): QuadraticProblem | null {
   const normalized = normalizeMathText(text)
@@ -170,12 +232,61 @@ export function buildQuadraticFactorSolve(
     `Let's solve ${start.replace(/\\/g, "")}.`,
   );
 
+  // How the pair is found, written out: the step a pupil most needs to see.
+  // Without it the board went straight from x² − 5x − 6 = 0 to (x − 6)(x + 1) = 0.
+  if (c !== 0) {
+    const rows = factorPairRows(b, c);
+    const sizes = rows.map((r) => `${Math.abs(r.first)} and ${Math.abs(r.second)}`);
+    const signsSaid =
+      c < 0
+        ? `They multiply to a negative, so one of them is negative${
+            b !== 0 ? `, and as they add to a ${b < 0 ? "negative" : "positive"}, it is the ${b < 0 ? "bigger" : "smaller"} one` : ""
+          }.`
+        : `They multiply to a positive and add to a ${b < 0 ? "negative" : "positive"}, so both are ${b < 0 ? "negative" : "positive"}.`;
+    const winner = rows.find((r) => r.works);
+    const wrong = rows.filter((r) => !r.works);
+    // In the order they are tried, as on the board.
+    const triedWritten = rows.map((r) => `$${r.first}$ and $${r.second}$ add to $${r.sum}$${r.works ? " ✓" : ""}`);
+    steps.push({
+      stepNumber: stepNumber++,
+      operationLabel: "Find two numbers",
+      explanation: `We need two numbers that multiply to $${c}$ (the number on its own) and add to $${b}$ (the number in front of $${v}$). The factor pairs of $${Math.abs(c)}$ are ${saidList(
+        rows.map((r) => `$${Math.abs(r.first)}$ and $${Math.abs(r.second)}$`),
+      )}. ${signsSaid} Try each pair: ${triedWritten.join("; ")}.`,
+      rule: "Factorising quadratics",
+      why: `The two numbers in the brackets multiply to give the number on its own, $${c}$, and add to give the number of ${v}s, $${b}$.`,
+      latexBefore: start,
+      latexAfter: pairTableLatex(rows, b, c),
+      arrowDirection: "simplify",
+    });
+    // The lesson says the explanation, then the why. The whole search goes in
+    // the explanation: with only "find two numbers…" there, the lesson never
+    // said which pair works or why.
+    const search = `We need two numbers that multiply to ${c} and add to ${b}. The factor pairs of ${Math.abs(c)} are ${saidList(sizes)}. ${signsSaid}${
+      winner ? ` ${winner.first} and ${winner.second} add to ${b}, so that's our pair.` : ""
+    }`;
+    pushTeaching(
+      "Find two numbers",
+      search,
+      search,
+      wrong.length
+        ? `${saidList(wrong.map((r) => `${r.first} and ${r.second} add to ${r.sum}`))}, so ${wrong.length === 1 ? "that pair does" : "those do"} not work.`
+        : undefined,
+    );
+  }
+
   steps.push({
     stepNumber: stepNumber++,
     operationLabel: "Factorise",
-    explanation: `Find two numbers that multiply to $${c}$ and add to $${b}$: $${p}$ and $${q}$. So we can write it as a product of brackets.`,
+    explanation:
+      c !== 0
+        ? `Put $${p}$ and $${q}$ in the brackets: $${factored.replace(/ = 0$/, "")} = 0$. Check by multiplying out: $${p} \\times ${bracketed(q)} = ${c}$ and $${p} + ${bracketed(q)} = ${b}$ ✓`
+        : `Both terms have $${v}$ in them, so take $${v}$ outside a bracket.`,
     rule: "Factorising quadratics",
-    why: `We need a pair whose product is $c=${c}$ and whose sum is $b=${b}$.`,
+    why:
+      c !== 0
+        ? `Each bracket holds one of the pair, so multiplying the brackets out gives back $${start.replace(/ = 0$/, "")}$.`
+        : `A product is zero when one of its parts is zero.`,
     latexBefore: start,
     latexAfter: factored,
     arrowDirection: "simplify",
@@ -183,7 +294,7 @@ export function buildQuadraticFactorSolve(
   pushTeaching(
     "Factorise",
     `Factorise as $${factored}$ using the pair ${p} and ${q}.`,
-    `Two numbers that multiply to ${c} and add to ${b} are ${p} and ${q}.`,
+    c !== 0 ? `Put ${p} and ${q} in the brackets.` : `Take ${v} outside a bracket.`,
     "Factorising turns one equation into a product equal to zero.",
   );
 
@@ -233,7 +344,7 @@ export function buildQuadraticFactorSolve(
 
     steps.push({
       stepNumber: stepNumber++,
-      operationLabel: `${opWord} ${opAbs} from both sides`,
+      operationLabel: `${opWord} ${opAbs} ${constTerm > 0 ? "from" : "to"} both sides`,
       explanation:
         constTerm > 0
           ? `Move the $+${constTerm}$ across: subtract $${constTerm}$ from both sides.`

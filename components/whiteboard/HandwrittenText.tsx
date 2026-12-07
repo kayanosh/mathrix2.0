@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
-import { HAND_CHAR_MS, prefersReducedMotion } from "@/lib/handwriting";
+import { HAND_CHAR_MS, MAX_TEXT_RUN_MS, prefersReducedMotion } from "@/lib/handwriting";
 import { tracePen } from "@/lib/ink-pen";
 
 interface Props {
@@ -14,9 +14,6 @@ interface Props {
   /** false = render instantly (static/card mode). */
   animate?: boolean;
 }
-
-/** Longest a single text run may take to write, however long it is. */
-const MAX_RUN_MS = 3500;
 
 /**
  * Renders text one character at a time, like a teacher writing on the board.
@@ -48,7 +45,7 @@ export default function HandwrittenText({
     return out;
   }, [text]);
 
-  const effMs = Math.min(charMs, MAX_RUN_MS / Math.max(text.length, 1));
+  const effMs = Math.min(charMs, MAX_TEXT_RUN_MS / Math.max(text.length, 1));
 
   useEffect(() => {
     const root = rootRef.current;

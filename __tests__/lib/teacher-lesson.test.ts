@@ -148,3 +148,53 @@ describe("what the teacher says", () => {
     expect(withoutEmoji("17 = 17 ✓ and 3 × 4 ≥ 12")).toBe("17 = 17 ✓ and 3 × 4 ≥ 12");
   });
 });
+
+describe("a number said again stays on the line being explained", () => {
+  // Watched on x² − 5x − 6 = 0. Above: x² − 5x − 6 = 0. Being written: (x − 6)(x + 1) = 0.
+  const labels = ["x", "2", "5", "x", "6", "0", "x", "6", "x", "1", "0"];
+  const details = [
+    { line: 0 },
+    { line: 0 },
+    { line: 0, sign: "-" as const, coefficient: true },
+    { line: 0 },
+    { line: 0, sign: "-" as const },
+    { line: 0 },
+    { line: 1 },
+    { line: 1, sign: "-" as const },
+    { line: 1 },
+    { line: 1, sign: "+" as const },
+    { line: 1 },
+  ];
+  const narration = "Factorise as bracket x minus 6, bracket x plus 1, equals 0 using the pair minus 6 and 1.";
+  const wordOf = (saying: string, nth: number) => {
+    let seen = -1;
+    return narration.split(/\s+/).findIndex((w) => w.replace(/[.,!?]/g, "") === saying && ++seen === nth);
+  };
+
+  it("reads the new line along the new line", () => {
+    expect(spokenTermIndex(labels, narration, wordOf("6", 0), details)).toBe(7);
+    expect(spokenTermIndex(labels, narration, wordOf("1", 0), details)).toBe(9);
+  });
+
+  it("'the pair minus 6' is the 6 just written in (x − 6), not the 6 of the line above", () => {
+    // It went back up to index 4, the −6 of x² − 5x − 6.
+    expect(spokenTermIndex(labels, narration, wordOf("6", 1), details)).toBe(7);
+  });
+
+  it("still goes up to the line above for a number written only there", () => {
+    const said = "Factorise as bracket x minus 6, bracket x plus 1, equals 0. They add to minus 5.";
+    const at = said.split(/\s+/).findIndex((w) => w.replace(/[.,!?]/g, "") === "5");
+    expect(spokenTermIndex(labels, said, at, details)).toBe(2);
+  });
+
+  it("still starts on the line above when that is what is said first", () => {
+    // "Move the −6 across": the −6 above, then the 6 just written.
+    const above = ["x", "6", "0"];
+    const line = ["x", "6"];
+    const moveDetails = [{ line: 0 }, { line: 0, sign: "-" as const }, { line: 0 }, { line: 1 }, { line: 1 }];
+    const said = "Move the minus 6 across: add 6 to both sides.";
+    const sixes = said.split(/\s+/).flatMap((w, i) => (w.replace(/[.,:!?]/g, "") === "6" ? [i] : []));
+    expect(spokenTermIndex([...above, ...line], said, sixes[0], moveDetails)).toBe(1);
+    expect(spokenTermIndex([...above, ...line], said, sixes[1], moveDetails)).toBe(4);
+  });
+});

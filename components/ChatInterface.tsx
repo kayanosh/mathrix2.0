@@ -11,6 +11,7 @@ import type { WhiteboardResponse } from "@/types/whiteboard";
 import EquationChain from "./EquationChain";
 import WhiteboardRenderer from "./whiteboard/WhiteboardRenderer";
 import WhiteboardTutor from "./WhiteboardTutor";
+import TeacherPointer from "./whiteboard/tutor/TeacherPointer";
 import InlineMath from "./InlineMath";
 import NotificationBell from "@/components/NotificationBell";
 import AuthModal from "./AuthModal";
@@ -138,6 +139,10 @@ export default function ChatInterface() {
   const [selectedSubject] = useState("");
   const [whiteboardData, setWhiteboardData] = useState<WhiteboardResponse | null>(null);
   const [whiteboardResponses, setWhiteboardResponses] = useState<Map<string, WhiteboardResponse>>(new Map());
+  // Answers that arrived while the page was open: these are written out on the
+  // paper with the pen. Answers brought back from an earlier visit are shown
+  // already written.
+  const writeOut = useRef<Set<string>>(new Set());
 
   // The conversation survives a reload (lib/chat-memory.ts). It is read after
   // hydration, like the other browser storage here, and nothing is written
@@ -627,6 +632,7 @@ export default function ChatInterface() {
             setCheckingId(replyId);
 
             if (parsed.whiteboard) {
+              writeOut.current.add(msgId);
               setWhiteboardResponses((prev) => {
                 const next = new Map(prev);
                 next.set(msgId!, parsed.whiteboard as WhiteboardResponse);
@@ -1032,6 +1038,7 @@ export default function ChatInterface() {
                     key={msg.id}
                     message={msg}
                     whiteboardResponse={wbr}
+                    write={writeOut.current.has(msg.id)}
                     kind={msg.kind}
                     checking={checkingId === msg.id}
                     onShowWorking={
@@ -1116,6 +1123,10 @@ export default function ChatInterface() {
         onChange={handleImageSelect}
         className="hidden"
       />
+
+      {/* The pen that writes the answers out on their paper. It shows only while
+          it is writing; the whiteboard lesson has its own. */}
+      {!whiteboardData && <TeacherPointer x={0} y={0} visible={false} mode="write" />}
 
       {/* ── Whiteboard overlay ─────────────────────────────── */}
       <AnimatePresence>
@@ -1637,6 +1648,7 @@ function MessageBubble({
   checking = false,
   onWatchWhiteboard,
   onShowWorking,
+  write = false,
 }: {
   message: ChatMessage;
   whiteboardResponse?: WhiteboardResponse;
@@ -1647,6 +1659,8 @@ function MessageBubble({
   onWatchWhiteboard?: () => void;
   /** After a hint: ask the same question again for the full solution. */
   onShowWorking?: () => void;
+  /** A new answer: written out on the paper with the pen, not shown already written. */
+  write?: boolean;
 }) {
   if (message.role === "user") {
     return (
@@ -1737,6 +1751,8 @@ function MessageBubble({
               onWatch={onWatchWhiteboard}
               onShowWorking={onShowWorking}
               persist
+              paper
+              write={write}
             />
           ) : message.parsed ? (
             <>

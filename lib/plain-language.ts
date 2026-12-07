@@ -52,7 +52,9 @@ const SWAPS: Array<[pattern: string, replacement: Replacement]> = [
   ["shall we", "should we"],
   ["(we|i|you|it|this|that) shall", (who) => `${who ?? "we"} will`],
   ["shall", "will"],
-  ["one must", "you need to"],
+  // "One must remember…", at the start of a sentence. Not "one must be zero",
+  // where "one" is one of the things: that became "you need to be zero".
+  ["(?<=^|[.!?:]\\s+)one must", "you need to"],
   ["splendid|marvellous|superb|magnificent", "great"],
   ["precisely", "exactly"],
   ["elegant(ly)?", (ly) => (ly ? "neatly" : "neat")],

@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import HandwrittenText from "./HandwrittenText";
 import MathWriteIn from "./MathWriteIn";
 import { splitInlineMath } from "@/lib/inline-math";
-import { estimateMathWriteMs, HAND_CHAR_MS } from "@/lib/handwriting";
+import { estimateMathWriteMs, HAND_CHAR_MS, textRunMs } from "@/lib/handwriting";
 
 interface Props {
   text: string;
@@ -13,6 +13,8 @@ interface Props {
   startDelay?: number;
   /** false = render instantly (static/card mode). */
   animate?: boolean;
+  /** ms a letter. The board's pace unless told. */
+  charMs?: number;
 }
 
 interface Segment {
@@ -31,18 +33,18 @@ export default function HandwrittenInline({
   className,
   startDelay = 0,
   animate = true,
+  charMs = HAND_CHAR_MS,
 }: Props) {
   const segments = useMemo<Segment[]>(() => {
     const out: Segment[] = [];
     let delay = startDelay;
     splitInlineMath(text).forEach(({ content, isMath }) => {
       out.push({ content, isMath, delay });
-      delay += isMath
-        ? estimateMathWriteMs(content)
-        : content.length * HAND_CHAR_MS;
+      // The same schedule HandwrittenText keeps, so each piece starts as the last ends.
+      delay += isMath ? estimateMathWriteMs(content) : textRunMs(content, charMs);
     });
     return out;
-  }, [text, startDelay]);
+  }, [text, startDelay, charMs]);
 
   if (segments.length === 0) return null;
 
@@ -62,6 +64,7 @@ export default function HandwrittenInline({
             text={seg.content}
             startDelay={seg.delay}
             animate={animate}
+            charMs={charMs}
           />
         ),
       )}

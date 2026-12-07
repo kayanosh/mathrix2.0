@@ -75,6 +75,27 @@ export function estimateNoteWriteMs(note: string): number {
   return NOTE_GAP_MS + clamp(note.length * HAND_CHAR_MS, 200, 2000);
 }
 
+/** Longest a single run of handwritten words may take to write, however long it is. */
+export const MAX_TEXT_RUN_MS = 3500;
+
+/** How long one run of plain handwritten text takes at `charMs` a letter. */
+export function textRunMs(text: string, charMs: number = HAND_CHAR_MS): number {
+  return Math.min(text.length * charMs, MAX_TEXT_RUN_MS);
+}
+
+/**
+ * How long a sentence with maths in it takes to write, exactly as
+ * HandwrittenInline writes it: each run of words, then each piece of maths,
+ * one after another.
+ */
+export function inlineWriteMs(text: string, charMs: number = HAND_CHAR_MS): number {
+  if (!text) return 0;
+  return text.split(/\$([^$]+?)\$/g).reduce(
+    (ms, part, i) => ms + (i % 2 === 0 ? textRunMs(part, charMs) : estimateMathWriteMs(part)),
+    0,
+  );
+}
+
 /** How long writing `keyCount` grid cells/carries/notes of a column step takes. */
 export function estimateColumnStepWriteMs(keyCount: number): number {
   return clamp(250 + keyCount * CELL_WRITE_MS, 400, 2500);

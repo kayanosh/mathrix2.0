@@ -254,14 +254,26 @@ export function termMentions(labels: string[], narration: string, details?: Term
   const lastTouched = new Map<string, number>();
   const phraseSaid = new Map<string, number>();
   const mentions: Mention[] = [];
+  // The furthest line the explanation has reached. Once the teacher is reading
+  // the line just written, a number said again is the one on that line: "the
+  // pair minus 6 and 1", said after reading (x − 6)(x + 1), went back up to the
+  // −6 of x² − 5x − 6 on the line above. Watched, not supposed.
+  let reached = -Infinity;
 
   const touch = (word: number, label: string, term: number) => {
     lastTouched.set(label, term);
+    reached = Math.max(reached, lineOf[term]);
     mentions.push({ word, term });
   };
 
+  /** The candidates on the line reached or after it; all of them if none are. */
+  const onward = (list: number[]) => {
+    const ahead = list.filter((c) => lineOf[c] >= reached);
+    return ahead.length > 0 ? ahead : list;
+  };
+
   const alone = ({ word, label, divisor, sign }: Spoken) => {
-    const candidates = byLabel.get(label)!;
+    const candidates = onward(byLabel.get(label)!);
     if (/^[a-z]$/.test(label)) {
       touch(word, label, lastTouched.get(label) ?? candidates[0]);
       return;
@@ -282,7 +294,7 @@ export function termMentions(labels: string[], narration: string, details?: Term
       return;
     }
     const before = lastTouched.get(label);
-    if (before !== undefined) {
+    if (before !== undefined && candidates.includes(before)) {
       touch(word, label, before);
       return;
     }

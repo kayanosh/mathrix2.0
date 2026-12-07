@@ -21,6 +21,7 @@ import HandwrittenInline from "./HandwrittenInline";
 import MathWriteIn from "./MathWriteIn";
 import TeacherMarkOverlay from "./TeacherMarkOverlay";
 import TeachCard from "./TeachCard";
+import PaperBoard from "./PaperBoard";
 import WhyExpander from "./blocks/WhyExpander";
 import TextRenderer from "./blocks/TextRenderer";
 import { estimateMathWriteMs } from "@/lib/handwriting";
@@ -32,7 +33,7 @@ import { answerView, numberSteps, pictureName, stepsToTeach, type AnswerKind } f
 
 // ── Card types ────────────────────────────────────────────────────────────────
 
-type Card =
+export type Card =
   | { kind: "intro"; intro: string; topic?: string; subject?: string; image?: string }
   | {
       kind: "step";
@@ -48,7 +49,7 @@ type Card =
 
 type CardOf<K extends Card["kind"]> = Extract<Card, { kind: K }>;
 
-interface Board {
+export interface Board {
   intro: CardOf<"intro">;
   /** The working and the pictures, in the order they were written. */
   body: Array<CardOf<"step"> | CardOf<"visual">>;
@@ -57,7 +58,7 @@ interface Board {
   insight: CardOf<"insight"> | null;
 }
 
-function buildBoard(data: WhiteboardResponse): Board {
+export function buildBoard(data: WhiteboardResponse): Board {
   const body: Board["body"] = [];
 
   let blockIndex = 0;
@@ -130,6 +131,13 @@ interface Props {
   persistKind?: string;
   /** When true, maths and text write in letter by letter as each card appears. */
   writeIn?: boolean;
+  /**
+   * The chat's answer: the working on a sheet of paper in the teacher's hand
+   * (PaperBoard), written out part by part when `write` is set.
+   */
+  paper?: boolean;
+  /** With `paper`: write it out now, with the pen. False: show it already written. */
+  write?: boolean;
 }
 
 export default function WhiteboardRenderer({
@@ -142,6 +150,8 @@ export default function WhiteboardRenderer({
   persist = false,
   persistKind = "solve",
   writeIn = false,
+  paper = false,
+  write = false,
 }: Props) {
   // An answer saved before a board fix existed is put right here.
   const data = useMemo(() => boardReady(given), [given]);
@@ -180,8 +190,20 @@ export default function WhiteboardRenderer({
     // lesson is drawn elsewhere and keeps its handwriting.
     <div
       className={`w-full max-w-2xl ${answerFirst ? "" : "mx-auto"}`}
-      style={{ "--font-caveat": PLAIN_TYPE } as CSSProperties}
+      // On paper the whole answer is handwriting, so the variable is left alone.
+      style={paper ? undefined : ({ "--font-caveat": PLAIN_TYPE } as CSSProperties)}
     >
+      {paper ? (
+        <PaperBoard
+          board={board}
+          answerOnTop={answerOnTop}
+          workingHeading={view.workingHeading}
+          closingLabel={view.closingLabel}
+          solves={kind === "solve"}
+          checking={checking}
+          write={write}
+        />
+      ) : (
       <div className="flex flex-col gap-3">
         {/* A solved question: the answer, then the offer to be taught, and only
             then the working, which opens with the line that introduces it. */}
@@ -246,6 +268,7 @@ export default function WhiteboardRenderer({
           </Appear>
         )}
       </div>
+      )}
 
       {/* ── What next ──────────────────────────────────────────────── */}
       {answerFirst && (canWatch || view.offerPractice || onShowWorking) && !data.generationFailed && (
@@ -574,7 +597,7 @@ function ClosingCard({
 
 // ── Verification badge line ───────────────────────────────────────────────────
 
-function VerificationLine({ badge }: { badge: VerificationBadge }) {
+export function VerificationLine({ badge }: { badge: VerificationBadge }) {
   const positive = badge.level === "verified" || badge.level === "checked";
 
   const cls = positive
