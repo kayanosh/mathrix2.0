@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { BookOpen, Check, ClipboardList, Copy, GraduationCap, Loader2, Mail, Presentation, School, Shield, Trash2, Users } from "lucide-react";
+import { BookOpen, Check, ChevronRight, ClipboardList, Copy, GraduationCap, Loader2, Mail, Presentation, School, Shield, Trash2, UserPlus } from "lucide-react";
+import { scoreTone } from "@/components/homework/ResultsGrid";
 import AuthModal from "@/components/AuthModal";
 import TeacherShell, { stateFor, type PageState } from "@/components/homework/TeacherShell";
 
@@ -15,22 +16,32 @@ interface SchoolInfo {
   label: string;
 }
 
-interface Staff {
+interface Stats {
+  pupils: number;
+  homeworkSet: number;
+  completion: number | null;
+  average: number | null;
+  overdue: number;
+}
+
+interface ClassLine extends Stats {
+  id: string;
+  name: string;
+  teacher: string;
+  mine: boolean;
+  lastSetAt: string | null;
+}
+
+interface TeacherLine {
   id: string;
   role: "admin" | "teacher";
   name: string;
   email: string;
-  classes: number;
   you: boolean;
-}
-
-interface ClassLine {
-  id: string;
-  name: string;
-  teacher: string;
-  pupils: number;
-  joinCode: string | null;
-  mine: boolean;
+  /** False for someone who made classes here but has since left the school. */
+  inSchool: boolean;
+  classes: ClassLine[];
+  totals: Stats;
 }
 
 interface Invite {
@@ -45,8 +56,10 @@ interface Data {
   school: SchoolInfo | null;
   role?: "admin" | "teacher" | "student";
   pupils?: number;
-  staff?: Staff[];
+  /** The super admin's view: every teacher, with their classes. */
+  teachers?: TeacherLine[];
   classes?: ClassLine[];
+  totals?: Stats;
   invites?: Invite[];
 }
 
@@ -65,12 +78,62 @@ const badge: Record<SchoolInfo["status"], string> = {
   declined: "bg-red-100 text-red-700",
 };
 
-/** A school at a glance: its access, its teachers and classes, and inviting more teachers. */
+const pct = (value: number | null) => (value === null ? "—" : `${value}%`);
+
+/** Classes with how their pupils are doing; each opens the class's results. */
+function ClassTable({ classes }: { classes: ClassLine[] }) {
+  return (
+    <div className="mt-3 overflow-x-auto">
+      <table className="w-full min-w-[520px] text-left text-sm">
+        <thead className="text-xs uppercase tracking-wider text-slate-500">
+          <tr>
+            <th className="py-1.5 font-semibold">Class</th>
+            <th className="py-1.5 text-right font-semibold">Pupils</th>
+            <th className="py-1.5 text-right font-semibold">Homework</th>
+            <th className="py-1.5 text-right font-semibold">Handed in</th>
+            <th className="py-1.5 text-right font-semibold">Average</th>
+            <th className="py-1.5 text-right font-semibold">Overdue</th>
+            <th className="py-1.5" />
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-slate-100">
+          {classes.map((c) => (
+            <tr key={c.id} className="hover:bg-slate-50">
+              <td className="py-2 font-semibold">
+                <Link href={`/teacher/classes/${c.id}`} className="text-indigo-700 hover:underline">
+                  {c.name}
+                </Link>
+              </td>
+              <td className="py-2 text-right tabular-nums">{c.pupils}</td>
+              <td className="py-2 text-right tabular-nums">{c.homeworkSet}</td>
+              <td className="py-2 text-right tabular-nums">{pct(c.completion)}</td>
+              <td className="py-2 text-right">
+                <span className={`rounded-md px-1.5 py-0.5 text-xs font-bold tabular-nums ${scoreTone(c.average)}`}>{pct(c.average)}</span>
+              </td>
+              <td className={`py-2 text-right tabular-nums ${c.overdue ? "font-semibold text-rose-700" : "text-slate-400"}`}>{c.overdue}</td>
+              <td className="py-2 text-right">
+                <Link href={`/teacher/classes/${c.id}`} aria-label={`Open ${c.name}`} className="inline-flex text-slate-400 hover:text-indigo-600">
+                  <ChevronRight size={16} />
+                </Link>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/**
+ * A school's home. The super admin (who signed the school up) sees every
+ * teacher with their classes and how those pupils are doing, and invites the
+ * teachers. A teacher sees only their own classes, and can teach, make
+ * classes, invite pupils and set homework.
+ */
 export default function SchoolPage() {
   const [state, setState] = useState<PageState>("loading");
   const [data, setData] = useState<Data | null>(null);
   const [emails, setEmails] = useState("");
-  const [inviteRole, setInviteRole] = useState<"teacher" | "admin">("teacher");
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState<{ good: boolean; text: string } | null>(null);
   const [results, setResults] = useState<InviteResult[]>([]);
@@ -108,7 +171,7 @@ export default function SchoolPage() {
 
   async function invite(e: React.FormEvent) {
     e.preventDefault();
-    const body = await post({ action: "invite", emails, role: inviteRole }, "invite");
+    const body = await post({ action: "invite", emails, role: "teacher" }, "invite");
     if (!body) return;
     const list = (body.results as InviteResult[]) ?? [];
     setResults(list);
@@ -127,6 +190,7 @@ export default function SchoolPage() {
   const school = data?.school ?? null;
   const isAdmin = data?.role === "admin";
   const isStaff = data?.role === "admin" || data?.role === "teacher";
+  const totals = data?.totals ?? null;
 
   /** After signing in here: a KS2 school's pupils go straight to KS2, a GCSE school's to their homework. */
   async function afterSignIn() {
@@ -201,7 +265,11 @@ export default function SchoolPage() {
             <div>
               <h1 className="text-2xl font-bold tracking-tight">{school.name}</h1>
               <p className="mt-1 text-sm text-slate-600">
-                {isAdmin ? "You are an admin of this school." : isStaff ? "You are a teacher at this school." : "You are a pupil at this school."}
+                {isAdmin
+                  ? "You are this school's super admin: you see every teacher's classes, and invite the teachers."
+                  : isStaff
+                    ? "You are a teacher at this school."
+                    : "You are a pupil at this school."}
               </p>
             </div>
             <span className={`rounded-full px-3 py-1 text-sm font-bold ${badge[school.status]}`}>{school.label}</span>
@@ -260,12 +328,24 @@ export default function SchoolPage() {
 
           {isStaff && (
             <>
-              <div className="mt-6 grid grid-cols-3 gap-3">
-                {[
-                  { label: "Staff", value: data?.staff?.length ?? 0 },
-                  { label: "Pupils", value: data?.pupils ?? 0 },
-                  { label: "Classes", value: data?.classes?.length ?? 0 },
-                ].map((stat) => (
+              <div className={`mt-6 grid grid-cols-2 gap-3 ${isAdmin ? "sm:grid-cols-6" : "sm:grid-cols-5"}`}>
+                {(isAdmin
+                  ? [
+                      { label: "Teachers", value: String(data?.teachers?.filter((t) => t.inSchool).length ?? 0) },
+                      { label: "Pupils", value: String(data?.pupils ?? 0) },
+                      { label: "Classes", value: String(data?.classes?.length ?? 0) },
+                      { label: "Homework set", value: String(totals?.homeworkSet ?? 0) },
+                      { label: "Handed in", value: pct(totals?.completion ?? null) },
+                      { label: "Average mark", value: pct(totals?.average ?? null) },
+                    ]
+                  : [
+                      { label: "Your classes", value: String(data?.classes?.length ?? 0) },
+                      { label: "Pupils", value: String(totals?.pupils ?? 0) },
+                      { label: "Homework set", value: String(totals?.homeworkSet ?? 0) },
+                      { label: "Handed in", value: pct(totals?.completion ?? null) },
+                      { label: "Average mark", value: pct(totals?.average ?? null) },
+                    ]
+                ).map((stat) => (
                   <div key={stat.label} className="rounded-2xl border border-slate-200 bg-white p-4">
                     <p className="text-2xl font-extrabold">{stat.value}</p>
                     <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{stat.label}</p>
@@ -274,22 +354,98 @@ export default function SchoolPage() {
               </div>
 
               <div className="mt-4 flex flex-wrap gap-2">
-                <Link href="/teacher/classes" className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50">
-                  <Users size={15} /> My classes
-                </Link>
-                <Link href="/teacher/assign" className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
-                  <ClipboardList size={15} /> Set homework
-                </Link>
                 <Link
                   href={school.stage === "ks2" ? "/teacher/teach" : "/teacher"}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50"
                 >
                   <Presentation size={15} /> Teach a lesson
                 </Link>
+                <Link href="/teacher/classes" className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50">
+                  <UserPlus size={15} /> Add a class or pupils
+                </Link>
+                <Link href="/teacher/assign" className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
+                  <ClipboardList size={15} /> Set homework
+                </Link>
               </div>
 
               {message && (
                 <p className={`mt-4 rounded-xl px-3 py-2 text-sm ${message.good ? "bg-emerald-50 text-emerald-800" : "bg-red-50 text-red-700"}`}>{message.text}</p>
+              )}
+
+              {!isAdmin && (
+                <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5">
+                  <div className="flex items-center justify-between">
+                    <h2 className="font-bold">Your classes</h2>
+                    <Link href="/teacher/classes" className="text-sm font-semibold text-indigo-600 hover:underline">
+                      Make a class
+                    </Link>
+                  </div>
+                  {(data?.classes ?? []).length === 0 ? (
+                    <p className="mt-2 text-sm text-slate-500">No classes yet. Make one from &quot;Add a class or pupils&quot;, then invite your pupils by email.</p>
+                  ) : (
+                    <ClassTable classes={data!.classes!} />
+                  )}
+                </section>
+              )}
+
+              {isAdmin && (
+                <section className="mt-6">
+                  <h2 className="text-lg font-bold">Teachers and their classes</h2>
+                  <p className="text-sm text-slate-600">How each teacher&apos;s pupils are doing. Press a class to see every pupil&apos;s results.</p>
+                  <div className="mt-3 space-y-3">
+                    {(data?.teachers ?? []).map((t) => (
+                      <div key={t.id} className="rounded-2xl border border-slate-200 bg-white p-5">
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <div>
+                            <p className="font-bold">
+                              {t.name || t.email}
+                              {t.you && <span className="ml-1 font-normal text-slate-500">(you)</span>}
+                              {t.role === "admin" && (
+                                <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-bold text-indigo-700">
+                                  <Shield size={11} /> Super admin
+                                </span>
+                              )}
+                            </p>
+                            <p className="text-xs text-slate-500">
+                              {t.name ? `${t.email} · ` : ""}
+                              {t.classes.length} class{t.classes.length === 1 ? "" : "es"} · {t.totals.pupils} pupil{t.totals.pupils === 1 ? "" : "s"}
+                              {t.totals.homeworkSet ? ` · ${pct(t.totals.completion)} handed in · average ${pct(t.totals.average)}` : ""}
+                            </p>
+                          </div>
+                          {!t.you && t.inSchool && (
+                            <span className="flex items-center gap-2">
+                              <button
+                                type="button"
+                                disabled={!!busy}
+                                onClick={async () => (await post({ action: "setRole", userId: t.id, role: t.role === "admin" ? "teacher" : "admin" }, t.id)) && load()}
+                                className="rounded-lg border border-slate-300 px-2 py-1 text-xs font-semibold hover:bg-slate-50"
+                              >
+                                {t.role === "admin" ? "Make teacher" : "Make super admin"}
+                              </button>
+                              <button
+                                type="button"
+                                disabled={!!busy}
+                                onClick={async () => {
+                                  if (!window.confirm(`Remove ${t.name || t.email} from ${school.name}? Their classes leave the school with them.`)) return;
+                                  if (await post({ action: "removeMember", userId: t.id }, t.id)) void load();
+                                }}
+                                className="rounded-lg p-1 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                                aria-label={`Remove ${t.name || t.email}`}
+                              >
+                                <Trash2 size={14} />
+                              </button>
+                            </span>
+                          )}
+                        </div>
+                        {t.classes.length === 0 ? (
+                          <p className="mt-3 text-sm text-slate-500">No classes yet.</p>
+                        ) : (
+                          <ClassTable classes={t.classes} />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </section>
               )}
 
               {isAdmin && school.status !== "pending" && (
@@ -298,7 +454,8 @@ export default function SchoolPage() {
                     <Mail size={16} className="text-indigo-600" /> Invite teachers
                   </h2>
                   <p className="mt-1 text-sm text-slate-600">
-                    Type their school email addresses. Each gets an email with a link to join; you can also copy the link and send it yourself.
+                    Type their school email addresses. Each gets an email with a link to join. A teacher sees only their own classes: they can
+                    teach, make classes, invite their pupils and set homework.
                   </p>
                   <form onSubmit={invite} className="mt-3 space-y-2">
                     <textarea
@@ -309,24 +466,13 @@ export default function SchoolPage() {
                       aria-label="Teachers' email addresses"
                       className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
                     />
-                    <div className="flex flex-wrap items-center gap-2">
-                      <select
-                        value={inviteRole}
-                        onChange={(e) => setInviteRole(e.target.value as "teacher" | "admin")}
-                        aria-label="Role"
-                        className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
-                      >
-                        <option value="teacher">As teachers</option>
-                        <option value="admin">As admins (can invite and remove staff)</option>
-                      </select>
-                      <button
-                        type="submit"
-                        disabled={busy === "invite" || !emails.trim()}
-                        className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-bold text-white hover:bg-indigo-700 disabled:opacity-50"
-                      >
-                        {busy === "invite" && <Loader2 className="h-4 w-4 animate-spin" />} Send invitations
-                      </button>
-                    </div>
+                    <button
+                      type="submit"
+                      disabled={busy === "invite" || !emails.trim()}
+                      className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-bold text-white hover:bg-indigo-700 disabled:opacity-50"
+                    >
+                      {busy === "invite" && <Loader2 className="h-4 w-4 animate-spin" />} Send invitations
+                    </button>
                   </form>
 
                   {results.length > 0 && (
@@ -360,7 +506,7 @@ export default function SchoolPage() {
                         {data!.invites!.map((i) => (
                           <li key={i.id} className="flex items-center justify-between gap-2 py-2 text-sm">
                             <span>
-                              {i.email} <span className="text-slate-500">({i.role})</span>
+                              {i.email}
                               {i.expired && <span className="ml-2 text-xs font-semibold text-red-600">link ran out</span>}
                             </span>
                             <button
@@ -378,94 +524,6 @@ export default function SchoolPage() {
                   )}
                 </section>
               )}
-
-              <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5">
-                <h2 className="font-bold">Staff</h2>
-                <ul className="mt-2 divide-y divide-slate-100">
-                  {(data?.staff ?? []).map((m) => (
-                    <li key={m.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
-                      <span>
-                        <span className="font-semibold">{m.name || m.email}</span>
-                        {m.you && <span className="ml-1 text-slate-500">(you)</span>}
-                        <span className="ml-2 text-slate-500">{m.name ? m.email : ""}</span>
-                        <span className="ml-2 text-slate-500">
-                          · {m.classes} class{m.classes === 1 ? "" : "es"}
-                        </span>
-                      </span>
-                      <span className="flex items-center gap-2">
-                        {m.role === "admin" && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-bold text-indigo-700">
-                            <Shield size={11} /> Admin
-                          </span>
-                        )}
-                        {isAdmin && !m.you && (
-                          <>
-                            <button
-                              type="button"
-                              disabled={!!busy}
-                              onClick={async () => (await post({ action: "setRole", userId: m.id, role: m.role === "admin" ? "teacher" : "admin" }, m.id)) && load()}
-                              className="rounded-lg border border-slate-300 px-2 py-1 text-xs font-semibold hover:bg-slate-50"
-                            >
-                              {m.role === "admin" ? "Make teacher" : "Make admin"}
-                            </button>
-                            <button
-                              type="button"
-                              disabled={!!busy}
-                              onClick={async () => {
-                                if (!window.confirm(`Remove ${m.name || m.email} from ${school.name}? Their classes leave the school with them.`)) return;
-                                if (await post({ action: "removeMember", userId: m.id }, m.id)) void load();
-                              }}
-                              className="rounded-lg p-1 text-slate-400 hover:bg-red-50 hover:text-red-600"
-                              aria-label={`Remove ${m.name || m.email}`}
-                            >
-                              <Trash2 size={14} />
-                            </button>
-                          </>
-                        )}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5">
-                <div className="flex items-center justify-between">
-                  <h2 className="font-bold">Classes</h2>
-                  <Link href="/teacher/classes" className="text-sm font-semibold text-indigo-600 hover:underline">
-                    Make a class
-                  </Link>
-                </div>
-                {(data?.classes ?? []).length === 0 ? (
-                  <p className="mt-2 text-sm text-slate-500">No classes yet. Each teacher makes their own from &quot;My classes&quot; and invites their pupils there.</p>
-                ) : (
-                  <table className="mt-3 w-full text-left text-sm">
-                    <thead className="text-xs uppercase tracking-wider text-slate-500">
-                      <tr>
-                        <th className="py-1.5 font-semibold">Class</th>
-                        <th className="py-1.5 font-semibold">Teacher</th>
-                        <th className="py-1.5 font-semibold">Pupils</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {data!.classes!.map((c) => (
-                        <tr key={c.id}>
-                          <td className="py-2 font-semibold">
-                            {c.mine ? (
-                              <Link href={`/teacher/classes/${c.id}`} className="text-indigo-600 hover:underline">
-                                {c.name}
-                              </Link>
-                            ) : (
-                              c.name
-                            )}
-                          </td>
-                          <td className="py-2 text-slate-700">{c.teacher}</td>
-                          <td className="py-2 text-slate-700">{c.pupils}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                )}
-              </section>
             </>
           )}
         </>

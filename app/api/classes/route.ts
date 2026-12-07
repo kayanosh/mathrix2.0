@@ -6,6 +6,7 @@ import { invitePupils } from "@/lib/homework/invites";
 import {
   attemptsFor,
   classOwnedBy,
+  classVisibleTo,
   forbidden,
   getCaller,
   homeworkForClasses,
@@ -49,7 +50,8 @@ export async function GET(req: NextRequest) {
   const pupilId = req.nextUrl.searchParams.get("pupilId");
 
   if (classId) {
-    const cls = await classOwnedBy(caller.id, classId);
+    // Its teacher, or the school's super admin (to look at only).
+    const cls = await classVisibleTo(caller, classId);
     if (!cls) return notFound("Class not found");
     const pupils = await pupilsOfClass(classId);
     const { homework, error } = await homeworkForClasses([classId]);
@@ -70,7 +72,7 @@ export async function GET(req: NextRequest) {
       const who = { id: pupil.id, name: pupil.name };
       return NextResponse.json(
         {
-          class: { id: cls.id, name: cls.name },
+          class: { id: cls.id, name: cls.name, canEdit: cls.canEdit },
           report: pupilReport(who, homework, attempts),
           // Skills set to learn: done when the star is earned.
           learn: homework
@@ -94,7 +96,7 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json(
       {
-        class: { id: cls.id, name: cls.name, joinCode: cls.join_code, school: cls.school },
+        class: { id: cls.id, name: cls.name, joinCode: cls.join_code, school: cls.school, canEdit: cls.canEdit },
         pupils,
         homework: homework.map((hw) => {
           const common = { id: hw.id, kind: hw.kind, title: hw.title, topicName: hw.topicName, dueDate: hw.dueDate, createdAt: hw.createdAt };

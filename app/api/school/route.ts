@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { allowRequest } from "@/lib/rate-limit";
 import { emailLayout, sendEmail } from "@/lib/email";
+import { attemptsFor, homeworkForClasses, pupilsOfClass, starsOf } from "@/lib/homework/store";
+import { classStats, combineStats } from "@/lib/homework/class-stats";
+import { ukToday } from "@/lib/homework/alerts";
 import {
   INVITE_DAYS,
   escapeHtml,
@@ -20,8 +23,11 @@ const noStore = { headers: { "Cache-Control": "private, no-store" } };
 
 /**
  * GET /api/school   the caller's school.
- *   Anyone in it: the school and its access.
- *   Staff: also its teachers and classes. Its admins: also the invitations waiting.
+ *   A pupil: the school and its access.
+ *   A teacher: also their own classes, each with how its pupils are doing.
+ *   The super admin (the school's admin): every teacher, each with their
+ *   classes and how those pupils are doing, the school's totals, and the
+ *   invitations waiting.
  *   { school: null } when the caller belongs to none.
  */
 export async function GET() {
@@ -32,75 +38,92 @@ export async function GET() {
   const { school, role } = membership;
   const summary = { ...school, access: licenceActive(school), label: licenceLabel(school) };
   if (role === "student") return NextResponse.json({ school: summary, role }, noStore);
+  const isAdmin = role === "admin";
 
-  const [{ data: members }, { data: classes }] = await Promise.all([
+  // The classes this person sees: all of the school's for its super admin, their own for a teacher.
+  let classQuery = supabaseAdmin.from("classes").select("id, name, teacher_id, created_at").eq("school_id", school.id);
+  if (!isAdmin) classQuery = classQuery.eq("teacher_id", account.id);
+  const [{ data: members }, { data: classRows }] = await Promise.all([
     supabaseAdmin.from("school_members").select("user_id, role, created_at").eq("school_id", school.id),
-    supabaseAdmin.from("classes").select("id, name, join_code, teacher_id, created_at").eq("school_id", school.id).order("name"),
+    classQuery.order("name"),
   ]);
-  const staffIds = (members ?? []).filter((m) => m.role !== "student").map((m) => m.user_id as string);
-  const teacherIds = [...new Set([...staffIds, ...(classes ?? []).map((c) => c.teacher_id as string)])];
-  const classIds = (classes ?? []).map((c) => c.id as string);
-  const [{ data: profiles }, { data: classMembers }] = await Promise.all([
-    teacherIds.length ? supabaseAdmin.from("profiles").select("id, full_name, email").in("id", teacherIds) : Promise.resolve({ data: [] }),
-    classIds.length ? supabaseAdmin.from("class_members").select("class_id").in("class_id", classIds) : Promise.resolve({ data: [] }),
-  ]);
-  const profile = new Map((profiles ?? []).map((p) => [p.id as string, p]));
-  const pupilsIn = new Map<string, number>();
-  for (const m of classMembers ?? []) pupilsIn.set(m.class_id as string, (pupilsIn.get(m.class_id as string) ?? 0) + 1);
-  const classesOf = new Map<string, number>();
-  for (const c of classes ?? []) classesOf.set(c.teacher_id as string, (classesOf.get(c.teacher_id as string) ?? 0) + 1);
+  const classes = classRows ?? [];
 
-  const staff = (members ?? [])
-    .filter((m) => m.role !== "student")
-    .map((m) => {
-      const p = profile.get(m.user_id as string);
+  // How each class is doing.
+  const classIds = classes.map((c) => c.id as string);
+  const { homework } = await homeworkForClasses(classIds);
+  const pupilsByClass = new Map(await Promise.all(classIds.map(async (id) => [id, await pupilsOfClass(id)] as const)));
+  const attempts = await attemptsFor(homework.filter((h) => h.kind !== "learn").map((h) => h.id));
+  const everyPupil = [...new Set([...pupilsByClass.values()].flat().map((p) => p.id))];
+  const stars = homework.some((h) => h.kind === "learn") ? await starsOf(everyPupil) : {};
+  const today = ukToday();
+
+  const staffIds = (members ?? []).filter((m) => m.role !== "student").map((m) => m.user_id as string);
+  const peopleIds = [...new Set([...staffIds, ...classes.map((c) => c.teacher_id as string)])];
+  const { data: profiles } = peopleIds.length
+    ? await supabaseAdmin.from("profiles").select("id, full_name, email").in("id", peopleIds)
+    : { data: [] };
+  const profile = new Map((profiles ?? []).map((p) => [p.id as string, p]));
+  const nameOf = (id: string) => (profile.get(id)?.full_name as string) || (profile.get(id)?.email as string) || "Teacher";
+
+  const classLines = classes.map((c) => {
+    const id = c.id as string;
+    const pupils = pupilsByClass.get(id) ?? [];
+    const stats = classStats(
+      homework.filter((h) => h.classId === id),
+      pupils,
+      attempts,
+      stars,
+      today,
+    );
+    return { id, name: c.name as string, teacherId: c.teacher_id as string, teacher: nameOf(c.teacher_id as string), mine: c.teacher_id === account.id, ...stats };
+  });
+
+  if (!isAdmin) {
+    return NextResponse.json({ school: summary, role, classes: classLines, totals: combineStats(classLines) }, noStore);
+  }
+
+  // The super admin: every teacher with their classes, staff with no class yet included.
+  const staffRole = new Map((members ?? []).filter((m) => m.role !== "student").map((m) => [m.user_id as string, m.role as "admin" | "teacher"]));
+  const teachers = peopleIds
+    .map((id) => {
+      const theirs = classLines.filter((c) => c.teacherId === id);
       return {
-        id: m.user_id as string,
-        role: m.role as "admin" | "teacher",
-        name: (p?.full_name as string) || "",
-        email: (p?.email as string) || "",
-        classes: classesOf.get(m.user_id as string) ?? 0,
-        you: m.user_id === account.id,
+        id,
+        role: staffRole.get(id) ?? "teacher",
+        name: (profile.get(id)?.full_name as string) || "",
+        email: (profile.get(id)?.email as string) || "",
+        you: id === account.id,
+        inSchool: staffRole.has(id),
+        classes: theirs,
+        totals: combineStats(theirs),
       };
     })
-    .sort((a, b) => Number(b.role === "admin") - Number(a.role === "admin") || a.name.localeCompare(b.name));
+    .sort((a, b) => Number(b.you) - Number(a.you) || (a.name || a.email).localeCompare(b.name || b.email));
 
-  let invites: Array<{ id: string; email: string; role: string; expiresAt: string; expired: boolean }> = [];
-  if (role === "admin") {
-    const { data } = await supabaseAdmin
-      .from("school_invites")
-      .select("id, email, role, expires_at")
-      .eq("school_id", school.id)
-      .is("accepted_at", null)
-      .order("created_at", { ascending: false });
-    invites = (data ?? []).map((i) => ({
-      id: i.id as string,
-      email: i.email as string,
-      role: i.role as string,
-      expiresAt: i.expires_at as string,
-      expired: new Date(i.expires_at as string) < new Date(),
-    }));
-  }
+  const { data: inviteRows } = await supabaseAdmin
+    .from("school_invites")
+    .select("id, email, role, expires_at")
+    .eq("school_id", school.id)
+    .neq("role", "student")
+    .is("accepted_at", null)
+    .order("created_at", { ascending: false });
+  const invites = (inviteRows ?? []).map((i) => ({
+    id: i.id as string,
+    email: i.email as string,
+    role: i.role as string,
+    expiresAt: i.expires_at as string,
+    expired: new Date(i.expires_at as string) < new Date(),
+  }));
 
   return NextResponse.json(
     {
       school: summary,
       role,
       pupils: (members ?? []).filter((m) => m.role === "student").length,
-      staff,
-      classes: (classes ?? []).map((c) => {
-        const teacher = profile.get(c.teacher_id as string);
-        const mine = c.teacher_id === account.id;
-        return {
-          id: c.id as string,
-          name: c.name as string,
-          teacher: (teacher?.full_name as string) || (teacher?.email as string) || "Teacher",
-          pupils: pupilsIn.get(c.id as string) ?? 0,
-          // The code lets pupils join, so only its teacher and the school's admins see it.
-          joinCode: mine || role === "admin" ? (c.join_code as string) : null,
-          mine,
-        };
-      }),
+      teachers,
+      classes: classLines,
+      totals: combineStats(classLines),
       invites,
     },
     noStore,

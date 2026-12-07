@@ -23,7 +23,8 @@ interface Data {
     dueDate: string | null;
     wholeClass: boolean;
   };
-  class: { id: string; name: string };
+  /** canEdit is false for a school's super admin looking at another teacher's class. */
+  class: { id: string; name: string; canEdit?: boolean };
   results?: HomeworkResults;
   learn?: LearnResults;
 }
@@ -146,7 +147,7 @@ export default function HomeworkResultsPage({ params }: { params: Promise<{ id: 
       state={state}
       wide
       actions={
-        data && (
+        data?.class.canEdit !== false && data && (
           <button type="button" onClick={remove} className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-semibold text-slate-500 hover:bg-rose-50 hover:text-rose-600">
             <Trash2 size={14} /> Delete
           </button>
@@ -174,7 +175,7 @@ export default function HomeworkResultsPage({ params }: { params: Promise<{ id: 
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              {editingDate ? (
+              {data.class.canEdit === false ? null : editingDate ? (
                 <form
                   className="flex items-center gap-2"
                   onSubmit={(e) => {

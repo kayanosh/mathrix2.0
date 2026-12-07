@@ -23,7 +23,8 @@ interface HomeworkRow {
 }
 
 interface Data {
-  class: { id: string; name: string; joinCode: string };
+  /** canEdit is false for a school's super admin looking at another teacher's class. */
+  class: { id: string; name: string; joinCode: string; canEdit?: boolean };
   homework: HomeworkRow[];
   overview: OverviewRow[];
   starCounts: Record<string, number>;
@@ -77,16 +78,18 @@ export default function ClassResultsPage({ params }: { params: Promise<{ classId
   return (
     <TeacherShell
       title={data?.class.name ?? "Class"}
-      back={{ href: "/teacher/classes", label: "My classes" }}
+      back={data?.class.canEdit === false ? { href: "/school", label: "School" } : { href: "/teacher/classes", label: "My classes" }}
       state={state}
       wide
       actions={
+        data?.class.canEdit === false ? null : (
         <Link
           href={`/teacher/assign?classId=${classId}`}
           className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-700"
         >
           <ClipboardList size={14} /> Set homework
         </Link>
+        )
       }
     >
       {data && (

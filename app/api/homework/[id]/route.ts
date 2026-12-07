@@ -5,6 +5,7 @@ import { forPupil, markAttempt, type MarkedAnswer } from "@/lib/homework/marking
 import {
   attemptsFor,
   classOwnedBy,
+  classVisibleTo,
   classesOfPupil,
   getCaller,
   homeworkById,
@@ -41,7 +42,8 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
 
   if (caller.isStaff) {
     const homework = await homeworkById(id);
-    const cls = homework ? await classOwnedBy(caller.id, homework.classId) : null;
+    // Its teacher, or the school's super admin (to look at only).
+    const cls = homework ? await classVisibleTo(caller, homework.classId) : null;
     if (!homework || !cls) return notFound("Homework not found");
     const pupils = await pupilsOfClass(cls.id);
     const about = {
@@ -60,10 +62,10 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
     if (homework.kind === "learn") {
       // A skill to learn: who has the star, and for which of its skills.
       const stars = await starsOf(pupils.map((p) => p.id));
-      return NextResponse.json({ homework: about, class: { id: cls.id, name: cls.name }, learn: learnResults(asLearn(homework), pupils, stars) }, noStore);
+      return NextResponse.json({ homework: about, class: { id: cls.id, name: cls.name, canEdit: cls.canEdit }, learn: learnResults(asLearn(homework), pupils, stars) }, noStore);
     }
     const attempts = await attemptsFor([homework.id]);
-    return NextResponse.json({ homework: about, class: { id: cls.id, name: cls.name }, results: homeworkResults(homework, pupils, attempts) }, noStore);
+    return NextResponse.json({ homework: about, class: { id: cls.id, name: cls.name, canEdit: cls.canEdit }, results: homeworkResults(homework, pupils, attempts) }, noStore);
   }
 
   const homework = await homeworkForPupil(id, caller.id);

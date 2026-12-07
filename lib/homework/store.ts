@@ -13,6 +13,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { cleanQuestions, type HomeworkQuestion, type MarkedAnswer } from "./marking";
 import type { Attempt, Homework, Pupil } from "./summary";
 import type { Stars } from "./learn";
+import { membershipOf } from "@/lib/schools";
 
 export interface Caller {
   id: string;
@@ -76,6 +77,27 @@ export async function classOwnedBy(teacherId: string, classId: string): Promise<
     .eq("id", classId)
     .maybeSingle();
   return data && data.teacher_id === teacherId ? (data as ClassRow) : null;
+}
+
+/**
+ * A class a member of staff may look at: their own (and change it), or, for a
+ * school's super admins, any class in their school (to look at, not change).
+ */
+export async function classVisibleTo(caller: Caller, classId: string): Promise<(ClassRow & { canEdit: boolean }) | null> {
+  const own = await classOwnedBy(caller.id, classId);
+  if (own) return { ...own, canEdit: true };
+  if (!classId) return null;
+  const { data, error } = await supabaseAdmin
+    .from("classes")
+    .select("id, name, join_code, school, teacher_id, school_id")
+    .eq("id", classId)
+    .maybeSingle();
+  if (error || !data?.school_id) return null;
+  const membership = await membershipOf(caller.id);
+  if (membership?.role !== "admin" || membership.school.id !== data.school_id) return null;
+  const { school_id: _schoolId, ...cls } = data;
+  void _schoolId;
+  return { ...(cls as ClassRow), canEdit: false };
 }
 
 /** The pupils of a class, by the name they sign in with. */
