@@ -18,25 +18,28 @@ const TRIES = 2;
 
 async function main() {
   // Imported after the keys are loaded: the clients read them when created.
-  const { GRADE_TEST_BOARDS, GRADE_TEST_QUESTIONS } = await import("../lib/grade-test");
+  const { GRADE_TEST_BOARDS, GRADE_TEST_FORMS, GRADE_TEST_QUESTIONS } = await import("../lib/grade-test");
   const { lookupGradeTest, writeGradeTest } = await import("../lib/grade-test-writing");
 
-  const all = GRADE_TEST_BOARDS.flatMap((board) => (["foundation", "higher"] as const).map((tier) => ({ board, tier })));
+  // Every version of every test: a pupil taking it again gets the next version.
+  const all = GRADE_TEST_BOARDS.flatMap((board) =>
+    (["foundation", "higher"] as const).flatMap((tier) => Array.from({ length: GRADE_TEST_FORMS }, (_, form) => ({ board, tier, form }))),
+  );
   const todo = [];
-  for (const t of all) if (!(await lookupGradeTest(t.board, t.tier))) todo.push(t);
+  for (const t of all) if (!(await lookupGradeTest(t.board, t.tier, t.form))) todo.push(t);
   console.log(`${all.length} tests, ${all.length - todo.length} already saved, ${todo.length} to write.`);
 
   const failed: string[] = [];
   await Promise.all(
-    todo.map(async ({ board, tier }) => {
-      const name = `${board} ${tier}`;
+    todo.map(async ({ board, tier, form }) => {
+      const name = `${board} ${tier} version ${form + 1}`;
       for (let attempt = 1; attempt <= TRIES; attempt++) {
         const start = Date.now();
-        const test = await writeGradeTest(board, tier).catch((err) => {
+        const test = await writeGradeTest(board, tier, form).catch((err) => {
           console.error(`  ${name}: ${(err as Error).message}`);
           return null;
         });
-        if (test?.checked && test.questions.length === GRADE_TEST_QUESTIONS && (await lookupGradeTest(board, tier))) {
+        if (test?.checked && test.questions.length === GRADE_TEST_QUESTIONS && (await lookupGradeTest(board, tier, form))) {
           console.log(`✓ ${name}: ${Math.round((Date.now() - start) / 1000)}s`);
           return;
         }

@@ -25,6 +25,18 @@ export const GRADE_TEST_QUESTIONS = 25;
 const PER_GRADE = 5;
 /** Bump to make every saved test be written again. */
 const GRADE_TEST_VERSION = 1;
+/**
+ * How many different versions of each test there are. A pupil taking the test
+ * again gets the next one, so a retake is not the same 25 questions, answered
+ * from memory. Version 0 is the test as it was first written.
+ */
+export const GRADE_TEST_FORMS = 3;
+
+/** The version a pupil's nth attempt (0 for the first) gets. */
+export function formForAttempt(attempt: number): number {
+  const n = Math.floor(Number(attempt) || 0);
+  return ((n % GRADE_TEST_FORMS) + GRADE_TEST_FORMS) % GRADE_TEST_FORMS;
+}
 
 /** The grade bands each tier's test measures. Band 8 is grades 8–9. */
 export const TEST_BANDS: Record<GradeTestTier, Grade[]> = {
@@ -32,8 +44,21 @@ export const TEST_BANDS: Record<GradeTestTier, Grade[]> = {
   higher: [4, 5, 6, 7, 8],
 };
 
-/** Topics a typed number cannot answer: proofs, and writing or simplifying algebra. */
-const NOT_TYPED = new Set(["algebraic-proof", "vector-proof", "simplifying-expressions", "writing-expressions"]);
+/**
+ * Topics a typed number cannot answer: proofs, writing or simplifying algebra,
+ * and describing or drawing (a transformation, a graph's shift, a box plot).
+ * The last three came up when retakes reached further along each grade's
+ * topics, and no question written on them could be marked by a computer.
+ */
+const NOT_TYPED = new Set([
+  "algebraic-proof",
+  "vector-proof",
+  "simplifying-expressions",
+  "writing-expressions",
+  "transformations",
+  "graph-transformations",
+  "box-plots",
+]);
 
 export interface GradeTestSlot extends ExamSlot {
   grade: Grade;
@@ -54,6 +79,8 @@ export interface GradeTestQuestion {
 export interface GradeTest {
   board: GradeTestBoard;
   tier: GradeTestTier;
+  /** Which version of the test (see GRADE_TEST_FORMS). Missing on the first, which is 0. */
+  form?: number;
   questions: GradeTestQuestion[];
   generatedAt: string;
   checked: boolean;
@@ -65,8 +92,9 @@ export function resolveGradeTest(input: { board?: unknown; tier?: unknown }): { 
   return board && tier ? { board, tier } : null;
 }
 
-export function gradeTestKey(board: GradeTestBoard, tier: GradeTestTier): string {
-  return ["grade-test", `v${GRADE_TEST_VERSION}`, board.toLowerCase(), tier].join(":");
+export function gradeTestKey(board: GradeTestBoard, tier: GradeTestTier, form = 0): string {
+  // The first version keeps the key it was saved under.
+  return ["grade-test", `v${GRADE_TEST_VERSION}`, board.toLowerCase(), tier, ...(form > 0 ? [`f${form}`] : [])].join(":");
 }
 
 /**
@@ -74,7 +102,7 @@ export function gradeTestKey(board: GradeTestBoard, tier: GradeTestTier): string
  * (a Number topic, then Algebra, then Geometry, and round again), so a pupil
  * strong in one strand is not graded on it alone.
  */
-export function planGradeTest(tier: GradeTestTier): GradeTestSlot[] {
+export function planGradeTest(tier: GradeTestTier, form = 0): GradeTestSlot[] {
   const slots: GradeTestSlot[] = [];
   for (const grade of TEST_BANDS[tier]) {
     const byStrand = new Map<Strand, GradeTopic[]>();
@@ -83,9 +111,12 @@ export function planGradeTest(tier: GradeTestTier): GradeTestSlot[] {
       byStrand.set(topic.strand, [...(byStrand.get(topic.strand) ?? []), topic]);
     }
     const chosen: GradeTopic[] = [];
+    // Each version starts further along each strand's list, so a retake tests
+    // other topics where a grade has them. Version 0 is the original choice.
     for (let round = 0; chosen.length < PER_GRADE && round < 20; round++) {
       for (const list of byStrand.values()) {
-        if (chosen.length < PER_GRADE && list[round]) chosen.push(list[round]);
+        const topic = form === 0 ? list[round] : list[(round + form) % list.length];
+        if (chosen.length < PER_GRADE && topic && !chosen.includes(topic)) chosen.push(topic);
       }
     }
     for (const topic of chosen) {
@@ -99,6 +130,18 @@ export function planGradeTest(tier: GradeTestTier): GradeTestSlot[] {
     }
   }
   return slots;
+}
+
+/**
+ * Another topic for a slot whose questions kept failing their checks: the
+ * same grade, the same strand if one is free, and not a topic already in the
+ * test. Null when the grade has nothing else to offer.
+ */
+export function replacementSlot(slot: GradeTestSlot, used: Set<string>): GradeTestSlot | null {
+  const strand = gradeTopicById(slot.topicId)?.strand;
+  const free = topicsInGrade(slot.grade).filter((t) => !used.has(t.id) && !NOT_TYPED.has(t.id) && !t.boards);
+  const topic = free.find((t) => t.strand === strand) ?? free[0];
+  return topic ? { ...slot, topicId: topic.id, subtopic: topic.name } : null;
 }
 
 const gradeName = (grade: Grade) => (grade === 8 ? "grade 8–9" : `grade ${grade}`);

@@ -179,3 +179,36 @@ describe("the study plan", () => {
     expect(plan.stages.map((s) => s.title)).toEqual(["Polish for a 9", "Keep your grade"]);
   });
 });
+
+describe("taking the grade test again", () => {
+  const { formForAttempt, gradeTestKey, planGradeTest, GRADE_TEST_FORMS } = jest.requireActual("@/lib/grade-test") as typeof import("@/lib/grade-test");
+
+  it("gives each attempt the next version, round and round", () => {
+    expect([0, 1, 2, 3, 4].map(formForAttempt)).toEqual([0, 1, 2, 0, 1]);
+    expect(formForAttempt(-1)).toBe(GRADE_TEST_FORMS - 1);
+    expect(formForAttempt(Number.NaN)).toBe(0);
+  });
+
+  it("keeps the first version's saved key, and gives the others their own", () => {
+    expect(gradeTestKey("AQA", "higher")).toBe("grade-test:v1:aqa:higher");
+    expect(gradeTestKey("AQA", "higher", 0)).toBe("grade-test:v1:aqa:higher");
+    expect(gradeTestKey("AQA", "higher", 2)).toBe("grade-test:v1:aqa:higher:f2");
+  });
+
+  it("asks about other topics in a retake, still five at each grade", () => {
+    for (const tier of ["foundation", "higher"] as const) {
+      const first = planGradeTest(tier, 0).map((s) => s.topicId);
+      expect(planGradeTest(tier).map((s) => s.topicId)).toEqual(first);
+      for (const form of [1, 2]) {
+        const plan = planGradeTest(tier, form);
+        expect(plan).toHaveLength(25);
+        expect(new Set(plan.map((s) => s.topicId)).size).toBe(25);
+        // At most about half its topics are the first version's (and every question is new).
+        expect(plan.filter((s) => first.includes(s.topicId)).length).toBeLessThanOrEqual(13);
+        // Nothing a typed number cannot answer.
+        expect(plan.some((s) => ["transformations", "graph-transformations", "box-plots"].includes(s.topicId))).toBe(false);
+        for (const grade of new Set(plan.map((s) => s.grade))) expect(plan.filter((s) => s.grade === grade)).toHaveLength(5);
+      }
+    }
+  });
+});

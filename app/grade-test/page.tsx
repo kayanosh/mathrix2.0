@@ -14,6 +14,7 @@ import {
   RotateCcw,
   Sparkles,
   Target,
+  TrendingUp,
   X,
 } from "lucide-react";
 import InlineMath from "@/components/InlineMath";
@@ -55,6 +56,47 @@ function readSaved(): SavedResult | null {
   }
 }
 
+/** Every attempt, oldest first, so a pupil sees how far they have come. Only in this browser. */
+const HISTORY = "mathrix_grade_history";
+interface Attempt {
+  board: GradeTestBoard;
+  tier: GradeTestTier;
+  grade: number;
+  score: number;
+  total: number;
+  takenAt: string;
+}
+
+function readHistory(): Attempt[] {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(HISTORY) || "[]");
+    return Array.isArray(parsed) ? (parsed as Attempt[]).filter((a) => a && typeof a.grade === "number") : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeHistory(history: Attempt[]) {
+  try {
+    localStorage.setItem(HISTORY, JSON.stringify(history.slice(-20)));
+  } catch {
+    /* storage blocked */
+  }
+}
+
+/** The roadmap topics a pupil has ticked off. Only in this browser. */
+const DONE = "mathrix_roadmap_done";
+function readDone(): string[] {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(DONE) || "[]");
+    return Array.isArray(parsed) ? parsed.map(String) : [];
+  } catch {
+    return [];
+  }
+}
+
+const shortDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+
 function writeSaved(result: SavedResult | null) {
   try {
     if (result) localStorage.setItem(SAVED, JSON.stringify(result));
@@ -86,6 +128,8 @@ export default function GradeTestPage() {
   const [marked, setMarked] = useState<MarkedQuestion[] | null>(null);
   const [target, setTarget] = useState<number | null>(null);
   const [showReview, setShowReview] = useState(false);
+  const [history, setHistory] = useState<Attempt[]>([]);
+  const [done, setDone] = useState<string[]>([]);
   const input = useRef<HTMLInputElement>(null);
 
   // A pupil who has taken the test sees their result and plan again; the
@@ -93,6 +137,8 @@ export default function GradeTestPage() {
   useEffect(() => {
     const saved = readSaved();
     // One-off read of saved choices after hydration, so the first render matches the server's.
+    setHistory(readHistory());
+    setDone(readDone());
     if (saved) {
       setBoard(saved.board);
       setTier(saved.tier);
@@ -122,7 +168,8 @@ export default function GradeTestPage() {
       const res = await fetch("/api/grade-test", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ board, tier }),
+        // A pupil taking it again gets a different version: different questions.
+        body: JSON.stringify({ board, tier, attempt: history.filter((a) => a.board === board && a.tier === tier).length }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.test) throw new Error(data.error || "Could not get the test ready. Please try again.");
@@ -145,7 +192,12 @@ export default function GradeTestPage() {
     setMarked(result);
     setTarget(null);
     setStep("result");
-    writeSaved({ board, tier, marked: result, target: null, takenAt: new Date().toISOString() });
+    const takenAt = new Date().toISOString();
+    writeSaved({ board, tier, marked: result, target: null, takenAt });
+    const grade = estimateGrade(tier, result);
+    const updated = [...history, { board, tier, grade: grade.grade, score: grade.score, total: grade.total, takenAt }];
+    setHistory(updated);
+    writeHistory(updated);
     window.scrollTo({ top: 0 });
   };
 
@@ -174,10 +226,32 @@ export default function GradeTestPage() {
   };
 
   const estimate = useMemo(() => (marked ? estimateGrade(tier, marked) : null), [marked, tier]);
+  // The roadmap shows straight away, to the next grade up, until the pupil picks their own target.
+  const aim = target ?? (estimate ? Math.min(9, Math.max(1, estimate.grade + 1)) : null);
   const plan = useMemo(
-    () => (marked && estimate && target ? buildStudyPlan(tier, marked, estimate.grade, target) : null),
-    [marked, estimate, target, tier],
+    () => (marked && estimate && aim ? buildStudyPlan(tier, marked, estimate.grade, aim) : null),
+    [marked, estimate, aim, tier],
   );
+  // This board and tier's attempts, newest last: the one before this result shows the progress made.
+  const attempts = history.filter((a) => a.board === board && a.tier === tier);
+  const previous = attempts.length >= 2 ? attempts[attempts.length - 2] : null;
+
+  // The roadmap, as one path: each topic in the order to learn it, with the stage it belongs to.
+  const route = useMemo(
+    () => (plan ? plan.stages.flatMap((stage, s) => stage.topics.map((topic) => ({ topic, stage: s }))) : []),
+    [plan],
+  );
+  const doneHere = route.filter((r) => done.includes(r.topic.id)).length;
+  const nextId = route.find((r) => !done.includes(r.topic.id))?.topic.id ?? null;
+  const toggleDone = (id: string) => {
+    const next = done.includes(id) ? done.filter((d) => d !== id) : [...done, id];
+    setDone(next);
+    try {
+      localStorage.setItem(DONE, JSON.stringify(next));
+    } catch {
+      /* storage blocked */
+    }
+  };
 
   return (
     <div className="min-h-screen bg-white text-gray-900">
@@ -337,15 +411,46 @@ export default function GradeTestPage() {
 
         {step === "result" && marked && estimate && (
           <section>
-            <p className="text-sm font-medium text-indigo-500 mb-2">
-              Your result · {board} {tier === "higher" ? "Higher" : "Foundation"}
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <p className="text-sm font-medium text-indigo-500">
+                Your result · {board} {tier === "higher" ? "Higher" : "Foundation"}
+              </p>
+              <button
+                onClick={retake}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-100"
+              >
+                <RotateCcw size={14} /> Retake the test
+              </button>
+            </div>
             <div className="rounded-2xl border border-gray-200 p-6 mb-6">
               <p className="text-sm text-gray-500">You are working at</p>
               <p className="text-5xl font-extrabold text-gray-900 mt-1">{gradeText(estimate.grade)}</p>
               <p className="text-sm text-gray-600 mt-2">
                 {estimate.score} out of {estimate.total} right.
               </p>
+              {previous && (
+                <p
+                  className={`mt-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium ${
+                    estimate.grade > previous.grade
+                      ? "bg-emerald-50 text-emerald-700"
+                      : estimate.grade < previous.grade
+                        ? "bg-amber-50 text-amber-800"
+                        : "bg-gray-100 text-gray-700"
+                  }`}
+                >
+                  <TrendingUp size={14} />
+                  {estimate.grade > previous.grade
+                    ? `Up from ${gradeText(previous.grade).toLowerCase()} on ${shortDate(previous.takenAt)}`
+                    : estimate.grade < previous.grade
+                      ? `Down from ${gradeText(previous.grade).toLowerCase()} on ${shortDate(previous.takenAt)}: keep going with the roadmap`
+                      : `The same as on ${shortDate(previous.takenAt)} (${previous.score}/${previous.total} then, ${estimate.score}/${estimate.total} now)`}
+                </p>
+              )}
+              {attempts.length >= 2 && (
+                <p className="mt-2 text-xs text-gray-400">
+                  Your grades: {attempts.slice(-6).map((a) => (a.grade === 0 ? "below 1" : a.grade)).join(" → ")}
+                </p>
+              )}
               <div className="mt-5 space-y-2">
                 {estimate.bands.map((band) => (
                   <div key={band.grade} className="flex items-center gap-3 text-sm">
@@ -425,15 +530,17 @@ export default function GradeTestPage() {
               <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
                 <Target size={18} className="text-indigo-600" /> What grade do you want to get?
               </h2>
-              <p className="text-sm text-gray-600 mt-1 mb-4">Pick your target and we will plan your revision from where you are now.</p>
+              <p className="text-sm text-gray-600 mt-1 mb-4">
+                Your roadmap below aims for the next grade up. Pick a higher target and it plans the way there.
+              </p>
               <div className="flex flex-wrap gap-2" role="group" aria-label="Target grade">
                 {targetGrades(estimate.grade).map((g) => (
                   <button
                     key={g}
                     onClick={() => chooseTarget(g)}
-                    aria-pressed={target === g}
+                    aria-pressed={aim === g}
                     className={`w-12 h-12 rounded-xl text-lg font-bold border transition-colors ${
-                      target === g ? "bg-indigo-600 text-white border-indigo-600" : "bg-white text-gray-800 border-gray-200 hover:border-indigo-400"
+                      aim === g ? "bg-indigo-600 text-white border-indigo-600" : "bg-white text-gray-800 border-gray-200 hover:border-indigo-400"
                     }`}
                   >
                     {g}
@@ -445,44 +552,87 @@ export default function GradeTestPage() {
             {plan && (
               <div id="study-plan">
                 <h2 className="text-2xl font-extrabold text-gray-900">
-                  Your plan: {gradeText(plan.current)} to grade {plan.target}
+                  Your roadmap: {gradeText(plan.current)} to grade {plan.target}
                 </h2>
-                <p className="text-sm text-gray-600 mt-1 flex items-center gap-1.5">
-                  <CalendarDays size={14} /> {plan.toLearn} {plan.toLearn === 1 ? "topic" : "topics"} to work on: about{" "}
-                  {plan.weeks} {plan.weeks === 1 ? "week" : "weeks"} at three topics a week. Work down the list in order.
+                <p className="text-sm text-gray-600 mt-1 flex items-start gap-1.5">
+                  <CalendarDays size={14} className="mt-0.5 shrink-0" />
+                  <span>
+                    {plan.toLearn} {plan.toLearn === 1 ? "topic" : "topics"} to work on: about {plan.weeks} {plan.weeks === 1 ? "week" : "weeks"} at
+                    three topics a week. Work through them in order, and tick each one off when you can do it.
+                  </span>
                 </p>
                 {plan.tierNote && <p className="mt-3 text-sm text-gray-700 bg-amber-50 rounded-lg p-3">{plan.tierNote}</p>}
 
-                <ol className="mt-6 space-y-6">
-                  {plan.stages.map((stage, i) => (
-                    <li key={stage.title}>
-                      <h3 className="font-bold text-gray-900">
-                        <span className="text-indigo-600 mr-1.5">{i + 1}.</span>
-                        {stage.title}
-                      </h3>
+                {route.length > 0 && (
+                  <div className="mt-5">
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="font-semibold text-gray-900">Your roadmap</span>
+                      <span className="text-gray-500 tabular-nums">
+                        {doneHere} of {route.length} done
+                      </span>
+                    </div>
+                    <div className="mt-1.5 h-2 rounded-full bg-gray-100 overflow-hidden">
+                      <div className="h-full bg-emerald-500 transition-all" style={{ width: `${(doneHere / route.length) * 100}%` }} />
+                    </div>
+                  </div>
+                )}
+
+                <ol className="mt-6">
+                  {plan.stages.map((stage, s) => (
+                    <li key={stage.title} className="mb-6">
+                      <h3 className="font-bold text-gray-900">{stage.title}</h3>
                       <p className="text-sm text-gray-600 mt-0.5">{stage.detail}</p>
                       {stage.topics.length > 0 && (
-                        <ul className="mt-3 rounded-xl border border-gray-200 divide-y divide-gray-100">
-                          {stage.topics.map((topic) => (
-                            <li key={topic.id} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-3">
-                              <div className="flex-1 min-w-[10rem]">
-                                <span className="text-sm font-medium text-gray-900">{topic.name}</span>
-                                <span className="block text-xs text-gray-400">
-                                  {gradeLabel(topic.grade)} · {topic.strand}
-                                </span>
-                              </div>
-                              <span className={`text-[11px] px-2 py-0.5 rounded-full font-medium ${STATUS[topic.status].className}`}>
-                                {STATUS[topic.status].text}
-                              </span>
-                              <Link
-                                href={`/grades/${topic.id}`}
-                                className="text-xs bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-lg inline-flex items-center gap-1"
-                              >
-                                Practise <ArrowRight size={12} />
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
+                        <ol className="mt-3">
+                          {stage.topics.map((topic) => {
+                            const step = route.findIndex((r) => r.topic.id === topic.id && r.stage === s) + 1;
+                            const isDone = done.includes(topic.id);
+                            const isNext = topic.id === nextId;
+                            return (
+                              <li key={topic.id} className="relative flex gap-3 pb-3 last:pb-0">
+                                {/* The path down the page, from one topic to the next. */}
+                                <span className="absolute left-[15px] top-8 bottom-0 w-0.5 bg-gray-200" aria-hidden />
+                                <button
+                                  type="button"
+                                  onClick={() => toggleDone(topic.id)}
+                                  aria-pressed={isDone}
+                                  aria-label={isDone ? `Mark ${topic.name} as not done` : `Mark ${topic.name} as done`}
+                                  className={`relative z-10 mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold tabular-nums transition-colors ${
+                                    isDone
+                                      ? "border-emerald-500 bg-emerald-500 text-white"
+                                      : isNext
+                                        ? "border-indigo-600 bg-indigo-600 text-white"
+                                        : "border-gray-300 bg-white text-gray-600 hover:border-indigo-400"
+                                  }`}
+                                >
+                                  {isDone ? <Check size={15} /> : step}
+                                </button>
+                                <div
+                                  className={`flex flex-1 flex-wrap items-center gap-x-3 gap-y-1.5 rounded-xl border px-4 py-3 ${
+                                    isNext ? "border-indigo-300 bg-indigo-50/60 ring-2 ring-indigo-100" : "border-gray-200"
+                                  } ${isDone ? "opacity-60" : ""}`}
+                                >
+                                  <div className="flex-1 min-w-[10rem]">
+                                    {isNext && <span className="mb-0.5 block text-[11px] font-bold uppercase tracking-wide text-indigo-600">Next up</span>}
+                                    <span className={`text-sm font-medium text-gray-900 ${isDone ? "line-through" : ""}`}>{topic.name}</span>
+                                    <span className="block text-xs text-gray-400">
+                                      {gradeLabel(topic.grade)} · {topic.strand}
+                                    </span>
+                                  </div>
+                                  <span className={`text-[11px] px-2 py-0.5 rounded-full font-medium ${STATUS[topic.status].className}`}>
+                                    {STATUS[topic.status].text}
+                                  </span>
+                                  <Link
+                                    href={`/grades/${topic.id}`}
+                                    className="text-xs bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-lg inline-flex items-center gap-1"
+                                  >
+                                    Practise <ArrowRight size={12} />
+                                  </Link>
+                                </div>
+                              </li>
+                            );
+                          })}
+                        </ol>
                       )}
                       {stage.topics.length === 0 && (
                         <div className="mt-3 flex flex-wrap gap-2">
@@ -508,12 +658,17 @@ export default function GradeTestPage() {
               </div>
             )}
 
-            <button
-              onClick={retake}
-              className="mt-10 text-sm font-medium text-gray-600 hover:text-gray-900 inline-flex items-center gap-1.5"
-            >
-              <RotateCcw size={14} /> Take the test again
-            </button>
+            <div className="mt-10 rounded-2xl border border-gray-200 p-5 flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm text-gray-600">
+                Worked through some of your roadmap? Take the test again: you get different questions each time.
+              </p>
+              <button
+                onClick={retake}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500"
+              >
+                <RotateCcw size={14} /> Retake the test
+              </button>
+            </div>
           </section>
         )}
       </main>
