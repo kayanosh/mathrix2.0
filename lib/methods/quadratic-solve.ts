@@ -221,7 +221,7 @@ export function buildQuadraticFactorSolve(
   steps.push({
     stepNumber: stepNumber++,
     operationLabel: "Starting equation",
-    explanation: `This is a quadratic equation — a polynomial of degree 2. We'll factorise it, then solve.`,
+    explanation: `A quadratic equation. We'll factorise it, then solve.`,
     latexBefore: start,
     latexAfter: start,
     arrowDirection: "simplify",
@@ -245,14 +245,20 @@ export function buildQuadraticFactorSolve(
         : `They multiply to a positive and add to a ${b < 0 ? "negative" : "positive"}, so both are ${b < 0 ? "negative" : "positive"}.`;
     const winner = rows.find((r) => r.works);
     const wrong = rows.filter((r) => !r.works);
-    // In the order they are tried, as on the board.
-    const triedWritten = rows.map((r) => `$${r.first}$ and $${r.second}$ add to $${r.sum}$${r.works ? " ✓" : ""}`);
+    // What is written is short: the table shows every pair tried. The lesson
+    // says the whole search aloud (below).
+    const signsShort =
+      c < 0
+        ? b !== 0
+          ? `One is negative, and it is the ${b < 0 ? "bigger" : "smaller"} one.`
+          : "One is negative."
+        : `Both are ${b < 0 ? "negative" : "positive"}.`;
     steps.push({
       stepNumber: stepNumber++,
       operationLabel: "Find two numbers",
-      explanation: `We need two numbers that multiply to $${c}$ (the number on its own) and add to $${b}$ (the number in front of $${v}$). The factor pairs of $${Math.abs(c)}$ are ${saidList(
-        rows.map((r) => `$${Math.abs(r.first)}$ and $${Math.abs(r.second)}$`),
-      )}. ${signsSaid} Try each pair: ${triedWritten.join("; ")}.`,
+      explanation: `Two numbers that multiply to $${c}$ and add to $${b}$. ${signsShort}${
+        winner ? ` $${winner.first}$ and $${winner.second}$ work ✓` : ""
+      }`,
       rule: "Factorising quadratics",
       why: `The two numbers in the brackets multiply to give the number on its own, $${c}$, and add to give the number of ${v}s, $${b}$.`,
       latexBefore: start,
@@ -280,7 +286,7 @@ export function buildQuadraticFactorSolve(
     operationLabel: "Factorise",
     explanation:
       c !== 0
-        ? `Put $${p}$ and $${q}$ in the brackets: $${factored.replace(/ = 0$/, "")} = 0$. Check by multiplying out: $${p} \\times ${bracketed(q)} = ${c}$ and $${p} + ${bracketed(q)} = ${b}$ ✓`
+        ? `Put $${p}$ and $${q}$ in the brackets. Check: $${p} \\times ${bracketed(q)} = ${c}$ and $${p} + ${bracketed(q)} = ${b}$ ✓`
         : `Both terms have $${v}$ in them, so take $${v}$ outside a bracket.`,
     rule: "Factorising quadratics",
     why:

@@ -189,7 +189,8 @@ export default function WhiteboardRenderer({
     // variable is the ordinary type, so they match the text around them. The
     // lesson is drawn elsewhere and keeps its handwriting.
     <div
-      className={`w-full max-w-2xl ${answerFirst ? "" : "mx-auto"}`}
+      // The paper takes the whole width of the chat: a page of working needs the room.
+      className={`w-full ${paper ? "" : "max-w-2xl"} ${answerFirst ? "" : "mx-auto"}`}
       // On paper the whole answer is handwriting, so the variable is left alone.
       style={paper ? undefined : ({ "--font-caveat": PLAIN_TYPE } as CSSProperties)}
     >

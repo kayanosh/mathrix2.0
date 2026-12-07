@@ -96,6 +96,22 @@ export function inlineWriteMs(text: string, charMs: number = HAND_CHAR_MS): numb
   );
 }
 
+/**
+ * A paragraph as sentences, each to go on its own line. Maths between $…$ is
+ * never split ("$3.5$" is one number, not the end of a sentence).
+ */
+export function sentencesOf(text: string): string[] {
+  const held: string[] = [];
+  const masked = text.replace(/\$[^$]+\$/g, (m) => {
+    held.push(m);
+    return `\u0000${held.length - 1}\u0000`;
+  });
+  return masked
+    .split(/(?<=[.!?✓])\s+(?=["'(\u0000A-Z0-9])/)
+    .map((part) => part.replace(/\u0000(\d+)\u0000/g, (_m, i: string) => held[Number(i)]).trim())
+    .filter(Boolean);
+}
+
 /** How long writing `keyCount` grid cells/carries/notes of a column step takes. */
 export function estimateColumnStepWriteMs(keyCount: number): number {
   return clamp(250 + keyCount * CELL_WRITE_MS, 400, 2500);

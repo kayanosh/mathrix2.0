@@ -1,10 +1,20 @@
 import type { Metadata } from "next";
-import { Caveat, Plus_Jakarta_Sans } from "next/font/google";
+import { Caveat, Patrick_Hand, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 const caveat = Caveat({
   subsets: ["latin"],
   variable: "--font-caveat",
+  display: "swap",
+});
+
+// The hand an answer is written in on the chat's paper: handwriting, but with
+// open, even letters that read easily at length. Caveat is too cramped for a
+// page of working.
+const paperHand = Patrick_Hand({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-paper",
   display: "swap",
 });
 
@@ -31,7 +41,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`h-full ${caveat.variable} ${brand.variable}`}>
+    <html lang="en" className={`h-full ${caveat.variable} ${paperHand.variable} ${brand.variable}`}>
       <body className="h-full bg-white text-gray-900 antialiased">
         {children}
       </body>

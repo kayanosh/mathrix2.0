@@ -56,7 +56,8 @@ export default function WhiteboardDevPage() {
   );
 
   return (
-    <main className="mx-auto max-w-xl space-y-4 p-6">
+    // The paper view is as wide as the chat's answers.
+    <main className={`mx-auto space-y-4 p-6 ${paper ? "max-w-4xl" : "max-w-xl"}`}>
       <h1 className="text-lg font-semibold">Whiteboard test stage</h1>
       <p className="text-sm text-slate-600">{question}</p>
       <div className="flex flex-wrap gap-2">

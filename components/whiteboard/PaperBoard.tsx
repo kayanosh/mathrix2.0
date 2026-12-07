@@ -13,7 +13,8 @@ import MathWriteIn from "./MathWriteIn";
 import TeacherMarkOverlay from "./TeacherMarkOverlay";
 import TextRenderer from "./blocks/TextRenderer";
 import WhyExpander from "./blocks/WhyExpander";
-import { estimateMathWriteMs, inlineWriteMs, prefersReducedMotion } from "@/lib/handwriting";
+import { estimateMathWriteMs, inlineWriteMs, prefersReducedMotion, sentencesOf } from "@/lib/handwriting";
+import { inkPen } from "@/lib/ink-pen";
 import { pictureName } from "@/lib/answer-view";
 
 /**
@@ -31,17 +32,22 @@ const PAPER_CHAR_MS = 20;
 /** The pause between finishing one part and starting the next. */
 const PART_GAP_MS = 320;
 
-/** Narrow-ruled paper with a margin line. */
+/** Ruled paper with a margin line. A line of writing is one ruled line (LINE px) tall. */
+const LINE = 38;
 const PAPER: CSSProperties = {
   backgroundColor: "#ffffff",
   backgroundImage: [
     "linear-gradient(90deg, transparent 39px, rgba(248,113,113,0.5) 39px, rgba(248,113,113,0.5) 40.5px, transparent 40.5px)",
-    "repeating-linear-gradient(180deg, transparent 0px, transparent 33px, rgba(96,165,250,0.2) 33px, rgba(96,165,250,0.2) 34px)",
+    `repeating-linear-gradient(180deg, transparent 0px, transparent ${LINE - 1}px, rgba(96,165,250,0.18) ${LINE - 1}px, rgba(96,165,250,0.18) ${LINE}px)`,
   ].join(", "),
-  backgroundPosition: "0 18px",
-  fontFamily: "var(--font-caveat), 'Segoe Print', 'Bradley Hand', cursive",
+  backgroundPosition: "0 20px",
+  // A clear, open hand (Patrick Hand); the whiteboard lesson keeps its own.
+  fontFamily: "var(--font-paper), var(--font-caveat), 'Segoe Print', 'Bradley Hand', cursive",
   color: "#1e2a5a",
 };
+
+/** Lines of prose: each sentence starts a new line, so a paragraph does not read as a block. */
+const PROSE = "text-[20px] leading-[38px] sm:text-[21px]";
 
 type Part =
   | { kind: "answer"; card: Extract<Card, { kind: "answer" }> }
@@ -52,11 +58,14 @@ type Part =
   | { kind: "visual"; card: Extract<Card, { kind: "visual" }> }
   | { kind: "insight"; card: Extract<Card, { kind: "insight" }> };
 
+/** How long writing a paragraph takes, sentence by sentence. */
+const proseMs = (text: string) => sentencesOf(text).reduce((ms, sentence) => ms + inlineWriteMs(sentence, PAPER_CHAR_MS), 0);
+
 /** How long each piece of a step takes, and when each starts. */
 function stepTimes(card: Extract<Card, { kind: "step" }>) {
   const label = card.number === null ? 0 : inlineWriteMs(card.step.operationLabel || `Step ${card.number}`, PAPER_CHAR_MS);
   const maths = card.step.latexAfter ? estimateMathWriteMs(card.step.latexAfter) : 0;
-  const explanation = card.step.explanation ? inlineWriteMs(card.step.explanation, PAPER_CHAR_MS) : 0;
+  const explanation = card.step.explanation ? proseMs(card.step.explanation) : 0;
   return { mathsAt: label + 150, explanationAt: label + 150 + maths + 150, total: label + maths + explanation + 300 };
 }
 
@@ -77,7 +86,7 @@ function partMs(part: Part): number {
     case "heading":
       return inlineWriteMs(part.text, PAPER_CHAR_MS);
     case "intro":
-      return inlineWriteMs(part.card.intro, PAPER_CHAR_MS);
+      return proseMs(part.card.intro);
     case "step":
       return stepTimes(part.card).total;
     case "visual":
@@ -140,8 +149,49 @@ export default function PaperBoard({ board, answerOnTop, workingHeading, closing
     setShown(Number.POSITIVE_INFINITY);
   };
 
+  // Keep the pen on the screen: as it writes down past the bottom of what can
+  // be seen, the page moves up with it. A pupil who scrolls away themselves is
+  // left to read where they are.
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!animating) return;
+    const root = rootRef.current;
+    if (!root) return;
+    const scroller = scrollParent(root);
+    let following = true;
+    let lastMove = 0;
+    const stopFollowing = () => {
+      following = false;
+    };
+    const target: EventTarget = scroller ?? window;
+    target.addEventListener("wheel", stopFollowing, { passive: true });
+    target.addEventListener("touchmove", stopFollowing, { passive: true });
+    const unsubscribe = inkPen.subscribe((point) => {
+      if (!point || !following) return;
+      const now = performance.now();
+      if (now - lastMove < 350) return;
+      const bottom = scroller ? scroller.getBoundingClientRect().bottom : window.innerHeight;
+      // Room under the pen for its barrel and the next line or two.
+      const over = point.y - (bottom - 150);
+      if (over <= 0) return;
+      lastMove = now;
+      const by = over + 120;
+      if (scroller) scroller.scrollBy({ top: by, behavior: "smooth" });
+      else window.scrollBy({ top: by, behavior: "smooth" });
+    });
+    return () => {
+      unsubscribe();
+      target.removeEventListener("wheel", stopFollowing);
+      target.removeEventListener("touchmove", stopFollowing);
+    };
+  }, [animating]);
+
   return (
-    <div className="relative overflow-hidden rounded-xl border border-slate-200 shadow-[0_1px_2px_rgba(15,23,42,0.05),0_14px_34px_-18px_rgba(15,23,42,0.25)]" style={PAPER}>
+    <div
+      ref={rootRef}
+      className="relative overflow-hidden rounded-xl border border-slate-200 shadow-[0_1px_2px_rgba(15,23,42,0.05),0_14px_34px_-18px_rgba(15,23,42,0.25)]"
+      style={PAPER}
+    >
       {animating && (
         <button
           type="button"
@@ -151,7 +201,7 @@ export default function PaperBoard({ board, answerOnTop, workingHeading, closing
           <FastForward size={12} aria-hidden /> Show it all
         </button>
       )}
-      <div className="flex flex-col gap-5 py-6 pl-14 pr-5 sm:pl-16 sm:pr-8">
+      <div className="flex flex-col gap-6 py-7 pl-14 pr-5 sm:pl-16 sm:pr-10">
         {parts.slice(0, Math.min(shown, parts.length)).map((part, i) => (
           <motion.div key={`${part.kind}-${i}`} initial={{ opacity: animating ? 1 : 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
             <PaperPart part={part} animate={animating} checking={checking} />
@@ -160,6 +210,31 @@ export default function PaperBoard({ board, answerOnTop, workingHeading, closing
       </div>
     </div>
   );
+}
+
+/** A paragraph written a sentence to a line, each starting when the last is done. */
+function Prose({ text, animate, startDelay = 0 }: { text: string; animate: boolean; startDelay?: number }) {
+  const timed = sentencesOf(text).reduce<Array<{ sentence: string; start: number }>>((out, sentence) => {
+    const last = out[out.length - 1];
+    const start = last ? last.start + inlineWriteMs(last.sentence, PAPER_CHAR_MS) : startDelay;
+    return [...out, { sentence, start }];
+  }, []);
+  return (
+    <span className="block">
+      {timed.map(({ sentence, start }, i) => (
+        <Hand key={i} text={sentence} animate={animate} startDelay={start} className="block" />
+      ))}
+    </span>
+  );
+}
+
+/** The scrolling box something is in: the chat's message list, or null for the page itself. */
+function scrollParent(el: HTMLElement): HTMLElement | null {
+  for (let node = el.parentElement; node; node = node.parentElement) {
+    const overflow = getComputedStyle(node).overflowY;
+    if ((overflow === "auto" || overflow === "scroll") && node.scrollHeight > node.clientHeight) return node;
+  }
+  return null;
 }
 
 function Hand({ text, animate, startDelay = 0, className }: { text: string; animate: boolean; startDelay?: number; className?: string }) {
@@ -179,15 +254,15 @@ function PaperPart({ part, animate, checking }: { part: Part; animate: boolean; 
     case "closing":
       return (
         <div>
-          {part.label && <p className="text-xl font-bold text-emerald-700">{part.label}</p>}
-          <p className="text-[26px] leading-snug">
+          {part.label && <p className="text-xl text-emerald-700">{part.label}</p>}
+          <p className="text-[24px] leading-snug">
             <Hand text={part.card.conclusion} animate={animate} />
           </p>
         </div>
       );
     case "heading":
       return (
-        <p className="text-[22px] font-bold text-slate-500">
+        <p className="text-[21px] text-slate-500">
           <span className="border-b-2 border-slate-300 pb-0.5 [box-decoration-break:clone]">
             <Hand text={part.text} animate={animate} />
           </span>
@@ -206,9 +281,9 @@ function PaperPart({ part, animate, checking }: { part: Part; animate: boolean; 
               <InlineMath text={part.card.topic.replace(/\s+—\s+/g, " · ")} />
             </span>
           )}
-          <p className="text-[23px] leading-[34px]">
-            <Hand text={part.card.intro} animate={animate} />
-          </p>
+          <div className={PROSE}>
+            <Prose text={part.card.intro} animate={animate} />
+          </div>
           {part.card.image && (
             <div className="mt-3 inline-block max-w-xs overflow-hidden rounded-lg border border-slate-200 bg-white sm:max-w-sm">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -229,8 +304,8 @@ function PaperPart({ part, animate, checking }: { part: Part; animate: boolean; 
 function PaperAnswer({ card, animate, checking }: { card: Extract<Card, { kind: "answer" }>; animate: boolean; checking: boolean }) {
   return (
     <div>
-      <p className="text-xl font-bold text-emerald-700">Answer</p>
-      <p className="text-[30px] font-bold leading-[1.6] sm:text-[34px]">
+      <p className="text-xl text-emerald-700">Answer</p>
+      <p className="text-[28px] leading-[1.6] sm:text-[32px]">
         <span className="border-b-[3px] border-emerald-500/70 pb-1 [box-decoration-break:clone]">
           <Hand text={card.conclusion} animate={animate} />
         </span>
@@ -260,7 +335,7 @@ function PaperStep({ card, animate }: { card: Extract<Card, { kind: "step" }>; a
     <div>
       <div className="flex items-baseline gap-3">
         {isStart ? (
-          <p className="text-[22px] font-bold text-slate-500">Start with</p>
+          <p className="text-[21px] text-slate-500">Start with</p>
         ) : (
           <>
             <span
@@ -270,7 +345,7 @@ function PaperStep({ card, animate }: { card: Extract<Card, { kind: "step" }>; a
             >
               {number}
             </span>
-            <p className="text-[25px] font-bold leading-tight">
+            <p className="text-[23px] leading-tight">
               <Hand text={step.operationLabel || `Step ${number}`} animate={animate} />
               {step.rule && <span className="ml-2 align-middle font-sans text-xs font-medium text-slate-400">{step.rule}</span>}
             </p>
@@ -305,9 +380,9 @@ function PaperStep({ card, animate }: { card: Extract<Card, { kind: "step" }>; a
       </div>
 
       {step.explanation && !(isStart && stockLine) && (
-        <p className="text-[22px] leading-[34px]">
-          <Hand text={step.explanation} animate={animate} startDelay={isStart ? estimateMathWriteMs(step.latexAfter || "") + 150 : times.explanationAt} />
-        </p>
+        <div className={PROSE}>
+          <Prose text={step.explanation} animate={animate} startDelay={isStart ? estimateMathWriteMs(step.latexAfter || "") + 150 : times.explanationAt} />
+        </div>
       )}
       {step.balanceNotation && !isStart && (
         <p className="mt-1 font-sans text-sm text-slate-500">
@@ -320,7 +395,7 @@ function PaperStep({ card, animate }: { card: Extract<Card, { kind: "step" }>; a
         </div>
       )}
       {step.selfCheck && (
-        <p className="mt-2 text-[21px] leading-[30px] text-emerald-700">
+        <p className={`mt-1 text-emerald-700 ${PROSE}`}>
           <InlineMath text={step.selfCheck} />
         </p>
       )}
@@ -352,8 +427,8 @@ function PaperInsight({ card, animate }: { card: Extract<Card, { kind: "insight"
   return (
     <div className="flex flex-col gap-3">
       {notes.map((note): ReactNode => (
-        <p key={note.label} className="text-[22px] leading-[34px]">
-          <span className="font-bold" style={{ color: note.ink }}>
+        <p key={note.label} className={PROSE}>
+          <span style={{ color: note.ink }}>
             <Hand text={`${note.label}:`} animate={animate} startDelay={note.at} />
           </span>{" "}
           <Hand text={note.text} animate={animate} startDelay={note.at + inlineWriteMs(`${note.label}:`, PAPER_CHAR_MS)} />
