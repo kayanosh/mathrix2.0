@@ -61,6 +61,8 @@ interface Data {
   classes?: ClassLine[];
   totals?: Stats;
   invites?: Invite[];
+  /** The site's admin looking at a school that is not their own. */
+  siteAdmin?: boolean;
 }
 
 interface InviteResult {
@@ -84,7 +86,7 @@ const pct = (value: number | null) => (value === null ? "—" : `${value}%`);
 function ClassTable({ classes }: { classes: ClassLine[] }) {
   return (
     <div className="mt-3 overflow-x-auto">
-      <table className="w-full min-w-[520px] text-left text-sm">
+      <table className="w-full min-w-[560px] text-left text-sm [&_td]:px-2 [&_th]:px-2 [&_th]:whitespace-nowrap">
         <thead className="text-xs uppercase tracking-wider text-slate-500">
           <tr>
             <th className="py-1.5 font-semibold">Class</th>
@@ -140,8 +142,13 @@ export default function SchoolPage() {
   const [copied, setCopied] = useState<string | null>(null);
   const [showAuth, setShowAuth] = useState(false);
 
+  // The site's admin opens any school as /school?id=<school>.
+  const [viewId, setViewId] = useState<string | null>(null);
+
   const load = useCallback(async () => {
-    const res = await fetch("/api/school", { cache: "no-store" });
+    const id = new URLSearchParams(window.location.search).get("id");
+    setViewId(id);
+    const res = await fetch(`/api/school${id ? `?schoolId=${encodeURIComponent(id)}` : ""}`, { cache: "no-store" });
     const body = await res.json().catch(() => null);
     const next = stateFor(res.status, body);
     if (next === "ready") setData(body);
@@ -158,7 +165,7 @@ export default function SchoolPage() {
     const res = await fetch("/api/school", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(viewId ? { ...payload, schoolId: viewId } : payload),
     }).catch(() => null);
     const body = res ? await res.json().catch(() => ({})) : {};
     setBusy(null);
@@ -191,6 +198,8 @@ export default function SchoolPage() {
   const isAdmin = data?.role === "admin";
   const isStaff = data?.role === "admin" || data?.role === "teacher";
   const totals = data?.totals ?? null;
+  // Links to the class and homework pages carry the school when the site's admin is looking at it.
+  const asSchool = data?.siteAdmin && school ? `?schoolId=${school.id}` : "";
 
   /** After signing in here: a KS2 school's pupils go straight to KS2, a GCSE school's to their homework. */
   async function afterSignIn() {
@@ -237,7 +246,7 @@ export default function SchoolPage() {
   return (
     <TeacherShell
       title={school?.name ?? "Your school"}
-      back={{ href: "/", label: "Mathrix" }}
+      back={data?.siteAdmin ? { href: "/admin/dashboard", label: "Admin dashboard" } : { href: "/", label: "Mathrix" }}
       state={state}
       wide
       setupText="Schools need one script run first: scripts/sql/schools.sql, in the Supabase SQL editor."
@@ -265,7 +274,9 @@ export default function SchoolPage() {
             <div>
               <h1 className="text-2xl font-bold tracking-tight">{school.name}</h1>
               <p className="mt-1 text-sm text-slate-600">
-                {isAdmin
+                {data?.siteAdmin
+                  ? "You are looking at this school as Mathrix's admin: you can see and change everything here."
+                  : isAdmin
                   ? "You are this school's super admin: you see every teacher's classes, and invite the teachers."
                   : isStaff
                     ? "You are a teacher at this school."
@@ -360,10 +371,10 @@ export default function SchoolPage() {
                 >
                   <Presentation size={15} /> Teach a lesson
                 </Link>
-                <Link href="/teacher/classes" className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50">
-                  <UserPlus size={15} /> Add a class or pupils
+                <Link href={`/teacher/classes${asSchool}`} className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50">
+                  <UserPlus size={15} /> {data?.siteAdmin ? "Classes and pupils" : "Add a class or pupils"}
                 </Link>
-                <Link href="/teacher/assign" className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
+                <Link href={`/teacher/assign${asSchool}`} className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
                   <ClipboardList size={15} /> Set homework
                 </Link>
               </div>

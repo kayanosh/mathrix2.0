@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, ArrowLeft, Coins, Loader2, MessageSquare, RefreshCw, UserPlus, Users } from "lucide-react";
 import { PROVIDER_NAMES, type SignupSummary, type SpendLine, type SpendSummary, type StudentSummary } from "@/lib/admin-dashboard";
+import SchoolsOverview from "@/components/admin/SchoolsOverview";
 
 interface Dashboard {
   days: number;
@@ -224,6 +225,8 @@ export default function AdminDashboardPage() {
                 detail={`${usd(students.costPerActiveStudent)} per active student`}
               />
             </div>
+
+            <SchoolsOverview days={days} />
 
             <div className="grid lg:grid-cols-2 gap-4">
               <section className="rounded-2xl border border-gray-200 bg-white p-5">

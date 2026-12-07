@@ -131,8 +131,8 @@ export async function membershipOf(userId: string | null | undefined): Promise<M
 }
 
 /**
- * The plan an account has: Unlimited while its school's licence lasts,
- * otherwise whatever it pays for. `status` is profiles.subscription_status.
+ * The plan an account has: Unlimited for the site's admins and while its
+ * school's licence lasts, otherwise whatever it pays for. `status` is profiles.subscription_status.
  */
 export async function effectivePlan(
   userId: string | null | undefined,
@@ -140,7 +140,12 @@ export async function effectivePlan(
 ): Promise<{ plan: Plan; school: School | null }> {
   const own = planOf(status);
   if (!userId || own.id === "unlimited") return { plan: own, school: null };
-  const membership = await membershipOf(userId).catch(() => null);
+  const [membership, { data: profile }] = await Promise.all([
+    membershipOf(userId).catch(() => null),
+    supabaseAdmin.from("profiles").select("role").eq("id", userId).maybeSingle(),
+  ]);
+  // The site's own admins run Mathrix: everything, with no limit.
+  if (profile?.role === "admin") return { plan: PLANS.unlimited, school: null };
   if (membership && licenceActive(membership.school)) return { plan: PLANS.unlimited, school: membership.school };
   return { plan: own, school: null };
 }
@@ -313,6 +318,14 @@ export async function linkTeacherClasses(schoolId: string, teacherId: string): P
     await addToSchool(schoolId, pupilId, "student");
   }
   return ids.length;
+}
+
+/** The stage of the school a class is in. Null when it is in none. */
+export async function stageOfClass(classId: string): Promise<SchoolStage | null> {
+  const { data, error } = await supabaseAdmin.from("classes").select("school_id, schools (stage)").eq("id", classId).maybeSingle();
+  if (error || !data?.school_id) return null;
+  const school = Array.isArray(data.schools) ? data.schools[0] : data.schools;
+  return school?.stage === "ks2" ? "ks2" : school?.stage === "gcse" ? "gcse" : null;
 }
 
 export interface StageAccess {

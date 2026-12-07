@@ -3,12 +3,20 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { allowRequest } from "@/lib/rate-limit";
 import { resolveHomeworkTopic } from "@/lib/homework/topics";
 import { tellPupilsAboutHomework } from "@/lib/homework/alerts";
-import { membershipOf, STAGE_NAMES } from "@/lib/schools";
+import { membershipOf, STAGE_NAMES, stageOfClass } from "@/lib/schools";
+
+/** Homework on a class follows its school's stage. Null when it fits (or the class is in no school). */
+async function stageMismatch(classId: string, stage: "ks2" | "gcse"): Promise<NextResponse | null> {
+  const classStage = await stageOfClass(classId);
+  if (!classStage || classStage === stage) return null;
+  return NextResponse.json({ error: `This class is in a ${STAGE_NAMES[classStage]} school: choose a ${STAGE_NAMES[classStage]} topic.` }, { status: 400 });
+}
 import { draftHomework } from "@/lib/homework/generate";
 import { cleanQuestions } from "@/lib/homework/marking";
 import {
   attemptsFor,
-  classOwnedBy,
+  classEditableBy,
+  classVisibleTo,
   classesOfPupil,
   forbidden,
   getCaller,
@@ -37,7 +45,7 @@ export async function GET(req: NextRequest) {
   if (!caller) return unauthorised();
 
   if (caller.isStaff) {
-    const cls = await classOwnedBy(caller.id, req.nextUrl.searchParams.get("classId") || "");
+    const cls = await classVisibleTo(caller, req.nextUrl.searchParams.get("classId") || "");
     if (!cls) return notFound("Class not found");
     const { homework, error } = await homeworkForClasses([cls.id]);
     if (isSetupMissing(error)) return setupNeeded();
@@ -118,7 +126,11 @@ async function handlePOST(req: NextRequest) {
 
   if (body.action === "delete") {
     // The questions and every attempt go with it.
-    const { error } = await supabaseAdmin.from("assignments").delete().eq("id", String(body.id || "")).eq("teacher_id", caller.id);
+    // Its class's teacher, or the site's admins.
+    const { data: row } = await supabaseAdmin.from("assignments").select("id, class_id").eq("id", String(body.id || "")).maybeSingle();
+    const owner = row ? await classEditableBy(caller, row.class_id as string) : null;
+    if (!row || !owner) return notFound("Homework not found");
+    const { error } = await supabaseAdmin.from("assignments").delete().eq("id", row.id).eq("class_id", owner.id);
     if (error) return NextResponse.json({ error: "Could not delete it." }, { status: 500 });
     return NextResponse.json({ ok: true });
   }
@@ -167,8 +179,10 @@ async function handlePOST(req: NextRequest) {
   if (body.action === "setLearn") {
     // A skill to learn: no questions. It is done when the pupil has the star
     // for every skill named, which the mastery quiz gives.
-    const cls = await classOwnedBy(caller.id, String(body.classId || ""));
+    const cls = await classEditableBy(caller, String(body.classId || ""));
     if (!cls) return notFound("Class not found");
+    const wrongStage = await stageMismatch(cls.id, topic.stage);
+    if (wrongStage) return wrongStage;
     // Stars are earned in the KS2 mastery quizzes, so only KS2 skills can be set to learn.
     if (topic.stage !== "ks2") return NextResponse.json({ error: "Skills to learn are for KS2 topics. Set questions instead." }, { status: 400 });
     if (chosen.length === 0) return NextResponse.json({ error: "Choose at least one skill to learn." }, { status: 400 });
@@ -183,7 +197,8 @@ async function handlePOST(req: NextRequest) {
     const { data: row, error } = await supabaseAdmin
       .from("assignments")
       .insert({
-        teacher_id: caller.id,
+        // The class's teacher owns it, even when the site's admin sets it.
+        teacher_id: cls.teacher_id,
         class_id: cls.id,
         kind: "learn",
         title: String(body.title || "").trim().slice(0, 120) || fallbackTitle.slice(0, 120),
@@ -215,8 +230,10 @@ async function handlePOST(req: NextRequest) {
   }
 
   if (body.action === "set") {
-    const cls = await classOwnedBy(caller.id, String(body.classId || ""));
+    const cls = await classEditableBy(caller, String(body.classId || ""));
     if (!cls) return notFound("Class not found");
+    const wrongStage = await stageMismatch(cls.id, topic.stage);
+    if (wrongStage) return wrongStage;
     const questions = cleanQuestions(body.questions, 20);
     if (questions.length === 0) return NextResponse.json({ error: "The homework has no questions." }, { status: 400 });
 
@@ -229,7 +246,7 @@ async function handlePOST(req: NextRequest) {
     const { data: row, error } = await supabaseAdmin
       .from("assignments")
       .insert({
-        teacher_id: caller.id,
+        teacher_id: cls.teacher_id,
         class_id: cls.id,
         kind: "questions",
         title: String(body.title || "").trim().slice(0, 120) || (topic.tierName ? `${topic.name} (${topic.tierName})` : topic.name),

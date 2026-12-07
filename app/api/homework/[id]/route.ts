@@ -4,7 +4,7 @@ import { allowRequest } from "@/lib/rate-limit";
 import { forPupil, markAttempt, type MarkedAnswer } from "@/lib/homework/marking";
 import {
   attemptsFor,
-  classOwnedBy,
+  classEditableBy,
   classVisibleTo,
   classesOfPupil,
   getCaller,
@@ -129,13 +129,13 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 
   if (caller.isStaff) {
     const homework = await homeworkById(id);
-    const cls = homework ? await classOwnedBy(caller.id, homework.classId) : null;
+    const cls = homework ? await classEditableBy(caller, homework.classId) : null;
     if (!homework || !cls) return notFound("Homework not found");
 
     if (body.action === "dueDate") {
       // Give the class longer, or take the date off.
       const dueDate = /^\d{4}-\d{2}-\d{2}$/.test(String(body.dueDate || "")) ? String(body.dueDate) : null;
-      const { error } = await supabaseAdmin.from("assignments").update({ due_date: dueDate }).eq("id", homework.id).eq("teacher_id", caller.id);
+      const { error } = await supabaseAdmin.from("assignments").update({ due_date: dueDate }).eq("id", homework.id).eq("class_id", cls.id);
       if (error) return NextResponse.json({ error: "Could not change the date." }, { status: 500 });
       return NextResponse.json({ ok: true, dueDate });
     }

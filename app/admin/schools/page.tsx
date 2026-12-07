@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Loader2 } from "lucide-react";
 import TeacherShell, { stateFor, type PageState } from "@/components/homework/TeacherShell";
 
@@ -152,7 +153,12 @@ export default function AdminSchoolsPage() {
                   Signed up {day(s.createdAt)} · {s.teachers + s.admins} staff · {s.pupils} pupils · {s.classes} classes
                 </p>
               </div>
-              <span className={`rounded-full px-3 py-1 text-xs font-bold ${tone[s.status]}`}>{s.label}</span>
+              <span className="flex flex-col items-end gap-2">
+                <span className={`rounded-full px-3 py-1 text-xs font-bold ${tone[s.status]}`}>{s.label}</span>
+                <Link href={`/school?id=${s.id}`} className="text-sm font-semibold text-indigo-600 hover:text-indigo-800">
+                  Open dashboard →
+                </Link>
+              </span>
             </div>
 
             <div className="mt-4 flex flex-wrap items-center gap-2">

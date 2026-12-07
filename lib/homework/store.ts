@@ -80,12 +80,24 @@ export async function classOwnedBy(teacherId: string, classId: string): Promise<
 }
 
 /**
- * A class a member of staff may look at: their own (and change it), or, for a
- * school's super admins, any class in their school (to look at, not change).
+ * A class this member of staff may change: their own, or any class at all for
+ * the site's own admins (who run Mathrix and can change anything).
+ */
+export async function classEditableBy(caller: Caller, classId: string): Promise<ClassRow | null> {
+  if (!classId) return null;
+  if (caller.role !== "admin") return classOwnedBy(caller.id, classId);
+  const { data } = await supabaseAdmin.from("classes").select("id, name, join_code, school, teacher_id").eq("id", classId).maybeSingle();
+  return (data as ClassRow | null) ?? null;
+}
+
+/**
+ * A class a member of staff may look at: their own (and change it), any class
+ * for the site's admins (and change it), or, for a school's super admins, any
+ * class in their school (to look at, not change).
  */
 export async function classVisibleTo(caller: Caller, classId: string): Promise<(ClassRow & { canEdit: boolean }) | null> {
-  const own = await classOwnedBy(caller.id, classId);
-  if (own) return { ...own, canEdit: true };
+  const editable = await classEditableBy(caller, classId);
+  if (editable) return { ...editable, canEdit: true };
   if (!classId) return null;
   const { data, error } = await supabaseAdmin
     .from("classes")

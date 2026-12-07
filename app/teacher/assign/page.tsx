@@ -15,6 +15,8 @@ interface ClassRow {
   id: string;
   name: string;
   members: Array<{ id: string; name: string }>;
+  /** Whose class it is, when the site's admin is setting homework in a whole school. */
+  teacherName?: string;
 }
 
 interface Draft {
@@ -92,7 +94,9 @@ function AssignInner() {
 
   useEffect(() => {
     let live = true;
-    fetch("/api/classes")
+    // The site's admin setting homework in any school: /teacher/assign?schoolId=…
+    const schoolId = params.get("schoolId");
+    fetch(`/api/classes${schoolId ? `?schoolId=${encodeURIComponent(schoolId)}` : ""}`)
       .then(async (res) => ({ res, body: await res.json().catch(() => null) }))
       .then(({ res, body }) => {
         if (!live) return;
@@ -114,7 +118,7 @@ function AssignInner() {
     return () => {
       live = false;
     };
-  }, []);
+  }, [params]);
 
   useEffect(() => {
     if (!classId) return;
@@ -350,7 +354,7 @@ function AssignInner() {
                 <select value={classId} onChange={(e) => chooseClass(e.target.value)} className={field}>
                   {classes.map((c) => (
                     <option key={c.id} value={c.id}>
-                      {c.name} ({c.members.length})
+                      {c.name} ({c.members.length}){c.teacherName ? ` · ${c.teacherName}` : ""}
                     </option>
                   ))}
                 </select>

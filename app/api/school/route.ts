@@ -7,6 +7,10 @@ import { classStats, combineStats } from "@/lib/homework/class-stats";
 import { ukToday } from "@/lib/homework/alerts";
 import {
   INVITE_DAYS,
+  SCHOOL_COLUMNS,
+  toSchool,
+  type Account,
+  type Membership,
   escapeHtml,
   isSchoolsSetupMissing,
   licenceActive,
@@ -22,6 +26,19 @@ import {
 const noStore = { headers: { "Cache-Control": "private, no-store" } };
 
 /**
+ * The school the request is about. The site's own admins may name any school
+ * (?schoolId= or { schoolId }) and act as its super admin; everyone else gets
+ * their own school.
+ */
+async function schoolFor(account: Account, schoolId: string | null): Promise<(Membership & { asSiteAdmin?: boolean }) | null> {
+  if (schoolId && account.role === "admin") {
+    const { data } = await supabaseAdmin.from("schools").select(SCHOOL_COLUMNS).eq("id", schoolId).maybeSingle();
+    return data ? { school: toSchool(data), role: "admin", asSiteAdmin: true } : null;
+  }
+  return membershipOf(account.id);
+}
+
+/**
  * GET /api/school   the caller's school.
  *   A pupil: the school and its access.
  *   A teacher: also their own classes, each with how its pupils are doing.
@@ -30,10 +47,10 @@ const noStore = { headers: { "Cache-Control": "private, no-store" } };
  *   invitations waiting.
  *   { school: null } when the caller belongs to none.
  */
-export async function GET() {
+export async function GET(req: NextRequest) {
   const account = await signedInAccount();
   if (!account) return NextResponse.json({ error: "Please sign in." }, { status: 401 });
-  const membership = await membershipOf(account.id);
+  const membership = await schoolFor(account, req.nextUrl.searchParams.get("schoolId"));
   if (!membership) return NextResponse.json({ school: null }, noStore);
   const { school, role } = membership;
   const summary = { ...school, access: licenceActive(school), label: licenceLabel(school) };
@@ -125,6 +142,8 @@ export async function GET() {
       classes: classLines,
       totals: combineStats(classLines),
       invites,
+      // The site's admin looking at a school that is not their own.
+      siteAdmin: membership.asSiteAdmin === true,
     },
     noStore,
   );
@@ -140,11 +159,11 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   const account = await signedInAccount();
   if (!account) return NextResponse.json({ error: "Please sign in." }, { status: 401 });
-  const membership = await membershipOf(account.id);
+  const body = await req.json().catch(() => ({}));
+  const membership = await schoolFor(account, body.schoolId ? String(body.schoolId) : null);
   if (!membership) return NextResponse.json({ error: "Your account does not belong to a school." }, { status: 404 });
   if (membership.role !== "admin") return NextResponse.json({ error: "Only the school's admins can do that." }, { status: 403 });
   const { school } = membership;
-  const body = await req.json().catch(() => ({}));
 
   if (body.action === "invite") {
     if (!school.approvedAt || school.status === "suspended" || school.status === "declined") {

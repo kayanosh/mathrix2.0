@@ -25,6 +25,8 @@ interface ClassRow {
   toComeIn?: number;
   /** Pupils invited who have not joined yet. */
   invites?: Array<{ id: string; email: string; name: string; expired: boolean }>;
+  /** Whose class it is, when the site's admin is looking at a whole school. */
+  teacherName?: string;
 }
 
 interface InviteResult {
@@ -52,6 +54,8 @@ export default function TeacherClassesPage() {
   const [newName, setNewName] = useState("");
   const [school, setSchool] = useState<{ name: string; stage: string; approved: boolean } | null>(null);
   const [siteAdmin, setSiteAdmin] = useState(false);
+  // The site's admin looking at one school's classes: /teacher/classes?schoolId=…
+  const [viewingSchool, setViewingSchool] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
   const [names, setNames] = useState<Record<string, string>>({});
   const [adding, setAdding] = useState<string | null>(null);
@@ -63,7 +67,8 @@ export default function TeacherClassesPage() {
   const [dialog, setDialog] = useState<DialogSpec | null>(null);
 
   async function load() {
-    const res = await fetch("/api/classes");
+    const schoolId = new URLSearchParams(window.location.search).get("schoolId");
+    const res = await fetch(`/api/classes${schoolId ? `?schoolId=${encodeURIComponent(schoolId)}` : ""}`);
     const data = await res.json().catch(() => null);
     const next = stateFor(res.status, data);
     setState(next);
@@ -71,6 +76,7 @@ export default function TeacherClassesPage() {
       setClasses(data?.classes ?? []);
       setSchool(data?.school ?? null);
       setSiteAdmin(!!data?.siteAdmin);
+      setViewingSchool(data?.viewingSchoolId ?? null);
     }
   }
 
@@ -201,7 +207,7 @@ export default function TeacherClassesPage() {
   }
 
   return (
-    <TeacherShell title="My classes" back={{ href: "/school", label: "School" }} state={state}
+    <TeacherShell title="My classes" back={viewingSchool ? { href: `/school?id=${viewingSchool}`, label: school?.name ?? "School" } : { href: "/school", label: "School" }} state={state}
       actions={
         <>
           <Link href="/school" className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-800 hover:bg-slate-50">
@@ -211,11 +217,16 @@ export default function TeacherClassesPage() {
         </>
       }
     >
-      <h1 className="text-2xl font-bold tracking-tight">My classes</h1>
+      <h1 className="text-2xl font-bold tracking-tight">{viewingSchool ? `${school?.name ?? "School"}: every class` : "My classes"}</h1>
       <p className="mt-1 text-sm text-slate-600">
         Invite your pupils by email: the pupil&apos;s own, or a parent&apos;s for younger pupils. Each gets a link to set a password, then sees
         the class&apos;s homework{school?.stage === "ks2" ? " and the KS2 pages" : ""}, with a notification each time you set some.
       </p>
+      {viewingSchool && (
+        <p className="mt-3 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-sm text-indigo-900">
+          You are looking at this school&apos;s classes as Mathrix&apos;s admin. You can invite pupils, rename, remove and delete here.
+        </p>
+      )}
       {!school?.approved && !siteAdmin && (
         <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
           {school ? `${school.name} is waiting for approval. You can make classes once it is approved.` : "Your account is not in a school yet. Ask your school's Mathrix admin to invite you, or "}
@@ -229,6 +240,7 @@ export default function TeacherClassesPage() {
 
       {message && <p className="mt-4 rounded-xl bg-rose-50 px-4 py-2.5 text-sm font-medium text-rose-700">{message}</p>}
 
+      {!viewingSchool && (
       <form onSubmit={createClass} className="mt-5 rounded-2xl border border-slate-200 bg-white p-5">
         <p className="mb-3 flex items-center gap-2 font-bold">
           <Plus size={16} /> Create a class
@@ -249,6 +261,7 @@ export default function TeacherClassesPage() {
           </button>
         </div>
       </form>
+      )}
 
       {classes.length === 0 ? (
         <p className="py-10 text-center text-slate-500">No classes yet. Create one above.</p>
@@ -262,7 +275,7 @@ export default function TeacherClassesPage() {
                     <Users size={17} className="text-indigo-600" /> {c.name}
                   </h2>
                   <p className="text-xs text-slate-500">
-                    {c.school ? `${c.school} · ` : ""}
+                    {c.teacherName ? `${c.teacherName} · ` : c.school ? `${c.school} · ` : ""}
                     {c.members.length} {c.members.length === 1 ? "pupil" : "pupils"}
                     {c.homeworkSet ? ` · ${c.homeworkSet} homework set` : ""}
                   </p>

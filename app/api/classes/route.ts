@@ -5,7 +5,7 @@ import { allowRequest } from "@/lib/rate-limit";
 import { invitePupils } from "@/lib/homework/invites";
 import {
   attemptsFor,
-  classOwnedBy,
+  classEditableBy,
   classVisibleTo,
   forbidden,
   getCaller,
@@ -116,11 +116,11 @@ export async function GET(req: NextRequest) {
     );
   }
 
-  const { data: classes, error } = await supabaseAdmin
-    .from("classes")
-    .select("id, name, join_code, school, created_at")
-    .eq("teacher_id", caller.id)
-    .order("created_at", { ascending: true });
+  // The site's admins can open any school's classes: ?schoolId=. Everyone else gets their own.
+  const asSchool = caller.role === "admin" ? req.nextUrl.searchParams.get("schoolId") : null;
+  let listQuery = supabaseAdmin.from("classes").select("id, name, join_code, school, teacher_id, created_at");
+  listQuery = asSchool ? listQuery.eq("school_id", asSchool) : listQuery.eq("teacher_id", caller.id);
+  const { data: classes, error } = await listQuery.order("created_at", { ascending: true });
   if (error) {
     console.error("classes GET error:", error);
     return NextResponse.json({ error: "Internal error" }, { status: 500 });
@@ -159,12 +159,26 @@ export async function GET(req: NextRequest) {
       return { ...c, members, homeworkSet: mine.length, toComeIn, invites: invitesOf(c.id as string) };
     }),
   );
+  // Looking at a whole school: say whose each class is.
+  if (asSchool && shaped.length) {
+    const { data: teachers } = await supabaseAdmin.from("profiles").select("id, full_name, email").in("id", [...new Set(shaped.map((c) => c.teacher_id as string))]);
+    const nameOf = new Map((teachers ?? []).map((t) => [t.id as string, (t.full_name as string) || (t.email as string) || "Teacher"]));
+    for (const c of shaped) Object.assign(c, { teacherName: nameOf.get(c.teacher_id as string) ?? "Teacher" });
+  }
   // The school decides which topics homework can be set on.
-  const membership = await membershipOf(caller.id);
+  const membership = asSchool ? null : await membershipOf(caller.id);
+  const { data: viewed } = asSchool ? await supabaseAdmin.from("schools").select("name, stage, approved_at").eq("id", asSchool).maybeSingle() : { data: null };
+  const school = viewed
+    ? { name: viewed.name as string, stage: viewed.stage as string, approved: !!viewed.approved_at }
+    : membership
+      ? { name: membership.school.name, stage: membership.school.stage, approved: !!membership.school.approvedAt }
+      : null;
   return NextResponse.json(
     {
       classes: shaped,
-      school: membership ? { name: membership.school.name, stage: membership.school.stage, approved: !!membership.school.approvedAt } : null,
+      school,
+      // Set when the site's admin is looking at another school's classes.
+      viewingSchoolId: asSchool,
       siteAdmin: caller.role === "admin",
     },
     { headers: { "Cache-Control": "private, no-store" } },
@@ -225,14 +239,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Could not make a class code. Try again." }, { status: 500 });
   }
 
-  const cls = await classOwnedBy(caller.id, String(body.classId || ""));
+  // The class's teacher, or the site's admins.
+  const cls = await classEditableBy(caller, String(body.classId || ""));
   if (!cls) return notFound("Class not found");
 
   if (action === "renameClass") {
     const name = String(body.name || "").trim().slice(0, 80);
     if (!name) return NextResponse.json({ error: "Give the class a name." }, { status: 400 });
     const school = String(body.school ?? cls.school ?? "").trim().slice(0, 120) || null;
-    const { error } = await supabaseAdmin.from("classes").update({ name, school }).eq("id", cls.id).eq("teacher_id", caller.id);
+    const { error } = await supabaseAdmin.from("classes").update({ name, school }).eq("id", cls.id).eq("teacher_id", cls.teacher_id);
     if (error) return NextResponse.json({ error: "Could not rename the class." }, { status: 500 });
     return NextResponse.json({ ok: true, name, school });
   }
@@ -254,7 +269,7 @@ export async function POST(req: NextRequest) {
       console.error(`deleteClass: ${failed} pupil accounts could not be deleted; the class was kept`);
       return NextResponse.json({ error: "Some pupils could not be removed, so the class was kept. Try again." }, { status: 500 });
     }
-    const { error } = await supabaseAdmin.from("classes").delete().eq("id", cls.id).eq("teacher_id", caller.id);
+    const { error } = await supabaseAdmin.from("classes").delete().eq("id", cls.id).eq("teacher_id", cls.teacher_id);
     if (error) return NextResponse.json({ error: "Could not delete the class." }, { status: 500 });
     return NextResponse.json({ ok: true, pupilsRemoved: (logins ?? []).length });
   }
@@ -272,7 +287,7 @@ export async function POST(req: NextRequest) {
     if (!allowRequest(`pupil-invite:${caller.id}`, 200, 3_600_000)) {
       return NextResponse.json({ error: "That is a lot of invitations for one hour. Try again later." }, { status: 429 });
     }
-    const results = await invitePupils({ classId: cls.id, className: cls.name, schoolId, teacherId: caller.id, pupils, origin: siteOrigin(req.nextUrl.origin) });
+    const results = await invitePupils({ classId: cls.id, className: cls.name, schoolId, teacherId: cls.teacher_id, pupils, origin: siteOrigin(req.nextUrl.origin) });
     return NextResponse.json({ results }, { headers: { "Cache-Control": "private, no-store" } });
   }
 
@@ -314,7 +329,7 @@ export async function POST(req: NextRequest) {
       classId: cls.id,
       className: cls.name,
       schoolId,
-      teacherId: caller.id,
+      teacherId: cls.teacher_id,
       pupils: [{ name: login.display_name as string, email: pupil.email, pupilId }],
       origin: siteOrigin(req.nextUrl.origin),
     });
