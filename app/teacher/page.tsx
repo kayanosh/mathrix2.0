@@ -96,6 +96,16 @@ export default function TeacherModePage() {
 
   const lessonRef = useRef<HTMLDivElement>(null);
 
+  // A KS2 school teaches from the KS2 curriculum, not this GCSE lesson maker.
+  useEffect(() => {
+    fetch("/api/me", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((me) => {
+        if (me?.school?.stage === "ks2") window.location.replace("/teacher/teach");
+      })
+      .catch(() => {});
+  }, []);
+
   // ── Fetch subscription status on mount ──────────────────────────
   useEffect(() => {
     fetch("/api/usage")

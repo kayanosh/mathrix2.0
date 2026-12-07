@@ -280,7 +280,10 @@ export default function SchoolPage() {
                 <Link href="/teacher/assign" className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
                   <ClipboardList size={15} /> Set homework
                 </Link>
-                <Link href="/teacher" className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50">
+                <Link
+                  href={school.stage === "ks2" ? "/teacher/teach" : "/teacher"}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50"
+                >
                   <Presentation size={15} /> Teach a lesson
                 </Link>
               </div>

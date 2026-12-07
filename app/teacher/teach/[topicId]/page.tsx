@@ -34,7 +34,7 @@ export default function TeachPage({ params }: { params: Promise<{ topicId: strin
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-white">
         <p className="text-gray-600">That topic could not be found.</p>
-        <Link href="/teacher/classes" className="text-indigo-600 font-medium flex items-center gap-1">
+        <Link href="/teacher/teach" className="text-indigo-600 font-medium flex items-center gap-1">
           <ArrowLeft size={16} /> Back
         </Link>
       </div>
@@ -63,7 +63,7 @@ export default function TeachPage({ params }: { params: Promise<{ topicId: strin
     <div className={`min-h-screen flex flex-col ${accent.bg}`}>
       {/* Top bar */}
       <header className="flex items-center justify-between px-6 py-4">
-        <Link href="/teacher/assign" className="flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900 font-medium">
+        <Link href="/teacher/teach" className="flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900 font-medium">
           <ArrowLeft size={16} /> Exit
         </Link>
         <span className="text-sm text-gray-500">
