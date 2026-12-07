@@ -8,6 +8,7 @@ import { KS2_SECTIONS, ks2SectionPath, type KS2Section } from "@/lib/ks2";
 import { clearSkillData } from "@/lib/skills";
 import { homeworkHref, isOverdue, type PupilHomeworkItem as HomeworkItem } from "@/lib/ks2-homework-item";
 import { createClient } from "@/lib/supabase/client";
+import AdminLink from "@/components/AdminLink";
 
 interface Me {
   signedIn: boolean;
@@ -90,6 +91,7 @@ export default function KS2Page() {
           <span className="hidden sm:inline font-extrabold text-gray-900">Mathrix · KS2</span>
         </Link>
         <div className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
+          <AdminLink className="flex items-center gap-1.5 rounded-full bg-white px-4 py-2.5 min-h-[44px] text-[15px] font-bold text-indigo-700 shadow-sm ring-1 ring-indigo-100 hover:ring-indigo-300 transition-all" />
           <Link
             href="/ks2/progress"
             className="flex items-center gap-1.5 rounded-full bg-white px-4 py-2.5 min-h-[44px] text-[15px] font-bold text-indigo-600 shadow-sm ring-1 ring-indigo-100 hover:ring-indigo-300 transition-all"

@@ -16,6 +16,7 @@ import {
   Target,
   Users,
 } from "lucide-react";
+import AdminLink from "@/components/AdminLink";
 
 interface Me {
   signedIn: boolean;
@@ -57,11 +58,14 @@ export default function GcsePage() {
         <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-800">
           <ArrowLeft size={16} /> Mathrix
         </Link>
+        <span className="flex items-center gap-2">
+        <AdminLink className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-indigo-700 shadow-sm ring-1 ring-indigo-100 hover:ring-indigo-300" />
         {school && (
           <Link href="/school" className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-indigo-700 shadow-sm ring-1 ring-indigo-100 hover:ring-indigo-300">
             <School size={15} /> {school.name}
           </Link>
         )}
+        </span>
       </nav>
 
       <main className="mx-auto max-w-5xl px-4 pb-16 sm:px-6">

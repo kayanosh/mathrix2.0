@@ -6,6 +6,7 @@ import { BookOpen, Check, ChevronRight, ClipboardList, Copy, GraduationCap, Load
 import { scoreTone } from "@/components/homework/ResultsGrid";
 import AuthModal from "@/components/AuthModal";
 import TeacherShell, { stateFor, type PageState } from "@/components/homework/TeacherShell";
+import AdminLink from "@/components/AdminLink";
 
 interface SchoolInfo {
   id: string;
@@ -249,6 +250,7 @@ export default function SchoolPage() {
       back={data?.siteAdmin ? { href: "/admin/dashboard", label: "Admin dashboard" } : { href: "/", label: "Mathrix" }}
       state={state}
       wide
+      actions={<AdminLink />}
       setupText="Schools need one script run first: scripts/sql/schools.sql, in the Supabase SQL editor."
     >
       {!school && (

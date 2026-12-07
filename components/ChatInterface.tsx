@@ -35,6 +35,7 @@ import { useSpeechRecognition } from "@/lib/hooks/useSpeechRecognition";
 import { answerView, failureMessage, TEACHER_NAME, type AnswerKind } from "@/lib/answer-view";
 import TeachCard from "./whiteboard/TeachCard";
 import { PLANS, planOf, type PlanId } from "@/lib/plans";
+import AdminLink from "@/components/AdminLink";
 
 const ANON_PROMPT_KEY = "mathrix_anon_prompts";
 
@@ -818,6 +819,7 @@ export default function ChatInterface() {
 
           {/* Pro / tutor tools */}
           <Link href="/school" className="hidden md:inline-flex px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors">School</Link>
+          <AdminLink className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-indigo-700 hover:bg-indigo-50 transition-colors" />
           <Link href="/live" className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-medium text-red-600 hover:text-red-700 hover:bg-red-50 transition-colors"><span className="w-1.5 h-1.5 rounded-full bg-red-500" />Live</Link>
           <Link
             href="/portal"
@@ -929,6 +931,7 @@ export default function ChatInterface() {
                   <Link href="/exam-papers" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Past Papers</Link>
                   <div className="my-1 h-px bg-gray-100" />
                   <Link href="/school" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">School</Link>
+                  <AdminLink onClick={() => setShowMobileMenu(false)} className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-lg text-sm font-semibold text-indigo-700 hover:bg-indigo-50" />
                   <Link href="/live" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50">Live lessons</Link>
                   <Link href="/portal" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-indigo-700 hover:bg-indigo-50">Tutor Portal</Link>
                   <button
