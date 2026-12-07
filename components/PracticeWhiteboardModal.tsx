@@ -247,6 +247,7 @@ export default function PracticeWhiteboardModal({
   );
   const signIn = signingIn && (
     <AuthModal
+      who="student"
       onClose={() => setSigningIn(false)}
       onAuthenticated={() => {
         setSigningIn(false);

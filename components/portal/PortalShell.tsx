@@ -146,6 +146,7 @@ export default function PortalShell({ children }: { children: (ctx: PortalContex
         <AnimatePresence>
           {showAuth && (
             <AuthModal
+            who="student"
               onClose={() => setShowAuth(false)}
               onAuthenticated={() => {
                 setShowAuth(false);

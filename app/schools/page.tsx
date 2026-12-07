@@ -215,6 +215,7 @@ export default function SchoolsPage() {
 
       {showAuth && (
         <AuthModal
+          who="school"
           onClose={() => setShowAuth(false)}
           onAuthenticated={() => {
             setShowAuth(false);

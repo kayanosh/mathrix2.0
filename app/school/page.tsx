@@ -135,7 +135,7 @@ export default function SchoolPage() {
     const res = await fetch("/api/school", { cache: "no-store" });
     const body = await res.json().catch(() => null);
     if (body?.role === "student" && body.school?.access) {
-      window.location.href = body.school.stage === "ks2" ? "/ks2" : "/homework";
+      window.location.href = body.school.stage === "ks2" ? "/ks2" : "/gcse";
       return;
     }
     setData(body);
@@ -165,7 +165,7 @@ export default function SchoolPage() {
             Back to Mathrix
           </Link>
         </div>
-        {showAuth && <AuthModal initialTab="signin" onClose={() => setShowAuth(false)} onAuthenticated={() => void afterSignIn()} />}
+        {showAuth && <AuthModal initialTab="signin" route onClose={() => setShowAuth(false)} onAuthenticated={() => void afterSignIn()} />}
       </div>
     );
   }
@@ -230,7 +230,7 @@ export default function SchoolPage() {
                   </span>
                 </Link>
               ) : (
-                <Link href="/topics" className="flex items-center gap-3 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 p-5 text-white shadow-sm hover:shadow-md">
+                <Link href="/gcse" className="flex items-center gap-3 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 p-5 text-white shadow-sm hover:shadow-md">
                   <GraduationCap className="h-8 w-8 shrink-0" />
                   <span>
                     <span className="block text-lg font-extrabold">GCSE maths</span>

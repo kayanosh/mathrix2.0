@@ -199,6 +199,7 @@ export default function SchoolInvitePage({ params }: { params: Promise<{ token: 
       {showAuth && (
         <AuthModal
           initialTab="signin"
+          who={invite?.role === "student" ? "student" : "school"}
           onClose={() => setShowAuth(false)}
           onAuthenticated={() => {
             setShowAuth(false);

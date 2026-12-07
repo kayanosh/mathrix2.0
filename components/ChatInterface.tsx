@@ -722,6 +722,9 @@ export default function ChatInterface() {
       <AnimatePresence>
         {showAuthModal && (
           <AuthModal
+            // From the header, a school's teachers and pupils go on to their pages; signing in to send a question stays here.
+            route={!pendingSendText}
+            initialTab={pendingSendText ? "signup" : "signin"}
             onClose={() => { setShowAuthModal(false); setPendingSendText(undefined); }}
             onAuthenticated={() => {
               setShowAuthModal(false);

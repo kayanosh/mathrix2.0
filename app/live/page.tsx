@@ -175,6 +175,7 @@ export default function LivePage() {
       <AnimatePresence>
         {showAuth && (
           <AuthModal
+            who="student"
             onClose={() => setShowAuth(false)}
             onAuthenticated={() => {
               setShowAuth(false);
