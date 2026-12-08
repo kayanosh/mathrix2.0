@@ -6,6 +6,7 @@ import type { ChartBlock } from "@/types/whiteboard";
 import InlineMath from "@/components/InlineMath";
 import { inlineMathToPlainText } from "@/lib/inline-math";
 import { lineChartData } from "@/lib/line-chart";
+import { barScale, useQuestionMode } from "./question-mode";
 
 interface Props {
   block: ChartBlock;
@@ -16,6 +17,14 @@ const BAR_COLORS = ["#818cf8", "#22d3ee", "#fbbf24", "#f472b6", "#a78bfa", "#34d
 const PIE_COLORS = ["#818cf8", "#22d3ee", "#fbbf24", "#f472b6", "#a78bfa", "#34d399"];
 
 export default function ChartRenderer({ block, baseDelay }: Props) {
+  const question = useQuestionMode();
+  if (question && block.chartType === "bar") {
+    const scale = barScale((block.bars || []).map((b) => b.value));
+    if (scale) return <QuestionBarChart block={block} scale={scale} />;
+  }
+  if (question && block.chartType === "pie") return <QuestionPieChart block={block} />;
+  // A histogram given by its classes (the bar drawer only knew plain bars, so drew nothing).
+  if (block.chartType === "histogram" && block.classIntervals?.length) return <HistogramChart block={block} />;
   switch (block.chartType) {
     case "bar":
     case "histogram":
@@ -645,6 +654,219 @@ function CumulativeFreqRenderer({
             {inlineMathToPlainText(block.yLabel)}
           </text>
         )}
+      </svg>
+    </div>
+  );
+}
+
+/* ── A question's bar chart and pie chart ─────────────── */
+// Drawn at once, in print colours, with what an exam paper shows: a bar chart
+// has a scale to read each bar from and no number printed on a bar; a pie chart
+// shows its angles only when they are angles (they add up to 360).
+
+function QuestionBarChart({ block, scale }: { block: ChartBlock; scale: NonNullable<ReturnType<typeof barScale>> }) {
+  const bars = block.bars || [];
+  const width = 420;
+  const widest = Math.max(...bars.map((b) => inlineMathToPlainText(b.label).length));
+  const slant = widest * 7 > 340 / bars.length - 6;
+  const height = slant ? 300 : 270;
+  const padding = { top: 16, right: 16, bottom: slant ? 80 : 52, left: block.yLabel ? 62 : 46 };
+  const innerW = width - padding.left - padding.right;
+  const innerH = height - padding.top - padding.bottom;
+  const floor = height - padding.bottom;
+  const yPos = (v: number) => floor - (v / scale.max) * innerH;
+  const slot = innerW / bars.length;
+  const barWidth = Math.min(48, slot * 0.6);
+  const ticks: number[] = [];
+  for (let v = 0; v <= scale.max + scale.step / 1000; v += scale.step) ticks.push(Math.round(v * 1000) / 1000);
+
+  return (
+    <div>
+      {block.title && (
+        <p className="mb-1 text-center text-sm font-semibold text-slate-700">
+          <InlineMath text={block.title} />
+        </p>
+      )}
+      <svg viewBox={`0 0 ${width} ${height}`} className="mx-auto w-full max-w-md" role="img" aria-label={`Bar chart${block.title ? `: ${inlineMathToPlainText(block.title)}` : ""}`}>
+        {ticks.map((tick, i) => (
+          <g key={tick}>
+            <line x1={padding.left} y1={yPos(tick)} x2={width - padding.right} y2={yPos(tick)} stroke={i % scale.labelEvery === 0 ? "#cbd5e1" : "#e2e8f0"} strokeWidth="1" />
+            {i % scale.labelEvery === 0 && (
+              <text x={padding.left - 8} y={yPos(tick) + 4} textAnchor="end" fill="#334155" fontSize="12" fontWeight="600">
+                {tick}
+              </text>
+            )}
+          </g>
+        ))}
+        {bars.map((bar, i) => {
+          const x = padding.left + slot * i + (slot - barWidth) / 2;
+          const label = inlineMathToPlainText(bar.label);
+          return (
+            <g key={i}>
+              <rect x={x} y={yPos(bar.value)} width={barWidth} height={floor - yPos(bar.value)} fill={bar.color || BAR_COLORS[i % BAR_COLORS.length]} stroke="#334155" strokeWidth="1" />
+              <text
+                x={x + barWidth / 2}
+                y={floor + 18}
+                textAnchor={slant ? "end" : "middle"}
+                transform={slant ? `rotate(-38, ${x + barWidth / 2 + 4}, ${floor + 12})` : undefined}
+                fill="#334155"
+                fontSize="12"
+                fontWeight="600"
+              >
+                {label}
+              </text>
+            </g>
+          );
+        })}
+        <line x1={padding.left} y1={padding.top} x2={padding.left} y2={floor} stroke="#334155" strokeWidth="1.5" />
+        <line x1={padding.left} y1={floor} x2={width - padding.right} y2={floor} stroke="#334155" strokeWidth="1.5" />
+        {block.xLabel && (
+          <text x={padding.left + innerW / 2} y={height - 6} textAnchor="middle" fill="#475569" fontSize="12" fontWeight="700">
+            {inlineMathToPlainText(block.xLabel)}
+          </text>
+        )}
+        {block.yLabel && (
+          <text x={14} y={padding.top + innerH / 2} textAnchor="middle" fill="#475569" fontSize="12" fontWeight="700" transform={`rotate(-90, 14, ${padding.top + innerH / 2})`}>
+            {inlineMathToPlainText(block.yLabel)}
+          </text>
+        )}
+      </svg>
+    </div>
+  );
+}
+
+function QuestionPieChart({ block }: { block: ChartBlock }) {
+  const slices = (block.slices || []).filter((s) => s.value > 0);
+  if (slices.length === 0) return null;
+  const total = slices.reduce((s, sl) => s + sl.value, 0);
+  const angles = Math.abs(total - 360) < 0.5;
+  const cx = 150;
+  const cy = 150;
+  const r = 120;
+  const drawn = slices.map((slice, i) => {
+    const before = slices.slice(0, i).reduce((sum, s) => sum + s.value, 0);
+    const from = -Math.PI / 2 + (before / total) * 2 * Math.PI;
+    const angle = (slice.value / total) * 2 * Math.PI;
+    return { slice, i, from, to: from + angle, mid: from + angle / 2, angle };
+  });
+
+  return (
+    <div>
+      {block.title && (
+        <p className="mb-1 text-center text-sm font-semibold text-slate-700">
+          <InlineMath text={block.title} />
+        </p>
+      )}
+      <svg viewBox="0 0 300 300" className="mx-auto w-full max-w-[17rem]" role="img" aria-label={`Pie chart${block.title ? `: ${inlineMathToPlainText(block.title)}` : ""}`}>
+        {drawn.map(({ slice, i, from, to, angle }) => {
+          const color = slice.color || PIE_COLORS[i % PIE_COLORS.length];
+          if (drawn.length === 1) return <circle key={i} cx={cx} cy={cy} r={r} fill={color} stroke="#334155" strokeWidth="1.5" />;
+          const d = `M ${cx},${cy} L ${cx + r * Math.cos(from)},${cy + r * Math.sin(from)} A ${r},${r} 0 ${angle > Math.PI ? 1 : 0} 1 ${cx + r * Math.cos(to)},${cy + r * Math.sin(to)} Z`;
+          return <path key={i} d={d} fill={color} fillOpacity={0.55} stroke="#334155" strokeWidth="1.5" />;
+        })}
+        {drawn.map(({ slice, i, mid, angle }) => {
+          const inside = angle > 0.45;
+          const at = inside ? r * 0.58 : r + 16;
+          const x = cx + at * Math.cos(mid);
+          const y = cy + at * Math.sin(mid);
+          return (
+            <text key={i} x={x} y={y} textAnchor="middle" fill="#1e293b" fontSize="12" fontWeight="600">
+              <tspan x={x} dy={angles ? "-0.2em" : "0.35em"}>{inlineMathToPlainText(slice.label)}</tspan>
+              {angles && (
+                <tspan x={x} dy="1.2em">
+                  {Math.round(slice.value * 10) / 10}°
+                </tspan>
+              )}
+            </text>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
+/* ── Histogram ────────────────────────────────────────── */
+// Each bar is as wide as its class and as tall as its frequency density, read
+// from the scale up the side, as on an exam paper: the frequencies themselves
+// are not printed, since working them out is usually the question.
+
+/** A step for the density scale: one that lands on every bar when one can. */
+function densityScale(values: number[]): { max: number; step: number; labelEvery: number } {
+  const exact = barScale(values.map((v) => Math.round(v * 1000) / 1000));
+  if (exact) return exact;
+  const top = Math.max(...values, 0.1);
+  const step = [0.1, 0.2, 0.25, 0.5, 1, 2, 2.5, 5, 10, 20, 25, 50, 100].find((s) => top / s <= 10) ?? 100;
+  return { max: Math.ceil(top / step) * step, step, labelEvery: 1 };
+}
+
+function HistogramChart({ block }: { block: ChartBlock }) {
+  const classes = (block.classIntervals || []).filter((c) => c.to > c.from && c.frequency >= 0).sort((a, b) => a.from - b.from);
+  if (classes.length === 0) return null;
+  const densities = classes.map((c) => c.frequency / (c.to - c.from));
+  const scale = densityScale(densities);
+  const lo = classes[0].from;
+  const hi = classes[classes.length - 1].to;
+  const width = 420;
+  const height = 280;
+  const padding = { top: 16, right: 18, bottom: 52, left: 62 };
+  const innerW = width - padding.left - padding.right;
+  const innerH = height - padding.top - padding.bottom;
+  const floor = height - padding.bottom;
+  const xPos = (v: number) => padding.left + ((v - lo) / (hi - lo)) * innerW;
+  const yPos = (v: number) => floor - (v / scale.max) * innerH;
+  const ticks: number[] = [];
+  for (let v = 0; v <= scale.max + scale.step / 1000; v += scale.step) ticks.push(Math.round(v * 1000) / 1000);
+  const bounds = [...new Set(classes.flatMap((c) => [c.from, c.to]))];
+
+  return (
+    <div>
+      {block.title && (
+        <p className="mb-1 text-center text-sm font-semibold text-slate-700">
+          <InlineMath text={block.title} />
+        </p>
+      )}
+      <svg viewBox={`0 0 ${width} ${height}`} className="mx-auto w-full max-w-md" role="img" aria-label={`Histogram${block.title ? `: ${inlineMathToPlainText(block.title)}` : ""}`}>
+        {ticks.map((tick, i) => (
+          <g key={tick}>
+            <line x1={padding.left} y1={yPos(tick)} x2={width - padding.right} y2={yPos(tick)} stroke="#e2e8f0" strokeWidth="1" />
+            {i % scale.labelEvery === 0 && (
+              <text x={padding.left - 8} y={yPos(tick) + 4} textAnchor="end" fill="#334155" fontSize="12" fontWeight="600">
+                {tick}
+              </text>
+            )}
+          </g>
+        ))}
+        {classes.map((c, i) => (
+          <rect
+            key={i}
+            x={xPos(c.from)}
+            y={yPos(densities[i])}
+            width={xPos(c.to) - xPos(c.from)}
+            height={floor - yPos(densities[i])}
+            fill={BAR_COLORS[0]}
+            fillOpacity={0.45}
+            stroke="#334155"
+            strokeWidth="1.2"
+          />
+        ))}
+        {bounds.map((b) => (
+          <g key={b}>
+            <line x1={xPos(b)} y1={floor} x2={xPos(b)} y2={floor + 5} stroke="#334155" strokeWidth="1.5" />
+            <text x={xPos(b)} y={floor + 18} textAnchor="middle" fill="#334155" fontSize="12" fontWeight="600">
+              {b}
+            </text>
+          </g>
+        ))}
+        <line x1={padding.left} y1={padding.top} x2={padding.left} y2={floor} stroke="#334155" strokeWidth="1.5" />
+        <line x1={padding.left} y1={floor} x2={width - padding.right} y2={floor} stroke="#334155" strokeWidth="1.5" />
+        {block.xLabel && (
+          <text x={padding.left + innerW / 2} y={height - 8} textAnchor="middle" fill="#475569" fontSize="12" fontWeight="700">
+            {inlineMathToPlainText(block.xLabel)}
+          </text>
+        )}
+        <text x={16} y={padding.top + innerH / 2} textAnchor="middle" fill="#475569" fontSize="12" fontWeight="700" transform={`rotate(-90, 16, ${padding.top + innerH / 2})`}>
+          {block.yLabel ? inlineMathToPlainText(block.yLabel) : "Frequency density"}
+        </text>
       </svg>
     </div>
   );

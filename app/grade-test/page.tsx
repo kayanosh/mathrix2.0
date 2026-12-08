@@ -33,6 +33,7 @@ import {
   type MarkedQuestion,
   type PlanStatus,
 } from "@/lib/grade-test";
+import QuestionDiagram from "@/components/QuestionDiagram";
 
 type Step = "choose" | "loading" | "test" | "result";
 
@@ -358,6 +359,7 @@ export default function GradeTestPage() {
             <p className="text-lg text-gray-900 leading-relaxed mb-6 min-h-[4rem]">
               <InlineMath text={test.questions[index].question} />
             </p>
+            <QuestionDiagram diagram={test.questions[index].diagram} className="-mt-3 mb-6" />
 
             <form
               onSubmit={(e) => {
@@ -501,6 +503,7 @@ export default function GradeTestPage() {
                         <p className="text-sm text-gray-900 mt-0.5">
                           <InlineMath text={q.question} />
                         </p>
+                        <QuestionDiagram diagram={q.diagram} />
                         <p className="text-sm mt-2">
                           <span className="text-gray-500">You said:</span> {q.given || <em className="text-gray-400">skipped</em>}
                           {!q.correct && (

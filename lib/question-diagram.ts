@@ -1,0 +1,607 @@
+/**
+ * A picture with a question: a shape, a graph, a chart, a table, a Venn
+ * diagram, a tree or a number line, for the questions on topic tests, the
+ * end-of-topic exams, the questions by grade and the grade test.
+ *
+ * The writer never draws. It describes the picture as data, in the same blocks
+ * the chat's answers use, and the site draws it (components/whiteboard/blocks):
+ * a graph from its equation, a triangle from its sides and angles. So the
+ * lines are exact. What can still go wrong is the description itself, and that
+ * is what this file checks before a question is kept:
+ *
+ *   - it is a picture the site can draw, with what each kind needs;
+ *   - it can exist: a triangle's sides fit together and its angles make 180°,
+ *     a right-angled triangle obeys Pythagoras, an L-shape's cut-out fits,
+ *     a graph's equation and the line drawn are the same line, a tree's
+ *     branches add up to 1;
+ *   - it agrees with the question: a length the question gives for AB is the
+ *     length labelled on AB;
+ *   - it does not give the answer away: the value asked for is not written on it.
+ *
+ * A question whose picture fails is dropped and written again, like a question
+ * whose answer the checker disagrees with. Pure, so it can be tested.
+ */
+import type {
+  ChartBlock,
+  CoordinateGraphBlock,
+  LabeledShapeBlock,
+  NumberLineBlock,
+  ParallelLines,
+  ProbabilityTreeBlock,
+  TableBlock,
+  TreeBranch,
+  VennDiagramBlock,
+} from "@/types/whiteboard";
+import { describeShape, labelLength, tidyShapeBlock } from "@/lib/shape-geometry";
+
+/* eslint-disable @typescript-eslint/no-require-imports */
+const nerdamer = require("nerdamer");
+/* eslint-enable @typescript-eslint/no-require-imports */
+
+export type QuestionDiagram =
+  | LabeledShapeBlock
+  | CoordinateGraphBlock
+  | ChartBlock
+  | TableBlock
+  | VennDiagramBlock
+  | ProbabilityTreeBlock
+  | NumberLineBlock;
+
+const SHAPES = new Set([
+  "triangle",
+  "circle",
+  "rectangle",
+  "square",
+  "parallelogram",
+  "trapezium",
+  "polygon",
+  "rectilinear",
+  "cuboid",
+  "parallel_lines",
+]);
+const CHARTS = new Set(["bar", "histogram", "box_plot", "cumulative_frequency", "pie", "line"]);
+
+const isObject = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
+const num = (v: unknown): number | null => {
+  const n = typeof v === "string" ? Number(v.replace(/,/g, "")) : Number(v);
+  return Number.isFinite(n) ? n : null;
+};
+const range = (v: unknown): [number, number] | null => {
+  if (!Array.isArray(v) || v.length < 2) return null;
+  const a = num(v[0]);
+  const b = num(v[1]);
+  return a !== null && b !== null && b > a ? [a, b] : null;
+};
+
+/**
+ * The diagram in a writer's reply, if it is one the site can draw. Anything
+ * else is null: the question is then judged as if it had no picture.
+ */
+export function readDiagram(raw: unknown): QuestionDiagram | null {
+  if (!isObject(raw)) return null;
+  switch (raw.type) {
+    case "labeled_shape": {
+      if (!SHAPES.has(String(raw.shape))) return null;
+      const block = raw as unknown as LabeledShapeBlock;
+      if (block.shape === "parallel_lines") {
+        const parallel = placeParallelAngles(raw.parallel);
+        return parallel ? { ...block, parallel } : null;
+      }
+      return tidyShapeBlock(block);
+    }
+    case "coordinate_graph": {
+      const xRange = range(raw.xRange);
+      const yRange = range(raw.yRange);
+      if (!xRange || !yRange) return null;
+      const plots = (Array.isArray(raw.plots) ? raw.plots : [])
+        .filter(isObject)
+        .filter((p) => typeof p.fn === "string" && p.fn.trim())
+        .map((p) => ({ equation: String(p.equation ?? ""), fn: String(p.fn), ...(p.label ? { label: String(p.label) } : {}) }));
+      // Points as the graph draws them: { point: { x, y }, label }. Written either way.
+      const points = (Array.isArray(raw.points) ? raw.points : [])
+        .filter(isObject)
+        .map((p) => {
+          const at = isObject(p.point) ? p.point : p;
+          return { x: num(at.x), y: num(at.y), label: p.label === undefined ? "" : String(p.label) };
+        })
+        .filter((p): p is { x: number; y: number; label: string } => p.x !== null && p.y !== null)
+        .map((p) => ({ point: { x: p.x, y: p.y }, label: p.label }));
+      if (plots.length === 0 && points.length === 0) return null;
+      return {
+        type: "coordinate_graph",
+        xRange,
+        yRange,
+        plots,
+        ...(points.length ? { points } : {}),
+        grid: raw.grid !== false,
+        ...(raw.xLabel ? { xLabel: String(raw.xLabel) } : {}),
+        ...(raw.yLabel ? { yLabel: String(raw.yLabel) } : {}),
+      } as CoordinateGraphBlock;
+    }
+    case "chart":
+      return CHARTS.has(String(raw.chartType)) ? (raw as unknown as ChartBlock) : null;
+    case "table": {
+      const headers = Array.isArray(raw.headers) ? raw.headers.map(String) : [];
+      const rows = Array.isArray(raw.rows) ? raw.rows.filter(Array.isArray).map((r) => (r as unknown[]).map(String)) : [];
+      return headers.length > 0 && rows.length > 0 ? { type: "table", headers, rows, ...(raw.caption ? { caption: String(raw.caption) } : {}) } : null;
+    }
+    case "venn_diagram":
+      return Array.isArray(raw.sets) && Array.isArray(raw.regions) && raw.sets.length >= 1 ? (raw as unknown as VennDiagramBlock) : null;
+    case "probability_tree":
+      return Array.isArray(raw.branches) && raw.branches.length >= 2 ? (raw as unknown as ProbabilityTreeBlock) : null;
+    case "number_line": {
+      const r = range(raw.range);
+      return r ? ({ ...(raw as unknown as NumberLineBlock), range: r } as NumberLineBlock) : null;
+    }
+    default:
+      return null;
+  }
+}
+
+// ── Checks ────────────────────────────────────────────────────────────────────
+
+/** y for a graph's JavaScript expression, as the graph draws it. NaN when it cannot be worked out. */
+export function evaluatePlot(fn: string, x: number): number {
+  // Only arithmetic, x and the usual functions: nothing else is run.
+  if (!/^[\dx+\-*/^().,\s]*(?:(?:Math\.)?(?:sin|cos|tan|sqrt|abs|log|exp|pow|PI|pi)[\dx+\-*/^().,\s]*)*$/.test(fn)) return Number.NaN;
+  const expr = fn
+    .replace(/Math\./g, "")
+    .replace(/\bx\b/g, `(${x})`)
+    .replace(/\bpi\b|\bPI\b/g, String(Math.PI))
+    .replace(/\b(sin|cos|tan|sqrt|abs|log|exp|pow)\b/g, "Math.$1")
+    .replace(/\^/g, "**");
+  try {
+    const y = new Function("Math", `return ${expr}`)(Math);
+    return typeof y === "number" ? y : Number.NaN;
+  } catch {
+    return Number.NaN;
+  }
+}
+
+/** The right-hand side of "y = 2x + 1" (in LaTeX or plain), as nerdamer reads it. Null when it is not y = something. */
+function rightHandSide(equation: string): string | null {
+  const plain = equation
+    .replace(/\$/g, "")
+    .replace(/\\left|\\right/g, "")
+    .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, "(($1)/($2))")
+    .replace(/\\cdot|\\times/g, "*")
+    .replace(/[{}]/g, "")
+    .replace(/\s+/g, "");
+  const m = plain.match(/^y=(.+)$/i) ?? plain.match(/^(.+)=y$/i);
+  return m ? m[1] : null;
+}
+
+/** Whether a graph's written equation and the line it draws are the same, at a few points across it. */
+export function plotMatchesEquation(plot: { equation: string; fn: string }, xRange: [number, number]): boolean | null {
+  const rhs = rightHandSide(plot.equation);
+  if (!rhs) return null;
+  const [lo, hi] = xRange;
+  let compared = 0;
+  for (const t of [0.15, 0.4, 0.65, 0.9]) {
+    const x = Math.round((lo + (hi - lo) * t) * 100) / 100;
+    let expected: number;
+    try {
+      expected = Number(nerdamer(rhs, { x: String(x) }).evaluate().text("decimals"));
+    } catch {
+      return null;
+    }
+    const drawn = evaluatePlot(plot.fn, x);
+    if (!Number.isFinite(expected) || !Number.isFinite(drawn)) continue;
+    compared += 1;
+    if (Math.abs(expected - drawn) > 1e-6 * Math.max(1, Math.abs(expected))) return false;
+  }
+  return compared > 0 ? true : null;
+}
+
+/** Every number written in a piece of text, $…$ included. */
+function numbersIn(text: string): number[] {
+  return (String(text).replace(/(\d),(?=\d{3}\b)/g, "$1").match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
+}
+
+/** The labels written on a diagram: the words a pupil can read on it. */
+export function diagramLabels(d: QuestionDiagram): string[] {
+  switch (d.type) {
+    case "labeled_shape": {
+      const out = [
+        ...(d.sides ?? []).map((s) => s.label),
+        ...(d.angles ?? []).map((a) => a.label),
+        d.circle?.radius ?? "",
+        ...(d.parallel?.angles ?? []).map((a) => a.label),
+      ];
+      if (d.rectilinear) out.push(String(d.rectilinear.width), String(d.rectilinear.height));
+      if (d.dimensions) out.push(...d.dimensions.map(String));
+      return out.filter(Boolean);
+    }
+    case "coordinate_graph":
+      return [...d.plots.map((p) => p.equation), ...(d.points ?? []).map((p) => p.label ?? "")].filter(Boolean);
+    case "number_line":
+      return (d.markers ?? []).map((m) => m.label ?? "").filter(Boolean);
+    case "chart": {
+      // A question's pie chart prints its angles when they add up to 360 (ChartRenderer's QuestionPieChart).
+      const slices = d.chartType === "pie" ? (d.slices ?? []) : [];
+      const total = slices.reduce((sum, s) => sum + s.value, 0);
+      return Math.abs(total - 360) < 0.5 ? slices.map((s) => `${s.value}°`) : [];
+    }
+    default:
+      return [];
+  }
+}
+
+/** The single number an answer gives, if it gives one: "13 cm" → 13, "x = 4" → 4. */
+function answerNumber(answer: string): number | null {
+  const found = numbersIn(answer.replace(/\^\s*\{?\s*[23]\s*\}?|[²³]/g, ""));
+  return found.length === 1 ? found[0] : null;
+}
+
+const near = (a: number, b: number, tolerance = 0.01) => Math.abs(a - b) <= tolerance * Math.max(1, Math.abs(a), Math.abs(b));
+
+/**
+ * Put right what the writer most often gets wrong in a picture whose numbers
+ * are right. A right-angled triangle with two sides given and the third to
+ * find: the writer often marks the right angle at the wrong corner, so the side
+ * asked for becomes the hypotenuse. When the sides and the answer fit
+ * Pythagoras at exactly one corner, the right angle is moved there.
+ */
+export function repairDiagram(question: string, answer: string, d: QuestionDiagram): QuestionDiagram {
+  if (d.type !== "labeled_shape" || d.shape !== "triangle") return d;
+  const corners = (d.vertices ?? []).map((v) => v.label);
+  const angles = d.angles ?? [];
+  const right = angles.find((a) => a.isRightAngle || a.degrees === 90);
+  // Only the right angle marked, and the words do not say where it is.
+  if (corners.length !== 3 || !right || angles.length !== 1 || /90|right angle at|angle\s+[A-Z]{3}/i.test(question)) return d;
+  const wanted = answerNumber(answer);
+  if (wanted === null || wanted <= 0) return d;
+  const lengthOf = (a: string, b: string) => {
+    const side = (d.sides ?? []).find((x) => (x.from === a && x.to === b) || (x.from === b && x.to === a));
+    if (!side) return null;
+    return labelLength(side.label) ?? (/^\s*\$?\s*[a-z?]\s*\$?\s*$/i.test(side.label) ? wanted : null);
+  };
+  const unknowns = (d.sides ?? []).filter((x) => labelLength(x.label) === null).length;
+  if (unknowns !== 1 || (d.sides ?? []).length !== 3) return d;
+  // The answer is given rounded, to a decimal place or so.
+  const fits = (corner: string) => {
+    const [p, q] = corners.filter((c) => c !== corner);
+    const legs = [lengthOf(corner, p), lengthOf(corner, q)];
+    const hyp = lengthOf(p, q);
+    if (!hyp || !legs[0] || !legs[1]) return false;
+    return Math.abs(Math.sqrt(legs[0] ** 2 + legs[1] ** 2) - hyp) <= 0.051 + 0.002 * hyp;
+  };
+  if (fits(right.vertex)) return d;
+  const fitting = corners.filter(fits);
+  if (fitting.length !== 1) return d;
+  return { ...d, angles: [{ ...right, vertex: fitting[0] }] };
+}
+
+type MarkedAngle = ParallelLines["angles"][number];
+type Corner = MarkedAngle["corner"];
+
+const CORNERS: Corner[] = ["above-left", "above-right", "below-left", "below-right"];
+const RELATIONS = ["corresponding", "alternate", "co-interior", "vertically opposite", "on a straight line"] as const;
+const flipUpDown = (c: Corner): Corner => (c.startsWith("above") ? c.replace("above", "below") : c.replace("below", "above")) as Corner;
+const flipSides = (c: Corner): Corner => (c.endsWith("left") ? c.replace("left", "right") : c.replace("right", "left")) as Corner;
+
+/**
+ * The angles marked on parallel lines. The writer may name how two angles are
+ * related ("relation": "co-interior") and the site places the second angle,
+ * which it gets right where the writer, placing both corners itself, often did not.
+ */
+function placeParallelAngles(raw: unknown): ParallelLines | null {
+  if (!isObject(raw) || !Array.isArray(raw.angles)) return null;
+  const lines = Array.isArray(raw.lines) && raw.lines.length === 2 ? (raw.lines.map(String) as [string, string]) : undefined;
+  const given = raw.angles.filter(isObject).map((a) => ({
+    at: (a.at === "bottom" ? "bottom" : "top") as MarkedAngle["at"],
+    corner: (CORNERS.includes(a.corner as Corner) ? a.corner : "below-right") as Corner,
+    label: String(a.label ?? "").trim(),
+  }));
+  if (given.length === 0 || given.some((a) => !a.label)) return null;
+  const said = String(raw.relation ?? "").trim().toLowerCase().replace(/[\s_-]+/g, " ");
+  const relation = RELATIONS.find((r) => r.replace("-", " ") === said);
+  if (!relation || given.length !== 2) return { ...(lines ? { lines } : {}), angles: given };
+
+  const first = { ...given[0] };
+  const other = first.at === "top" ? "bottom" : "top";
+  // Alternate and co-interior angles lie between the lines: the top one below its line, the bottom one above.
+  if (relation === "alternate" || relation === "co-interior") {
+    const inside = first.at === "top" ? "below" : "above";
+    if (!first.corner.startsWith(inside)) first.corner = flipUpDown(first.corner);
+  }
+  const second: MarkedAngle =
+    relation === "corresponding"
+      ? { at: other, corner: first.corner, label: given[1].label }
+      : relation === "alternate"
+        ? { at: other, corner: flipSides(flipUpDown(first.corner)), label: given[1].label }
+        : relation === "co-interior"
+          ? { at: other, corner: flipUpDown(first.corner), label: given[1].label }
+          : relation === "vertically opposite"
+            ? { at: first.at, corner: flipSides(flipUpDown(first.corner)), label: given[1].label }
+            : { at: first.at, corner: flipSides(first.corner), label: given[1].label };
+  return { ...(lines ? { lines } : {}), angles: [first, second] };
+}
+
+/**
+ * How two angles marked on parallel lines are related. At every crossing the
+ * angles above-left and below-right are one size and the other two another,
+ * the two sizes adding to 180°, and both crossings are alike.
+ */
+export function parallelRelation(a: MarkedAngle, b: MarkedAngle): { name: string; equal: boolean } {
+  const kind = (c: string) => (c === "above-left" || c === "below-right" ? 0 : 1);
+  const equal = kind(a.corner) === kind(b.corner);
+  if (a.at === b.at) return { name: equal ? "vertically opposite" : "on a straight line", equal };
+  const [top, bottom] = a.at === "top" ? [a, b] : [b, a];
+  if (top.corner === bottom.corner) return { name: "corresponding", equal };
+  if (top.corner.startsWith("below") && bottom.corner.startsWith("above")) return { name: equal ? "alternate" : "co-interior", equal };
+  return { name: "", equal };
+}
+
+function describeParallel(p: ParallelLines): string {
+  const name = (a: MarkedAngle) => `the ${a.at} crossing's ${a.corner} angle ("${a.label}")`;
+  const marked = p.angles.map((a) => `at the ${a.at} crossing, the angle ${a.corner} of the crossing point is labelled "${a.label}"`).join("; ");
+  const pairs = p.angles.flatMap((a, i) =>
+    p.angles.slice(i + 1).map((b) => {
+      const r = parallelRelation(a, b);
+      return `${name(a)} and ${name(b)} are ${r.name ? `${r.name}, so ` : ""}${r.equal ? "equal" : "add to 180°"}`;
+    }),
+  );
+  return `Two parallel lines${p.lines ? ` (${p.lines[0]} on top, ${p.lines[1]} below)` : ""} crossed by one straight line. Marked: ${marked}.${pairs.length ? ` ${pairs.join(". ")}.` : ""}`;
+}
+
+function shapeProblems(question: string, d: LabeledShapeBlock): string[] {
+  const problems: string[] = [];
+  const sides = (d.sides ?? []).map((s) => ({ ...s, length: labelLength(s.label) }));
+  const lengthOf = (a: string, b: string) =>
+    sides.find((s) => (s.from === a && s.to === b) || (s.from === b && s.to === a))?.length ?? null;
+
+  if (d.shape === "triangle") {
+    const v = (d.vertices ?? []).map((x) => x.label);
+    if (v.length === 3) {
+      const [A, B, C] = v;
+      const ab = lengthOf(A, B);
+      const bc = lengthOf(B, C);
+      const ca = lengthOf(C, A);
+      if (ab && bc && ca) {
+        const [p, q, r] = [ab, bc, ca].sort((m, n) => m - n);
+        if (p + q <= r) problems.push(`the sides ${ab}, ${bc} and ${ca} cannot make a triangle`);
+        const right = (d.angles ?? []).find((a) => a.isRightAngle || a.degrees === 90);
+        if (right) {
+          const others = v.filter((x) => x !== right.vertex);
+          const hyp = lengthOf(others[0], others[1]);
+          const legs = [lengthOf(right.vertex, others[0]), lengthOf(right.vertex, others[1])];
+          if (hyp && legs[0] && legs[1] && !near(hyp * hyp, legs[0] * legs[0] + legs[1] * legs[1])) {
+            problems.push(`the right-angled triangle's sides ${legs[0]}, ${legs[1]} and ${hyp} do not fit Pythagoras`);
+          }
+          if (hyp && legs.some((l) => l && l >= hyp)) problems.push("the longest side is not opposite the right angle");
+        }
+      }
+      const angles = (d.angles ?? []).map((a) => num(String(a.label).replace(/°/g, "")) ?? null);
+      if (angles.length === 3 && angles.every((a) => a !== null) && !near(angles.reduce((s, a) => s + (a ?? 0), 0), 180, 0.003)) {
+        problems.push(`the triangle's angles ${angles.join(", ")} do not add to 180°`);
+      }
+    }
+  }
+
+  // A rectangle's diagonal is fixed by its sides.
+  if ((d.shape === "rectangle" || d.shape === "square") && d.vertices?.length === 4) {
+    const [A, B, C, D] = d.vertices.map((x) => x.label);
+    const w = lengthOf(A, B) ?? lengthOf(C, D);
+    const h = lengthOf(B, C) ?? lengthOf(D, A);
+    for (const diag of [lengthOf(A, C), lengthOf(B, D)]) {
+      if (diag && w && h && !near(diag * diag, w * w + h * h)) problems.push(`the rectangle's diagonal ${diag} does not fit its sides ${w} and ${h}`);
+      if (diag && ((w && diag <= w) || (h && diag <= h))) problems.push("the rectangle's diagonal is not its longest line");
+    }
+  }
+
+  // The site draws a circle with its centre, radius and diameter, not points on it
+  // joined by chords: a circle theorem's picture would show angles hanging in the air.
+  if (d.shape === "circle" && ((d.angles ?? []).length > 0 || (d.vertices ?? []).length > 1 || (d.sides ?? []).length > 0)) {
+    problems.push("the site cannot draw points and chords on a circle");
+  }
+
+  // The site draws whole circles only: a semicircle or sector drawn whole is a different shape.
+  if (d.shape === "circle" && /\b(semi-?circles?|semicircular|quarter[- ]circles?|quadrants?|sectors?|arc length)\b/i.test(question)) {
+    problems.push("the question is about part of a circle but a whole circle is drawn");
+  }
+
+  // Two angles given in degrees on parallel lines must be related as they are drawn.
+  if (d.shape === "parallel_lines" && d.parallel) {
+    const given = d.parallel.angles.filter((a) => /^\s*\$?\s*\d+(?:\.\d+)?\s*(?:°|\^\\circ|\^\{\\circ\})\s*\$?\s*$/.test(a.label));
+    given.forEach((a, i) =>
+      given.slice(i + 1).forEach((b) => {
+        const [x, y] = [num(a.label.replace(/[^\d.]/g, "")), num(b.label.replace(/[^\d.]/g, ""))];
+        if (x === null || y === null) return;
+        const r = parallelRelation(a, b);
+        if (r.equal ? !near(x, y) : !near(x + y, 180)) problems.push(`the angles ${a.label} and ${b.label} cannot both be right where they are drawn`);
+      }),
+    );
+  }
+
+  if ((d.shape === "polygon" || d.shape === "trapezium" || d.shape === "parallelogram") && d.vertices && d.angles) {
+    const n = d.vertices.length;
+    const angles = d.angles.map((a) => num(String(a.label).replace(/°/g, "")));
+    if (n >= 3 && angles.length === n && angles.every((a) => a !== null)) {
+      const sum = angles.reduce((s, a) => s + (a ?? 0), 0);
+      if (!near(sum, (n - 2) * 180, 0.003)) problems.push(`the ${n} angles add to ${sum}°, not ${(n - 2) * 180}°`);
+    }
+  }
+
+  if (d.shape === "rectilinear" && d.rectilinear) {
+    const r = d.rectilinear;
+    if (!(r.notchWidth > 0 && r.notchWidth < r.width && r.notchHeight > 0 && r.notchHeight < r.height)) {
+      problems.push("the L-shape's cut-out does not fit inside it");
+    }
+  }
+
+  // A length the question states for a side is the length written on that side.
+  for (const s of sides) {
+    if (!s.length) continue;
+    const said = new RegExp(`\\b(?:${s.from}${s.to}|${s.to}${s.from})\\s*(?:=|is|of)\\s*\\$?\\s*(\\d+(?:\\.\\d+)?)`).exec(question.replace(/\$/g, ""));
+    if (said && !near(Number(said[1]), s.length)) problems.push(`the question says ${s.from}${s.to} is ${said[1]} but the diagram says ${s.label}`);
+  }
+  return problems;
+}
+
+function graphProblems(question: string, d: CoordinateGraphBlock): string[] {
+  const problems: string[] = [];
+  const [lo, hi] = d.xRange;
+  if (hi - lo > 100 || d.yRange[1] - d.yRange[0] > 1000) problems.push("the axes are too long to read");
+  for (const plot of d.plots) {
+    const xs = Array.from({ length: 21 }, (_, i) => lo + ((hi - lo) * i) / 20);
+    const drawn = xs.filter((x) => Number.isFinite(evaluatePlot(plot.fn, x))).length;
+    if (drawn < 10) problems.push(`the line ${plot.equation || plot.fn} cannot be drawn`);
+    if (plotMatchesEquation(plot, d.xRange) === false) problems.push(`the line drawn is not ${plot.equation}`);
+  }
+  for (const { point: p } of d.points ?? []) {
+    if (p.x < lo || p.x > hi || p.y < d.yRange[0] || p.y > d.yRange[1]) problems.push(`the point (${p.x}, ${p.y}) is off the grid`);
+  }
+  // An equation the question gives is one of the lines drawn.
+  for (const m of question.matchAll(/\$\s*(y\s*=\s*[^$]+)\$/g)) {
+    if (d.plots.length === 0) break;
+    const matches = d.plots.some((p) => plotMatchesEquation({ equation: m[1], fn: p.fn }, d.xRange) === true);
+    const readable = plotMatchesEquation({ equation: m[1], fn: d.plots[0].fn }, d.xRange) !== null;
+    if (readable && !matches) problems.push(`the question's ${m[1].trim()} is not drawn`);
+  }
+  return problems;
+}
+
+function treeProblems(branches: TreeBranch[], where = "first"): string[] {
+  const values = branches.map((b) => num(b.probabilityValue));
+  const problems: string[] = [];
+  if (values.every((v) => v !== null) && !near(values.reduce((s, v) => s + (v ?? 0), 0), 1, 0.001)) {
+    problems.push(`the ${where} set of branches does not add to 1`);
+  }
+  branches.forEach((b) => {
+    if (b.children?.length) problems.push(...treeProblems(b.children, `"${b.event}"`));
+  });
+  return problems;
+}
+
+function chartProblems(d: ChartBlock): string[] {
+  const values = [
+    ...(d.bars ?? []).map((b) => b.value),
+    ...(d.slices ?? []).map((s) => s.value),
+    ...(d.classIntervals ?? []).map((c) => c.frequency),
+  ];
+  if (values.some((v) => !Number.isFinite(Number(v)) || Number(v) < 0)) return ["a value on the chart is not a number of 0 or more"];
+  if (d.chartType === "box_plot" && d.boxPlot) {
+    const { min, q1, median, q3, max } = d.boxPlot;
+    if (!(min <= q1 && q1 <= median && median <= q3 && q3 <= max)) return ["the box plot's values are not in order"];
+  }
+  if (d.chartType === "histogram" && d.classIntervals?.length) {
+    const classes = d.classIntervals;
+    if (classes.some((c) => !(Number(c.to) > Number(c.from)))) return ["a histogram class ends before it starts"];
+    if (classes.some((c, i) => i > 0 && Number(c.from) < Number(classes[i - 1].to))) return ["the histogram's classes overlap or are out of order"];
+  }
+  const empty =
+    (d.chartType === "bar" && !d.bars?.length) ||
+    (d.chartType === "pie" && !d.slices?.length) ||
+    (d.chartType === "histogram" && !d.classIntervals?.length) ||
+    (d.chartType === "box_plot" && !d.boxPlot) ||
+    (d.chartType === "cumulative_frequency" && !d.cumulativePoints?.length);
+  return empty ? ["the chart has nothing to draw"] : [];
+}
+
+/**
+ * What is wrong with a question's picture, in words for the log. Empty when
+ * it can be drawn, can exist, agrees with the question and does not give the
+ * answer away.
+ */
+export function diagramProblems(question: string, answer: string, d: QuestionDiagram): string[] {
+  const problems: string[] = [];
+  switch (d.type) {
+    case "labeled_shape":
+      problems.push(...shapeProblems(question, d));
+      break;
+    case "coordinate_graph":
+      problems.push(...graphProblems(question, d));
+      break;
+    case "probability_tree":
+      problems.push(...treeProblems(d.branches));
+      break;
+    case "chart":
+      problems.push(...chartProblems(d));
+      break;
+    case "number_line":
+      if (!(Number(d.tickInterval) > 0)) problems.push("the number line has no steps");
+      break;
+  }
+
+  // The answer must not be written on the picture, unless the question gives it too.
+  const wanted = answerNumber(answer);
+  if (wanted !== null && d.type !== "table" && (d.type !== "chart" || d.chartType === "pie")) {
+    const given = new Set(numbersIn(question).map((n) => Math.abs(n)));
+    const shown = diagramLabels(d).flatMap(numbersIn).map((n) => Math.abs(n));
+    if (shown.some((n) => near(n, Math.abs(wanted), 1e-9)) && !given.has(Math.abs(wanted))) problems.push("the diagram shows the answer");
+  }
+  return problems;
+}
+
+// ── For the checker ───────────────────────────────────────────────────────────
+
+/** The picture in words, so the checker answers the question the pupil sees. */
+export function describeDiagram(d: QuestionDiagram): string {
+  switch (d.type) {
+    case "labeled_shape": {
+      if (d.shape === "parallel_lines" && d.parallel) return describeParallel(d.parallel);
+      const sides = (d.sides ?? []).map((s) => `${s.from}${s.to} labelled "${s.label}"`).join("; ");
+      const angles = (d.angles ?? []).map((a) => `angle at ${a.vertex} labelled "${a.label}"${a.isRightAngle ? " (right angle)" : ""}`).join("; ");
+      return [describeShape(d), sides && `Sides: ${sides}.`, angles && `Angles: ${angles}.`].filter(Boolean).join(" ");
+    }
+    case "coordinate_graph":
+      return `A graph with x from ${d.xRange[0]} to ${d.xRange[1]} and y from ${d.yRange[0]} to ${d.yRange[1]}. Lines: ${
+        d.plots.map((p) => p.equation || p.fn).join("; ") || "none"
+      }. Points: ${(d.points ?? []).map((p) => `${p.label ? `${p.label} ` : ""}(${p.point.x}, ${p.point.y})`).join("; ") || "none"}.`;
+    case "table":
+      return `A table. Headings: ${d.headers.join(" | ")}. Rows: ${d.rows.map((r) => r.join(" | ")).join(" / ")}.`;
+    case "chart":
+      // What the pupil reads off a histogram is each bar's frequency density, not its frequency.
+      if (d.chartType === "histogram" && d.classIntervals?.length) {
+        return `A histogram${d.title ? ` titled "${d.title}"` : ""}, with frequency density up the side and no frequencies printed. Bars: ${d.classIntervals
+          .map((c) => `${c.from} to ${c.to}, frequency density ${Math.round((c.frequency / (c.to - c.from)) * 1000) / 1000}`)
+          .join("; ")}.`;
+      }
+      return `A ${d.chartType.replace("_", " ")} chart${d.title ? ` titled "${d.title}"` : ""}: ${JSON.stringify(
+        d.bars ?? d.slices ?? d.classIntervals ?? d.boxPlot ?? d.cumulativePoints ?? { labels: d.labels, series: d.series },
+      )}.`;
+    case "venn_diagram":
+      return `A Venn diagram of ${d.sets.map((s) => s.label).join(" and ")}${d.universalTotal ? `, ${d.universalTotal} in all` : ""}. Regions: ${d.regions
+        .map((r) => `${r.region} = ${r.value}`)
+        .join("; ")}.`;
+    case "probability_tree": {
+      const walk = (bs: TreeBranch[], depth: number): string =>
+        bs.map((b) => `${"  ".repeat(depth)}${b.event}: ${b.probability}${b.children?.length ? `\n${walk(b.children, depth + 1)}` : ""}`).join("\n");
+      return `A probability tree (${d.rootLabel}):\n${walk(d.branches, 0)}`;
+    }
+    case "number_line":
+      return `A number line from ${d.range[0]} to ${d.range[1]}, marked at ${(d.markers ?? []).map((m) => `${m.value}${m.style === "open" ? " (open circle)" : " (filled circle)"}`).join(", ")}.`;
+  }
+}
+
+// ── For the writer ────────────────────────────────────────────────────────────
+
+/** Topics where a question on a GCSE paper usually comes with a picture. */
+const PICTURE_TOPIC =
+  /\b(area|perimeter|triangle|angle|angles|polygon|circle|circumference|arc|sector|shape|quadrilateral|parallelogram|trapezium|rectangle|pythagoras|trigonometr|sohcahtoa|sine rule|cosine rule|bearing|similar|congruen|volume|surface area|cuboid|prism|cylinder|graph|gradient|coordinate|straight line|plot|chart|pie|bar|histogram|frequency polygon|scatter|box plot|cumulative frequency|venn|tree diagram|probability tree|two-way table|frequency table|number line|inequalit|geometry|measures|statistics)/i;
+
+export function wantsDiagram(...about: Array<string | undefined | null>): boolean {
+  return about.some((text) => !!text && PICTURE_TOPIC.test(text));
+}
+
+/**
+ * What the writer is told about pictures, for a topic that has them. It goes in
+ * place of the "there are NO diagrams" rule.
+ */
+export const DIAGRAM_RULES = `• PICTURES: where a GCSE paper would show a picture (a shape, a graph, a chart, a table, a Venn diagram, a probability tree, a number line), give the question a "diagram" for the site to draw. In this topic most questions should have one: every question about a particular shape, angle, graph or chart gets its picture, even when its numbers are in the words too (a circle with its radius or diameter marked, a triangle with its sides). Leave it out only when there is nothing to draw (a rule for any regular polygon, a sum), or the shape is not in the list below (there is no semicircle, sector or arc, and a circle shows only its radius or diameter, not points, chords or tangents: those questions have no picture and give everything in words).
+• You do not draw: you describe, and the site draws it exactly from your numbers. So every number must be right and agree with the question. Label what the pupil is given; label what they must find with a letter (x, y, θ) and never with its value. The answer must NOT appear on the diagram.
+• The picture must show everything the question says it shows. If it cannot (a shape cut out of another, two shapes together, a shape not in the list below), leave the picture out and give every number in the words.
+• A question with a diagram may say "The diagram shows…", and may give the lengths and angles only on the diagram, as exam papers do. The question must still say clearly what to find.
+• A shape must be able to exist: a triangle's sides must fit together and its angles add to 180°; a right-angled triangle's sides must fit Pythagoras with the longest side opposite the right angle.
+• Use one of these, exactly as written (only the fields shown):
+  shape: { "type": "labeled_shape", "shape": "triangle" | "rectangle" | "square" | "parallelogram" | "trapezium" | "polygon" | "circle", "vertices": [{ "label": "A" }, …], "sides": [{ "from": "A", "to": "B", "label": "5 cm" }], "angles": [{ "vertex": "B", "degrees": 90, "label": "90°", "isRightAngle": true }], "circle": { "radius": "4 cm", "showRadius": true } }
+  L-shape: { "type": "labeled_shape", "shape": "rectilinear", "rectilinear": { "width": 10, "height": 8, "notchWidth": 4, "notchHeight": 3, "unit": "cm" } }
+  cuboid: { "type": "labeled_shape", "shape": "cuboid", "dimensions": [length, width, height] }
+  parallel lines: { "type": "labeled_shape", "shape": "parallel_lines", "parallel": { "relation": "co-interior", "angles": [{ "at": "top", "corner": "below-right", "label": "70°" }, { "label": "x" }] } }   (for two marked angles, give "relation": "corresponding" | "alternate" | "co-interior" | "vertically opposite" | "on a straight line" and the site places the second angle; it must be the relation the question relies on)
+  graph: { "type": "coordinate_graph", "xRange": [-5, 5], "yRange": [-5, 10], "plots": [{ "equation": "y = 2x + 1", "fn": "2*x + 1" }], "points": [{ "x": 1, "y": 3, "label": "A" }] }   ("fn" is the same line in JavaScript, using * and **)
+  chart: { "type": "chart", "chartType": "bar" | "pie" | "histogram" | "box_plot" | "cumulative_frequency", "title": "…", "bars": [{ "label": "Mon", "value": 12 }], "slices": [{ "label": "Red", "value": 30 }], "classIntervals": [{ "from": 0, "to": 10, "frequency": 5 }], "boxPlot": { "min": 2, "q1": 5, "median": 8, "q3": 12, "max": 20 }, "cumulativePoints": [{ "upperBound": 10, "cumulativeFrequency": 4 }] }   (only the field for its chartType)
+  table: { "type": "table", "headers": ["Score", "Frequency"], "rows": [["1", "4"], ["2", "7"]] }
+  Venn: { "type": "venn_diagram", "sets": [{ "label": "A" }, { "label": "B" }], "regions": [{ "region": "A_only", "value": "12" }, { "region": "A_and_B", "value": "5" }, { "region": "B_only", "value": "8" }, { "region": "neither", "value": "3" }], "universalTotal": 28 }
+  tree: { "type": "probability_tree", "rootLabel": "First pick", "branches": [{ "event": "Red", "probability": "\\\\frac{3}{5}", "probabilityValue": 0.6, "children": [ … the same … ] }, { "event": "Blue", "probability": "\\\\frac{2}{5}", "probabilityValue": 0.4 }] }   (a branch the pupil must find has "probability": "x")
+  number line: { "type": "number_line", "range": [-3, 6], "tickInterval": 1, "markers": [{ "value": 2, "style": "open" }], "shading": [{ "from": 2, "to": 6, "toInfinity": true }] }`;

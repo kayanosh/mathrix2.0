@@ -161,11 +161,15 @@ export default function ProbabilityTreeRenderer({ block, baseDelay }: Props) {
   const maxDepth = getMaxDepth(branches);
   const totalLeaves = countLeaves(branches);
 
-  // Canvas dimensions — more generous spacing
-  const width = 200 + maxDepth * 260;
-  const height = Math.max(280, totalLeaves * 80 + 60);
-  const startX = 90;
-  const startY = height / 2;
+  // Each level's branches start after the names at the end of the level
+  // before, as a tree is drawn on paper: they used to start at the dot, and
+  // the next branches ran through the names.
+  const xStep = 170;
+  const gap = Math.min(130, 26 + longestEvent(branches) * 9);
+  const height = Math.max(260, totalLeaves * 72 + 60);
+  const startX = 30;
+  const startY = height / 2 + 10;
+  const width = startX + maxDepth * (xStep + gap) + (showOutcomeProbabilities ? 110 : 0);
 
   // Flatten all paths for highlighting
   const highlightSet = new Set(
@@ -183,7 +187,7 @@ export default function ProbabilityTreeRenderer({ block, baseDelay }: Props) {
       <svg
         viewBox={`0 0 ${width} ${height}`}
         className="w-full"
-        style={{ minWidth: 500, maxHeight: 600 }}
+        style={{ maxHeight: 600 }}
         overflow="visible"
       >
         {/* Root label */}
@@ -219,7 +223,9 @@ export default function ProbabilityTreeRenderer({ block, baseDelay }: Props) {
           x={startX}
           y={startY}
           level={0}
-          ySpan={height - 60}
+          xStep={xStep}
+          gap={gap}
+          ySpan={height - 70}
           baseDelay={baseDelay + 0.2}
           path={[]}
           highlightSet={highlightSet}
@@ -238,6 +244,8 @@ function BranchGroup({
   x,
   y,
   level,
+  xStep,
+  gap,
   ySpan,
   baseDelay,
   path,
@@ -250,6 +258,9 @@ function BranchGroup({
   x: number;
   y: number;
   level: number;
+  /** How far a branch runs to the right, and the room left after it for the outcome's name. */
+  xStep: number;
+  gap: number;
   ySpan: number;
   baseDelay: number;
   path: number[];
@@ -260,7 +271,6 @@ function BranchGroup({
   pathWritten: string[];
 }) {
   const color = LEVEL_COLORS[level % LEVEL_COLORS.length];
-  const xStep = 220;
   const nextX = x + xStep;
   const branchHeight = ySpan / branches.length;
 
@@ -284,9 +294,11 @@ function BranchGroup({
         const dx = nextX - x;
         const dy = branchY - y;
         const len = Math.sqrt(dx * dx + dy * dy) || 1;
-        // Offset to the left of the direction of travel (above for downward branches, below for upward)
-        const perpX = (-dy / len) * 18;
-        const perpY = (dx / len) * 18;
+        // Away from the branches below or above it: over a branch that rises,
+        // under one that falls, as a probability is written on paper.
+        const out = dy > 0 ? 1 : -1;
+        const perpX = ((-dy * out) / len) * 20;
+        const perpY = ((dx * out) / len) * 20;
 
         const fracX = labelCx + perpX;
         const fracY = labelCy + perpY;
@@ -370,9 +382,11 @@ function BranchGroup({
             {branch.children && branch.children.length > 0 && (
               <BranchGroup
                 branches={branch.children}
-                x={nextX}
+                x={nextX + gap}
                 y={branchY}
                 level={level + 1}
+                xStep={xStep}
+                gap={gap}
                 ySpan={branchHeight * 0.9}
                 baseDelay={delay + 0.3}
                 path={currentPath}
@@ -400,6 +414,10 @@ function getMaxDepth(branches: TreeBranch[]): number {
       )
     )
   );
+}
+
+function longestEvent(branches: TreeBranch[]): number {
+  return Math.max(0, ...branches.map((b) => Math.max(inlineMathToPlainText(b.event).length, b.children ? longestEvent(b.children) : 0)));
 }
 
 function countLeaves(branches: TreeBranch[]): number {

@@ -140,7 +140,7 @@ export default function CoordinateGraphRenderer({ block, baseDelay }: Props) {
                 y1={padding.top}
                 x2={xPos(v)}
                 y2={height - padding.bottom}
-                stroke="rgba(255,255,255,0.08)"
+                stroke="#e2e8f0"
                 strokeWidth="1"
               />
             ))}
@@ -151,7 +151,7 @@ export default function CoordinateGraphRenderer({ block, baseDelay }: Props) {
                 y1={yPos(v)}
                 x2={width - padding.right}
                 y2={yPos(v)}
-                stroke="rgba(255,255,255,0.08)"
+                stroke="#e2e8f0"
                 strokeWidth="1"
               />
             ))}

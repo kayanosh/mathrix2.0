@@ -12,6 +12,7 @@
  * The grade is an estimate from 25 questions, not a GCSE result, and the page
  * says so.
  */
+import { DIAGRAM_RULES, wantsDiagram, type QuestionDiagram } from "./question-diagram";
 import { answerMatches, plainAnswer } from "./grade-answer";
 import { GRADE_TOPICS, gradeTopicById, topicsInGrade, type Grade, type GradeTopic, type Strand } from "./grade-topics";
 import type { SheetQuestion } from "./topic-sheets";
@@ -74,6 +75,8 @@ export interface GradeTestQuestion {
   topicId: string;
   topicName: string;
   strand: Strand;
+  /** The picture that goes with the question (lib/question-diagram.ts). */
+  diagram?: QuestionDiagram;
 }
 
 export interface GradeTest {
@@ -170,7 +173,7 @@ THE ANSWER IS MARKED BY A COMPUTER, SO:
 RULES FOR THE QUESTIONS
 • Each question is on the topic on its line, at the grade on its line, and on the ${board} specification.
 • One part only, one answer. A student may use a calculator.
-• Every question is complete in words and symbols. There are NO diagrams, so never write "the diagram shows", "in the figure" or "as shown"; describe any shape, graph, table or chart fully in words with every value given.
+${wantsDiagram(...slots.map((s) => `${s.subtopic} ${gradeTopicById(s.topicId)?.covers ?? ""}`)) ? DIAGRAM_RULES : `• Every question is complete in words and symbols. There are NO diagrams, so never write "the diagram shows", "in the figure" or "as shown"; describe any shape, graph, table or chart fully in words with every value given.`}
 • Make every question different: its own situation and its own numbers.
 • Plain, short sentences, the way a real exam paper is worded. UK spelling and units.
 • For a sequence, say what kind it is ("a linear sequence", "a geometric sequence").
@@ -238,6 +241,7 @@ export function assembleGradeTest(
       topicId: topic.id,
       topicName: topic.name,
       strand: topic.strand,
+      ...(q.diagram ? { diagram: q.diagram } : {}),
     });
   }
   return { board, tier, questions: ordered, generatedAt: now.toISOString(), checked };

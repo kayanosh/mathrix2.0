@@ -27,11 +27,14 @@ describe("topics by grade", () => {
     expect(covered).toEqual(["easy", "exam", "hard", "medium"]);
   });
 
-  it("asks for questions at the topic's grade, with no diagrams", () => {
+  it("asks for questions at the topic's grade, with pictures only where the topic has them", () => {
     const prompt = buildGradeSheetPrompt(gradeTopicById("circle-theorems")!);
     expect(prompt).toContain("Circle theorems (Grade 6, Higher tier)");
     expect(prompt).toContain("at grade 6");
-    expect(prompt).toContain("There are NO diagrams");
+    // A shape topic describes its pictures for the site to draw.
+    expect(prompt).toContain('"type": "labeled_shape"');
+    expect(prompt).not.toContain("There are NO diagrams");
+    expect(buildGradeSheetPrompt(gradeTopicById("surds")!)).toContain("There are NO diagrams");
     expect(gradeSheetKey(gradeTopicById("circle-theorems")!)).toBe("grade-sheet:v1:circle-theorems");
   });
 

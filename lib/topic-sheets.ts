@@ -14,6 +14,7 @@
  *   - A question whose answer the checking model does not agree with is taken
  *     off the sheet. A wrong mark scheme is worse than a shorter sheet.
  */
+import { DIAGRAM_RULES, describeDiagram, diagramProblems, readDiagram, repairDiagram, wantsDiagram, type QuestionDiagram } from "./question-diagram";
 import { GCSE_SYLLABUS, getSubtopicsForTier, isHigherOnly, qualificationFor, tierLabel } from "./syllabus";
 import { mathsInDollars, restoreLatex } from "./maths-text";
 import { plainLanguage } from "./plain-language";
@@ -50,6 +51,8 @@ export interface SheetQuestion {
   subtopic?: string;
   /** While an exam is being written: the place in its plan the question fills. */
   slot?: number;
+  /** The picture that goes with the question, drawn by the site (lib/question-diagram.ts). */
+  diagram?: QuestionDiagram;
 }
 
 export interface TopicSheet {
@@ -161,7 +164,7 @@ Write exactly ${SHEET_QUESTION_COUNT} questions, in this order: 3 easy, 3 medium
 
 RULES FOR THE QUESTIONS
 • Every question must be on "${request.subtopic}" and nothing off the ${request.board} specification.
-• Every question must be complete in words and symbols. There are NO diagrams on this sheet, so never write "the diagram shows", "in the figure" or "as shown". If a shape is needed, describe it fully in words with every length and angle given.
+${wantsDiagram(request.topic.name, request.subtopic) ? DIAGRAM_RULES : `• Every question must be complete in words and symbols. There are NO diagrams on this sheet, so never write "the diagram shows", "in the figure" or "as shown". If a shape is needed, describe it fully in words with every length and angle given.`}
 • Choose numbers so the working is clean and the answer is exact, unless the question tells the student how to round.
 • Plain, short sentences, the way a real exam paper is worded. UK spelling and units.
 • For a sequence, say what kind it is ("a linear sequence", "an arithmetic sequence", "a geometric sequence"), as exam papers do, so there is only one right answer.
@@ -215,8 +218,19 @@ export function parseSheetQuestions(raw: string, limit = SHEET_QUESTION_COUNT): 
     const question = text(q.question);
     const answer = text(q.answer) || (typeof q.answer === "number" ? String(q.answer) : "");
     if (!question || !answer) continue;
-    // The sheet has no pictures, so a question that points at one cannot be done.
-    if (NEEDS_A_PICTURE.test(question)) continue;
+    // A picture is drawn from the writer's description, and kept only if it
+    // can exist, agrees with the question and does not show the answer.
+    const read = readDiagram(q.diagram);
+    const diagram = read ? repairDiagram(question, answer, read) : null;
+    if (diagram) {
+      const problems = diagramProblems(question, answer, diagram);
+      if (problems.length > 0) {
+        console.log(`[Diagram] dropped: ${problems.join("; ")}`);
+        continue;
+      }
+    }
+    // A question that points at a picture it does not have cannot be done.
+    if (!diagram && NEEDS_A_PICTURE.test(question)) continue;
     // "3 × 10^0" is 3. Right, but no mark scheme would print it, and a pupil
     // marking their own work against it would think they were wrong.
     if (/10\^\s*\{?\s*0\s*\}?(?![\d.])/.test(answer)) continue;
@@ -253,6 +267,7 @@ export function parseSheetQuestions(raw: string, limit = SHEET_QUESTION_COUNT): 
                 : { mark: "M1", award: "for a correct method step" },
             ),
       ...(Number.isInteger(slot) && slot > 0 ? { slot } : {}),
+      ...(diagram ? { diagram } : {}),
     });
   }
   return questions.slice(0, limit);
@@ -275,12 +290,15 @@ Be strict. If you are not sure the given answer is right, mark it wrong.
 
 Return ONLY valid JSON, no markdown fences, with one entry per question:
 { "checks": [{ "id": 1, "myAnswer": "your own answer", "correct": true, "problem": "" }] }
-Set "correct" to false if the given answer is wrong, or the question is unclear, impossible, gives its own answer away, or needs a diagram. Say why in "problem".`;
+A question may come with "diagram": the picture the student sees, in words. Use it as the picture. It must agree with the question, be possible (a triangle's sides fit together and its angles make 180°), and not show the answer.
+
+Set "correct" to false if the given answer is wrong, or the question is unclear, impossible, gives its own answer away, or needs a picture it does not have. Say why in "problem".`;
 }
 
 export function checkInput(questions: SheetQuestion[]): string {
   return JSON.stringify(
-    questions.map((q) => ({ id: q.id, question: q.question, givenAnswer: q.answer })),
+    // The picture in words: the checker answers the question the pupil sees.
+    questions.map((q) => ({ id: q.id, question: q.question, ...(q.diagram ? { diagram: describeDiagram(q.diagram) } : {}), givenAnswer: q.answer })),
     null,
     1,
   );

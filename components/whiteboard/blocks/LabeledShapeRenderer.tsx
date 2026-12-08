@@ -11,6 +11,7 @@ import NetRenderer from "@/components/whiteboard/blocks/NetRenderer";
 import ParallelLinesRenderer from "@/components/whiteboard/blocks/ParallelLinesRenderer";
 import {
   altitudeFoot,
+  isDiagonal,
   isHeightMark,
   quadrilateralPoints,
   shapeHeight,
@@ -247,7 +248,7 @@ export default function LabeledShapeRenderer({ block: rawBlock, baseDelay }: Pro
     if (shape === "triangle") {
       const labels = vertexDefs?.map((v) => v.label) ||
         Array.from({ length: numV }, (_, i) => String.fromCharCode(65 + i));
-      const realSides = sides?.filter((side) => !isHeightMark(side, labels));
+      const realSides = sides?.filter((side) => !isHeightMark(side, labels, shape));
       const accurate = computeTriangleFromData(angles, realSides, labels, cx, cy, r);
       if (accurate) return accurate;
     }
@@ -431,7 +432,8 @@ export default function LabeledShapeRenderer({ block: rawBlock, baseDelay }: Pro
           const toIdx = vertexLabels.indexOf(side.to);
           if (fromIdx < 0 || toIdx < 0) return null;
           // Drawn below as a dashed line, not written across a diagonal.
-          if (isHeightMark(side, vertexLabels)) return null;
+          if (isHeightMark(side, vertexLabels, shape)) return null;
+          const diagonal = isDiagonal(side, vertexLabels, shape);
 
           const p1 = points[fromIdx];
           const p2 = points[toIdx];
@@ -459,6 +461,7 @@ export default function LabeledShapeRenderer({ block: rawBlock, baseDelay }: Pro
               animate={{ opacity: 1 }}
               transition={{ delay: baseDelay + 0.7 + i * 0.1 }}
             >
+              {diagonal && <line x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke={COLORS.stroke} strokeWidth="2" />}
               <foreignObject
                 x={mx + nx * 16 * sign - 80}
                 y={my + ny * 16 * sign - 12}

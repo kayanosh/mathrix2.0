@@ -1,0 +1,227 @@
+/**
+ * @jest-environment node
+ */
+import { barScale } from "@/components/whiteboard/blocks/question-mode";
+import { describeDiagram, diagramProblems, evaluatePlot, plotMatchesEquation, readDiagram, repairDiagram, wantsDiagram } from "@/lib/question-diagram";
+
+const triangle = (sides: Array<[string, string, string]>, angles: Array<{ vertex: string; label: string; right?: boolean }> = []) =>
+  readDiagram({
+    type: "labeled_shape",
+    shape: "triangle",
+    vertices: [{ label: "A" }, { label: "B" }, { label: "C" }],
+    sides: sides.map(([from, to, label]) => ({ from, to, label })),
+    angles: angles.map((a) => ({ vertex: a.vertex, degrees: Number(a.label.replace("°", "")) || 0, label: a.label, isRightAngle: a.right })),
+  })!;
+
+describe("reading a diagram", () => {
+  it("keeps a picture the site can draw, and drops one it cannot", () => {
+    expect(readDiagram({ type: "labeled_shape", shape: "triangle", vertices: [{ label: "A" }] })?.type).toBe("labeled_shape");
+    expect(readDiagram({ type: "labeled_shape", shape: "dodecahedron" })).toBeNull();
+    expect(readDiagram({ type: "coordinate_graph", xRange: [5, -5], yRange: [0, 10], plots: [{ fn: "x" }] })).toBeNull();
+    expect(readDiagram({ type: "hologram" })).toBeNull();
+    expect(readDiagram("a triangle")).toBeNull();
+  });
+
+  it("takes a graph's points written either way, as the graph draws them", () => {
+    const g = readDiagram({ type: "coordinate_graph", xRange: [-5, 5], yRange: [-5, 5], plots: [], points: [{ x: 1, y: 2, label: "A" }, { point: { x: -1, y: 0 } }] });
+    expect(g?.type === "coordinate_graph" && g.points).toEqual([
+      { point: { x: 1, y: 2 }, label: "A" },
+      { point: { x: -1, y: 0 }, label: "" },
+    ]);
+  });
+});
+
+describe("a shape must be able to exist", () => {
+  it("passes a 3-4-5 right-angled triangle", () => {
+    const d = triangle([["A", "B", "3 cm"], ["B", "C", "4 cm"], ["C", "A", "x"]], [{ vertex: "B", label: "90°", right: true }]);
+    expect(diagramProblems("The diagram shows a right-angled triangle. Work out x.", "5 cm", d)).toEqual([]);
+  });
+
+  it("catches sides that do not fit Pythagoras, or a hypotenuse that is not the longest side", () => {
+    const d = triangle([["A", "B", "3 cm"], ["B", "C", "4 cm"], ["C", "A", "6 cm"]], [{ vertex: "B", label: "90°", right: true }]);
+    expect(diagramProblems("Work out the area.", "6 cm²", d).join()).toMatch(/Pythagoras/);
+    const flipped = triangle([["A", "B", "13 cm"], ["B", "C", "5 cm"], ["C", "A", "12 cm"]], [{ vertex: "B", label: "90°", right: true }]);
+    expect(diagramProblems("Work out the area.", "30 cm²", flipped).join()).toMatch(/longest side/);
+  });
+
+  it("catches sides that cannot make a triangle, and angles that do not make 180°", () => {
+    expect(diagramProblems("Work out the perimeter.", "8 cm", triangle([["A", "B", "1 cm"], ["B", "C", "2 cm"], ["C", "A", "5 cm"]])).join()).toMatch(/cannot make a triangle/);
+    const angles = triangle([], [{ vertex: "A", label: "60°" }, { vertex: "B", label: "60°" }, { vertex: "C", label: "70°" }]);
+    expect(diagramProblems("Is this triangle possible?", "no", angles).join()).toMatch(/180/);
+  });
+
+  it("catches an L-shape whose cut-out does not fit", () => {
+    const d = readDiagram({ type: "labeled_shape", shape: "rectilinear", rectilinear: { width: 6, height: 8, notchWidth: 7, notchHeight: 3 } })!;
+    expect(diagramProblems("Work out the area.", "27", d).join()).toMatch(/cut-out/);
+  });
+});
+
+describe("the picture agrees with the question", () => {
+  it("catches a side the question gives one length and the diagram another", () => {
+    const d = triangle([["A", "B", "5 cm"], ["B", "C", "x"]]);
+    expect(diagramProblems("In triangle ABC, $AB = 7$ cm. Work out x.", "4", d).join()).toMatch(/AB is 7/);
+    expect(diagramProblems("In triangle ABC, $AB = 5$ cm. Work out x.", "4", d)).toEqual([]);
+  });
+
+  it("catches a diagram that shows the answer", () => {
+    const d = triangle([["A", "B", "3 cm"], ["B", "C", "4 cm"], ["C", "A", "5 cm"]], [{ vertex: "B", label: "90°", right: true }]);
+    expect(diagramProblems("Work out the length of AC.", "5 cm", d)).toContain("the diagram shows the answer");
+    // A length the question itself gives is not the answer being shown.
+    expect(diagramProblems("AC is 5 cm. Work out the area.", "6 cm²", d)).toEqual([]);
+  });
+});
+
+describe("a graph is the line it says it is", () => {
+  it("draws its JavaScript the way the graph does", () => {
+    expect(evaluatePlot("2*x + 1", 3)).toBe(7);
+    expect(evaluatePlot("x^2 - 4", 3)).toBe(5);
+    expect(Number.isNaN(evaluatePlot("alert(1)", 3))).toBe(true);
+  });
+
+  it("matches the written equation to the line drawn", () => {
+    expect(plotMatchesEquation({ equation: "y = 2x + 1", fn: "2*x + 1" }, [-5, 5])).toBe(true);
+    expect(plotMatchesEquation({ equation: "y = 2x + 1", fn: "2*x - 1" }, [-5, 5])).toBe(false);
+    expect(plotMatchesEquation({ equation: "y = \\frac{1}{2}x - 3", fn: "0.5*x - 3" }, [-5, 5])).toBe(true);
+    expect(plotMatchesEquation({ equation: "y = x^2 - 4", fn: "x**2 - 4" }, [-5, 5])).toBe(true);
+  });
+
+  it("catches a graph that does not draw the question's line, or a point off the grid", () => {
+    const g = readDiagram({ type: "coordinate_graph", xRange: [-5, 5], yRange: [-5, 10], plots: [{ equation: "y = 2x + 1", fn: "2*x + 1" }], points: [{ x: 9, y: 1, label: "P" }] })!;
+    const problems = diagramProblems("The graph of $y = 3x - 2$ is drawn. Work out the gradient.", "3", g).join();
+    expect(problems).toMatch(/3x - 2 is not drawn/);
+    expect(problems).toMatch(/off the grid/);
+  });
+});
+
+describe("other pictures", () => {
+  it("catches a probability tree whose branches do not add to 1", () => {
+    const tree = readDiagram({
+      type: "probability_tree",
+      rootLabel: "First",
+      branches: [
+        { event: "Red", probability: "0.6", probabilityValue: 0.6 },
+        { event: "Blue", probability: "0.3", probabilityValue: 0.3 },
+      ],
+    })!;
+    expect(diagramProblems("Work out P(red).", "0.6", tree).join()).toMatch(/add to 1/);
+  });
+
+  it("catches a box plot out of order", () => {
+    const chart = readDiagram({ type: "chart", chartType: "box_plot", boxPlot: { min: 5, q1: 3, median: 8, q3: 12, max: 20 } })!;
+    expect(diagramProblems("Work out the IQR.", "9", chart).join()).toMatch(/not in order/);
+  });
+
+  it("reads a line across a rectangle as its diagonal, not its height", () => {
+    const rect = (diag: string) =>
+      readDiagram({
+        type: "labeled_shape",
+        shape: "rectangle",
+        vertices: [{ label: "A" }, { label: "B" }, { label: "C" }, { label: "D" }],
+        sides: [
+          { from: "A", to: "B", label: "12 cm" },
+          { from: "B", to: "C", label: "5 cm" },
+          { from: "A", to: "C", label: diag },
+        ],
+      })!;
+    expect(describeDiagram(rect("x"))).toMatch(/diagonal AC is x/);
+    expect(describeDiagram(rect("x"))).not.toMatch(/height/i);
+    expect(diagramProblems("Find the diagonal.", "13 cm", rect("x"))).toEqual([]);
+    expect(diagramProblems("Find the width.", "5 cm", rect("14 cm")).join()).toMatch(/does not fit/);
+  });
+
+  it("names how angles on parallel lines are related, and checks them", () => {
+    const lines = (top: string, bottom: string, a = "68°", b = "x") =>
+      readDiagram({
+        type: "labeled_shape",
+        shape: "parallel_lines",
+        parallel: { angles: [{ at: "top", corner: top, label: a }, { at: "bottom", corner: bottom, label: b }] },
+      })!;
+    expect(describeDiagram(lines("below-right", "above-right"))).toMatch(/co-interior, so add to 180°/);
+    expect(describeDiagram(lines("below-right", "above-left"))).toMatch(/alternate, so equal/);
+    expect(describeDiagram(lines("above-left", "above-left"))).toMatch(/corresponding, so equal/);
+    expect(diagramProblems("Work out x.", "112°", lines("below-right", "above-right"))).toEqual([]);
+    expect(diagramProblems("Show the lines are parallel.", "yes", lines("below-right", "above-right", "68°", "68°")).join()).toMatch(/cannot both be right/);
+    expect(diagramProblems("Show the lines are parallel.", "yes", lines("below-right", "above-left", "68°", "68°"))).toEqual([]);
+  });
+
+  it("places the second angle on parallel lines from the relation named", () => {
+    const placed = (relation: string, corner = "below-right") =>
+      (readDiagram({ type: "labeled_shape", shape: "parallel_lines", parallel: { relation, angles: [{ at: "top", corner, label: "70°" }, { label: "x" }] } }) as { parallel: { angles: { at: string; corner: string }[] } }).parallel.angles;
+    expect(placed("co-interior")[1]).toEqual({ at: "bottom", corner: "above-right", label: "x" });
+    expect(placed("alternate")[1]).toEqual({ at: "bottom", corner: "above-left", label: "x" });
+    expect(placed("corresponding")[1]).toEqual({ at: "bottom", corner: "below-right", label: "x" });
+    expect(placed("vertically opposite")[1]).toEqual({ at: "top", corner: "above-left", label: "x" });
+    expect(placed("on a straight line")[1]).toEqual({ at: "top", corner: "below-left", label: "x" });
+    // An alternate angle is between the lines, wherever the first was put.
+    expect(placed("alternate", "above-right")).toEqual([
+      { at: "top", corner: "below-right", label: "70°" },
+      { at: "bottom", corner: "above-left", label: "x" },
+    ]);
+  });
+
+  it("moves a right angle the writer put at the wrong corner", () => {
+    const d = triangle([["A", "B", "13 cm"], ["B", "C", "5 cm"], ["A", "C", "x"]], [{ vertex: "B", label: "90°", right: true }]);
+    const fixed = repairDiagram("The diagram shows a right-angled triangle. Work out AC.", "12 cm", d) as { angles?: { vertex: string }[] };
+    expect(fixed.angles?.[0].vertex).toBe("C");
+    // Already right, or said in words, or the answer fits nowhere: left alone.
+    expect(repairDiagram("Work out AC.", "13.9 cm", d)).toBe(d);
+    expect(repairDiagram("Angle ABC is 90°. Work out AC.", "12 cm", d)).toBe(d);
+    expect(repairDiagram("Work out AC.", "7 cm", d)).toBe(d);
+  });
+
+  it("describes a histogram by what a pupil reads off it", () => {
+    const h = readDiagram({ type: "chart", chartType: "histogram", classIntervals: [{ from: 0, to: 10, frequency: 20 }, { from: 10, to: 30, frequency: 60 }] })!;
+    expect(describeDiagram(h)).toMatch(/0 to 10, frequency density 2; 10 to 30, frequency density 3/);
+    expect(describeDiagram(h)).not.toMatch(/frequency": ?60|frequency 60/);
+    const overlapping = readDiagram({ type: "chart", chartType: "histogram", classIntervals: [{ from: 0, to: 10, frequency: 5 }, { from: 5, to: 20, frequency: 6 }] })!;
+    expect(diagramProblems("Work out the frequency.", "6", overlapping).join()).toMatch(/overlap/);
+  });
+
+  it("does not draw circle theorems it cannot draw", () => {
+    const theorem = readDiagram({ type: "labeled_shape", shape: "circle", vertices: [{ label: "A" }, { label: "B" }, { label: "O" }], angles: [{ vertex: "O", label: "124°" }] })!;
+    expect(diagramProblems("Find x.", "28°", theorem).join()).toMatch(/points and chords/);
+  });
+
+  it("does not draw a whole circle for a semicircle", () => {
+    const circle = readDiagram({ type: "labeled_shape", shape: "circle", circle: { radius: "4 cm", showRadius: true } })!;
+    expect(diagramProblems("A semicircle has radius 4 cm. Work out its area.", "8π", circle).join()).toMatch(/part of a circle/);
+    expect(diagramProblems("A circle has radius 4 cm. Work out its area.", "16π", circle)).toEqual([]);
+  });
+
+  it("catches a pie chart that prints the angle the question asks for", () => {
+    const pie = readDiagram({ type: "chart", chartType: "pie", slices: [{ label: "Apples", value: 120 }, { label: "Pears", value: 240 }] })!;
+    expect(diagramProblems("Work out the angle for apples.", "120°", pie).join()).toMatch(/shows the answer/);
+    expect(diagramProblems("60 pupils were asked. The angle for apples is 120°. How many chose apples?", "20", pie)).toEqual([]);
+  });
+
+  it("describes a picture in words for the checker", () => {
+    const d = triangle([["A", "B", "3 cm"], ["B", "C", "4 cm"]], [{ vertex: "B", label: "90°", right: true }]);
+    expect(describeDiagram(d)).toMatch(/AB labelled "3 cm"/);
+    expect(describeDiagram(d)).toMatch(/right angle/);
+  });
+});
+
+describe("which topics have pictures", () => {
+  it("knows a shape or graph topic from one that is not", () => {
+    expect(wantsDiagram("Area and perimeter")).toBe(true);
+    expect(wantsDiagram("Pythagoras' theorem")).toBe(true);
+    expect(wantsDiagram("Straight-line graphs")).toBe(true);
+    expect(wantsDiagram("Venn diagrams")).toBe(true);
+    expect(wantsDiagram("Expanding brackets")).toBe(false);
+    expect(wantsDiagram("Prime factors")).toBe(false);
+  });
+});
+
+describe("a question bar chart's scale", () => {
+  it("lands on every bar so each can be read exactly", () => {
+    expect(barScale([3, 5, 2, 4])).toEqual({ max: 5, step: 1, labelEvery: 1 });
+    expect(barScale([12, 18, 10])).toEqual({ max: 18, step: 2, labelEvery: 1 });
+    expect(barScale([14, 20, 17, 11])).toEqual({ max: 20, step: 1, labelEvery: 2 });
+    expect(barScale([150, 300, 250])).toEqual({ max: 300, step: 50, labelEvery: 1 });
+  });
+
+  it("gives up on values no readable scale lands on", () => {
+    expect(barScale([3.7, 12.1])).toBeNull();
+    expect(barScale([0, 0])).toBeNull();
+  });
+});

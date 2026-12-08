@@ -7,6 +7,7 @@
  * A sheet can only be asked for by the id of a topic in lib/grade-topics.ts,
  * so the number of sheets that can ever be written is the length of that list.
  */
+import { DIAGRAM_RULES, wantsDiagram } from "./question-diagram";
 import { gradeLabel, gradeTier, type GradeTopic } from "./grade-topics";
 import { SHEET_QUESTION_COUNT, type SheetQuestion } from "./topic-sheets";
 
@@ -49,7 +50,7 @@ Write exactly ${SHEET_QUESTION_COUNT} questions, in this order: 3 easy, 3 medium
 
 RULES FOR THE QUESTIONS
 • Every question must be on "${topic.name}" and on the GCSE specification.
-• Every question must be complete in words and symbols. There are NO diagrams, so never write "the diagram shows", "in the figure" or "as shown". If a shape, graph or table is needed, describe it fully in words with every value given.
+${wantsDiagram(topic.name, topic.covers, topic.strand) ? DIAGRAM_RULES : `• Every question must be complete in words and symbols. There are NO diagrams, so never write "the diagram shows", "in the figure" or "as shown". If a shape, graph or table is needed, describe it fully in words with every value given.`}
 • Choose numbers so the working is clean and the answer is exact, unless the question says how to round.
 • Plain, short sentences, the way a real exam paper is worded. UK spelling and units.
 • For a sequence, say what kind it is ("a linear sequence", "an arithmetic sequence", "a geometric sequence"), as exam papers do, so there is only one right answer.

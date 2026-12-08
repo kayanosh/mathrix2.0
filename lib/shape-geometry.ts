@@ -160,13 +160,28 @@ function anglesFromSideLabels(block: LabeledShapeBlock): LabeledShapeBlock {
   };
 }
 
-/** A "side" that is really the height: it says so, or it joins opposite corners. */
-export function isHeightMark(side: SideLabel, vertexLabels: string[]): boolean {
-  if (/\b(?:height|perpendicular|distance between)\b/i.test(side.label)) return true;
+/** A "side" of a four-sided shape that joins opposite corners. */
+function joinsOppositeCorners(side: SideLabel, vertexLabels: string[]): boolean {
   if (vertexLabels.length !== 4) return false;
   const from = vertexLabels.indexOf(side.from);
   const to = vertexLabels.indexOf(side.to);
   return from >= 0 && to >= 0 && Math.abs(from - to) === 2;
+}
+
+/**
+ * A "side" that is really the height: it says so, or it joins opposite corners
+ * of a parallelogram or trapezium. A rectangle's height is one of its sides,
+ * so a line across a rectangle is its diagonal (isDiagonal).
+ */
+export function isHeightMark(side: SideLabel, vertexLabels: string[], shape?: string): boolean {
+  if (/\b(?:height|perpendicular|distance between)\b/i.test(side.label)) return true;
+  if (shape === "rectangle" || shape === "square") return false;
+  return joinsOppositeCorners(side, vertexLabels);
+}
+
+/** A rectangle's or square's diagonal: a "side" from one corner to the opposite one. */
+export function isDiagonal(side: SideLabel, vertexLabels: string[], shape?: string): boolean {
+  return (shape === "rectangle" || shape === "square") && !isHeightMark(side, vertexLabels, shape) && joinsOppositeCorners(side, vertexLabels);
 }
 
 /** "4 cm (height)" → "4 cm". The dashed line already says it is the height. */
@@ -204,7 +219,7 @@ export function tidyShapeBlock(block: LabeledShapeBlock): LabeledShapeBlock {
 /** The height of a four-sided shape, if the block gives one. */
 export function shapeHeight(block: LabeledShapeBlock): { length: number | null; label: string } | null {
   const labels = (block.vertices ?? []).map((v) => v.label);
-  const mark = (block.sides ?? []).find((s) => isHeightMark(s, labels));
+  const mark = (block.sides ?? []).find((s) => isHeightMark(s, labels, block.shape));
   return mark ? { length: labelLength(mark.label), label: heightText(mark.label) } : null;
 }
 
@@ -212,7 +227,7 @@ export function shapeHeight(block: LabeledShapeBlock): { length: number | null; 
 function sideLength(block: LabeledShapeBlock, a: string, b: string): number | null {
   const labels = (block.vertices ?? []).map((v) => v.label);
   const side = (block.sides ?? []).find(
-    (s) => ((s.from === a && s.to === b) || (s.from === b && s.to === a)) && !isHeightMark(s, labels),
+    (s) => ((s.from === a && s.to === b) || (s.from === b && s.to === a)) && !isHeightMark(s, labels, block.shape),
   );
   return side ? labelLength(side.label) : null;
 }
@@ -356,7 +371,8 @@ export function describeShape(raw: LabeledShapeBlock): string {
   }
 
   for (const side of block.sides ?? []) {
-    if (isHeightMark(side, labels)) parts.push(`The height is ${heightText(side.label)}.`);
+    if (isHeightMark(side, labels, block.shape)) parts.push(`The height is ${heightText(side.label)}.`);
+    else if (isDiagonal(side, labels, block.shape)) parts.push(`The diagonal ${side.from}${side.to} is ${side.label}.`);
     else parts.push(`${side.from}${side.to} is ${side.label}.`);
   }
   // Every angle the same is said once. A regular hexagon was read out corner
@@ -509,7 +525,7 @@ export function altitudeFoot(points: Point[], apex: number): Point {
 export function triangleHeight(block: LabeledShapeBlock): { apex: number; label: string } | null {
   const labels = (block.vertices ?? []).map((v) => v.label);
   if (block.shape !== "triangle" || labels.length !== 3) return null;
-  const mark = (block.sides ?? []).find((s) => isHeightMark(s, labels));
+  const mark = (block.sides ?? []).find((s) => isHeightMark(s, labels, block.shape));
   if (!mark) return null;
   const apex = labels.indexOf(mark.from) >= 0 ? labels.indexOf(mark.from) : labels.indexOf(mark.to);
   return apex >= 0 ? { apex, label: heightText(mark.label) || "h" } : null;

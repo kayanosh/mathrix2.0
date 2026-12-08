@@ -3,6 +3,7 @@
 import { MonitorPlay } from "lucide-react";
 import InlineMath from "@/components/InlineMath";
 import type { SheetQuestion } from "@/lib/topic-sheets";
+import QuestionDiagram from "@/components/QuestionDiagram";
 
 /** A question as Mr Mathrix is asked it on the whiteboard: plain text, no $…$. */
 export const asWhiteboardQuestion = (q: SheetQuestion) => q.question.replace(/\$/g, "");
@@ -25,6 +26,7 @@ export function PaperQuestions({
               <p className="text-gray-900 leading-relaxed">
                 <InlineMath text={q.question} />
               </p>
+              <QuestionDiagram diagram={q.diagram} />
               <button
                 type="button"
                 onClick={() => onWatch(q)}
@@ -69,6 +71,7 @@ export function PaperMarkScheme({
               <p className="text-sm text-gray-500">
                 <InlineMath text={q.question} />
               </p>
+              <QuestionDiagram diagram={q.diagram} />
               <button
                 type="button"
                 onClick={() => onWatch(q)}

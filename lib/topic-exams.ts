@@ -12,6 +12,7 @@
  * (planExam), not from the model, so every subtopic is covered and the paper
  * climbs from easy to exam-style the way a real one does.
  */
+import { DIAGRAM_RULES, wantsDiagram } from "./question-diagram";
 import { GCSE_SYLLABUS, getSubtopicsForTier, qualificationFor, tierLabel } from "./syllabus";
 import { SHEET_BOARDS, type SheetBoard, type SheetQuestion, type SheetTier } from "./topic-sheets";
 import type { SyllabusTopic } from "@/types";
@@ -151,7 +152,7 @@ ${already}
 RULES FOR THE QUESTIONS
 • Each question tests the subtopic on its line, and nothing off the ${request.board} specification.
 • Make every question different. Each one has its own situation and its own numbers: never use the same bag, group, shape or set of numbers in two questions, and never ask the same thing twice.
-• Every question must be complete in words and symbols. There are NO diagrams in this exam, so never write "the diagram shows", "in the figure" or "as shown". If a shape, graph or table is needed, describe it fully in words with every value given.
+${wantsDiagram(request.topic.name, ...slots.map((s) => s.subtopic)) ? DIAGRAM_RULES : `• Every question must be complete in words and symbols. There are NO diagrams in this exam, so never write "the diagram shows", "in the figure" or "as shown". If a shape, graph or table is needed, describe it fully in words with every value given.`}
 • Choose numbers so the working is clean and the answer is exact, unless the question tells the student how to round.
 • Plain, short sentences, the way a real exam paper is worded. UK spelling and units.
 • For a sequence, say what kind it is ("a linear sequence", "an arithmetic sequence", "a geometric sequence"), as exam papers do, so there is only one right answer.

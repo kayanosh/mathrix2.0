@@ -18,6 +18,7 @@ import type { GradeSheet } from "@/lib/grade-sheets";
 import type { SheetQuestion } from "@/lib/topic-sheets";
 import { answerMatches } from "@/lib/grade-answer";
 import { loadProgress, recordAnswer, saveProgress, type GradeProgress } from "@/lib/grade-progress";
+import QuestionDiagram from "@/components/QuestionDiagram";
 
 type Result = "right" | "wrong" | null;
 
@@ -64,6 +65,7 @@ function QuestionCard({
       <div className="mt-2 text-gray-900 leading-relaxed">
         <InlineMath text={q.question} />
       </div>
+      <QuestionDiagram diagram={q.diagram} />
 
       <div className="mt-4 flex flex-col sm:flex-row gap-2">
         <input
