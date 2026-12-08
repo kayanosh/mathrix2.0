@@ -33,6 +33,7 @@ import type {
   VennDiagramBlock,
 } from "@/types/whiteboard";
 import { describeShape, labelLength, tidyShapeBlock } from "@/lib/shape-geometry";
+import { CIRCLE_RULE, circleLabels, circleProblems, describeCircle, fitCircle, readCircleDiagram, type CircleTheoremBlock } from "@/lib/circle-diagram";
 
 /* eslint-disable @typescript-eslint/no-require-imports */
 const nerdamer = require("nerdamer");
@@ -45,7 +46,8 @@ export type QuestionDiagram =
   | TableBlock
   | VennDiagramBlock
   | ProbabilityTreeBlock
-  | NumberLineBlock;
+  | NumberLineBlock
+  | CircleTheoremBlock;
 
 const SHAPES = new Set([
   "triangle",
@@ -77,6 +79,17 @@ const range = (v: unknown): [number, number] | null => {
  * The diagram in a writer's reply, if it is one the site can draw. Anything
  * else is null: the question is then judged as if it had no picture.
  */
+const PICTURE_TYPES = new Set(["labeled_shape", "coordinate_graph", "chart", "table", "venn_diagram", "probability_tree", "number_line", "circle_theorem"]);
+
+/**
+ * A question's picture: its "diagram", or a picture the writer put under
+ * another name ("shape", "graph"…), which it sometimes does.
+ */
+export function pictureOf(question: Record<string, unknown>): unknown {
+  if (question.diagram) return question.diagram;
+  return Object.values(question).find((v) => isObject(v) && PICTURE_TYPES.has(String(v.type)));
+}
+
 export function readDiagram(raw: unknown): QuestionDiagram | null {
   if (!isObject(raw)) return null;
   switch (raw.type) {
@@ -96,7 +109,7 @@ export function readDiagram(raw: unknown): QuestionDiagram | null {
       const plots = (Array.isArray(raw.plots) ? raw.plots : [])
         .filter(isObject)
         .filter((p) => typeof p.fn === "string" && p.fn.trim())
-        .map((p) => ({ equation: String(p.equation ?? ""), fn: String(p.fn), ...(p.label ? { label: String(p.label) } : {}) }));
+        .map((p) => ({ equation: String(p.equation ?? ""), fn: inX(String(p.fn)), ...(p.label ? { label: String(p.label) } : {}) }));
       // Points as the graph draws them: { point: { x, y }, label }. Written either way.
       const points = (Array.isArray(raw.points) ? raw.points : [])
         .filter(isObject)
@@ -129,6 +142,8 @@ export function readDiagram(raw: unknown): QuestionDiagram | null {
       return Array.isArray(raw.sets) && Array.isArray(raw.regions) && raw.sets.length >= 1 ? (raw as unknown as VennDiagramBlock) : null;
     case "probability_tree":
       return Array.isArray(raw.branches) && raw.branches.length >= 2 ? (raw as unknown as ProbabilityTreeBlock) : null;
+    case "circle_theorem":
+      return readCircleDiagram(raw);
     case "number_line": {
       const r = range(raw.range);
       return r ? ({ ...(raw as unknown as NumberLineBlock), range: r } as NumberLineBlock) : null;
@@ -136,6 +151,16 @@ export function readDiagram(raw: unknown): QuestionDiagram | null {
     default:
       return null;
   }
+}
+
+const FUNCTION_NAMES = new Set(["Math", "sin", "cos", "tan", "sqrt", "abs", "log", "exp", "pow", "PI", "pi"]);
+
+/** A line written in one other letter ("12 - t**2/4") is drawn against x, the only letter the graph knows. */
+function inX(fn: string): string {
+  const letters = new Set((fn.match(/[A-Za-z_]+/g) ?? []).filter((w) => !FUNCTION_NAMES.has(w)));
+  if (letters.size !== 1) return fn;
+  const [letter] = [...letters];
+  return letter.length === 1 && letter !== "x" ? fn.replace(new RegExp(`\\b${letter}\\b`, "g"), "x") : fn;
 }
 
 // ── Checks ────────────────────────────────────────────────────────────────────
@@ -216,6 +241,8 @@ export function diagramLabels(d: QuestionDiagram): string[] {
       return [...d.plots.map((p) => p.equation), ...(d.points ?? []).map((p) => p.label ?? "")].filter(Boolean);
     case "number_line":
       return (d.markers ?? []).map((m) => m.label ?? "").filter(Boolean);
+    case "circle_theorem":
+      return circleLabels(d);
     case "chart": {
       // A question's pie chart prints its angles when they add up to 360 (ChartRenderer's QuestionPieChart).
       const slices = d.chartType === "pie" ? (d.slices ?? []) : [];
@@ -233,6 +260,15 @@ function answerNumber(answer: string): number | null {
   return found.length === 1 ? found[0] : null;
 }
 
+/** The answer's single number, and whether it is an angle in degrees ("48°") or a letter's value ("x = 32"). */
+function answerAngle(answer: string): { value: number; inDegrees: boolean } | null {
+  const value = answerNumber(answer);
+  return value === null ? null : { value, inDegrees: /°|\\circ|\bdegrees?\b/i.test(answer) };
+}
+
+/** A label that names something to find: a letter, a letter in degrees, or "?". */
+const UNKNOWN_LABEL = /^\s*\$?\s*(?:\\theta|[a-zθ?])\s*(?:°|\^\s*\{?\s*\\circ\s*\}?)?\s*\$?\s*$/i;
+
 const near = (a: number, b: number, tolerance = 0.01) => Math.abs(a - b) <= tolerance * Math.max(1, Math.abs(a), Math.abs(b));
 
 /**
@@ -243,6 +279,8 @@ const near = (a: number, b: number, tolerance = 0.01) => Math.abs(a - b) <= tole
  * Pythagoras at exactly one corner, the right angle is moved there.
  */
 export function repairDiagram(question: string, answer: string, d: QuestionDiagram): QuestionDiagram {
+  // A circle's points are placed so its angles are the sizes the question says.
+  if (d.type === "circle_theorem") return fitCircle(d, answerAngle(answer));
   if (d.type !== "labeled_shape" || d.shape !== "triangle") return d;
   const corners = (d.vertices ?? []).map((v) => v.label);
   const angles = d.angles ?? [];
@@ -393,7 +431,7 @@ function shapeProblems(question: string, d: LabeledShapeBlock): string[] {
   // The site draws a circle with its centre, radius and diameter, not points on it
   // joined by chords: a circle theorem's picture would show angles hanging in the air.
   if (d.shape === "circle" && ((d.angles ?? []).length > 0 || (d.vertices ?? []).length > 1 || (d.sides ?? []).length > 0)) {
-    problems.push("the site cannot draw points and chords on a circle");
+    problems.push("points and chords on a circle are drawn as a circle theorem picture, not a plain circle");
   }
 
   // The site draws whole circles only: a semicircle or sector drawn whole is a different shape.
@@ -442,7 +480,7 @@ function shapeProblems(question: string, d: LabeledShapeBlock): string[] {
 function graphProblems(question: string, d: CoordinateGraphBlock): string[] {
   const problems: string[] = [];
   const [lo, hi] = d.xRange;
-  if (hi - lo > 100 || d.yRange[1] - d.yRange[0] > 1000) problems.push("the axes are too long to read");
+  if (hi - lo > 1e5 || d.yRange[1] - d.yRange[0] > 1e7) problems.push("the axes are too long to read");
   for (const plot of d.plots) {
     const xs = Array.from({ length: 21 }, (_, i) => lo + ((hi - lo) * i) / 20);
     const drawn = xs.filter((x) => Number.isFinite(evaluatePlot(plot.fn, x))).length;
@@ -519,14 +557,23 @@ export function diagramProblems(question: string, answer: string, d: QuestionDia
     case "chart":
       problems.push(...chartProblems(d));
       break;
+    case "circle_theorem":
+      problems.push(...circleProblems(question, answerAngle(answer), d));
+      break;
     case "number_line":
       if (!(Number(d.tickInterval) > 0)) problems.push("the number line has no steps");
+      if (/\b(show|represent|draw|illustrate|mark)\b[^.?]*\bnumber line\b/i.test(question) && ((d.markers ?? []).length > 0 || (d.shading ?? []).length > 0)) {
+        problems.push("the number line already shows what the pupil must draw on it");
+      }
       break;
   }
 
   // The answer must not be written on the picture, unless the question gives it too.
+  // When the picture names what to find with a letter, a number equal to the
+  // answer is a given (corresponding angles, angles in the same segment), not the answer.
   const wanted = answerNumber(answer);
-  if (wanted !== null && d.type !== "table" && (d.type !== "chart" || d.chartType === "pie")) {
+  const marksTheUnknown = diagramLabels(d).some((label) => UNKNOWN_LABEL.test(label));
+  if (wanted !== null && !marksTheUnknown && d.type !== "table" && (d.type !== "chart" || d.chartType === "pie")) {
     const given = new Set(numbersIn(question).map((n) => Math.abs(n)));
     const shown = diagramLabels(d).flatMap(numbersIn).map((n) => Math.abs(n));
     if (shown.some((n) => near(n, Math.abs(wanted), 1e-9)) && !given.has(Math.abs(wanted))) problems.push("the diagram shows the answer");
@@ -551,16 +598,23 @@ export function describeDiagram(d: QuestionDiagram): string {
       }. Points: ${(d.points ?? []).map((p) => `${p.label ? `${p.label} ` : ""}(${p.point.x}, ${p.point.y})`).join("; ") || "none"}.`;
     case "table":
       return `A table. Headings: ${d.headers.join(" | ")}. Rows: ${d.rows.map((r) => r.join(" | ")).join(" / ")}.`;
-    case "chart":
+    case "chart": {
+      const axes = [d.xLabel && `the axis across is labelled "${d.xLabel}"`, d.yLabel && `the axis up the side is labelled "${d.yLabel}"`].filter(Boolean);
+      const axesSaid = axes.length ? ` ${axes.join(" and ")}.` : d.chartType === "pie" ? "" : " Its axes have no labels.";
       // What the pupil reads off a histogram is each bar's frequency density, not its frequency.
       if (d.chartType === "histogram" && d.classIntervals?.length) {
-        return `A histogram${d.title ? ` titled "${d.title}"` : ""}, with frequency density up the side and no frequencies printed. Bars: ${d.classIntervals
+        return `A histogram${d.title ? ` titled "${d.title}"` : ""}, with frequency density up the side and no frequencies printed.${axesSaid} Bars: ${d.classIntervals
           .map((c) => `${c.from} to ${c.to}, frequency density ${Math.round((c.frequency / (c.to - c.from)) * 1000) / 1000}`)
           .join("; ")}.`;
       }
-      return `A ${d.chartType.replace("_", " ")} chart${d.title ? ` titled "${d.title}"` : ""}: ${JSON.stringify(
+      if (d.chartType === "box_plot" && d.boxPlot) {
+        const b = d.boxPlot;
+        return `A box plot drawn over a scale, its values not printed (they are read off the scale): lowest ${b.min}, lower quartile ${b.q1}, median ${b.median}, upper quartile ${b.q3}, highest ${b.max}.${axesSaid}`;
+      }
+      return `A ${d.chartType.replace("_", " ")} chart${d.title ? ` titled "${d.title}"` : ""}, drawn on a grid with a scale on each axis.${axesSaid} Values: ${JSON.stringify(
         d.bars ?? d.slices ?? d.classIntervals ?? d.boxPlot ?? d.cumulativePoints ?? { labels: d.labels, series: d.series },
       )}.`;
+    }
     case "venn_diagram":
       return `A Venn diagram of ${d.sets.map((s) => s.label).join(" and ")}${d.universalTotal ? `, ${d.universalTotal} in all` : ""}. Regions: ${d.regions
         .map((r) => `${r.region} = ${r.value}`)
@@ -570,8 +624,15 @@ export function describeDiagram(d: QuestionDiagram): string {
         bs.map((b) => `${"  ".repeat(depth)}${b.event}: ${b.probability}${b.children?.length ? `\n${walk(b.children, depth + 1)}` : ""}`).join("\n");
       return `A probability tree (${d.rootLabel}):\n${walk(d.branches, 0)}`;
     }
-    case "number_line":
-      return `A number line from ${d.range[0]} to ${d.range[1]}, marked at ${(d.markers ?? []).map((m) => `${m.value}${m.style === "open" ? " (open circle)" : " (filled circle)"}`).join(", ")}.`;
+    case "circle_theorem":
+      return describeCircle(d);
+    case "number_line": {
+      const marks = (d.markers ?? []).map((m) => `${m.value}${m.style === "open" ? " (open circle)" : " (filled circle)"}`);
+      const shaded = (d.shading ?? []).map((s) => `${s.fromInfinity ? "everything below" : s.from} to ${s.toInfinity ? "everything above" : s.to}`);
+      return `A number line from ${d.range[0]} to ${d.range[1]} in steps of ${d.tickInterval}${
+        marks.length ? `, marked at ${marks.join(", ")}` : ", with nothing marked on it (for the pupil to draw on)"
+      }${shaded.length ? `, with a line drawn from ${shaded.join(" and ")}` : ""}.`;
+    }
   }
 }
 
@@ -589,19 +650,21 @@ export function wantsDiagram(...about: Array<string | undefined | null>): boolea
  * What the writer is told about pictures, for a topic that has them. It goes in
  * place of the "there are NO diagrams" rule.
  */
-export const DIAGRAM_RULES = `• PICTURES: where a GCSE paper would show a picture (a shape, a graph, a chart, a table, a Venn diagram, a probability tree, a number line), give the question a "diagram" for the site to draw. In this topic most questions should have one: every question about a particular shape, angle, graph or chart gets its picture, even when its numbers are in the words too (a circle with its radius or diameter marked, a triangle with its sides). Leave it out only when there is nothing to draw (a rule for any regular polygon, a sum), or the shape is not in the list below (there is no semicircle, sector or arc, and a circle shows only its radius or diameter, not points, chords or tangents: those questions have no picture and give everything in words).
+export const DIAGRAM_RULES = `• PICTURES: where a GCSE paper would show a picture (a shape, a graph, a chart, a table, a Venn diagram, a probability tree, a number line), give the question a "diagram" for the site to draw. In this topic most questions should have one: every question about a particular shape, angle, graph or chart gets its picture, even when its numbers are in the words too (a circle with its radius or diameter marked, a triangle with its sides). Leave it out only when there is nothing to draw (a rule for any regular polygon, a sum), or the shape is not in the list below (there is no semicircle, sector or arc: those questions have no picture and give everything in words). A plain circle shows only its radius or diameter; points, chords and tangents on a circle use the circle theorem picture.
 • You do not draw: you describe, and the site draws it exactly from your numbers. So every number must be right and agree with the question. Label what the pupil is given; label what they must find with a letter (x, y, θ) and never with its value. The answer must NOT appear on the diagram.
+• Never ask for something the pupil just reads off the picture as it is drawn (a histogram's frequency density, a plotted point's value): ask for what is worked out from it. Call the picture what it is (a graph is not a table).
 • The picture must show everything the question says it shows. If it cannot (a shape cut out of another, two shapes together, a shape not in the list below), leave the picture out and give every number in the words.
 • A question with a diagram may say "The diagram shows…", and may give the lengths and angles only on the diagram, as exam papers do. The question must still say clearly what to find.
 • A shape must be able to exist: a triangle's sides must fit together and its angles add to 180°; a right-angled triangle's sides must fit Pythagoras with the longest side opposite the right angle.
-• Use one of these, exactly as written (only the fields shown):
+• Put the picture in the question's "diagram" field, as one of these, exactly as written (only the fields shown):
   shape: { "type": "labeled_shape", "shape": "triangle" | "rectangle" | "square" | "parallelogram" | "trapezium" | "polygon" | "circle", "vertices": [{ "label": "A" }, …], "sides": [{ "from": "A", "to": "B", "label": "5 cm" }], "angles": [{ "vertex": "B", "degrees": 90, "label": "90°", "isRightAngle": true }], "circle": { "radius": "4 cm", "showRadius": true } }
+${CIRCLE_RULE}
   L-shape: { "type": "labeled_shape", "shape": "rectilinear", "rectilinear": { "width": 10, "height": 8, "notchWidth": 4, "notchHeight": 3, "unit": "cm" } }
   cuboid: { "type": "labeled_shape", "shape": "cuboid", "dimensions": [length, width, height] }
   parallel lines: { "type": "labeled_shape", "shape": "parallel_lines", "parallel": { "relation": "co-interior", "angles": [{ "at": "top", "corner": "below-right", "label": "70°" }, { "label": "x" }] } }   (for two marked angles, give "relation": "corresponding" | "alternate" | "co-interior" | "vertically opposite" | "on a straight line" and the site places the second angle; it must be the relation the question relies on)
-  graph: { "type": "coordinate_graph", "xRange": [-5, 5], "yRange": [-5, 10], "plots": [{ "equation": "y = 2x + 1", "fn": "2*x + 1" }], "points": [{ "x": 1, "y": 3, "label": "A" }] }   ("fn" is the same line in JavaScript, using * and **)
-  chart: { "type": "chart", "chartType": "bar" | "pie" | "histogram" | "box_plot" | "cumulative_frequency", "title": "…", "bars": [{ "label": "Mon", "value": 12 }], "slices": [{ "label": "Red", "value": 30 }], "classIntervals": [{ "from": 0, "to": 10, "frequency": 5 }], "boxPlot": { "min": 2, "q1": 5, "median": 8, "q3": 12, "max": 20 }, "cumulativePoints": [{ "upperBound": 10, "cumulativeFrequency": 4 }] }   (only the field for its chartType)
+  graph: { "type": "coordinate_graph", "xRange": [-5, 5], "yRange": [-5, 10], "plots": [{ "equation": "y = 2x + 1", "fn": "2*x + 1" }], "points": [{ "x": 1, "y": 3, "label": "A" }], "xLabel": "…", "yLabel": "…" }   ("fn" is the same line in JavaScript, in x, using * and **; a scatter graph is "points" with no "plots", and its axes are labelled with what they measure and the units)
+  chart: { "type": "chart", "chartType": "bar" | "pie" | "histogram" | "box_plot" | "cumulative_frequency", "title": "…", "bars": [{ "label": "Mon", "value": 12 }], "slices": [{ "label": "Red", "value": 30 }], "classIntervals": [{ "from": 0, "to": 10, "frequency": 5 }], "boxPlot": { "min": 2, "q1": 5, "median": 8, "q3": 12, "max": 20 }, "cumulativePoints": [{ "upperBound": 10, "cumulativeFrequency": 4 }], "xLabel": "Time (minutes)", "yLabel": "Cumulative frequency" }   (only the field for its chartType; label the axes, with units, so an answer's units come from the picture. A pupil reads values off a scale: a box plot and a cumulative frequency graph print none of their values)
   table: { "type": "table", "headers": ["Score", "Frequency"], "rows": [["1", "4"], ["2", "7"]] }
   Venn: { "type": "venn_diagram", "sets": [{ "label": "A" }, { "label": "B" }], "regions": [{ "region": "A_only", "value": "12" }, { "region": "A_and_B", "value": "5" }, { "region": "B_only", "value": "8" }, { "region": "neither", "value": "3" }], "universalTotal": 28 }
   tree: { "type": "probability_tree", "rootLabel": "First pick", "branches": [{ "event": "Red", "probability": "\\\\frac{3}{5}", "probabilityValue": 0.6, "children": [ … the same … ] }, { "event": "Blue", "probability": "\\\\frac{2}{5}", "probabilityValue": 0.4 }] }   (a branch the pupil must find has "probability": "x")
-  number line: { "type": "number_line", "range": [-3, 6], "tickInterval": 1, "markers": [{ "value": 2, "style": "open" }], "shading": [{ "from": 2, "to": 6, "toInfinity": true }] }`;
+  number line: { "type": "number_line", "range": [-3, 6], "tickInterval": 1, "markers": [{ "value": 2, "style": "open" }], "shading": [{ "from": 2, "to": 6, "toInfinity": true }] }   (when the pupil must show an inequality on the number line, give it with no markers and no shading, and say in the answer what they draw: "open circle at 4, filled circle at 9, joined by a line")`;

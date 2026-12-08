@@ -6,7 +6,7 @@ import type { ChartBlock } from "@/types/whiteboard";
 import InlineMath from "@/components/InlineMath";
 import { inlineMathToPlainText } from "@/lib/inline-math";
 import { lineChartData } from "@/lib/line-chart";
-import { barScale, useQuestionMode } from "./question-mode";
+import { barScale, niceAxis, stepsAlong, useQuestionMode } from "./question-mode";
 
 interface Props {
   block: ChartBlock;
@@ -23,6 +23,8 @@ export default function ChartRenderer({ block, baseDelay }: Props) {
     if (scale) return <QuestionBarChart block={block} scale={scale} />;
   }
   if (question && block.chartType === "pie") return <QuestionPieChart block={block} />;
+  if (question && block.chartType === "box_plot" && block.boxPlot) return <QuestionBoxPlot block={block} />;
+  if (question && block.chartType === "cumulative_frequency" && (block.cumulativePoints?.length ?? 0) >= 2) return <QuestionCumulativeFrequency block={block} />;
   // A histogram given by its classes (the bar drawer only knew plain bars, so drew nothing).
   if (block.chartType === "histogram" && block.classIntervals?.length) return <HistogramChart block={block} />;
   switch (block.chartType) {
@@ -866,6 +868,141 @@ function HistogramChart({ block }: { block: ChartBlock }) {
         )}
         <text x={16} y={padding.top + innerH / 2} textAnchor="middle" fill="#475569" fontSize="12" fontWeight="700" transform={`rotate(-90, 16, ${padding.top + innerH / 2})`}>
           {block.yLabel ? inlineMathToPlainText(block.yLabel) : "Frequency density"}
+        </text>
+      </svg>
+    </div>
+  );
+}
+
+/* ── A question's box plot and cumulative frequency graph ── */
+// On graph paper with a scale, as on an exam paper, and no values printed:
+// reading the median or the quartiles off the scale is usually the question.
+
+const GRID_MINOR = "#eef2f7";
+const GRID_MAJOR = "#cbd5e1";
+const INK = "#334155";
+
+function QuestionBoxPlot({ block }: { block: ChartBlock }) {
+  const bp = block.boxPlot;
+  if (!bp) return null;
+  // A little room beyond the whiskers, so neither end sits on the edge.
+  const room = (bp.max - bp.min) * 0.06;
+  const axis = niceAxis(block.xRange?.[0] ?? bp.min - room, block.xRange?.[1] ?? bp.max + room, 8);
+  const width = 420;
+  const height = 170;
+  const padding = { top: 16, right: 20, bottom: 50, left: 20 };
+  const floor = height - padding.bottom;
+  const xPos = (v: number) => padding.left + ((v - axis.from) / (axis.to - axis.from)) * (width - padding.left - padding.right);
+  const boxY = 34;
+  const boxH = 56;
+  const mid = boxY + boxH / 2;
+
+  return (
+    <div>
+      {block.title && (
+        <p className="mb-1 text-center text-sm font-semibold text-slate-700">
+          <InlineMath text={block.title} />
+        </p>
+      )}
+      <svg viewBox={`0 0 ${width} ${height}`} className="mx-auto w-full max-w-md" role="img" aria-label={`Box plot${block.title ? `: ${inlineMathToPlainText(block.title)}` : ""}`}>
+        {stepsAlong(axis.from, axis.to, axis.minor).map((v) => (
+          <line key={`m${v}`} x1={xPos(v)} y1={padding.top} x2={xPos(v)} y2={floor} stroke={GRID_MINOR} strokeWidth="1" />
+        ))}
+        {stepsAlong(axis.from, axis.to, axis.step).map((v) => (
+          <g key={v}>
+            <line x1={xPos(v)} y1={padding.top} x2={xPos(v)} y2={floor + 5} stroke={GRID_MAJOR} strokeWidth="1" />
+            <text x={xPos(v)} y={floor + 19} textAnchor="middle" fill={INK} fontSize="12" fontWeight="600">
+              {v}
+            </text>
+          </g>
+        ))}
+        <line x1={padding.left} y1={floor} x2={width - padding.right} y2={floor} stroke={INK} strokeWidth="1.5" />
+        <line x1={xPos(bp.min)} y1={mid} x2={xPos(bp.q1)} y2={mid} stroke={INK} strokeWidth="2" />
+        <line x1={xPos(bp.q3)} y1={mid} x2={xPos(bp.max)} y2={mid} stroke={INK} strokeWidth="2" />
+        <line x1={xPos(bp.min)} y1={boxY + 12} x2={xPos(bp.min)} y2={boxY + boxH - 12} stroke={INK} strokeWidth="2" />
+        <line x1={xPos(bp.max)} y1={boxY + 12} x2={xPos(bp.max)} y2={boxY + boxH - 12} stroke={INK} strokeWidth="2" />
+        <rect x={xPos(bp.q1)} y={boxY} width={xPos(bp.q3) - xPos(bp.q1)} height={boxH} fill={BAR_COLORS[0]} fillOpacity={0.25} stroke={INK} strokeWidth="2" />
+        <line x1={xPos(bp.median)} y1={boxY} x2={xPos(bp.median)} y2={boxY + boxH} stroke={INK} strokeWidth="2.5" />
+        {block.xLabel && (
+          <text x={width / 2} y={height - 8} textAnchor="middle" fill="#475569" fontSize="12" fontWeight="700">
+            {inlineMathToPlainText(block.xLabel)}
+          </text>
+        )}
+      </svg>
+    </div>
+  );
+}
+
+function QuestionCumulativeFrequency({ block }: { block: ChartBlock }) {
+  const given = (block.cumulativePoints || []).filter((p) => Number.isFinite(p.upperBound) && Number.isFinite(p.cumulativeFrequency));
+  if (given.length < 2) return null;
+  // The curve starts at nought at the bottom of the first class, as it is plotted on paper.
+  const first = given[0];
+  const start = first.cumulativeFrequency > 0 ? Math.max(block.xRange?.[0] ?? -Infinity, first.upperBound - (given[1].upperBound - first.upperBound)) : null;
+  const points = start !== null && start < first.upperBound ? [{ upperBound: start, cumulativeFrequency: 0 }, ...given] : given;
+  const x = niceAxis(block.xRange?.[0] ?? points[0].upperBound, block.xRange?.[1] ?? points[points.length - 1].upperBound, 10);
+  const y = niceAxis(0, block.yRange?.[1] ?? Math.max(...points.map((p) => p.cumulativeFrequency)), 10);
+  const width = 420;
+  const height = 320;
+  const padding = { top: 14, right: 16, bottom: 52, left: block.yLabel ? 62 : 46 };
+  const innerW = width - padding.left - padding.right;
+  const innerH = height - padding.top - padding.bottom;
+  const floor = height - padding.bottom;
+  const xPos = (v: number) => padding.left + ((v - x.from) / (x.to - x.from)) * innerW;
+  const yPos = (v: number) => floor - ((v - y.from) / (y.to - y.from)) * innerH;
+
+  return (
+    <div>
+      {block.title && (
+        <p className="mb-1 text-center text-sm font-semibold text-slate-700">
+          <InlineMath text={block.title} />
+        </p>
+      )}
+      <svg viewBox={`0 0 ${width} ${height}`} className="mx-auto w-full max-w-md" role="img" aria-label={`Cumulative frequency graph${block.title ? `: ${inlineMathToPlainText(block.title)}` : ""}`}>
+        {stepsAlong(x.from, x.to, x.minor).map((v) => (
+          <line key={`xm${v}`} x1={xPos(v)} y1={padding.top} x2={xPos(v)} y2={floor} stroke={GRID_MINOR} strokeWidth="1" />
+        ))}
+        {stepsAlong(y.from, y.to, y.minor).map((v) => (
+          <line key={`ym${v}`} x1={padding.left} y1={yPos(v)} x2={width - padding.right} y2={yPos(v)} stroke={GRID_MINOR} strokeWidth="1" />
+        ))}
+        {stepsAlong(x.from, x.to, x.step).map((v) => (
+          <g key={`x${v}`}>
+            <line x1={xPos(v)} y1={padding.top} x2={xPos(v)} y2={floor + 5} stroke={GRID_MAJOR} strokeWidth="1" />
+            <text x={xPos(v)} y={floor + 19} textAnchor="middle" fill={INK} fontSize="12" fontWeight="600">
+              {v}
+            </text>
+          </g>
+        ))}
+        {stepsAlong(y.from, y.to, y.step).map((v) => (
+          <g key={`y${v}`}>
+            <line x1={padding.left - 5} y1={yPos(v)} x2={width - padding.right} y2={yPos(v)} stroke={GRID_MAJOR} strokeWidth="1" />
+            <text x={padding.left - 8} y={yPos(v) + 4} textAnchor="end" fill={INK} fontSize="12" fontWeight="600">
+              {v}
+            </text>
+          </g>
+        ))}
+        <line x1={padding.left} y1={padding.top} x2={padding.left} y2={floor} stroke={INK} strokeWidth="1.5" />
+        <line x1={padding.left} y1={floor} x2={width - padding.right} y2={floor} stroke={INK} strokeWidth="1.5" />
+        <path
+          d={points.map((p, i) => `${i === 0 ? "M" : "L"} ${xPos(p.upperBound)},${yPos(p.cumulativeFrequency)}`).join(" ")}
+          fill="none"
+          stroke="#4f46e5"
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+        />
+        {points.map((p, i) => (
+          <g key={i} stroke="#4f46e5" strokeWidth="2">
+            <line x1={xPos(p.upperBound) - 4} y1={yPos(p.cumulativeFrequency) - 4} x2={xPos(p.upperBound) + 4} y2={yPos(p.cumulativeFrequency) + 4} />
+            <line x1={xPos(p.upperBound) - 4} y1={yPos(p.cumulativeFrequency) + 4} x2={xPos(p.upperBound) + 4} y2={yPos(p.cumulativeFrequency) - 4} />
+          </g>
+        ))}
+        {block.xLabel && (
+          <text x={padding.left + innerW / 2} y={height - 8} textAnchor="middle" fill="#475569" fontSize="12" fontWeight="700">
+            {inlineMathToPlainText(block.xLabel)}
+          </text>
+        )}
+        <text x={15} y={padding.top + innerH / 2} textAnchor="middle" fill="#475569" fontSize="12" fontWeight="700" transform={`rotate(-90, 15, ${padding.top + innerH / 2})`}>
+          {block.yLabel ? inlineMathToPlainText(block.yLabel) : "Cumulative frequency"}
         </text>
       </svg>
     </div>

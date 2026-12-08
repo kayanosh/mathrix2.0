@@ -14,7 +14,7 @@
  *   - A question whose answer the checking model does not agree with is taken
  *     off the sheet. A wrong mark scheme is worse than a shorter sheet.
  */
-import { DIAGRAM_RULES, describeDiagram, diagramProblems, readDiagram, repairDiagram, wantsDiagram, type QuestionDiagram } from "./question-diagram";
+import { DIAGRAM_RULES, describeDiagram, diagramProblems, pictureOf, readDiagram, repairDiagram, wantsDiagram, type QuestionDiagram } from "./question-diagram";
 import { GCSE_SYLLABUS, getSubtopicsForTier, isHigherOnly, qualificationFor, tierLabel } from "./syllabus";
 import { mathsInDollars, restoreLatex } from "./maths-text";
 import { plainLanguage } from "./plain-language";
@@ -220,7 +220,7 @@ export function parseSheetQuestions(raw: string, limit = SHEET_QUESTION_COUNT): 
     if (!question || !answer) continue;
     // A picture is drawn from the writer's description, and kept only if it
     // can exist, agrees with the question and does not show the answer.
-    const read = readDiagram(q.diagram);
+    const read = readDiagram(pictureOf(q));
     const diagram = read ? repairDiagram(question, answer, read) : null;
     if (diagram) {
       const problems = diagramProblems(question, answer, diagram);

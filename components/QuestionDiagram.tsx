@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import BlockRenderer from "@/components/whiteboard/BlockRenderer";
+import CircleTheoremDiagram from "@/components/CircleTheoremDiagram";
 import { QuestionModeContext } from "@/components/whiteboard/blocks/question-mode";
 import type { QuestionDiagram as Diagram } from "@/lib/question-diagram";
 
@@ -21,10 +22,14 @@ export default function QuestionDiagram({ diagram, className = "" }: { diagram: 
       className={`my-3 w-full max-w-md rounded-xl border border-gray-200 bg-white p-3 ${className}`}
       style={{ "--font-caveat": PLAIN_TYPE } as CSSProperties}
     >
-      <QuestionModeContext.Provider value={true}>
-        <BlockRenderer block={diagram} index={0} baseDelay={0} />
-      </QuestionModeContext.Provider>
-      {diagram.type === "labeled_shape" && (
+      {diagram.type === "circle_theorem" ? (
+        <CircleTheoremDiagram diagram={diagram} />
+      ) : (
+        <QuestionModeContext.Provider value={true}>
+          <BlockRenderer block={diagram} index={0} baseDelay={0} />
+        </QuestionModeContext.Provider>
+      )}
+      {(diagram.type === "labeled_shape" || diagram.type === "circle_theorem") && (
         <figcaption className="mt-1 text-right text-[11px] italic text-gray-400">Not drawn accurately</figcaption>
       )}
     </figure>

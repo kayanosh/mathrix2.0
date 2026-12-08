@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  */
-import { barScale } from "@/components/whiteboard/blocks/question-mode";
+import { barScale, niceAxis, stepsAlong } from "@/components/whiteboard/blocks/question-mode";
 import { describeDiagram, diagramProblems, evaluatePlot, plotMatchesEquation, readDiagram, repairDiagram, wantsDiagram } from "@/lib/question-diagram";
 
 const triangle = (sides: Array<[string, string, string]>, angles: Array<{ vertex: string; label: string; right?: boolean }> = []) =>
@@ -182,6 +182,27 @@ describe("other pictures", () => {
     expect(diagramProblems("Find x.", "28°", theorem).join()).toMatch(/points and chords/);
   });
 
+  it("gives an empty number line when the pupil must draw on it", () => {
+    const line = (markers: unknown[]) => readDiagram({ type: "number_line", range: [0, 12], tickInterval: 1, markers, shading: [] })!;
+    const ask = "Write an inequality for w. Show it on the number line.";
+    expect(diagramProblems(ask, "4 < w ≤ 9", line([{ value: 4, style: "open" }])).join()).toMatch(/already shows/);
+    expect(diagramProblems(ask, "4 < w ≤ 9", line([]))).toEqual([]);
+    expect(describeDiagram(line([]))).toMatch(/nothing marked on it/);
+  });
+
+  it("tells the checker a chart's axes, with their units", () => {
+    const h = readDiagram({ type: "chart", chartType: "histogram", xLabel: "Time (minutes)", classIntervals: [{ from: 0, to: 10, frequency: 20 }] })!;
+    expect(describeDiagram(h)).toMatch(/across is labelled "Time \(minutes\)"/);
+    const box = readDiagram({ type: "chart", chartType: "box_plot", boxPlot: { min: 2, q1: 5, median: 8, q3: 12, max: 20 } })!;
+    expect(describeDiagram(box)).toMatch(/values not printed/);
+  });
+
+  it("draws a line written in t against x, and does not refuse long axes", () => {
+    const g = readDiagram({ type: "coordinate_graph", xRange: [0, 6], yRange: [0, 5000], plots: [{ equation: "r = 12 - t^2/4", fn: "12 - t**2/4" }] }) as { plots: { fn: string }[] };
+    expect(g.plots[0].fn).toBe("12 - x**2/4");
+    expect(diagramProblems("Read the graph.", "3", g as never).join()).not.toMatch(/too long|cannot be drawn/);
+  });
+
   it("does not draw a whole circle for a semicircle", () => {
     const circle = readDiagram({ type: "labeled_shape", shape: "circle", circle: { radius: "4 cm", showRadius: true } })!;
     expect(diagramProblems("A semicircle has radius 4 cm. Work out its area.", "8π", circle).join()).toMatch(/part of a circle/);
@@ -223,5 +244,14 @@ describe("a question bar chart's scale", () => {
   it("gives up on values no readable scale lands on", () => {
     expect(barScale([3.7, 12.1])).toBeNull();
     expect(barScale([0, 0])).toBeNull();
+  });
+});
+
+describe("a scale on graph paper", () => {
+  it("labels a readable step, with finer lines between", () => {
+    expect(niceAxis(2, 20, 12)).toEqual({ from: 2, to: 20, step: 2, minor: 0.5 });
+    expect(niceAxis(20, 80, 10)).toEqual({ from: 20, to: 80, step: 10, minor: 2 });
+    expect(niceAxis(0, 80, 10)).toEqual({ from: 0, to: 80, step: 10, minor: 2 });
+    expect(stepsAlong(0, 1, 0.2)).toEqual([0, 0.2, 0.4, 0.6, 0.8, 1]);
   });
 });
