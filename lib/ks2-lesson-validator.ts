@@ -192,6 +192,8 @@ function mixedSkill(
     return false;
   }
   if (skillFam === "multiples" && qFam === "multiplication") return false;
+  // An estimate of a volume asks about a volume, and is made by rounding.
+  if (skillFam === "volume_estimate" && (qFam === "volume" || qFam === "rounding" || qFam === "measures")) return false;
   if (skillFam === "statistics" && qFam === "percentages") return false;
   if (skillFam === "place_value" && qFam === "rounding") return false;
   if (skillFam === "rounding" && qFam === "place_value") return false;

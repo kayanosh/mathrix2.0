@@ -8,4 +8,4 @@
  * the cache-key SHAPE (which cache rows a given request can hit), not the
  * generation prompt's content. The two change for different reasons.
  */
-export const KS2_PROMPT_VERSION = "2026-07-28.1";
+export const KS2_PROMPT_VERSION = "2026-12-08.1";

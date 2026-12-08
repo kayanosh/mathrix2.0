@@ -2,23 +2,23 @@
 
 import { use, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
-import { AnimatePresence } from "framer-motion";
-import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
+import { ArrowLeft, ChevronLeft, ChevronRight, Sparkles, X } from "lucide-react";
+import LessonPanel from "@/components/ks2/LessonPanel";
 import { getKS2TopicById, sectionUsesYear } from "@/lib/ks2";
 import { getTopicVisual } from "@/lib/ks2-visuals";
-import {
-  KS2_TARGETS,
-  KS2_TIERS,
-  targetTierPhrase,
-  type KS2Target,
-  type KS2Tier,
-} from "@/lib/ks2-pathway";
+import { KS2_TARGETS, KS2_TIERS, targetMeta, tierMeta, type KS2Target, type KS2Tier } from "@/lib/ks2-pathway";
 
 /**
  * Projector-friendly whole-class teaching view.
  * Big text, one teaching point at a time, prev/next navigation, and a button
- * to launch the live AI lesson for the current point on the board.
+ * that puts the lesson for the current point on the board.
+ *
+ * The lesson on the board is the same KS2 lesson a pupil gets for that skill
+ * (components/ks2/LessonPanel, from /api/ks2-lesson): written for the skill
+ * and the topic's own year, checked, saved, and reviewable, with the answers
+ * shown because the teacher is staff. It used to send the chat solver a line
+ * of text ("…for Year 5/6 pupils"), which read "5/6" as the sum to do and
+ * taught bus-stop division in an equivalent-fractions lesson.
  */
 export default function TeachPage({ params }: { params: Promise<{ topicId: string }> }) {
   const { topicId } = use(params);
@@ -27,7 +27,7 @@ export default function TeachPage({ params }: { params: Promise<{ topicId: strin
   const [step, setStep] = useState(0);
   const [target, setTarget] = useState<KS2Target>("curriculum");
   const [tier, setTier] = useState<KS2Tier>("secure");
-  // The lesson Mr Mathrix is teaching on the whiteboard, over this page.
+  // The skill whose lesson is on the board, over this page.
   const [lesson, setLesson] = useState<string | null>(null);
 
   if (!ctx) {
@@ -50,13 +50,10 @@ export default function TeachPage({ params }: { params: Promise<{ topicId: strin
   const current = points[step];
   const isIntro = step === 0;
 
+  // From the title slide, the board starts with the first teaching point.
   function launchLesson() {
-    const std = targetTierPhrase(target, tier);
-    const focus = isIntro ? topic.name : `${topic.name}: ${current}`;
-    const prompt = `Teach the whole class "${focus}" in ${subject.name} at ${std}. Explain clearly with a worked example suitable for showing on a board to Year 5/6 pupils.`;
-    // Taught on the whiteboard over this page, so the teacher can carry on
-    // through the slides afterwards.
-    setLesson(prompt);
+    if (isIntro) setStep(1);
+    setLesson(isIntro ? topic.subtopics[0] : current);
   }
 
   return (
@@ -122,7 +119,7 @@ export default function TeachPage({ params }: { params: Promise<{ topicId: strin
           onClick={launchLesson}
           className="mt-10 flex items-center gap-2 rounded-2xl bg-indigo-600 text-white px-7 py-3.5 text-lg font-bold hover:bg-indigo-700 shadow-md"
         >
-          <Sparkles size={20} /> Show me on the board
+          <Sparkles size={20} /> {isIntro ? "Start the first lesson" : "Show me on the board"}
         </button>
       </main>
 
@@ -150,17 +147,40 @@ export default function TeachPage({ params }: { params: Promise<{ topicId: strin
           Next <ChevronRight size={22} />
         </button>
       </footer>
-      <AnimatePresence>
-        {lesson && (
-          <PracticeWhiteboardModal
-            question={lesson}
-            level="KS2"
-            subject={subject.name}
-            topic={topic.name}
-            onClose={() => setLesson(null)}
-          />
-        )}
-      </AnimatePresence>
+      {lesson && (
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-white" role="dialog" aria-modal="true" aria-label={`Lesson: ${lesson}`}>
+          <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-slate-200 bg-white/95 px-6 py-3 backdrop-blur">
+            <div className="min-w-0">
+              <p className="truncate text-sm text-slate-500">
+                {topic.name} · {sectionUsesYear(section) ? year : section === "sats" ? "SATs" : "11+"} · {targetMeta(target).label} · {tierMeta(tier).label}
+              </p>
+              <p className="truncate text-lg font-bold text-slate-900">{lesson}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setLesson(null)}
+              className="flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              <X size={16} /> Back to the slides
+            </button>
+          </div>
+          {/* A little larger than on a pupil's screen: it is read from the back of the room. */}
+          <div className="mx-auto max-w-4xl px-6 py-6 text-lg">
+            <LessonPanel
+              subjectId={subject.id}
+              subjectName={subject.name}
+              topicId={topic.id}
+              topicName={topic.name}
+              skillName={lesson}
+              subtopics={[lesson]}
+              target={target}
+              tier={tier}
+              kind="lesson"
+              accentHex={accent.hex}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

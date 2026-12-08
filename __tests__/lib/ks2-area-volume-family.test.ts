@@ -49,10 +49,15 @@ describe("genuine volume skills are untouched", () => {
     ["Volume of shapes", "Area, Perimeter & Volume"],
     ["What is volume?", "Volume"],
     ["Compare volume", "Volume"],
-    ["Estimate volume", "Volume"],
-    ["Estimate capacity", "Volume"],
   ])("%s stays volume", (skill, topic) => {
     expect(detectSkillVisualFamily("", topic, skill)).toBe("volume");
+  });
+
+  it.each([
+    ["Estimate volume", "Volume"],
+    ["Estimate capacity", "Volume"],
+  ])("%s is an estimate, drawn as a labelled cuboid, not unit cubes", (skill, topic) => {
+    expect(detectSkillVisualFamily("Estimate the volume of a cuboid 48 cm by 21 cm by 9 cm.", topic, skill)).toBe("volume_estimate");
   });
 
   it("keeps volume for a skill that names both area and volume", () => {
@@ -71,5 +76,20 @@ describe("genuine volume skills are untouched", () => {
         "Volume of cuboids",
       ),
     ).toBe("volume");
+  });
+});
+
+describe("an estimating lesson is one skill", () => {
+  it("does not call an estimate-volume lesson about a cuboid's volume a mixed skill", async () => {
+    const { validateKS2TeachingLesson, normalizeToTeachingLesson } = await import("@/lib/ks2-lesson-validator");
+    const lesson = normalizeToTeachingLesson(
+      {
+        skill: "Estimate volume",
+        workedExample: { question: "Estimate the volume of a cuboid measuring 48 cm by 21 cm by 9 cm.", steps: ["a", "b", "c"], answer: "about 10,000 cm³" },
+      },
+      { topic: "Volume", skill: "Estimate volume" },
+    );
+    const codes = validateKS2TeachingLesson(lesson, { subject: "maths", requireVisual: false }).issues.map((i) => i.code);
+    expect(codes).not.toContain("mixed_skill");
   });
 });

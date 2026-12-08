@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { inlineMathToPlainText } from "@/lib/inline-math";
 import InlineMath from "@/components/InlineMath";
 import type { LabeledShapeBlock } from "@/types/whiteboard";
 
@@ -26,9 +27,17 @@ export default function CuboidRenderer({ block, baseDelay }: Props) {
   const width = 400;
   const height = 300;
   const dims = block.dimensions;
-  const l = dims?.[0] ?? 4;
-  const w = dims?.[1] ?? 3;
-  const h = dims?.[2] ?? 2;
+  // A lesson may give its sizes as text ("48 cm"): drawn from the number in
+  // it, and labelled as written. Read as numbers they were NaN, and the cuboid
+  // drew nothing at all.
+  const size = (v: unknown, fallback: number) => {
+    const n = parseFloat(String(v ?? "").replace(/,/g, "").replace(/[^\d.]/g, " ").trim().split(/\s+/)[0] ?? "");
+    return Number.isFinite(n) && n > 0 ? n : fallback;
+  };
+  const shown = (v: unknown, n: number) => (typeof v === "string" && v.trim() ? inlineMathToPlainText(v.trim()) : `${n}`);
+  const l = size(dims?.[0], 4);
+  const w = size(dims?.[1], 3);
+  const h = size(dims?.[2], 2);
 
   const depthX = w * 0.55;
   const depthY = w * 0.38;
@@ -144,9 +153,9 @@ export default function CuboidRenderer({ block, baseDelay }: Props) {
         ))}
         {dims
           ? [
-              label((A.x + B.x) / 2, A.y + 22, `${l}`, 0),
-              label(A.x - 22, (A.y + D.y) / 2, `${h}`, 1),
-              label((B.x + B2.x) / 2 + 16, (B.y + B2.y) / 2 + 10, `${w}`, 2),
+              label((A.x + B.x) / 2, A.y + 22, shown(dims?.[0], l), 0),
+              label(A.x - 22, (A.y + D.y) / 2, shown(dims?.[2], h), 1),
+              label((B.x + B2.x) / 2 + 16, (B.y + B2.y) / 2 + 10, shown(dims?.[1], w), 2),
             ]
           : null}
       </svg>

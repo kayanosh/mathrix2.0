@@ -157,6 +157,37 @@ export function reasonToDeclineNumericAnswer(
   if (/\band\s+what\s+is\b/i.test(t) || (t.match(/\?/g) ?? []).length > 1) {
     return "multi-part question: more than one answer is required";
   }
+  // Answered by a choice, a yes or no, or a name, not a computed value:
+  // "Which is smaller: -4 or -1?" was answered "greater -1", "An angle shown as
+  // 73°: classify it" was answered "107°", and "Which operation is done first
+  // in 7 + 24 ÷ 6 × 5?" was answered "27".
+  // The question itself is the last sentence, after any setting-up clause:
+  // "A table shows 10 pupils chose oranges. On a bar chart …, which scale line …?"
+  const asked = (t.split(/(?<=[.!])\s+/).pop() ?? t).split(",").pop() ?? t;
+  const choiceWord = /^\s*(?:which|is|are|does|do|can|could|will|would|should|has|have)\b/i;
+  if (
+    ((choiceWord.test(t) || choiceWord.test(asked)) && !/^\s*which\s+quadrant\b/i.test(asked) && !/^\s*which\s+quadrant\b/i.test(t)) ||
+    /\bclassif\w*|\bwhat\s+(?:type|kind)\s+of\b|\bhow\s+should\b|\bfirst\s+(?:calculation|step|operation)\b|\bwhich\s+operation\b/i.test(t)
+  ) {
+    return "choice, yes/no or classification question: the answer is not a computed value";
+  }
+  // No numbers to work with: a builder answering it has made its own up.
+  // (The L-shape builder is the exception: it draws its own standard shape, so
+  // its picture and its answer agree.)
+  if (!/\d/.test(t) && builderId !== "rectilinear_perimeter") return "the question gives no numbers";
+  // Asks for two things at once ("as a decimal and a percentage").
+  if (/\bas\s+an?\s+\w+\s+and\s+(?:as\s+)?an?\s+\w+/i.test(t)) {
+    return "asks for two forms of the answer; a builder gives one";
+  }
+  // Counting cubes in layers or stacks: the volume builder read one layer only
+  // ("2 layers with 4 cubes in each layer" was answered 4).
+  if (builderId === "cuboid_volume" && /\blayers?\b|\bon\s+the\s+bottom\b|\bdirectly\s+above\b|\bstack\w*\b/i.test(t)) {
+    return "counts cubes in layers, which the volume builder does not read";
+  }
+  // Reading a protractor: the angle builder answered with the angle beside it.
+  if (builderId === "angle_diagram" && /\b(?:arm|reads?|reaches|protractor|measure\w*|shown\s+as)\b/i.test(t)) {
+    return "a protractor reading, not an angle fact";
+  }
   // The integer column/division builders cannot do decimals or fractions, and
   // silently return a wrong integer for them (e.g. "8.4 ÷ 4" -> 1, not 2.1).
   if (isIntegerArithmeticBuilder && /\d\.\d/.test(t)) {
@@ -195,14 +226,58 @@ export function deterministicMathsAnswer(
 
   // Only trust a computed value when the question actually asks for one.
   if (reasonToDeclineNumericAnswer(question, built.builderId)) return null;
+  // "Find all …" wants every value: one value is an incomplete answer
+  // ("all shared multiples of 4 and 9 less than 80" was answered 36, not 36, 72).
+  if (/\b(?:all|every|possible)\b/i.test(normalizeMathText(question)) && (answer.match(/-?\d+(?:\.\d+)?/g) ?? []).length < 2) return null;
 
   return { answer, builderId: built.builderId };
+}
+
+/**
+ * True when an answer already states the computed value, in its own words:
+ * "$5 \times 3 \times 4 = 60\text{ cm}^3$" says 60, and "Point B is 2 right
+ * and 5 up" says (2, 5). Replacing those with the bare value threw away the
+ * units and the working.
+ */
+export function answerAlreadySays(supplied: string, computed: string): boolean {
+  const plain = (text: string) =>
+    normalizeMathText(text || "")
+      .replace(/(\d),(?=\d{3}\b)/g, "$1")
+      // Units' powers are not values: "60 cm^3" states 60, not 3.
+      .replace(/\^\s*\{?\s*[23]\s*\}?|[²³]/g, "")
+      .replace(/\s+/g, "");
+  const said = plain(supplied);
+  const value = plain(computed);
+  if (!said || !value) return false;
+  // A coordinate is its pair in order: "(4,2)" does not say (2,4).
+  if (/^\(-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?\)$/.test(value)) return said.includes(value);
+  // A list (an order, or several values) is its parts in that order.
+  const parts = value.split(/[,;]/).map((part) => part.replace(/[()]/g, "")).filter(Boolean);
+  if (parts.length > 1) {
+    let from = 0;
+    for (const part of parts) {
+      const at = said.indexOf(part, from);
+      if (at < 0) return false;
+      from = at + part.length;
+    }
+    return true;
+  }
+  // A fraction must be written as that fraction.
+  if (/\d\/\d/.test(value)) return said.includes(value);
+  // One value: it must be what the answer ends on, or what it says something equals.
+  const wanted = value.match(/-?\d+(?:\.\d+)?/g) ?? [];
+  if (wanted.length !== 1) return false;
+  const numbers = said.match(/-?\d+(?:\.\d+)?/g) ?? [];
+  const last = numbers[numbers.length - 1];
+  const equalled = [...said.matchAll(/=(-?\d+(?:\.\d+)?)/g)].map((m) => m[1]);
+  return [last, ...equalled].some((n) => n !== undefined && Number(n) === Number(wanted[0]));
 }
 
 function hardenItem<T extends PracticeItemLike>(item: T | undefined): T | undefined {
   if (!item?.question) return item;
   const solved = deterministicMathsAnswer(String(item.question));
-  return solved ? ({ ...item, answer: solved.answer } as T) : item;
+  if (!solved || answerAlreadySays(String(item.answer ?? ""), solved.answer)) return item;
+  return { ...item, answer: solved.answer } as T;
 }
 
 /** Repair every answer-bearing pupil task, not only the main worked example. */

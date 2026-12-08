@@ -71,11 +71,13 @@ import { withOpenAIModelFallback } from "@/lib/openai-retry";
 import { ensureRelevantSubjectVisuals } from "@/lib/ks2-subject-visuals";
 import { parseMultiplesQuestion } from "@/lib/methods/multiples-factors";
 import {
+  answerAlreadySays,
   deterministicMathsAnswer,
   hardenKS2MathsPracticeAnswers,
   mathsAnswersEquivalent,
 } from "@/lib/ks2-maths-accuracy";
 import { withUsage } from "@/lib/usage-context";
+import { applyAnswerChecks, checkLessonAnswers, lessonAnswers } from "@/lib/ks2-answer-check";
 import { ks2Refusal } from "@/lib/schools";
 
 /** A lesson as the caller's role may see it, with its wording made plain. */
@@ -658,7 +660,7 @@ function hardenWorkedExample(example: WorkedExample, topic: string, subtopics: s
   // rejects the whole lesson with math_answer_mismatch (422 in class).
   if (next.question) {
     const solved = deterministicMathsAnswer(String(next.question));
-    if (solved && !mathsAnswersEquivalent(String(next.answer || ""), solved.answer)) {
+    if (solved && !mathsAnswersEquivalent(String(next.answer || ""), solved.answer) && !answerAlreadySays(String(next.answer || ""), solved.answer)) {
       next = { ...next, answer: solved.answer };
     }
   }
@@ -1211,8 +1213,12 @@ ${KS2_TEACHING_JSON_SHAPE}
       ? INJECTION_GUARD
       : "";
 
+    // The topic's own year: a Year 5 lesson is not pitched at Year 6.
+    const yearLabel =
+      taxonomy?.yearGroup ||
+      (topicCtx?.year && /^Year\s*\d/i.test(topicCtx.year) ? topicCtx.year : "Year 5 and Year 6");
     const sys = isMaths
-      ? `You are a UK Year 5 and Year 6 maths teacher creating a ${targetPhrase(target)} lesson.
+      ? `You are a UK ${yearLabel} maths teacher creating a ${targetPhrase(target)} lesson.
 Subject: ${subject}. Topic: "${topic}". ${subtopicLine}
 Difficulty: ${tierPhrase(tier)}.
 ${guidedExtra}
@@ -1231,7 +1237,7 @@ Return ONLY valid JSON in exactly this shape (no markdown fences):
   "tryThis": { "question": "a question for the pupil to try", "answer": "the answer" }${teachingFieldsShape}
 }
 Use 3-5 sections, 3-6 meaningful worked-example micro-steps, and 2-4 key points. Do not pad the method with repeated steps.`
-      : `You are a warm, encouraging UK primary school teacher creating a ${targetPhrase(target)} lesson for a Year 5/6 pupil.
+      : `You are a warm, encouraging UK primary school teacher creating a ${targetPhrase(target)} lesson for a ${yearLabel} pupil.
 Subject: ${subject}. Topic: "${topic}". ${subtopicLine}
 Difficulty: ${tierPhrase(tier)}.
 ${guidedExtra}
@@ -1557,6 +1563,52 @@ Use 3-5 sections, ${teachingSubject ? "3-6" : "2-4"} meaningful worked-example s
           );
         }
       }
+    }
+
+    // A second opinion on every answer before the lesson is saved and taught
+    // (lib/ks2-answer-check.ts). Builders only correct the questions they can
+    // work out; this covers the rest. A wrong practice question is taken out;
+    // a wrong worked example or quick check means the lesson is written once
+    // more, and refused if that is wrong too, rather than taught.
+    if (isMaths) {
+      const firstAnswers = lessonAnswers(lesson);
+      const firstPassed = await checkLessonAnswers(firstAnswers);
+      let verdict = applyAnswerChecks(lesson, firstAnswers, firstPassed);
+      if (verdict.workedWrong || verdict.quickWrong) {
+        const again = await generateOnce();
+        if (again?.workedExample?.question) {
+          again.workedExample = hardenWorkedExample(again.workedExample, topic, skillSubs);
+          Object.assign(again, hardenKS2MathsPracticeAnswers(again));
+          const prepared = teachingSubject ? enrichTeachingFields(again, topic, skillSubs, topicId, subjectId) : again;
+          const againIssues = teachingSubject
+            ? validateKS2TeachingLesson(
+                normalizeToTeachingLesson(prepared as unknown as Record<string, unknown>, { topic, skill: focusSkill }),
+                { subject: subjectId, requireVisual: isMaths },
+              ).issues
+            : [];
+          if (!againIssues.some((issue) => BLOCKING_LESSON_ISSUES.has(issue.code))) {
+            const againAnswers = lessonAnswers(prepared);
+            const againVerdict = applyAnswerChecks(prepared, againAnswers, await checkLessonAnswers(againAnswers));
+            if (!againVerdict.workedWrong && !againVerdict.quickWrong) {
+              verdict = againVerdict;
+              qualityWarnings = againIssues.map((issue) => issue.code);
+            }
+          }
+        }
+      }
+      if (verdict.workedWrong || verdict.quickWrong) {
+        console.error("[ks2-lesson] refused a lesson whose worked example or quick check failed the answer check:", {
+          skill: focusSkill,
+          question: lesson.workedExample?.question,
+        });
+        return NextResponse.json(
+          { error: "The lesson's worked example did not pass the answer check.", issues: ["answer_check_failed"] },
+          { status: 422 },
+        );
+      }
+      lesson = verdict.lesson;
+      if (verdict.removed.length > 0) qualityWarnings = [...qualityWarnings, "practice_answer_removed"];
+      if (firstPassed === null) qualityWarnings = [...qualityWarnings, "answers_unchecked"];
     }
 
     // DEF-003: descriptive versioning/provenance metadata only — nothing

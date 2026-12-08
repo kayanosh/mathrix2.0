@@ -18,6 +18,7 @@ export type KS2SkillVisualFamily =
   | "decimals"
   | "percentages"
   | "volume"
+  | "volume_estimate"
   | "geometry"
   | "measure_angles"
   | "word_problems"
@@ -88,6 +89,12 @@ export function detectSkillVisualFamily(
   ) {
     return "geometry";
   }
+  // Estimating a volume or a capacity is rounding the measurements and
+  // multiplying, or judging a container against one you know. Neither is unit
+  // cubes: 48 × 21 × 9 cm cannot be drawn cube by cube, and a jug is not a
+  // cuboid. Demanding a cuboid_array threw every saved "Estimate volume" and
+  // "Estimate capacity" lesson away on each request.
+  if (/\bestimat\w*|\bcapacit\w*/.test(skillOnly) && /\bvolume\b|\bcapacit\w*/.test(t)) return "volume_estimate";
   if (/\bvolume\b|\bcuboids?\b|\bcubic units?\b/.test(t)) return "volume";
   if (/order of operations|bidmas|bodmas/.test(t)) return "order_operations";
   if (
@@ -248,6 +255,12 @@ export const KS2_SKILL_VISUALS: Record<
     requiredAllOf: ["cuboid_array", "equation_steps"],
     guidance:
       "Show the cuboid partitioned into unit cubes, then count one layer and multiply by the number of layers.",
+  },
+  volume_estimate: {
+    family: "volume_estimate",
+    requiredAnyOf: ["labeled_shape", "table", "equation_steps", "bar_model"],
+    guidance:
+      'Draw the cuboid or container with its measurements labelled (labeled_shape with "shape": "cuboid" and "dimensions"), then round each measurement to a friendly number and multiply in equation_steps. A capacity estimate may compare with a known container in a table. Do not draw unit cubes for an estimate.',
   },
   geometry: {
     family: "geometry",

@@ -595,6 +595,11 @@ export default function LessonPanel(props: Props) {
         <WhiteboardTutor data={tryWhiteboard} onClose={() => setTryWatchMode(false)} />
       )}
     <motion.div
+      // Started again for each part: the cards fade in from their parent, and
+      // a card that appears after the parent's fade has run never got the
+      // signal, so every part after the first (the worked example included)
+      // stayed invisible.
+      key={allOnOnePage ? "all" : `part-${at}`}
       initial="hidden"
       animate="show"
       variants={{ show: { transition: { staggerChildren: 0.08 } } }}

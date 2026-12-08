@@ -293,11 +293,14 @@ export function buildDecimalRounding(
     throw new Error("unsupported decimal places");
   }
   const factor = 10 ** decimalPlaces;
-  const scaled = value * factor;
+  // Scaled and cleaned of binary noise before flooring: 9.95 × 100 is
+  // 994.9999…, which read the deciding digit as 4 and rounded 9.95 to 9.9.
+  const exact = (n: number) => Number(n.toFixed(9));
+  const scaled = exact(value * factor);
   const lower = Math.floor(scaled) / factor;
   const upper = (Math.floor(scaled) + 1) / factor;
   const midpoint = (lower + upper) / 2;
-  const decideDigit = Math.floor(value * 10 ** (decimalPlaces + 1)) % 10;
+  const decideDigit = Math.floor(exact(value * 10 ** (decimalPlaces + 1))) % 10;
   const roundUp = decideDigit >= 5;
   const rounded = roundUp ? upper : lower;
   const roundedStr = rounded.toFixed(decimalPlaces);

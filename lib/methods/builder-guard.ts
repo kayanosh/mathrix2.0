@@ -215,7 +215,18 @@ function wrongKindOfAnswer(question: string, built: MethodBuildResult): string |
  * Why this builder's result must not be used for this question, or null if it
  * may be. Callers should discard the result on any non-null answer.
  */
+/** Builders whose answer is itself an estimate, or a reading, so an "estimate" question is theirs. */
+const ESTIMATING_BUILDERS = new Set(["irregular_area_estimate", "counted_squares_area", "rounding_number_line", "protractor_measure"]);
+
 export function builderRejection(question: string, built: MethodBuildResult): string | null {
+  // A question that asks for an estimate is answered by rounding first. A
+  // builder works out the exact answer, and put "9072" in place of the
+  // lesson's "about 10,000 cm³" for "Estimate the volume of a cuboid 48 cm by
+  // 21 cm by 9 cm". The whiteboard path already refused this; the lesson path
+  // did not.
+  if (/\b(?:estimat\w*|approximat\w*|roughly)\b/i.test(question) && !ESTIMATING_BUILDERS.has(built.builderId)) {
+    return "the question asks for an estimate, and the builder works out the exact answer";
+  }
   const contradiction = answerContradiction(question, built);
   if (contradiction) return contradiction;
 

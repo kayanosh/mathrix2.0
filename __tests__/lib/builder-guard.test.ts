@@ -151,3 +151,13 @@ describe("evaluateExact", () => {
     }
   });
 });
+
+describe("a question that asks for an estimate", () => {
+  it("is not answered exactly by a calculating builder", () => {
+    expect(buildMethodForQuestion("Estimate the volume of a cuboid measuring 48 cm by 21 cm by 9 cm.")).toBeNull();
+  });
+
+  it("still gets the exact working when it asks for the exact answer", () => {
+    expect(buildMethodForQuestion("Find the volume of a cuboid measuring 48 cm by 21 cm by 9 cm.")?.builderId).toBe("cuboid_volume");
+  });
+});
