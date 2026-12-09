@@ -93,3 +93,20 @@ describe("an estimating lesson is one skill", () => {
     expect(codes).not.toContain("mixed_skill");
   });
 });
+
+describe("broad 11+ shape skills are one skill", () => {
+  it.each([
+    ["Angles and angle rules", "Measure angle $CBA$."],
+    ["Properties of 2D and 3D shapes", "A cuboid is shown. How many faces, edges and vertices does it have?"],
+    ["Coordinates and transformations", "Point $A$ is at $(2, 3)$. Translate point $A$ by $4$ squares right and $2$ squares up. What are the coordinates of $A'$?"],
+  ])("%s", async (skill, question) => {
+    const { validateKS2TeachingLesson, normalizeToTeachingLesson } = await import("@/lib/ks2-lesson-validator");
+    const lesson = normalizeToTeachingLesson({ skill, workedExample: { question, steps: ["a", "b", "c"], answer: "x" } }, { topic: "Geometry", skill });
+    const codes = validateKS2TeachingLesson(lesson, { subject: "maths", requireVisual: false }).issues.map((i) => i.code);
+    expect(codes).not.toContain("mixed_skill");
+  });
+
+  it("draws a cuboid's faces question as a shape, not unit cubes", () => {
+    expect(detectSkillVisualFamily("A cuboid is shown. How many faces, edges and vertices does it have?", "Geometry", "Properties of 2D and 3D shapes")).toBe("geometry");
+  });
+});

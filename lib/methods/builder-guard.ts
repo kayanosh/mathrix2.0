@@ -216,7 +216,7 @@ function wrongKindOfAnswer(question: string, built: MethodBuildResult): string |
  * may be. Callers should discard the result on any non-null answer.
  */
 /** Builders whose answer is itself an estimate, or a reading, so an "estimate" question is theirs. */
-const ESTIMATING_BUILDERS = new Set(["irregular_area_estimate", "counted_squares_area", "rounding_number_line", "protractor_measure"]);
+export const ESTIMATING_BUILDERS = new Set(["irregular_area_estimate", "counted_squares_area", "rounding_number_line", "protractor_measure"]);
 
 export function builderRejection(question: string, built: MethodBuildResult): string | null {
   // A question that asks for an estimate is answered by rounding first. A

@@ -4,6 +4,7 @@
  */
 
 import { buildMethodForQuestion } from "@/lib/methods";
+import { ESTIMATING_BUILDERS } from "@/lib/methods/builder-guard";
 import {
   buildColumnMultiplication,
   parseMultiplicationOperands,
@@ -336,6 +337,24 @@ function resolveBuild(
    * carries none, so the default passed everything. The chat passes a test
    * that accepts nothing: see applyMethodBuilderToWhiteboard.
    */
+  acceptRecovered?: (built: MethodBuildResult) => boolean,
+): MethodBuildResult | null {
+  // A question asking for two forms ("Write 35% as a fraction and a decimal")
+  // or for an estimate is answered in a way no builder writes: rebuilt, it
+  // kept "0.35" of "35% = 35/100 = 0.35", or the exact product of an estimate.
+  // The guard on builders reading the question covered estimates only there;
+  // this covers the builders rebuilt from the lesson's own picture too.
+  const asked = (example.question || "").replace(/\$/g, "");
+  if (/\bas\s+an?\s+\w+\s+and\s+(?:as\s+)?an?\s+\w+/i.test(asked)) return null;
+  const built = resolveBuildFromAnyPath(example, topic, subtopics, acceptRecovered);
+  if (built && /\b(?:estimat\w*|approximat\w*|roughly)\b/i.test(asked) && !ESTIMATING_BUILDERS.has(built.builderId)) return null;
+  return built;
+}
+
+function resolveBuildFromAnyPath(
+  example: WorkedExampleLike,
+  topic?: string,
+  subtopics?: string[],
   acceptRecovered?: (built: MethodBuildResult) => boolean,
 ): MethodBuildResult | null {
   const accept = (built: MethodBuildResult) =>

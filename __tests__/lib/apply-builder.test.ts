@@ -209,3 +209,15 @@ describe("applyMethodBuilderToWorkedExample", () => {
     expect(out.steps.some((s) => /^P\b/.test(s) || /\bP:/.test(s))).toBe(true);
   });
 });
+
+describe("a worked example asking for two forms of its answer", () => {
+  it("is not rebuilt into one of them", () => {
+    const example = {
+      question: "Write $35\\%$ as a fraction and a decimal.",
+      steps: ["a", "b", "c"],
+      answer: "$35\\%=\\frac{35}{100}=0.35$",
+      whiteboard: { intro: "", conclusion: "", blocks: [{ type: "hundred_square", shaded: 35 } as never] },
+    };
+    expect(applyMethodBuilderToWorkedExample(example, "Decimals & Percentages", ["Percentages as fractions and decimals"]).answer).toBe(example.answer);
+  });
+});

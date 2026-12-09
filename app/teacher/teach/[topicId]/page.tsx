@@ -25,7 +25,9 @@ export default function TeachPage({ params }: { params: Promise<{ topicId: strin
   const ctx = useMemo(() => getKS2TopicById(topicId), [topicId]);
 
   const [step, setStep] = useState(0);
-  const [target, setTarget] = useState<KS2Target>("curriculum");
+  // The topic's own target, as on the pupils' page, so the board teaches the
+  // lesson its pupils are given (a SATs topic is taught for SATs).
+  const [target, setTarget] = useState<KS2Target>(() => ctx?.section ?? "curriculum");
   const [tier, setTier] = useState<KS2Tier>("secure");
   // The skill whose lesson is on the board, over this page.
   const [lesson, setLesson] = useState<string | null>(null);
@@ -152,7 +154,8 @@ export default function TeachPage({ params }: { params: Promise<{ topicId: strin
           <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-slate-200 bg-white/95 px-6 py-3 backdrop-blur">
             <div className="min-w-0">
               <p className="truncate text-sm text-slate-500">
-                {topic.name} · {sectionUsesYear(section) ? year : section === "sats" ? "SATs" : "11+"} · {targetMeta(target).label} · {tierMeta(tier).label}
+                {topic.name} · {sectionUsesYear(section) ? year : section === "sats" ? "SATs" : "11+"}
+                {target !== section || sectionUsesYear(section) ? ` · ${targetMeta(target).label}` : ""} · {tierMeta(tier).label}
               </p>
               <p className="truncate text-lg font-bold text-slate-900">{lesson}</p>
             </div>

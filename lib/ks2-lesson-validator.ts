@@ -192,6 +192,11 @@ function mixedSkill(
     return false;
   }
   if (skillFam === "multiples" && qFam === "multiplication") return false;
+  // Broad shape skills (an 11+ "Angles and angle rules", "Coordinates and
+  // transformations") take in measuring an angle, a translation on a grid, a
+  // cuboid's faces: one skill, though each question reads as a narrower family.
+  if (skillFam === "geometry" && ["measure_angles", "volume", "coordinates"].includes(qFam)) return false;
+  if ((skillFam === "measure_angles" || skillFam === "coordinates") && qFam === "geometry") return false;
   // An estimate of a volume asks about a volume, and is made by rounding.
   if (skillFam === "volume_estimate" && (qFam === "volume" || qFam === "rounding" || qFam === "measures")) return false;
   if (skillFam === "statistics" && qFam === "percentages") return false;

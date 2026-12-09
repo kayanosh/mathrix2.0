@@ -78,6 +78,7 @@ import {
 } from "@/lib/ks2-maths-accuracy";
 import { withUsage } from "@/lib/usage-context";
 import { applyAnswerChecks, checkLessonAnswers, lessonAnswers } from "@/lib/ks2-answer-check";
+import { isKS2LessonBatch } from "@/lib/ks2-lesson-batch";
 import { ks2Refusal } from "@/lib/schools";
 
 /** A lesson as the caller's role may see it, with its wording made plain. */
@@ -826,11 +827,15 @@ function addNegativeNumberVisual(
  */
 async function handlePOST(req: NextRequest) {
   try {
-    // KS2 is for KS2 schools on Mathrix.
-    const refused = await ks2Refusal();
-    if (refused) return refused;
-    if (!allowRequest(`ks2-lesson:${requestClientKey(req.headers)}`, 120, 600_000)) {
-      return NextResponse.json({ error: "Too many lesson requests" }, { status: 429 });
+    // KS2 is for KS2 schools on Mathrix. (A batch writing lessons ahead of
+    // class runs this code in its own process, where there is no school and no
+    // visitor: lib/ks2-lesson-batch.ts.)
+    if (!isKS2LessonBatch()) {
+      const refused = await ks2Refusal();
+      if (refused) return refused;
+      if (!allowRequest(`ks2-lesson:${requestClientKey(req.headers)}`, 120, 600_000)) {
+        return NextResponse.json({ error: "Too many lesson requests" }, { status: 429 });
+      }
     }
     // This route has no authentication of its own, so resolve the caller purely
     // to decide whether answer keys may be included. getCallerProfile() returns
@@ -1260,7 +1265,8 @@ Return ONLY valid JSON in exactly this shape (no markdown fences):
 Use 3-5 sections, ${teachingSubject ? "3-6" : "2-4"} meaningful worked-example steps, and 2-4 key points.`;
 
     let lastUsedModel: string | undefined;
-    async function generateOnce(): Promise<KS2Lesson | null> {
+    /** One lesson from the writer. `fix` says what was wrong with the last one, so it is not repeated. */
+    async function generateOnce(fix?: string): Promise<KS2Lesson | null> {
       const completion = await withOpenAIModelFallback(
         LESSON_MODEL,
         LESSON_FALLBACK_MODEL,
@@ -1270,7 +1276,12 @@ Use 3-5 sections, ${teachingSubject ? "3-6" : "2-4"} meaningful worked-example s
           response_format: { type: "json_object" },
           messages: [
             { role: "system", content: sys },
-            { role: "user", content: `Create the ${kind} lesson now.` },
+            {
+              role: "user",
+              content: fix
+                ? `Create the ${kind} lesson now. A checker rejected the last one: ${fix}\nMake every answer complete and correct: answer every part the question asks for.`
+                : `Create the ${kind} lesson now.`,
+            },
           ],
           max_completion_tokens: isMaths ? 2600 : teachingSubject ? 2000 : 1400,
           temperature: 0.7,
@@ -1481,7 +1492,7 @@ Use 3-5 sections, ${teachingSubject ? "3-6" : "2-4"} meaningful worked-example s
           attempt < MAX_QUALITY_RETRIES && blocking.length > 0;
           attempt++
         ) {
-          const retry = await generateOnce();
+          const retry = await generateOnce(blocking.map((issue) => issue.message).join(" ").slice(0, 600));
           if (!retry) break;
           if (isMaths && retry.workedExample?.question) {
             retry.workedExample = hardenWorkedExample(
@@ -1572,10 +1583,13 @@ Use 3-5 sections, ${teachingSubject ? "3-6" : "2-4"} meaningful worked-example s
     // more, and refused if that is wrong too, rather than taught.
     if (isMaths) {
       const firstAnswers = lessonAnswers(lesson);
-      const firstPassed = await checkLessonAnswers(firstAnswers);
+      const firstCheck = await checkLessonAnswers(firstAnswers);
+      const firstPassed = firstCheck.passed;
       let verdict = applyAnswerChecks(lesson, firstAnswers, firstPassed);
+      let refusedFor = [...firstCheck.why].map(([id, why]) => `${firstAnswers.find((a) => a.id === id)?.where ?? id}: ${why}`);
       if (verdict.workedWrong || verdict.quickWrong) {
-        const again = await generateOnce();
+        // Written again, told what the checker found wrong.
+        const again = await generateOnce(refusedFor.filter((r) => /^(?:worked|quick)/.test(r)).join(" ").slice(0, 600) || undefined);
         if (again?.workedExample?.question) {
           again.workedExample = hardenWorkedExample(again.workedExample, topic, skillSubs);
           Object.assign(again, hardenKS2MathsPracticeAnswers(again));
@@ -1588,7 +1602,9 @@ Use 3-5 sections, ${teachingSubject ? "3-6" : "2-4"} meaningful worked-example s
             : [];
           if (!againIssues.some((issue) => BLOCKING_LESSON_ISSUES.has(issue.code))) {
             const againAnswers = lessonAnswers(prepared);
-            const againVerdict = applyAnswerChecks(prepared, againAnswers, await checkLessonAnswers(againAnswers));
+            const againCheck = await checkLessonAnswers(againAnswers);
+            const againVerdict = applyAnswerChecks(prepared, againAnswers, againCheck.passed);
+            refusedFor = [...againCheck.why].map(([id, why]) => `${againAnswers.find((a) => a.id === id)?.where ?? id}: ${why}`);
             if (!againVerdict.workedWrong && !againVerdict.quickWrong) {
               verdict = againVerdict;
               qualityWarnings = againIssues.map((issue) => issue.code);
@@ -1600,6 +1616,8 @@ Use 3-5 sections, ${teachingSubject ? "3-6" : "2-4"} meaningful worked-example s
         console.error("[ks2-lesson] refused a lesson whose worked example or quick check failed the answer check:", {
           skill: focusSkill,
           question: lesson.workedExample?.question,
+          answer: lesson.workedExample?.answer,
+          why: refusedFor,
         });
         return NextResponse.json(
           { error: "The lesson's worked example did not pass the answer check.", issues: ["answer_check_failed"] },

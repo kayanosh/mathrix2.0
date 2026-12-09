@@ -20,11 +20,13 @@ export interface LessonAnswer {
   index: number;
   question: string;
   answer: string;
+  /** The picture that goes with it (the worked example's board), as data. */
+  picture?: string;
 }
 
 type Item = { question?: unknown; answer?: unknown };
 export interface CheckableLesson {
-  workedExample?: { question?: string; answer?: string };
+  workedExample?: { question?: string; answer?: string; whiteboard?: { blocks?: unknown[] } };
   guidedPractice?: Item[];
   independentPractice?: Item[];
   quickCheck?: Item;
@@ -40,6 +42,12 @@ export function lessonAnswers(lesson: CheckableLesson): LessonAnswer[] {
     if (question && answer) out.push({ id: out.length + 1, where, index, question, answer });
   };
   add("worked", 0, lesson.workedExample);
+  // The worked example is read off its board (a pie chart, a line graph):
+  // the checker gets the board, or it marks the question unanswerable.
+  const blocks = lesson.workedExample?.whiteboard?.blocks;
+  if (out[0]?.where === "worked" && Array.isArray(blocks) && blocks.length > 0) {
+    out[0].picture = JSON.stringify(blocks).slice(0, 3000);
+  }
   (lesson.guidedPractice ?? []).forEach((item, i) => add("guided", i, item));
   (lesson.independentPractice ?? []).forEach((item, i) => add("independent", i, item));
   add("quick", 0, lesson.quickCheck);
@@ -54,7 +62,9 @@ For each question you are given:
 1. Work it out yourself first, as a Year 5 or Year 6 pupil would be taught to. Do not look at the given answer until you have your own.
 2. Decide whether the given answer is right. An equivalent form is right (3/4 and 0.75; 7445 and 7,445; "about 10,000 cm³" for an estimate made by sensible rounding). Units may be left off if the number is right.
 3. A question asking to choose, compare, classify, explain or say yes or no is right when the given answer makes the right choice and any reason it gives is true.
-4. The question must make sense as written and have the answer given. If it needs a picture it does not describe, or could have more than one answer and only one is given, it is not right.
+4. A question may come with "picture": the chart, graph or diagram the pupil sees, as data. Read it as the pupil would.
+5. A question asking the pupil to draw, plot or complete a chart or graph is right when the given answer describes what they draw correctly.
+6. The question must make sense as written and have the answer given. A question that needs a picture with none given, or could have more than one answer when only one is given, is not right.
 
 Be strict about the mathematics and generous about wording.
 
@@ -94,24 +104,43 @@ export function applyAnswerChecks<T extends CheckableLesson>(
   };
 }
 
-/** The checker's verdict on every answer: the ids it agreed with, or null when no check could be made. */
-export async function checkLessonAnswers(answers: LessonAnswer[]): Promise<Set<number> | null> {
-  if (answers.length === 0) return new Set();
+/** Why the checker disagreed, by answer id, read from its reply. */
+function reasons(raw: string): Map<number, string> {
+  const out = new Map<number, string>();
+  try {
+    const checks = (JSON.parse(raw.replace(/^```(?:json)?|```$/gim, "").trim()) as { checks?: unknown }).checks;
+    if (Array.isArray(checks)) {
+      for (const c of checks as { id?: unknown; correct?: unknown; myAnswer?: unknown; problem?: unknown }[]) {
+        if (c?.correct !== true) out.set(Number(c?.id), `${String(c?.problem ?? "")} (checker: ${String(c?.myAnswer ?? "")})`.trim());
+      }
+    }
+  } catch {
+    // No reasons, only the verdict.
+  }
+  return out;
+}
+
+/**
+ * The checker's verdict on every answer: the ids it agreed with (null when no
+ * check could be made), and its reason for each one it did not, for the log.
+ */
+export async function checkLessonAnswers(answers: LessonAnswer[]): Promise<{ passed: Set<number> | null; why: Map<number, string> }> {
+  if (answers.length === 0) return { passed: new Set(), why: new Map() };
   const system = buildKS2CheckPrompt();
-  const input = JSON.stringify(answers.map((a) => ({ id: a.id, question: a.question, givenAnswer: a.answer })));
+  const input = JSON.stringify(answers.map((a) => ({ id: a.id, question: a.question, ...(a.picture ? { picture: a.picture } : {}), givenAnswer: a.answer })));
   const known = answers.map((a) => ({ id: a.id }) as SheetQuestion);
   try {
     const reply = await check({ system, input: [{ type: "text", text: input }] });
     const passed = passedChecks(reply.text, known);
-    if (passed) return passed;
+    if (passed) return { passed, why: reasons(reply.text) };
   } catch {
     // Reported by the checker. Sol checks instead.
   }
   try {
     const reply = await askOpenAI({ model: SOL_MODEL, system, messages: [{ role: "user", content: input }], json: true, maxTokens: 8000 });
-    return passedChecks(reply.content, known);
+    return { passed: passedChecks(reply.content, known), why: reasons(reply.content) };
   } catch (err) {
     console.error("[ks2-lesson] answer check failed:", (err as Error).message);
-    return null;
+    return { passed: null, why: new Map() };
   }
 }

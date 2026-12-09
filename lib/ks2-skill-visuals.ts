@@ -138,7 +138,8 @@ export function detectSkillVisualFamily(
     return "rounding";
   }
   if (/\bpercent|%|hundred square/.test(q)) return "percentages";
-  if (/\bvolume\b|\bcuboids?\b|\bcubic units?\b/.test(q)) return "volume";
+  // Counting a cuboid's faces, edges and vertices is about its shape, not its volume.
+  if (/\bvolume\b|\bcuboids?\b|\bcubic units?\b/.test(q) && !/\bfaces?\b|\bedges?\b|\bvertices\b|\bnets?\b/.test(q)) return "volume";
   if (
     (/\d+\s*\/\s*\d+|\\+frac\s*\{/i.test(q) || /\bfraction/.test(q)) &&
     /[+\-−×÷]|\b(?:add\w*|subtract\w*|multipl\w*|divid\w*|of)\b/.test(q)
