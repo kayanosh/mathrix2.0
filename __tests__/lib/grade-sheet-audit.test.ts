@@ -72,3 +72,15 @@ describe("the checker's reasons", () => {
     expect(readChecks("not json", questions)).toBeNull();
   });
 });
+
+describe("the solver's view of any saved question", () => {
+  it("accepts a right answer however the solver writes it, and still catches a wrong one", () => {
+    const { solverDisagreement } = jest.requireActual("@/lib/grade-sheet-audit") as typeof import("@/lib/grade-sheet-audit");
+    // Both pairs given, where the solver gives one; surds, where it gives decimals.
+    expect(solverDisagreement("Solve the simultaneous equations $y=x+2$ and $y=x^2-4$.", "$(x,y)=(3,5)$ or $(-2,0)$")).toBeNull();
+    expect(solverDisagreement("Solve the simultaneous equations $y=x+1$ and $y=x^2-3x+3$.", "$(x,y)=(2+\\sqrt{2},3+\\sqrt{2})$ or $(2-\\sqrt{2},3-\\sqrt{2})$")).toBeNull();
+    expect(solverDisagreement("Solve $\\frac{1}{x-1}+\\frac{1}{x+1}=1$.", "$x=1+\\sqrt{2}$ or $x=1-\\sqrt{2}$")).toBeNull();
+    // A wrong one, as found in a saved sheet.
+    expect(solverDisagreement("Calculate $5^3 \\times 4^2$.", "500")).toBe("2000");
+  });
+});
