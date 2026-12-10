@@ -27,6 +27,15 @@ const AT_ONCE = Number(arg("at-once") || 3);
 const tier = arg("tier") || "secure";
 const kind = arg("kind") || "lesson";
 const subjects = arg("subject")?.split(",");
+/**
+ * --only "topicId|skill;topicId|skill": just these skills (skill names as in
+ * the cache key, any case). For rewriting the lessons a health check found
+ * discarded on every read, without writing every missing lesson of that kind.
+ */
+const only = arg("only")
+  ?.split(";")
+  .map((s) => s.trim().toLowerCase())
+  .filter(Boolean);
 
 async function main() {
   const { enableKS2LessonBatch } = await import("../lib/ks2-lesson-batch");
@@ -39,7 +48,9 @@ async function main() {
     const ctx = getKS2TopicById(t.id);
     if (!ctx || (subjects && !subjects.includes(ctx.subject.id))) return [];
     const skills = ctx.topic.subtopics.length ? ctx.topic.subtopics : [ctx.topic.name];
-    return skills.map((skill) => ({ ctx, skill }));
+    return skills
+      .filter((skill) => !only || only.includes(`${ctx.topic.id}|${skill}`.toLowerCase()))
+      .map((skill) => ({ ctx, skill }));
   });
   // Maths first: it is taught most, and its lessons are checked hardest.
   items.sort((a, b) => Number(a.ctx.subject.id !== "maths") - Number(b.ctx.subject.id !== "maths"));

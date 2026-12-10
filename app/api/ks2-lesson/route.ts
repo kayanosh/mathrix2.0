@@ -75,6 +75,7 @@ import {
   deterministicMathsAnswer,
   hardenKS2MathsPracticeAnswers,
   mathsAnswersEquivalent,
+  withAngleClass,
 } from "@/lib/ks2-maths-accuracy";
 import { withUsage } from "@/lib/usage-context";
 import { applyAnswerChecks, checkLessonAnswers, lessonAnswers } from "@/lib/ks2-answer-check";
@@ -664,6 +665,7 @@ function hardenWorkedExample(example: WorkedExample, topic: string, subtopics: s
     if (solved && !mathsAnswersEquivalent(String(next.answer || ""), solved.answer) && !answerAlreadySays(String(next.answer || ""), solved.answer)) {
       next = { ...next, answer: solved.answer };
     }
+    next = { ...next, answer: withAngleClass(String(next.question), String(next.answer || "")) };
   }
   // Word problems whose only visual is a written calculation method (for
   // example column_method) miss the "find the key information" teaching

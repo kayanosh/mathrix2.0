@@ -1283,6 +1283,71 @@ function verifyRoundingInAnEstimate(block: EquationStepBlock, question: string):
   return checks;
 }
 
+/**
+ * The value of a column-vector expression: "\begin{pmatrix}3\\2\end{pmatrix} +
+ * 2\begin{pmatrix}4\\5\end{pmatrix}" is [11, 12]. Null when it is not a sum of
+ * numeric column vectors (each optionally times a number).
+ */
+export function columnVectorValue(latex: string): number[] | null {
+  const VECTOR = /(?:([-+]?)\s*((?:\d+(?:\.\d+)?|\\frac\{\d+\}\{\d+\})?)\s*(?:\\times|\\cdot)?\s*)\\begin\{[pb]matrix\}([\s\S]*?)\\end\{[pb]matrix\}/g;
+  const s = latex
+    .replace(/\\(?:left|right)/g, "")
+    .replace(/\\htmlId\{[^}]+\}\{([\s\S]*)\}/g, "$1")
+    // A column vector is also written \binom{7}{2+5}, as the boards often do.
+    .replace(/\\binom\{([^{}]*)\}\{([^{}]*)\}/g, "\\begin{pmatrix}$1\\\\$2\\end{pmatrix}");
+  let total: number[] | null = null;
+  let consumed = "";
+  for (const m of s.matchAll(VECTOR)) {
+    consumed += m[0];
+    const sign = m[1] === "-" ? -1 : 1;
+    const scale = m[2] ? evaluateNumber(normaliseLaTeX(m[2])) : 1;
+    if (scale === null) return null;
+    const entries = m[3].split(/\\\\/).map((e) => {
+      try {
+        return evaluateNumber(normaliseLaTeX(e));
+      } catch {
+        return null;
+      }
+    });
+    if (entries.length < 2 || entries.some((e) => e === null)) return null;
+    const v = (entries as number[]).map((e) => sign * scale * e);
+    if (total && total.length !== v.length) return null;
+    total = total ? total.map((t, i) => t + v[i]) : v;
+  }
+  // Anything left over (a letter, a word) means this is not plain vector arithmetic.
+  const rest = s.replace(VECTOR, "").replace(/[\s+\-=]/g, "");
+  return total && consumed && !rest ? total : null;
+}
+
+/**
+ * Working with column vectors keeps its value from line to line: every vector
+ * written in the steps of one block is the same vector. The algebra checks do
+ * not read column vectors, so a correct vector answer was never checked and
+ * always wore the red "not verified" badge.
+ */
+function verifyColumnVectors(block: EquationStepBlock): ToolCheckResult[] {
+  const values: { text: string; value: number[] }[] = [];
+  for (const step of block.steps) {
+    for (const line of [step.latexBefore, step.latexAfter]) {
+      if (!line || !/\\begin\{[pb]matrix\}|\\binom\{/.test(line)) continue;
+      for (const side of line.split("=")) {
+        const value = columnVectorValue(side);
+        if (value) values.push({ text: side.trim(), value });
+      }
+    }
+  }
+  if (values.length < 2) return [];
+  const first = values[0].value;
+  const off = values.find((v) => v.value.length !== first.length || v.value.some((x, i) => Math.abs(x - first[i]) > 1e-9));
+  return [
+    {
+      check: "column_vectors",
+      passed: !off,
+      detail: off ? `${off.text} is (${off.value.join(", ")}), not (${first.join(", ")})` : `every vector line is (${first.join(", ")})`,
+    },
+  ];
+}
+
 export function runToolChecks(data: WhiteboardResponse, question = ""): VerificationReport {
   const checks: ToolCheckResult[] = [];
 
@@ -1295,6 +1360,7 @@ export function runToolChecks(data: WhiteboardResponse, question = ""): Verifica
       checks.push(...verifyWorkingKeepsItsValue(block, question));
       if (question) checks.push(...verifyRoundingInAnEstimate(block, question));
       checks.push(...verifySumsOnALine(block));
+      checks.push(...verifyColumnVectors(block));
     }
     if (block.type === "table") {
       checks.push(...verifyFrequencyTableMean(block, data.conclusion || ""));

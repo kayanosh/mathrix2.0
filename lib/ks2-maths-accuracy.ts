@@ -171,10 +171,12 @@ export function reasonToDeclineNumericAnswer(
   ) {
     return "choice, yes/no or classification question: the answer is not a computed value";
   }
-  // No numbers to work with: a builder answering it has made its own up.
-  // (The L-shape builder is the exception: it draws its own standard shape, so
-  // its picture and its answer agree.)
-  if (!/\d/.test(t) && builderId !== "rectilinear_perimeter") return "the question gives no numbers";
+  // No numbers to work with: a builder answering it has made its own up. That
+  // includes the L-shape builder, which draws its own standard 10 by 8 shape.
+  // Here a saved item is only checked, and it keeps its own picture, so the
+  // builder's 36 cm replaced a right 34 cm for a 10 by 7 L-shape, under working
+  // that still added up to 34.
+  if (!/\d/.test(t)) return "the question gives no numbers";
   // Asks for two things at once ("as a decimal and a percentage").
   if (/\bas\s+an?\s+\w+\s+and\s+(?:as\s+)?an?\s+\w+/i.test(t)) {
     return "asks for two forms of the answer; a builder gives one";
@@ -324,4 +326,21 @@ export function auditKS2MathsPracticeAnswers(
   check("quickCheck", lesson.quickCheck);
   check("tryThis", lesson.tryThis);
   return issues;
+}
+
+/**
+ * An angle answer to a question that asks to classify it, with its class:
+ * "Measure and classify angle CBA" answered "120°" becomes "120°, obtuse". The
+ * writer kept leaving the class out, and the answer check rightly refused
+ * every such lesson, so "Measure and classify angles" was never saved. The
+ * class follows from the size, so it is added here rather than asked for.
+ */
+export function withAngleClass(question: string, answer: string): string {
+  if (!/\bclassif\w*/i.test(question)) return answer;
+  if (/\b(?:acute|obtuse|reflex|right|straight)\b/i.test(answer)) return answer;
+  const m = normalizeMathText(answer).match(/^\s*\$?\s*(\d+(?:\.\d+)?)\s*(?:°|\^\s*\{?\\circ\}?|degrees?)\s*\$?\s*$/i);
+  if (!m) return answer;
+  const degrees = Number(m[1]);
+  const kind = degrees < 90 ? "acute" : degrees === 90 ? "a right angle" : degrees < 180 ? "obtuse" : degrees === 180 ? "a straight line" : "reflex";
+  return `${degrees}°, ${kind}`;
 }

@@ -332,7 +332,7 @@ This applies to ALL LaTeX commands: \\\\frac, \\\\sqrt, \\\\times, \\\\theta, \\
 
 RESPONSE STRUCTURE:
 • "intro": one short welcoming sentence for the lesson.
-• "blocks": the lesson, following the LESSON CONTRACT above in order.
+• "blocks": the lesson, following the LESSON CONTRACT above in order, in at most 20 blocks (combine short related points into one block rather than going over).
 • "conclusion": one encouraging closing sentence.
 • "subject": "Maths"
 • "topic": "${topic}"

@@ -73,11 +73,18 @@ export default function PracticeHub() {
   const [reported, setReported] = useState(false);
   const [aiQuestion, setAiQuestion] = useState<string | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
-  const [skillData, setSkillData] = useState(getSkillData());
+  // Progress lives in this browser, so it is read after the first render: read
+  // during it, the server drew every topic grey and the browser drew them
+  // coloured, and React reported the mismatch on every visit.
+  const [skillData, setSkillData] = useState<ReturnType<typeof getSkillData>>({});
   const [helpQuestion, setHelpQuestion] = useState<string | null>(null);
 
   // Refresh skill data from localStorage
   const refreshSkills = useCallback(() => setSkillData(getSkillData()), []);
+  useEffect(() => {
+    const first = setTimeout(refreshSkills, 0);
+    return () => clearTimeout(first);
+  }, [refreshSkills]);
 
   // Load questions when topic/difficulty changes
   useEffect(() => {

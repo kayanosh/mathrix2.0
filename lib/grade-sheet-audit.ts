@@ -116,6 +116,16 @@ function solverAnswer(q: SheetQuestion): string | null {
   }
 }
 
+/**
+ * What an exact solver works out for a question when it disagrees with the
+ * given answer, or null (it agrees, or cannot read the question). For any
+ * saved question set, not only grade sheets.
+ */
+export function solverDisagreement(question: string, answer: string): string | null {
+  const solver = solverAnswer({ question, answer } as SheetQuestion);
+  return solver && !answerMatches(solver, answer) && !sameExpression(solver, answer) ? solver : null;
+}
+
 export function auditGradeSheet(sheet: GradeSheet): Finding[] {
   const findings: Finding[] = [];
   if (!sheet.checked) findings.push({ kind: "unchecked" });

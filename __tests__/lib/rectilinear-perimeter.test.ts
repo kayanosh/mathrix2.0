@@ -69,11 +69,16 @@ describe("buildRectilinearPerimeter", () => {
     expect(isBlockFit(built.block, "Find the perimeter of the L-shaped rectilinear shape.")).toBe(true);
   });
 
-  it("the deterministic solver covers the lesson question", () => {
+  it("does not answer a question with no sizes: the shape it would invent is not the pupil's", () => {
+    // A saved lesson's 10 by 7 L-shape (perimeter 34 cm) was "corrected" to the
+    // builder's own 10 by 8 shape's 36 cm, under working that added up to 34.
+    expect(deterministicMathsAnswer("Find the perimeter of the L-shaped rectilinear shape.")).toBeNull();
+  });
+
+  it("answers when the question gives the sizes", () => {
     const solved = deterministicMathsAnswer(
-      "Find the perimeter of the L-shaped rectilinear shape.",
+      "Find the perimeter of the L-shaped rectilinear shape 10 cm wide and 8 cm high, with a 6 cm by 5 cm corner cut out.",
     );
-    expect(solved).not.toBeNull();
     expect(solved?.answer).toBe("36 cm");
   });
 });
@@ -104,5 +109,17 @@ describe("labeled_shape fitness guards against model dialect", () => {
   it("keeps ordinary named shapes", () => {
     const triangle: VisualBlock = { type: "labeled_shape", shape: "triangle" };
     expect(isBlockFit(triangle, "Find the angles of this triangle.")).toBe(true);
+  });
+});
+
+describe("an angle answer to a classify question", () => {
+  it("adds the class the writer left out, and leaves everything else alone", () => {
+    const { withAngleClass } = jest.requireActual("@/lib/ks2-maths-accuracy") as typeof import("@/lib/ks2-maths-accuracy");
+    expect(withAngleClass("Measure and classify angle $CBA$.", "120°")).toBe("120°, obtuse");
+    expect(withAngleClass("Measure and classify angle $CBA$.", "$45°$")).toBe("45°, acute");
+    expect(withAngleClass("Measure and classify angle $CBA$.", "90°")).toBe("90°, a right angle");
+    expect(withAngleClass("Measure and classify angle $CBA$.", "120°, obtuse")).toBe("120°, obtuse");
+    expect(withAngleClass("Measure angle $CBA$.", "120°")).toBe("120°");
+    expect(withAngleClass("Classify the triangle.", "isosceles")).toBe("isosceles");
   });
 });

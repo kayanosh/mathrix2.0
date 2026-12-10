@@ -187,6 +187,41 @@ export function isBrokenPicture(block: VisualBlock): boolean {
 }
 
 /** An answer, ready to be drawn. Returns the same object when nothing needed changing. */
+/**
+ * "The answer" circled round the whole of what the last line equals, not just
+ * its last term. A writer marking "(x+3)^2 + \htmlId{mark-1}{-4}" had the
+ * board ring only "−4", which reads as though −4 were the answer. Only the
+ * answer mark on a block's last line is widened, and only within what follows
+ * its last "=".
+ */
+export function widenAnswerMark(latex: string, id: string): string {
+  const open = `\\htmlId{${id}}{`;
+  const start = latex.indexOf(open);
+  if (start < 0) return latex;
+  let depth = 1;
+  let end = start + open.length;
+  for (; end < latex.length && depth > 0; end++) {
+    if (latex[end] === "{") depth++;
+    else if (latex[end] === "}") depth--;
+  }
+  if (depth !== 0) return latex;
+  const inner = latex.slice(start + open.length, end - 1);
+  const eq = latex.lastIndexOf("=", start);
+  const prefix = latex.slice(eq + 1, start);
+  const suffix = latex.slice(end);
+  if (suffix.includes("=") || (!prefix.trim() && !suffix.trim())) return latex;
+  const whole = `${prefix}${inner}${suffix}`.trim().replace(/\+\s*-/g, "-");
+  return `${latex.slice(0, eq + 1)}${eq >= 0 ? " " : ""}${open}${whole}}`;
+}
+
+function withWholeAnswerMark(steps: EquationStep[]): EquationStep[] {
+  const last = steps[steps.length - 1];
+  const mark = last?.marks?.find((m) => /answer/i.test(m.label ?? "") && m.targetId);
+  if (!last || !mark || !last.latexAfter) return steps;
+  const latexAfter = widenAnswerMark(last.latexAfter, mark.targetId);
+  return latexAfter === last.latexAfter ? steps : [...steps.slice(0, -1), { ...last, latexAfter }];
+}
+
 export function boardReady<T extends WhiteboardResponse>(data: T): T {
   if (!data || !Array.isArray(data.blocks)) return data;
   let changed = false;
@@ -198,7 +233,7 @@ export function boardReady<T extends WhiteboardResponse>(data: T): T {
 
   const blocks: VisualBlock[] = data.blocks.map((block) => {
     if (!scripted && block.type === "equation_steps" && Array.isArray(block.steps)) {
-      const steps = withStartingLine(block.steps);
+      const steps = withWholeAnswerMark(withStartingLine(block.steps));
       if (steps !== block.steps) {
         changed = true;
         return { ...block, steps };

@@ -71,7 +71,11 @@ export function detectSkillVisualFamily(
   if (/function machine|algebra|expression|formula|equation|number sequence/.test(t))
     return "algebra";
   if (/\bratio\b|proportion|scale factor/.test(t)) return "ratio";
-  if (/convert(?:ing)? units?|unit conversion|metric measures?/.test(t))
+  // "Metric units of length, mass and capacity" is the Year 5 skill's real
+  // name: without "metric units" here its "capacity" sent it to the volume
+  // estimate family, so every Converting Units lesson was called a mixed skill
+  // and thrown away on each request.
+  if (/convert(?:ing)? units?|unit conversion|metric (?:measures?|units?)|imperial units?/.test(t))
     return "measures";
   // A 2D area/perimeter skill must not be dragged into the volume family by its
   // TOPIC's name. `t` merges topic and skill, and the Year 6 topic is called
@@ -105,6 +109,14 @@ export function detectSkillVisualFamily(
     return "place_value_shift";
   }
   if (/\bmultiples?\b/.test(t)) return "multiples";
+  // Converting between metric units ("Convert 3.5 l to millilitres", "How many
+  // grams are in 3 kg?") is measures, not decimals or a word problem.
+  if (
+    /\bconvert\b[\s\S]{0,40}\b(?:to|into)\s+(?:milli|centi|kilo)?(?:metres?|litres?|grams?)\b/.test(q) ||
+    /\bhow many\s+(?:milli|centi|kilo)?(?:metres|litres|grams)\b/.test(q)
+  ) {
+    return "measures";
+  }
   if (
     /(?:multiply|divide)(?:ing)?\s+(?:by\s+)?(?:10|100|1000)|[×÷]\s*(?:10|100|1000)\b/.test(
       q,

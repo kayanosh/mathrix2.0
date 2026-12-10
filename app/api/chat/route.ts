@@ -269,7 +269,11 @@ async function handlePOST(req: NextRequest) {
     // saved to, the answer cache shared between pupils.
     // Not in hint mode: the saved answer to a question is its full worked
     // solution, and a pupil who asked for a hint was handed it.
-    const cacheable = !hasImage && turn.standalone && !hintMode;
+    // Not for a lesson or a teacher's explanation either: the cache holds worked
+    // answers, and its lookup runs before those branches, so "Teach me: Surds"
+    // was handed a saved worked answer in place of the full lesson whenever
+    // someone had once typed that text into the chat.
+    const cacheable = !hasImage && turn.standalone && !hintMode && !lessonMode && !teacherMode;
 
     const lastUserMsg = [...messages]
       .reverse()

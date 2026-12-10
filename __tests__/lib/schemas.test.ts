@@ -485,14 +485,35 @@ describe("WhiteboardResponseSchema", () => {
     expect(WhiteboardResponseSchema.safeParse(data).success).toBe(true);
   });
 
-  it("rejects more than 20 blocks", () => {
-    const blocks = Array.from({ length: 21 }, () => ({
-      type: "text",
-      content: "x",
-    }));
-    const data = { intro: "Hello", blocks, conclusion: "Done" };
-    const result = WhiteboardResponseSchema.safeParse(data);
-    expect(result.success).toBe(false);
+  it("reads a section by another name, and drops one it cannot read instead of rejecting the lesson", () => {
+    const block = (section: string) =>
+      WhiteboardResponseSchema.safeParse({ intro: "Hi", blocks: [{ type: "text", content: "x", section }], conclusion: "Done" });
+    expect((block("Summary").data!.blocks[0] as { section?: string }).section).toBe("recap");
+    expect((block("rule").data!.blocks[0] as { section?: string }).section).toBe("rule");
+    const unknown = block("fun facts");
+    expect(unknown.success).toBe(true);
+    expect((unknown.data!.blocks[0] as { section?: string }).section).toBeUndefined();
+  });
+
+  it("counts lines of symmetry given as a list", () => {
+    const parsed = WhiteboardResponseSchema.safeParse({
+      intro: "Hello",
+      blocks: [{ type: "labeled_shape", shape: "square", vertices: [{ label: "A" }, { label: "B" }, { label: "C" }, { label: "D" }], symmetryLines: ["vertical", "horizontal", "diagonal", "diagonal"] }],
+      conclusion: "Done",
+    });
+    expect(parsed.success).toBe(true);
+    expect((parsed.data!.blocks[0] as { symmetryLines?: number }).symmetryLines).toBe(4);
+  });
+
+  it("accepts a full lesson a little over 20 blocks, and rejects more than 30", () => {
+    const of = (n: number) => ({
+      intro: "Hello",
+      blocks: Array.from({ length: n }, () => ({ type: "text", content: "x" })),
+      conclusion: "Done",
+    });
+    // A whole good lesson used to be thrown away for its 21st block.
+    expect(WhiteboardResponseSchema.safeParse(of(21)).success).toBe(true);
+    expect(WhiteboardResponseSchema.safeParse(of(31)).success).toBe(false);
   });
 
   it("rejects missing intro", () => {

@@ -79,3 +79,29 @@ describe("GCSE lesson quality", () => {
     expect(result.errors.join(" ")).toContain("a² + b² = c²");
   });
 });
+
+describe("the hypotenuse in a Pythagoras lesson", () => {
+  const trigTriangle = {
+    type: "labeled_shape" as const,
+    shape: "triangle" as const,
+    vertices: [{ label: "P" }, { label: "Q" }, { label: "R" }],
+    angles: [{ vertex: "P", degrees: 90, label: "90°", isRightAngle: true }],
+    sides: [
+      { from: "P", to: "Q", label: "opposite" },
+      { from: "P", to: "R", label: "adjacent" },
+      { from: "Q", to: "R", label: "10 cm" },
+    ],
+  };
+  const hypError = (lesson: WhiteboardResponse, topic: string) =>
+    validateGcseLessonQuality(lesson, topic).errors.includes("The side opposite the right angle must be identified as the hypotenuse.");
+
+  it("needs it named once, not on every triangle, so a lesson can go on to trigonometry", () => {
+    const withTrig = { ...validPythagorasLesson, blocks: [...validPythagorasLesson.blocks, trigTriangle] };
+    expect(hypError(withTrig, "Pythagoras' theorem and trigonometry")).toBe(false);
+  });
+
+  it("still needs it named somewhere", () => {
+    const noHyp = { ...validPythagorasLesson, blocks: [validPythagorasLesson.blocks[0], trigTriangle, validPythagorasLesson.blocks[2]] };
+    expect(hypError(noHyp, "Pythagoras' theorem")).toBe(true);
+  });
+});
