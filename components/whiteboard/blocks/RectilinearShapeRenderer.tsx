@@ -125,7 +125,7 @@ export default function RectilinearShapeRenderer({ block, baseDelay }: Props) {
               fill={side.missing ? COLORS.missing : COLORS.label}
               fontSize={side.missing ? 22 : 18}
               fontWeight="bold"
-              fontFamily="var(--font-caveat), cursive"
+              fontFamily="var(--font-hand), cursive"
               stroke="#ffffff"
               strokeWidth={4}
               paintOrder="stroke"

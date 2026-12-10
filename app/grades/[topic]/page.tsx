@@ -95,7 +95,7 @@ function QuestionCard({
       )}
       {result === "wrong" && (
         <p role="status" className="mt-2 text-sm text-amber-700">
-          Not quite. Check your working, or open the working below.
+          Not quite. Check your working, open the working below, or ask Mr Mathrix to go through it.
         </p>
       )}
 
@@ -103,8 +103,12 @@ function QuestionCard({
         <button onClick={() => setShowWorking((s) => !s)} className="font-semibold text-indigo-600 hover:text-indigo-700">
           {showWorking ? "Hide the working" : "Show the working"}
         </button>
-        <button type="button" onClick={onAsk} className="inline-flex items-center gap-1 text-gray-600 hover:text-gray-900">
-          <MonitorPlay size={14} /> Watch Mr Mathrix work it out
+        <button
+          type="button"
+          onClick={onAsk}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 font-semibold text-indigo-700 hover:bg-indigo-100 hover:border-indigo-300 transition-colors"
+        >
+          <MonitorPlay size={15} /> Stuck? Ask Mr Mathrix
         </button>
       </div>
 

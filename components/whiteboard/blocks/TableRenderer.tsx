@@ -52,7 +52,7 @@ export default function TableRenderer({ block, baseDelay }: Props) {
     <div className="rounded-xl overflow-hidden bg-white border border-indigo-100 shadow-sm">
       {caption && (
         <div className="px-4 pt-3 pb-1">
-          <span className="text-sm font-semibold text-indigo-700 font-[family-name:var(--font-caveat)]">
+          <span className="text-sm font-semibold text-indigo-700 font-[family-name:var(--font-hand)]">
             <InlineMath text={caption} />
           </span>
         </div>

@@ -191,7 +191,7 @@ export default function ColumnMethodRenderer({ block: rawBlock, baseDelay, revea
 
   return (
     <div className="rounded-xl p-5 bg-gray-50/80 border border-gray-200">
-      <p className="text-lg text-gray-600 mb-4 text-center font-[family-name:var(--font-caveat)]">
+      <p className="text-lg text-gray-600 mb-4 text-center font-[family-name:var(--font-hand)]">
         <InlineMath text={question} />
       </p>
 
@@ -317,7 +317,7 @@ export default function ColumnMethodRenderer({ block: rawBlock, baseDelay, revea
                           style={{
                             fontSize: 11,
                             fontWeight: 700,
-                            fontFamily: "var(--font-caveat), cursive",
+                            fontFamily: "var(--font-hand), cursive",
                           }}
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
@@ -371,7 +371,7 @@ export default function ColumnMethodRenderer({ block: rawBlock, baseDelay, revea
                         >
                           {carry && (
                             <motion.span
-                              className="text-sm font-bold text-amber-700 font-[family-name:var(--font-caveat)] rounded-md px-1 leading-none bg-amber-100 ring-1 ring-amber-200/80"
+                              className="text-sm font-bold text-amber-700 font-[family-name:var(--font-hand)] rounded-md px-1 leading-none bg-amber-100 ring-1 ring-amber-200/80"
                               animate={{
                                 backgroundColor: active
                                   ? "rgba(251, 191, 36, 0.55)"
@@ -399,7 +399,7 @@ export default function ColumnMethodRenderer({ block: rawBlock, baseDelay, revea
                       style={{
                         width: gutter,
                         height: cellH,
-                        fontFamily: "var(--font-caveat), cursive",
+                        fontFamily: "var(--font-hand), cursive",
                         fontSize: "28px",
                       }}
                     >
@@ -429,7 +429,7 @@ export default function ColumnMethodRenderer({ block: rawBlock, baseDelay, revea
                           style={{
                             width: cellW,
                             height: cellH,
-                            fontFamily: "var(--font-caveat), cursive",
+                            fontFamily: "var(--font-hand), cursive",
                             fontSize: "28px",
                           }}
                         >
@@ -443,7 +443,7 @@ export default function ColumnMethodRenderer({ block: rawBlock, baseDelay, revea
                           )}
                           {applyNote && note?.rewrite && (
                             <motion.span
-                              className="absolute text-sm font-semibold text-sky-600 font-[family-name:var(--font-caveat)]"
+                              className="absolute text-sm font-semibold text-sky-600 font-[family-name:var(--font-hand)]"
                               style={{ top: 4, right: 6 }}
                               initial={{ opacity: 0, scale: 0.6 }}
                               animate={{ opacity: 1, scale: 1 }}
@@ -548,7 +548,7 @@ export default function ColumnMethodRenderer({ block: rawBlock, baseDelay, revea
           }}
           className="mt-4 text-center"
         >
-          <span className="text-emerald-600 font-bold font-[family-name:var(--font-caveat)] text-2xl">
+          <span className="text-emerald-600 font-bold font-[family-name:var(--font-hand)] text-2xl">
             = {answer}
           </span>
         </motion.div>

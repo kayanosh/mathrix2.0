@@ -24,7 +24,17 @@ export interface GradeTopic {
   covers: string;
   /** Only on these boards (International GCSE topics). Missing: on every board. */
   boards?: string[];
+  /**
+   * How to write this topic's questions, where the general rules are not
+   * enough: a proof cannot be typed into an answer box, so a proof topic asks
+   * for the line the proof rests on.
+   */
+  guide?: string;
+  /** Bump to have this one topic's saved sheet written again (after its covers or guide change). */
+  rev?: number;
 }
+
+type TopicExtra = { boards?: string[]; guide?: string; rev?: number };
 
 /** "Grade 8–9" for the last group. */
 export function gradeLabel(grade: Grade): string {
@@ -39,7 +49,7 @@ export const GRADES: Grade[] = [1, 2, 3, 4, 5, 6, 7, 8];
 
 const IGCSE = ["Edexcel IGCSE", "Cambridge IGCSE"];
 
-const t = (grade: Grade, strand: Strand, name: string, covers: string, boards?: string[]): GradeTopic => ({
+const t = (grade: Grade, strand: Strand, name: string, covers: string, extra: TopicExtra = {}): GradeTopic => ({
   id: name
     .toLowerCase()
     .replace(/&/g, " and ")
@@ -50,7 +60,9 @@ const t = (grade: Grade, strand: Strand, name: string, covers: string, boards?: 
   grade,
   strand,
   covers,
-  ...(boards ? { boards } : {}),
+  ...(extra.boards ? { boards: extra.boards } : {}),
+  ...(extra.guide ? { guide: extra.guide } : {}),
+  ...(extra.rev ? { rev: extra.rev } : {}),
 });
 
 export const GRADE_TOPICS: GradeTopic[] = [
@@ -126,7 +138,7 @@ export const GRADE_TOPICS: GradeTopic[] = [
     "Number",
     "Set notation",
     "set language and notation: elements, the universal set, union, intersection and complement, n(A), and Venn diagrams with two or three sets",
-    IGCSE,
+    { boards: IGCSE },
   ),
 
   // ── Grade 5
@@ -182,18 +194,38 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(8, "Algebra", "Quadratic inequalities", "solving quadratic inequalities"),
   t(8, "Algebra", "Quadratic simultaneous equations", "solving a linear and a quadratic equation simultaneously"),
   t(8, "Algebra", "Quadratic sequences", "finding the nth term of a quadratic sequence"),
-  t(8, "Algebra", "Algebraic proof", "proving statements about odd, even and consecutive numbers with algebra"),
+  t(8, "Algebra", "Algebraic proof", "proving statements about odd, even and consecutive numbers with algebra", {
+    guide:
+      "A proof cannot be typed into an answer box. So each question sets up a proof and asks for the line it rests on: the expression simplified or factorised to show the fact. For example: \"Prove that the sum of three consecutive integers is always a multiple of 3. Write the sum of $n$, $n+1$ and $n+2$ in its simplest factorised form.\" Answer: $3(n+1)$. The answer is always that expression, never a sentence such as \"it is always even\". For a difference, say which is taken from which (\"the larger square minus the smaller\"). Consecutive odd numbers are $2n+1$ and $2n+3$. Every statement to prove must be true.",
+  }),
   t(8, "Algebra", "Graph transformations", "translations and reflections of y = f(x)"),
   t(8, "Algebra", "Equation of a tangent to a circle", "the equation of a circle centred at the origin and the tangent at a point"),
-  t(8, "Algebra", "Gradients and areas under graphs", "estimating gradients of curves and areas under velocity-time graphs"),
-  t(8, "Geometry", "Vector proof", "proving that points lie on a straight line or that lines are parallel using vectors"),
-  t(8, "Probability", "Harder probability", "probability problems that lead to an equation, including without replacement"),
+  t(8, "Algebra", "Gradients and areas under graphs", "estimating gradients of curves and areas under velocity-time graphs", {
+    guide:
+      "A graph is drawn from one equation, so a velocity-time graph is one straight line or one curve (such as $v = 2t$), never a graph made of pieces. Label the axes with what they measure and the units, for example \"Time (s)\" and \"Velocity (m/s)\", so a distance comes out in metres. For a gradient from a tangent, ask for an estimate and give the exact gradient as the answer.",
+  }),
+  t(8, "Geometry", "Vector proof", "proving that points lie on a straight line or that lines are parallel using vectors", {
+    guide:
+      "A proof cannot be typed into an answer box. So each question sets up the proof and asks for the vector or number it rests on: \"Find $\\overrightarrow{PQ}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$\", or \"$\\overrightarrow{PQ} = k\\overrightarrow{AB}$. Find $k$.\" A point said to lie on a side lies between its ends, so its vector is a fraction of the side's ($\\overrightarrow{OP} = \\frac{2}{3}\\mathbf{a}$), never more than the whole. Every claim to prove must be true: check that the lines really are parallel, or the points really are on one line, before you write the question. Say that $\\mathbf{a}$ and $\\mathbf{b}$ are not parallel.",
+  }),
+  t(
+    8,
+    "Probability",
+    "Harder probability",
+    "probability problems that lead to an equation, including without replacement",
+    {
+      guide:
+        "These are the hardest probability questions on the Higher paper, not single events. Every question needs two or more events, and most are without replacement. The medium, hard and exam-style questions lead to an equation: for example \"A bag has $n$ red and $3$ blue counters. Two are taken without replacement. The probability both are red is $\\frac{1}{3}$. Find $n$.\" (a quadratic in $n$). Never ask for the probability of one draw, one roll or one spin.",
+      // The first sheet was written as one-step questions a grade 3 pupil could do.
+      rev: 2,
+    },
+  ),
   t(
     8,
     "Algebra",
     "Differentiation",
     "differentiating sums of powers of x, the gradient of a curve at a point, and finding and classifying turning points",
-    IGCSE,
+    { boards: IGCSE },
   ),
 ];
 

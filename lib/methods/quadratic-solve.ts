@@ -91,9 +91,10 @@ export interface PairRow {
 /**
  * The factor pairs a pupil tries, in the order they would write them down:
  * each pair of numbers that multiplies to |c|, smallest first, given the signs
- * that can work. Multiplying to a negative, one of the two is negative, and it
- * is the bigger one when they must add to a negative. Multiplying to a
- * positive, both have the sign of b. So for c = −6, b = −5:
+ * that can work (multiplying to a negative, one of the two is negative;
+ * multiplying to a positive, both have the sign of b). The lesson does not
+ * teach these signs as a rule: it checks each pair against both the product
+ * and the sum. So for c = −6, b = −5:
  *   1 × (−6), adding to −5 ✓    2 × (−3), adding to −1
  */
 export function factorPairRows(b: number, c: number, max = 8): PairRow[] {
@@ -237,28 +238,33 @@ export function buildQuadraticFactorSolve(
   if (c !== 0) {
     const rows = factorPairRows(b, c);
     const sizes = rows.map((r) => `${Math.abs(r.first)} and ${Math.abs(r.second)}`);
-    const signsSaid =
-      c < 0
-        ? `They multiply to a negative, so one of them is negative${
-            b !== 0 ? `, and as they add to a ${b < 0 ? "negative" : "positive"}, it is the ${b < 0 ? "bigger" : "smaller"} one` : ""
-          }.`
-        : `They multiply to a positive and add to a ${b < 0 ? "negative" : "positive"}, so both are ${b < 0 ? "negative" : "positive"}.`;
     const winner = rows.find((r) => r.works);
     const wrong = rows.filter((r) => !r.works);
-    // What is written is short: the table shows every pair tried. The lesson
-    // says the whole search aloud (below).
-    const signsShort =
-      c < 0
-        ? b !== 0
-          ? `One is negative, and it is the ${b < 0 ? "bigger" : "smaller"} one.`
-          : "One is negative."
-        : `Both are ${b < 0 ? "negative" : "positive"}.`;
+    // The pair is chosen because it does both jobs at once: it multiplies to
+    // the number on its own AND adds to the number of x's. That is the whole
+    // reason, so it is what the board and the voice say, checked out loud. A
+    // rule about which number gets the minus sign ("it is the bigger one") was
+    // a shortcut that hid the reason, and was heard as "−6 is bigger than 1".
+    const matchesWritten = winner
+      ? ` $${winner.first}$ and $${winner.second}$ match both: $${winner.first} \\times ${bracketed(winner.second)} = ${c}$ and $${winner.first} + ${bracketed(winner.second)} = ${b}$ ✓`
+      : "";
+    const matchesSaid = winner
+      ? ` ${winner.first} times ${winner.second} is ${c}, and ${winner.first} plus ${winner.second} is ${b}. So ${winner.first} and ${winner.second} match both, and that's our pair.`
+      : "";
+    // A wrong pair usually multiplies to the right number: it is the adding it fails.
+    const wrongSaid = wrong.length
+      ? `${saidList(
+          wrong.map((r) =>
+            r.first * r.second === c
+              ? `${r.first} times ${r.second} is ${c} too, but ${r.first} plus ${r.second} is ${r.sum}, not ${b}`
+              : `${r.first} plus ${r.second} is ${r.sum}, not ${b}`,
+          ),
+        )}, so ${wrong.length === 1 ? "that pair only matches one" : "those only match one"}.`
+      : undefined;
     steps.push({
       stepNumber: stepNumber++,
       operationLabel: "Find two numbers",
-      explanation: `Two numbers that multiply to $${c}$ and add to $${b}$. ${signsShort}${
-        winner ? ` $${winner.first}$ and $${winner.second}$ work ✓` : ""
-      }`,
+      explanation: `Two numbers that multiply to $${c}$ and add to $${b}$.${matchesWritten}`,
       rule: "Factorising quadratics",
       why: `The two numbers in the brackets multiply to give the number on its own, $${c}$, and add to give the number of ${v}s, $${b}$.`,
       latexBefore: start,
@@ -268,17 +274,8 @@ export function buildQuadraticFactorSolve(
     // The lesson says the explanation, then the why. The whole search goes in
     // the explanation: with only "find two numbers…" there, the lesson never
     // said which pair works or why.
-    const search = `We need two numbers that multiply to ${c} and add to ${b}. The factor pairs of ${Math.abs(c)} are ${saidList(sizes)}. ${signsSaid}${
-      winner ? ` ${winner.first} and ${winner.second} add to ${b}, so that's our pair.` : ""
-    }`;
-    pushTeaching(
-      "Find two numbers",
-      search,
-      search,
-      wrong.length
-        ? `${saidList(wrong.map((r) => `${r.first} and ${r.second} add to ${r.sum}`))}, so ${wrong.length === 1 ? "that pair does" : "those do"} not work.`
-        : undefined,
-    );
+    const search = `We need two numbers that multiply to ${c} and add to ${b}. The factor pairs of ${Math.abs(c)} are ${saidList(sizes)}.${matchesSaid}`;
+    pushTeaching("Find two numbers", search, search, wrongSaid);
   }
 
   steps.push({

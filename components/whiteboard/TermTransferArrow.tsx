@@ -283,7 +283,7 @@ export default function TermTransferArrow({
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: delay + 0.25, duration: 0.25 }}
       >
-        <span className="wb-transfer-label font-[family-name:var(--font-caveat)]">
+        <span className="wb-transfer-label font-[family-name:var(--font-hand)]">
           <InlineMath text={signRule || label} />
         </span>
       </motion.div>

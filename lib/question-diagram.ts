@@ -592,10 +592,16 @@ export function describeDiagram(d: QuestionDiagram): string {
       const angles = (d.angles ?? []).map((a) => `angle at ${a.vertex} labelled "${a.label}"${a.isRightAngle ? " (right angle)" : ""}`).join("; ");
       return [describeShape(d), sides && `Sides: ${sides}.`, angles && `Angles: ${angles}.`].filter(Boolean).join(" ");
     }
-    case "coordinate_graph":
-      return `A graph with x from ${d.xRange[0]} to ${d.xRange[1]} and y from ${d.yRange[0]} to ${d.yRange[1]}. Lines: ${
-        d.plots.map((p) => p.equation || p.fn).join("; ") || "none"
-      }. Points: ${(d.points ?? []).map((p) => `${p.label ? `${p.label} ` : ""}(${p.point.x}, ${p.point.y})`).join("; ") || "none"}.`;
+    case "coordinate_graph": {
+      // The axis labels carry the units ("Velocity (m/s)"): without them a
+      // checker cannot tell 16 from 16 m, and turns down a right answer.
+      const axes = [d.xLabel && `the axis across is labelled "${d.xLabel}"`, d.yLabel && `the axis up the side is labelled "${d.yLabel}"`].filter(Boolean);
+      return `A graph with x from ${d.xRange[0]} to ${d.xRange[1]} and y from ${d.yRange[0]} to ${d.yRange[1]}${
+        axes.length ? `; ${axes.join(" and ")}` : ""
+      }. Lines: ${d.plots.map((p) => p.equation || p.fn).join("; ") || "none"}. Points: ${
+        (d.points ?? []).map((p) => `${p.label ? `${p.label} ` : ""}(${p.point.x}, ${p.point.y})`).join("; ") || "none"
+      }.`;
+    }
     case "table":
       return `A table. Headings: ${d.headers.join(" | ")}. Rows: ${d.rows.map((r) => r.join(" | ")).join(" / ")}.`;
     case "chart": {

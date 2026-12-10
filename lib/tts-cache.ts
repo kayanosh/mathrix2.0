@@ -15,6 +15,7 @@ import { getOpenAI } from "./openai";
 import { normalizeTtsText, normalizeSpeed, hashTtsKey } from "./tts-cache-key";
 import { ELEVENLABS_MODEL, elevenLabsSpeech, elevenLabsSpeechStream, elevenLabsVoice } from "./elevenlabs";
 import { AlignmentCollector, wordStartTimes } from "./speech-timing";
+import { GOOGLE_TTS_VOICE, googleSpeech, googleTtsKey } from "./google-tts";
 import {
   TTS_FALLBACK_MODEL,
   TTS_INSTRUCTIONS,
@@ -36,7 +37,7 @@ const refusedAt = new Map<string, number>();
 
 /** One way of making a clip: whose voice, and which model. */
 export interface VoiceChoice {
-  provider: "elevenlabs" | "openai";
+  provider: "google" | "elevenlabs" | "openai";
   voice: string;
   model: string;
   /** What the model is filed under in the cache, so two providers never share a clip. */
@@ -44,11 +45,16 @@ export interface VoiceChoice {
 }
 
 /**
- * The voices to try, best first: ElevenLabs when it is set up, then the
- * OpenAI voice, then the older OpenAI model that has always worked.
+ * The voices to try, first choice first: the Google WaveNet voice when its key
+ * is set (Mr Mathrix's voice, and a tenth of the price), then ElevenLabs when
+ * it is set up, then the OpenAI voice, then the older OpenAI model that has
+ * always worked.
  */
 export async function voiceChoices(openAiVoice: string): Promise<VoiceChoice[]> {
   const choices: VoiceChoice[] = [];
+  if (googleTtsKey()) {
+    choices.push({ provider: "google", voice: GOOGLE_TTS_VOICE, model: GOOGLE_TTS_VOICE, keyModel: `google:${GOOGLE_TTS_VOICE}` });
+  }
   const eleven = await elevenLabsVoice().catch(() => null);
   if (eleven) {
     choices.push({ provider: "elevenlabs", voice: eleven.id, model: ELEVENLABS_MODEL, keyModel: `elevenlabs:${ELEVENLABS_MODEL}` });
@@ -112,7 +118,18 @@ export async function* streamTtsAudio(text: string, voice: string, speed: number
 
     let started = false;
     try {
-      if (choice.provider === "elevenlabs") {
+      if (choice.provider === "google") {
+        // Comes back whole, usually in well under a second, with its word times.
+        const { audio, words } = await googleSpeech(text, choice.voice);
+        remember(hash, audio);
+        memoryWordTimes.set(hash, words);
+        writeTtsAudio({ hash, audio, text, voice: choice.voice, speed, wordTimes: words }).catch((err) =>
+          console.warn("[TTSCache] Cache write failed:", (err as Error).message),
+        );
+        started = true;
+        yield { type: "audio", data: audio };
+        yield { type: "words", words };
+      } else if (choice.provider === "elevenlabs") {
         const collector = new AlignmentCollector();
         const parts: Buffer[] = [];
         for await (const piece of elevenLabsSpeechStream(text, choice.voice, choice.model)) {

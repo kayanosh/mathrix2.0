@@ -121,6 +121,13 @@ function IntroOverlay({ onDone }: { onDone: () => void }) {
 /* ─────────────────────────────────────────────────────── */
 /*  Main ChatInterface                                     */
 /* ─────────────────────────────────────────────────────── */
+/** A destination on the row under the bar: a button, not bare words. */
+const NAV_BUTTON_SHAPE =
+  "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border bg-white text-sm font-medium transition-colors whitespace-nowrap";
+const NAV_BUTTON = `${NAV_BUTTON_SHAPE} border-gray-200 text-gray-700 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700`;
+const NAV_BUTTON_ADMIN = `${NAV_BUTTON_SHAPE} border-indigo-200 font-semibold text-indigo-700 hover:bg-indigo-50`;
+const NAV_BUTTON_LIVE = `${NAV_BUTTON_SHAPE} border-red-200 text-red-600 hover:bg-red-50`;
+
 export default function ChatInterface() {
   // Keep the server and first client render identical. Browser storage is read
   // only after hydration so the optional intro cannot cause a hydration crash.
@@ -805,28 +812,14 @@ export default function ChatInterface() {
             <button
               onClick={() => setMessages([])}
               className="hidden sm:flex items-center gap-1.5 text-xs text-gray-400 hover:text-gray-600 transition-colors"
+              title="New chat"
+              aria-label="New chat"
             >
-              <RotateCcw size={13} /> <span className="hidden sm:inline xl:hidden 2xl:inline">New chat</span>
+              <RotateCcw size={13} /> <span className="hidden lg:inline">New chat</span>
             </button>
           )}
-          {/* Primary navigation */}
-          <nav className="hidden xl:flex items-center gap-0.5">
-            {user && <Link href="/homework" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Homework</Link>}
-            <Link href="/subjects" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Practice</Link>
-            <Link href="/progress" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Progress</Link>
-            <Link href="/revision" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Revision</Link>
-            <Link href="/syllabus" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Syllabus</Link>
-            <Link href="/topics" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Topic Tests</Link>
-            <Link href="/grades" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">By Grade</Link>
-            <Link href="/exam-papers" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Past Papers</Link>
-          </nav>
-
-          <span className="hidden xl:block h-5 w-px bg-gray-200 mx-1" aria-hidden />
-
-          {/* Pro / tutor tools */}
-          <Link href="/school" className="hidden md:inline-flex px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors">School</Link>
-          <AdminLink className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-indigo-700 hover:bg-indigo-50 transition-colors" />
-          <Link href="/live" className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-medium text-red-600 hover:text-red-700 hover:bg-red-50 transition-colors"><span className="w-1.5 h-1.5 rounded-full bg-red-500" />Live</Link>
+          {/* Every destination is a button on the row below the bar (from
+              md up); on a phone the menu button lists them all. */}
           <Link
             href="/portal"
             className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors"
@@ -852,7 +845,7 @@ export default function ChatInterface() {
           <button
             type="button"
             onClick={() => setShowMobileMenu((open) => !open)}
-            className="xl:hidden grid place-items-center w-9 h-9 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors"
+            className="md:hidden grid place-items-center w-9 h-9 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors"
             aria-label={showMobileMenu ? "Close menu" : "Open menu"}
             aria-expanded={showMobileMenu}
           >
@@ -862,12 +855,12 @@ export default function ChatInterface() {
             <div className="flex items-center gap-1 sm:gap-2">
               <NotificationBell />
               {plan.id !== "free" && (
-                <span title={schoolName ? `Through ${schoolName}` : undefined} className="hidden sm:inline text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">{plan.name}</span>
+                <span title={schoolName ? `Through ${schoolName}` : undefined} className="hidden lg:inline text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">{plan.name}</span>
               )}
               {plan.id !== "free" && !schoolName && (
                 <button
                   onClick={handleManageSubscription}
-                  className="hidden sm:grid xl:hidden 2xl:grid w-8 h-8 rounded-full place-items-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+                  className="hidden sm:grid w-8 h-8 rounded-full place-items-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
                   title="Manage subscription"
                 >
                   <CreditCard size={16} />
@@ -875,7 +868,7 @@ export default function ChatInterface() {
               )}
               <button
                 onClick={handleSignOut}
-                className="hidden sm:grid xl:hidden 2xl:grid w-8 h-8 rounded-full place-items-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+                className="hidden sm:grid w-8 h-8 rounded-full place-items-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
                 title="Sign out"
               >
                 <LogOut size={16} />
@@ -904,7 +897,7 @@ export default function ChatInterface() {
             <>
               <button
                 type="button"
-                className="xl:hidden fixed inset-0 top-14 bg-black/20 z-10"
+                className="md:hidden fixed inset-0 top-14 bg-black/20 z-10"
                 aria-label="Close menu"
                 onClick={() => setShowMobileMenu(false)}
               />
@@ -913,7 +906,7 @@ export default function ChatInterface() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.15 }}
-                className="xl:hidden absolute left-0 right-0 top-full border-b border-gray-200 bg-white shadow-lg z-20 px-4 py-3"
+                className="md:hidden absolute left-0 right-0 top-full border-b border-gray-200 bg-white shadow-lg z-20 px-4 py-3"
               >
                 <div className="flex flex-col gap-1">
                   {messages.length > 0 && (
@@ -977,6 +970,30 @@ export default function ChatInterface() {
           )}
         </AnimatePresence>
       </header>
+
+      {/* ── Every destination, each a button, from tablet width up ─────────
+          Nothing is folded away: the row wraps if a screen is too narrow
+          for it. On a phone it is not shown; the menu button lists them all. */}
+      <nav
+        aria-label="Main"
+        className="hidden md:flex flex-wrap items-center justify-center gap-1.5 px-6 py-2 flex-shrink-0 z-10 border-b border-gray-100 bg-white/80 backdrop-blur-md"
+      >
+        {user && <Link href="/homework" className={NAV_BUTTON}>Homework</Link>}
+        <Link href="/subjects" className={NAV_BUTTON}>Practice</Link>
+        <Link href="/progress" className={NAV_BUTTON}>Progress</Link>
+        <Link href="/revision" className={NAV_BUTTON}>Revision</Link>
+        <Link href="/syllabus" className={NAV_BUTTON}>Syllabus</Link>
+        <Link href="/topics" className={NAV_BUTTON}>Topic Tests</Link>
+        <Link href="/grades" className={NAV_BUTTON}>Topics by grade</Link>
+        <Link href="/exam-papers" className={NAV_BUTTON}>Past Papers</Link>
+        <span className="mx-1 h-5 w-px bg-gray-200" aria-hidden />
+        <Link href="/school" className={NAV_BUTTON}>School</Link>
+        <AdminLink className={NAV_BUTTON_ADMIN} />
+        <Link href="/live" className={NAV_BUTTON_LIVE}>
+          <span className="w-1.5 h-1.5 rounded-full bg-red-500" aria-hidden />
+          Live
+        </Link>
+      </nav>
 
       {/* ── Hero / Chat area ──────────────────────────────── */}
       {isHero ? (

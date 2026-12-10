@@ -255,3 +255,18 @@ describe("a scale on graph paper", () => {
     expect(stepsAlong(0, 1, 0.2)).toEqual([0, 0.2, 0.4, 0.6, 0.8, 1]);
   });
 });
+
+describe("a graph described to the checker", () => {
+  it("names its axes, so the checker knows the units", () => {
+    const graph = readDiagram({
+      type: "coordinate_graph",
+      xRange: [0, 5],
+      yRange: [0, 10],
+      plots: [{ equation: "v = 2t", fn: "2*x" }],
+      xLabel: "Time (s)",
+      yLabel: "Velocity (m/s)",
+    })!;
+    expect(describeDiagram(graph)).toMatch(/labelled "Time \(s\)" and the axis up the side is labelled "Velocity \(m\/s\)"/);
+  });
+});
+

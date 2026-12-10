@@ -141,7 +141,7 @@ export default function TeacherMarkOverlay({ containerRef, mark, delay }: Props)
 
       {mark.label && (
         <motion.span
-          className="absolute pointer-events-none z-10 font-[family-name:var(--font-caveat)] text-sm leading-tight whitespace-nowrap"
+          className="absolute pointer-events-none z-10 font-[family-name:var(--font-hand)] text-sm leading-tight whitespace-nowrap"
           style={{
             left: labelX,
             top: labelY,

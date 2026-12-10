@@ -7,7 +7,9 @@ import { X, Loader2, MonitorPlay } from "lucide-react";
 import type { WhiteboardResponse } from "@/types/whiteboard";
 import WhiteboardRenderer from "./whiteboard/WhiteboardRenderer";
 import WhiteboardTutor from "./WhiteboardTutor";
+import TeacherPointer from "./whiteboard/tutor/TeacherPointer";
 import AuthModal from "./AuthModal";
+import { TEACHER_NAME } from "@/lib/answer-view";
 
 /** Why Mr Mathrix could not answer: the day's questions are used up, the pupil must sign in, or something else. */
 type Problem = { kind: "limit" | "signin" | "other"; message: string };
@@ -89,6 +91,9 @@ export default function PracticeWhiteboardModal({
   const error = problem?.message ?? null;
   const teach = mode === "teach";
   const [watchMode, setWatchMode] = useState(false);
+  // As on the homepage: the answer is shown as soon as it is written, and
+  // marked as still being checked until the second opinion is in.
+  const [checking, setChecking] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const isKS2 = level === "KS2";
 
@@ -102,6 +107,7 @@ export default function PracticeWhiteboardModal({
     setWhiteboardData(null);
     setPlaybackData(null);
     setWatchMode(false);
+    setChecking(false);
 
     try {
       const tier =
@@ -170,9 +176,13 @@ export default function PracticeWhiteboardModal({
             setWhiteboardData(latestBoard);
             // KS2 and a taught lesson wait for the verification pass so
             // playback opens once, with a stable, checked board.
-            if (!isKS2 && !teach) setLoading(false);
+            if (!isKS2 && !teach) {
+              setLoading(false);
+              setChecking(true);
+            }
           }
 
+          if (eventName === "verification_done") setChecking(false);
           if (eventName === "verification_done" && parsed.whiteboard) {
             verifiedBoard = parsed.whiteboard as WhiteboardResponse;
             latestBoard = verifiedBoard;
@@ -203,7 +213,10 @@ export default function PracticeWhiteboardModal({
       // Only the request still in use may end the loading state: a cancelled
       // one (a restart, or React's double start in development) used to switch
       // it off while its replacement was still running, leaving a blank screen.
-      if (abortRef.current === controller) setLoading(false);
+      if (abortRef.current === controller) {
+        setLoading(false);
+        setChecking(false);
+      }
     }
   }, [question, level, tierProp, topic, subtopics, subject, isKS2, teach]);
 
@@ -325,30 +338,17 @@ export default function PracticeWhiteboardModal({
         animate={{ y: 0, opacity: 1, scale: 1 }}
         exit={{ y: 40, opacity: 0, scale: 0.97 }}
         transition={{ type: "spring", stiffness: 300, damping: 28 }}
-        className="bg-white w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+        className="bg-white w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
       >
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 flex-shrink-0">
-          <h3 className="font-bold text-gray-900 text-sm">AI Tutor — Worked Solution</h3>
-          <div className="flex items-center gap-2">
-            {whiteboardData && (
-              <button
-                onClick={() => {
-                  primeSpeech();
-                  setPlaybackData(whiteboardData);
-                  setWatchMode(true);
-                }}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 text-xs font-medium transition-colors"
-              >
-                <MonitorPlay size={14} /> Watch Mr Mathrix teach this
-              </button>
-            )}
-            <button
-              onClick={onClose}
-              className="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:bg-gray-100 transition-colors"
-            >
-              <X size={16} />
-            </button>
-          </div>
+        <div className="flex items-center justify-between px-5 py-3 border-b border-gray-100 flex-shrink-0">
+          <h3 className="font-semibold text-gray-500 text-xs">{TEACHER_NAME}</h3>
+          <button
+            onClick={onClose}
+            aria-label="Close"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:bg-gray-100 transition-colors"
+          >
+            <X size={16} />
+          </button>
         </div>
 
         <div className="flex-1 overflow-y-auto">
@@ -368,13 +368,31 @@ export default function PracticeWhiteboardModal({
           {signIn}
 
           {whiteboardData && (
-            <div className="p-4">
-              <WhiteboardRenderer data={whiteboardData} />
+            // The answer exactly as the homepage shows it: written out on paper,
+            // answer first, "checking" until the second opinion is in, and the
+            // offer to watch Mr Mathrix teach it straight underneath.
+            <div className="p-3 sm:p-4">
+              <WhiteboardRenderer
+                data={whiteboardData}
+                kind="solve"
+                answerFirst
+                checking={checking}
+                onWatch={() => {
+                  primeSpeech();
+                  setPlaybackData(whiteboardData);
+                  setWatchMode(true);
+                }}
+                paper
+                write
+                offerPractice={false}
+              />
             </div>
           )}
         </div>
       </motion.div>
       )}
+      {/* The pen that writes the answer out on the paper, as on the homepage. */}
+      {!watchMode && <TeacherPointer x={0} y={0} visible={false} mode="write" writeOnly />}
     </motion.div>
   );
 }

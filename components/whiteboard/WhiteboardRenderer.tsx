@@ -17,6 +17,7 @@ import type { WhiteboardResponse, EquationStep, VisualBlock } from "@/types/whit
 import BlockRenderer from "./BlockRenderer";
 import InlineMath from "@/components/InlineMath";
 import MathRenderer from "@/components/MathRenderer";
+import { bothSidesOperation } from "@/lib/both-sides";
 import HandwrittenInline from "./HandwrittenInline";
 import MathWriteIn from "./MathWriteIn";
 import TeacherMarkOverlay from "./TeacherMarkOverlay";
@@ -138,6 +139,12 @@ interface Props {
   paper?: boolean;
   /** With `paper`: write it out now, with the pen. False: show it already written. */
   write?: boolean;
+  /**
+   * Offer "Try a similar problem". Only the homepage chat can answer it (it
+   * fills the question box); a pop-up over a practice page leaves it out, as
+   * the pupil already has the next question in front of them.
+   */
+  offerPractice?: boolean;
 }
 
 export default function WhiteboardRenderer({
@@ -152,6 +159,7 @@ export default function WhiteboardRenderer({
   writeIn = false,
   paper = false,
   write = false,
+  offerPractice = true,
 }: Props) {
   // An answer saved before a board fix existed is put right here.
   const data = useMemo(() => boardReady(given), [given]);
@@ -192,7 +200,7 @@ export default function WhiteboardRenderer({
       // The paper takes the whole width of the chat: a page of working needs the room.
       className={`w-full ${paper ? "" : "max-w-2xl"} ${answerFirst ? "" : "mx-auto"}`}
       // On paper the whole answer is handwriting, so the variable is left alone.
-      style={paper ? undefined : ({ "--font-caveat": PLAIN_TYPE } as CSSProperties)}
+      style={paper ? undefined : ({ "--font-hand": PLAIN_TYPE } as CSSProperties)}
     >
       {paper ? (
         <>
@@ -300,7 +308,7 @@ export default function WhiteboardRenderer({
             </button>
           )}
           {canWatch && onWatch && !(paper && showTeachCard) && <TeachCard compact onWatch={onWatch} title={view.watchTitle} />}
-          {view.offerPractice && (
+          {view.offerPractice && offerPractice && (
             <button
               type="button"
               onClick={() =>
@@ -474,9 +482,9 @@ function StepCard({
         )}
 
         {/* Balance notation — what was done to both sides */}
-        {step.balanceNotation && !isStart && (
+        {bothSidesOperation(step) && !isStart && (
           <p className="mt-1.5 text-sm text-slate-500">
-            Done to both sides: <MathRenderer latex={step.balanceNotation} />
+            Done to both sides: <MathRenderer latex={bothSidesOperation(step)!} />
           </p>
         )}
 

@@ -112,7 +112,7 @@ export default function VennDiagramRenderer({ block, baseDelay }: Props) {
           y={30}
           fill="#9ca3af"
           fontSize="14"
-          fontFamily="var(--font-caveat), cursive"
+          fontFamily="var(--font-hand), cursive"
           fontWeight="bold"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -161,7 +161,7 @@ export default function VennDiagramRenderer({ block, baseDelay }: Props) {
               textAnchor="middle"
               fill={SET_COLORS[i].stroke}
               fontSize="15"
-              fontFamily="var(--font-caveat), cursive"
+              fontFamily="var(--font-hand), cursive"
               fontWeight="bold"
               initial={{ opacity: 0, y: 5 }}
               animate={{ opacity: 1, y: 0 }}
@@ -187,7 +187,7 @@ export default function VennDiagramRenderer({ block, baseDelay }: Props) {
               dominantBaseline="middle"
               fill={reg.highlighted ? "#c2410c" : "#1e293b"}
               fontSize={reg.highlighted ? "17" : "15"}
-              fontFamily="var(--font-caveat), cursive"
+              fontFamily="var(--font-hand), cursive"
               fontWeight={reg.highlighted ? "bold" : "normal"}
               initial={{ opacity: 0, scale: 0.5 }}
               animate={{ opacity: 1, scale: 1 }}

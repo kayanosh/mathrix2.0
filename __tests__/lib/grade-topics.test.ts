@@ -38,6 +38,16 @@ describe("topics by grade", () => {
     expect(gradeSheetKey(gradeTopicById("circle-theorems")!)).toBe("grade-sheet:v1:circle-theorems");
   });
 
+  it("tells the writer how to set a proof topic, and rewrites one topic's sheet alone", () => {
+    const proof = buildGradeSheetPrompt(gradeTopicById("algebraic-proof")!);
+    expect(proof).toContain("HOW TO WRITE THIS TOPIC");
+    expect(proof).toContain("$3(n+1)$");
+    expect(buildGradeSheetPrompt(gradeTopicById("surds")!)).not.toContain("HOW TO WRITE THIS TOPIC");
+    // Harder probability's first sheet was too easy: its key moves on, the rest stay.
+    expect(gradeSheetKey(gradeTopicById("harder-probability")!)).toBe("grade-sheet:v1:harder-probability:r2");
+    expect(gradeSheetKey(gradeTopicById("surds")!)).toBe("grade-sheet:v1:surds");
+  });
+
   it("keeps only the questions the check passed, easiest first", () => {
     const q = (id: number, difficulty: SheetQuestion["difficulty"]): SheetQuestion => ({
       id, question: `Q${id}`, marks: 2, difficulty, answer: "1", method: [], markScheme: [],

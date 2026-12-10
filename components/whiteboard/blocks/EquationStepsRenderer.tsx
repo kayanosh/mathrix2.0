@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { motion } from "framer-motion";
 import type { EquationStepBlock, EquationStep } from "@/types/whiteboard";
 import MathRenderer from "@/components/MathRenderer";
+import { bothSidesOperation } from "@/lib/both-sides";
 import InlineMath from "@/components/InlineMath";
 import TermTransferArrow from "../TermTransferArrow";
 import TeacherMarkOverlay from "../TeacherMarkOverlay";
@@ -54,7 +55,7 @@ export default function EquationStepsRenderer({ block, baseDelay, showFirst }: P
                 initial={{ opacity: 0, x: -6 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: stepDelay - 0.15, duration: 0.3 }}
-                className="wb-annotation font-[family-name:var(--font-caveat)] text-lg sm:text-xl ml-1 mb-1 flex items-center flex-wrap gap-2"
+                className="wb-annotation font-[family-name:var(--font-hand)] text-lg sm:text-xl ml-1 mb-1 flex items-center flex-wrap gap-2"
               >
                 <InlineMath text={step.operationLabel} />
                 {/* Rule badge — formal theorem/rule name */}
@@ -81,14 +82,14 @@ export default function EquationStepsRenderer({ block, baseDelay, showFirst }: P
             ) : (
               <>
                 {/* ── Balance notation (both-sides operation) ── */}
-                {step.balanceNotation && (
+                {bothSidesOperation(step) && (
                   <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: stepDelay + 0.05, duration: 0.25 }}
-                    className="wb-balance font-[family-name:var(--font-caveat)] text-base ml-6 mb-0.5"
+                    className="wb-balance font-[family-name:var(--font-hand)] text-base ml-6 mb-0.5"
                   >
-                    <MathRenderer latex={step.balanceNotation} />
+                    <MathRenderer latex={bothSidesOperation(step)!} />
                   </motion.div>
                 )}
 
@@ -108,7 +109,7 @@ export default function EquationStepsRenderer({ block, baseDelay, showFirst }: P
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: stepDelay + 0.3, duration: 0.3 }}
-                className="wb-explanation font-[family-name:var(--font-caveat)] text-base sm:text-lg ml-6 mb-1"
+                className="wb-explanation font-[family-name:var(--font-hand)] text-base sm:text-lg ml-6 mb-1"
               >
                 ↳ <InlineMath text={step.explanation} />
               </motion.div>
@@ -125,7 +126,7 @@ export default function EquationStepsRenderer({ block, baseDelay, showFirst }: P
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: stepDelay + 0.45, duration: 0.3 }}
-                className="ml-6 mt-1 mb-3 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 font-[family-name:var(--font-caveat)] text-base text-emerald-800"
+                className="ml-6 mt-1 mb-3 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 font-[family-name:var(--font-hand)] text-base text-emerald-800"
               >
                 <InlineMath text={step.selfCheck} />
               </motion.div>
@@ -164,7 +165,7 @@ function StepPairCard({
     >
       {/* Previous equation (dimmed) */}
       <div className="wb-step-before flex items-center gap-3 py-1 px-2">
-        <span className="wb-step-num font-[family-name:var(--font-caveat)] text-sm flex-shrink-0 opacity-50">
+        <span className="wb-step-num font-[family-name:var(--font-hand)] text-sm flex-shrink-0 opacity-50">
           {step.stepNumber > 1 ? step.stepNumber - 1 : step.stepNumber})
         </span>
         <div className="wb-equation">
@@ -176,14 +177,14 @@ function StepPairCard({
       <div className="wb-step-divider" />
 
       {/* Balance notation */}
-      {step.balanceNotation && (
+      {bothSidesOperation(step) && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: delay + 0.05, duration: 0.25 }}
-          className="wb-balance font-[family-name:var(--font-caveat)] text-base ml-6 my-0.5"
+          className="wb-balance font-[family-name:var(--font-hand)] text-base ml-6 my-0.5"
         >
-          <MathRenderer latex={step.balanceNotation} />
+          <MathRenderer latex={bothSidesOperation(step)!} />
         </motion.div>
       )}
 
@@ -191,7 +192,7 @@ function StepPairCard({
       <div
         className={`wb-step-after flex items-center gap-3 py-1.5 px-2 ${isFinal ? "wb-equation-final" : ""}`}
       >
-        <span className="wb-step-num font-[family-name:var(--font-caveat)] text-base flex-shrink-0">
+        <span className="wb-step-num font-[family-name:var(--font-hand)] text-base flex-shrink-0">
           {step.stepNumber})
         </span>
         <div className={`wb-equation ${isFinal ? "wb-equation-final" : ""}`}>
@@ -202,7 +203,7 @@ function StepPairCard({
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: delay + 0.3, type: "spring", stiffness: 300 }}
-            className="wb-checkmark font-[family-name:var(--font-caveat)] text-lg flex-shrink-0"
+            className="wb-checkmark font-[family-name:var(--font-hand)] text-lg flex-shrink-0"
           >
             ✓
           </motion.span>
@@ -265,14 +266,14 @@ function WrittenEquation({
         isFinal ? "wb-final-answer" : ""
       }`}
     >
-      <span className="wb-step-num font-[family-name:var(--font-caveat)] text-base flex-shrink-0">
+      <span className="wb-step-num font-[family-name:var(--font-hand)] text-base flex-shrink-0">
         {step.stepNumber})
       </span>
       <div className={`wb-equation ${isFinal ? "wb-equation-final" : ""}`}>
         {latex ? (
           <MathRenderer latex={latex} display />
         ) : (
-          <span className="font-[family-name:var(--font-caveat)] text-lg">
+          <span className="font-[family-name:var(--font-hand)] text-lg">
             <InlineMath text={step.explanation} />
           </span>
         )}
@@ -282,7 +283,7 @@ function WrittenEquation({
           initial={{ scale: 0, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: delay + 0.3, type: "spring", stiffness: 300 }}
-          className="wb-checkmark font-[family-name:var(--font-caveat)] text-lg flex-shrink-0"
+          className="wb-checkmark font-[family-name:var(--font-hand)] text-lg flex-shrink-0"
         >
           ✓
         </motion.span>

@@ -198,7 +198,7 @@ export default function AdminDashboardPage() {
                 <AlertTriangle size={18} className="shrink-0 mt-0.5" />
                 <p>
                   Spend per API is not being recorded yet. Run <code className="font-mono">scripts/sql/ai-call-log.sql</code> once in
-                  the Supabase SQL editor; every OpenAI, Claude, Gemini and ElevenLabs call is logged from then on. Until then, the
+                  the Supabase SQL editor; every OpenAI, Claude, Gemini, Google voice and ElevenLabs call is logged from then on. Until then, the
                   costs below come from the chat&apos;s own log only.
                 </p>
               </div>

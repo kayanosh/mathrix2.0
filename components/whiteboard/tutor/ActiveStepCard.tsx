@@ -9,6 +9,7 @@ import MathWriteIn from "@/components/whiteboard/MathWriteIn";
 import HandwrittenInline from "@/components/whiteboard/HandwrittenInline";
 import InlineMath from "@/components/InlineMath";
 import MathRenderer from "@/components/MathRenderer";
+import { bothSidesOperation } from "@/lib/both-sides";
 import TeacherMarkOverlay from "@/components/whiteboard/TeacherMarkOverlay";
 import TermTransferArrow from "@/components/whiteboard/TermTransferArrow";
 import type { ColumnRevealStep } from "@/lib/column-reveal";
@@ -260,7 +261,7 @@ export function StepVisual({
     return (
       <p
         data-teacher-target="primary"
-        className={`font-[family-name:var(--font-caveat)] leading-snug ${
+        className={`font-[family-name:var(--font-hand)] leading-snug ${
           animateWrite ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"
         } ${
           v.type === "conclusion"
@@ -356,9 +357,9 @@ function EquationVisual({
         <div className="opacity-45">
           <MathRenderer latex={step.latexBefore} display />
         </div>
-        {step.balanceNotation && (
-          <div className="font-[family-name:var(--font-caveat)] text-lg text-blue-700 ml-2">
-            <MathRenderer latex={step.balanceNotation} />
+        {bothSidesOperation(step) && (
+          <div className="font-[family-name:var(--font-hand)] text-lg text-blue-700 ml-2">
+            <MathRenderer latex={bothSidesOperation(step)!} />
           </div>
         )}
         <div className={`flex items-center gap-2 ${isFinal ? "text-emerald-700" : ""}`}>
@@ -397,9 +398,9 @@ function EquationVisual({
       {/* On the full board the operation is the teacher's note beside the line
           and the arrow from the line above; repeating it here floats a stray
           "−7" over the working. */}
-      {step.balanceNotation && layout === "pair" && (
-        <div className="font-[family-name:var(--font-caveat)] text-lg text-blue-700 mb-2 ml-1">
-          <MathRenderer latex={step.balanceNotation} />
+      {bothSidesOperation(step) && layout === "pair" && (
+        <div className="font-[family-name:var(--font-hand)] text-lg text-blue-700 mb-2 ml-1">
+          <MathRenderer latex={bothSidesOperation(step)!} />
         </div>
       )}
       <div className={isFinal ? "text-emerald-700" : ""}>

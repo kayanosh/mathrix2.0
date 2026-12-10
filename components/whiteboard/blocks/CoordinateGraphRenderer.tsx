@@ -198,7 +198,7 @@ export default function CoordinateGraphRenderer({ block, baseDelay }: Props) {
             fill="#4b5563"
             fontSize="13"
             fontWeight="500"
-            fontFamily="var(--font-caveat), cursive"
+            fontFamily="var(--font-hand), cursive"
           >
             {v}
           </text>
@@ -215,7 +215,7 @@ export default function CoordinateGraphRenderer({ block, baseDelay }: Props) {
             fill="#4b5563"
             fontSize="13"
             fontWeight="500"
-            fontFamily="var(--font-caveat), cursive"
+            fontFamily="var(--font-hand), cursive"
           >
             {v}
           </text>
@@ -230,7 +230,7 @@ export default function CoordinateGraphRenderer({ block, baseDelay }: Props) {
             fill="#6b7280"
             fontSize="14"
             fontWeight="500"
-            fontFamily="var(--font-caveat), cursive"
+            fontFamily="var(--font-hand), cursive"
           >
             {inlineMathToPlainText(xLabel)}
           </text>
@@ -243,7 +243,7 @@ export default function CoordinateGraphRenderer({ block, baseDelay }: Props) {
             fill="#6b7280"
             fontSize="14"
             fontWeight="500"
-            fontFamily="var(--font-caveat), cursive"
+            fontFamily="var(--font-hand), cursive"
             transform={`rotate(-90, 14, ${height / 2})`}
           >
             {inlineMathToPlainText(yLabel)}
@@ -337,7 +337,7 @@ export default function CoordinateGraphRenderer({ block, baseDelay }: Props) {
               strokeWidth={3}
               paintOrder="stroke"
               fontWeight="600"
-              fontFamily="var(--font-caveat), cursive"
+              fontFamily="var(--font-hand), cursive"
             >
               {inlineMathToPlainText(p.label)}
             </text>
