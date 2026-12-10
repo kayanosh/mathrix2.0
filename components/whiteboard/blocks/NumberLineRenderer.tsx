@@ -136,7 +136,7 @@ export default function NumberLineRenderer({ block, baseDelay }: Props) {
               fill="#1e293b"
               fontSize="12"
               fontWeight="600"
-              fontFamily="var(--font-caveat), cursive"
+              fontFamily="var(--font-hand), cursive"
             >
               {v}
             </text>
@@ -180,7 +180,7 @@ export default function NumberLineRenderer({ block, baseDelay }: Props) {
                   textAnchor="middle"
                   fill="#312e81"
                   fontSize="13"
-                  fontFamily="var(--font-caveat), cursive"
+                  fontFamily="var(--font-hand), cursive"
                   fontWeight="bold"
                 >
                   {inlineMathToPlainText(m.label)}

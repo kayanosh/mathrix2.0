@@ -216,7 +216,7 @@ function BarChartRenderer({
       }}
     >
       {block.title && (
-        <p className="text-xs text-gray-400 mb-2 text-center font-[family-name:var(--font-caveat)] text-base">
+        <p className="text-xs text-gray-400 mb-2 text-center font-[family-name:var(--font-hand)] text-base">
           <InlineMath text={block.title} />
         </p>
       )}
@@ -276,7 +276,7 @@ function BarChartRenderer({
                 textAnchor="middle"
                 fill={color}
                 fontSize="10"
-                fontFamily="var(--font-caveat), cursive"
+                fontFamily="var(--font-hand), cursive"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: baseDelay + 0.5 + i * 0.1 }}
@@ -290,7 +290,7 @@ function BarChartRenderer({
                 textAnchor="middle"
                 fill="#9ca3af"
                 fontSize="9"
-                fontFamily="var(--font-caveat), cursive"
+                fontFamily="var(--font-hand), cursive"
               >
                 {inlineMathToPlainText(bar.label)}
               </text>
@@ -306,7 +306,7 @@ function BarChartRenderer({
             textAnchor="middle"
             fill="#9ca3af"
             fontSize="10"
-            fontFamily="var(--font-caveat), cursive"
+            fontFamily="var(--font-hand), cursive"
             transform={`rotate(-90, 12, ${height / 2})`}
           >
             {inlineMathToPlainText(block.yLabel)}
@@ -342,7 +342,7 @@ function PieChartRenderer({
       }}
     >
       {block.title && (
-        <p className="text-xs text-gray-400 mb-2 text-center font-[family-name:var(--font-caveat)] text-base">
+        <p className="text-xs text-gray-400 mb-2 text-center font-[family-name:var(--font-hand)] text-base">
           <InlineMath text={block.title} />
         </p>
       )}
@@ -467,7 +467,7 @@ function BoxPlotRenderer({
       }}
     >
       {block.title && (
-        <p className="text-xs text-gray-400 mb-2 text-center font-[family-name:var(--font-caveat)] text-base">
+        <p className="text-xs text-gray-400 mb-2 text-center font-[family-name:var(--font-hand)] text-base">
           <InlineMath text={block.title} />
         </p>
       )}
@@ -550,7 +550,7 @@ function BoxPlotRenderer({
             textAnchor="middle"
             fill="#9ca3af"
             fontSize="9"
-            fontFamily="var(--font-caveat), cursive"
+            fontFamily="var(--font-hand), cursive"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: baseDelay + 0.7 + i * 0.05 }}
@@ -606,7 +606,7 @@ function CumulativeFreqRenderer({
       }}
     >
       {block.title && (
-        <p className="text-xs text-gray-400 mb-2 text-center font-[family-name:var(--font-caveat)] text-base">
+        <p className="text-xs text-gray-400 mb-2 text-center font-[family-name:var(--font-hand)] text-base">
           <InlineMath text={block.title} />
         </p>
       )}
@@ -647,12 +647,12 @@ function CumulativeFreqRenderer({
 
         {/* Labels */}
         {block.xLabel && (
-          <text x={width / 2} y={height - 5} textAnchor="middle" fill="#9ca3af" fontSize="11" fontFamily="var(--font-caveat), cursive">
+          <text x={width / 2} y={height - 5} textAnchor="middle" fill="#9ca3af" fontSize="11" fontFamily="var(--font-hand), cursive">
             {inlineMathToPlainText(block.xLabel)}
           </text>
         )}
         {block.yLabel && (
-          <text x={12} y={height / 2} textAnchor="middle" fill="#9ca3af" fontSize="11" fontFamily="var(--font-caveat), cursive" transform={`rotate(-90, 12, ${height / 2})`}>
+          <text x={12} y={height / 2} textAnchor="middle" fill="#9ca3af" fontSize="11" fontFamily="var(--font-hand), cursive" transform={`rotate(-90, 12, ${height / 2})`}>
             {inlineMathToPlainText(block.yLabel)}
           </text>
         )}

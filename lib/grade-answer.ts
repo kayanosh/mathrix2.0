@@ -9,22 +9,31 @@ import { mathsAnswersEquivalent } from "./ks2-maths-accuracy";
 // Units after a number (spaces are already gone: "13cm"), and degree signs anywhere.
 // A one-letter unit (m, g, l, s, h) only at the very end, so "3m + 2" keeps its m.
 const UNITS =
-  /(?<=[\d)])(?:km\/h|m\/s|g\/cm\^?3|cm\^?[23]|m\^?[23]|cm|mm|km|kg|ml|mph|litres?|metres?|seconds?|minutes?|mins?|hours?|hrs?|degrees?|units?|pupils?|people)(?![a-z])|(?<=[\d)])[mglsh]$|°|\^\\?circ|\^°/gi;
+  /(?<=[\d)])(?:km\/h|m\/s\^?2|m\/s|g\/cm\^?3|cm\^?[23]|m\^?[23]|cm|mm|km|kg|ml|mph|litres?|metres?|seconds?|minutes?|mins?|hours?|hrs?|degrees?|units?|pupils?|people)(?![a-z])|(?<=[\d)])[mglsh]$|°|\^\\?circ|\^°/gi;
 
 /** "1 5/12" or "1\frac{5}{12}" as "17/12": once spaces go, a mixed number would read as 15/12. */
 function improper(_: string, sign: string, whole: string, num: string, den: string): string {
   return `${sign}${Number(whole) * Number(den) + Number(num)}/${den}`;
 }
 
+// What a pupil's keyboard or phone types for a power: "x²" is "x^2".
+const SUPERSCRIPT: Record<string, string> = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-" };
+
 /** An answer as plain text: no $...$, no \text{}, \frac{a}{b} as a/b, no spaces. */
 export function plainAnswer(text: string): string {
   return String(text ?? "")
     .replace(/\$/g, "")
+    .replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (s) => `^${[...s].map((c) => SUPERSCRIPT[c]).join("")}`)
+    .replace(/[−–]/g, "-")
+    .replace(/\\pm|\+\/-|\+-/g, "±")
     .replace(/(-?)(\d+)\s*\\[dt]?frac\{(\d+)\}\{(\d+)\}/g, improper)
     .replace(/(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)/g, improper)
     .replace(/\\(?:text|mathrm|textbf)\{([^{}]*)\}/g, "$1")
-    .replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, "($1)/($2)")
+    // A vector is typed as a plain letter: "\mathbf{a}" is "a", "\overrightarrow{AB}" is "AB".
+    .replace(/\\(?:mathbf|boldsymbol|bm|vec|overrightarrow|underline)\{([^{}]*)\}/g, "$1")
+    // A root first: "\frac{\sqrt{10}}{2}" has braces inside braces until it is "√(10)".
     .replace(/\\sqrt\{([^{}]*)\}/g, "√($1)")
+    .replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, "($1)/($2)")
     .replace(/\\sqrt|sqrt|root/gi, "√")
     .replace(/\\times|×|\\cdot|·/g, "*")
     .replace(/\\div|÷/g, "/")
@@ -48,8 +57,149 @@ function afterEquals(s: string): string {
   return i >= 0 && !/[<>]$/.test(s.slice(0, i)) ? s.slice(i + 1) : s;
 }
 
-function numbersIn(s: string): string[] {
-  return (s.match(/-?\d+(?:\.\d+)?/g) ?? []).map((n) => String(Number(n)));
+/**
+ * An answer of several parts ("x < 2 or x > 3", "(1, 6) maximum; (3, 2)
+ * minimum", "x = 1, -7") as its parts, split at "or", "and", ";" and commas
+ * that are not inside brackets or a thousands separator. Read from the raw
+ * text, where "or" is still a word of its own.
+ */
+function answerParts(text: string): string[] {
+  const marked = String(text ?? "")
+    .replace(/\$/g, " ")
+    .replace(/\\[,;!]|\\quad/g, " ")
+    .replace(/\\\s/g, " ")
+    .replace(/\b(?:or|and)\b|;/gi, "|");
+  let depth = 0;
+  let out = "";
+  for (let i = 0; i < marked.length; i++) {
+    const c = marked[i];
+    if (c === "(" || c === "[" || c === "{") depth++;
+    else if (c === ")" || c === "]" || c === "}") depth = Math.max(0, depth - 1);
+    const thousands = c === "," && /\d/.test(marked[i - 1] ?? "") && /^\d{3}(?!\d)/.test(marked.slice(i + 1));
+    out += c === "," && depth === 0 && !thousands ? "|" : c;
+  }
+  return out.split("|").map((p) => p.trim()).filter(Boolean);
+}
+
+/**
+ * One part of an answer, in a form two ways of writing it share: units and
+ * labels ("width", "tiles") gone, "maximum" kept as max, "x =" gone, a plain
+ * fraction as its decimal, so "0.5 < x < 3" and "1/2 < x < 3" agree.
+ */
+function partKey(part: string): string {
+  const plain = plainAnswer(part)
+    .replace(/maximum|max/g, "#max")
+    .replace(/minimum|min/g, "#min")
+    .replace(/(?<=\d),(?=\d{3}(?!\d))/g, "")
+    .replace(/£/g, "");
+  const words = plain.replace(/(?<!#)(?!(?:sin|cos|tan|log)(?![a-z]))[a-z]{3,}/g, "");
+  const kept = /[\da-z]/.test(words) ? words : plain;
+  return afterEquals(simpleFractions(kept).replace(UNITS, ""))
+    .replace(/(?<![\d.√^])(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)(?![\d.])/g, (_, n, d) => String(Number((Number(n) / Number(d)).toFixed(9))))
+    .replace(/\d+(?:\.\d+)?/g, (n) => String(Number(n)));
+}
+
+/**
+ * The value of a number written with surds, π and ± ("-1 ± √10/2"), as every
+ * value it stands for. Null when it is not plain arithmetic. A small parser,
+ * not eval: nothing a pupil types is ever run.
+ */
+function valuesOf(text: string): number[] | null {
+  const s = text.replace(/π/g, "p");
+  if (!/^[\d.+\-*/^()√p±]+$/.test(s)) return null;
+  const signs = s.includes("±") ? [1, -1] : [1];
+  const values: number[] = [];
+  for (const sign of signs) {
+    const v = evaluate(s.replace(/±/g, sign > 0 ? "+" : "-"));
+    if (v === null || !Number.isFinite(v)) return null;
+    values.push(v);
+  }
+  return values;
+}
+
+function evaluate(s: string): number | null {
+  let i = 0;
+  const peek = () => s[i];
+  // sum := term (('+'|'-') term)*
+  const sum = (): number | null => {
+    let v = term();
+    while (v !== null && (peek() === "+" || peek() === "-")) {
+      const op = s[i++];
+      const r = term();
+      if (r === null) return null;
+      v = op === "+" ? v + r : v - r;
+    }
+    return v;
+  };
+  // term := unary (('*'|'/')? unary)*   (no sign: 2√3 and 3(x) multiply)
+  const term = (): number | null => {
+    let v = unary();
+    while (v !== null && i < s.length && peek() !== "+" && peek() !== "-" && peek() !== ")") {
+      const op = peek() === "*" || peek() === "/" ? s[i++] : "*";
+      const r = unary();
+      if (r === null) return null;
+      v = op === "/" ? v / r : v * r;
+    }
+    return v;
+  };
+  const unary = (): number | null => {
+    if (peek() === "-") {
+      i++;
+      const v = unary();
+      return v === null ? null : -v;
+    }
+    if (peek() === "+") {
+      i++;
+      return unary();
+    }
+    return power();
+  };
+  const power = (): number | null => {
+    const base = atom();
+    if (base === null) return null;
+    if (peek() === "^") {
+      i++;
+      const e = unary();
+      return e === null ? null : base ** e;
+    }
+    return base;
+  };
+  const atom = (): number | null => {
+    const c = peek();
+    if (c === "(") {
+      i++;
+      const v = sum();
+      if (peek() !== ")") return null;
+      i++;
+      return v;
+    }
+    if (c === "√") {
+      i++;
+      const v = power();
+      return v === null || v < 0 ? null : Math.sqrt(v);
+    }
+    if (c === "p") {
+      i++;
+      return Math.PI;
+    }
+    const m = /^\d+(?:\.\d+)?|^\.\d+/.exec(s.slice(i));
+    if (!m) return null;
+    i += m[0].length;
+    return Number(m[0]);
+  };
+  const v = sum();
+  return v !== null && i === s.length ? v : null;
+}
+
+/** Every value an answer of numbers stands for ("x = 2 ± √3", "2 + √3 or 2 - √3"), sorted. Null if any part is not a number. */
+function valueSet(text: string): number[] | null {
+  const all: number[] = [];
+  for (const part of answerParts(text)) {
+    const values = valuesOf(afterEquals(plainAnswer(part).replace(UNITS, "")));
+    if (!values) return null;
+    all.push(...values);
+  }
+  return all.length ? all.sort((x, y) => x - y) : null;
 }
 
 export function answerMatches(supplied: string, expected: string): boolean {
@@ -64,12 +214,29 @@ export function answerMatches(supplied: string, expected: string): boolean {
   if (a === b) return true;
   if (afterEquals(a) === afterEquals(b) && afterEquals(b)) return true;
 
-  // Two or more answers ("x = 6 or x = -1", "(2, -5)"): the same numbers, in any order.
-  if (/or|,|and/.test(b) && numbersIn(b).length > 1) {
-    const need = numbersIn(b).sort();
-    const got = numbersIn(a).sort();
-    return need.length === got.length && need.every((n, i) => n === got[i]);
+  // An answer with ± ("x = -1 ± √10/2"), or one given as the two values it
+  // stands for: the same values, however the surds are arranged.
+  if (/±/.test(a + b)) {
+    const need = valueSet(expected);
+    const got = valueSet(supplied);
+    if (need && got) return need.length === got.length && need.every((v, i) => Math.abs(v - got[i]) < 1e-9 * Math.max(1, Math.abs(v)));
   }
+
+  // Two or more answers ("x = 6 or x = -1", "x < 2 or x > 3", "(1, 6) maximum;
+  // (3, 2) minimum"): the same parts, in any order. Each part keeps its signs
+  // and its words, so "x > 2 or x < 3" is not "x < 2 or x > 3".
+  const wantParts = answerParts(expected).map(partKey);
+  if (wantParts.length > 1) {
+    const need = [...wantParts].sort();
+    const got = answerParts(supplied).map(partKey).sort();
+    return need.length === got.length && need.every((p, i) => p === got[i]);
+  }
+  // A point typed without its brackets: "2, -5" for "(2, -5)", in that order.
+  if (/^\(.*,.*\)$/.test(b) && !/[()]/.test(a) && a.includes(",")) return answerMatches(`(${supplied})`, expected);
+
+  // The same answer once labels and units go: "2n² + 4n + 2" for "2n^2 + 4n + 2 tiles", "0.5 < x < 3" for "1/2 < x < 3".
+  const key = partKey(expected);
+  if (key && /\d/.test(key) && partKey(supplied) === key) return true;
 
   // A word answer ("positive" for "Positive correlation").
   if (!/\d/.test(a) && !/\d/.test(b) && a.length >= 4 && b.includes(a)) return true;

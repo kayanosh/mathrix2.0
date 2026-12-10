@@ -187,7 +187,7 @@ export default function BoardLine({
 
   const note = showNote && (
     <p
-      className={`font-[family-name:var(--font-caveat)] text-2xl leading-tight ${
+      className={`font-[family-name:var(--font-hand)] text-2xl leading-tight ${
         isActive ? "text-blue-700" : "text-slate-500"
       }`}
       style={hidden}

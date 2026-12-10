@@ -47,7 +47,7 @@ export default function WhyExpander({ text, delay = 0 }: Props) {
             transition={{ duration: 0.2 }}
             className="overflow-hidden"
           >
-            <div className="mt-1 px-3 py-2 rounded-lg bg-indigo-50 border border-indigo-100 font-[family-name:var(--font-caveat)] text-base text-indigo-800">
+            <div className="mt-1 px-3 py-2 rounded-lg bg-indigo-50 border border-indigo-100 font-[family-name:var(--font-hand)] text-base text-indigo-800">
               <InlineMath text={text} />
             </div>
           </motion.div>

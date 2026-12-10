@@ -20,7 +20,7 @@ export default function QuestionDiagram({ diagram, className = "" }: { diagram: 
   return (
     <figure
       className={`my-3 w-full max-w-md rounded-xl border border-gray-200 bg-white p-3 ${className}`}
-      style={{ "--font-caveat": PLAIN_TYPE } as CSSProperties}
+      style={{ "--font-hand": PLAIN_TYPE } as CSSProperties}
     >
       {diagram.type === "circle_theorem" ? (
         <CircleTheoremDiagram diagram={diagram} />

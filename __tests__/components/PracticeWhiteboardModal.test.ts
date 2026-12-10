@@ -11,9 +11,19 @@ jest.mock("@/components/WhiteboardTutor", () => ({
   __esModule: true,
   default: ({ data }: { data: { intro: string } }) => h("div", { "data-testid": "tutor" }, data.intro),
 }));
+// The props the answer was last drawn with, to compare with the homepage's.
+const drawn: Array<Record<string, unknown>> = [];
 jest.mock("@/components/whiteboard/WhiteboardRenderer", () => ({
   __esModule: true,
-  default: ({ data }: { data: { intro: string } }) => h("div", { "data-testid": "written" }, data.intro),
+  default: (props: { data: { intro: string }; onWatch?: () => void }) => {
+    drawn.push(props);
+    return h(
+      "div",
+      { "data-testid": "written" },
+      props.data.intro,
+      props.onWatch ? h("button", { onClick: props.onWatch }, "Watch Mr Mathrix teach this") : null,
+    );
+  },
 }));
 jest.mock("@/components/AuthModal", () => ({
   __esModule: true,
@@ -83,9 +93,37 @@ describe("Mr Mathrix on the whiteboard, over the page", () => {
     const bodies = serve([["solver_done", { whiteboard: board }]]);
     render(h(PracticeWhiteboardModal, { question: "Share £120 in the ratio 3:5", onClose: () => {} }));
     expect(await screen.findByTestId("written")).toBeInTheDocument();
+    // Drawn the way the homepage draws an answer: on paper, written out, answer first.
+    expect(drawn.at(-1)).toMatchObject({ kind: "solve", answerFirst: true, paper: true, write: true, offerPractice: false });
     fireEvent.click(screen.getByRole("button", { name: /Watch Mr Mathrix teach this/ }));
     expect(screen.getByTestId("tutor")).toBeInTheDocument();
     expect(bodies[0].lessonMode).toBeUndefined();
+  });
+
+  it("marks the answer as being checked until the second opinion is in, as the homepage does", async () => {
+    // The answer first, and the check's verdict only when the test lets it through.
+    let release: () => void = () => {};
+    const verdict = new Promise<void>((resolve) => (release = resolve));
+    const event = (e: string) => new TextEncoder().encode(`event: ${e}\ndata: ${JSON.stringify({ whiteboard: board })}\n\n`);
+    const chunks = [async () => event("solver_done"), async () => (await verdict, event("verification_done"))];
+    global.fetch = jest.fn(() =>
+      Promise.resolve({
+        ok: true,
+        body: {
+          getReader: () => ({
+            read: async () => {
+              const next = chunks.shift();
+              return next ? { done: false, value: await next() } : { done: true, value: undefined };
+            },
+          }),
+        },
+      }),
+    ) as never;
+    render(h(PracticeWhiteboardModal, { question: "Share £120 in the ratio 3:5", onClose: () => {} }));
+    await screen.findByTestId("written");
+    expect(drawn.at(-1)?.checking).toBe(true);
+    release();
+    await waitFor(() => expect(drawn.at(-1)?.checking).toBe(false));
   });
 
   it("says plainly when the day's questions are used up, and where the plans are", async () => {

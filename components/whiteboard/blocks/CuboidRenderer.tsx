@@ -93,7 +93,7 @@ export default function CuboidRenderer({ block, baseDelay }: Props) {
       fill={COLORS.label}
       fontSize={21}
       fontWeight="bold"
-      fontFamily="var(--font-caveat), cursive"
+      fontFamily="var(--font-hand), cursive"
       stroke="#ffffff"
       strokeWidth={4}
       paintOrder="stroke"

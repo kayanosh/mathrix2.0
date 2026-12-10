@@ -412,7 +412,7 @@ export default function LabeledShapeRenderer({ block: rawBlock, baseDelay }: Pro
               dominantBaseline="middle"
               fill={COLORS.label}
               fontSize="16"
-              fontFamily="var(--font-caveat), cursive"
+              fontFamily="var(--font-hand), cursive"
               fontWeight="bold"
               stroke="#ffffff"
               strokeWidth={3.5}
@@ -671,7 +671,7 @@ export default function LabeledShapeRenderer({ block: rawBlock, baseDelay }: Pro
                 fill="#b45309"
                 fontSize="16"
                 fontWeight="bold"
-                fontFamily="var(--font-caveat), cursive"
+                fontFamily="var(--font-hand), cursive"
                 stroke="#ffffff"
                 strokeWidth={3}
                 paintOrder="stroke"
@@ -900,7 +900,7 @@ function CircleRenderer({
             fill={COLORS.label}
             fontSize="16"
             fontWeight="bold"
-            fontFamily="var(--font-caveat), cursive"
+            fontFamily="var(--font-hand), cursive"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: baseDelay + 0.5 }}
@@ -940,7 +940,7 @@ function CircleRenderer({
             stroke="#ffffff"
             strokeWidth={3}
             paintOrder="stroke"
-            fontFamily="var(--font-caveat), cursive"
+            fontFamily="var(--font-hand), cursive"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: baseDelay + 0.8 }}

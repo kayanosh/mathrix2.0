@@ -28,7 +28,7 @@ export interface GradeSheet {
 }
 
 export function gradeSheetKey(topic: GradeTopic): string {
-  return ["grade-sheet", `v${GRADE_SHEET_VERSION}`, topic.id].join(":");
+  return ["grade-sheet", `v${GRADE_SHEET_VERSION}`, topic.id, ...(topic.rev ? [`r${topic.rev}`] : [])].join(":");
 }
 
 export function buildGradeSheetPrompt(topic: GradeTopic): string {
@@ -41,7 +41,7 @@ export function buildGradeSheetPrompt(topic: GradeTopic): string {
 Write a question sheet on one topic:
 Topic: ${topic.name} (${gradeLabel(topic.grade)}, ${paper})
 It covers: ${topic.covers}.
-
+${topic.guide ? `\nHOW TO WRITE THIS TOPIC\n${topic.guide}\n` : ""}
 Write exactly ${SHEET_QUESTION_COUNT} questions, in this order: 3 easy, 3 medium, 2 hard, 2 exam-style.
 • Easy: one step, a little below ${level}, to warm up.
 • Medium: two or three steps, at ${level}.

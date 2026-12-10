@@ -30,9 +30,9 @@ export function PaperQuestions({
               <button
                 type="button"
                 onClick={() => onWatch(q)}
-                className="print-hide mt-2 inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700"
+                className="print-hide mt-2 inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 hover:border-indigo-300 transition-colors"
               >
-                <MonitorPlay size={12} /> Stuck? Watch Mr Mathrix work it out
+                <MonitorPlay size={14} /> Stuck? Ask Mr Mathrix
               </button>
               {/* Room to work, sized to the marks, as on an exam paper. */}
               <div aria-hidden style={{ height: `${Math.min(9, 2 + q.marks * 1.4)}rem` }} />

@@ -9,6 +9,7 @@ import BlockRenderer from "./BlockRenderer";
 import HandwrittenInline from "./HandwrittenInline";
 import InlineMath from "@/components/InlineMath";
 import MathRenderer from "@/components/MathRenderer";
+import { bothSidesOperation } from "@/lib/both-sides";
 import MathWriteIn from "./MathWriteIn";
 import TeacherMarkOverlay from "./TeacherMarkOverlay";
 import TextRenderer from "./blocks/TextRenderer";
@@ -41,8 +42,8 @@ const PAPER: CSSProperties = {
     `repeating-linear-gradient(180deg, transparent 0px, transparent ${LINE - 1}px, rgba(96,165,250,0.18) ${LINE - 1}px, rgba(96,165,250,0.18) ${LINE}px)`,
   ].join(", "),
   backgroundPosition: "0 20px",
-  // A clear, open hand (Patrick Hand); the whiteboard lesson keeps its own.
-  fontFamily: "var(--font-paper), var(--font-caveat), 'Segoe Print', 'Bradley Hand', cursive",
+  // Mr Mathrix's hand (Patrick Hand), the same as on the whiteboard lesson.
+  fontFamily: "var(--font-hand)",
   color: "#1e2a5a",
 };
 
@@ -421,9 +422,9 @@ function PaperStep({ card, animate, working }: { card: Extract<Card, { kind: "st
           <Prose text={step.explanation} animate={animate} startDelay={isStart ? estimateMathWriteMs(step.latexAfter || "") + 150 : times.explanationAt} />
         </div>
       )}
-      {!working && step.balanceNotation && !isStart && (
+      {!working && bothSidesOperation(step) && !isStart && (
         <p className="mt-1 font-sans text-sm text-slate-500">
-          Done to both sides: <MathRenderer latex={step.balanceNotation} />
+          Done to both sides: <MathRenderer latex={bothSidesOperation(step)!} />
         </p>
       )}
       {!working && step.why && !isStart && (

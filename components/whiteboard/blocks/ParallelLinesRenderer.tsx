@@ -59,10 +59,10 @@ export default function ParallelLinesRenderer({ block, baseDelay }: Props) {
               />
               {line.name && line.name.length >= 2 && (
                 <>
-                  <text x={line.x1 - 12} y={line.y} textAnchor="middle" dominantBaseline="middle" fill={INK} fontSize="16" fontWeight="bold" fontFamily="var(--font-caveat), cursive">
+                  <text x={line.x1 - 12} y={line.y} textAnchor="middle" dominantBaseline="middle" fill={INK} fontSize="16" fontWeight="bold" fontFamily="var(--font-hand), cursive">
                     {line.name[0]}
                   </text>
-                  <text x={line.x2 + 12} y={line.y} textAnchor="middle" dominantBaseline="middle" fill={INK} fontSize="16" fontWeight="bold" fontFamily="var(--font-caveat), cursive">
+                  <text x={line.x2 + 12} y={line.y} textAnchor="middle" dominantBaseline="middle" fill={INK} fontSize="16" fontWeight="bold" fontFamily="var(--font-hand), cursive">
                     {line.name[line.name.length - 1]}
                   </text>
                 </>
@@ -103,7 +103,7 @@ export default function ParallelLinesRenderer({ block, baseDelay }: Props) {
               fill={ANGLE}
               fontSize="17"
               fontWeight="bold"
-              fontFamily="var(--font-caveat), cursive"
+              fontFamily="var(--font-hand), cursive"
               stroke="#ffffff"
               strokeWidth={3.5}
               paintOrder="stroke"

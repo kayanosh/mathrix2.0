@@ -103,7 +103,7 @@ function SVGProbLabel({
           dominantBaseline="middle"
           fill={color}
           fontSize={fontSize}
-          fontFamily="var(--font-caveat), cursive"
+          fontFamily="var(--font-hand), cursive"
           fontWeight={500}
         >
           {frac.num}
@@ -127,7 +127,7 @@ function SVGProbLabel({
           dominantBaseline="middle"
           fill={color}
           fontSize={fontSize}
-          fontFamily="var(--font-caveat), cursive"
+          fontFamily="var(--font-hand), cursive"
           fontWeight={500}
         >
           {frac.den}
@@ -145,7 +145,7 @@ function SVGProbLabel({
       dominantBaseline="middle"
       fill={color}
       fontSize={fontSize}
-      fontFamily="var(--font-caveat), cursive"
+      fontFamily="var(--font-hand), cursive"
       fontWeight={500}
       initial={{ opacity: 0, scale: 0.7 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -197,7 +197,7 @@ export default function ProbabilityTreeRenderer({ block, baseDelay }: Props) {
           textAnchor="start"
           fill={INK}
           fontSize="18"
-          fontFamily="var(--font-caveat), cursive"
+          fontFamily="var(--font-hand), cursive"
           dominantBaseline="middle"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -349,7 +349,7 @@ function BranchGroup({
               fill={isHighlighted ? HIGHLIGHT : INK}
               fontSize="17"
               fontWeight={isHighlighted ? 700 : 500}
-              fontFamily="var(--font-caveat), cursive"
+              fontFamily="var(--font-hand), cursive"
               dominantBaseline="middle"
               initial={{ opacity: 0, x: -6 }}
               animate={{ opacity: 1, x: 0 }}

@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
-import { Caveat, Patrick_Hand, Plus_Jakarta_Sans } from "next/font/google";
+import type { CSSProperties } from "react";
+import { Patrick_Hand, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const caveat = Caveat({
-  subsets: ["latin"],
-  variable: "--font-caveat",
-  display: "swap",
-});
-
-// The hand an answer is written in on the chat's paper: handwriting, but with
-// open, even letters that read easily at length. Caveat is too cramped for a
-// page of working.
+// The one hand Mr Mathrix writes in, everywhere: the answer on the chat's
+// paper and the narrated whiteboard lesson alike. Open, even letters that read
+// easily at length; Caveat, which the lesson used to be written in, was too
+// cramped for a page of working. It reaches the page as --font-hand, set on
+// <html> below: written in globals.css, the build dropped it, as Tailwind
+// treats --font-* names as its own.
 const paperHand = Patrick_Hand({
   subsets: ["latin"],
   weight: "400",
@@ -21,8 +19,8 @@ const paperHand = Patrick_Hand({
 // The site's typeface. Until now the page asked for "Inter" without loading it,
 // so every device showed its own system font: one look on a Mac, another on a
 // school Chromebook, another on Windows. This one is served with the site, has
-// real bold weights, and is the same everywhere. Handwriting (Caveat) is kept
-// for the whiteboard lesson, where a teacher is writing.
+// real bold weights, and is the same everywhere. Handwriting is kept for where
+// the teacher is writing.
 const brand = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-brand",
@@ -41,7 +39,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`h-full ${caveat.variable} ${paperHand.variable} ${brand.variable}`}>
+    <html
+      lang="en"
+      className={`h-full ${paperHand.variable} ${brand.variable}`}
+      style={{ "--font-hand": "var(--font-paper), 'Segoe Print', 'Bradley Hand', cursive" } as CSSProperties}
+    >
       <body className="h-full bg-white text-gray-900 antialiased">
         {children}
       </body>

@@ -76,7 +76,7 @@ export default function NetRenderer({ block, baseDelay }: Props) {
           fill={COLORS.label}
           fontSize={15}
           fontWeight="bold"
-          fontFamily="var(--font-caveat), cursive"
+          fontFamily="var(--font-hand), cursive"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: baseDelay + 0.9 }}

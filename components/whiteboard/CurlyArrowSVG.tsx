@@ -94,7 +94,7 @@ export default function CurlyArrowSVG({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: delay + 0.3 }}
-          className="font-[family-name:var(--font-caveat)] text-sm mt-0.5"
+          className="font-[family-name:var(--font-hand)] text-sm mt-0.5"
           style={{ color }}
         >
           {label}
