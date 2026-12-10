@@ -37,6 +37,7 @@ import { answerView, failureMessage, TEACHER_NAME, type AnswerKind } from "@/lib
 import TeachCard from "./whiteboard/TeachCard";
 import { PLANS, planOf, type PlanId } from "@/lib/plans";
 import AdminLink from "@/components/AdminLink";
+import NavMoreMenu from "@/components/NavMoreMenu";
 
 const ANON_PROMPT_KEY = "mathrix_anon_prompts";
 
@@ -121,6 +122,10 @@ function IntroOverlay({ onDone }: { onDone: () => void }) {
 /* ─────────────────────────────────────────────────────── */
 /*  Main ChatInterface                                     */
 /* ─────────────────────────────────────────────────────── */
+const NAV_LINK =
+  "px-1.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap";
+const MORE_LINK = "px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-colors";
+
 export default function ChatInterface() {
   // Keep the server and first client render identical. Browser storage is read
   // only after hydration so the optional intro cannot cause a hydration crash.
@@ -805,28 +810,38 @@ export default function ChatInterface() {
             <button
               onClick={() => setMessages([])}
               className="hidden sm:flex items-center gap-1.5 text-xs text-gray-400 hover:text-gray-600 transition-colors"
+              title="New chat"
+              aria-label="New chat"
             >
-              <RotateCcw size={13} /> <span className="hidden sm:inline xl:hidden 2xl:inline">New chat</span>
+              <RotateCcw size={13} /> <span className="hidden sm:inline xl:hidden">New chat</span>
             </button>
           )}
-          {/* Primary navigation */}
+          {/* Primary navigation. The bar can't hold every destination on a
+              laptop screen, so the lesser ones sit under "More" (below xl,
+              the menu button lists them all). */}
           <nav className="hidden xl:flex items-center gap-0.5">
-            {user && <Link href="/homework" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Homework</Link>}
-            <Link href="/subjects" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Practice</Link>
-            <Link href="/progress" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Progress</Link>
-            <Link href="/revision" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Revision</Link>
-            <Link href="/syllabus" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Syllabus</Link>
-            <Link href="/topics" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Topic Tests</Link>
-            <Link href="/grades" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Topics by grade</Link>
-            <Link href="/exam-papers" className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors whitespace-nowrap">Past Papers</Link>
+            {user && <Link href="/homework" className={NAV_LINK}>Homework</Link>}
+            <Link href="/subjects" className={NAV_LINK}>Practice</Link>
+            <Link href="/progress" className={NAV_LINK}>Progress</Link>
+            <Link href="/revision" className={NAV_LINK}>Revision</Link>
+            <Link href="/grades" className={NAV_LINK}>Topics by grade</Link>
+            <NavMoreMenu>
+              <Link href="/exam-papers" className={MORE_LINK}>Past Papers</Link>
+              <Link href="/topics" className={MORE_LINK}>Topic Tests</Link>
+              <Link href="/syllabus" className={MORE_LINK}>Syllabus</Link>
+              <div className="my-1 h-px bg-gray-100" aria-hidden />
+              <Link href="/school" className={MORE_LINK}>School</Link>
+              <AdminLink className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-50 transition-colors" />
+              <Link href="/live" className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50 transition-colors"><span className="w-1.5 h-1.5 rounded-full bg-red-500" />Live lessons</Link>
+            </NavMoreMenu>
           </nav>
 
           <span className="hidden xl:block h-5 w-px bg-gray-200 mx-1" aria-hidden />
 
-          {/* Pro / tutor tools */}
-          <Link href="/school" className="hidden md:inline-flex px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors">School</Link>
-          <AdminLink className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-indigo-700 hover:bg-indigo-50 transition-colors" />
-          <Link href="/live" className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-medium text-red-600 hover:text-red-700 hover:bg-red-50 transition-colors"><span className="w-1.5 h-1.5 rounded-full bg-red-500" />Live</Link>
+          {/* Pro / tutor tools (in "More" from xl) */}
+          <Link href="/school" className="hidden md:inline-flex xl:hidden px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors">School</Link>
+          <AdminLink className="hidden md:inline-flex xl:hidden items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-indigo-700 hover:bg-indigo-50 transition-colors" />
+          <Link href="/live" className="hidden md:inline-flex xl:hidden items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-medium text-red-600 hover:text-red-700 hover:bg-red-50 transition-colors"><span className="w-1.5 h-1.5 rounded-full bg-red-500" />Live</Link>
           <Link
             href="/portal"
             className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors"
