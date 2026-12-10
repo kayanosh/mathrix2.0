@@ -9,12 +9,12 @@ const stepsOf = (built: { block: unknown }) => (built.block as EquationStepBlock
 
 describe("finding the pair for a quadratic", () => {
   it("tries each factor pair, with the signs that can work, and ticks the one that adds up", () => {
-    // x² − 5x − 6: multiply to −6, add to −5. One negative, and it is the bigger one.
+    // x² − 5x − 6: multiply to −6, add to −5.
     expect(factorPairRows(-5, -6)).toEqual([
       { first: 1, second: -6, sum: -5, works: true },
       { first: 2, second: -3, sum: -1, works: false },
     ]);
-    // x² + x − 12: add to a positive, so the smaller one is negative.
+    // x² + x − 12: multiply to −12, add to 1.
     expect(factorPairRows(1, -12).find((r) => r.works)).toEqual({ first: -3, second: 4, sum: 1, works: true });
     // x² − 13x + 36: both negative.
     expect(factorPairRows(-13, 36).find((r) => r.works)).toEqual({ first: -4, second: -9, sum: -13, works: true });
@@ -38,15 +38,31 @@ describe("finding the pair for a quadratic", () => {
     expect(search.latexAfter).toContain("\\checkmark");
     // "−6" kept as one number in the heading, not "to − 6".
     expect(search.latexAfter).toContain("\\text{multiply to } {-6}");
-    // Written short, a line or two: the table shows every pair tried.
-    expect(search.explanation).toBe("Two numbers that multiply to $-6$ and add to $-5$. One is negative, and it is the bigger one. $1$ and $-6$ work ✓");
-    // The spoken step says why the signs are as they are, and which pair works.
-    expect(built.teachingSteps[1].narration).toContain("one of them is negative");
-    expect(built.teachingSteps[1].narration).toContain("1 and -6 add to -5, so that's our pair");
+    // Written short: the pair, and that it matches both the product and the sum.
+    expect(search.explanation).toBe(
+      "Two numbers that multiply to $-6$ and add to $-5$. $1$ and $-6$ match both: $1 \\times (-6) = -6$ and $1 + (-6) = -5$ ✓",
+    );
+    // The spoken step checks the pair against both, out loud.
+    expect(built.teachingSteps[1].narration).toContain(
+      "1 times -6 is -6, and 1 plus -6 is -5. So 1 and -6 match both, and that's our pair.",
+    );
     // The lesson says the explanation aloud, so the search has to be in it too.
-    expect(built.teachingSteps[1].explanation).toContain("1 and -6 add to -5, so that's our pair");
+    expect(built.teachingSteps[1].explanation).toContain("So 1 and -6 match both, and that's our pair.");
     // One teaching step for each line on the board.
     expect(built.teachingSteps).toHaveLength(stepsOf(built).length);
+  });
+
+  it("explains the pair by what it does, not by a rule about where the minus sign goes", () => {
+    const built = buildQuadraticFactorSolve({ variable: "x", a: 1, b: -5, c: -6 });
+    const said = built.teachingSteps[1].narration;
+    // "It is the bigger one" was heard as "-6 is bigger than 1".
+    expect(said).not.toMatch(/bigger|smaller|minus sign goes/);
+    expect(stepsOf(built)[1].explanation).not.toMatch(/bigger|smaller|minus sign goes/);
+    // The pair that fails is shown failing the sum, though its product is right.
+    expect(built.teachingSteps[1].why).toBe("2 times -3 is -6 too, but 2 plus -3 is -1, not -5, so that pair only matches one.");
+    // With the opposite signs it is still the check that picks the pair.
+    const other = buildQuadraticFactorSolve({ variable: "x", a: 1, b: 1, c: -12 }).teachingSteps[1].narration;
+    expect(other).toContain("-3 times 4 is -12, and -3 plus 4 is 1. So -3 and 4 match both");
   });
 
   it("says 'add 6 to both sides', not 'add 6 from both sides'", () => {
