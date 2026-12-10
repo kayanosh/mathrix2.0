@@ -120,12 +120,20 @@ export function readDiagram(raw: unknown): QuestionDiagram | null {
         .filter((p): p is { x: number; y: number; label: string } => p.x !== null && p.y !== null)
         .map((p) => ({ point: { x: p.x, y: p.y }, label: p.label }));
       if (plots.length === 0 && points.length === 0) return null;
+      // A graph made of straight pieces (a distance–time journey): its points
+      // joined in order. Without this a journey was drawn as loose dots, and the
+      // checker rightly turned down every question that said they were joined.
+      const segments =
+        raw.joined === true && points.length >= 2
+          ? points.slice(1).map((p, i) => ({ from: points[i].point, to: p.point }))
+          : [];
       return {
         type: "coordinate_graph",
         xRange,
         yRange,
         plots,
         ...(points.length ? { points } : {}),
+        ...(segments.length ? { segments } : {}),
         grid: raw.grid !== false,
         ...(raw.xLabel ? { xLabel: String(raw.xLabel) } : {}),
         ...(raw.yLabel ? { yLabel: String(raw.yLabel) } : {}),
@@ -231,6 +239,7 @@ export function diagramLabels(d: QuestionDiagram): string[] {
         ...(d.sides ?? []).map((s) => s.label),
         ...(d.angles ?? []).map((a) => a.label),
         d.circle?.radius ?? "",
+        d.circle?.diameter ?? "",
         ...(d.parallel?.angles ?? []).map((a) => a.label),
       ];
       if (d.rectilinear) out.push(String(d.rectilinear.width), String(d.rectilinear.height));
@@ -380,7 +389,13 @@ function describeParallel(p: ParallelLines): string {
       return `${name(a)} and ${name(b)} are ${r.name ? `${r.name}, so ` : ""}${r.equal ? "equal" : "add to 180°"}`;
     }),
   );
-  return `Two parallel lines${p.lines ? ` (${p.lines[0]} on top, ${p.lines[1]} below)` : ""} crossed by one straight line. Marked: ${marked}.${pairs.length ? ` ${pairs.join(". ")}.` : ""}`;
+  // How the marked angles are related is what the pupil must work out, so it
+  // is told to the checker as a fact about where they are drawn, not as words
+  // on the picture: said plainly, the checker read it as the picture giving
+  // the answer away, and turned down every right answer.
+  return `Two parallel lines${p.lines ? ` (${p.lines[0]} on top, ${p.lines[1]} below)` : ""} crossed by one straight line. Marked: ${marked}.${
+    pairs.length ? ` Not written on the picture, but true of where the angles are drawn (for checking the answer): ${pairs.join(". ")}.` : ""
+  }`;
 }
 
 function shapeProblems(question: string, d: LabeledShapeBlock): string[] {
@@ -600,7 +615,7 @@ export function describeDiagram(d: QuestionDiagram): string {
         axes.length ? `; ${axes.join(" and ")}` : ""
       }. Lines: ${d.plots.map((p) => p.equation || p.fn).join("; ") || "none"}. Points: ${
         (d.points ?? []).map((p) => `${p.label ? `${p.label} ` : ""}(${p.point.x}, ${p.point.y})`).join("; ") || "none"
-      }.`;
+      }.${d.segments?.length ? " The points are joined in order by straight lines." : ""}`;
     }
     case "table":
       return `A table. Headings: ${d.headers.join(" | ")}. Rows: ${d.rows.map((r) => r.join(" | ")).join(" / ")}.`;
@@ -663,12 +678,12 @@ export const DIAGRAM_RULES = `• PICTURES: where a GCSE paper would show a pict
 • A question with a diagram may say "The diagram shows…", and may give the lengths and angles only on the diagram, as exam papers do. The question must still say clearly what to find.
 • A shape must be able to exist: a triangle's sides must fit together and its angles add to 180°; a right-angled triangle's sides must fit Pythagoras with the longest side opposite the right angle.
 • Put the picture in the question's "diagram" field, as one of these, exactly as written (only the fields shown):
-  shape: { "type": "labeled_shape", "shape": "triangle" | "rectangle" | "square" | "parallelogram" | "trapezium" | "polygon" | "circle", "vertices": [{ "label": "A" }, …], "sides": [{ "from": "A", "to": "B", "label": "5 cm" }], "angles": [{ "vertex": "B", "degrees": 90, "label": "90°", "isRightAngle": true }], "circle": { "radius": "4 cm", "showRadius": true } }
+  shape: { "type": "labeled_shape", "shape": "triangle" | "rectangle" | "square" | "parallelogram" | "trapezium" | "polygon" | "circle", "vertices": [{ "label": "A" }, …], "sides": [{ "from": "A", "to": "B", "label": "5 cm" }], "angles": [{ "vertex": "B", "degrees": 90, "label": "90°", "isRightAngle": true }], "circle": { "radius": "4 cm", "showRadius": true } }   (a circle whose diameter is marked: "circle": { "diameter": "10 cm", "showDiameter": true })
 ${CIRCLE_RULE}
   L-shape: { "type": "labeled_shape", "shape": "rectilinear", "rectilinear": { "width": 10, "height": 8, "notchWidth": 4, "notchHeight": 3, "unit": "cm" } }
   cuboid: { "type": "labeled_shape", "shape": "cuboid", "dimensions": [length, width, height] }
   parallel lines: { "type": "labeled_shape", "shape": "parallel_lines", "parallel": { "relation": "co-interior", "angles": [{ "at": "top", "corner": "below-right", "label": "70°" }, { "label": "x" }] } }   (for two marked angles, give "relation": "corresponding" | "alternate" | "co-interior" | "vertically opposite" | "on a straight line" and the site places the second angle; it must be the relation the question relies on)
-  graph: { "type": "coordinate_graph", "xRange": [-5, 5], "yRange": [-5, 10], "plots": [{ "equation": "y = 2x + 1", "fn": "2*x + 1" }], "points": [{ "x": 1, "y": 3, "label": "A" }], "xLabel": "…", "yLabel": "…" }   ("fn" is the same line in JavaScript, in x, using * and **; a scatter graph is "points" with no "plots", and its axes are labelled with what they measure and the units)
+  graph: { "type": "coordinate_graph", "xRange": [-5, 5], "yRange": [-5, 10], "plots": [{ "equation": "y = 2x + 1", "fn": "2*x + 1" }], "points": [{ "x": 1, "y": 3, "label": "A" }], "xLabel": "…", "yLabel": "…" }   ("fn" is the same line in JavaScript, in x, using * and **; a scatter graph is "points" with no "plots", and its axes are labelled with what they measure and the units; a graph made of straight pieces, such as a distance–time journey, is its corner "points" in order with "joined": true and no "plots")
   chart: { "type": "chart", "chartType": "bar" | "pie" | "histogram" | "box_plot" | "cumulative_frequency", "title": "…", "bars": [{ "label": "Mon", "value": 12 }], "slices": [{ "label": "Red", "value": 30 }], "classIntervals": [{ "from": 0, "to": 10, "frequency": 5 }], "boxPlot": { "min": 2, "q1": 5, "median": 8, "q3": 12, "max": 20 }, "cumulativePoints": [{ "upperBound": 10, "cumulativeFrequency": 4 }], "xLabel": "Time (minutes)", "yLabel": "Cumulative frequency" }   (only the field for its chartType; label the axes, with units, so an answer's units come from the picture. A pupil reads values off a scale: a box plot and a cumulative frequency graph print none of their values)
   table: { "type": "table", "headers": ["Score", "Frequency"], "rows": [["1", "4"], ["2", "7"]] }
   Venn: { "type": "venn_diagram", "sets": [{ "label": "A" }, { "label": "B" }], "regions": [{ "region": "A_only", "value": "12" }, { "region": "A_and_B", "value": "5" }, { "region": "B_only", "value": "8" }, { "region": "neither", "value": "3" }], "universalTotal": 28 }

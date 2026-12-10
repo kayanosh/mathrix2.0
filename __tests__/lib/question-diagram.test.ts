@@ -270,3 +270,48 @@ describe("a graph described to the checker", () => {
   });
 });
 
+describe("pictures the grade 1–7 sheets needed", () => {
+  it("joins a journey's points with straight lines, and tells the checker so", () => {
+    const journey = readDiagram({
+      type: "coordinate_graph",
+      xRange: [0, 5],
+      yRange: [0, 30],
+      points: [{ x: 0, y: 0 }, { x: 2, y: 20 }, { x: 3, y: 20 }, { x: 5, y: 0 }],
+      joined: true,
+      xLabel: "Time (hours)",
+      yLabel: "Distance (km)",
+    }) as { segments?: unknown[] };
+    expect(journey.segments).toEqual([
+      { from: { x: 0, y: 0 }, to: { x: 2, y: 20 } },
+      { from: { x: 2, y: 20 }, to: { x: 3, y: 20 } },
+      { from: { x: 3, y: 20 }, to: { x: 5, y: 0 } },
+    ]);
+    expect(describeDiagram(journey as never)).toMatch(/joined in order by straight lines/);
+    // Loose points stay loose.
+    const scatter = readDiagram({ type: "coordinate_graph", xRange: [0, 5], yRange: [0, 5], points: [{ x: 1, y: 2 }, { x: 3, y: 4 }] }) as { segments?: unknown[] };
+    expect(scatter.segments).toBeUndefined();
+  });
+
+  it("says a cuboid's sizes, so the checker can work out its volume", () => {
+    const cuboid = readDiagram({ type: "labeled_shape", shape: "cuboid", dimensions: ["5 cm", "3 cm", "2 cm"] })!;
+    expect(describeDiagram(cuboid)).toMatch(/5 cm long, 3 cm wide and 2 cm high/);
+  });
+
+  it("labels a marked diameter as a diameter, even when the writer called it the radius", () => {
+    const circle = readDiagram({ type: "labeled_shape", shape: "circle", circle: { radius: "10 cm", showDiameter: true } })!;
+    expect(describeDiagram(circle)).toMatch(/diameter is 10 cm/);
+    expect(describeDiagram(circle)).not.toMatch(/radius/);
+    const radius = readDiagram({ type: "labeled_shape", shape: "circle", circle: { radius: "4 cm", showRadius: true } })!;
+    expect(describeDiagram(radius)).toMatch(/radius is 4 cm/);
+  });
+
+  it("tells the checker how parallel-line angles relate without saying it is written on the picture", () => {
+    const lines = readDiagram({
+      type: "labeled_shape",
+      shape: "parallel_lines",
+      parallel: { angles: [{ at: "top", corner: "below-right", label: "68°" }, { at: "bottom", corner: "above-left", label: "x" }] },
+    })!;
+    expect(describeDiagram(lines)).toMatch(/Not written on the picture, but true of where the angles are drawn/);
+  });
+});
+

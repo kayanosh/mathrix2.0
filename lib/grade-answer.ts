@@ -9,7 +9,7 @@ import { mathsAnswersEquivalent } from "./ks2-maths-accuracy";
 // Units after a number (spaces are already gone: "13cm"), and degree signs anywhere.
 // A one-letter unit (m, g, l, s, h) only at the very end, so "3m + 2" keeps its m.
 const UNITS =
-  /(?<=[\d)])(?:km\/h|m\/s\^?2|m\/s|g\/cm\^?3|cm\^?[23]|m\^?[23]|cm|mm|km|kg|ml|mph|litres?|metres?|seconds?|minutes?|mins?|hours?|hrs?|degrees?|units?|pupils?|people)(?![a-z])|(?<=[\d)])[mglsh]$|°|\^\\?circ|\^°/gi;
+  /(?<=[\d)])(?:km\/h|m\/s\^?2|m\/s|g\/cm\^?3|cm\^?[23]|m\^?[23]|cm|mm|km|kg|ml|mph|litres?|metres?|seconds?|minutes?|mins?|hours?|hrs?|degrees?|units?|pupils?|people)(?![a-z])|(?<=[\d)])[mglsh]$|(?<=[\d)])%|°|\^\\?circ|\^°/gi;
 
 /** "1 5/12" or "1\frac{5}{12}" as "17/12": once spaces go, a mixed number would read as 15/12. */
 function improper(_: string, sign: string, whole: string, num: string, den: string): string {
@@ -23,6 +23,11 @@ const SUPERSCRIPT: Record<string, string> = { "⁰": "0", "¹": "1", "²": "2", 
 export function plainAnswer(text: string): string {
   return String(text ?? "")
     .replace(/\$/g, "")
+    // Before "\le" is read as ≤: "\left(" starts with "\le" too, and became "<=ft(".
+    .replace(/\\left|\\right/g, "")
+    // A column vector is typed as a pair: "\begin{pmatrix}7\\-3\end{pmatrix}" is "(7, -3)".
+    .replace(/\\begin\{[pb]matrix\}\s*([^\\]+?)\s*\\\\\s*([^\\]+?)\s*\\end\{[pb]matrix\}/g, "($1,$2)")
+    .replace(/\\%/g, "%")
     .replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (s) => `^${[...s].map((c) => SUPERSCRIPT[c]).join("")}`)
     .replace(/[−–]/g, "-")
     .replace(/\\pm|\+\/-|\+-/g, "±")
@@ -47,9 +52,25 @@ export function plainAnswer(text: string): string {
     .toLowerCase();
 }
 
-/** "(1)/(2)" as "1/2", for a fraction of plain numbers; "√(3)" as "√3". */
-const simpleFractions = (s: string) =>
-  s.replace(/\((-?\d+(?:\.\d+)?)\)\/\((\d+(?:\.\d+)?)\)/g, "$1/$2").replace(/√\((\d+)\)/g, "√$1");
+/**
+ * Brackets a pupil would not type: "(1)/(2)" as "1/2", "√(3)" as "√3", a
+ * bracket round one number or root, and a doubled bracket "((x))" as "(x)".
+ * "\frac{1-\sqrt{33}}{2}" reaches here as "((1-√(33)))/(2)", and the pupil's
+ * "(1-√33)/2" never matched it.
+ */
+function simpleFractions(text: string): string {
+  let s = text.replace(/\((-?\d+(?:\.\d+)?)\)\/\((\d+(?:\.\d+)?)\)/g, "$1/$2").replace(/√\((\d+)\)/g, "√$1");
+  for (let before = ""; before !== s; ) {
+    before = s;
+    s = s
+      .replace(/\(\(([^()]*)\)\)/g, "($1)")
+      // One number, root or letter in a bracket: "(2)", "(x)", "(π)".
+      .replace(/(?<![\w)])\((√?\d+(?:\.\d+)?|[a-zπ])\)/g, "$1")
+      // The top of a fraction that is one product needs no bracket: "(3√5)/5" is "3√5/5".
+      .replace(/(?<![\w)])\(([\d.√a-zπ^]+)\)\//g, "$1/");
+  }
+  return s;
+}
 
 /** What follows the last "=", for answers like "x = 4". */
 function afterEquals(s: string): string {
@@ -202,6 +223,100 @@ function valueSet(text: string): number[] | null {
   return all.length ? all.sort((x, y) => x - y) : null;
 }
 
+const SMALL: Record<string, number> = {
+  zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+  eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19,
+  twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90,
+};
+const SCALE: Record<string, number> = { thousand: 1e3, million: 1e6, billion: 1e9 };
+
+/**
+ * A number written in words, or null if the text is not one: "four thousand
+ * five hundred and sixty-seven" is 4567, "three point seven five" is 3.75.
+ */
+export function numberFromWords(text: string): number | null {
+  const words = String(text ?? "")
+    .toLowerCase()
+    .replace(/\$|\\text\{|\}/g, " ")
+    .replace(/[-,.]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w && w !== "and");
+  if (words.length === 0) return null;
+  let sign = 1;
+  if (words[0] === "minus" || words[0] === "negative") {
+    sign = -1;
+    words.shift();
+  }
+  const point = words.indexOf("point");
+  const whole = point >= 0 ? words.slice(0, point) : words;
+  const decimals = point >= 0 ? words.slice(point + 1) : [];
+  let total = 0;
+  let group = 0;
+  // "twenty three" is one number; "seven eight" ("seven and eight") is a list, not 15.
+  let last: "unit" | "tens" | "other" = "other";
+  for (const w of whole) {
+    if (w in SMALL) {
+      const kind = SMALL[w] >= 20 && SMALL[w] % 10 === 0 ? "tens" : "unit";
+      if (last === "unit" || (last === "tens" && kind === "tens")) return null;
+      group += SMALL[w];
+      last = kind;
+      continue;
+    }
+    last = "other";
+    if (w === "hundred") group = (group || 1) * 100;
+    else if (w in SCALE) {
+      total += (group || 1) * SCALE[w];
+      group = 0;
+    } else return null;
+  }
+  if (whole.length === 0 && decimals.length === 0) return null;
+  let digits = "";
+  for (const w of decimals) {
+    if (!(w in SMALL) || SMALL[w] > 9) return null;
+    digits += String(SMALL[w]);
+  }
+  return sign * Number(`${total + group}${digits ? `.${digits}` : ""}`);
+}
+
+/** A word answer without the words that do not change it: "the", "a", "line", hyphens. */
+function wordKey(text: string): string {
+  return String(text ?? "")
+    .toLowerCase()
+    .replace(/\$|\\text\{|\}/g, " ")
+    .replace(/[-_]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w && !["the", "a", "an", "of", "line"].includes(w))
+    .join("");
+}
+
+/**
+ * Whether two sums are the same terms in another order: "12+4x" and "4x+12",
+ * "10ba" and "10ab". Only a flat sum (no brackets, equations or powers below
+ * zero), so "2(3x+4)" is never taken for "6x+8": a different form is a
+ * different answer when the question asks for one.
+ */
+function sameTerms(a: string, b: string): boolean {
+  const terms = (s: string): string[] | null => {
+    if (!/[a-z]/.test(s) || /[()=<>,]|\^-/.test(s) || /\d\*\d/.test(s)) return null;
+    const parts = s.replace(/\*/g, "").match(/[+-]?[^+-]+/g);
+    if (!parts) return null;
+    const out: string[] = [];
+    for (const raw of parts) {
+      const sign = raw.startsWith("-") ? "-" : "+";
+      const body = raw.replace(/^[+-]/, "");
+      const m = body.match(/^(\d+(?:\.\d+)?)?((?:[a-z](?:\^\d+)?)*)$/);
+      if (!m) return null;
+      const coefficient = m[1] && m[1] !== "1" ? String(Number(m[1])) : m[2] ? "" : m[1] ?? "";
+      const letters = (m[2].match(/[a-z](?:\^\d+)?/g) ?? []).sort().join("");
+      out.push(`${sign}${coefficient}${letters}`);
+    }
+    return out.sort();
+  };
+  const x = terms(a);
+  const y = terms(b);
+  return !!x && !!y && x.length === y.length && x.every((t, i) => t === y[i]);
+}
+
 export function answerMatches(supplied: string, expected: string): boolean {
   const said = simpleFractions(plainAnswer(supplied));
   const want = simpleFractions(plainAnswer(expected));
@@ -213,6 +328,13 @@ export function answerMatches(supplied: string, expected: string): boolean {
   const b = noUnits(want);
   if (a === b) return true;
   if (afterEquals(a) === afterEquals(b) && afterEquals(b)) return true;
+
+  // A number written in words: "four thousand five hundred and sixty-seven"
+  // for "Four thousand five hundred sixty-seven". The British "and" is
+  // optional, and "and" would otherwise split it into two answers.
+  const saidWords = numberFromWords(supplied);
+  const wantWords = numberFromWords(expected);
+  if (wantWords !== null) return saidWords !== null && Math.abs(saidWords - wantWords) < 1e-9;
 
   // An answer with ± ("x = -1 ± √10/2"), or one given as the two values it
   // stands for: the same values, however the surds are arranged.
@@ -238,8 +360,16 @@ export function answerMatches(supplied: string, expected: string): boolean {
   const key = partKey(expected);
   if (key && /\d/.test(key) && partKey(supplied) === key) return true;
 
-  // A word answer ("positive" for "Positive correlation").
-  if (!/\d/.test(a) && !/\d/.test(b) && a.length >= 4 && b.includes(a)) return true;
+  // The same terms in another order: "12 + 4x" for "4x + 12", "6q + 2p" for "2p + 6q".
+  if (sameTerms(afterEquals(simpleFractions(a)), afterEquals(simpleFractions(b)))) return true;
+
+  // A word answer ("positive" for "Positive correlation"; "reflection in y axis"
+  // for "Reflection in the y-axis").
+  if (!/\d/.test(a) && !/\d/.test(b)) {
+    const said = wordKey(supplied);
+    const want = wordKey(expected);
+    if (said === want || (said.length >= 4 && want.includes(said))) return true;
+  }
 
   // One value: compare it exactly (fractions, decimals, money).
   const left = afterEquals(a);

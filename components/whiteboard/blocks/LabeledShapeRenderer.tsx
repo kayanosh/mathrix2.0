@@ -963,6 +963,30 @@ function CircleRenderer({
             transition={{ delay: baseDelay + 0.6, duration: 0.5 }}
           />
         )}
+
+        {/* Diameter label, above the line, clear of the centre's label */}
+        {circleData?.diameter && circleData.showDiameter && (
+          <motion.text
+            data-teacher-target="primary"
+            data-teacher-label={`diameter ${inlineMathToPlainText(circleData.diameter)}`}
+            data-teacher-sequence={1}
+            x={cx - r / 2}
+            y={cy - 10}
+            textAnchor="middle"
+            fill="#b45309"
+            fontSize="17"
+            fontWeight="bold"
+            stroke="#ffffff"
+            strokeWidth={3}
+            paintOrder="stroke"
+            fontFamily="var(--font-hand), cursive"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: baseDelay + 0.8 }}
+          >
+            {inlineMathToPlainText(circleData.diameter)}
+          </motion.text>
+        )}
       </svg>
     </div>
   );

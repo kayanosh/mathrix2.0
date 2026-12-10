@@ -310,6 +310,35 @@ export function checkInput(questions: SheetQuestion[]): string {
  * passed: silence is not agreement.
  */
 export function passedChecks(raw: string, questions: SheetQuestion[]): Set<number> | null {
+  return readChecks(raw, questions)?.passed ?? null;
+}
+
+/**
+ * The checker's verdicts: the ids it agreed with, and its reason for each
+ * question it did not ("the velocity axis has no units"). A question it did
+ * not mention is not passed, and its reason says so. Null when the reply
+ * cannot be read.
+ */
+export function readChecks(raw: string, questions: SheetQuestion[]): { passed: Set<number>; problems: Map<number, string> } | null {
+  const passed = passedChecksOnly(raw, questions);
+  if (!passed) return null;
+  const problems = new Map<number, string>();
+  let checks: unknown[] = [];
+  try {
+    checks = ((JSON.parse(raw.replace(/^```(?:json)?|```$/gim, "").trim()) as { checks?: unknown[] }).checks ?? []) as unknown[];
+  } catch {
+    checks = [];
+  }
+  for (const q of questions) {
+    if (passed.has(q.id)) continue;
+    const c = checks.find((x) => Number((x as Record<string, unknown>)?.id) === q.id) as Record<string, unknown> | undefined;
+    const said = typeof c?.problem === "string" ? c.problem.trim() : "";
+    problems.set(q.id, said || (c ? "marked wrong, with no reason given" : "not mentioned by the checker"));
+  }
+  return { passed, problems };
+}
+
+function passedChecksOnly(raw: string, questions: SheetQuestion[]): Set<number> | null {
   let parsed: unknown;
   try {
     parsed = JSON.parse(raw.replace(/^```(?:json)?|```$/gim, "").trim());

@@ -27,6 +27,9 @@ function normalizeHighlightCells(raw: unknown): Set<string> {
   return set;
 }
 
+/** Numbers separated by spaces, such as a stem and leaf diagram's leaves "2 5 7". */
+const SPACED_NUMBERS = /^-?\d+(?:\.\d+)?(?:\s+-?\d+(?:\.\d+)?)+$/;
+
 /**
  * Light-theme table for the whiteboard / KS2 lesson surface.
  * (Previously used dark-mode greys that were nearly invisible on white.)
@@ -105,6 +108,10 @@ export default function TableRenderer({ block, baseDelay }: Props) {
                     >
                       {mathCols.has(ci) ? (
                         <MathRenderer latex={cell} />
+                      ) : SPACED_NUMBERS.test(cell.trim()) ? (
+                        // A stem and leaf diagram's leaves, "2 5 7": as maths the
+                        // spaces went and it read as 257.
+                        <span className="whitespace-pre-wrap tabular-nums [word-spacing:0.6em]">{cell.trim()}</span>
                       ) : (
                         <InlineMath text={cell} />
                       )}

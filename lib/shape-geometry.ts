@@ -198,7 +198,14 @@ export function heightText(label: string): string {
  * dropped, and a six-cornered "polygon" with L-shape numbers turned into an
  * L-shape. Safe to call more than once.
  */
-export function tidyShapeBlock(block: LabeledShapeBlock): LabeledShapeBlock {
+export function tidyShapeBlock(given: LabeledShapeBlock): LabeledShapeBlock {
+  // A circle that shows its diameter but labels it as a radius (the only label
+  // there was) is labelled as a diameter: drawn on the diameter, and said so.
+  const c = given.circle;
+  const block: LabeledShapeBlock =
+    given.shape === "circle" && c?.showDiameter && !c.showRadius && c.radius && !c.diameter
+      ? { ...given, circle: { ...c, diameter: c.radius, radius: undefined } }
+      : given;
   const sides = block.sides?.filter((s) => hasText(s.label));
   const withSides: LabeledShapeBlock = sides && sides.length !== block.sides?.length ? { ...block, sides } : block;
   const tidied = anglesFromSideLabels(withSides);
@@ -365,8 +372,18 @@ export function describeShape(raw: LabeledShapeBlock): string {
     return said.join(" ");
   }
 
-  if (block.shape === "circle" && block.circle?.radius) {
-    parts.push(`The radius is ${block.circle.radius}.`);
+  // A diameter is said as a diameter: "the radius is 10 cm" for a circle whose
+  // 10 cm is across it made every diameter question look wrong to the checker.
+  if (block.shape === "circle" && (block.circle?.diameter || block.circle?.radius)) {
+    parts.push(block.circle.diameter ? `The diameter is ${block.circle.diameter}.` : `The radius is ${block.circle.radius}.`);
+    return parts.join(" ");
+  }
+
+  // A cuboid's sizes are its labels: without them the checker was told only
+  // "Here's the cuboid" and turned down every volume and surface area question.
+  if (block.shape === "cuboid" && block.dimensions?.length === 3) {
+    const [length, width, height] = block.dimensions.map((d) => String(d).trim());
+    parts.push(`It is ${length} long, ${width} wide and ${height} high.`);
     return parts.join(" ");
   }
 

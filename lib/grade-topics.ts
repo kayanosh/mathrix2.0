@@ -79,7 +79,10 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(1, "Number", "Metric units", "converting between mm, cm, m, km, g, kg, ml and l"),
   t(1, "Number", "Simple fractions", "fractions of shapes, equivalent fractions, simplifying and ordering fractions"),
   t(1, "Geometry", "Coordinates", "plotting and reading coordinates in all four quadrants"),
-  t(1, "Statistics", "Tables and pictograms", "reading and completing tables, tally charts and pictograms"),
+  t(1, "Statistics", "Tables and pictograms", "reading and completing tables, tally charts and pictograms", {
+    guide:
+      'A table never shows the value the question asks for: put "?" in that cell. Say that each person chose exactly one thing when the counts are added. Check that every total in the table and the question agrees before you write it. A pictogram\'s key names the symbol that is drawn ("one ★ stands for 4 cans").',
+  }),
 
   // ── Grade 2
   t(2, "Number", "Fractions of an amount", "finding a fraction of an amount, including in context"),
@@ -94,7 +97,10 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(2, "Probability", "Probability basics", "the probability scale, probabilities of single events, and probabilities that add to 1"),
   t(2, "Statistics", "Averages and range", "mean, median, mode and range of a list of numbers"),
   t(2, "Statistics", "Bar charts and pie charts", "reading and drawing bar charts and working out pie chart angles"),
-  t(2, "Statistics", "Stem and leaf diagrams", "reading stem and leaf diagrams and finding averages from them"),
+  t(2, "Statistics", "Stem and leaf diagrams", "reading stem and leaf diagrams and finding averages from them", {
+    guide:
+      'Draw every stem and leaf diagram as a table picture: headers ["Stem", "Leaf"], one row per stem, with its leaves in order and separated by spaces (["1", "2 5 7"]). Give the key in the question, for example "Key: 1 | 2 means 12". Never type the diagram into the question\'s words: a question that says "the diagram" with no picture is thrown away.',
+  }),
 
   // ── Grade 3
   t(3, "Number", "Adding and subtracting fractions", "adding and subtracting fractions and mixed numbers"),
@@ -113,7 +119,10 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(3, "Geometry", "Circles: area and circumference", "the area and circumference of circles and semicircles"),
   t(3, "Geometry", "Compound shapes", "the area and perimeter of shapes made from rectangles and triangles"),
   t(3, "Geometry", "Transformations", "describing reflections, rotations and translations, and the image of a point"),
-  t(3, "Statistics", "Two-way tables and frequency trees", "completing two-way tables and frequency trees and using them"),
+  t(3, "Statistics", "Two-way tables and frequency trees", "completing two-way tables and frequency trees and using them", {
+    guide:
+      'Work out the whole table first, then show it with "?" in the cells the pupil finds: never show the value asked for. Every row and column must add up to its total; check them before you write. Say that everyone is in exactly one group of each kind. Ask for one value per question, not "complete the table". Give a frequency tree in words, branch by branch, as a list of counts.',
+  }),
 
   // ── Grade 4
   t(4, "Number", "Index laws", "multiplying and dividing powers, powers of powers and the zero index"),
@@ -123,7 +132,10 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(4, "Algebra", "Forming and solving equations", "forming an equation from a problem and solving it, including unknowns on both sides"),
   t(4, "Algebra", "Inequalities", "solving linear inequalities and showing them on a number line"),
   t(4, "Algebra", "Sequences and the nth term", "finding and using the nth term of a linear sequence"),
-  t(4, "Algebra", "Distance-time graphs", "reading distance-time graphs and working out speeds from them"),
+  t(4, "Algebra", "Distance-time graphs", "reading distance-time graphs and working out speeds from them", {
+    guide:
+      'Draw each journey as a graph picture of its corner points in order, with "joined": true and no "plots", so the site joins them with straight lines. Start at (0, 0) unless the question says otherwise, show a stop as two points at the same distance, and label the axes with the units ("Time (hours)", "Distance (km)").',
+  }),
   t(4, "Geometry", "Pythagoras' theorem", "finding the hypotenuse or a shorter side of a right-angled triangle"),
   t(4, "Geometry", "Angles in parallel lines", "alternate, corresponding and co-interior angles, with reasons"),
   t(4, "Geometry", "Angles in polygons", "interior and exterior angles of polygons and regular polygons"),
@@ -169,9 +181,15 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(6, "Algebra", "Expanding triple brackets", "expanding and simplifying three brackets"),
   t(6, "Algebra", "Parallel and perpendicular lines", "the equations of parallel and perpendicular lines"),
   t(6, "Geometry", "Similar shapes: area and volume", "area and volume scale factors of similar shapes"),
-  t(6, "Geometry", "Circle theorems", "the circle theorems, with reasons"),
+  t(6, "Geometry", "Circle theorems", "the circle theorems, with reasons", {
+    guide:
+      "Say in the question's words which arc a point lies on when it matters (\"C is on the major arc AB\"), and draw every chord the question uses. A diameter makes the angle in the semicircle 90°: check every angle you give against the theorems before you write it.",
+  }),
   t(6, "Statistics", "Cumulative frequency", "cumulative frequency tables and reading the median and quartiles"),
-  t(6, "Statistics", "Box plots", "drawing and comparing box plots, the median and interquartile range"),
+  t(6, "Statistics", "Box plots", "drawing and comparing box plots, the median and interquartile range", {
+    guide:
+      "A box plot picture shows one box plot. To compare two groups, draw one and give the other group's lowest value, quartiles, median and highest value in the question's words.",
+  }),
   t(6, "Statistics", "Capture-recapture", "estimating a population with the capture-recapture method"),
 
   // ── Grade 7
@@ -183,7 +201,10 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(7, "Algebra", "Functions", "function notation, inverse functions and composite functions"),
   t(7, "Algebra", "Iteration", "using an iteration formula to find approximate solutions"),
   t(7, "Geometry", "Area of any triangle", "the area of a triangle as ½ab sin C"),
-  t(7, "Geometry", "The sine rule", "using the sine rule to find a missing side or angle"),
+  t(7, "Geometry", "The sine rule", "using the sine rule to find a missing side or angle", {
+    guide:
+      "Choose triangles with only one possible shape: when finding an angle, it is opposite the shorter of the two known sides, so it is acute. Check that the angles add to 180° and that the longest side is opposite the largest angle. Work each answer to 4 decimal places, then round once, to the accuracy the question asks for.",
+  }),
   t(7, "Geometry", "The cosine rule", "using the cosine rule to find a missing side or angle"),
   t(7, "Geometry", "3D Pythagoras and trigonometry", "Pythagoras and trigonometry in cuboids and pyramids"),
   t(7, "Statistics", "Histograms", "frequency density and drawing and reading histograms with unequal widths"),
