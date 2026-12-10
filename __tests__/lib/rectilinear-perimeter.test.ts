@@ -121,5 +121,19 @@ describe("an angle answer to a classify question", () => {
     expect(withAngleClass("Measure and classify angle $CBA$.", "120°, obtuse")).toBe("120°, obtuse");
     expect(withAngleClass("Measure angle $CBA$.", "120°")).toBe("120°");
     expect(withAngleClass("Classify the triangle.", "isosceles")).toBe("isosceles");
+    expect(withAngleClass("A measured angle is $110°$. Is it acute, right or obtuse?", "110°")).toBe("110°, obtuse");
+  });
+});
+
+describe("a built-in answer to an ordering question", () => {
+  it("is used only when it is a list in the order asked", () => {
+    const { answersTheOrderAsked } = jest.requireActual("@/lib/ks2-maths-accuracy") as typeof import("@/lib/ks2-maths-accuracy");
+    const smallest = "Put these numbers in order from smallest to greatest: $-2$, $3$, $-5$, $0$.";
+    expect(answersTheOrderAsked(smallest, "-5, -2, 0, 3")).toBe(true);
+    expect(answersTheOrderAsked(smallest, "difference 5; greater 3")).toBe(false);
+    const greatest = "Order $4.07$, $4.7$, $4.17$ and $4.70$ from greatest to smallest.";
+    expect(answersTheOrderAsked(greatest, "4.07, 4.17, 4.7, 4.70")).toBe(false);
+    expect(answersTheOrderAsked(greatest, "4.7, 4.70, 4.17, 4.07")).toBe(true);
+    expect(answersTheOrderAsked("Work out 3 + 4.", "7")).toBe(true);
   });
 });

@@ -228,6 +228,7 @@ export function deterministicMathsAnswer(
 
   // Only trust a computed value when the question actually asks for one.
   if (reasonToDeclineNumericAnswer(question, built.builderId)) return null;
+  if (!answersTheOrderAsked(question, answer)) return null;
   // "Find all …" wants every value: one value is an incomplete answer
   // ("all shared multiples of 4 and 9 less than 80" was answered 36, not 36, 72).
   if (/\b(?:all|every|possible)\b/i.test(normalizeMathText(question)) && (answer.match(/-?\d+(?:\.\d+)?/g) ?? []).length < 2) return null;
@@ -278,8 +279,10 @@ export function answerAlreadySays(supplied: string, computed: string): boolean {
 function hardenItem<T extends PracticeItemLike>(item: T | undefined): T | undefined {
   if (!item?.question) return item;
   const solved = deterministicMathsAnswer(String(item.question));
-  if (!solved || answerAlreadySays(String(item.answer ?? ""), solved.answer)) return item;
-  return { ...item, answer: solved.answer } as T;
+  const answer = solved && !answerAlreadySays(String(item.answer ?? ""), solved.answer) ? solved.answer : String(item.answer ?? "");
+  // "Is it acute, right or obtuse?" answered "110°" gets its class.
+  const classed = withAngleClass(String(item.question), answer);
+  return classed === String(item.answer ?? "") ? item : ({ ...item, answer: classed } as T);
 }
 
 /** Repair every answer-bearing pupil task, not only the main worked example. */
@@ -336,11 +339,33 @@ export function auditKS2MathsPracticeAnswers(
  * class follows from the size, so it is added here rather than asked for.
  */
 export function withAngleClass(question: string, answer: string): string {
-  if (!/\bclassif\w*/i.test(question)) return answer;
+  if (!/\bclassif\w*|\bacute\b[^?]*\bobtuse\b|\bwhat (?:type|kind) of angle\b/i.test(question)) return answer;
   if (/\b(?:acute|obtuse|reflex|right|straight)\b/i.test(answer)) return answer;
   const m = normalizeMathText(answer).match(/^\s*\$?\s*(\d+(?:\.\d+)?)\s*(?:°|\^\s*\{?\\circ\}?|degrees?)\s*\$?\s*$/i);
   if (!m) return answer;
   const degrees = Number(m[1]);
   const kind = degrees < 90 ? "acute" : degrees === 90 ? "a right angle" : degrees < 180 ? "obtuse" : degrees === 180 ? "a straight line" : "reflex";
   return `${degrees}°, ${kind}`;
+}
+
+/**
+ * For a question that asks for numbers in order, whether a built-in method's
+ * answer is that: a list, in the direction asked. A number-line method served
+ * "difference 5; greater 3" for "Put −2, 3, −5, 0 in order from smallest to
+ * greatest", and an ordering method served "greatest to smallest" smallest
+ * first, each over a stored answer that was right. Any other question passes.
+ */
+export function answersTheOrderAsked(question: string, answer: string): boolean {
+  const q = normalizeMathText(question).toLowerCase();
+  if (!/\bin order\b|\border\b/.test(q)) return true;
+  const values = (normalizeMathText(answer).replace(/(\d),(?=\d{3}\b)/g, "$1").match(/-?\d+(?:\.\d+)?(?:\/\d+)?/g) ?? []).map((v) => {
+    const [n, d] = v.split("/");
+    return d ? Number(n) / Number(d) : Number(n);
+  });
+  if (values.length < 2 || /\b(?:difference|greater|smaller)\b/i.test(answer)) return false;
+  const descending = /(?:greatest|largest|biggest|highest)\s+to\s+(?:smallest|least|lowest)|descending/.test(q);
+  for (let i = 1; i < values.length; i++) {
+    if (descending ? values[i] > values[i - 1] : values[i] < values[i - 1]) return false;
+  }
+  return true;
 }
