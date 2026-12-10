@@ -55,8 +55,22 @@ const TTS_PER_M_CHARS: Record<string, number> = {
   "gpt-4o-mini-tts": 15,
 };
 
+/** Google voices are priced by kind, named in the voice: en-GB-Wavenet-B, en-GB-Neural2-D … */
+const GOOGLE_TTS_PER_M_CHARS: Array<[RegExp, number]> = [
+  [/chirp3?-hd|chirp/i, 30],
+  [/studio/i, 160],
+  [/neural2|polyglot/i, 16],
+  [/wavenet|standard/i, 4],
+];
+
 /** The cost of reading `characters` aloud, or null when the price is not known. */
 export function ttsCost(provider: string, model: string, characters: number): number | null {
+  // Google's free allowance (4M WaveNet characters a month) is not taken off
+  // here: the dashboard shows the list price, an upper figure.
+  if (provider === "google") {
+    const perM = GOOGLE_TTS_PER_M_CHARS.find(([re]) => re.test(model))?.[1];
+    return perM === undefined ? null : (characters / 1_000_000) * perM;
+  }
   if (provider === "elevenlabs") {
     const perThousand = Number(process.env.ELEVENLABS_USD_PER_1K_CHARS || 0.22);
     return (characters / 1000) * (Number.isFinite(perThousand) ? perThousand : 0.22);
