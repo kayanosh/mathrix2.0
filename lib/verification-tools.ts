@@ -17,7 +17,7 @@ require("nerdamer/Extra");
 import type { WhiteboardResponse, EquationStepBlock, LabeledShapeBlock, TableBlock } from "@/types/whiteboard";
 import { evaluate as accuracyEvaluate, tidy as accuracyTidy } from "@/lib/accuracy/grade";
 import { evaluateExact, readMathsExpression } from "@/lib/maths-question";
-import { rationalEquals } from "@/lib/maths-value";
+import { rationalEquals, type Rational } from "@/lib/maths-value";
 import { assignedValues, plain } from "@/lib/answer-text";
 
 /**
@@ -341,6 +341,178 @@ function verifyStepsAgainstAnswer(block: EquationStepBlock): ToolCheckResult[] {
     });
   }
   return results;
+}
+
+// ── Expression rewrites: expand, factorise, simplify, complete the square ─────
+
+/**
+ * Where two expressions are compared. Exact fractions, so there is no rounding
+ * to forgive. Two different polynomials of degree d agree at d points at most,
+ * so seven points tell apart anything a GCSE question rewrites. None is 0, 1 or
+ * −1, where many expressions coincide, and the fractions keep clear of the
+ * whole numbers a denominator usually vanishes at.
+ */
+const REWRITE_SAMPLE_POINTS: Rational[] = [
+  [2n, 1n],
+  [-3n, 1n],
+  [1n, 2n],
+  [7n, 3n],
+  [-5n, 4n],
+  [11n, 1n],
+  [-17n, 6n],
+].map(([num, den]) => ({ num, den }));
+/** A point where either side cannot be evaluated (a zero denominator) is skipped; this many must remain. */
+const REWRITE_MIN_POINTS = 5;
+
+const formatRational = (value: Rational) =>
+  value.den === 1n ? String(value.num) : `${value.num}/${value.den}`;
+
+/** One line of working read as a single expression, or null. "= (x − 4)² − 13" continues the line before. */
+function readRewriteLine(raw: string | undefined): { text: string; expression: string; variables: string[] } | null {
+  // The answer is marked "\htmlId{mark-1}{(x - 4)^{2} - 13}", with braces
+  // inside the wrapper that plain() does not reach past.
+  const unwrapped = String(raw || "").replace(
+    /\\(?:htmlId|htmlClass|textcolor|color)\s*\{[^{}]*\}\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g,
+    "$1",
+  );
+  const text = plain(unwrapped).replace(/^(?:=|\\equiv|≡)\s*/, "");
+  if (!text || text.includes("=")) return null;
+  const read = readMathsExpression(text);
+  return read ? { text, ...read } : null;
+}
+
+/**
+ * Are two expressions in `variable` the same at every sample point?
+ * true / false, or null when too few points could be evaluated to say — which
+ * is "not checked", never "equal".
+ */
+function compareAtSamplePoints(
+  earlier: string,
+  later: string,
+  variable: string,
+): { same: true } | { same: false; at: Rational; earlierValue: Rational; laterValue: Rational } | null {
+  let compared = 0;
+  for (const point of REWRITE_SAMPLE_POINTS) {
+    const scope = { [variable]: point };
+    const earlierValue = evaluateExact(earlier, scope);
+    const laterValue = evaluateExact(later, scope);
+    if (!earlierValue || !laterValue) continue;
+    compared += 1;
+    if (!rationalEquals(earlierValue, laterValue)) return { same: false, at: point, earlierValue, laterValue };
+  }
+  return compared >= REWRITE_MIN_POINTS ? { same: true } : null;
+}
+
+/**
+ * The expression in `variable` that the question asks to be rewritten, or null
+ * when there is none or more than one and it cannot tell which.
+ *
+ * "Write x² − 8x + 3 in completed-square form" → x^2-8x+3. The words are taken
+ * out and each piece of maths left over is read on its own; the target form
+ * "(x + a)² + b" has other letters in it, and "in terms of x" is the bare
+ * unknown, so neither is a candidate.
+ */
+function expressionInQuestion(question: string, variable: string): string | null {
+  const pieces = question
+    // A word of two or more letters, unless it is part of the maths: a LaTeX
+    // command (\frac), letters after a number or bracket (3xy), or a function.
+    .replace(/(?<![\\a-zA-Z0-9)])[a-zA-Z]{2,}(?![a-zA-Z])/g, (word) =>
+      /^(?:sqrt|sin|cos|tan|log|ln|pi)$/i.test(word) ? word : "\n",
+    )
+    .split(/[\n$=,;:]|\.(?:\s|$)/);
+  const found: string[] = [];
+  for (const piece of pieces) {
+    const read = readMathsExpression(piece.trim());
+    if (!read || read.variables.length !== 1 || read.variables[0] !== variable) continue;
+    if (read.expression === variable) continue;
+    // The same expression written twice ("Factorise x² + 5x + 6. Hence solve
+    // x² + 5x + 6 = 0") is still one.
+    if (found.some((other) => compareAtSamplePoints(other, read.expression, variable)?.same)) continue;
+    found.push(read.expression);
+  }
+  return found.length === 1 ? found[0] : null;
+}
+
+/**
+ * Check working that rewrites one expression as another: expanding,
+ * factorising, simplifying, completing the square.
+ *
+ * Every line is a single expression in one unknown with no "=", so none of the
+ * checks above can read it, and a right answer to "write x² − 8x + 3 in
+ * completed-square form" went out with the red "not verified" badge because
+ * nothing had been compared.
+ *
+ * Each line must be worth the same as the one before at every sample value of
+ * the unknown, and the first must be worth the same as the expression in the
+ * QUESTION. Without that anchor, flawless working from a misread question
+ * (x² + 8x + 3) would pass. When the question's expression cannot be found, or
+ * any line cannot be read or evaluated, the working is not claimed to be
+ * checked: a failure found along the way is still reported, a pass is not.
+ *
+ * Failures are not decisive. A line can legitimately stand for something else
+ * — the common factor "x" written out on its own before "x(x + 2)" — and
+ * sending a right answer back to be rewritten is worse than a missing badge.
+ */
+function verifyExpressionRewrite(block: EquationStepBlock, question: string): ToolCheckResult[] {
+  const raw: Array<{ stepNumber: number; latex: string }> = [];
+  block.steps.forEach((step, index) => {
+    // latexBefore is filled on the first step; on a later one it repeats the
+    // line before, which does no harm.
+    if (String(step.latexBefore || "").trim()) raw.push({ stepNumber: step.stepNumber ?? index + 1, latex: step.latexBefore });
+    raw.push({ stepNumber: step.stepNumber ?? index + 1, latex: step.latexAfter });
+  });
+  if (raw.length < 2) return [];
+
+  const lines = raw.map((line) => ({ ...line, read: readRewriteLine(line.latex) }));
+  if (lines.some((line) => !line.read)) return [];
+  const variables = new Set(lines.flatMap((line) => line.read!.variables));
+  if (variables.size !== 1) return [];
+  const [variable] = [...variables];
+  // A line with no unknown in it ("-16 + 3") is a side calculation, not a
+  // rewrite of the expression.
+  if (lines.some((line) => line.read!.variables.length !== 1)) return [];
+
+  const target = expressionInQuestion(question, variable);
+  if (!target) return [];
+
+  const results: ToolCheckResult[] = [];
+  let everyLinkCompared = true;
+  const link = (check: string, earlier: string, later: string, earlierName: string) => {
+    const verdict = compareAtSamplePoints(earlier, later, variable);
+    if (!verdict) {
+      everyLinkCompared = false;
+      return;
+    }
+    results.push(
+      verdict.same
+        ? { check, passed: true, detail: `Equal at ${REWRITE_SAMPLE_POINTS.length} values of ${variable} ✓` }
+        : {
+            check,
+            passed: false,
+            detail: `at ${variable} = ${formatRational(verdict.at)} ${earlierName} is worth ${formatRational(verdict.earlierValue)} but this line is worth ${formatRational(verdict.laterValue)}`,
+          },
+    );
+  };
+
+  link(
+    `Working starts from the question's expression: ${lines[0].read!.text}`,
+    target,
+    lines[0].read!.expression,
+    "the question's expression",
+  );
+  for (let i = 1; i < lines.length; i += 1) {
+    if (lines[i].read!.expression === lines[i - 1].read!.expression) continue;
+    link(
+      `Step ${lines[i].stepNumber} rewrites without changing the value: ${lines[i].read!.text}`,
+      lines[i - 1].read!.expression,
+      lines[i].read!.expression,
+      "the line before",
+    );
+  }
+
+  // A chain with a link that could not be compared proves nothing about the
+  // answer at the end of it. Keep what it found wrong; claim nothing else.
+  return everyLinkCompared ? results : results.filter((result) => !result.passed);
 }
 
 // ── Geometry verification tools ───────────────────────────────────────────────
@@ -1118,6 +1290,7 @@ export function runToolChecks(data: WhiteboardResponse, question = ""): Verifica
     if (block.type === "equation_steps") {
       checks.push(...verifyEquationSteps(block));
       checks.push(...verifyStepsAgainstAnswer(block));
+      if (question) checks.push(...verifyExpressionRewrite(block, question));
       checks.push(...verifyGeometryArithmetic(block));
       checks.push(...verifyWorkingKeepsItsValue(block, question));
       if (question) checks.push(...verifyRoundingInAnEstimate(block, question));
