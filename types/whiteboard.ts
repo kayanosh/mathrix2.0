@@ -204,6 +204,8 @@ export interface LabeledShapeBlock {
     center?: string;
     radius?: string;
     showRadius?: boolean;
+    /** The label on the diameter line, e.g. "10 cm". */
+    diameter?: string;
     showDiameter?: boolean;
     chords?: { from: string; to: string; label?: string }[];
     tangentPoints?: string[];

@@ -1,4 +1,4 @@
-import { answerMatches } from "@/lib/grade-answer";
+import { answerMatches, numberFromWords, plainAnswer } from "@/lib/grade-answer";
 
 describe("checking a typed answer", () => {
   it.each([
@@ -102,5 +102,62 @@ describe("grade 8–9 answers", () => {
     ["sin30", "30"],
   ])("rejects %s for %s", (said, want) => {
     expect(answerMatches(said, want)).toBe(false);
+  });
+});
+
+describe("grade 1–7 answers", () => {
+  it.each([
+    ["12 + 4x", "$4x + 12$"],
+    ["6q+2p", "$2p + 6q$"],
+    ["5*x", "$5x$"],
+    ["10ba", "$10ab$"],
+    ["-1-x", "$-x - 1$"],
+    ["four thousand five hundred and sixty-seven", "Four thousand five hundred sixty-seven"],
+    ["four thousand five hundred sixty seven", "Four thousand five hundred sixty-seven"],
+    ["three thousand two hundred and four point seven five", "Three thousand two hundred four point seven five"],
+    ["reflection in y axis", "Reflection in the $y$-axis"],
+    ["25%", "$25\\%$"],
+    ["25", "$25\\%$"],
+    ["12.5% increase", "$12.5\\%$ increase"],
+    ["x/2 + 9", "$\\frac{x}{2} + 9$"],
+    ["b=A/5", "$b=\\frac{A}{5}$"],
+    ["t=(v-u)/a", "$t=\\frac{v-u}{a}$"],
+    ["8/x", "$\\frac{8}{x}$"],
+    ["3√5/5", "$\\frac{3\\sqrt{5}}{5}$"],
+    ["(7, -3)", "$\\begin{pmatrix}7\\\\-3\\end{pmatrix}$"],
+    ["1 3/5", "$1\\frac{3}{5}$"],
+    ["((1-√33)/2, (9+√33)/2) and ((1+√33)/2, (9-√33)/2)", "$(\\frac{1 - \\sqrt{33}}{2}, \\frac{9 + \\sqrt{33}}{2})$ and $(\\frac{1 + \\sqrt{33}}{2}, \\frac{9 - \\sqrt{33}}{2})$"],
+  ])("accepts %s for %s", (said, want) => {
+    expect(answerMatches(said, want)).toBe(true);
+  });
+
+  it.each([
+    // Another form is another answer: expanding is not factorising.
+    ["2(3x+4)", "$6x + 8$"],
+    ["6x+8", "$2(3x+4)$"],
+    ["4x+13", "$4x + 12$"],
+    ["x+1", "$-x - 1$"],
+    ["four thousand five hundred and sixty-eight", "Four thousand five hundred sixty-seven"],
+    // Asked in words, so digits are not the answer.
+    ["4567", "Four thousand five hundred sixty-seven"],
+    ["reflection in the x-axis", "Reflection in the $y$-axis"],
+    ["2.5%", "$25\\%$"],
+    ["x/2 + 8", "$\\frac{x}{2} + 9$"],
+    ["t=v-u/a", "$t=\\frac{v-u}{a}$"],
+    ["(-3, 7)", "$\\begin{pmatrix}7\\\\-3\\end{pmatrix}$"],
+    ["13/5", "$1\\frac{3}{5}$"],
+  ])("rejects %s for %s", (said, want) => {
+    expect(answerMatches(said, want)).toBe(false);
+  });
+
+  it("reads \\left( as a bracket, not as ≤ followed by 'ft'", () => {
+    expect(plainAnswer("$8\\left(n+1\\right)$")).toBe("8(n+1)");
+  });
+
+  it("reads a number in words, with or without 'and', but not a list as a sum", () => {
+    expect(numberFromWords("four thousand five hundred and sixty-seven")).toBe(4567);
+    expect(numberFromWords("minus twelve point five")).toBe(-12.5);
+    expect(numberFromWords("seven and eight")).toBeNull();
+    expect(numberFromWords("x = 4")).toBeNull();
   });
 });
