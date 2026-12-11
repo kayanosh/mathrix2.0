@@ -80,7 +80,9 @@ import {
   parseMultiplesQuestion,
 } from "@/lib/methods/multiples-factors";
 import {
+  buildSignedCount,
   buildSignedNumberLine,
+  parseSignedCount,
   parseSignedNumberLine,
 } from "@/lib/methods/signed-number-line";
 import {
@@ -317,6 +319,14 @@ function tryMultiplesNumberLine(text: string): MethodBuildResult | null {
 }
 
 function trySignedNumberLine(text: string): MethodBuildResult | null {
+  const count = parseSignedCount(text);
+  if (count) {
+    try {
+      return buildSignedCount(count.from, count.to);
+    } catch {
+      return null;
+    }
+  }
   const parsed = parseSignedNumberLine(text);
   if (!parsed) return null;
   try {

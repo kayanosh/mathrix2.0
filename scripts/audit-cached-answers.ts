@@ -34,7 +34,8 @@ function loadEnv(): Record<string, string> {
       if (!t || t.startsWith("#")) continue;
       const eq = t.indexOf("=");
       if (eq === -1) continue;
-      env[t.slice(0, eq)] = t.slice(eq + 1);
+      // Values in .env.local are quoted; a quoted URL is not a URL.
+      env[t.slice(0, eq).trim()] = t.slice(eq + 1).trim().replace(/^["']|["']$/g, "");
     }
   } catch {
     /* fall back to process.env */

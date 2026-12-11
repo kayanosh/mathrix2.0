@@ -116,6 +116,49 @@ function solverAnswer(q: SheetQuestion): string | null {
   }
 }
 
+/**
+ * What an exact solver works out for a question when it disagrees with the
+ * given answer, or null (it agrees, or cannot read the question). For any
+ * saved question set, not only grade sheets.
+ */
+export function solverDisagreement(question: string, answer: string): string | null {
+  const solver = solverAnswer({ question, answer } as SheetQuestion);
+  return solver && !answerMatches(solver, answer) && !sameExpression(solver, answer) && !solverValuesInAnswer(solver, answer) ? solver : null;
+}
+
+/** Every number an answer states, worked out: "(3+\sqrt{3}, 5+2\sqrt{3})" gives 4.732… and 8.464…. */
+function statedValues(text: string): number[] {
+  // A root's bracket is kept apart from a coordinate's: "√(3)" becomes "sqrt[3]"
+  // before the brackets that hold the values are split on.
+  const plain = plainAnswer(text).replace(/≈/g, "").replace(/√\(([^()]*)\)/g, "sqrt[$1]").replace(/√(\d+(?:\.\d+)?)/g, "sqrt[$1]");
+  const out: number[] = [];
+  // Split into the values written: at commas, "or", "and", ";" and "=" (keeping signs).
+  // Spaces are gone by now ("x=1+√2orx=1-√2"), so "or" and "and" are split on wherever they are.
+  for (const piece of plain.split(/,|;|=|or|and|\(|\)/)) {
+    const expr = piece.replace(/^[a-z]+(?=[-+\d√s])/i, "").replace(/\[/g, "(").replace(/\]/g, ")").replace(/π/g, "pi").trim();
+    if (!expr || /[a-z](?!qrt|i\b)/i.test(expr.replace(/sqrt|pi/g, ""))) continue;
+    try {
+      const v = Number(nerdamer(expr).evaluate().text("decimals"));
+      if (Number.isFinite(v)) out.push(v);
+    } catch {
+      /* not a number */
+    }
+  }
+  return out;
+}
+
+/**
+ * Whether every value the solver found is one the answer states. The solver
+ * gives one pair of a simultaneous solution ("x = 2 or y = 4") and decimals
+ * for surds ("x = 1.2679…" for 3 − √3), so a right answer with both pairs, or
+ * in surd form, was being reported as a disagreement.
+ */
+function solverValuesInAnswer(solver: string, answer: string): boolean {
+  const found = statedValues(solver);
+  const given = statedValues(answer);
+  return found.length > 0 && found.every((v) => given.some((g) => Math.abs(g - v) < 1e-6 * Math.max(1, Math.abs(v))));
+}
+
 export function auditGradeSheet(sheet: GradeSheet): Finding[] {
   const findings: Finding[] = [];
   if (!sheet.checked) findings.push({ kind: "unchecked" });

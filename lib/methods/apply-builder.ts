@@ -5,6 +5,7 @@
 
 import { buildMethodForQuestion } from "@/lib/methods";
 import { ESTIMATING_BUILDERS } from "@/lib/methods/builder-guard";
+import { builderCannotAnswer } from "@/lib/ks2-maths-accuracy";
 import {
   buildColumnMultiplication,
   parseMultiplicationOperands,
@@ -348,6 +349,11 @@ function resolveBuild(
   if (/\bas\s+an?\s+\w+\s+and\s+(?:as\s+)?an?\s+\w+/i.test(asked)) return null;
   const built = resolveBuildFromAnyPath(example, topic, subtopics, acceptRecovered);
   if (built && /\b(?:estimat\w*|approximat\w*|roughly)\b/i.test(asked) && !ESTIMATING_BUILDERS.has(built.builderId)) return null;
+  // The same questions a builder may not answer when an answer is checked: here
+  // it rewrote the whole worked example ("Draw an angle of 60°" became 120°,
+  // "Is 29 a prime number?" became 29, the vertically opposite angle to 68°
+  // became 112°), and the answer check then refused the lesson every time.
+  if (built && builderCannotAnswer(asked, built.builderId)) return null;
   return built;
 }
 

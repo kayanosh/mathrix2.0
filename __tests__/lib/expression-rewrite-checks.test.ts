@@ -186,3 +186,36 @@ describe("nothing counts as passed unless it compared something", () => {
     expect(runToolChecks(wrong, QUESTION).checks.some((c) => c.decisive)).toBe(false);
   });
 });
+
+describe("column vector working", () => {
+  const { columnVectorValue, runToolChecks } = jest.requireActual("@/lib/verification-tools") as typeof import("@/lib/verification-tools");
+  const v = (a: number | string, b: number | string) => `\\begin{pmatrix}${a}\\\\${b}\\end{pmatrix}`;
+  const board = (lines: Array<[string, string]>) => ({
+    intro: "",
+    conclusion: "",
+    blocks: [
+      {
+        type: "equation_steps" as const,
+        steps: lines.map(([latexBefore, latexAfter], i) => ({ stepNumber: i + 1, operationLabel: "", explanation: "", latexBefore, latexAfter, arrowDirection: "down" as const })),
+      },
+    ],
+  });
+
+  it("works out sums, differences and multiples part by part", () => {
+    expect(columnVectorValue(`${v(3, 2)} + ${v(4, 5)}`)).toEqual([7, 7]);
+    expect(columnVectorValue(`2${v(4, -1)} - ${v(1, 3)}`)).toEqual([7, -5]);
+    expect(columnVectorValue(v("3+4", "2+5"))).toEqual([7, 7]);
+    expect(columnVectorValue(`\\mathbf{a} + ${v(1, 2)}`)).toBeNull();
+    // As the chat writes them: \binom, with a worded label on the other side.
+    expect(columnVectorValue("\\binom{3}{2}+\\binom{4}{5}")).toEqual([7, 7]);
+    expect(columnVectorValue("\\binom{7}{2+5}")).toEqual([7, 7]);
+    expect(columnVectorValue("\\text{Vector sum} ")).toBeNull();
+  });
+
+  it("passes working that keeps its value, and catches a slip", () => {
+    const right = runToolChecks(board([[`${v(3, 2)} + ${v(4, 5)}`, `${v("3+4", "2+5")} = ${v(7, 7)}`]]));
+    expect(right.checks.find((c) => c.check === "column_vectors")?.passed).toBe(true);
+    const wrong = runToolChecks(board([[`${v(3, 2)} + ${v(4, 5)}`, v(7, 8)]]));
+    expect(wrong.checks.find((c) => c.check === "column_vectors")?.passed).toBe(false);
+  });
+});

@@ -54,8 +54,13 @@ export async function lookupLessonCache(
 }
 
 /**
- * Persist a generated lesson. Uses upsert (first write wins) so concurrent
- * generations of the same topic don't error.
+ * Persist a generated lesson, replacing any saved one for the same key.
+ *
+ * A lesson is only written when it passed today's checks, and the saved one is
+ * only skipped (lib/topic-lesson.ts) when it fails them. With "first write
+ * wins" the failing row stayed, so every later request for that topic wrote a
+ * whole new lesson again, a minute's wait and a model call each time. Two
+ * writers at once just both save a valid lesson; neither errors.
  */
 export async function writeLessonCache(entry: {
   lessonHash: string;
@@ -76,7 +81,7 @@ export async function writeLessonCache(entry: {
         contract_json: entry.contractJson || null,
         hit_count: 0,
       },
-      { onConflict: "lesson_hash", ignoreDuplicates: true },
+      { onConflict: "lesson_hash" },
     );
 
     if (error) {

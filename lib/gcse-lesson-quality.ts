@@ -98,23 +98,26 @@ function validateTriangle(
     if ((block.sides?.length ?? 0) < 3) {
       errors.push("The right-angled triangle must label all three sides.");
     }
-    if (/pythag/i.test(topic) && rightAngle && vertices.includes(rightAngle.vertex)) {
-      const opposite = vertices.filter((vertex) => vertex !== rightAngle.vertex);
-      const hasHypotenuse = block.sides?.some(
-        (side) =>
-          opposite.includes(side.from) &&
-          opposite.includes(side.to) &&
-          /hypotenuse|hyp|c\b/i.test(side.label),
-      );
-      if (!hasHypotenuse) {
-        errors.push(
-          "The side opposite the right angle must be identified as the hypotenuse.",
-        );
-      }
-    }
   }
 
   return errors;
+}
+
+/**
+ * Whether a right-angled triangle names the side opposite its right angle as
+ * the hypotenuse. A Pythagoras lesson must do this at least once (checked on
+ * the whole lesson, below), not on every triangle: a lesson that goes on to
+ * trigonometry or 3D rightly labels later triangles "10 cm" or opposite and
+ * adjacent, and was rejected every time for it.
+ */
+function namesHypotenuse(block: LabeledShapeBlock): boolean {
+  const vertices = block.vertices?.map((vertex) => vertex.label) ?? [];
+  const rightAngle = block.angles?.find((angle) => angle.isRightAngle || Math.abs(angle.degrees - 90) < 0.01);
+  if (!rightAngle || !vertices.includes(rightAngle.vertex)) return false;
+  const opposite = vertices.filter((vertex) => vertex !== rightAngle.vertex);
+  return !!block.sides?.some(
+    (side) => opposite.includes(side.from) && opposite.includes(side.to) && /hypotenuse|hyp|c\b/i.test(side.label),
+  );
 }
 
 /** Topic-aware checks that reject pupil-facing payload leaks and misleading diagrams. */
@@ -155,6 +158,10 @@ export function validateGcseLessonQuality(
     (block): block is LabeledShapeBlock => block.type === "labeled_shape",
   );
   {
+    const triangles = shapes.filter((shape) => shape.shape === "triangle");
+    if (/pythag/i.test(topic) && triangles.length > 0 && !triangles.some(namesHypotenuse)) {
+      errors.push("The side opposite the right angle must be identified as the hypotenuse.");
+    }
     for (const shape of shapes) {
       if (shape.shape === "triangle") errors.push(...validateTriangle(shape, topic));
       if (shape.shape === "circle") {

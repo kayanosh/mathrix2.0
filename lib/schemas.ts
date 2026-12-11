@@ -154,7 +154,10 @@ export const LabeledShapeBlockSchema = z.object({
       label: z.string(),
     })).min(1).max(8),
   }).optional(),
-  symmetryLines: z.number().optional(),
+  // The number of lines of symmetry. A writer listing the lines themselves
+  // (["vertical", "horizontal"]) said the same thing, and the whole lesson was
+  // rejected for it ("Properties of 2D shapes"), so a list is counted.
+  symmetryLines: z.preprocess((v) => (Array.isArray(v) ? v.length : v), z.number()).optional(),
   caption: z.string().optional(),
   constructions: z.array(z.object({
     type: z.enum(["angle_bisector", "perpendicular_bisector", "arc"]),
@@ -446,11 +449,45 @@ export const LessonSectionSchema = z.enum([
   "recap",
 ]);
 
+/** What writers call the sections, by their real names. */
+const SECTION_ALIASES: Record<string, z.infer<typeof LessonSectionSchema>> = {
+  summary: "recap",
+  review: "recap",
+  "key words": "vocabulary",
+  keywords: "vocabulary",
+  "key vocabulary": "vocabulary",
+  "worked example": "example",
+  "worked examples": "example",
+  "common mistakes": "mistakes",
+  misconceptions: "mistakes",
+  "learning objective": "objective",
+  "check your understanding": "check",
+  "exit ticket": "check",
+  "guided practice": "guided",
+  "independent practice": "practice",
+  exam: "practice",
+  "exam practice": "practice",
+  extension: "practice",
+  challenge: "practice",
+};
+
+/**
+ * A block's section, by its real name, or none: one unknown label on the 21st
+ * block ("summary") rejected a whole lesson ("Graphs in practical situations",
+ * "Compound shapes"). Dropping a label we cannot read keeps the content.
+ */
+const SectionField = z.preprocess((v) => {
+  if (typeof v !== "string") return undefined;
+  const name = v.trim().toLowerCase();
+  if (LessonSectionSchema.safeParse(name).success) return name;
+  return SECTION_ALIASES[name];
+}, LessonSectionSchema.optional());
+
 export const TextBlockSchema = z.object({
   type: z.literal("text"),
   content: z.string(),
   latex: z.string().optional(),
-  section: LessonSectionSchema.optional(),
+  section: SectionField,
   heading: z.string().optional(),
 });
 
@@ -482,7 +519,10 @@ export const VisualBlockSchema = z.discriminatedUnion("type", [
 
 export const WhiteboardResponseSchema = z.object({
   intro: z.string(),
-  blocks: z.array(VisualBlockSchema).min(1).max(20),
+  // A full topic lesson runs to 17–20 blocks, so a limit of 20 rejected a whole
+  // good lesson (and its retry) for one block too many: "Pythagoras' theorem"
+  // failed after 144 s. 30 leaves room; lessons are still asked to keep to 20.
+  blocks: z.array(VisualBlockSchema).min(1).max(30),
   conclusion: z.string(),
   hint: z.string().optional().nullable(),
   subject: z.string().optional(),

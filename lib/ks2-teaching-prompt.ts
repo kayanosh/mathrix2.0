@@ -134,6 +134,7 @@ UK PRIMARY RULES:
 - Use concrete numbers and tell the pupil exactly what to look at.
 - Ban vague phrases: "it is easy", "simply", "obviously", "just".
 - Never put the final answer as the first step.
+- When a question asks for two things, every answer gives both: "Measure and classify the angle" is answered "125°, obtuse", never just "125°".
 - Never use GCSE language.
 
 ${kind === "guided" ? GUIDED_PRACTICE_RULES : "This is LEARN: teach the idea clearly first (I do), then steps."}

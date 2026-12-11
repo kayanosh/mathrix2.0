@@ -171,10 +171,14 @@ export function reasonToDeclineNumericAnswer(
   ) {
     return "choice, yes/no or classification question: the answer is not a computed value";
   }
-  // No numbers to work with: a builder answering it has made its own up.
-  // (The L-shape builder is the exception: it draws its own standard shape, so
-  // its picture and its answer agree.)
-  if (!/\d/.test(t) && builderId !== "rectilinear_perimeter") return "the question gives no numbers";
+  const cannot = builderCannotAnswer(t, builderId);
+  if (cannot) return cannot;
+  // No numbers to work with: a builder answering it has made its own up. That
+  // includes the L-shape builder, which draws its own standard 10 by 8 shape.
+  // Here a saved item is only checked, and it keeps its own picture, so the
+  // builder's 36 cm replaced a right 34 cm for a 10 by 7 L-shape, under working
+  // that still added up to 34.
+  if (!/\d/.test(t)) return "the question gives no numbers";
   // Asks for two things at once ("as a decimal and a percentage").
   if (/\bas\s+an?\s+\w+\s+and\s+(?:as\s+)?an?\s+\w+/i.test(t)) {
     return "asks for two forms of the answer; a builder gives one";
@@ -185,7 +189,8 @@ export function reasonToDeclineNumericAnswer(
     return "counts cubes in layers, which the volume builder does not read";
   }
   // Reading a protractor: the angle builder answered with the angle beside it.
-  if (builderId === "angle_diagram" && /\b(?:arm|reads?|reaches|protractor|measure\w*|shown\s+as)\b/i.test(t)) {
+  // Drawing an angle is not finding a missing one: "Draw an angle of 60°" was answered 120°.
+  if (builderId === "angle_diagram" && /\b(?:arm|reads?|reaches|protractor|measure\w*|shown\s+as|draw\w*|degree mark|dot)\b/i.test(t)) {
     return "a protractor reading, not an angle fact";
   }
   // The integer column/division builders cannot do decimals or fractions, and
@@ -226,6 +231,7 @@ export function deterministicMathsAnswer(
 
   // Only trust a computed value when the question actually asks for one.
   if (reasonToDeclineNumericAnswer(question, built.builderId)) return null;
+  if (!answersTheOrderAsked(question, answer)) return null;
   // "Find all …" wants every value: one value is an incomplete answer
   // ("all shared multiples of 4 and 9 less than 80" was answered 36, not 36, 72).
   if (/\b(?:all|every|possible)\b/i.test(normalizeMathText(question)) && (answer.match(/-?\d+(?:\.\d+)?/g) ?? []).length < 2) return null;
@@ -276,8 +282,10 @@ export function answerAlreadySays(supplied: string, computed: string): boolean {
 function hardenItem<T extends PracticeItemLike>(item: T | undefined): T | undefined {
   if (!item?.question) return item;
   const solved = deterministicMathsAnswer(String(item.question));
-  if (!solved || answerAlreadySays(String(item.answer ?? ""), solved.answer)) return item;
-  return { ...item, answer: solved.answer } as T;
+  const answer = solved && !answerAlreadySays(String(item.answer ?? ""), solved.answer) ? solved.answer : String(item.answer ?? "");
+  // "Is it acute, right or obtuse?" answered "110°" gets its class.
+  const classed = withAngleClass(String(item.question), answer);
+  return classed === String(item.answer ?? "") ? item : ({ ...item, answer: classed } as T);
 }
 
 /** Repair every answer-bearing pupil task, not only the main worked example. */
@@ -324,4 +332,68 @@ export function auditKS2MathsPracticeAnswers(
   check("quickCheck", lesson.quickCheck);
   check("tryThis", lesson.tryThis);
   return issues;
+}
+
+/**
+ * An angle answer to a question that asks to classify it, with its class:
+ * "Measure and classify angle CBA" answered "120°" becomes "120°, obtuse". The
+ * writer kept leaving the class out, and the answer check rightly refused
+ * every such lesson, so "Measure and classify angles" was never saved. The
+ * class follows from the size, so it is added here rather than asked for.
+ */
+export function withAngleClass(question: string, answer: string): string {
+  if (!/\bclassif\w*|\bacute\b[^?]*\bobtuse\b|\bwhat (?:type|kind) of angle\b/i.test(question)) return answer;
+  if (/\b(?:acute|obtuse|reflex|right|straight)\b/i.test(answer)) return answer;
+  const m = normalizeMathText(answer).match(/^\s*\$?\s*(\d+(?:\.\d+)?)\s*(?:°|\^\s*\{?\\circ\}?|degrees?)\s*\$?\s*$/i);
+  if (!m) return answer;
+  const degrees = Number(m[1]);
+  const kind = degrees < 90 ? "acute" : degrees === 90 ? "a right angle" : degrees < 180 ? "obtuse" : degrees === 180 ? "a straight line" : "reflex";
+  return `${degrees}°, ${kind}`;
+}
+
+/**
+ * For a question that asks for numbers in order, whether a built-in method's
+ * answer is that: a list, in the direction asked. A number-line method served
+ * "difference 5; greater 3" for "Put −2, 3, −5, 0 in order from smallest to
+ * greatest", and an ordering method served "greatest to smallest" smallest
+ * first, each over a stored answer that was right. Any other question passes.
+ */
+export function answersTheOrderAsked(question: string, answer: string): boolean {
+  const q = normalizeMathText(question).toLowerCase();
+  if (!/\bin order\b|\border\b/.test(q)) return true;
+  const values = (normalizeMathText(answer).replace(/(\d),(?=\d{3}\b)/g, "$1").match(/-?\d+(?:\.\d+)?(?:\/\d+)?/g) ?? []).map((v) => {
+    const [n, d] = v.split("/");
+    return d ? Number(n) / Number(d) : Number(n);
+  });
+  if (values.length < 2 || /\b(?:difference|greater|smaller)\b/i.test(answer)) return false;
+  const descending = /(?:greatest|largest|biggest|highest)\s+to\s+(?:smallest|least|lowest)|descending/.test(q);
+  for (let i = 1; i < values.length; i++) {
+    if (descending ? values[i] > values[i - 1] : values[i] < values[i - 1]) return false;
+  }
+  return true;
+}
+
+/**
+ * A question a built-in method cannot answer, whatever numbers it holds, as
+ * the reason, or null. Used when a method's answer would replace a stored one
+ * and when it would rewrite a whole worked example (lib/methods/apply-builder.ts).
+ */
+export function builderCannotAnswer(question: string, builderId = ""): string | null {
+  const t = normalizeMathText(question);
+  // Drawing an angle is not finding a missing one: "Draw an angle of 60°" was answered 120°.
+  if (builderId === "angle_diagram" && /\b(?:draw\w*|degree mark|dot)\b/i.test(t)) return "drawing an angle";
+  // Lines of symmetry are counted on a shape; no arithmetic builder reads them
+  // (a coordinates builder answered with the square's corners).
+  if (/\blines? of symmetry\b/i.test(t) && !/symmetry/.test(builderId)) return "lines of symmetry";
+  // Roman numerals only for a question about them ("What number is marked by the star?" was answered 1000).
+  if (builderId === "roman_numerals" && !/\broman\b/i.test(t) && !/\b[MDCLXVI]{2,}\b/.test(t)) return "not a Roman numeral question";
+  // "Which cuboid has the greater volume?" wants a choice; a builder answered with one volume, 12.
+  if (/(?:^|[.?!:]\s*)\W*which\b[^?]*\b(?:greater|greatest|larger|largest|bigger|biggest|more|most|smaller|smallest|less|least|fewer|fewest|heavier|lighter|longer|shorter)\b/i.test(t.trim()) && !/compare|order|number_line|signed/.test(builderId)) return "asks which, not how much";
+  // A check or a comparison wants a judgement: "Use rounding to check 347 + 286 = 633"
+  // was answered 633, "Compare their volumes" 12.
+  if (/\b(?:check|sensible|reasonable|compare)\b/i.test(t) && !/compare|order|number_line|signed|estimat|round/.test(builderId)) return "asks for a judgement";
+  // A yes/no question ("Is 29 a prime number?") wants yes or no and a reason,
+  // and a builder answers with a number: "29" replaced "Yes. Its only factors are 1 and 29".
+  if (/^\W*(?:is|are|does|do|can|could|will|would|has|have|was|were)\b[^?]*\?\s*$/i.test(t.trim())) return "a yes or no question";
+  return null;
 }

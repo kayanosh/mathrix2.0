@@ -43,7 +43,9 @@ export interface KS2SkillVisualRequirement {
 
 /** True when the skill is measuring angles with a protractor (not missing-angle rules). */
 function isAngleMeasuring(text: string): boolean {
-  return /protractor|measur\w*[^.!?]*\bangle|\bangle[^.!?]*measur\w*|classif\w*\s+(?:and\s+\w+\s+)*angles?/i.test(
+  // Drawing an angle is done with a protractor too: "Draw an angle of 60°" was
+  // held to the geometry family, so its protractor picture was refused.
+  return /protractor|measur\w*[^.!?]*\bangle|\bangle[^.!?]*measur\w*|classif\w*\s+(?:and\s+\w+\s+)*angles?|\bdraw\w*\s+(?:an?\s+)?(?:\w+\s+)?angles?\b/i.test(
     text,
   );
 }
@@ -71,7 +73,11 @@ export function detectSkillVisualFamily(
   if (/function machine|algebra|expression|formula|equation|number sequence/.test(t))
     return "algebra";
   if (/\bratio\b|proportion|scale factor/.test(t)) return "ratio";
-  if (/convert(?:ing)? units?|unit conversion|metric measures?/.test(t))
+  // "Metric units of length, mass and capacity" is the Year 5 skill's real
+  // name: without "metric units" here its "capacity" sent it to the volume
+  // estimate family, so every Converting Units lesson was called a mixed skill
+  // and thrown away on each request.
+  if (/convert(?:ing)? units?|unit conversion|metric (?:measures?|units?)|imperial units?/.test(t))
     return "measures";
   // A 2D area/perimeter skill must not be dragged into the volume family by its
   // TOPIC's name. `t` merges topic and skill, and the Year 6 topic is called
@@ -105,6 +111,14 @@ export function detectSkillVisualFamily(
     return "place_value_shift";
   }
   if (/\bmultiples?\b/.test(t)) return "multiples";
+  // Converting between metric units ("Convert 3.5 l to millilitres", "How many
+  // grams are in 3 kg?") is measures, not decimals or a word problem.
+  if (
+    /\bconvert\b[\s\S]{0,40}\b(?:to|into)\s+(?:milli|centi|kilo)?(?:metres?|litres?|grams?)\b/.test(q) ||
+    /\bhow many\s+(?:milli|centi|kilo)?(?:metres|litres|grams)\b/.test(q)
+  ) {
+    return "measures";
+  }
   if (
     /(?:multiply|divide)(?:ing)?\s+(?:by\s+)?(?:10|100|1000)|[×÷]\s*(?:10|100|1000)\b/.test(
       q,
@@ -720,4 +734,72 @@ export function repairRoundingExplanation(
     noteKeys: [],
   };
   return [rule, ...teachingSteps];
+}
+
+/**
+ * Ordering fractions, decimals and percentages is held to a table of
+ * conversions AND a number line. The writer often gives only the table, and
+ * the lesson was refused (visual_mismatch). When the question lists the
+ * values, mark each on a 0–1 number line (or wider, if a value is over 1),
+ * labelled as the question writes it.
+ */
+export function repairOrderingVisuals(
+  blocks: VisualBlock[],
+  question: string,
+  topic = "",
+  skill = "",
+): VisualBlock[] {
+  if (!question || blocks.length === 0) return blocks;
+  if (detectSkillVisualFamily(question, topic, skill) !== "fraction_compare") return blocks;
+  const types = new Set(blocks.map((b) => b.type));
+  if (types.has("number_line") || !types.has("table")) return blocks;
+  const plain = question.replace(/\$/g, "").replace(/\\d?frac\s*\{\s*(\d+)\s*\}\s*\{\s*(\d+)\s*\}/g, "$1/$2").replace(/\\%/g, "%");
+  const values: { value: number; label: string }[] = [];
+  for (const m of plain.matchAll(/(\d+)\s*\/\s*(\d+)|(\d*\.\d+|\d+)\s*%|(\d*\.\d+)/g)) {
+    if (m[1] && m[2] && Number(m[2]) > 0) values.push({ value: Number(m[1]) / Number(m[2]), label: `${m[1]}/${m[2]}` });
+    else if (m[3]) values.push({ value: Number(m[3]) / 100, label: `${m[3]}%` });
+    else if (m[4]) values.push({ value: Number(m[4]), label: m[4] });
+  }
+  if (values.length < 2) return blocks;
+  const hi = Math.max(1, Math.ceil(Math.max(...values.map((v) => v.value))));
+  const line: VisualBlock = {
+    type: "number_line",
+    range: [0, hi],
+    tickInterval: 0.1,
+    markers: values.map((v) => ({ value: Math.round(v.value * 1000) / 1000, label: v.label, style: "filled" as const })),
+  } as VisualBlock;
+  return [...blocks, line];
+}
+
+/**
+ * A volume lesson is held to the unit cubes AND the working (equation_steps).
+ * Comparing two cuboids, the writer drew both correctly and left out the
+ * working, and every draft was refused. Add one step per drawn cuboid:
+ * length × width × height.
+ */
+export function repairVolumeVisuals(
+  blocks: VisualBlock[],
+  question: string,
+  topic = "",
+  skill = "",
+): VisualBlock[] {
+  if (!question || blocks.length === 0) return blocks;
+  if (detectSkillVisualFamily(question, topic, skill) !== "volume") return blocks;
+  if (blocks.some((b) => b.type === "equation_steps")) return blocks;
+  const cuboids = blocks.filter((b) => b.type === "cuboid_array") as Array<{ length: number; width: number; height: number; caption?: string }>;
+  if (cuboids.length === 0 || cuboids.some((c) => ![c.length, c.width, c.height].every((n) => Number.isFinite(n) && n > 0))) return blocks;
+  const names = cuboids.length > 1 ? cuboids.map((c, i) => c.caption?.match(/\bcuboid\s+([A-Z])\b/i)?.[1]?.toUpperCase() ?? String.fromCharCode(65 + i)) : [""];
+  const steps = cuboids.map((c, i) => {
+    const v = c.length * c.width * c.height;
+    const name = names[i] ? `Cuboid ${names[i]}` : "The cuboid";
+    return {
+      stepNumber: i + 1,
+      operationLabel: `${name}: length × width × height`,
+      explanation: `${name} has ${c.length * c.width} cubes in each layer and ${c.height} layers, so ${v} cubes.`,
+      latexBefore: `${c.length} \\times ${c.width} \\times ${c.height}`,
+      latexAfter: `${v} \\text{ cubic units}`,
+      arrowDirection: "simplify" as const,
+    };
+  });
+  return [...blocks, { type: "equation_steps", steps } as VisualBlock];
 }

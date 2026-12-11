@@ -28,7 +28,9 @@ import {
   KS2_SKILL_VISUALS,
   repairRoundingExplanation,
   repairGeometryVisuals,
+  repairOrderingVisuals,
   repairRoundingVisuals,
+  repairVolumeVisuals,
   repairWordProblemVisuals,
 } from "@/lib/ks2-skill-visuals";
 import { applyMethodBuilderToWorkedExample } from "@/lib/methods/apply-builder";
@@ -75,6 +77,7 @@ import {
   deterministicMathsAnswer,
   hardenKS2MathsPracticeAnswers,
   mathsAnswersEquivalent,
+  withAngleClass,
 } from "@/lib/ks2-maths-accuracy";
 import { withUsage } from "@/lib/usage-context";
 import { applyAnswerChecks, checkLessonAnswers, lessonAnswers } from "@/lib/ks2-answer-check";
@@ -664,6 +667,7 @@ function hardenWorkedExample(example: WorkedExample, topic: string, subtopics: s
     if (solved && !mathsAnswersEquivalent(String(next.answer || ""), solved.answer) && !answerAlreadySays(String(next.answer || ""), solved.answer)) {
       next = { ...next, answer: solved.answer };
     }
+    next = { ...next, answer: withAngleClass(String(next.question), String(next.answer || "")) };
   }
   // Word problems whose only visual is a written calculation method (for
   // example column_method) miss the "find the key information" teaching
@@ -699,8 +703,18 @@ function hardenWorkedExample(example: WorkedExample, topic: string, subtopics: s
         ...(next.whiteboard || { intro: "", blocks: [], conclusion: "" }),
         blocks: repairGeometryVisuals(
           repairRoundingVisuals(
-            repairWordProblemVisuals(
-              next.whiteboard?.blocks || [],
+            repairOrderingVisuals(
+              repairVolumeVisuals(
+                repairWordProblemVisuals(
+                  next.whiteboard?.blocks || [],
+                  String(next.question),
+                  topic,
+                  subtopics.join(" "),
+                ),
+                String(next.question),
+                topic,
+                subtopics.join(" "),
+              ),
               String(next.question),
               topic,
               subtopics.join(" "),
@@ -862,7 +876,8 @@ async function handlePOST(req: NextRequest) {
     // back to "unreviewed". That is a teacher's decision, so the flag is only
     // honoured for staff. From anyone else it is ignored: they get the saved
     // lesson, or a new one only when none is saved.
-    const force: boolean = body.force === true && callerIsStaff;
+    // A batch run (scripts/write-ks2-lessons.ts --force) is staff at work too.
+    const force: boolean = body.force === true && (callerIsStaff || isKS2LessonBatch());
 
     const isMaths = /math/i.test(subject);
     const topicCtx = topicId ? getKS2TopicById(topicId) : null;
