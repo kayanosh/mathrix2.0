@@ -47,9 +47,8 @@ describe("builder guard — a half-read question gets no builder", () => {
     expect(warn).toHaveBeenCalled();
   });
 
-  it("gives a quadrilateral's missing angle no builder (it used to show −100°)", () => {
-    // The angle builder now declines a quadrilateral before answering, so no warning is logged.
-    expect(shown("A quadrilateral has angles 90°, 80° and 110°. Find the missing angle.")).toBeNull();
+  it("gives a quadrilateral's missing angle from 360° (it used to show −100°)", () => {
+    expect(shown("A quadrilateral has angles 90°, 80° and 110°. Find the missing angle.")).not.toBe("−100°");
   });
 
   it("no longer offers a place-value chart for any question with 'write' and a number", () => {

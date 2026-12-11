@@ -13,14 +13,19 @@ import type {
 import type { MethodBuildResult, TeachingStep } from "@/lib/methods/types";
 import { normalizeMathText } from "@/lib/methods/normalize-math-text";
 
-export type AngleProblemKind = "triangle" | "straight_line" | "around_point";
+export type AngleProblemKind =
+  | "triangle"
+  | "straight_line"
+  | "around_point"
+  | "vertically_opposite"
+  | "quadrilateral";
 
 /** Triangle / straight line / around a point missing angle. */
 export function parseAngleProblem(
   text: string,
 ): { known: number[]; total: 180 | 360; kind: AngleProblemKind } | null {
   const t = normalizeMathText(text);
-  if (!/\bangle\b/i.test(t) && !/\b(straight line|around a point)\b/i.test(t)) {
+  if (!/\bangles?\b/i.test(t) && !/\b(straight line|around a point)\b/i.test(t)) {
     return null;
   }
   // This builder finds a MISSING angle from a known sum. A protractor
@@ -37,11 +42,28 @@ export function parseAngleProblem(
   ) {
     return null;
   }
-  // Not a missing angle from a sum of 180°: opposite angles are equal, a
-  // quadrilateral's or polygon's angles add to more, and drawing an angle has
-  // nothing to find. Each was answered from 180° (the angle opposite 68° came
-  // out as 112°).
-  if (/\b(?:opposite|quadrilateral|polygon|pentagon|hexagon|octagon|parallelogram|rhombus|trapezium|kite|rectangle|square)\b|^\W*draw\b/i.test(t)) {
+  const degrees = [...t.matchAll(/(\d+)\s*°/g)].map((m) => parseInt(m[1], 10));
+  // Vertically opposite angles are equal: the angle opposite 68° is 68°.
+  // (Read as a straight line, it came out as 112°.)
+  // Where two lines cross, left and right (or top and bottom) are opposite
+  // too: "The left angle is 47°. The right angle is labelled x" was served 133°.
+  const crossing = /\blines?\b[^.]*\b(?:cross|intersect)\w*/i.test(t);
+  const facing =
+    crossing &&
+    ((/\bleft\b/i.test(t) && /\bright\b(?!\s*angle(?:d|s)?\s*(?:triangle|\(|=))/i.test(t) && !/\b(?:top|bottom|upper|lower)\b/i.test(t)) ||
+      (/\b(?:top|upper)\b/i.test(t) && /\b(?:bottom|lower)\b/i.test(t) && !/\b(?:left|right)\b/i.test(t)));
+  if (/\bopposite\b/i.test(t) || facing) {
+    if (degrees.length !== 1 || degrees[0] <= 0 || degrees[0] >= 180) return null;
+    return { known: degrees, total: 360, kind: "vertically_opposite" };
+  }
+  // A quadrilateral's angles add to 360°. Three given, find the fourth.
+  if (/\bquadrilateral\b/i.test(t) && !/\b(?:pentagon|hexagon|octagon|polygon)\b/i.test(t)) {
+    if (degrees.length !== 3) return null;
+    return { known: degrees, total: 360, kind: "quadrilateral" };
+  }
+  // Other polygons add to more than 360°, and drawing an angle has nothing to
+  // find. Each was answered from 180°.
+  if (/\b(?:polygon|pentagon|hexagon|octagon|parallelogram|rhombus|trapezium|kite|rectangle|square)\b|^\W*draw\b/i.test(t)) {
     return null;
   }
   // "around point O" too: read as a straight line, 120°, 95° and 65° gave −100°, not 80°.
@@ -68,11 +90,133 @@ export function parseAngleProblem(
   return { known, total, kind };
 }
 
+/**
+ * Two straight lines crossing: the angle opposite a is a. Drawn as four rays
+ * from O, each label across from its equal pair.
+ */
+function buildVerticallyOpposite(a: number): MethodBuildResult {
+  const b = 180 - a;
+  const shape: LabeledShapeBlock = {
+    type: "labeled_shape",
+    shape: "around_point",
+    vertices: [{ label: "O" }],
+    angles: [
+      { vertex: "O", degrees: a, label: `${a}°` },
+      { vertex: "O", degrees: b, label: `${b}°` },
+      { vertex: "O", degrees: a, label: `x = ${a}°` },
+      { vertex: "O", degrees: b, label: `${b}°` },
+    ],
+    caption: "Two straight lines crossing at O (not drawn to scale).",
+  };
+  const steps: EquationStepBlock = {
+    type: "equation_steps",
+    steps: [
+      {
+        stepNumber: 1,
+        operationLabel: "Vertically opposite angles",
+        explanation: "Where two straight lines cross, the angles opposite each other are equal.",
+        rule: "Opposite angles are equal",
+        latexBefore: `x \\text{ is opposite } ${a}^{\\circ}`,
+        latexAfter: `x = ${a}^{\\circ}`,
+        arrowDirection: "simplify",
+      },
+      {
+        stepNumber: 2,
+        operationLabel: "Check with the straight line",
+        explanation: `Next to ${a}° on the straight line is ${b}°, and ${b}° + ${a}° = 180°.`,
+        latexBefore: `${b} + ${a}`,
+        latexAfter: `180^{\\circ}`,
+        arrowDirection: "simplify",
+      },
+    ],
+  };
+  return {
+    builderId: "angle_diagram",
+    block: shape,
+    extraBlocks: [steps],
+    teachingSteps: [
+      {
+        title: "Opposite angle",
+        explanation: `${a}°`,
+        why: "Vertically opposite angles are equal.",
+        narration: `The angle opposite ${a} degrees is also ${a} degrees.`,
+        cellKeys: [],
+        carryKeys: [],
+        noteKeys: [],
+        showAnswer: true,
+      },
+    ],
+    captions: [`Opposite angle = ${a}°`],
+    answer: `${a}°`,
+    intro: "Find the vertically opposite angle.",
+  };
+}
+
+/** A quadrilateral's angles add to 360°: the fourth is 360° minus the other three. */
+function buildQuadrilateralAngle(known: number[]): MethodBuildResult {
+  const sumKnown = known.reduce((a, b) => a + b, 0);
+  const missing = 360 - sumKnown;
+  const shape: LabeledShapeBlock = {
+    type: "labeled_shape",
+    shape: "polygon",
+    vertices: [{ label: "A" }, { label: "B" }, { label: "C" }, { label: "D" }],
+    angles: [
+      ...known.map((d, i) => ({ vertex: ["A", "B", "C"][i], degrees: d, label: `${d}°` })),
+      { vertex: "D", degrees: missing, label: "x" },
+    ],
+    caption: "Not drawn to scale.",
+  };
+  const steps: EquationStepBlock = {
+    type: "equation_steps",
+    steps: [
+      {
+        stepNumber: 1,
+        operationLabel: "Angles in a quadrilateral",
+        explanation: "The angles inside a quadrilateral add to 360°.",
+        rule: "Quadrilateral total",
+        latexBefore: known.map((k) => `${k}^{\\circ}`).join(" + ") + ` + x = 360^{\\circ}`,
+        latexAfter: `x = 360^{\\circ} - ${sumKnown}^{\\circ}`,
+        arrowDirection: "simplify",
+      },
+      {
+        stepNumber: 2,
+        operationLabel: "Find the missing angle",
+        explanation: `360 − ${sumKnown} = ${missing}°.`,
+        latexBefore: `360 - ${sumKnown}`,
+        latexAfter: `${missing}^{\\circ}`,
+        arrowDirection: "simplify",
+      },
+    ],
+  };
+  return {
+    builderId: "angle_diagram",
+    block: shape,
+    extraBlocks: [steps],
+    teachingSteps: [
+      {
+        title: "Missing angle",
+        explanation: `${missing}°`,
+        why: "Angles in a quadrilateral sum to 360°.",
+        narration: `The missing angle is ${missing} degrees.`,
+        cellKeys: [],
+        carryKeys: [],
+        noteKeys: [],
+        showAnswer: true,
+      },
+    ],
+    captions: [`Missing angle = ${missing}°`],
+    answer: `${missing}°`,
+    intro: "Find the missing angle (quadrilateral).",
+  };
+}
+
 export function buildAngleDiagram(
   known: number[],
   total: 180 | 360,
   kind: AngleProblemKind,
 ): MethodBuildResult {
+  if (kind === "vertically_opposite") return buildVerticallyOpposite(known[0]);
+  if (kind === "quadrilateral") return buildQuadrilateralAngle(known);
   const sumKnown = known.reduce((a, b) => a + b, 0);
   const missing = total - sumKnown;
   const labels = [...known.map((d) => `${d}°`), `${missing}°`];

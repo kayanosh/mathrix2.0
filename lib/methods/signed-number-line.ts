@@ -101,3 +101,67 @@ export function buildSignedNumberLine(a: number, b: number): MethodBuildResult {
     intro: `Use a number line through zero to compare ${a} and ${b}.`,
   };
 }
+
+/**
+ * "Count forwards from −3 to 2" / "Count back from 3 to −3": the numbers in
+ * order, through zero. Only when the count crosses or reaches below zero.
+ */
+export function parseSignedCount(text: string): { from: number; to: number } | null {
+  const t = normalizeMathText(text).replace(/[−–]/g, "-");
+  const m = t.match(/\bcount\w*\s+(?:(?:forwards?|backwards?|back|on|up|down)\s+)?(?:in (?:1s|ones)\s+)?from\s+(-?\d+)\s+to\s+(-?\d+)/i);
+  if (!m) return null;
+  const from = parseInt(m[1], 10);
+  const to = parseInt(m[2], 10);
+  if (from === to || Math.min(from, to) >= 0 || Math.abs(from - to) > 20) return null;
+  // "Count back from 2 to 5" says one thing and asks another: leave it.
+  if (/\b(?:back|backwards?|down)\b/i.test(m[0]) && to > from) return null;
+  if (/\b(?:forwards?|on|up)\b/i.test(m[0]) && to < from) return null;
+  return { from, to };
+}
+
+export function buildSignedCount(from: number, to: number): MethodBuildResult {
+  const step = to > from ? 1 : -1;
+  const numbers: number[] = [];
+  for (let n = from; n !== to + step; n += step) numbers.push(n);
+  const line: NumberLineBlock = {
+    type: "number_line",
+    range: [Math.min(from, to, 0) - 1, Math.max(from, to, 0) + 1],
+    tickInterval: 1,
+    markers: numbers.map((n, i) => ({
+      value: n,
+      label: String(n),
+      style: i === 0 || i === numbers.length - 1 ? ("filled" as const) : ("open" as const),
+    })),
+  };
+  const direction = step > 0 ? "forwards (to the right)" : "backwards (to the left)";
+  const answer = numbers.join(", ");
+  const teachingSteps: TeachingStep[] = [
+    {
+      title: "Start on the line",
+      explanation: `Start at ${from} and count ${direction}, one jump at a time.`,
+      why: step > 0 ? "Counting forwards moves right, towards bigger numbers." : "Counting backwards moves left, towards smaller numbers.",
+      narration: `Start at ${from} and count ${step > 0 ? "forwards" : "backwards"}.`,
+      cellKeys: [],
+      carryKeys: [],
+      noteKeys: [],
+    },
+    {
+      title: "Through zero",
+      explanation: `${answer}.`,
+      why: "Zero is counted like any other number; below it the numbers are negative.",
+      narration: `The numbers are ${answer}.`,
+      cellKeys: [],
+      carryKeys: [],
+      noteKeys: [],
+      showAnswer: true,
+    },
+  ];
+  return {
+    builderId: "signed_number_line",
+    block: line,
+    teachingSteps,
+    captions: teachingSteps.map((s) => `${s.title}: ${s.explanation}`),
+    answer,
+    intro: `Count from ${from} to ${to} on a number line through zero.`,
+  };
+}

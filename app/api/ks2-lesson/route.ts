@@ -28,7 +28,9 @@ import {
   KS2_SKILL_VISUALS,
   repairRoundingExplanation,
   repairGeometryVisuals,
+  repairOrderingVisuals,
   repairRoundingVisuals,
+  repairVolumeVisuals,
   repairWordProblemVisuals,
 } from "@/lib/ks2-skill-visuals";
 import { applyMethodBuilderToWorkedExample } from "@/lib/methods/apply-builder";
@@ -701,8 +703,18 @@ function hardenWorkedExample(example: WorkedExample, topic: string, subtopics: s
         ...(next.whiteboard || { intro: "", blocks: [], conclusion: "" }),
         blocks: repairGeometryVisuals(
           repairRoundingVisuals(
-            repairWordProblemVisuals(
-              next.whiteboard?.blocks || [],
+            repairOrderingVisuals(
+              repairVolumeVisuals(
+                repairWordProblemVisuals(
+                  next.whiteboard?.blocks || [],
+                  String(next.question),
+                  topic,
+                  subtopics.join(" "),
+                ),
+                String(next.question),
+                topic,
+                subtopics.join(" "),
+              ),
               String(next.question),
               topic,
               subtopics.join(" "),

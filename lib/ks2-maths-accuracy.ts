@@ -385,12 +385,10 @@ export function builderCannotAnswer(question: string, builderId = ""): string | 
   // Lines of symmetry are counted on a shape; no arithmetic builder reads them
   // (a coordinates builder answered with the square's corners).
   if (/\blines? of symmetry\b/i.test(t) && !/symmetry/.test(builderId)) return "lines of symmetry";
-  // Vertically opposite angles are equal; the angle builder found the angle beside it (68° → 112°).
-  if (builderId === "angle_diagram" && /\bvertically opposite\b/i.test(t)) return "a vertically opposite angle";
   // Roman numerals only for a question about them ("What number is marked by the star?" was answered 1000).
   if (builderId === "roman_numerals" && !/\broman\b/i.test(t) && !/\b[MDCLXVI]{2,}\b/.test(t)) return "not a Roman numeral question";
   // "Which cuboid has the greater volume?" wants a choice; a builder answered with one volume, 12.
-  if (/^\W*which\b[^?]*\b(?:greater|greatest|larger|largest|bigger|biggest|more|most|smaller|smallest|less|least|fewer|fewest|heavier|lighter|longer|shorter)\b/i.test(t.trim()) && !/compare|order|number_line|signed/.test(builderId)) return "asks which, not how much";
+  if (/(?:^|[.?!:]\s*)\W*which\b[^?]*\b(?:greater|greatest|larger|largest|bigger|biggest|more|most|smaller|smallest|less|least|fewer|fewest|heavier|lighter|longer|shorter)\b/i.test(t.trim()) && !/compare|order|number_line|signed/.test(builderId)) return "asks which, not how much";
   // A check or a comparison wants a judgement: "Use rounding to check 347 + 286 = 633"
   // was answered 633, "Compare their volumes" 12.
   if (/\b(?:check|sensible|reasonable|compare)\b/i.test(t) && !/compare|order|number_line|signed|estimat|round/.test(builderId)) return "asks for a judgement";
