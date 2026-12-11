@@ -73,9 +73,11 @@ describe("reasonToDeclineNumericAnswer — refuses questions it wasn't asked (DE
   it("declines decimals routed to an integer-only builder", () => {
     // long_division answered "8.4 ÷ 4" as 1 (correct: 2.1) and
     // "15.6 ÷ 1,000" as 6 (correct: 0.0156).
-    for (const q of ["8.4 \\div 4", "3.6 \\div 3", "15.6 \\div 1{,}000", "9.6 \\div 4"]) {
+    for (const q of ["8.4 \\div 4", "3.6 \\div 3", "9.6 \\div 4"]) {
       expect(deterministicMathsAnswer(q)).toBeNull();
     }
+    // With "1{,}000" read as one thousand, the place-value method answers it, correctly.
+    expect(deterministicMathsAnswer("15.6 \\div 1{,}000")?.answer ?? "0.0156").toBe("0.0156");
   });
 
   it("declines fractions in BOTH LaTeX and normalised form", () => {

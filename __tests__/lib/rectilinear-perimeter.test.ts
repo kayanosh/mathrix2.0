@@ -137,3 +137,42 @@ describe("a built-in answer to an ordering question", () => {
     expect(answersTheOrderAsked("Work out 3 + 4.", "7")).toBe(true);
   });
 });
+
+describe("built-in answers a question cannot take", () => {
+  it("leaves the writer's answer for counting, temperature change, drawing angles and yes/no questions", () => {
+    const { deterministicMathsAnswer } = jest.requireActual("@/lib/ks2-maths-accuracy") as typeof import("@/lib/ks2-maths-accuracy");
+    for (const q of [
+      "Count forwards from $-3$ to $2$.",
+      "The temperature is $-3°C$. It falls by $4°C$. What is the new temperature?",
+      "How many lines of symmetry does the square with vertices $A(-2,-2)$, $B(2,-2)$, $C(2,2)$ and $D(-2,2)$ have?",
+      "Draw an angle of $60°$.",
+      "Is $29$ a prime number?",
+      "Two straight lines cross. One angle is $68°$. Find the vertically opposite angle labelled $x$.",
+      "Two straight lines cross. One angle is $68°$. Find the angle directly opposite it.",
+      "Use rounding to check $347 + 286 = 633$.",
+      "Cuboid A is $3$ cubes long, $2$ cubes wide and $2$ cubes high. Cuboid B is $2$ cubes long, $2$ cubes wide and $3$ cubes high. Compare their volumes.",
+      "Cuboid A is $3$ cubes long, $2$ cubes wide and $2$ cubes high. Cuboid B is $2$ cubes long, $2$ cubes wide and $2$ cubes high. Which cuboid has the greater volume?",
+    ]) {
+      const solved = deterministicMathsAnswer(q);
+      expect(solved?.answer ?? "").not.toMatch(/difference|greater -?\d|^120°$|^29$|^112°$|^12$|^633$/);
+    }
+    // A real comparison still gets its difference.
+    expect(deterministicMathsAnswer("What is the difference between $-3$ and $4$?")?.answer).toMatch(/difference 7/);
+  });
+});
+
+describe("angles around a point", () => {
+  it("adds to 360° when the point is named", () => {
+    const { deterministicMathsAnswer } = jest.requireActual("@/lib/ks2-maths-accuracy") as typeof import("@/lib/ks2-maths-accuracy");
+    expect(deterministicMathsAnswer("Three angles around point $O$ are $120°$, $95°$ and $65°$. Find the missing angle $x$.")?.answer).toMatch(/^80°/);
+  });
+});
+
+
+describe("LaTeX thousands separators", () => {
+  it("reads 1{,}000 as one thousand", () => {
+    const { deterministicMathsAnswer } = jest.requireActual("@/lib/ks2-maths-accuracy") as typeof import("@/lib/ks2-maths-accuracy");
+    expect(deterministicMathsAnswer("$0.64 \\times 1{,}000$")?.answer).toBe("640");
+    expect(deterministicMathsAnswer("$0.058 \\times 1{,}000$")?.answer).toBe("58");
+  });
+});

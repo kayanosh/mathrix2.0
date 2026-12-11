@@ -12,6 +12,8 @@ export function normalizeMathText(text: string): string {
     // production bug). The lookahead requires exactly three digits then a
     // word boundary, so list/coordinate commas ("1/2, 3/4", "(3, 4)") are
     // untouched — they're followed by a space, not immediately by digits.
+    // LaTeX writes the separator as "{,}" ("1{,}000"): read as "1", "0.64 × 1{,}000" was answered 0.64.
+    .replace(/(\d)\{,\}(?=\d{3}\b)/g, "$1")
     .replace(/(\d),(?=\d{3}\b)/g, "$1")
     // Mixed numbers: keep a space between the whole number and the fraction.
     // Without this, "2\frac{1}{2}" became "21/2" — the whole number was

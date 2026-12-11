@@ -37,7 +37,15 @@ export function parseAngleProblem(
   ) {
     return null;
   }
-  const explicitAroundPoint = /\b(around a point|full turn|360)\b/i.test(t);
+  // Not a missing angle from a sum of 180°: opposite angles are equal, a
+  // quadrilateral's or polygon's angles add to more, and drawing an angle has
+  // nothing to find. Each was answered from 180° (the angle opposite 68° came
+  // out as 112°).
+  if (/\b(?:opposite|quadrilateral|polygon|pentagon|hexagon|octagon|parallelogram|rhombus|trapezium|kite|rectangle|square)\b|^\W*draw\b/i.test(t)) {
+    return null;
+  }
+  // "around point O" too: read as a straight line, 120°, 95° and 65° gave −100°, not 80°.
+  const explicitAroundPoint = /\b(around (?:a |the )?point(?: [A-Z]\b)?|at a point|full turn|360)\b/i.test(t);
   const explicitTriangle = /\btriangle\b/i.test(t);
   const explicitStraightLine = /\b(straight line|linear pair)\b/i.test(t);
   const total: 180 | 360 = explicitAroundPoint ? 360 : 180;

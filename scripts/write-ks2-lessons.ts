@@ -5,6 +5,7 @@
  *   npx tsx scripts/write-ks2-lessons.ts                     every skill, "secure", lesson
  *   npx tsx scripts/write-ks2-lessons.ts --subject maths     one subject
  *   npx tsx scripts/write-ks2-lessons.ts --tier greater_depth --kind guided
+ *   npx tsx scripts/write-ks2-lessons.ts --force --only "y5m-shape|regular and irregular polygons"
  *
  * Each lesson goes through the lesson route's own code (prompt, checks, answer
  * check, saving), run here in this process (lib/ks2-lesson-batch.ts), so no
@@ -32,6 +33,12 @@ const subjects = arg("subject")?.split(",");
  * the cache key, any case). For rewriting the lessons a health check found
  * discarded on every read, without writing every missing lesson of that kind.
  */
+/**
+ * --force: write the lessons again even when a saved one passes the route's
+ * gate, keeping the saved one if the new one fails its checks. For lessons a
+ * recheck (scripts/recheck-ks2-answers.ts) found wrong answers in.
+ */
+const FORCE = process.argv.includes("--force");
 const only = arg("only")
   ?.split(";")
   .map((s) => s.trim().toLowerCase())
@@ -70,7 +77,7 @@ async function main() {
           const req = new NextRequest("http://localhost/api/ks2-lesson", {
             method: "POST",
             headers: { "content-type": "application/json" },
-            body: JSON.stringify({ topicId: ctx.topic.id, subject: ctx.subject.name, topic: ctx.topic.name, skill, subtopics: [skill], target: ctx.section, tier, kind }),
+            body: JSON.stringify({ topicId: ctx.topic.id, subject: ctx.subject.name, topic: ctx.topic.name, skill, subtopics: [skill], target: ctx.section, tier, kind, force: FORCE }),
           });
           const res = await POST(req);
           const data = (await res.json().catch(() => ({}))) as { cached?: boolean; error?: string; issues?: string[] };

@@ -30,6 +30,16 @@ export function parseSignedNumberLine(
   ) {
     return null;
   }
+  // Its answer is "difference 5; greater 2", so it only takes a question that
+  // asks for a difference or a comparison. Any question with a negative number
+  // used to reach it: "Count forwards from −3 to 2", "It falls by 4°C. What is
+  // the new temperature?", even a square's lines of symmetry, all answered
+  // "difference …; greater …" over a right answer.
+  if (
+    !/\bdifference\b|\bwhich (?:is|number is) (?:greater|smaller|larger|bigger|higher|lower|warmer|colder)\b|\bhow (?:many|much) (?:degrees )?(?:higher|lower|warmer|colder|greater|smaller)\b|\bcompare\b|\bgreater\b|\bsmaller\b|\bwarmer\b|\bcolder\b/i.test(t)
+  ) {
+    return null;
+  }
   const nums = [...t.matchAll(/(?:^|[^\d])(-?\d+)/g)].map((m) =>
     parseInt(m[1], 10),
   );

@@ -42,10 +42,14 @@ describe("builder guard — a half-read question gets no builder", () => {
     ["What is 15 + 27 then - 9?", "45"],
     ["Solve -x^2 + 5x - 6 = 0", "the roots of x² + 5x − 6"],
     ["Write 2 3/4 as a decimal", "11/4"],
-    ["A quadrilateral has angles 90°, 80° and 110°. Find the missing angle.", "−100°"],
   ])("%s  (used to show %s)", (question) => {
     expect(shown(question)).toBeNull();
     expect(warn).toHaveBeenCalled();
+  });
+
+  it("gives a quadrilateral's missing angle no builder (it used to show −100°)", () => {
+    // The angle builder now declines a quadrilateral before answering, so no warning is logged.
+    expect(shown("A quadrilateral has angles 90°, 80° and 110°. Find the missing angle.")).toBeNull();
   });
 
   it("no longer offers a place-value chart for any question with 'write' and a number", () => {

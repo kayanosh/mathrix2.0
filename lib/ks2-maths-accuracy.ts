@@ -171,6 +171,8 @@ export function reasonToDeclineNumericAnswer(
   ) {
     return "choice, yes/no or classification question: the answer is not a computed value";
   }
+  const cannot = builderCannotAnswer(t, builderId);
+  if (cannot) return cannot;
   // No numbers to work with: a builder answering it has made its own up. That
   // includes the L-shape builder, which draws its own standard 10 by 8 shape.
   // Here a saved item is only checked, and it keeps its own picture, so the
@@ -187,7 +189,8 @@ export function reasonToDeclineNumericAnswer(
     return "counts cubes in layers, which the volume builder does not read";
   }
   // Reading a protractor: the angle builder answered with the angle beside it.
-  if (builderId === "angle_diagram" && /\b(?:arm|reads?|reaches|protractor|measure\w*|shown\s+as)\b/i.test(t)) {
+  // Drawing an angle is not finding a missing one: "Draw an angle of 60°" was answered 120°.
+  if (builderId === "angle_diagram" && /\b(?:arm|reads?|reaches|protractor|measure\w*|shown\s+as|draw\w*|degree mark|dot)\b/i.test(t)) {
     return "a protractor reading, not an angle fact";
   }
   // The integer column/division builders cannot do decimals or fractions, and
@@ -368,4 +371,31 @@ export function answersTheOrderAsked(question: string, answer: string): boolean 
     if (descending ? values[i] > values[i - 1] : values[i] < values[i - 1]) return false;
   }
   return true;
+}
+
+/**
+ * A question a built-in method cannot answer, whatever numbers it holds, as
+ * the reason, or null. Used when a method's answer would replace a stored one
+ * and when it would rewrite a whole worked example (lib/methods/apply-builder.ts).
+ */
+export function builderCannotAnswer(question: string, builderId = ""): string | null {
+  const t = normalizeMathText(question);
+  // Drawing an angle is not finding a missing one: "Draw an angle of 60°" was answered 120°.
+  if (builderId === "angle_diagram" && /\b(?:draw\w*|degree mark|dot)\b/i.test(t)) return "drawing an angle";
+  // Lines of symmetry are counted on a shape; no arithmetic builder reads them
+  // (a coordinates builder answered with the square's corners).
+  if (/\blines? of symmetry\b/i.test(t) && !/symmetry/.test(builderId)) return "lines of symmetry";
+  // Vertically opposite angles are equal; the angle builder found the angle beside it (68° → 112°).
+  if (builderId === "angle_diagram" && /\bvertically opposite\b/i.test(t)) return "a vertically opposite angle";
+  // Roman numerals only for a question about them ("What number is marked by the star?" was answered 1000).
+  if (builderId === "roman_numerals" && !/\broman\b/i.test(t) && !/\b[MDCLXVI]{2,}\b/.test(t)) return "not a Roman numeral question";
+  // "Which cuboid has the greater volume?" wants a choice; a builder answered with one volume, 12.
+  if (/^\W*which\b[^?]*\b(?:greater|greatest|larger|largest|bigger|biggest|more|most|smaller|smallest|less|least|fewer|fewest|heavier|lighter|longer|shorter)\b/i.test(t.trim()) && !/compare|order|number_line|signed/.test(builderId)) return "asks which, not how much";
+  // A check or a comparison wants a judgement: "Use rounding to check 347 + 286 = 633"
+  // was answered 633, "Compare their volumes" 12.
+  if (/\b(?:check|sensible|reasonable|compare)\b/i.test(t) && !/compare|order|number_line|signed|estimat|round/.test(builderId)) return "asks for a judgement";
+  // A yes/no question ("Is 29 a prime number?") wants yes or no and a reason,
+  // and a builder answers with a number: "29" replaced "Yes. Its only factors are 1 and 29".
+  if (/^\W*(?:is|are|does|do|can|could|will|would|has|have|was|were)\b[^?]*\?\s*$/i.test(t.trim())) return "a yes or no question";
+  return null;
 }

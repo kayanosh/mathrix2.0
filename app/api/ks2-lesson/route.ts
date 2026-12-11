@@ -864,7 +864,8 @@ async function handlePOST(req: NextRequest) {
     // back to "unreviewed". That is a teacher's decision, so the flag is only
     // honoured for staff. From anyone else it is ignored: they get the saved
     // lesson, or a new one only when none is saved.
-    const force: boolean = body.force === true && callerIsStaff;
+    // A batch run (scripts/write-ks2-lessons.ts --force) is staff at work too.
+    const force: boolean = body.force === true && (callerIsStaff || isKS2LessonBatch());
 
     const isMaths = /math/i.test(subject);
     const topicCtx = topicId ? getKS2TopicById(topicId) : null;

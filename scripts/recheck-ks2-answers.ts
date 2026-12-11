@@ -18,7 +18,7 @@ for (const line of fs.existsSync(".env.local") ? fs.readFileSync(".env.local", "
   if (i > 0 && !line.startsWith("#")) process.env[line.slice(0, i).trim()] ??= line.slice(i + 1).trim().replace(/^"|"$/g, "");
 }
 
-const OUT = "scripts/output/ks2-answer-recheck.json";
+const OUT = process.argv.includes("--keys") ? "scripts/output/ks2-answer-recheck-again.json" : "scripts/output/ks2-answer-recheck.json";
 const AT_ONCE = 6;
 
 async function main() {
@@ -38,7 +38,10 @@ async function main() {
     rows.push(...((data ?? []) as typeof rows));
     if (!data || data.length < 200) break;
   }
-  const maths = rows.filter((r) => /math/i.test(r.subject ?? "") || /\|y[56]m-|\|11-(?:number|geometry|algebra|data|ratio|measure)/.test(r.cache_key));
+  // --keys <findings.json>: recheck only the lessons an earlier run flagged.
+  const keysAt = process.argv.indexOf("--keys");
+  const onlyKeys = keysAt > 0 ? new Set((JSON.parse(fs.readFileSync(process.argv[keysAt + 1], "utf8")) as Array<{ key: string }>).map((f) => f.key)) : null;
+  const maths = rows.filter((r) => !onlyKeys || onlyKeys.has(r.cache_key)).filter((r) => /math/i.test(r.subject ?? "") || /\|y[56]m-|\|11-(?:number|geometry|algebra|data|ratio|measure)/.test(r.cache_key));
 
   type Finding = { key: string; where: string; index: number; question: string; answer: string; problem: string };
   const findings: Finding[] = [];
