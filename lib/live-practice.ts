@@ -4,7 +4,7 @@
  * watching. Kept out of lib/live-stream.ts, which the page loads, because it
  * reads the whole topic list.
  */
-import { GRADE_TOPICS, gradeLabel } from "@/lib/grade-topics";
+import { GRADE_TOPICS, gradeLabel, type GradeTopic } from "@/lib/grade-topics";
 
 export interface LivePractice {
   href: string;
@@ -25,11 +25,11 @@ function words(text: string): string[] {
     .map((w) => (w.length > 4 ? w.replace(/(?:ies)$/, "y").replace(/(?:es|s)$/, "") : w));
 }
 
-/** The best-matching grade topic, or null when nothing matches well. */
-export function practiceForLesson(lessonTopic: string): LivePractice | null {
-  const asked = words(lessonTopic);
+/** The grade topic whose name best matches some text (a lesson's or a question bank topic), or null. */
+export function matchGradeTopic(text: string): GradeTopic | null {
+  const asked = words(text);
   if (asked.length === 0) return null;
-  let best: { score: number; topic: (typeof GRADE_TOPICS)[number] } | null = null;
+  let best: { score: number; topic: GradeTopic } | null = null;
   for (const topic of GRADE_TOPICS) {
     const name = new Set(words(topic.name));
     const covers = new Set(words(topic.covers));
@@ -44,5 +44,11 @@ export function practiceForLesson(lessonTopic: string): LivePractice | null {
   }
   // At least one word of a topic's name, or several of what it covers.
   if (!best || best.score < 3) return null;
-  return { href: `/grades/${best.topic.id}`, name: best.topic.name, grade: gradeLabel(best.topic.grade) };
+  return best.topic;
+}
+
+/** The best-matching grade topic, or null when nothing matches well. */
+export function practiceForLesson(lessonTopic: string): LivePractice | null {
+  const topic = matchGradeTopic(lessonTopic);
+  return topic ? { href: `/grades/${topic.id}`, name: topic.name, grade: gradeLabel(topic.grade) } : null;
 }

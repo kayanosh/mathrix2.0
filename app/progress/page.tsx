@@ -1,5 +1,6 @@
 "use client";
 
+import LearningRecord from "@/components/LearningRecord";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Loader2, TrendingUp } from "lucide-react";
@@ -167,6 +168,8 @@ export default function ProgressPage() {
             Showing progress for <span className="font-medium text-gray-700">{studentName}</span>
           </p>
         )}
+
+        {!loading && signedIn && <LearningRecord />}
 
         {loading ? (
           <div className="flex items-center justify-center py-20">

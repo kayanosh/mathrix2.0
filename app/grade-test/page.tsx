@@ -34,6 +34,7 @@ import {
   type PlanStatus,
 } from "@/lib/grade-test";
 import QuestionDiagram from "@/components/QuestionDiagram";
+import { recordAnswers } from "@/lib/learning-client";
 
 type Step = "choose" | "loading" | "test" | "result";
 
@@ -193,6 +194,8 @@ export default function GradeTestPage() {
     setMarked(result);
     setTarget(null);
     setStep("result");
+    // Every answer, by its topic, into the learning record (a skipped one counts as not known).
+    recordAnswers(result.map((q) => ({ topicKey: `gcse:${q.topicId}`, source: "grade_test", correct: q.correct, grade: q.grade })));
     const takenAt = new Date().toISOString();
     writeSaved({ board, tier, marked: result, target: null, takenAt });
     const grade = estimateGrade(tier, result);
