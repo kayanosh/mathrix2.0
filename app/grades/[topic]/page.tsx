@@ -3,7 +3,7 @@
 import { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check, Loader2, MonitorPlay, ShieldCheck, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Loader2, MonitorPlay, Printer, ShieldCheck, X } from "lucide-react";
 import { AnimatePresence } from "framer-motion";
 import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
 import InlineMath from "@/components/InlineMath";
@@ -276,6 +276,12 @@ function TopicPractice() {
         >
           <MonitorPlay size={15} /> Teach me this topic
         </button>
+        <Link
+          href={`/grades/${topic.id}/print`}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-sm font-semibold text-gray-700 hover:bg-gray-50"
+        >
+          <Printer size={15} /> Print worksheet
+        </Link>
       </div>
 
       <div role="tablist" aria-label="Question sets" className="mt-5 flex gap-1 rounded-xl bg-gray-100 p-1 w-fit">

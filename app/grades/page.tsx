@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ChevronDown, GraduationCap, MonitorPlay, Search } from "lucide-react";
+import { ArrowLeft, ChevronDown, FileText, GraduationCap, MonitorPlay, Printer, Search } from "lucide-react";
 import { AnimatePresence } from "framer-motion";
 import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
 import {
@@ -108,13 +108,21 @@ function TopicRow({
               );
             })}
           </div>
-          <button
-            type="button"
-            onClick={onTeach}
-            className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700"
-          >
-            <MonitorPlay size={15} /> Learn it first with Mr Mathrix
-          </button>
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+            <button
+              type="button"
+              onClick={onTeach}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700"
+            >
+              <MonitorPlay size={15} /> Learn it first with Mr Mathrix
+            </button>
+            <Link
+              href={`/grades/${topic.id}/print`}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-700 hover:text-gray-900"
+            >
+              <Printer size={15} /> Print worksheet
+            </Link>
+          </div>
         </div>
       )}
     </li>
@@ -245,18 +253,32 @@ export default function GradesPage() {
                   <ChevronDown size={18} className={`text-gray-400 transition-transform ${closed ? "" : "rotate-180"}`} />
                 </button>
                 {!closed && (
-                  <ul>
-                    {topics.map((topic) => (
-                      <TopicRow
-                        key={topic.id}
-                        topic={topic}
-                        progress={progress}
-                        open={openTopic === topic.id}
-                        onToggle={() => setOpenTopic((cur) => (cur === topic.id ? null : topic.id))}
-                        onTeach={() => setTeaching(topic.name)}
-                      />
-                    ))}
-                  </ul>
+                  <>
+                    <ul>
+                      {topics.map((topic) => (
+                        <TopicRow
+                          key={topic.id}
+                          topic={topic}
+                          progress={progress}
+                          open={openTopic === topic.id}
+                          onToggle={() => setOpenTopic((cur) => (cur === topic.id ? null : topic.id))}
+                          onTeach={() => setTeaching(topic.name)}
+                        />
+                      ))}
+                    </ul>
+                    {!term && (
+                      <Link
+                        href={`/grades/exam/${grade}`}
+                        className="flex items-center gap-3 border-t border-gray-100 bg-indigo-50/60 px-4 py-3 hover:bg-indigo-50 transition-colors"
+                      >
+                        <FileText size={18} className="text-indigo-600 shrink-0" />
+                        <span className="flex-1 min-w-0">
+                          <span className="block text-sm font-semibold text-gray-900">{gradeLabel(grade)} end of grade exam</span>
+                          <span className="block text-xs text-gray-500">Every {gradeLabel(grade)} topic in one timed paper, with a mark scheme to print</span>
+                        </span>
+                      </Link>
+                    )}
+                  </>
                 )}
               </section>
             );
