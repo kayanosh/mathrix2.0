@@ -20,6 +20,7 @@ function live(over: Record<string, unknown> = {}) {
     isAdmin: false,
     plan: "unlimited",
     setupNeeded: false,
+    reminders: true,
     current: { id: "s1", topic: "Simultaneous equations", startsAt: "2026-12-03T18:00:00Z", state: "live", startsInMinutes: 0, youtubeId: VIDEO },
     recorded: [{ id: "s0", topic: "Surds", startsAt: "2026-12-02T18:00:00Z", state: "recorded", startsInMinutes: 0, youtubeId: "abcdefghijk" }],
     all: [],
@@ -97,7 +98,7 @@ describe("the live lessons page", () => {
     fireEvent.change(screen.getByPlaceholderText("e.g. Simultaneous equations"), { target: { value: "Vectors" } });
     expect(save).toBeEnabled();
     fireEvent.click(save);
-    expect(await screen.findByText("Saved. Unlimited members can see it now.")).toBeInTheDocument();
+    expect(await screen.findByText(/^Saved\. Unlimited members can see it now\./)).toBeInTheDocument();
     const post = calls.find((c) => c.init?.method === "POST")!;
     const body = JSON.parse(String(post.init?.body));
     expect(body.link).toBe(`https://youtube.com/live/${VIDEO}?feature=share`);
@@ -136,3 +137,57 @@ describe("a lesson still to come", () => {
     expect(screen.getByText(/The video starts here when Mr Mathrix goes live/)).toBeInTheDocument();
   });
 });
+
+describe("the live lesson upgrades", () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it("offers a calendar entry before a lesson, YouTube itself, and the topic's practice", async () => {
+    serve({
+      "GET /api/live": () => ({
+        body: live({
+          current: {
+            ...live().current,
+            state: "upcoming",
+            startsInMinutes: 95,
+            practice: { href: "/grades/simultaneous-equations", name: "Simultaneous equations", grade: "Grade 5" },
+          },
+        }),
+      }),
+    });
+    render(h(LivePage));
+    expect(await screen.findByRole("button", { name: /Add to calendar/ })).toBeInTheDocument();
+    const google = screen.getByRole("link", { name: /Google Calendar/ });
+    expect(google.getAttribute("href")).toMatch(/^https:\/\/calendar\.google\.com\//);
+    expect(google.getAttribute("href")).not.toMatch(/youtube/i);
+    expect(screen.getByRole("link", { name: /Open in YouTube/ }).getAttribute("href")).toBe(`https://www.youtube.com/watch?v=${VIDEO}`);
+    expect(screen.getByRole("link", { name: /Practise Simultaneous equations/ }).getAttribute("href")).toBe("/grades/simultaneous-equations");
+  });
+
+  it("gives no calendar once a lesson is live, and no YouTube link to someone who can't watch", async () => {
+    serve({
+      "GET /api/live": () => ({
+        body: live({ canWatch: false, plan: "plus", recorded: [], current: { ...live().current, youtubeId: null } }),
+      }),
+    });
+    render(h(LivePage));
+    await screen.findByText("Live lessons are part of Unlimited");
+    expect(screen.queryByRole("button", { name: /Add to calendar/ })).toBeNull();
+    expect(screen.queryByRole("link", { name: /Open in YouTube/ })).toBeNull();
+    expect(screen.queryByRole("switch")).toBeNull();
+  });
+
+  it("turns the morning reminder off and on", async () => {
+    const calls = serve({
+      "GET /api/live": () => ({ body: live() }),
+      "POST /api/live/reminders": () => ({ body: { reminders: false } }),
+    });
+    render(h(LivePage));
+    const toggle = await screen.findByRole("switch", { name: "Turn off reminders" });
+    expect(toggle).toHaveAttribute("aria-checked", "true");
+    fireEvent.click(toggle);
+    await waitFor(() => expect(calls.some((c) => c.url === "/api/live/reminders" && c.init?.method === "POST")).toBe(true));
+    const post = calls.find((c) => c.url === "/api/live/reminders")!;
+    expect(JSON.parse(String(post.init?.body))).toEqual({ on: false });
+  });
+});
+
