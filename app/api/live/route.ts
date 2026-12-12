@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { liveViewer } from "@/lib/live-access";
 import { supabaseAdmin } from "@/lib/supabase/admin";
+import { practiceForLesson } from "@/lib/live-practice";
 import { RECORDINGS_SHOWN, arrangeStreams, streamState, youtubeId, type StreamRow } from "@/lib/live-stream";
 
 export const dynamic = "force-dynamic";
@@ -47,6 +48,8 @@ export async function GET() {
     startsInMinutes: Math.max(0, Math.ceil((Date.parse(row.starts_at) - now.getTime()) / 60_000)),
     // The link itself only goes to someone who may watch.
     youtubeId: viewer.canWatch ? row.youtube_id : null,
+    // The grade topic to practise afterwards, when one matches.
+    practice: practiceForLesson(row.topic),
   });
 
   return NextResponse.json(
@@ -54,6 +57,7 @@ export async function GET() {
       canWatch: viewer.canWatch,
       isAdmin: viewer.isAdmin,
       plan: viewer.plan.id,
+      reminders: viewer.canWatch && viewer.reminders,
       setupNeeded: viewer.isAdmin && tableMissing(error),
       current: current ? show(current) : null,
       recorded: viewer.canWatch ? recorded.slice(0, RECORDINGS_SHOWN).map(show) : [],

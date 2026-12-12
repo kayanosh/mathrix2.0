@@ -102,3 +102,63 @@ export function arrangeStreams<T extends { starts_at: string }>(rows: T[], now: 
 
 /** How many past lessons members can watch again. */
 export const RECORDINGS_SHOWN = 10;
+
+/** "20261211T180000Z": a time as calendars want it, in UTC. */
+function calendarStamp(ms: number): string {
+  return new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+}
+
+/** A lesson is an hour. */
+const LESSON_MINUTES = 60;
+
+/**
+ * An .ics file for one lesson. It points to /live, never to the YouTube
+ * stream: the stream's link is for members only, and a calendar entry gets
+ * forwarded.
+ */
+export function lessonCalendarFile(lesson: { id: string; topic: string; startsAt: string }, origin: string): string {
+  const start = Date.parse(lesson.startsAt);
+  const watch = `${origin.replace(/\/$/, "")}/live`;
+  // Commas, semicolons and backslashes are special in .ics text.
+  const text = (s: string) => s.replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\r?\n/g, "\\n");
+  return [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Mathrix//Live lessons//EN",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    "BEGIN:VEVENT",
+    `UID:live-${lesson.id}@mathrix.co.uk`,
+    `DTSTAMP:${calendarStamp(Date.now())}`,
+    `DTSTART:${calendarStamp(start)}`,
+    `DTEND:${calendarStamp(start + LESSON_MINUTES * 60_000)}`,
+    `SUMMARY:${text(`Mathrix live lesson: ${lesson.topic}`)}`,
+    `DESCRIPTION:${text(`Live with Mr Mathrix. Watch at ${watch}`)}`,
+    `URL:${watch}`,
+    "BEGIN:VALARM",
+    "TRIGGER:-PT15M",
+    "ACTION:DISPLAY",
+    `DESCRIPTION:${text(`Live lesson in 15 minutes: ${lesson.topic}`)}`,
+    "END:VALARM",
+    "END:VEVENT",
+    "END:VCALENDAR",
+    "",
+  ].join("\r\n");
+}
+
+/** The same lesson as a Google Calendar "add event" link. */
+export function lessonGoogleCalendarUrl(lesson: { topic: string; startsAt: string }, origin: string): string {
+  const start = Date.parse(lesson.startsAt);
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: `Mathrix live lesson: ${lesson.topic}`,
+    dates: `${calendarStamp(start)}/${calendarStamp(start + LESSON_MINUTES * 60_000)}`,
+    details: `Live with Mr Mathrix. Watch at ${origin.replace(/\/$/, "")}/live`,
+  });
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
+
+/** Watching on YouTube itself: the app on a phone, or when the player here won't play. */
+export function youtubeWatchUrl(id: string): string {
+  return `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
+}
