@@ -12,6 +12,7 @@ import KS2ExplainModal from "@/components/ks2/KS2ExplainModal";
 import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
 import { guidedItems } from "@/lib/ks2-guided";
 import { recordCorrect, recordIncorrect } from "@/lib/skills";
+import { recordAnswerForRecord } from "@/lib/learning-client";
 import { linesToShow } from "@/lib/worked-example-reveal";
 import {
   classifyLessonFailure,
@@ -535,8 +536,10 @@ export default function LessonPanel(props: Props) {
               // Counted like the quiz: right first time, or not.
               const key = ks2SkillKey(topicName, skillName);
               const meta = { subject: subjectName, target, tier };
-              if (outcome.result === "first" || outcome.result === "self_right") recordCorrect(key, meta);
+              const right = outcome.result === "first" || outcome.result === "self_right";
+              if (right) recordCorrect(key, meta);
               else recordIncorrect(key, meta);
+              recordAnswerForRecord({ topicKey: `ks2:${topicId}`, source: "ks2_guided", correct: right });
             }}
             onExplain={setExplainQuestion}
             onFinished={onGuidedDone}

@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { X, Loader2, Check, RotateCcw, Star, Eye, ArrowRight } from "lucide-react";
 import InlineMath from "@/components/InlineMath";
 import { recordCorrect, recordIncorrect, markTopicMastered, type SkillMeta } from "@/lib/skills";
+import { recordAnswerForRecord } from "@/lib/learning-client";
 import { ks2SkillKey } from "@/lib/ks2";
 import { MASTERY_QUIZ_SIZE, tierMeta, type KS2Target, type KS2Tier } from "@/lib/ks2-pathway";
 import { playKS2Sound } from "@/lib/ks2-sounds";
@@ -13,6 +14,8 @@ import StarBurst from "@/components/ks2/StarBurst";
 interface Props {
   subjectId: string;
   subjectName: string;
+  /** For the learning record (ks2:<id>). Without it, answers still count for the star. */
+  topicId?: string;
   topicName: string;
   subtopics: string[];
   meta: SkillMeta;
@@ -44,7 +47,7 @@ interface Outcome {
  * score and gives the star (lib/ks2-quiz-session.ts). The page used to hold
  * the answers and award the star itself.
  */
-export default function MasteryQuiz({ subjectId, subjectName, topicName, subtopics, meta, target, tier, onClose, onPassed }: Props) {
+export default function MasteryQuiz({ subjectId, subjectName, topicId, topicName, subtopics, meta, target, tier, onClose, onPassed }: Props) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [questions, setQuestions] = useState<Array<{ question: string }>>([]);
@@ -116,6 +119,7 @@ export default function MasteryQuiz({ subjectId, subjectName, topicName, subtopi
           recordCorrect(topicKey, forRecord);
           playKS2Sound("correct");
         } else recordIncorrect(topicKey, forRecord);
+        if (topicId) recordAnswerForRecord({ topicKey: `ks2:${topicId}`, source: "ks2_quiz", correct: body.correct });
       }
       if (body.done) setOutcome({ score: body.score, total: body.total, passed: body.passed });
     } catch {

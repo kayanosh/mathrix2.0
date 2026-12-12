@@ -450,6 +450,7 @@ export default function KS2TopicPage({ params }: { params: Promise<{ topicId: st
           <MasteryQuiz
             subjectId={subject.id}
             subjectName={subject.name}
+            topicId={topic.id}
             topicName={topic.name}
             subtopics={[selectedSkill]}
             meta={meta}

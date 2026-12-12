@@ -18,6 +18,7 @@ import type { GradeSheet } from "@/lib/grade-sheets";
 import type { SheetQuestion } from "@/lib/topic-sheets";
 import { answerMatches } from "@/lib/grade-answer";
 import { loadProgress, recordAnswer, saveProgress, type GradeProgress } from "@/lib/grade-progress";
+import { recordAnswerForRecord } from "@/lib/learning-client";
 import QuestionDiagram from "@/components/QuestionDiagram";
 
 type Result = "right" | "wrong" | null;
@@ -202,6 +203,40 @@ function TopicPractice() {
     return () => clearTimeout(first);
   }, [load, attempt]);
 
+  // Questions done on another device, from the student's learning record,
+  // added to what this browser knows. Signed out, or before the record's
+  // table exists, nothing comes back and the page works as before.
+  useEffect(() => {
+    if (!topic || !sheet) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch(`/api/learning-record?topic=${encodeURIComponent(`gcse:${topic.id}`)}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = (await res.json()) as { done?: { right: string[]; tried: string[] } };
+        if (cancelled || !data.done) return;
+        const right = new Set(data.done.right);
+        let merged = loadProgress();
+        for (const ref of data.done.tried) {
+          const [setId, idText] = ref.split(":");
+          const info = PRACTICE_SETS.find((s) => s.id === setId);
+          const questionId = Number(idText);
+          if (!info || !Number.isInteger(questionId)) continue;
+          const total = sheet.questions.filter((q) => info.difficulties.includes(q.difficulty)).length;
+          if (!sheet.questions.some((q) => q.id === questionId)) continue;
+          merged = recordAnswer(merged, topic.id, info.id, questionId, right.has(ref), total);
+        }
+        saveProgress(merged);
+        setProgress(merged);
+      } catch {
+        /* offline: this browser's progress stands */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [topic, sheet]);
+
   if (!topic) {
     return (
       <main className="max-w-3xl mx-auto px-4 py-12">
@@ -224,6 +259,7 @@ function TopicPractice() {
     const updated = recordAnswer(loadProgress(), topic.id, set, questionId, right, questions.length);
     saveProgress(updated);
     setProgress(updated);
+    recordAnswerForRecord({ topicKey: `gcse:${topic.id}`, source: "grades", correct: right, questionRef: `${set}:${questionId}`, grade: topic.grade });
   };
 
   return (

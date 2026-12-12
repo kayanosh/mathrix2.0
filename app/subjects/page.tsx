@@ -30,6 +30,7 @@ import {
   recordIncorrect,
   type MasteryLevel,
 } from "@/lib/skills";
+import { recordAnswerForRecord } from "@/lib/learning-client";
 import InlineMath from "@/components/InlineMath";
 import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
 import BlockRenderer from "@/components/whiteboard/BlockRenderer";
@@ -160,6 +161,8 @@ export default function PracticeHub() {
     } else {
       recordIncorrect(key);
     }
+    // The learning record keeps GCSE topics by grade topic: the server matches this name to one.
+    recordAnswerForRecord({ topicName: `${subtopic} ${topic?.name ?? ""}`.trim(), source: "question_bank", correct });
     setReported(true);
     refreshSkills();
   };
