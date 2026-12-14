@@ -164,8 +164,11 @@ export default function AdminDashboardPage() {
           <ArrowLeft size={14} /> Mathrix
         </Link>
         <h1 className="text-lg font-bold">Admin dashboard</h1>
-        <Link href="/admin/schools" className="mr-auto text-sm font-semibold text-indigo-600 hover:text-indigo-800">
+        <Link href="/admin/schools" className="text-sm font-semibold text-indigo-600 hover:text-indigo-800">
           Schools
+        </Link>
+        <Link href="/admin/alevel-solutions" className="mr-auto text-sm font-semibold text-indigo-600 hover:text-indigo-800">
+          A-level solutions
         </Link>
         <div className="flex gap-1 rounded-xl bg-gray-100 p-1" role="group" aria-label="Period">
           {PERIODS.map((p) => (

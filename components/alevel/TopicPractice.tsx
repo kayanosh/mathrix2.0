@@ -3,16 +3,18 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence } from "framer-motion";
-import { ArrowLeft, Calculator, Check, ClipboardCheck, MonitorPlay, Printer, Eye, X } from "lucide-react";
+import { ArrowLeft, Calculator, Check, ClipboardCheck, ListOrdered, MonitorPlay, Printer, Eye, X } from "lucide-react";
 import InlineMath from "@/components/InlineMath";
 import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
 import ALevelDiagram from "@/components/alevel/ALevelDiagram";
 import { markALevelAnswer } from "@/lib/alevel/answer";
 import { ALEVEL_SETS, type ALevelQuestion, type ALevelSet } from "@/lib/alevel/question";
 import { loadALevelProgress, recordALevelAnswer, type ALevelProgress } from "@/lib/alevel/progress";
+import { recordAnswerForRecord } from "@/lib/learning-client";
 import type { ALevelTopic } from "@/lib/alevel/syllabus";
 
 type Result = "right" | "wrong" | null;
+type Working = { kind: "idle" } | { kind: "loading" } | { kind: "shown"; steps: string[] } | { kind: "failed"; message: string };
 
 /** What to type, for each kind of answer, so a right answer isn't marked wrong for its format. */
 const HINTS: Partial<Record<ALevelQuestion["accept"]["kind"], string>> = {
@@ -40,7 +42,27 @@ function QuestionCard({
   const [typed, setTyped] = useState("");
   const [result, setResult] = useState<Result>(null);
   const [shown, setShown] = useState(false);
+  const [working, setWorking] = useState<Working>({ kind: "idle" });
   const selfMarked = q.accept.kind === "self";
+
+  // The saved worked solution, written once by Mr Mathrix and checked against the answer.
+  // A disputed or missing one opens the whiteboard instead, so nothing unchecked is shown.
+  const showWorking = async () => {
+    if (working.kind === "shown") return setWorking({ kind: "idle" });
+    setWorking({ kind: "loading" });
+    try {
+      const res = await fetch(`/api/alevel/solution?id=${encodeURIComponent(q.id)}`);
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && Array.isArray(data.steps)) return setWorking({ kind: "shown", steps: data.steps as string[] });
+      if (res.ok && data.status === "disputed") {
+        setWorking({ kind: "failed", message: "Mr Mathrix will go through this one with you on the whiteboard." });
+        return onAsk();
+      }
+      setWorking({ kind: "failed", message: data.error || "Couldn't load the working. Ask Mr Mathrix instead." });
+    } catch {
+      setWorking({ kind: "failed", message: "Couldn't load the working. Check your connection, or ask Mr Mathrix." });
+    }
+  };
 
   const check = () => {
     if (!typed.trim()) return;
@@ -139,14 +161,42 @@ function QuestionCard({
         <button onClick={() => setShown((s) => !s)} className="inline-flex items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-700">
           <Eye size={15} /> {shown ? "Hide the answer" : selfMarked ? "Show the model answer" : "Show the answer"}
         </button>
+        {!selfMarked && (
+          <button
+            type="button"
+            onClick={showWorking}
+            disabled={working.kind === "loading"}
+            className="inline-flex items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-700 disabled:opacity-50"
+          >
+            <ListOrdered size={15} /> {working.kind === "shown" ? "Hide the working" : working.kind === "loading" ? "Working it out…" : "Show the working"}
+          </button>
+        )}
         <button
           type="button"
           onClick={onAsk}
           className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 font-semibold text-indigo-700 hover:bg-indigo-100 hover:border-indigo-300 transition-colors"
         >
-          <MonitorPlay size={15} /> Show the working
+          <MonitorPlay size={15} /> Ask Mr Mathrix
         </button>
       </div>
+      {working.kind === "shown" && (
+        <div className="mt-3 rounded-xl border border-indigo-100 bg-indigo-50/50 p-3 text-gray-900">
+          <span className="text-xs font-semibold uppercase tracking-wide text-indigo-700">Worked solution</span>
+          <ol className="mt-2 space-y-1.5 list-decimal list-inside marker:text-gray-400">
+            {working.steps.map((step, i) => (
+              <li key={i}>
+                <InlineMath text={step} />
+              </li>
+            ))}
+          </ol>
+          <p className="mt-2 text-xs text-gray-500">Checked against the answer before it was shown. Want it explained? Ask Mr Mathrix.</p>
+        </div>
+      )}
+      {working.kind === "failed" && (
+        <p role="status" className="mt-2 text-sm text-gray-600">
+          {working.message}
+        </p>
+      )}
       {shown && (
         <div className="mt-3 rounded-xl bg-gray-50 p-3 text-gray-900">
           <span className="text-xs font-semibold uppercase tracking-wide text-gray-500">Answer</span>
@@ -169,8 +219,27 @@ export default function TopicPractice({ topic, questions, initialSet }: { topic:
 
   useEffect(() => {
     const first = setTimeout(() => setProgress(loadALevelProgress()), 0);
-    return () => clearTimeout(first);
-  }, []);
+    // Questions done on another device, from the learning record, added to this browser's.
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch(`/api/learning-record?topic=${encodeURIComponent(`alevel:${topic.id}`)}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = (await res.json()) as { done?: { right: string[]; tried: string[] } };
+        if (cancelled || !data.done) return;
+        const right = new Set(data.done.right);
+        let merged = loadALevelProgress();
+        for (const id of data.done.tried) if (!merged.tried.includes(id) || (right.has(id) && !merged.right.includes(id))) merged = recordALevelAnswer(merged, id, right.has(id));
+        setProgress(merged);
+      } catch {
+        /* offline: this browser's progress stands */
+      }
+    })();
+    return () => {
+      cancelled = true;
+      clearTimeout(first);
+    };
+  }, [topic.id]);
 
   const inSet = questions.filter((q) => q.set === set);
   const rightHere = inSet.filter((q) => progress.right.includes(q.id)).length;
@@ -234,7 +303,10 @@ export default function TopicPractice({ topic, questions, initialSet }: { topic:
             q={q}
             number={i + 1}
             alreadyRight={progress.right.includes(q.id)}
-            onResult={(right) => setProgress((p) => recordALevelAnswer(p, q.id, right))}
+            onResult={(right) => {
+              setProgress((p) => recordALevelAnswer(p, q.id, right));
+              recordAnswerForRecord({ topicKey: `alevel:${topic.id}`, source: "alevel_practice", correct: right, questionRef: q.id });
+            }}
             onAsk={() => setWhiteboard({ question: q.question.replace(/\$/g, ""), mode: "solve", subtopics: [q.subtopic] })}
           />
         ))}

@@ -4,6 +4,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { allowRequest } from "@/lib/rate-limit";
 import { gradeLabel, gradeTopicById } from "@/lib/grade-topics";
 import { getKS2TopicById } from "@/lib/ks2";
+import { alevelTopicById } from "@/lib/alevel/syllabus";
 import { matchGradeTopic } from "@/lib/live-practice";
 import { cleanEvent, questionsDone, summariseRecord, TOPIC_KEY, type LearningEvent } from "@/lib/learning-record";
 
@@ -34,6 +35,10 @@ function describeTopic(topicKey: string): { name: string; level: string; href: s
   if (kind === "gcse") {
     const topic = gradeTopicById(id);
     return topic ? { name: topic.name, level: gradeLabel(topic.grade), href: `/grades/${topic.id}` } : null;
+  }
+  if (kind === "alevel") {
+    const topic = alevelTopicById(id);
+    return topic ? { name: topic.name, level: `A-level Year ${topic.year}`, href: `/a-level/topics/${topic.id}` } : null;
   }
   if (kind === "ks2") {
     const ctx = getKS2TopicById(id);
@@ -122,6 +127,8 @@ export async function POST(req: NextRequest) {
   const { error } = await supabaseAdmin.from(TABLE).insert(rows);
   if (error) {
     if (tableMissing(error)) return NextResponse.json({ saved: 0, persisted: false, setupNeeded: true });
+    // A topic or source the table doesn't allow yet (A-level before learning-record-alevel.sql is run).
+    if (error.code === "23514") return NextResponse.json({ saved: 0, persisted: false, setupNeeded: true });
     console.error("learning record: could not save:", error.message);
     return NextResponse.json({ error: "Could not save your answers." }, { status: 500 });
   }
