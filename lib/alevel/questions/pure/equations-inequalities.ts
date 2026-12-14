@@ -1,0 +1,175 @@
+import type { ALevelQuestion } from "@/lib/alevel/question";
+
+const topic = "equations-inequalities";
+
+export const QUESTIONS: ALevelQuestion[] = [
+  // ── Warm-up ──────────────────────────────────────────────────────────────
+  {
+    id: `${topic}-w1`,
+    topic,
+    subtopic: "Linear simultaneous equations",
+    set: "warm-up",
+    marks: 3,
+    calculator: false,
+    question: "The lines $3x + 2y = 7$ and $5x - 2y = 9$ intersect at the point $P$. Find the coordinates of $P$.",
+    answer: "$\\left(2, \\dfrac{1}{2}\\right)$",
+    accept: { kind: "coordinates", points: [["2", "1/2"]] },
+    check: { kind: "roots", f: "(7 - 3x)/2 - (5x - 9)/2", range: [-10, 10] },
+  },
+  {
+    id: `${topic}-w2`,
+    topic,
+    subtopic: "Linear inequalities",
+    set: "warm-up",
+    marks: 2,
+    calculator: false,
+    question: "Solve the inequality $5 - 2x < 3x + 20$.",
+    answer: "$x > -3$",
+    accept: { kind: "interval", intervals: [[-3, Infinity, false, false]] },
+  },
+  {
+    id: `${topic}-w3`,
+    topic,
+    subtopic: "Quadratic inequalities",
+    set: "warm-up",
+    marks: 3,
+    calculator: false,
+    question: "Solve the inequality $x^2 - 2x - 15 \\leq 0$.",
+    answer: "$-3 \\leq x \\leq 5$",
+    accept: { kind: "interval", intervals: [[-3, 5, true, true]] },
+  },
+  {
+    id: `${topic}-w4`,
+    topic,
+    subtopic: "Regions on graphs",
+    set: "warm-up",
+    marks: 2,
+    calculator: false,
+    question:
+      "The region $R$ is the set of points satisfying both $y > x^2$ and $x + y < 5$. Which one of the points $(1, 1)$, $(2, 5)$ and $(-1, 3)$ lies in $R$?",
+    answer: "$(-1, 3)$",
+    accept: { kind: "coordinates", points: [["-1", "3"]] },
+    answerInQuestion: true,
+  },
+
+  // ── Practice ─────────────────────────────────────────────────────────────
+  {
+    id: `${topic}-p1`,
+    topic,
+    subtopic: "One linear and one quadratic equation",
+    set: "practice",
+    marks: 5,
+    calculator: false,
+    question: "The line $y = x + 1$ meets the circle $x^2 + y^2 = 25$ at the points $A$ and $B$. Find the coordinates of $A$ and $B$.",
+    answer: "$(3, 4)$ and $(-4, -3)$",
+    accept: { kind: "coordinates", points: [["3", "4"], ["-4", "-3"]] },
+    check: { kind: "roots", f: "x^2 + (x + 1)^2 - 25", range: [-10, 10] },
+  },
+  {
+    id: `${topic}-p2`,
+    topic,
+    subtopic: "Quadratic inequalities",
+    set: "practice",
+    marks: 4,
+    calculator: false,
+    question: "Find the set of values of $x$ for which $2x^2 + 5x - 3 > 0$.",
+    answer: "$(-\\infty, -3) \\cup (\\frac12, \\infty)$, that is, $x < -3$ or $x > \\dfrac{1}{2}$",
+    accept: { kind: "interval", intervals: [[-Infinity, -3, false, false], [0.5, Infinity, false, false]] },
+  },
+  {
+    id: `${topic}-p3`,
+    topic,
+    subtopic: "Linear simultaneous equations",
+    set: "practice",
+    marks: 4,
+    calculator: false,
+    question:
+      "At a cinema, $2$ adult tickets and $3$ child tickets cost £$44.50$ in total, and $3$ adult tickets and $2$ child tickets cost £$48$ in total. Find the cost, in pounds, of one adult ticket.",
+    answer: "£$11$ (a child ticket costs £$7.50$)",
+    accept: { kind: "number", value: 11 },
+    check: { kind: "roots", f: "3x + 2(44.5 - 2x)/3 - 48", range: [0, 50] },
+  },
+  {
+    id: `${topic}-p4`,
+    topic,
+    subtopic: "Regions on graphs",
+    set: "practice",
+    marks: 4,
+    calculator: false,
+    question:
+      "The region $R$ is defined by the inequalities $x \\geq 0$, $y \\geq 0$, $y \\leq 6 - 2x$ and $y \\leq x + 3$. Find the coordinates of the vertices of $R$.",
+    answer: "$(0, 0)$, $(3, 0)$, $(1, 4)$ and $(0, 3)$",
+    accept: { kind: "coordinates", points: [["0", "0"], ["3", "0"], ["1", "4"], ["0", "3"]] },
+    diagram: {
+      type: "graph",
+      xRange: [-1, 5],
+      yRange: [-1, 7],
+      curves: [
+        { expr: "6 - 2x", label: "y = 6 - 2x" },
+        { expr: "x + 3", label: "y = x + 3" },
+      ],
+    },
+  },
+
+  // ── Exam-style ───────────────────────────────────────────────────────────
+  {
+    id: `${topic}-e1`,
+    topic,
+    subtopic: "One linear and one quadratic equation",
+    set: "exam",
+    marks: 6,
+    calculator: false,
+    question:
+      "Solve the simultaneous equations $2x - y = 3$ and $x^2 + xy = 6$. Give each solution as the coordinates $(x, y)$ of a point where the line meets the curve.",
+    answer: "$(2, 1)$ and $(-1, -5)$",
+    accept: { kind: "coordinates", points: [["2", "1"], ["-1", "-5"]] },
+    check: { kind: "roots", f: "x^2 + x(2x - 3) - 6", range: [-10, 10] },
+  },
+  {
+    id: `${topic}-e2`,
+    topic,
+    subtopic: "Linear inequalities",
+    set: "exam",
+    marks: 6,
+    calculator: false,
+    question:
+      "(a) Solve the inequality $2(x - 3) < 3x + 1$. (b) Solve the inequality $x^2 - 3x - 10 > 0$. (c) Hence find the set of values of $x$ for which both $2(x - 3) < 3x + 1$ and $x^2 - 3x - 10 > 0$.",
+    answer: "$(-7, -2) \\cup (5, \\infty)$, that is, $-7 < x < -2$ or $x > 5$ (from (a) $x > -7$ and (b) $x < -2$ or $x > 5$)",
+    accept: { kind: "interval", intervals: [[-7, -2, false, false], [5, Infinity, false, false]] },
+  },
+  {
+    id: `${topic}-e3`,
+    topic,
+    subtopic: "Regions on graphs",
+    set: "exam",
+    marks: 6,
+    calculator: false,
+    question:
+      "The diagram shows the curve $C$ with equation $y = 4 - x^2$ and the line $L$ with equation $y = x + 2$. The line meets the curve at the points $A$ and $B$. (a) Find the coordinates of $A$ and $B$. (b) The shaded region $R$ is bounded by $C$ and $L$. Write down the inequalities that define $R$, including its boundaries.",
+    answer: "$A$ and $B$ are $(-2, 0)$ and $(1, 3)$; $R$ is defined by $y \\leq 4 - x^2$ and $y \\geq x + 2$",
+    accept: { kind: "coordinates", points: [["-2", "0"], ["1", "3"]] },
+    check: { kind: "roots", f: "4 - x^2 - (x + 2)", range: [-10, 10] },
+    diagram: {
+      type: "graph",
+      xRange: [-3.5, 3],
+      yRange: [-3, 5.5],
+      curves: [
+        { expr: "4 - x^2", label: "C" },
+        { expr: "x + 2", label: "L" },
+      ],
+      shade: { curve: 0, from: -2, toX: 1, to: 1 },
+    },
+  },
+  {
+    id: `${topic}-e4`,
+    topic,
+    subtopic: "Quadratic inequalities",
+    set: "exam",
+    marks: 7,
+    calculator: false,
+    question:
+      "A rectangular garden has length $(x + 5)$ m and width $(x - 1)$ m. The perimeter of the garden is greater than $30$ m and its area is less than $72$ m². (a) Show that $x > 5.5$. (b) Show that $x^2 + 4x - 77 < 0$. (c) Hence find the set of possible values of $x$.",
+    answer: "$5.5 < x < 7$",
+    accept: { kind: "interval", intervals: [[5.5, 7, false, false]] },
+  },
+];

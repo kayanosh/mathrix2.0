@@ -1,0 +1,166 @@
+import type { ALevelQuestion } from "@/lib/alevel/question";
+
+const topic = "graphs-transformations";
+
+export const QUESTIONS: ALevelQuestion[] = [
+  // ── Warm-up ──────────────────────────────────────────────────────────────
+  {
+    id: `${topic}-w1`,
+    topic,
+    subtopic: "Cubic and quartic graphs",
+    set: "warm-up",
+    marks: 2,
+    calculator: false,
+    question: "Find the coordinates of the points where the curve $y = x^3 - 4x$ meets the $x$-axis.",
+    answer: "$(-2, 0)$, $(0, 0)$ and $(2, 0)$",
+    accept: { kind: "coordinates", points: [["-2", "0"], ["0", "0"], ["2", "0"]] },
+    check: { kind: "roots", f: "x^3 - 4x", range: [-10, 10] },
+  },
+  {
+    id: `${topic}-w2`,
+    topic,
+    subtopic: "Translations",
+    set: "warm-up",
+    marks: 1,
+    calculator: false,
+    question: "The curve $y = f(x)$ has a minimum point at $(3, -2)$. Write down the coordinates of the minimum point of the curve $y = f(x + 4)$.",
+    answer: "$(-1, -2)$",
+    accept: { kind: "coordinates", points: [["-1", "-2"]] },
+  },
+  {
+    id: `${topic}-w3`,
+    topic,
+    subtopic: "Stretches and reflections",
+    set: "warm-up",
+    marks: 2,
+    calculator: false,
+    question: "The point $(4, 6)$ lies on the curve $y = f(x)$. Write down the coordinates of the point it is mapped to on the curve $y = -f(2x)$.",
+    answer: "$(2, -6)$",
+    accept: { kind: "coordinates", points: [["2", "-6"]] },
+  },
+  {
+    id: `${topic}-w4`,
+    topic,
+    subtopic: "Reciprocal graphs",
+    set: "warm-up",
+    marks: 2,
+    calculator: false,
+    question: "Find the coordinates of the point where the curve $y = \\dfrac{3}{x - 2} + 1$ crosses the $x$-axis.",
+    answer: "$(-1, 0)$",
+    accept: { kind: "coordinates", points: [["-1", "0"]] },
+    check: { kind: "roots", f: "3/(x - 2) + 1", range: [-10, 10] },
+  },
+
+  // ── Practice ─────────────────────────────────────────────────────────────
+  {
+    id: `${topic}-p1`,
+    topic,
+    subtopic: "Cubic and quartic graphs",
+    set: "practice",
+    marks: 4,
+    calculator: false,
+    question:
+      "Sketch the curve $y = (x + 1)^2(x - 3)$, showing the coordinates of every point where the curve meets or touches the coordinate axes. Give these coordinates as your answer.",
+    answer: "$(-1, 0)$, where the curve touches the $x$-axis, $(3, 0)$ and $(0, -3)$",
+    accept: { kind: "coordinates", points: [["-1", "0"], ["3", "0"], ["0", "-3"]] },
+  },
+  {
+    id: `${topic}-p2`,
+    topic,
+    subtopic: "Points of intersection",
+    set: "practice",
+    marks: 5,
+    calculator: false,
+    question: "Find the coordinates of the points where the curve $y = x^2(x - 3)$ meets the line $y = 4x$.",
+    answer: "$(-1, -4)$, $(0, 0)$ and $(4, 16)$",
+    accept: { kind: "coordinates", points: [["-1", "-4"], ["0", "0"], ["4", "16"]] },
+    check: { kind: "roots", f: "x^2(x - 3) - 4x", range: [-10, 10] },
+  },
+  {
+    id: `${topic}-p3`,
+    topic,
+    subtopic: "Translations",
+    set: "practice",
+    marks: 4,
+    calculator: false,
+    question:
+      "The curve $y = x^3 - 2x$ is translated by the vector $\\begin{pmatrix} 2 \\\\ -3 \\end{pmatrix}$. Find the equation of the new curve, giving your answer in the form $y = ax^3 + bx^2 + cx + d$.",
+    answer: "$y = x^3 - 6x^2 + 10x - 7$",
+    accept: { kind: "expression", expr: "x^3 - 6x^2 + 10x - 7" },
+  },
+  {
+    id: `${topic}-p4`,
+    topic,
+    subtopic: "Stretches and reflections",
+    set: "practice",
+    marks: 4,
+    calculator: false,
+    question:
+      "Given $f(x) = x^2 - 6x + 5$, find the coordinates of the minimum point of the curve $y = 3f\\left(\\dfrac{1}{2}x\\right)$.",
+    answer: "$(6, -12)$",
+    accept: { kind: "coordinates", points: [["6", "-12"]] },
+  },
+
+  // ── Exam-style ───────────────────────────────────────────────────────────
+  {
+    id: `${topic}-e1`,
+    topic,
+    subtopic: "Cubic and quartic graphs",
+    set: "exam",
+    marks: 7,
+    calculator: false,
+    question:
+      "(a) Factorise completely $x^3 - 6x^2 + 9x$. (b) Sketch the curve $y = x^3 - 6x^2 + 9x$, showing the coordinates of the points where it meets the $x$-axis. (c) Find the coordinates of the points where the curve meets the line $y = 4x$.",
+    answer: "$(0, 0)$, $(1, 4)$ and $(5, 20)$ (with $x^3 - 6x^2 + 9x = x(x - 3)^2$)",
+    accept: { kind: "coordinates", points: [["0", "0"], ["1", "4"], ["5", "20"]] },
+    check: { kind: "roots", f: "x^3 - 6x^2 + 9x - 4x", range: [-10, 10] },
+  },
+  {
+    id: `${topic}-e2`,
+    topic,
+    subtopic: "Reciprocal graphs",
+    set: "exam",
+    marks: 6,
+    calculator: false,
+    question:
+      "(a) On the same axes, sketch the curve $y = \\dfrac{2}{x}$ and the line $y = x + 1$, stating the equations of any asymptotes. (b) Find the coordinates of the points where the curve and the line intersect.",
+    answer: "$(1, 2)$ and $(-2, -1)$; the asymptotes of $y = \\dfrac{2}{x}$ are $x = 0$ and $y = 0$",
+    accept: { kind: "coordinates", points: [["1", "2"], ["-2", "-1"]] },
+    check: { kind: "roots", f: "x + 1 - 2/x", range: [-10, 10] },
+  },
+  {
+    id: `${topic}-e3`,
+    topic,
+    subtopic: "Translations",
+    set: "exam",
+    marks: 5,
+    calculator: false,
+    question:
+      "The diagram shows the curve $y = f(x)$, where $f(x) = x^3 - 3x + 2$. (a) Show that $f(x) = (x - 1)^2(x + 2)$. (b) The curve has a maximum point at $(-1, 4)$ and a minimum point at $(1, 0)$. The curve $y = f(x) + k$, where $k$ is a constant, meets the $x$-axis at exactly two points. Find the possible values of $k$.",
+    answer: "$k = -4$ or $k = 0$",
+    accept: { kind: "set", values: ["-4", "0"] },
+    diagram: {
+      type: "graph",
+      xRange: [-3, 2.5],
+      yRange: [-2, 6],
+      curves: [{ expr: "x^3 - 3x + 2", label: "y = f(x)" }],
+      points: [
+        { x: -1, y: 4, label: "(-1, 4)" },
+        { x: 1, y: 0, label: "(1, 0)" },
+      ],
+    },
+  },
+  {
+    id: `${topic}-e4`,
+    topic,
+    subtopic: "Stretches and reflections",
+    set: "exam",
+    marks: 6,
+    calculator: false,
+    question:
+      "Given $f(x) = (x - 1)(x - 5)$, the curve $y = f(x)$ is stretched parallel to the $x$-axis by scale factor $\\dfrac{1}{2}$ and then reflected in the $x$-axis, giving the curve $C$. (a) Write down the equation of $C$, in the form $y = ax^2 + bx + c$. (b) Find the coordinates of the points where $C$ meets the $x$-axis.",
+    answer: "$\\left(\\dfrac{1}{2}, 0\\right)$ and $\\left(\\dfrac{5}{2}, 0\\right)$, with $C$: $y = -4x^2 + 12x - 5$",
+    accept: { kind: "coordinates", points: [["1/2", "0"], ["5/2", "0"]] },
+    check: { kind: "roots", f: "-(2x - 1)(2x - 5)", range: [-10, 10] },
+  },
+];

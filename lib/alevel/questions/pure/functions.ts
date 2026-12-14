@@ -1,0 +1,171 @@
+import type { ALevelQuestion } from "@/lib/alevel/question";
+
+const topic = "functions";
+
+export const QUESTIONS: ALevelQuestion[] = [
+  // ── Warm-up ──────────────────────────────────────────────────────────────
+  {
+    id: `${topic}-w1`,
+    topic,
+    subtopic: "Composite functions",
+    set: "warm-up",
+    marks: 2,
+    calculator: false,
+    question: "The functions $f$ and $g$ are defined by $f(x) = 3x - 1$ and $g(x) = x^2 + 2$, for $x \\in \\mathbb{R}$. Find $fg(2)$.",
+    answer: "$fg(2) = 17$",
+    accept: { kind: "number", value: 17 },
+    check: { kind: "value", expr: "3*(2^2 + 2) - 1" },
+  },
+  {
+    id: `${topic}-w2`,
+    topic,
+    subtopic: "Inverse functions",
+    set: "warm-up",
+    marks: 2,
+    calculator: false,
+    question: "The function $f$ is defined by $f(x) = 5x - 2$, $x \\in \\mathbb{R}$. Find $f^{-1}(x)$.",
+    answer: "$f^{-1}(x) = \\dfrac{x + 2}{5}$",
+    accept: { kind: "expression", expr: "(x + 2)/5" },
+  },
+  {
+    id: `${topic}-w3`,
+    topic,
+    subtopic: "The modulus function",
+    set: "warm-up",
+    marks: 2,
+    calculator: false,
+    question: "Solve the equation $|2x - 3| = 5$.",
+    answer: "$x = -1$ or $x = 4$",
+    accept: { kind: "set", values: ["-1", "4"] },
+    check: { kind: "roots", f: "abs(2x - 3) - 5", range: [-10, 10] },
+  },
+  {
+    id: `${topic}-w4`,
+    topic,
+    subtopic: "Functions and mappings",
+    set: "warm-up",
+    marks: 2,
+    calculator: false,
+    question:
+      "The function $f$ is defined by $f(x) = x^2 - 6x + 14$, $x \\in \\mathbb{R}$. Find the range of $f$, giving your answer in interval notation.",
+    answer: "$[5, \\infty)$, that is, $f(x) \\geq 5$",
+    accept: { kind: "interval", intervals: [[5, Infinity, true, false]] },
+  },
+
+  // ── Practice ─────────────────────────────────────────────────────────────
+  {
+    id: `${topic}-p1`,
+    topic,
+    subtopic: "Inverse functions",
+    set: "practice",
+    marks: 4,
+    calculator: false,
+    question:
+      "The function $f$ is defined by $f(x) = \\dfrac{2x + 1}{x - 3}$, $x \\in \\mathbb{R}$, $x \\neq 3$. Find $f^{-1}(x)$ and state its domain.",
+    answer: "$f^{-1}(x) = \\dfrac{3x + 1}{x - 2}$, with domain $x \\in \\mathbb{R}$, $x \\neq 2$",
+    accept: { kind: "expression", expr: "(3x + 1)/(x - 2)" },
+  },
+  {
+    id: `${topic}-p2`,
+    topic,
+    subtopic: "The modulus function",
+    set: "practice",
+    marks: 5,
+    calculator: false,
+    question: "Solve the inequality $|2x + 1| < |x - 3|$.",
+    answer: "$-4 < x < \\dfrac{2}{3}$",
+    accept: { kind: "interval", intervals: [[-4, 2 / 3, false, false]] },
+    diagram: {
+      type: "graph",
+      xRange: [-6, 5],
+      yRange: [-1, 10],
+      curves: [
+        { expr: "abs(2x + 1)", label: "y = |2x + 1|" },
+        { expr: "abs(x - 3)", label: "y = |x - 3|" },
+      ],
+    },
+  },
+  {
+    id: `${topic}-p3`,
+    topic,
+    subtopic: "Composite functions",
+    set: "practice",
+    marks: 4,
+    calculator: false,
+    question:
+      "The functions $f$ and $g$ are defined by $f(x) = x^2 - 3$ and $g(x) = 2x + 1$, for $x \\in \\mathbb{R}$. Solve the equation $fg(x) = 22$.",
+    answer: "$x = -3$ or $x = 2$",
+    accept: { kind: "set", values: ["-3", "2"] },
+    check: { kind: "roots", f: "(2x + 1)^2 - 3 - 22", range: [-10, 10] },
+  },
+  {
+    id: `${topic}-p4`,
+    topic,
+    subtopic: "y = |f(x)| and y = f(|x|)",
+    set: "practice",
+    marks: 5,
+    calculator: false,
+    question: "The diagram shows the graph of $y = |x^2 - 4x|$. Solve the equation $|x^2 - 4x| = 3$, giving your answers in exact form.",
+    answer: "$x = 2 - \\sqrt{7}$, $x = 1$, $x = 3$, $x = 2 + \\sqrt{7}$",
+    accept: { kind: "set", values: ["2 - sqrt(7)", "1", "3", "2 + sqrt(7)"] },
+    check: { kind: "roots", f: "abs(x^2 - 4x) - 3", range: [-10, 10] },
+    diagram: {
+      type: "graph",
+      xRange: [-1.5, 5.5],
+      yRange: [-1, 8],
+      curves: [{ expr: "abs(x^2 - 4x)", label: "y = |x² − 4x|" }],
+    },
+  },
+
+  // ── Exam-style ───────────────────────────────────────────────────────────
+  {
+    id: `${topic}-e1`,
+    topic,
+    subtopic: "Inverse functions",
+    set: "exam",
+    marks: 8,
+    calculator: false,
+    question:
+      "The function $f$ is defined by $f(x) = x^2 - 4x + 6$, $x \\geq 2$. (a) State the range of $f$. (b) Find $f^{-1}(x)$ and state its domain. (c) Solve the equation $f(x) = f^{-1}(x)$. Give the solutions to (c) as your answer.",
+    answer: "$x = 2$ or $x = 3$",
+    accept: { kind: "set", values: ["2", "3"] },
+    check: { kind: "roots", f: "x^2 - 4x + 6 - (2 + sqrt(x - 2))", range: [2, 10] },
+  },
+  {
+    id: `${topic}-e2`,
+    topic,
+    subtopic: "The modulus function",
+    set: "exam",
+    marks: 6,
+    calculator: false,
+    question:
+      "(a) On the same axes, sketch the graphs of $y = |3x - 2|$ and $y = x + 4$, showing the coordinates of the points where the graphs meet the axes. (b) Find the $x$-coordinates of the points where the two graphs intersect. (c) Hence solve the inequality $|3x - 2| \\geq x + 4$.",
+    answer: "$(-\\infty, -1/2] \\cup [3, \\infty)$, that is, $x \\leq -\\dfrac{1}{2}$ or $x \\geq 3$",
+    accept: { kind: "interval", intervals: [[-Infinity, -1 / 2, false, true], [3, Infinity, true, false]] },
+  },
+  {
+    id: `${topic}-e3`,
+    topic,
+    subtopic: "Combining transformations",
+    set: "exam",
+    marks: 6,
+    calculator: false,
+    question:
+      "The curve $y = f(x)$, where $f(x) = x^2 - 6x + 5$, has exactly one turning point. Without differentiating, find the coordinates of the turning point on each of the curves (a) $y = 2f(x + 1) - 3$ and (b) $y = -f(2x)$, stating whether each is a maximum or a minimum.",
+    answer: "$(2, -11)$, a minimum, and $\\left(\\dfrac{3}{2}, 4\\right)$, a maximum",
+    accept: { kind: "coordinates", points: [["2", "-11"], ["3/2", "4"]] },
+  },
+  {
+    id: `${topic}-e4`,
+    topic,
+    subtopic: "y = |f(x)| and y = f(|x|)",
+    set: "exam",
+    marks: 6,
+    calculator: false,
+    question:
+      "$f(x) = x^2 - 6x + 5$, $x \\in \\mathbb{R}$. (a) Sketch the graph of $y = f(|x|)$, giving the coordinates of its turning points and of the points where it meets the axes. (b) Solve the equation $f(|x|) = -3$. Give the solutions to (b) as your answer.",
+    answer: "$x = -4$, $x = -2$, $x = 2$, $x = 4$",
+    accept: { kind: "set", values: ["-4", "-2", "2", "4"] },
+    check: { kind: "roots", f: "abs(x)^2 - 6abs(x) + 5 + 3", range: [-10, 10] },
+  },
+];

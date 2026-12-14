@@ -1,0 +1,161 @@
+import type { ALevelQuestion } from "@/lib/alevel/question";
+
+const topic = "sequences-series";
+
+export const QUESTIONS: ALevelQuestion[] = [
+  // ── Warm-up ──────────────────────────────────────────────────────────────
+  {
+    id: `${topic}-w1`,
+    topic,
+    subtopic: "Arithmetic sequences and series",
+    set: "warm-up",
+    marks: 2,
+    calculator: false,
+    question: "An arithmetic sequence has first term $7$ and common difference $4$. Find the $20$th term.",
+    answer: "$83$",
+    accept: { kind: "number", value: 83 },
+    check: { kind: "value", expr: "7 + 19*4" },
+  },
+  {
+    id: `${topic}-w2`,
+    topic,
+    subtopic: "Geometric sequences and series",
+    set: "warm-up",
+    marks: 2,
+    calculator: false,
+    question: "Find the sum of the first $10$ terms of the geometric series $3 + 6 + 12 + 24 + \\cdots$.",
+    answer: "$3069$",
+    accept: { kind: "number", value: 3069 },
+    check: { kind: "value", expr: "3*(2^10 - 1)/(2 - 1)" },
+  },
+  {
+    id: `${topic}-w3`,
+    topic,
+    subtopic: "Sum to infinity",
+    set: "warm-up",
+    marks: 2,
+    calculator: false,
+    question: "A geometric series has first term $20$ and common ratio $-\\dfrac{1}{4}$. Find its sum to infinity.",
+    answer: "$16$",
+    accept: { kind: "number", value: 16 },
+    check: { kind: "value", expr: "20/(1 - (-1/4))" },
+  },
+  {
+    id: `${topic}-w4`,
+    topic,
+    subtopic: "Recurrence relations",
+    set: "warm-up",
+    marks: 3,
+    calculator: false,
+    question:
+      "A sequence is defined by $u_1 = 5$ and $u_{n+1} = 2u_n - 3$ for $n \\geq 1$. Find $\\displaystyle\\sum_{r=1}^{4} u_r$.",
+    answer: "$42$",
+    accept: { kind: "number", value: 42 },
+    check: { kind: "value", expr: "5 + (2*5 - 3) + (2*(2*5 - 3) - 3) + (2*(2*(2*5 - 3) - 3) - 3)" },
+  },
+
+  // ── Practice ─────────────────────────────────────────────────────────────
+  {
+    id: `${topic}-p1`,
+    topic,
+    subtopic: "Sigma notation",
+    set: "practice",
+    marks: 3,
+    calculator: false,
+    question: "Evaluate $\\displaystyle\\sum_{r=1}^{30} (3r + 2)$.",
+    answer: "$1455$",
+    accept: { kind: "number", value: 1455 },
+    check: { kind: "value", expr: "3*30*31/2 + 2*30" },
+  },
+  {
+    id: `${topic}-p2`,
+    topic,
+    subtopic: "Arithmetic sequences and series",
+    set: "practice",
+    marks: 5,
+    calculator: false,
+    question:
+      "The $5$th term of an arithmetic series is $23$ and the $12$th term is $58$. Find the sum of the first $20$ terms of the series.",
+    answer: "$1010$",
+    accept: { kind: "number", value: 1010 },
+    check: { kind: "value", expr: "20/2*(2*3 + 19*5)" },
+  },
+  {
+    id: `${topic}-p3`,
+    topic,
+    subtopic: "Sum to infinity",
+    set: "practice",
+    marks: 5,
+    calculator: false,
+    question:
+      "A geometric series has second term $12$ and sum to infinity $64$. Find the possible values of the common ratio $r$.",
+    answer: "$r = \\dfrac{1}{4}$ or $r = \\dfrac{3}{4}$",
+    accept: { kind: "set", values: ["1/4", "3/4"] },
+    check: { kind: "roots", f: "12/x - 64*(1 - x)", range: [0.01, 0.99] },
+  },
+  {
+    id: `${topic}-p4`,
+    topic,
+    subtopic: "Recurrence relations",
+    set: "practice",
+    marks: 5,
+    calculator: false,
+    question:
+      "A sequence is defined by $u_1 = 2$ and $u_{n+1} = k u_n + 3$ for $n \\geq 1$, where $k$ is a constant. Given that $u_3 = 12$, find the possible values of $k$.",
+    answer: "$k = \\dfrac{3}{2}$ or $k = -3$",
+    accept: { kind: "set", values: ["3/2", "-3"] },
+    check: { kind: "roots", f: "x*(2x + 3) + 3 - 12", range: [-10, 10] },
+  },
+
+  // ── Exam-style ───────────────────────────────────────────────────────────
+  {
+    id: `${topic}-e1`,
+    topic,
+    subtopic: "Modelling with series",
+    set: "exam",
+    marks: 6,
+    calculator: true,
+    question:
+      "A company sells $2000$ units of a product in its first year. The model for its sales is that the number of units sold rises by 5% each year, so that the numbers sold in successive years form a geometric sequence. (a) Find the total number of units the model predicts are sold in the first $10$ years, to the nearest unit. (b) Find the first year in which the model predicts that more than $4000$ units are sold. Give your answer to (a) as your answer.",
+    answer: "$25156$ units; (b) year $16$, the least $n$ with $2000 \\times 1.05^{n-1} > 4000$",
+    accept: { kind: "number", value: 25156, dp: 0 },
+    check: { kind: "value", expr: "2000*(1.05^10 - 1)/(1.05 - 1)" },
+  },
+  {
+    id: `${topic}-e2`,
+    topic,
+    subtopic: "Geometric sequences and series",
+    set: "exam",
+    marks: 7,
+    calculator: true,
+    question:
+      "The second term of a geometric series is $24$ and the fifth term is $3$. (a) Find the common ratio and the first term. (b) Find the sum to infinity, $S_\\infty$. (c) Find the smallest value of $n$ for which $S_\\infty - S_n < 0.01$, where $S_n$ is the sum of the first $n$ terms.",
+    answer: "$n = 14$, with $r = \\dfrac{1}{2}$, $a = 48$ and $S_\\infty = 96$, since $S_\\infty - S_n = 96 \\times 0.5^n$",
+    accept: { kind: "number", value: 14 },
+  },
+  {
+    id: `${topic}-e3`,
+    topic,
+    subtopic: "Modelling with series",
+    set: "exam",
+    marks: 7,
+    calculator: true,
+    question:
+      "Sam saves £50 in the first month, and each month after that saves £$d$ more than in the month before. After $24$ months Sam has saved £2580 in total. (a) Find the value of $d$. (b) Find the month in which Sam's total savings first exceed £5000.",
+    answer: "Month $37$, with $d = 5$: the total after $36$ months is £4950 and after $37$ months is £5180",
+    accept: { kind: "number", value: 37 },
+  },
+  {
+    id: `${topic}-e4`,
+    topic,
+    subtopic: "Sigma notation",
+    set: "exam",
+    marks: 6,
+    calculator: false,
+    question:
+      "(a) Show that $\\displaystyle\\sum_{r=1}^{n} (5r - 2) = \\dfrac{n(5n + 1)}{2}$. (b) Hence evaluate $\\displaystyle\\sum_{r=11}^{40} (5r - 2)$.",
+    answer: "$3765$, from $\\dfrac{40 \\times 201}{2} - \\dfrac{10 \\times 51}{2} = 4020 - 255$",
+    accept: { kind: "number", value: 3765 },
+    check: { kind: "value", expr: "30*((5*11 - 2) + (5*40 - 2))/2" },
+  },
+];

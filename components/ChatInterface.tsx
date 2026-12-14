@@ -221,6 +221,12 @@ export default function ChatInterface() {
     if (urlTier && (urlTier === "foundation" || urlTier === "higher")) {
       localStorage.setItem("mathrix_gcse_tier", urlTier);
     }
+    // ?level=A-Level (from the A-level pages) opens the tutor at that level.
+    const urlLevel = params.get("level");
+    if (urlLevel === "A-Level" || urlLevel === "GCSE") {
+      setLevel(urlLevel as ExamLevel);
+      localStorage.setItem("mathrix_tier", urlLevel);
+    }
     const urlBoard = params.get("examBoard");
     if (urlBoard && ["AQA", "Edexcel", "OCR"].includes(urlBoard)) {
       setExamBoard(urlBoard as ExamBoard);
@@ -928,6 +934,7 @@ export default function ChatInterface() {
                   <Link href="/topics" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Topic Tests</Link>
                   <Link href="/grades" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Topics by grade</Link>
                   <Link href="/exam-papers" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Past Papers</Link>
+                  <Link href="/a-level" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">A-Level</Link>
                   <div className="my-1 h-px bg-gray-100" />
                   <Link href="/school" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">School</Link>
                   <AdminLink onClick={() => setShowMobileMenu(false)} className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-lg text-sm font-semibold text-indigo-700 hover:bg-indigo-50" />
@@ -986,6 +993,7 @@ export default function ChatInterface() {
         <Link href="/topics" className={NAV_BUTTON}>Topic Tests</Link>
         <Link href="/grades" className={NAV_BUTTON}>Topics by grade</Link>
         <Link href="/exam-papers" className={NAV_BUTTON}>Past Papers</Link>
+        <Link href="/a-level" className={NAV_BUTTON}>A-Level</Link>
         <span className="mx-1 h-5 w-px bg-gray-200" aria-hidden />
         <Link href="/school" className={NAV_BUTTON}>School</Link>
         <AdminLink className={NAV_BUTTON_ADMIN} />

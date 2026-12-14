@@ -1,0 +1,171 @@
+import type { ALevelQuestion } from "@/lib/alevel/question";
+
+const topic = "straight-lines";
+
+export const QUESTIONS: ALevelQuestion[] = [
+  // ── Warm-up ──────────────────────────────────────────────────────────────
+  {
+    id: `${topic}-w1`,
+    topic,
+    subtopic: "Equations of straight lines",
+    set: "warm-up",
+    marks: 2,
+    calculator: false,
+    question: "Find the equation of the straight line through the points $(2, 5)$ and $(6, 13)$. Give your answer in the form $y = mx + c$.",
+    answer: "$y = 2x + 1$",
+    accept: { kind: "equation", expr: "y - (2x + 1)" },
+  },
+  {
+    id: `${topic}-w2`,
+    topic,
+    subtopic: "Length and midpoint of a line segment",
+    set: "warm-up",
+    marks: 2,
+    calculator: false,
+    question: "The point $A$ has coordinates $(1, -2)$ and the point $B$ has coordinates $(7, 6)$. Find the length of $AB$.",
+    answer: "$10$",
+    accept: { kind: "number", value: 10 },
+    check: { kind: "value", expr: "sqrt((7 - 1)^2 + (6 + 2)^2)" },
+  },
+  {
+    id: `${topic}-w3`,
+    topic,
+    subtopic: "Parallel and perpendicular lines",
+    set: "warm-up",
+    marks: 2,
+    calculator: false,
+    question: "Write down the gradient of a line that is perpendicular to the line $3x + 4y - 7 = 0$.",
+    answer: "$\\dfrac{4}{3}$",
+    accept: { kind: "exact", expr: "4/3" },
+    check: { kind: "value", expr: "-1/(-3/4)" },
+  },
+  {
+    id: `${topic}-w4`,
+    topic,
+    subtopic: "Length and midpoint of a line segment",
+    set: "warm-up",
+    marks: 1,
+    calculator: false,
+    question: "Find the coordinates of the midpoint of the line segment joining $P(-3, 4)$ and $Q(5, -2)$.",
+    answer: "$(1, 1)$",
+    accept: { kind: "coordinates", points: [["1", "1"]] },
+  },
+
+  // ── Practice ─────────────────────────────────────────────────────────────
+  {
+    id: `${topic}-p1`,
+    topic,
+    subtopic: "Equations of straight lines",
+    set: "practice",
+    marks: 3,
+    calculator: false,
+    question:
+      "The line $L$ passes through the point $(-1, 4)$ and has gradient $-\\dfrac{2}{3}$. Find an equation of $L$ in the form $ax + by + c = 0$, where $a$, $b$ and $c$ are integers.",
+    answer: "$2x + 3y - 10 = 0$",
+    accept: { kind: "equation", expr: "2x + 3y - 10" },
+  },
+  {
+    id: `${topic}-p2`,
+    topic,
+    subtopic: "Parallel and perpendicular lines",
+    set: "practice",
+    marks: 4,
+    calculator: false,
+    question:
+      "Find an equation of the line that passes through the point $(4, -1)$ and is perpendicular to the line $y = 2x - 5$. Give your answer in the form $ax + by + c = 0$, where $a$, $b$ and $c$ are integers.",
+    answer: "$x + 2y - 2 = 0$",
+    accept: { kind: "equation", expr: "x + 2y - 2" },
+  },
+  {
+    id: `${topic}-p3`,
+    topic,
+    subtopic: "Equations of straight lines",
+    set: "practice",
+    marks: 3,
+    calculator: false,
+    question: "Find the coordinates of the point where the lines $y = 3x - 4$ and $2x + y = 11$ intersect.",
+    answer: "$(3, 5)$",
+    accept: { kind: "coordinates", points: [["3", "5"]] },
+    check: { kind: "roots", f: "3x - 4 - (11 - 2x)", range: [-10, 10] },
+  },
+  {
+    id: `${topic}-p4`,
+    topic,
+    subtopic: "Modelling with straight lines",
+    set: "practice",
+    marks: 5,
+    calculator: true,
+    question:
+      "The cost, £$C$, of hiring a van to drive $d$ miles is modelled by a linear relationship between $C$ and $d$. Hiring the van to drive 100 miles costs £85, and hiring it to drive 250 miles costs £130. Use the model to find, in pounds, the cost of hiring the van to drive 400 miles.",
+    answer: "$175$ (the model is $C = 0.3d + 55$)",
+    accept: { kind: "number", value: 175 },
+    check: { kind: "value", expr: "85 + (400 - 100)*(130 - 85)/(250 - 100)" },
+  },
+
+  // ── Exam-style ───────────────────────────────────────────────────────────
+  {
+    id: `${topic}-e1`,
+    topic,
+    subtopic: "Parallel and perpendicular lines",
+    set: "exam",
+    marks: 7,
+    calculator: false,
+    question:
+      "The points $A$ and $B$ have coordinates $(-2, 3)$ and $(4, 7)$ respectively. (a) Find an equation of the perpendicular bisector of $AB$, giving your answer in the form $ax + by + c = 0$, where $a$, $b$ and $c$ are integers. The perpendicular bisector of $AB$ meets the $x$-axis at the point $C$. (b) Find the exact area of triangle $ABC$.",
+    answer: "$\\dfrac{65}{3}$ (the perpendicular bisector is $3x + 2y - 13 = 0$, and $C$ is $(\\frac{13}{3}, 0)$)",
+    accept: { kind: "exact", expr: "65/3" },
+    check: { kind: "value", expr: "0.5*abs(-2*(7 - 0) + 4*(0 - 3) + (13/3)*(3 - 7))" },
+  },
+  {
+    id: `${topic}-e2`,
+    topic,
+    subtopic: "Length and midpoint of a line segment",
+    set: "exam",
+    marks: 6,
+    calculator: false,
+    question:
+      "The points $A(k, 2)$ and $B(5, -4)$, where $k$ is a negative constant, are such that the length of $AB$ is $10$. (a) Find the value of $k$. (b) Find an equation of the line that passes through the midpoint of $AB$ and is parallel to the line $2x - y + 3 = 0$. Give your answer in the form $y = mx + c$.",
+    answer: "$y = 2x - 3$ (with $k = -3$, so the midpoint of $AB$ is $(1, -1)$)",
+    accept: { kind: "equation", expr: "y - (2x - 3)" },
+  },
+  {
+    id: `${topic}-e3`,
+    topic,
+    subtopic: "Modelling with straight lines",
+    set: "exam",
+    marks: 6,
+    calculator: true,
+    question:
+      "A spring hangs vertically with a mass attached to its lower end. When the mass is $2$ kg, the length of the spring is $20$ cm; when the mass is $5$ kg, the length is $26$ cm. The length, $L$ cm, of the spring is modelled as a linear function of the mass, $m$ kg. (a) Find an equation for $L$ in terms of $m$. (b) Interpret the gradient of your equation in context. (c) The spring will be damaged if its length exceeds $40$ cm. Use the model to find the greatest mass, in kg, that can be attached without damaging the spring.",
+    answer: "$12$ kg (the model is $L = 2m + 16$; the spring stretches $2$ cm for each kg added)",
+    accept: { kind: "number", value: 12, units: "kg" },
+    check: { kind: "value", expr: "(40 - (20 - 2*(26 - 20)/(5 - 2)))/((26 - 20)/(5 - 2))" },
+  },
+  {
+    id: `${topic}-e4`,
+    topic,
+    subtopic: "Equations of straight lines",
+    set: "exam",
+    marks: 9,
+    calculator: false,
+    question:
+      "The line $l_1$ passes through the points $A(-1, 0)$ and $B(2, 6)$. (a) Find an equation of $l_1$ in the form $y = mx + c$. The line $l_2$ is perpendicular to $l_1$ and passes through the point $C(7, 1)$. (b) Find an equation of $l_2$. The lines $l_1$ and $l_2$ intersect at the point $D$. (c) Find the coordinates of $D$. (d) Find the area of triangle $ACD$.",
+    answer: "$15$ (with $l_1$: $y = 2x + 2$, $l_2$: $x + 2y - 9 = 0$ and $D(1, 4)$)",
+    accept: { kind: "number", value: 15 },
+    check: { kind: "value", expr: "0.5*abs(-1*(1 - 4) + 7*(4 - 0) + 1*(0 - 1))" },
+    diagram: {
+      type: "graph",
+      xRange: [-3, 10],
+      yRange: [-2, 8],
+      curves: [
+        { expr: "2x + 2", label: "l₁" },
+        { expr: "-x/2 + 9/2", label: "l₂" },
+      ],
+      points: [
+        { x: -1, y: 0, label: "A" },
+        { x: 2, y: 6, label: "B" },
+        { x: 7, y: 1, label: "C" },
+      ],
+    },
+  },
+];
