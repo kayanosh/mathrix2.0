@@ -29,6 +29,8 @@ export interface PaperContent {
   checked: boolean;
   /** Under the paper, before the footer. */
   note?: ReactNode;
+  /** Who wrote the questions, for the footer. Default: GCSE practice questions written by AI. */
+  credit?: string;
 }
 
 /**
@@ -48,6 +50,8 @@ export default function GradePaper({
   teachTopic,
   tier,
   documentTitle,
+  level,
+  renderDiagram,
 }: {
   back: { href: string; label: string };
   view: PaperView;
@@ -61,6 +65,10 @@ export default function GradePaper({
   tier?: string;
   /** The browser uses the page title as the PDF's file name. */
   documentTitle: string;
+  /** For Mr Mathrix on the whiteboard; GCSE when left out. */
+  level?: string;
+  /** Draws a question's picture; GCSE pictures when left out. */
+  renderDiagram?: (q: SheetQuestion) => ReactNode;
 }) {
   const [whiteboard, setWhiteboard] = useState<{ question: string; mode: "teach" | "solve"; topic?: string } | null>(null);
 
@@ -158,9 +166,9 @@ export default function GradePaper({
               <section key={section.heading ?? i} className={i > 0 && section.heading ? "pt-2" : ""}>
                 {section.heading && <h2 className="mb-4 text-lg font-bold text-gray-900 border-b border-gray-200 pb-1">{section.heading}</h2>}
                 {view === "questions" ? (
-                  <PaperQuestions questions={section.questions} onWatch={watch} />
+                  <PaperQuestions questions={section.questions} onWatch={watch} renderDiagram={renderDiagram} />
                 ) : (
-                  <PaperMarkScheme questions={section.questions} onWatch={watch} />
+                  <PaperMarkScheme questions={section.questions} onWatch={watch} renderDiagram={renderDiagram} />
                 )}
               </section>
             ))}
@@ -173,8 +181,8 @@ export default function GradePaper({
 
           <footer className="mt-8 pt-3 border-t border-gray-200 text-xs text-gray-500 flex flex-wrap items-center gap-x-2 gap-y-1">
             <span className="inline-flex items-center gap-1">
-              <Sparkles size={12} className="print-hide" /> Mathrix practice questions, written by AI in the style of GCSE papers. Not real
-              exam questions.
+              <Sparkles size={12} className="print-hide" />{" "}
+              {content.credit ?? "Mathrix practice questions, written by AI in the style of GCSE papers. Not real exam questions."}
             </span>
             {content.checked ? (
               <span className="inline-flex items-center gap-1">
@@ -192,6 +200,7 @@ export default function GradePaper({
             mode={whiteboard.mode}
             question={whiteboard.question}
             tier={tier}
+            level={level}
             topic={whiteboard.mode === "solve" ? whiteboard.topic || teachTopic : undefined}
             onClose={() => setWhiteboard(null)}
           />

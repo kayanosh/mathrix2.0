@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { MonitorPlay } from "lucide-react";
 import InlineMath from "@/components/InlineMath";
 import type { SheetQuestion } from "@/lib/topic-sheets";
@@ -12,9 +13,12 @@ export const asWhiteboardQuestion = (q: SheetQuestion) => q.question.replace(/\$
 export function PaperQuestions({
   questions,
   onWatch,
+  renderDiagram,
 }: {
   questions: SheetQuestion[];
   onWatch: (q: SheetQuestion) => void;
+  /** Draws a question's picture; by default the GCSE pictures. A-level passes its own. */
+  renderDiagram?: (q: SheetQuestion) => ReactNode;
 }) {
   return (
     <ol className="space-y-7">
@@ -26,7 +30,7 @@ export function PaperQuestions({
               <p className="text-gray-900 leading-relaxed">
                 <InlineMath text={q.question} />
               </p>
-              <QuestionDiagram diagram={q.diagram} />
+              {renderDiagram ? renderDiagram(q) : <QuestionDiagram diagram={q.diagram} />}
               <button
                 type="button"
                 onClick={() => onWatch(q)}
@@ -54,9 +58,11 @@ export function PaperQuestions({
 export function PaperMarkScheme({
   questions,
   onWatch,
+  renderDiagram,
 }: {
   questions: SheetQuestion[];
   onWatch: (q: SheetQuestion) => void;
+  renderDiagram?: (q: SheetQuestion) => ReactNode;
 }) {
   return (
     <ol className="space-y-6">
@@ -71,7 +77,7 @@ export function PaperMarkScheme({
               <p className="text-sm text-gray-500">
                 <InlineMath text={q.question} />
               </p>
-              <QuestionDiagram diagram={q.diagram} />
+              {renderDiagram ? renderDiagram(q) : <QuestionDiagram diagram={q.diagram} />}
               <button
                 type="button"
                 onClick={() => onWatch(q)}

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { ALEVEL_TOPICS } from "@/lib/alevel/syllabus";
 import { REVISION_TOPICS } from "@/lib/revision-data";
 import { GCSE_SYLLABUS } from "@/lib/syllabus";
 
@@ -30,6 +31,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/exam-papers`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/topics`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/grades`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/a-level`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/a-level/topics`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    // Every A-level topic page: the slugs are fixed in lib/alevel/syllabus.ts.
+    ...ALEVEL_TOPICS.map((t) => ({ url: `${BASE}/a-level/topics/${t.id}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${BASE}/contact`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
     { url: `${BASE}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
