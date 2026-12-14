@@ -1,6 +1,7 @@
 "use client";
 
 import LearningRecord from "@/components/LearningRecord";
+import StudyPlan from "@/components/StudyPlan";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Loader2, TrendingUp } from "lucide-react";
@@ -169,6 +170,7 @@ export default function ProgressPage() {
           </p>
         )}
 
+        {!loading && signedIn && <StudyPlan compact />}
         {!loading && signedIn && <LearningRecord />}
 
         {loading ? (
