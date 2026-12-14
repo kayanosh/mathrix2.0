@@ -15,10 +15,10 @@
  * (3 days, then 6, 12, 24, capped at 30).
  */
 
-export const LEARNING_SOURCES = ["grades", "grade_test", "question_bank", "ks2_guided", "ks2_quiz"] as const;
+export const LEARNING_SOURCES = ["grades", "grade_test", "question_bank", "ks2_guided", "ks2_quiz", "alevel_practice", "alevel_checkin"] as const;
 export type LearningSource = (typeof LEARNING_SOURCES)[number];
 
-export const TOPIC_KEY = /^(gcse|ks2):[a-z0-9-]{1,80}$/;
+export const TOPIC_KEY = /^(gcse|ks2|alevel):[a-z0-9-]{1,80}$/;
 
 export interface LearningEvent {
   topicKey: string;
