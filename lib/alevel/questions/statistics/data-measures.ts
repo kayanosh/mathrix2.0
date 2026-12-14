@@ -1,0 +1,201 @@
+import type { ALevelQuestion } from "@/lib/alevel/question";
+
+const topic = "data-measures";
+
+export const QUESTIONS: ALevelQuestion[] = [
+  // ── Warm-up ──────────────────────────────────────────────────────────────
+  {
+    id: `${topic}-w1`,
+    topic,
+    subtopic: "Measures of central tendency",
+    set: "warm-up",
+    marks: 1,
+    calculator: false,
+    question: "Find the mean of these six values: 4, 7, 9, 12, 13, 15.",
+    answer: "$\\bar{x} = 10$",
+    accept: { kind: "number", value: 10 },
+    check: { kind: "stat", measure: "mean", data: [4, 7, 9, 12, 13, 15] },
+  },
+  {
+    id: `${topic}-w2`,
+    topic,
+    subtopic: "Other measures of location",
+    set: "warm-up",
+    marks: 2,
+    calculator: false,
+    question: "Find the upper quartile, $Q_3$, of these eleven values: 3, 5, 6, 8, 10, 11, 13, 14, 17, 19, 22.",
+    answer: "$Q_3 = 17$ (the 9th value, as $\\tfrac{3}{4} \\times 11 = 8.25$)",
+    accept: { kind: "number", value: 17 },
+  },
+  {
+    id: `${topic}-w3`,
+    topic,
+    subtopic: "Measures of spread",
+    set: "warm-up",
+    marks: 2,
+    calculator: false,
+    question: "Find the interquartile range of these eleven values: 2, 5, 7, 8, 11, 14, 15, 18, 21, 23, 30.",
+    answer: "$14$ ($Q_1 = 7$ and $Q_3 = 21$)",
+    accept: { kind: "number", value: 14 },
+    check: { kind: "value", expr: "21 - 7" },
+  },
+  {
+    id: `${topic}-w4`,
+    topic,
+    subtopic: "Variance and standard deviation",
+    set: "warm-up",
+    marks: 2,
+    calculator: false,
+    question: "For a set of data, $n = 10$, $\\sum x = 50$ and $\\sum x^2 = 290$. Find the variance, $\\sigma^2$, of the data.",
+    answer: "$\\sigma^2 = 4$ ($\\tfrac{290}{10} - 5^2$)",
+    accept: { kind: "number", value: 4 },
+    check: { kind: "value", expr: "290/10 - (50/10)^2" },
+  },
+
+  // ── Practice ─────────────────────────────────────────────────────────────
+  {
+    id: `${topic}-p1`,
+    topic,
+    subtopic: "Variance and standard deviation",
+    set: "practice",
+    marks: 4,
+    calculator: true,
+    question:
+      "The table shows the number of pets, $x$, owned by each of 20 students. Calculate the mean and the standard deviation, $\\sigma$, of $x$. Give the standard deviation to 3 significant figures as your answer.",
+    answer: "$\\sigma = 1.11$ (the mean is $1.65$, and $\\sigma^2 = \\tfrac{79}{20} - 1.65^2 = 1.2275$)",
+    accept: { kind: "number", value: 1.107925990308017, sf: 3 },
+    check: { kind: "stat", measure: "sd", data: [0, 1, 2, 3, 4], freq: [3, 7, 5, 4, 1] },
+    diagram: {
+      type: "table",
+      headers: ["Number of pets, $x$", "0", "1", "2", "3", "4"],
+      rows: [["Frequency, $f$", "3", "7", "5", "4", "1"]],
+    },
+  },
+  {
+    id: `${topic}-p2`,
+    topic,
+    subtopic: "Coding",
+    set: "practice",
+    marks: 3,
+    calculator: false,
+    question: "A set of data values $x$ is coded using $y = \\dfrac{x - 50}{5}$. The coded values have mean $\\bar{y} = 3.2$. Find the mean of the original values, $\\bar{x}$.",
+    answer: "$\\bar{x} = 66$ ($5 \\times 3.2 + 50$)",
+    accept: { kind: "number", value: 66 },
+    check: { kind: "value", expr: "5*3.2 + 50" },
+  },
+  {
+    id: `${topic}-p3`,
+    topic,
+    subtopic: "Other measures of location",
+    set: "practice",
+    marks: 4,
+    calculator: true,
+    question: "The table shows the times, $t$ minutes, that 50 customers waited to be served at a call centre. Use linear interpolation to estimate the median waiting time.",
+    answer: "$21.5$ minutes (the 25th value is in the class $20 \\le t < 30$: $20 + \\tfrac{25 - 22}{20} \\times 10$)",
+    accept: { kind: "number", value: 21.5, units: "minutes" },
+    check: { kind: "value", expr: "20 + (25 - 22)/20*10" },
+    diagram: {
+      type: "table",
+      headers: ["Time, $t$ (minutes)", "Frequency"],
+      rows: [
+        ["$0 \\le t < 10$", "8"],
+        ["$10 \\le t < 20$", "14"],
+        ["$20 \\le t < 30$", "20"],
+        ["$30 \\le t < 40$", "6"],
+        ["$40 \\le t < 60$", "2"],
+      ],
+    },
+  },
+  {
+    id: `${topic}-p4`,
+    topic,
+    subtopic: "Measures of central tendency",
+    set: "practice",
+    marks: 3,
+    calculator: false,
+    question: "The mean mark of 12 students in a test is 15. The mean mark of another 8 students in the same test is 20. Find the mean mark of all 20 students.",
+    answer: "$17$ ($\\tfrac{12 \\times 15 + 8 \\times 20}{20} = \\tfrac{340}{20}$)",
+    accept: { kind: "number", value: 17 },
+    check: { kind: "value", expr: "(12*15 + 8*20)/20" },
+  },
+
+  // ── Exam-style ───────────────────────────────────────────────────────────
+  {
+    id: `${topic}-e1`,
+    topic,
+    subtopic: "Variance and standard deviation",
+    set: "exam",
+    marks: 6,
+    calculator: true,
+    question:
+      "The masses, $m$ grams, of 50 apples are summarised in the table. (a) Use the midpoints of the classes to estimate the mean mass. (b) Estimate the standard deviation, $\\sigma$, of the masses. (c) Explain why your answers are only estimates. Give the standard deviation to 3 significant figures as your answer.",
+    answer:
+      "$\\sigma = 11.1$ g (3 s.f.). (a) Mean $= \\tfrac{6310}{50} = 126.2$ g. (b) $\\sum fx^2 = 802\\,450$, so $\\sigma^2 = \\tfrac{802\\,450}{50} - 126.2^2 = 122.56$ and $\\sigma = 11.07$. (c) The individual masses are not known: each mass is taken to be the midpoint of its class.",
+    accept: { kind: "number", value: 11.070682002478438, sf: 3 },
+    check: { kind: "stat", measure: "sd", data: [105, 115, 125, 135, 145], freq: [4, 10, 18, 12, 6] },
+    diagram: {
+      type: "table",
+      headers: ["Mass, $m$ (grams)", "Frequency"],
+      rows: [
+        ["$100 \\le m < 110$", "4"],
+        ["$110 \\le m < 120$", "10"],
+        ["$120 \\le m < 130$", "18"],
+        ["$130 \\le m < 140$", "12"],
+        ["$140 \\le m < 150$", "6"],
+      ],
+    },
+  },
+  {
+    id: `${topic}-e2`,
+    topic,
+    subtopic: "Coding",
+    set: "exam",
+    marks: 6,
+    calculator: true,
+    question:
+      "The lengths, $x$ mm, of 20 bolts are coded using $y = \\dfrac{x - 300}{10}$, giving $\\sum y = 60$ and $\\sum y^2 = 500$. (a) Find the mean and standard deviation of $y$. (b) Hence find the mean and standard deviation of $x$. (c) A 21st bolt has length 330 mm. State, with a reason, the effect of including it on the standard deviation of the lengths. Give the standard deviation of $x$ as your answer.",
+    answer:
+      "$\\sigma_x = 40$ mm. (a) $\\bar{y} = 3$, $\\sigma_y = \\sqrt{\\tfrac{500}{20} - 3^2} = 4$. (b) $\\bar{x} = 10 \\times 3 + 300 = 330$ mm and $\\sigma_x = 10 \\times 4 = 40$ mm. (c) The standard deviation decreases: the new length equals the mean, so $\\sum (x - \\bar{x})^2$ is unchanged while $n$ increases.",
+    accept: { kind: "number", value: 40, units: "mm" },
+    check: { kind: "value", expr: "10*sqrt(500/20 - (60/20)^2)" },
+  },
+  {
+    id: `${topic}-e3`,
+    topic,
+    subtopic: "Measures of spread",
+    set: "exam",
+    marks: 6,
+    calculator: true,
+    question:
+      "The lengths, $l$ cm, of 80 leaves are summarised in the table. (a) Use linear interpolation to estimate the median and the quartiles. (b) Hence find the interquartile range. (c) Comment on the skewness of the distribution. Give the interquartile range as your answer.",
+    answer:
+      "$15$ cm. (a) Median $= 20 + \\tfrac{40 - 24}{32} \\times 10 = 25$, $Q_1 = 10 + \\tfrac{20 - 8}{16} \\times 10 = 17.5$, $Q_3 = 30 + \\tfrac{60 - 56}{16} \\times 10 = 32.5$. (b) $32.5 - 17.5 = 15$ cm. (c) $Q_3 - Q_2 = Q_2 - Q_1 = 7.5$, so the distribution is symmetrical.",
+    accept: { kind: "number", value: 15, units: "cm" },
+    check: { kind: "value", expr: "(30 + (60 - 56)/16*10) - (10 + (20 - 8)/16*10)" },
+    diagram: {
+      type: "table",
+      headers: ["Length, $l$ (cm)", "Frequency"],
+      rows: [
+        ["$0 \\le l < 10$", "8"],
+        ["$10 \\le l < 20$", "16"],
+        ["$20 \\le l < 30$", "32"],
+        ["$30 \\le l < 40$", "16"],
+        ["$40 \\le l < 50$", "8"],
+      ],
+    },
+  },
+  {
+    id: `${topic}-e4`,
+    topic,
+    subtopic: "Variance and standard deviation",
+    set: "exam",
+    marks: 7,
+    calculator: true,
+    question:
+      "Ten values have mean 12 and standard deviation 3. (a) Find $\\sum x$ and $\\sum x^2$ for the ten values. An eleventh value, 23, is added. (b) Find the mean of the eleven values. (c) Find the standard deviation of the eleven values, giving your answer to 3 significant figures. Give the answer to (c) as your answer.",
+    answer:
+      "$4.26$ (3 s.f.). (a) $\\sum x = 120$; $\\sum x^2 = 10(3^2 + 12^2) = 1530$. (b) $\\tfrac{143}{11} = 13$. (c) $\\sum x^2 = 1530 + 23^2 = 2059$, so $\\sigma = \\sqrt{\\tfrac{2059}{11} - 13^2} = 4.264$.",
+    accept: { kind: "number", value: 4.26401432711221, sf: 3 },
+    check: { kind: "value", expr: "sqrt(2059/11 - 13^2)" },
+  },
+];

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence } from "framer-motion";
-import { ArrowLeft, Calculator, Check, MonitorPlay, Printer, Eye, X } from "lucide-react";
+import { ArrowLeft, Calculator, Check, ClipboardCheck, MonitorPlay, Printer, Eye, X } from "lucide-react";
 import InlineMath from "@/components/InlineMath";
 import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
 import ALevelDiagram from "@/components/alevel/ALevelDiagram";
@@ -197,6 +197,12 @@ export default function TopicPractice({ topic, questions, initialSet }: { topic:
           className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-sm font-semibold text-gray-700 hover:bg-gray-50"
         >
           <Printer size={15} /> Print worksheet
+        </Link>
+        <Link
+          href={`/a-level/exam/${topic.id}`}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-sm font-semibold text-gray-700 hover:bg-gray-50"
+        >
+          <ClipboardCheck size={15} /> End-of-topic exam
         </Link>
       </div>
       <p className="mt-2 text-gray-600">{topic.summary}</p>

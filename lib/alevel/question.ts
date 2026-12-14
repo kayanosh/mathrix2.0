@@ -11,6 +11,7 @@
 import type { Accept } from "@/lib/alevel/answer";
 import type { AnyPicture } from "@/lib/alevel/diagram";
 import { evaluate, parseMath, valueOf } from "@/lib/alevel/expr";
+import { binomialBetween, inverseNormal, mean, normalBetween, pmcc, variance } from "@/lib/alevel/stats";
 
 export type ALevelSet = "warm-up" | "practice" | "exam";
 
@@ -28,6 +29,7 @@ export const ALEVEL_SETS: { id: ALevelSet; name: string }[] = [
  *   roots      – the answer (a set) is every root of f = 0 for x in the range
  *   value      – the answer (a number or exact value) equals expr
  *   gradient   – the answer (a number) is f'(at)
+ *   binomial, normal, invnormal, stat – the answer (a number) is that probability or statistic
  */
 export type MachineCheck =
   | { kind: "derivative"; f: string }
@@ -35,7 +37,15 @@ export type MachineCheck =
   | { kind: "definite"; f: string; a: string; b: string }
   | { kind: "roots"; f: string; range: [number, number]; degrees?: boolean }
   | { kind: "value"; expr: string }
-  | { kind: "gradient"; f: string; at: string };
+  | { kind: "gradient"; f: string; at: string }
+  /** P(from ≤ X ≤ to) for X ~ B(n, p). */
+  | { kind: "binomial"; n: number; p: number; from: number; to: number }
+  /** P(from < X < to) for X ~ N(μ, σ²); leave out a bound for ±∞. */
+  | { kind: "normal"; mu: number; sigma: number; from?: number; to?: number }
+  /** The x with P(X < x) = p for X ~ N(μ, σ²). */
+  | { kind: "invnormal"; mu: number; sigma: number; p: number }
+  /** A summary statistic of data (with frequencies): mean, sd or variance (σ, n divisor; sample: s, n − 1), or the pmcc of x and y. */
+  | { kind: "stat"; measure: "mean" | "sd" | "variance" | "pmcc"; data: number[]; freq?: number[]; y?: number[]; sample?: boolean };
 
 export interface ALevelQuestion {
   /** Unique: "<topic>-<set letter><n>", e.g. "differentiation-y12-p3". */
@@ -152,6 +162,25 @@ export function checkDisagreement(q: ALevelQuestion): string | null {
     }
     case "value":
       return answerValueDisagrees(q, valueOf(c.expr));
+    case "binomial":
+      return answerValueDisagrees(q, binomialBetween(c.n, c.p, c.from, c.to));
+    case "normal":
+      return answerValueDisagrees(q, normalBetween(c.mu, c.sigma, c.from ?? -Infinity, c.to ?? Infinity));
+    case "invnormal":
+      return answerValueDisagrees(q, inverseNormal(c.mu, c.sigma, c.p));
+    case "stat": {
+      const v =
+        c.measure === "mean"
+          ? mean(c.data, c.freq)
+          : c.measure === "variance"
+            ? variance(c.data, c.freq, c.sample)
+            : c.measure === "sd"
+              ? Math.sqrt(variance(c.data, c.freq, c.sample))
+              : c.y
+                ? pmcc(c.data, c.y)
+                : NaN;
+      return answerValueDisagrees(q, v);
+    }
     case "roots": {
       // The x values the answer gives: a set, one number, or the x of each point.
       const listed =

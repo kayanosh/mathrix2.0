@@ -42,8 +42,10 @@ export type Accept =
   | { kind: "set"; values: string[]; tolerance?: number; degrees?: boolean }
   | { kind: "coordinates"; points: Array<[string, string]>; tolerance?: number }
   | { kind: "vector"; components: string[]; tolerance?: number }
-  | { kind: "interval"; intervals: Array<[number, number, boolean, boolean]> }
-  | { kind: "choice"; any: string[][] }
+  /** `discrete`: the variable takes whole values (a critical region), so X < 3 is the same as X ≤ 2. */
+  | { kind: "interval"; intervals: Array<[number, number, boolean, boolean]>; discrete?: boolean }
+  /** Any one list of words, all present; and none of `not` (so "do not reject H0" isn't "reject H0"). */
+  | { kind: "choice"; any: string[][]; not?: string[] }
   | { kind: "self" };
 
 // Spread out, so an answer defined only for larger x (ln(x − 2)) still meets enough of them.
@@ -67,8 +69,10 @@ export function stripPrefix(text: string): string {
 /** A number's value part: also drops units after it ("5 m/s", "12 N", "30°"). Only for numbers. */
 export function stripAnswer(text: string): string {
   return stripPrefix(text)
+    // Units written inside the maths: "14 \text{ m s}^{-1}", "3\,\mathrm{N}".
+    .replace(/\\(?:text|mathrm)\{[^}]*\}(?:\^\{?-?\d\}?)?/g, " ")
     .replace(/^\s*£\s*/, "")
-    .replace(/(?<=[\d)\s])\s*(?:m\/s\^?2|m\s*s\^-?[12]|m\/s|ms-?1|km\/h|kg|N|Nm|J|W|m|cm|km|s|°|degrees?|rad|radians|units?\^?2?|cm\^?2|m\^?2)\s*$/, "")
+    .replace(/(?<=[\d)\s])\s*(?:m\/s\^?2|m\s*s\^-?[12]|m\/s|ms-?1|km\/h|kg|N\s*m|N|J|W|°\s*C|mm|minutes?|mins?|hours?|hrs?|seconds?|secs?|years?|m|cm|km|s|°|degrees?|rad|radians|units?\^?2?|cm\^?2|m\^?2)\s*$/, "")
     .trim();
 }
 
@@ -85,7 +89,8 @@ function writtenSf(text: string): number | null {
 function roundSf(x: number, sf: number): number {
   if (x === 0) return 0;
   const p = Math.pow(10, sf - 1 - Math.floor(Math.log10(Math.abs(x))));
-  return Math.round(x * p) / p;
+  // A nudge so a value ending in 5 rounds up as written (3.225 → 3.23), not down by float error.
+  return Math.round(x * p + Math.sign(x) * 1e-9) / p;
 }
 
 /**
@@ -99,8 +104,12 @@ function shortEnough(text: string, limit: number): boolean {
 
 function markNumber(given: string, a: Extract<Accept, { kind: "number" }>): boolean {
   if (!shortEnough(stripAnswer(given), 5)) return false;
-  // "To 3 s.f." or "to 2 d.p." asks for a decimal: √6 isn't an answer to "estimate √6".
-  if ((a.sf !== undefined || a.dp !== undefined) && !/^-?\d*\.?\d+$/.test(normaliseMathText(stripAnswer(given)).replace(/\s/g, ""))) return false;
+  // "To 3 s.f." or "to 2 d.p." asks for a decimal. An exact value is right only when it is
+  // the true answer itself (√3/6 for 0.2887…), not when it is what was estimated (√6 for
+  // a binomial estimate of √6).
+  if ((a.sf !== undefined || a.dp !== undefined) && !/^-?\d*\.?\d+$/.test(normaliseMathText(stripAnswer(given)).replace(/\s/g, ""))) {
+    return close(valueOf(stripAnswer(given)), a.value, 1e-9);
+  }
   const v = valueOf(stripAnswer(given));
   if (!Number.isFinite(v)) return false;
   if (a.tolerance !== undefined) return Math.abs(v - a.value) <= a.tolerance + 1e-12;
@@ -431,7 +440,7 @@ export function listedValues(text: string): string[] {
 }
 
 function markSet(given: string, a: Extract<Accept, { kind: "set" }>): boolean {
-  const got = listedValues(given).map((v) => valueOf(v));
+  const got = listedValues(given).map((v) => valueOf(stripAnswer(v)));
   const want = a.values.map((v) => valueOf(v));
   if (got.length !== want.length || got.some((v) => !Number.isFinite(v))) return false;
   const tol = a.tolerance ?? 1e-6;
@@ -620,13 +629,25 @@ function sameIntervals(a: Interval[], b: Interval[]): boolean {
   return x.length === y.length && x.every((k, i) => k === y[i]);
 }
 
+/** The whole numbers from -1000 to 1000 in a union of intervals. */
+function wholeNumbersIn(list: Interval[]): string {
+  const inside = (v: number) => list.some(([lo, hi, loInc, hiInc]) => (v > lo || (loInc && v === lo)) && (v < hi || (hiInc && v === hi)));
+  const out: number[] = [];
+  for (let v = -1000; v <= 1000; v++) if (inside(v)) out.push(v);
+  return out.join(",");
+}
+
 function markInterval(given: string, a: Extract<Accept, { kind: "interval" }>): boolean {
   const got = readIntervals(given);
-  return !!got && sameIntervals(got, a.intervals);
+  if (!got) return false;
+  if (a.discrete) return wholeNumbersIn(got) === wholeNumbersIn(a.intervals);
+  return sameIntervals(got, a.intervals);
 }
 
 function markChoice(given: string, a: Extract<Accept, { kind: "choice" }>): boolean {
   const text = ` ${String(given ?? "").toLowerCase().replace(/[^a-z0-9₀ ]+/g, " ").replace(/\s+/g, " ")} `;
+  // None of the words that turn it round ("not", "insufficient"), as whole words.
+  if ((a.not ?? []).some((w) => text.includes(` ${w.toLowerCase()} `))) return false;
   // Any one of the accepted wordings, each a list of words that must all appear.
   return a.any.some((words) => words.every((w) => text.includes(` ${w.toLowerCase()} `) || text.includes(w.toLowerCase())));
 }

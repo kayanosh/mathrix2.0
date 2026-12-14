@@ -243,8 +243,11 @@ class Parser {
   /** A function's argument when it has no brackets: "sin 2x" → 2x, "ln x^2" → x^2, "sin x cos x" → x only. */
   private bareArgument(): Node | null {
     const first = this.peek();
-    // "ln|x|", "sin sqrt x", "(x+1)": a bracket or another function is the whole argument.
-    if (first?.k === "lp" || first?.k === "fn") return this.power();
+    // "(x+1)": the bracket is the whole argument, and a power after it is the function's:
+    // cos(x)^2 is (cos x)², not cos(x²).
+    if (first?.k === "lp") return this.atom();
+    // "ln|x|", "sin sqrt x": another function is the argument.
+    if (first?.k === "fn") return this.power();
     // A run of number/letters with no operator: "2x", "3theta", "pi x".
     let node: Node | null = null;
     while (true) {
