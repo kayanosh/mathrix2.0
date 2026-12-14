@@ -187,3 +187,45 @@ describe("the last forms from writing the bank", () => {
     wrong(a, ["(x-1)/(x^2-1)", "2x/(x^2-1) - 1/(x-1)"]);
   });
 });
+
+describe("mechanics answers", () => {
+  it("takes units written with a space, and on each of several values", () => {
+    right({ kind: "number", value: 9 }, ["9 N m", "9Nm", "9 N"]);
+    right({ kind: "set", values: ["490", "392"], tolerance: 0.05 }, ["490 N, 392 N", "R_C = 490, R_D = 392", "392, 490"]);
+  });
+  it("takes the exact value of an answer asked to 3 s.f., but not the exact value of an estimate", () => {
+    right({ kind: "number", value: Math.sqrt(3) / 6, sf: 3 }, ["0.289", "√3/6"]);
+    wrong({ kind: "number", value: 2.4495, dp: 4 }, ["√6"]);
+  });
+});
+
+describe("statistics answers", () => {
+  it("takes a critical region in either form for a whole-number variable", () => {
+    const region: Accept = { kind: "interval", intervals: [[-Infinity, 2, false, true], [13, Infinity, true, false]], discrete: true };
+    right(region, ["X ≤ 2 or X ≥ 13", "X < 3 or X > 12", "x <= 2 or x >= 13"]);
+    wrong(region, ["X ≤ 3 or X ≥ 13", "X ≤ 2"]);
+  });
+  it("strips time units", () => {
+    right({ kind: "number", value: 48.2, dp: 1 }, ["48.2 minutes", "48.2 min", "48.2"]);
+  });
+});
+
+describe("reading powers of functions and units in maths", () => {
+  it("reads cos(x)^2 as (cos x)², and sin x^2 as sin(x²)", () => {
+    expect(valueOf("cos(0.5)^2")).toBeCloseTo(Math.cos(0.5) ** 2);
+    expect(valueOf("sin^2(0.5)")).toBeCloseTo(Math.sin(0.5) ** 2);
+    expect(parseMath("sin x^2")).toEqual(parseMath("sin(x^2)"));
+    right({ kind: "expression", expr: "(cos(x))^2" }, ["cos(x)^2", "cos^2 x", "1 - sin^2 x"]);
+  });
+  it("strips units written in LaTeX", () => {
+    right({ kind: "number", value: 14 }, ["14 \\text{ m s}^{-1}", "14\\,\\mathrm{N}"]);
+  });
+});
+
+describe("last units and rounding", () => {
+  it("strips mm and °C, and rounds a final 5 up", () => {
+    right({ kind: "number", value: 40 }, ["40 mm"]);
+    right({ kind: "number", value: 4.6, dp: 1 }, ["4.6 °C", "4.6°C"]);
+    right({ kind: "number", value: 3.225, sf: 3 }, ["3.23", "3.225"]);
+  });
+});

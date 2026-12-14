@@ -1,6 +1,5 @@
 /**
  * The A-level question bank, written by hand, topic by topic (lib/alevel/question.ts).
- * Statistics and Mechanics follow in their own folders.
  */
 import type { ALevelQuestion } from "@/lib/alevel/question";
 import { QUESTIONS as proofY12 } from "./pure/proof-y12";
@@ -18,6 +17,17 @@ import { QUESTIONS as vectors2d } from "./pure/vectors-2d";
 import { QUESTIONS as differentiationY12 } from "./pure/differentiation-y12";
 import { QUESTIONS as integrationY12 } from "./pure/integration-y12";
 import { QUESTIONS as exponentialsLogs } from "./pure/exponentials-logs";
+import { QUESTIONS as sampling } from "./statistics/sampling";
+import { QUESTIONS as dataMeasures } from "./statistics/data-measures";
+import { QUESTIONS as dataPresentation } from "./statistics/data-presentation";
+import { QUESTIONS as correlation } from "./statistics/correlation";
+import { QUESTIONS as probabilityY12 } from "./statistics/probability-y12";
+import { QUESTIONS as binomialDistribution } from "./statistics/binomial-distribution";
+import { QUESTIONS as hypothesisBinomial } from "./statistics/hypothesis-binomial";
+import { QUESTIONS as modellingUnits } from "./mechanics/modelling-units";
+import { QUESTIONS as constantAcceleration } from "./mechanics/constant-acceleration";
+import { QUESTIONS as forcesMotion } from "./mechanics/forces-motion";
+import { QUESTIONS as variableAcceleration } from "./mechanics/variable-acceleration";
 import { QUESTIONS as proofY13 } from "./pure/proof-y13";
 import { QUESTIONS as partialFractions } from "./pure/partial-fractions";
 import { QUESTIONS as functions } from "./pure/functions";
@@ -31,6 +41,14 @@ import { QUESTIONS as differentiationY13 } from "./pure/differentiation-y13";
 import { QUESTIONS as numericalMethods } from "./pure/numerical-methods";
 import { QUESTIONS as integrationY13 } from "./pure/integration-y13";
 import { QUESTIONS as vectors3d } from "./pure/vectors-3d";
+import { QUESTIONS as regressionY13 } from "./statistics/regression-y13";
+import { QUESTIONS as conditionalProbability } from "./statistics/conditional-probability";
+import { QUESTIONS as normalDistribution } from "./statistics/normal-distribution";
+import { QUESTIONS as moments } from "./mechanics/moments";
+import { QUESTIONS as forcesFriction } from "./mechanics/forces-friction";
+import { QUESTIONS as projectiles } from "./mechanics/projectiles";
+import { QUESTIONS as applicationsForces } from "./mechanics/applications-forces";
+import { QUESTIONS as furtherKinematics } from "./mechanics/further-kinematics";
 
 export const ALEVEL_QUESTIONS: ALevelQuestion[] = [
   ...proofY12,
@@ -48,6 +66,17 @@ export const ALEVEL_QUESTIONS: ALevelQuestion[] = [
   ...differentiationY12,
   ...integrationY12,
   ...exponentialsLogs,
+  ...sampling,
+  ...dataMeasures,
+  ...dataPresentation,
+  ...correlation,
+  ...probabilityY12,
+  ...binomialDistribution,
+  ...hypothesisBinomial,
+  ...modellingUnits,
+  ...constantAcceleration,
+  ...forcesMotion,
+  ...variableAcceleration,
   ...proofY13,
   ...partialFractions,
   ...functions,
@@ -61,6 +90,14 @@ export const ALEVEL_QUESTIONS: ALevelQuestion[] = [
   ...numericalMethods,
   ...integrationY13,
   ...vectors3d,
+  ...regressionY13,
+  ...conditionalProbability,
+  ...normalDistribution,
+  ...moments,
+  ...forcesFriction,
+  ...projectiles,
+  ...applicationsForces,
+  ...furtherKinematics,
 ];
 
 export function questionsForTopic(topicId: string): ALevelQuestion[] {

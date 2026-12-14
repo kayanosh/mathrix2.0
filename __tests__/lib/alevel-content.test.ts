@@ -12,8 +12,8 @@ import { diagramProblemsALevel, isALevelPicture } from "@/lib/alevel/diagram";
 /** The $…$ maths in a piece of text. */
 const mathIn = (text: string) => [...text.matchAll(/\$([^$]+)\$/g)].map((m) => m[1]);
 
-/** Topics whose questions are written so far (phase 1: Pure). Each must be complete. */
-const WRITTEN_STRANDS = new Set(["Pure"]);
+/** Topics whose questions are written so far: every strand. Each must be complete. */
+const WRITTEN_STRANDS = new Set(["Pure", "Statistics", "Mechanics"]);
 
 describe("the A-level question bank", () => {
   it("has unique ids, real topics and subtopics, and sensible marks", () => {

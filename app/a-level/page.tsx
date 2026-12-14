@@ -23,7 +23,7 @@ export default function ALevelHub() {
       body: `All ${ALEVEL_TOPICS.length} topics in Year 12 and Year 13: warm-up, practice and exam-style questions, marked as you go.`,
     },
     { href: "/?level=A-Level", icon: MessageCircle, title: "Ask Mr Mathrix", body: "Type or photograph any A-level question for a step-by-step answer on the whiteboard." },
-    { icon: ClipboardCheck, title: "End-of-topic exams and mock papers", body: "Timed papers in your board's format, with answers. Coming soon." },
+    { href: "/a-level/mocks", icon: ClipboardCheck, title: "Mock papers and exams", body: "Timed mock papers in your board's format, an end-of-topic exam for every topic, all with answers." },
     { icon: GraduationCap, title: "Where am I?", body: "A short check-in on the Year 12 basics that tells you where to start. Coming soon." },
     { icon: FileText, title: "Past papers", body: "Every board's real A-level papers and mark schemes. Coming soon." },
     { icon: Sigma, title: "Formulae", body: "What's given in the exam, and what you must learn. Coming soon." },
