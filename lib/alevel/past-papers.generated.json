@@ -1,0 +1,1165 @@
+{
+ "checkedOn": "2026-12-14",
+ "papers": [
+  {
+   "board": "AQA",
+   "level": "A-level",
+   "year": 2025,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure)",
+   "questionPaper": "https://cdn.sanity.io/files/p28bar15/green/b51e48a3add7f65c3d8bd43c1b6102f2b8b85bdd.pdf",
+   "markScheme": "https://cdn.sanity.io/files/p28bar15/green/f7b8f0b95d6c7e7208648ef6a3fa3870fd6290ce.pdf"
+  },
+  {
+   "board": "AQA",
+   "level": "A-level",
+   "year": 2025,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure and Mechanics)",
+   "questionPaper": "https://cdn.sanity.io/files/p28bar15/green/c8edf1f0e1a500d39ad3b7ff5b4bd1df2dc7e323.pdf",
+   "markScheme": "https://cdn.sanity.io/files/p28bar15/green/7c71eca9a568d47746bf6ee6051db1ffa3057c38.pdf"
+  },
+  {
+   "board": "AQA",
+   "level": "A-level",
+   "year": 2025,
+   "month": "June",
+   "paper": 3,
+   "name": "Paper 3 (Pure and Statistics)",
+   "questionPaper": "https://cdn.sanity.io/files/p28bar15/green/71a7b610fd9852977eb993a9b76db26cdb77bcc8.pdf",
+   "markScheme": "https://cdn.sanity.io/files/p28bar15/green/b3a9d9bb85d3a84aaffdc54989d258d70b5df3f3.pdf"
+  },
+  {
+   "board": "AQA",
+   "level": "A-level",
+   "year": 2024,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure)",
+   "questionPaper": "https://cdn.sanity.io/files/p28bar15/green/afd52181698c0a9257581c2d3d4e480d1842364f.pdf",
+   "markScheme": "https://cdn.sanity.io/files/p28bar15/green/3ec58e8c41e3d35d3af65253d601b944d411f8b1.pdf"
+  },
+  {
+   "board": "AQA",
+   "level": "A-level",
+   "year": 2024,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure and Mechanics)",
+   "questionPaper": "https://cdn.sanity.io/files/p28bar15/green/886e64bf226a972c1b3424b82d0cce969a77f637.pdf",
+   "markScheme": "https://cdn.sanity.io/files/p28bar15/green/838ed850f56e90f801c5a0c66c176274b187779e.pdf"
+  },
+  {
+   "board": "AQA",
+   "level": "A-level",
+   "year": 2024,
+   "month": "June",
+   "paper": 3,
+   "name": "Paper 3 (Pure and Statistics)",
+   "questionPaper": "https://cdn.sanity.io/files/p28bar15/green/7da58c25b7ed2d27ba76ba90b9bb6885365743ed.pdf",
+   "markScheme": "https://cdn.sanity.io/files/p28bar15/green/5a342f5e595ab1257a1113dac4b37a7fc1404066.pdf"
+  },
+  {
+   "board": "AQA",
+   "level": "A-level",
+   "year": 2023,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-73571-QP-JUN23.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-73571-MS-JUN23.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "A-level",
+   "year": 2023,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure and Mechanics)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-73572-QP-JUN23.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-73572-MS-JUN23.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "A-level",
+   "year": 2023,
+   "month": "June",
+   "paper": 3,
+   "name": "Paper 3 (Pure and Statistics)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-73573-QP-JUN23.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-73573-MS-JUN23.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "A-level",
+   "year": 2022,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-73571-QP-JUN22.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-73571-MS-JUN22.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "A-level",
+   "year": 2022,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure and Mechanics)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-73572-QP-JUN22.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-73572-MS-JUN22.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "A-level",
+   "year": 2022,
+   "month": "June",
+   "paper": 3,
+   "name": "Paper 3 (Pure and Statistics)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-73573-QP-JUN22.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-73573-MS-JUN22.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "A-level",
+   "year": 2021,
+   "month": "November",
+   "paper": 1,
+   "name": "Paper 1 (Pure)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-73571-QP-NOV21.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-73571-MS-NOV21.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "A-level",
+   "year": 2021,
+   "month": "November",
+   "paper": 2,
+   "name": "Paper 2 (Pure and Mechanics)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-73572-QP-NOV21.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-73572-MS-NOV21.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "A-level",
+   "year": 2021,
+   "month": "November",
+   "paper": 3,
+   "name": "Paper 3 (Pure and Statistics)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-73573-QP-NOV21.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-73573-MS-NOV21.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "A-level",
+   "year": 2020,
+   "month": "November",
+   "paper": 1,
+   "name": "Paper 1 (Pure)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-73571-QP-NOV20.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-73571-W-MS-NOV20.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "A-level",
+   "year": 2020,
+   "month": "November",
+   "paper": 2,
+   "name": "Paper 2 (Pure and Mechanics)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-73572-QP-NOV20.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-73572-W-MS-NOV20.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "A-level",
+   "year": 2020,
+   "month": "November",
+   "paper": 3,
+   "name": "Paper 3 (Pure and Statistics)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-73573-QP-NOV20.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-73573-W-MS-NOV20.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "A-level",
+   "year": 2019,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-73571-QP-JUN19.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-73571-W-MS-JUN19.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "A-level",
+   "year": 2019,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure and Mechanics)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-73572-QP-JUN19.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-73572-W-MS-JUN19.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "A-level",
+   "year": 2019,
+   "month": "June",
+   "paper": 3,
+   "name": "Paper 3 (Pure and Statistics)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-73573-QP-JUN19.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-73573-W-MS-JUN19.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "A-level",
+   "year": 2018,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2018/june/AQA-73571-QP-JUN18.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2018/june/AQA-73571-W-MS-JUN18.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "A-level",
+   "year": 2018,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure and Mechanics)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2018/june/AQA-73572-QP-JUN18.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2018/june/AQA-73572-W-MS-JUN18.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "A-level",
+   "year": 2018,
+   "month": "June",
+   "paper": 3,
+   "name": "Paper 3 (Pure and Statistics)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2018/june/AQA-73573-QP-JUN18.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2018/june/AQA-73573-W-MS-JUN18.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "AS",
+   "year": 2025,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure and Mechanics)",
+   "questionPaper": "https://cdn.sanity.io/files/p28bar15/green/68d000b32669de36516112ffb44a0f45509feb6f.pdf",
+   "markScheme": "https://cdn.sanity.io/files/p28bar15/green/bf0b6b4308dbf969dab5584fb3769b1db64473e7.pdf"
+  },
+  {
+   "board": "AQA",
+   "level": "AS",
+   "year": 2025,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure and Statistics)",
+   "questionPaper": "https://cdn.sanity.io/files/p28bar15/green/9551a320382d52862758a6fae501696c08d0992e.pdf",
+   "markScheme": "https://cdn.sanity.io/files/p28bar15/green/8d214da5b794dcd6a0ff5df3b7372aa6dc65e2ef.pdf"
+  },
+  {
+   "board": "AQA",
+   "level": "AS",
+   "year": 2024,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure and Mechanics)",
+   "questionPaper": "https://cdn.sanity.io/files/p28bar15/green/ba559fd1b52fba76e3eced2006db5863cb5561c4.pdf",
+   "markScheme": "https://cdn.sanity.io/files/p28bar15/green/c91ae19c6480034fa2a19e37de3e6fad315f4309.pdf"
+  },
+  {
+   "board": "AQA",
+   "level": "AS",
+   "year": 2024,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure and Statistics)",
+   "questionPaper": "https://cdn.sanity.io/files/p28bar15/green/bb30c51da057f473d3c2de920c13a0667c96fc89.pdf",
+   "markScheme": "https://cdn.sanity.io/files/p28bar15/green/8311eabdc15b6f93b0ea585113a8c2d9d71ef6ef.pdf"
+  },
+  {
+   "board": "AQA",
+   "level": "AS",
+   "year": 2023,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure and Mechanics)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-73561-QP-JUN23.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-73561-MS-JUN23.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "AS",
+   "year": 2023,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure and Statistics)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-73562-QP-JUN23.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-73562-MS-JUN23.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "AS",
+   "year": 2022,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure and Mechanics)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-73561-QP-JUN22.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-73561-MS-JUN22.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "AS",
+   "year": 2022,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure and Statistics)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-73562-QP-JUN22.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-73562-MS-JUN22.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "AS",
+   "year": 2021,
+   "month": "November",
+   "paper": 1,
+   "name": "Paper 1 (Pure and Mechanics)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-73561-QP-NOV21.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-73561-MS-NOV21.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "AS",
+   "year": 2021,
+   "month": "November",
+   "paper": 2,
+   "name": "Paper 2 (Pure and Statistics)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-73562-QP-NOV21.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-73562-MS-NOV21.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "AS",
+   "year": 2020,
+   "month": "November",
+   "paper": 1,
+   "name": "Paper 1 (Pure and Mechanics)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-73561-QP-NOV20.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-73561-W-MS-NOV20.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "AS",
+   "year": 2020,
+   "month": "November",
+   "paper": 2,
+   "name": "Paper 2 (Pure and Statistics)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-73562-QP-NOV20.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-73562-W-MS-NOV20.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "AS",
+   "year": 2019,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure and Mechanics)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-73561-QP-JUN19.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-73561-W-MS-JUN19.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "AS",
+   "year": 2019,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure and Statistics)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-73562-QP-JUN19.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-73562-W-MS-JUN19.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "AS",
+   "year": 2018,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure and Mechanics)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2018/june/AQA-73561-QP-JUN18.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2018/june/AQA-73561-W-MS-JUN18.PDF"
+  },
+  {
+   "board": "AQA",
+   "level": "AS",
+   "year": 2018,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure and Statistics)",
+   "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2018/june/AQA-73562-QP-JUN18.PDF",
+   "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2018/june/AQA-73562-W-MS-JUN18.PDF"
+  },
+  {
+   "board": "OCR A",
+   "level": "A-level",
+   "year": 2025,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths)",
+   "questionPaper": "https://www.ocr.org.uk/Images/752329-question-paper-pure-mathematics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/752469-mark-scheme-pure-mathematics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "A-level",
+   "year": 2025,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/752331-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/752470-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "A-level",
+   "year": 2025,
+   "month": "June",
+   "paper": 3,
+   "name": "Paper 3 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/752333-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/752471-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "A-level",
+   "year": 2024,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths)",
+   "questionPaper": "https://www.ocr.org.uk/Images/726654-question-paper-pure-mathematics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/726795-mark-scheme-pure-mathematics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "A-level",
+   "year": 2024,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/726656-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/726796-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "A-level",
+   "year": 2024,
+   "month": "June",
+   "paper": 3,
+   "name": "Paper 3 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/726658-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/726797-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "A-level",
+   "year": 2023,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths)",
+   "questionPaper": "https://www.ocr.org.uk/Images/703866-question-paper-pure-mathematics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/704008-mark-scheme-pure-mathematics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "A-level",
+   "year": 2023,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/703868-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/704009-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "A-level",
+   "year": 2023,
+   "month": "June",
+   "paper": 3,
+   "name": "Paper 3 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/703870-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/704010-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "A-level",
+   "year": 2022,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths)",
+   "questionPaper": "https://www.ocr.org.uk/Images/676845-question-paper-pure-mathematics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/677005-mark-scheme-pure-mathematics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "A-level",
+   "year": 2022,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/676847-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/677006-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "A-level",
+   "year": 2022,
+   "month": "June",
+   "paper": 3,
+   "name": "Paper 3 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/676849-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/677007-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "A-level",
+   "year": 2021,
+   "month": "November",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths)",
+   "questionPaper": "https://www.ocr.org.uk/Images/667253-question-paper-pure-mathematics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/667259-mark-scheme-pure-mathematics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "A-level",
+   "year": 2021,
+   "month": "November",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/667255-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/667260-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "A-level",
+   "year": 2021,
+   "month": "November",
+   "paper": 3,
+   "name": "Paper 3 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/667257-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/667261-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "A-level",
+   "year": 2020,
+   "month": "November",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths)",
+   "questionPaper": "https://www.ocr.org.uk/Images/643526-question-paper-pure-mathematics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/643532-mark-scheme-pure-mathematics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "A-level",
+   "year": 2020,
+   "month": "November",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/643528-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/643533-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "A-level",
+   "year": 2020,
+   "month": "November",
+   "paper": 3,
+   "name": "Paper 3 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/643530-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/643534-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "A-level",
+   "year": 2019,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths)",
+   "questionPaper": "https://www.ocr.org.uk/Images/621197-question-paper-pure-mathematics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/621389-mark-scheme-pure-mathematics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "A-level",
+   "year": 2019,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/621199-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/621390-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "A-level",
+   "year": 2019,
+   "month": "June",
+   "paper": 3,
+   "name": "Paper 3 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/621201-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/621391-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "A-level",
+   "year": 2018,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths)",
+   "questionPaper": "https://www.ocr.org.uk/Images/535607-question-paper-pure-mathematics.pdf",
+   "markScheme": null
+  },
+  {
+   "board": "OCR A",
+   "level": "A-level",
+   "year": 2018,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/535611-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/535622-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "A-level",
+   "year": 2018,
+   "month": "June",
+   "paper": 3,
+   "name": "Paper 3 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/535617-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/535623-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "AS",
+   "year": 2024,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/726990-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/727060-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "AS",
+   "year": 2024,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/726992-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/727061-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "AS",
+   "year": 2023,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/704202-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/704274-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "AS",
+   "year": 2023,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/704204-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/704275-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "AS",
+   "year": 2022,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/677307-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/677382-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "AS",
+   "year": 2022,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/677310-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/677383-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "AS",
+   "year": 2021,
+   "month": "November",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/667449-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/667453-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "AS",
+   "year": 2021,
+   "month": "November",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/667451-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/667454-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "AS",
+   "year": 2020,
+   "month": "November",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/643815-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/643819-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "AS",
+   "year": 2020,
+   "month": "November",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/643817-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/643820-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "AS",
+   "year": 2019,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/620662-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/620770-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "AS",
+   "year": 2019,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/620665-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/620771-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "AS",
+   "year": 2018,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/535662-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/752747-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR A",
+   "level": "AS",
+   "year": 2018,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/752679-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/752748-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "A-level",
+   "year": 2025,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/752335-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/752472-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "A-level",
+   "year": 2025,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/752337-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/752473-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "A-level",
+   "year": 2025,
+   "month": "June",
+   "paper": 3,
+   "name": "Paper 3 (Pure maths and comprehension)",
+   "questionPaper": "https://www.ocr.org.uk/Images/752339-question-paper-pure-mathematics-and-comprehension.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/752474-mark-scheme-pure-mathematics-and-comprehension.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "A-level",
+   "year": 2024,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/726660-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/726798-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "A-level",
+   "year": 2024,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/726662-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/726799-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "A-level",
+   "year": 2024,
+   "month": "June",
+   "paper": 3,
+   "name": "Paper 3 (Pure maths and comprehension)",
+   "questionPaper": "https://www.ocr.org.uk/Images/726664-question-paper-pure-mathematics-and-comprehension.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/726800-mark-scheme-pure-mathematics-and-comprehension.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "A-level",
+   "year": 2023,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/703872-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/704011-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "A-level",
+   "year": 2023,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/703874-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/704012-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "A-level",
+   "year": 2023,
+   "month": "June",
+   "paper": 3,
+   "name": "Paper 3 (Pure maths and comprehension)",
+   "questionPaper": "https://www.ocr.org.uk/Images/703876-question-paper-pure-mathematics-and-comprehension.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/704013-mark-scheme-pure-mathematics-and-comprehension.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "A-level",
+   "year": 2022,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/676851-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/677008-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "A-level",
+   "year": 2022,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/676853-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/677009-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "A-level",
+   "year": 2022,
+   "month": "June",
+   "paper": 3,
+   "name": "Paper 3 (Pure maths and comprehension)",
+   "questionPaper": "https://www.ocr.org.uk/Images/676855-question-paper-pure-mathematics-and-comprehension.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/677010-mark-scheme-pure-mathematics-and-comprehension.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "A-level",
+   "year": 2021,
+   "month": "November",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/667241-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/667249-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "A-level",
+   "year": 2021,
+   "month": "November",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/667243-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/667250-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "A-level",
+   "year": 2021,
+   "month": "November",
+   "paper": 3,
+   "name": "Paper 3 (Pure maths and comprehension)",
+   "questionPaper": "https://www.ocr.org.uk/Images/667245-question-paper-pure-mathematics-and-comprehension.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/667251-mark-scheme-pure-mathematics-and-comprehension.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "A-level",
+   "year": 2020,
+   "month": "November",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/643500-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/643508-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "A-level",
+   "year": 2020,
+   "month": "November",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/643502-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/643509-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "A-level",
+   "year": 2020,
+   "month": "November",
+   "paper": 3,
+   "name": "Paper 3 (Pure maths and comprehension)",
+   "questionPaper": "https://www.ocr.org.uk/Images/643504-question-paper-pure-mathematics-and-comprehension.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/643510-mark-scheme-pure-mathematics-and-comprehension.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "A-level",
+   "year": 2019,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/621203-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/621392-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "A-level",
+   "year": 2019,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/621205-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/621393-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "A-level",
+   "year": 2019,
+   "month": "June",
+   "paper": 3,
+   "name": "Paper 3 (Pure maths and comprehension)",
+   "questionPaper": "https://www.ocr.org.uk/Images/621207-question-paper-pure-mathematics-and-comprehension.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/621394-mark-scheme-pure-mathematics-and-comprehension.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "A-level",
+   "year": 2018,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/535673-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/535683-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "A-level",
+   "year": 2018,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/535676-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/535684-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "A-level",
+   "year": 2018,
+   "month": "June",
+   "paper": 3,
+   "name": "Paper 3 (Pure maths and comprehension)",
+   "questionPaper": "https://www.ocr.org.uk/Images/535678-question-paper-pure-mathematics-and-comprehension.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/535687-mark-scheme-pure-mathematics-and-comprehension.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "AS",
+   "year": 2024,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/726995-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/727062-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "AS",
+   "year": 2024,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/726997-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/727063-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "AS",
+   "year": 2023,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/704207-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/704276-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "AS",
+   "year": 2023,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/704209-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/704277-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "AS",
+   "year": 2022,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/677313-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/677384-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "AS",
+   "year": 2022,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/677315-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/677385-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "AS",
+   "year": 2021,
+   "month": "November",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/667455-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/667460-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "AS",
+   "year": 2021,
+   "month": "November",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/667457-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/667461-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "AS",
+   "year": 2020,
+   "month": "November",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/643821-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/643826-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "AS",
+   "year": 2020,
+   "month": "November",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/643823-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/643827-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "AS",
+   "year": 2019,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/620683-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/620772-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "AS",
+   "year": 2019,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/620685-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/620773-mark-scheme-pure-mathematics-and-statistics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "AS",
+   "year": 2018,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure maths and mechanics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/537844-question-paper-pure-mathematics-and-mechanics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/752749-mark-scheme-pure-mathematics-and-mechanics.pdf"
+  },
+  {
+   "board": "OCR B (MEI)",
+   "level": "AS",
+   "year": 2018,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure maths and statistics)",
+   "questionPaper": "https://www.ocr.org.uk/Images/752684-question-paper-pure-mathematics-and-statistics.pdf",
+   "markScheme": "https://www.ocr.org.uk/Images/752750-mark-scheme-pure-mathematics-and-statistics.pdf"
+  }
+ ]
+}
