@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, ClipboardCheck, FileText, GraduationCap, MessageCircle, Sigma } from "lucide-react";
+import { ArrowRight, BookOpen, ClipboardCheck, FileText, GraduationCap, MessageCircle, Sigma } from "lucide-react";
 import ALevelHeader from "@/components/alevel/ALevelHeader";
 import { ALEVEL_BOARDS, ALEVEL_TOPICS, BOARD_PAPERS } from "@/lib/alevel/syllabus";
 import { ALEVEL_QUESTIONS } from "@/lib/alevel/questions";
@@ -11,7 +11,7 @@ export const metadata = {
 
 /**
  * The A-level Maths course in one place, like the GCSE hub (app/gcse/page.tsx).
- * Parts still being built are listed as coming soon, not linked.
+ * A part still being built can be listed without an href: it shows as coming soon, not linked.
  */
 export default function ALevelHub() {
   const written = new Set(ALEVEL_QUESTIONS.map((q) => q.topic)).size;
@@ -25,8 +25,8 @@ export default function ALevelHub() {
     { href: "/?level=A-Level", icon: MessageCircle, title: "Ask Mr Mathrix", body: "Type or photograph any A-level question for a step-by-step answer on the whiteboard." },
     { href: "/a-level/mocks", icon: ClipboardCheck, title: "Mock papers and exams", body: "Timed mock papers in your board's format, an end-of-topic exam for every topic, all with answers." },
     { href: "/a-level/check-in", icon: GraduationCap, title: "Where am I?", body: "20 questions on the Year 12 basics that tell you which topics to start with." },
-    { icon: FileText, title: "Past papers", body: "Every board's real A-level papers and mark schemes. Coming soon." },
-    { icon: Sigma, title: "Formulae", body: "What's given in the exam, and what you must learn. Coming soon." },
+    { href: "/a-level/past-papers", icon: FileText, title: "Past papers", body: "Every board's real A-level and AS papers and mark schemes, from the boards' own sites." },
+    { href: "/a-level/formulae", icon: Sigma, title: "Formulae", body: "What you must learn by heart, and what the formula booklet gives you." },
   ];
 
   return (
@@ -39,8 +39,15 @@ export default function ALevelHub() {
           Pure, Statistics and Mechanics, for {ALEVEL_BOARDS.map((b) => `${b} ${BOARD_PAPERS[b].code}`).join(", ")}. The A-level content is
           the same for every board, so every topic here fits your course.
         </p>
-        <p className="mt-2 text-sm text-gray-500">
-          {ALEVEL_QUESTIONS.length} questions written so far, across {written} of {ALEVEL_TOPICS.length} topics.
+        <p className="mt-4">
+          <Link href="/a-level/check-in" className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700">
+            New here? Find where to start <ArrowRight size={16} />
+          </Link>
+        </p>
+        <p className="mt-3 text-sm text-gray-500">
+          {written === ALEVEL_TOPICS.length
+            ? `${ALEVEL_QUESTIONS.length} questions across all ${ALEVEL_TOPICS.length} topics, every answer checked.`
+            : `${ALEVEL_QUESTIONS.length} questions written so far, across ${written} of ${ALEVEL_TOPICS.length} topics.`}
         </p>
 
         <div className="mt-8 grid gap-3 sm:grid-cols-2">

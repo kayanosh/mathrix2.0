@@ -1,0 +1,123 @@
+import Link from "next/link";
+import { Download, ExternalLink, FileText } from "lucide-react";
+import ALevelHeader from "@/components/alevel/ALevelHeader";
+import { ALEVEL_PAPER_BOARDS, ALEVEL_PAPERS_CHECKED_ON, alevelPaperSeries, type PaperLevel } from "@/lib/alevel/past-papers";
+
+export const metadata = {
+  title: "A-level Maths past papers · AQA, Edexcel, OCR A, OCR B (MEI) · Mathrix",
+  description: "Every A-level and AS Maths past paper and mark scheme the boards have published, linked from their own websites.",
+};
+
+const LEVELS: PaperLevel[] = ["A-level", "AS"];
+
+/** A-level and AS past papers by board, linked from the boards' own sites. */
+export default async function ALevelPastPapersPage({ searchParams }: { searchParams: Promise<{ board?: string; level?: string }> }) {
+  const params = await searchParams;
+  const info = ALEVEL_PAPER_BOARDS.find((b) => b.slug === params.board) ?? ALEVEL_PAPER_BOARDS[0];
+  const level: PaperLevel = params.level === "as" ? "AS" : "A-level";
+  const series = alevelPaperSeries(info.board, level);
+  const href = (board: string, lvl: PaperLevel) => `/a-level/past-papers?board=${board}${lvl === "AS" ? "&level=as" : ""}`;
+  const checked = new Date(ALEVEL_PAPERS_CHECKED_ON).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+  return (
+    <div className="min-h-screen bg-white text-gray-900">
+      <ALevelHeader back={{ href: "/a-level", label: "A-level Maths" }} />
+      <main className="max-w-4xl mx-auto px-4 py-8 sm:py-12">
+        <p className="text-sm font-semibold text-indigo-600">A-level Maths</p>
+        <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-gray-900">Past papers</h1>
+        <p className="mt-2 max-w-2xl text-gray-600">
+          Every paper and mark scheme your board has published, straight from its own website. Sit one timed, then mark it with the mark
+          scheme. For a paper with Mathrix answers, try a{" "}
+          <Link href="/a-level/mocks" className="font-semibold text-indigo-700 hover:underline">
+            mock paper
+          </Link>
+          .
+        </p>
+
+        <nav aria-label="Exam board" className="mt-6 flex flex-wrap gap-2">
+          {ALEVEL_PAPER_BOARDS.map((b) => (
+            <Link
+              key={b.slug}
+              href={href(b.slug, level)}
+              aria-current={b.slug === info.slug ? "page" : undefined}
+              className={`rounded-full px-4 py-2 text-sm font-semibold ${b.slug === info.slug ? "bg-indigo-600 text-white" : "border border-gray-200 text-gray-700 hover:bg-gray-50"}`}
+            >
+              {b.board}
+            </Link>
+          ))}
+        </nav>
+        <nav aria-label="Level" className="mt-3 flex gap-2">
+          {LEVELS.map((l) => (
+            <Link
+              key={l}
+              href={href(info.slug, l)}
+              aria-current={l === level ? "page" : undefined}
+              className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${l === level ? "bg-gray-900 text-white" : "text-gray-600 hover:bg-gray-100"}`}
+            >
+              {l} <span className="font-normal opacity-70">{info.codes[l]}</span>
+            </Link>
+          ))}
+        </nav>
+        {level === "AS" && <p className="mt-3 text-sm text-gray-500">AS papers cover Year 12 content, so they make good practice before the full A-level.</p>}
+
+        {series.length === 0 ? (
+          <div className="mt-8 rounded-2xl border border-gray-200 p-5">
+            <p className="text-gray-700">{info.note ?? `${info.board} hasn't released these papers to the public.`}</p>
+            <a
+              href={info.indexUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+            >
+              <ExternalLink size={16} /> {info.indexLabel}
+            </a>
+          </div>
+        ) : (
+          <div className="mt-8 space-y-6">
+            {series.map((s) => (
+              <section key={s.label} className="rounded-2xl border border-gray-200 px-4 py-3">
+                <h2 className="font-semibold text-gray-900">{s.label}</h2>
+                <ul className="divide-y divide-gray-100">
+                  {s.papers.map((p) => (
+                    <li key={p.paper} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5">
+                      <p className="min-w-[12rem] flex-1 text-sm font-medium text-gray-900">{p.name}</p>
+                      <a
+                        href={p.questionPaper}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-500"
+                      >
+                        <Download size={12} /> Question paper
+                      </a>
+                      {p.markScheme ? (
+                        <a
+                          href={p.markScheme}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-gray-100 px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-200"
+                        >
+                          <FileText size={12} /> Mark scheme
+                        </a>
+                      ) : (
+                        <span className="px-3 py-2 text-xs text-gray-400">No mark scheme published</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        )}
+
+        <p className="mt-10 text-xs text-gray-500">
+          The papers are the exam boards&apos; copyright and open on their websites. Links checked {checked}.{" "}
+          {series.length > 0 && (
+            <a href={info.indexUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-700">
+              {info.indexLabel}
+            </a>
+          )}
+        </p>
+      </main>
+    </div>
+  );
+}
