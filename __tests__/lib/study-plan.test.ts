@@ -1,4 +1,4 @@
-import { buildStudyPlan, nextNewTopic, streakOf, ukDay, workingGradeOf } from "@/lib/study-plan";
+import { alevelYearOf, buildStudyPlan, nextNewALevelTopic, nextNewTopic, streakOf, ukDay, workingGradeOf } from "@/lib/study-plan";
 import { topicsInGrade } from "@/lib/grade-topics";
 import type { LearningEvent } from "@/lib/learning-record";
 
@@ -66,5 +66,47 @@ describe("the parts of a plan", () => {
     const events = [...many(`gcse:${grade5[0].id}`, [true, true], daysAgo(1)), ev(`gcse:${topicsInGrade(2)[0].id}`, true, daysAgo(1))];
     expect(workingGradeOf(events)).toBe(5);
     expect(nextNewTopic(5, new Set([`gcse:${grade5[0].id}`]))?.id).toBe(grade5[1].id);
+  });
+});
+
+describe("A-level in the study plan", () => {
+  it("plans A-level topics: help, refresher and keep-going link to the topic's questions", () => {
+    const events = [
+      ...many("alevel:differentiation-y12", [false, false, false], daysAgo(1)),
+      ...many("alevel:quadratics", [true, true, true, true, true], daysAgo(10)), // secure, due
+      ...many("alevel:circles", [true, false, true, true], daysAgo(2)), // learning
+    ];
+    const plan = buildStudyPlan(events, NOW);
+    expect(plan.tasks.map((t) => [t.kind, t.topicKey])).toEqual([
+      ["help", "alevel:differentiation-y12"],
+      ["review", "alevel:quadratics"],
+      ["practise", "alevel:circles"],
+      ["new", "alevel:proof-y12"],
+    ]);
+    expect(plan.tasks[0]).toMatchObject({ href: "/a-level/topics/differentiation-y12?set=warm-up", title: "Get unstuck: Differentiation (A-level Year 12)" });
+    expect(plan.tasks[0].detail).toMatch(/revision page/);
+    // A new topic starts on its revision page.
+    expect(plan.tasks[3].href).toBe("/a-level/revision/proof-y12");
+    expect([plan.alevelYear, plan.workingGrade]).toEqual([12, null]);
+  });
+
+  it("takes new A-level topics in teaching order from the student's year", () => {
+    const started = new Set(["alevel:proof-y13", "alevel:partial-fractions"]);
+    expect(nextNewALevelTopic(13, started)?.id).toBe("functions");
+    const y13 = many("alevel:integration-y13", [true, true], daysAgo(1));
+    expect(alevelYearOf(y13)).toBe(13);
+  });
+
+  it("keeps a GCSE student on GCSE topics after one A-level question", () => {
+    const events = [...many("gcse:surds", [true, true, true, true], daysAgo(2)), ev("alevel:quadratics", true, daysAgo(1))];
+    expect(alevelYearOf(events)).toBeNull();
+    const plan = buildStudyPlan(events, NOW);
+    expect(plan.tasks.find((t) => t.kind === "new")?.topicKey).toMatch(/^gcse:/);
+  });
+
+  it("ticks off an A-level task from today's answers", () => {
+    const base = many("alevel:radians", [false, false, false], daysAgo(1));
+    const today = many("alevel:radians", [true, true], daysAgo(0, 10));
+    expect(buildStudyPlan([...base, ...today], NOW).tasks[0]).toMatchObject({ kind: "help", done: 2, target: 3, complete: false });
   });
 });

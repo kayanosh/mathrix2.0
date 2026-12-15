@@ -10,13 +10,15 @@
  *   help      – a topic they're struggling with: re-learn it, then easy questions
  *   review    – a secure topic due a refresher (spaced practice)
  *   practise  – a topic they're still learning
- *   new       – the next topic they haven't started, in the grade they work at
+ *   new       – the next topic they haven't started: for GCSE, in the grade
+ *               they work at; for A-level, in their year, in teaching order
  *   start     – no record yet: take the grade test to find a starting point
  *
  * Pure: no database here.
  */
 import { GRADE_TOPICS, gradeLabel, gradeTopicById, type GradeTopic } from "@/lib/grade-topics";
 import { summariseRecord, type LearningEvent, type TopicSummary } from "@/lib/learning-record";
+import { ALEVEL_TOPICS, alevelTopicById, type ALevelTopic, type ALevelYear } from "@/lib/alevel/syllabus";
 
 export const PLAN_TASKS = 4;
 const MAX_REVIEWS = 2;
@@ -26,7 +28,7 @@ export type TaskKind = "help" | "review" | "practise" | "new" | "start";
 
 export interface PlanTask {
   kind: TaskKind;
-  /** gcse:<id> or ks2:<id>; none for "start". */
+  /** gcse:<id>, ks2:<id> or alevel:<id>; none for "start". */
   topicKey: string | null;
   title: string;
   /** What to do, in a sentence. */
@@ -49,6 +51,8 @@ export interface StudyPlan {
   answeredToday: number;
   /** The grade new topics come from, when there is one. */
   workingGrade: number | null;
+  /** The A-level year new topics come from, for a student working at A-level. */
+  alevelYear: ALevelYear | null;
 }
 
 /** The UK calendar day of a time, "2026-12-12". */
@@ -90,6 +94,36 @@ export function workingGradeOf(events: LearningEvent[]): number | null {
   return best;
 }
 
+/** The latest answers, newest first: what a student is working on now. */
+function latest(events: LearningEvent[], n = 60): LearningEvent[] {
+  return [...events].sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, n);
+}
+
+/**
+ * The A-level year a student works in: the year most of their latest A-level
+ * answers are from (Year 12 on a tie). Null unless most of their latest 60
+ * answers are A-level, so a GCSE student who tried one A-level question keeps
+ * getting GCSE topics.
+ */
+export function alevelYearOf(events: LearningEvent[]): ALevelYear | null {
+  const recent = latest(events);
+  const alevel = recent.filter((e) => e.topicKey.startsWith("alevel:"));
+  if (alevel.length === 0 || alevel.length * 2 <= recent.length) return null;
+  let y12 = 0;
+  let y13 = 0;
+  for (const e of alevel) {
+    const year = alevelTopicById(e.topicKey.slice(7))?.year;
+    if (year === 12) y12++;
+    if (year === 13) y13++;
+  }
+  return y13 > y12 ? 13 : 12;
+}
+
+/** The next A-level topic in teaching order, from the year up, that has no answers yet. */
+export function nextNewALevelTopic(year: ALevelYear, started: Set<string>): ALevelTopic | null {
+  return ALEVEL_TOPICS.find((t) => t.year >= year && !started.has(`alevel:${t.id}`)) ?? null;
+}
+
 /** The next topic in teaching order, from the working grade up, that has no answers yet. */
 export function nextNewTopic(grade: number, started: Set<string>): GradeTopic | null {
   return (
@@ -111,6 +145,10 @@ function describe(topicKey: string, set?: "warm-up" | "practice" | "exam"): Topi
     return t ? { name: `${t.name} (${gradeLabel(t.grade)})`, href: `/grades/${t.id}${set ? `?set=${set}` : ""}` } : null;
   }
   if (kind === "ks2") return { name: id, href: `/ks2/topic/${id}` };
+  if (kind === "alevel") {
+    const t = alevelTopicById(id);
+    return t ? { name: `${t.name} (A-level Year ${t.year})`, href: `/a-level/topics/${t.id}${set ? `?set=${set}` : ""}` } : null;
+  }
   return null;
 }
 
@@ -147,7 +185,16 @@ export function buildStudyPlan(
 
   const help = record.find((s) => s.status === "struggling");
   if (help) {
-    add("help", help.topicKey, 3, "warm-up", (n) => `Get unstuck: ${n}`, "Recent answers here were mostly wrong. Watch Mr Mathrix teach it, then answer 3 warm-up questions.");
+    add(
+      "help",
+      help.topicKey,
+      3,
+      "warm-up",
+      (n) => `Get unstuck: ${n}`,
+      help.topicKey.startsWith("alevel:")
+        ? "Recent answers here were mostly wrong. Read its revision page and worked examples, or watch Mr Mathrix teach it, then answer 3 warm-up questions."
+        : "Recent answers here were mostly wrong. Watch Mr Mathrix teach it, then answer 3 warm-up questions.",
+    );
   }
   record
     .filter((s) => s.status === "review")
@@ -156,8 +203,19 @@ export function buildStudyPlan(
   const learning = record.find((s) => s.status === "learning");
   if (learning) add("practise", learning.topicKey, 5, "practice", (n) => `Keep going: ${n}`, "Answer 5 more questions to make this one secure.");
 
+  // A new topic from the course they're working at: A-level when most of their latest answers are.
+  const alevelYear = alevelYearOf(before);
   const workingGrade = workingGradeOf(before);
-  if (workingGrade !== null && tasks.length < PLAN_TASKS) {
+  if (alevelYear !== null && tasks.length < PLAN_TASKS) {
+    const started = new Set(record.map((s) => s.topicKey));
+    const next = nextNewALevelTopic(alevelYear, started);
+    if (next) {
+      add("new", `alevel:${next.id}`, 3, "warm-up", (n) => `New topic: ${n}`, "Read its revision page and worked examples, then try 3 warm-up questions.");
+      // Start on the revision page: it links on to the questions.
+      const task = tasks.find((t) => t.topicKey === `alevel:${next.id}`);
+      if (task) task.href = `/a-level/revision/${next.id}`;
+    }
+  } else if (workingGrade !== null && tasks.length < PLAN_TASKS) {
     const started = new Set(record.map((s) => s.topicKey));
     const next = nextNewTopic(workingGrade, started);
     if (next) add("new", `gcse:${next.id}`, 3, "warm-up", (n) => `New topic: ${n}`, "Learn it with Mr Mathrix, then try 3 warm-up questions.");
@@ -189,5 +247,5 @@ export function buildStudyPlan(
     });
   }
 
-  return { day: today, tasks, streak: streakOf(events, today), answeredToday: todays.length, workingGrade };
+  return { day: today, tasks, streak: streakOf(events, today), answeredToday: todays.length, workingGrade, alevelYear };
 }
