@@ -106,7 +106,8 @@ export function diagramProblemsALevel(d: ALevelPicture): string[] {
   const problems: string[] = [];
   if (d.type === "graph") {
     if (!(d.xRange[1] > d.xRange[0]) || !(d.yRange[1] > d.yRange[0])) problems.push("the axes' ranges are back to front");
-    if (d.curves.length === 0) problems.push("a graph with no curve");
+    // A graph of points or straight lines alone (a scatter, a distribution's sticks) is fine.
+    if (d.curves.length === 0 && !d.points?.length && !d.lines?.length) problems.push("a graph with nothing on it");
     d.curves.forEach((c, i) => {
       const node = parseMath(c.expr);
       if (!node) problems.push(`curve ${i + 1} can't be read: ${c.expr}`);

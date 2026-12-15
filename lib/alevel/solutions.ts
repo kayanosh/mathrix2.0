@@ -42,11 +42,23 @@ export function canHaveSolution(q: ALevelQuestion): boolean {
   return q.accept.kind !== "self";
 }
 
+// A LaTeX command whose backslash JSON read as an escape: "\frac" arrives as a form feed and "rac",
+// "\times" as a tab and "imes". Put the backslash back.
+const LOST_BACKSLASH: Record<string, string> = { "\f": "\\f", "\t": "\\t", "\b": "\\b", "\r": "\\r", "\v": "\\v" };
+
+/** A worked solution's text with any LaTeX backslash lost to a JSON escape put back. */
+export function repairLatex(text: string): string {
+  return text
+    .replace(/[\f\t\b\r\v](?=[a-zA-Z])/g, (c) => LOST_BACKSLASH[c])
+    // "\neq", "\nu", "\nabla", "\not": a newline then the rest of the command.
+    .replace(/\n(?=(?:eq|e|u|abla|ot|eg)(?![a-zA-Z]))/g, "\\n");
+}
+
 export function readSolution(value: unknown): ALevelSolution | null {
   if (!value || typeof value !== "object") return null;
   const v = value as Partial<ALevelSolution>;
   if (!Array.isArray(v.steps) || typeof v.finalAnswer !== "string" || (v.status !== "agrees" && v.status !== "disputed")) return null;
-  return v as ALevelSolution;
+  return { ...(v as ALevelSolution), steps: v.steps.map((step) => repairLatex(String(step))), finalAnswer: repairLatex(v.finalAnswer) };
 }
 
 export async function loadSolution(questionId: string): Promise<ALevelSolution | null> {
@@ -172,8 +184,8 @@ export async function writeSolution(q: ALevelQuestion): Promise<ALevelSolution |
   } catch {
     return null;
   }
-  const steps = Array.isArray(parsed.steps) ? parsed.steps.map(String).filter((s) => s.trim()).slice(0, 12) : [];
-  const finalAnswer = String(parsed.finalAnswer ?? "").trim();
+  const steps = Array.isArray(parsed.steps) ? parsed.steps.map((step) => repairLatex(String(step))).filter((s) => s.trim()).slice(0, 12) : [];
+  const finalAnswer = repairLatex(String(parsed.finalAnswer ?? "")).trim();
   if (steps.length === 0 || !finalAnswer) return null;
   const solution: ALevelSolution = {
     questionId: q.id,

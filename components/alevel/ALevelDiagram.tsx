@@ -41,7 +41,7 @@ function Graph({ d }: { d: ALevelGraph }) {
   };
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`Graph of ${d.curves.map((c) => `y = ${c.expr}`).join(" and ")}`}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={d.curves.length ? `Graph of ${d.curves.map((c) => `y = ${c.expr}`).join(" and ")}` : "Graph"}>
       <defs>
         <clipPath id="alevel-plot">
           <rect x={PAD} y={PAD - 6} width={W - 2 * PAD} height={H - 2 * PAD + 12} />
