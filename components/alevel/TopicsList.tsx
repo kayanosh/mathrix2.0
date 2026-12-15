@@ -4,27 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ChevronRight, Search } from "lucide-react";
 import { loadALevelProgress, shareRight, type ALevelProgress } from "@/lib/alevel/progress";
+import ProgressRing from "@/components/alevel/ProgressRing";
 import { ALEVEL_STRANDS, ALEVEL_YEARS, type ALevelTopic } from "@/lib/alevel/syllabus";
-
-function Ring({ value }: { value: number }) {
-  const r = 9;
-  const c = 2 * Math.PI * r;
-  return (
-    <svg width={22} height={22} viewBox="0 0 22 22" aria-hidden className="shrink-0">
-      <circle cx={11} cy={11} r={r} fill="none" stroke="#e5e7eb" strokeWidth={2.5} />
-      <circle
-        cx={11}
-        cy={11}
-        r={r}
-        fill="none"
-        stroke={value >= 0.999 ? "#16a34a" : "#4f46e5"}
-        strokeWidth={2.5}
-        strokeDasharray={`${c * value} ${c}`}
-        transform="rotate(-90 11 11)"
-      />
-    </svg>
-  );
-}
 
 /** Every A-level topic, by year and strand, with how much of each the student has got right. */
 export default function TopicsList({ topics, questionIds }: { topics: ALevelTopic[]; questionIds: Record<string, string[]> }) {
@@ -68,7 +49,7 @@ export default function TopicsList({ topics, questionIds }: { topics: ALevelTopi
                       return (
                         <li key={t.id} className="border-t border-gray-100">
                           <Link href={`/a-level/topics/${t.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-gray-50">
-                            <Ring value={shareRight(progress, ids)} />
+                            <ProgressRing value={shareRight(progress, ids)} />
                             <span className="min-w-0 flex-1">
                               <span className="block font-medium text-gray-900">{t.name}</span>
                               <span className="block text-xs text-gray-500 truncate">{t.summary}</span>

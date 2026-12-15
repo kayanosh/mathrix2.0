@@ -37,8 +37,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/a-level/check-in`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/a-level/past-papers`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/a-level/formulae`, lastModified: now, changeFrequency: "yearly", priority: 0.7 },
+    { url: `${BASE}/a-level/revision`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/a-level/grades`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     // Every A-level topic page: the slugs are fixed in lib/alevel/syllabus.ts.
     ...ALEVEL_TOPICS.map((t) => ({ url: `${BASE}/a-level/topics/${t.id}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
+    ...ALEVEL_TOPICS.map((t) => ({ url: `${BASE}/a-level/revision/${t.id}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${BASE}/contact`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
     { url: `${BASE}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },

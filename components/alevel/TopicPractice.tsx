@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence } from "framer-motion";
-import { ArrowLeft, Calculator, Check, ClipboardCheck, ListOrdered, MonitorPlay, Printer, Eye, X } from "lucide-react";
+import { ArrowLeft, Calculator, Check, ClipboardCheck, ListOrdered, MonitorPlay, NotebookPen, Printer, Eye, X } from "lucide-react";
 import InlineMath from "@/components/InlineMath";
 import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
 import ALevelDiagram from "@/components/alevel/ALevelDiagram";
@@ -261,6 +261,12 @@ export default function TopicPractice({ topic, questions, initialSet }: { topic:
         >
           <MonitorPlay size={15} /> Teach me this topic
         </button>
+        <Link
+          href={`/a-level/revision/${topic.id}`}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 px-3 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-50"
+        >
+          <NotebookPen size={15} /> Revision and worked examples
+        </Link>
         <Link
           href={`/a-level/topics/${topic.id}/print`}
           className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-sm font-semibold text-gray-700 hover:bg-gray-50"

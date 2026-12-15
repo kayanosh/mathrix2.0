@@ -131,3 +131,12 @@ describe("a final answer written as a sentence", () => {
     expect(solutionAgrees("The ball clears the wall by 1.47 m.", q("projectiles-e2"))).toBe(false);
   });
 });
+
+describe("repairing LaTeX in a worked solution", () => {
+  it("puts back a backslash JSON read as an escape", () => {
+    const { repairLatex } = jest.requireActual("@/lib/alevel/solutions") as typeof import("@/lib/alevel/solutions");
+    expect(repairLatex("$\frac{1}{2} \times 3$")).toBe("$\\frac{1}{2} \\times 3$");
+    expect(repairLatex("$x \neq 2$ and $\beta$")).toBe("$x \\neq 2$ and $\\beta$");
+    expect(repairLatex("Step one\nnext")).toBe("Step one\nnext");
+  });
+});
