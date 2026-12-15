@@ -6,20 +6,15 @@ import { gradeLabel, gradeTopicById } from "@/lib/grade-topics";
 import { getKS2TopicById } from "@/lib/ks2";
 import { alevelTopicById } from "@/lib/alevel/syllabus";
 import { matchGradeTopic } from "@/lib/live-practice";
-import { cleanEvent, questionsDone, summariseRecord, TOPIC_KEY, type LearningEvent } from "@/lib/learning-record";
+import { cleanEvent, questionsDone, summariseRecord, TOPIC_KEY } from "@/lib/learning-record";
+import { learningTableMissing, readLearningEvents } from "@/lib/learning-events-server";
 
 export const dynamic = "force-dynamic";
 
 const TABLE = "learning_events";
 const NO_STORE = { "Cache-Control": "private, no-store" };
-/** The latest answers read to sum a record up: plenty for every topic's recent run. */
-const READ_LIMIT = 3000;
 const MAX_BATCH = 60;
-
-/** The table is missing until scripts/sql/learning-record.sql has been run. */
-function tableMissing(error: { code?: string; message?: string } | null): boolean {
-  return !!error && (error.code === "42P01" || error.code === "PGRST205" || /learning_events/.test(error.message ?? ""));
-}
+const tableMissing = learningTableMissing;
 
 async function signedInUser(): Promise<string | null> {
   const supabase = await createClient();
@@ -58,28 +53,13 @@ export async function GET(req: NextRequest) {
   const topic = req.nextUrl.searchParams.get("topic");
   if (topic !== null && !TOPIC_KEY.test(topic)) return NextResponse.json({ error: "No such topic." }, { status: 400 });
 
-  let query = supabaseAdmin
-    .from(TABLE)
-    .select("topic_key, source, correct, question_ref, grade, created_at")
-    .eq("user_id", userId)
-    .order("created_at", { ascending: false })
-    .limit(READ_LIMIT);
-  if (topic) query = query.eq("topic_key", topic);
-  const { data, error } = await query;
-  if (error) {
-    if (tableMissing(error)) return NextResponse.json({ setupNeeded: true, topics: [], done: { right: [], tried: [] } }, { headers: NO_STORE });
-    console.error("learning record: could not read:", error.message);
+  const read = await readLearningEvents(userId, topic ?? undefined);
+  if (!read.ok) {
+    if (read.setupNeeded) return NextResponse.json({ setupNeeded: true, topics: [], done: { right: [], tried: [] } }, { headers: NO_STORE });
+    console.error("learning record: could not read:", read.message);
     return NextResponse.json({ error: "Could not load your record." }, { status: 500 });
   }
-
-  const events: LearningEvent[] = (data ?? []).map((r) => ({
-    topicKey: r.topic_key,
-    source: r.source,
-    correct: r.correct,
-    questionRef: r.question_ref,
-    grade: r.grade,
-    at: r.created_at,
-  }));
+  const events = read.events;
 
   if (topic) return NextResponse.json({ setupNeeded: false, done: questionsDone(events, topic) }, { headers: NO_STORE });
 

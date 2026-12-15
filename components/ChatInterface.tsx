@@ -927,6 +927,7 @@ export default function ChatInterface() {
                     </button>
                   )}
                   {user && <Link href="/homework" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">My homework</Link>}
+                  {user && <Link href="/plan" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-semibold text-indigo-700 hover:bg-indigo-50">Today&apos;s plan</Link>}
                   <Link href="/subjects" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Practice</Link>
                   <Link href="/progress" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Progress</Link>
                   <Link href="/revision" onClick={() => setShowMobileMenu(false)} className="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Revision</Link>
@@ -985,6 +986,7 @@ export default function ChatInterface() {
         aria-label="Main"
         className="hidden md:flex flex-wrap items-center justify-center gap-1.5 px-6 py-2 flex-shrink-0 z-10 border-b border-gray-100 bg-white/80 backdrop-blur-md"
       >
+        {user && <Link href="/plan" className={NAV_BUTTON_ADMIN}>Today&apos;s plan</Link>}
         {user && <Link href="/homework" className={NAV_BUTTON}>Homework</Link>}
         <Link href="/subjects" className={NAV_BUTTON}>Practice</Link>
         <Link href="/progress" className={NAV_BUTTON}>Progress</Link>
