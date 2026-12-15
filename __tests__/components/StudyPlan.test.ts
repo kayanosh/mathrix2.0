@@ -26,6 +26,7 @@ describe("today's plan", () => {
         streak: 3,
         answeredToday: 2,
         workingGrade: 5,
+        alevelYear: null,
         tasks: [
           task({ kind: "help", title: "Get unstuck: Surds (Grade 7)", target: 3, done: 3, complete: true }),
           task({ kind: "review", topicKey: "gcse:standard-form", title: "Refresher: Standard form (Grade 5)", done: 2, href: "/grades/standard-form?set=practice" }),
