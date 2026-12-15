@@ -6,6 +6,12 @@
  *   npx tsx scripts/write-alevel-solutions.ts                 # all not yet saved
  *   npx tsx scripts/write-alevel-solutions.ts --topic radians # one topic
  *   npx tsx scripts/write-alevel-solutions.ts --dry-run       # count only
+ *   npx tsx scripts/write-alevel-solutions.ts --recheck       # re-mark saved disputed ones
+ *
+ * --recheck marks each saved disputed solution again (no AI call) and keeps the
+ * ones that now agree; the rest are written once more, with the question's
+ * picture described and each part's answer labelled. With --dry-run it only
+ * lists what it would do.
  *
  * Costs an AI call (Sol) per question not yet saved; saved ones are skipped,
  * so it is safe to stop and run again. Disputed ones are listed at the end
@@ -27,13 +33,38 @@ const AT_ONCE = Number(arg("at-once") ?? 4);
 
 async function main() {
   const { ALEVEL_QUESTIONS } = await import("../lib/alevel/questions");
-  const { canHaveSolution, loadSolution, writeSolution } = await import("../lib/alevel/solutions");
+  const { canHaveSolution, loadSolution, writeSolution, solutionAgrees, saveSolution } = await import("../lib/alevel/solutions");
   const topic = arg("topic");
+  const dryRun = process.argv.includes("--dry-run");
+
+  if (process.argv.includes("--recheck")) {
+    let nowAgree = 0;
+    const rewrite: typeof ALEVEL_QUESTIONS = [];
+    const still: string[] = [];
+    for (const q of ALEVEL_QUESTIONS.filter((q) => canHaveSolution(q) && (!topic || q.topic === topic))) {
+      const s = await loadSolution(q.id);
+      if (!s || s.status !== "disputed") continue;
+      if (solutionAgrees(s.finalAnswer, q.accept)) {
+        nowAgree++;
+        if (!dryRun) await saveSolution(q, { ...s, status: "agrees" });
+      } else rewrite.push(q);
+    }
+    console.log(`${nowAgree} now agree; ${rewrite.length} to write again (with the picture described and each part labelled).`);
+    if (!dryRun) {
+      for (const q of rewrite) {
+        const s = await writeSolution(q).catch(() => null);
+        if (!s || s.status === "disputed") still.push(`${q.id}: answer ${q.answer} — solution says ${s?.finalAnswer ?? "(failed)"}`);
+      }
+    } else for (const q of rewrite) console.log(`would write again: ${q.id}`);
+    if (still.length) console.log(`\nStill disputed:\n${still.join("\n")}`);
+    return;
+  }
+
   const all = ALEVEL_QUESTIONS.filter((q) => canHaveSolution(q) && (!topic || q.topic === topic));
   const todo = [];
   for (const q of all) if (!(await loadSolution(q.id))) todo.push(q);
   console.log(`${all.length} questions can have a solution; ${all.length - todo.length} saved, ${todo.length} to write.`);
-  if (process.argv.includes("--dry-run")) return;
+  if (dryRun) return;
 
   const disputed: string[] = [];
   let written = 0;

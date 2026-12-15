@@ -31,7 +31,8 @@ export type ExpressionForm = "expanded" | "factorised" | "simplified" | "complet
 
 export type Accept =
   | { kind: "number"; value: number; sf?: number; dp?: number; tolerance?: number; units?: string }
-  | { kind: "exact"; expr: string }
+  /** `or`: other exact values that are also right, where the question allows more than one route. */
+  | { kind: "exact"; expr: string; or?: string[] }
   /**
    * `form`: the answer must also be written expanded (no brackets left to multiply out),
    * factorised (a product), or simplified (no longer than the simplest form, with a little slack).
@@ -57,9 +58,20 @@ function close(a: number, b: number, tol = REL): boolean {
   return Math.abs(a - b) <= tol * Math.max(1, Math.abs(a), Math.abs(b));
 }
 
+/** Symbols typed from a phone or copied from a page, as the marker reads them: "cm²" → "cm^2", "m s⁻¹" → "m s^-1", "−" → "-". */
+function typedSymbols(text: string): string {
+  return text
+    .replace(/[−–]/g, "-")
+    .replace(/⁻¹/g, "^-1")
+    .replace(/⁻²/g, "^-2")
+    .replace(/⁻³/g, "^-3")
+    .replace(/²/g, "^2")
+    .replace(/³/g, "^3");
+}
+
 /** "x = 5", "5 m/s", "£12.50" → "5", "5", "12.50": the value part of a typed answer. */
 export function stripPrefix(text: string): string {
-  const t = String(text ?? "").replace(/\$/g, " ");
+  const t = typedSymbols(String(text ?? "").replace(/\$/g, " "));
   // "dy/dx = …", "f'(x) = …", "\dfrac{d^2y}{dx^2} = …", "r = 5": the value is after the last "="
   // (not one in <= or >=).
   const parts = t.split(/(?<![<>!])=(?!=)/);
@@ -68,11 +80,22 @@ export function stripPrefix(text: string): string {
 
 /** A number's value part: also drops units after it ("5 m/s", "12 N", "30°"). Only for numbers. */
 export function stripAnswer(text: string): string {
-  return stripPrefix(text)
+  let t = stripPrefix(text);
+  // Compound units come off a piece at a time: "8 cm^2 s^-1" → "8 cm^2" → "8".
+  for (let i = 0; i < 3; i++) {
+    const shorter = stripUnit(t);
+    if (shorter === t) break;
+    t = shorter;
+  }
+  return t;
+}
+
+function stripUnit(t: string): string {
+  return t
     // Units written inside the maths: "14 \text{ m s}^{-1}", "3\,\mathrm{N}".
     .replace(/\\(?:text|mathrm)\{[^}]*\}(?:\^\{?-?\d\}?)?/g, " ")
     .replace(/^\s*£\s*/, "")
-    .replace(/(?<=[\d)\s])\s*(?:m\/s\^?2|m\s*s\^-?[12]|m\/s|ms-?1|km\/h|kg|N\s*m|N|J|W|°\s*C|mm|minutes?|mins?|hours?|hrs?|seconds?|secs?|years?|m|cm|km|s|°|degrees?|rad|radians|units?\^?2?|cm\^?2|m\^?2)\s*$/, "")
+    .replace(/(?<=[\d)\s])\s*(?:m\/s\^?2|m\s*s\^-?[12]|s\^-?[12]|cm\^?3|m\^?3|m\/s|ms-?1|km\/h|kg|g|N\s*m|N|J|W|°\s*C|mm|minutes?|mins?|hours?|hrs?|seconds?|secs?|years?|m|cm|km|s|°|degrees?|rad|radians|units?\^?2?|cm\^?2|m\^?2)\s*$/, "")
     .trim();
 }
 
@@ -130,6 +153,11 @@ function isRoundedDecimal(text: string): boolean {
 }
 
 function markExact(given: string, a: Extract<Accept, { kind: "exact" }>): boolean {
+  return [a.expr, ...(a.or ?? [])].some((expr) => markExactValue(given, expr));
+}
+
+function markExactValue(given: string, expr: string): boolean {
+  const a = { expr };
   const text = stripAnswer(given);
   const expected = parseMath(a.expr);
   const node = parseMath(text);
@@ -141,7 +169,8 @@ function markExact(given: string, a: Extract<Accept, { kind: "exact" }>): boolea
   if (surdInDenominator(node) && !surdInDenominator(expected)) return false;
   const allowed = functionsIn(expected);
   if ([...functionsIn(node)].some((f) => !allowed.has(f))) return false;
-  if (isExpanded(expected) && !isExpanded(node)) return false;
+  // (π − 2)/8 is as simple as π/8 − 1/4: one fraction is finished too.
+  if (isExpanded(expected) && !isExpanded(node) && !isSingleFraction(node)) return false;
   // A power of a number left unworked: 27^(-2/3) isn't 1/9 written out.
   if (numberPowers(node) > numberPowers(expected)) return false;
   const v = valueOf(text);
@@ -322,8 +351,11 @@ function surdInDenominator(n: Node): boolean {
   return false;
 }
 
+// "+ ..." at the end of a series expansion: the terms asked for are all there.
+const AND_SO_ON = /\s*\+\s*(?:\.\.\.|…|\\[lc]dots)\s*$/;
+
 function markExpression(given: string, a: Extract<Accept, { kind: "expression" }>): boolean {
-  const g = parseMath(stripAnswer(given));
+  const g = parseMath(stripAnswer(given).replace(AND_SO_ON, ""));
   const e = parseMath(a.expr);
   if (!g || !e || !sameExpression(g, e)) return false;
   if (a.form === "expanded") return isExpanded(g);
@@ -456,7 +488,7 @@ function markSet(given: string, a: Extract<Accept, { kind: "set" }>): boolean {
 /** "(2, -3)" and "(0, 4), (5, -1)": the points written. */
 function pointsIn(text: string): Array<[number, number]> {
   const out: Array<[number, number]> = [];
-  for (const m of String(text ?? "").replace(/\$/g, " ").matchAll(/\(\s*([^,()]+(?:\([^()]*\))?[^,()]*)\s*,\s*([^()]+(?:\([^()]*\))?[^()]*)\s*\)/g)) {
+  for (const m of String(text ?? "").replace(/\$/g, " ").matchAll(/\(\s*([^,()]*(?:\([^()]*\))?[^,()]*)\s*,\s*([^()]+(?:\([^()]*\))?[^()]*)\s*\)/g)) {
     out.push([valueOf(m[1]), valueOf(m[2])]);
   }
   return out;
@@ -487,7 +519,9 @@ export function vectorComponents(text: string, size: number): number[] | null {
     return parts.length === size && parts.every(Number.isFinite) ? parts : null;
   }
   const bracket = s.match(/^\s*[(<[]\s*([^()]+?)\s*[)>\]]\s*$/);
-  if (bracket) {
+  // "(2i + j)": i, j, k form in brackets.
+  if (bracket && !bracket[1].includes(",")) s = bracket[1];
+  else if (bracket) {
     const parts = bracket[1].split(",").map((p) => valueOf(p.trim()));
     return parts.length === size && parts.every(Number.isFinite) ? parts : null;
   }
@@ -513,7 +547,9 @@ export function vectorComponents(text: string, size: number): number[] | null {
 }
 
 function markVector(given: string, a: Extract<Accept, { kind: "vector" }>): boolean {
-  const got = vectorComponents(stripPrefix(given), a.components.length);
+  // Units after the vector: "(2i + j) N", "(13i - j) m s^-1".
+  const text = stripPrefix(given).replace(/\)\s*[a-z][a-z\s^/-]*(?:\^-?\d)?\s*$/i, ")");
+  const got = vectorComponents(text, a.components.length);
   if (!got) return false;
   const want = a.components.map((c) => valueOf(c));
   return want.every((w, i) => (a.tolerance === undefined ? close(got[i], w) : Math.abs(got[i] - w) <= a.tolerance));

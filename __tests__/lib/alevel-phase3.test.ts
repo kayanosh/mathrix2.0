@@ -69,7 +69,7 @@ jest.mock("@/lib/ai-models", () => ({
 }));
 jest.mock("@/lib/centre", () => ({ getCallerProfile: async () => ({ role: "student" }) }));
 
-import { writeSolution, canHaveSolution } from "@/lib/alevel/solutions";
+import { writeSolution, canHaveSolution, solutionAgrees } from "@/lib/alevel/solutions";
 import { GET } from "@/app/api/alevel/solution/route";
 import { askOpenAI } from "@/lib/ai-models";
 
@@ -102,5 +102,32 @@ describe("A-level worked solutions", () => {
     expect(canHaveSolution(alevelQuestionById("differentiation-y12-e2")!)).toBe(false);
     const res = await GET(new NextRequest("http://x/api/alevel/solution?disputed=1"));
     expect(res.status).toBe(403);
+  });
+});
+
+describe("checking a worked solution's final answer", () => {
+  const q = (id: string) => alevelQuestionById(id)!.accept;
+  it("finds the checked part among labelled parts, and drops units, reasons and conditions", () => {
+    expect(solutionAgrees("(a) t = 2 s, 4 s; (b) 4 m; (c) -3 m s^-1", q("variable-acceleration-e2"))).toBe(true);
+    expect(solutionAgrees("3.283, an overestimate because the chords lie above the curve.", q("integration-y13-p4"))).toBe(true);
+    expect(solutionAgrees("(2x - 1)/(x - 3), x ≠ ±3", q("partial-fractions-w1"))).toBe(true);
+    expect(solutionAgrees("y = 1 - x^2/2, −2 ≤ x ≤ 2", q("parametric-p1"))).toBe(true);
+    expect(solutionAgrees("Reject H0. There is sufficient evidence that the coin is not fair.", q("hypothesis-binomial-p3"))).toBe(true);
+    expect(solutionAgrees("25,156 units", q("sequences-series-e1"))).toBe(true);
+  });
+  it("still disputes a wrong answer", () => {
+    expect(solutionAgrees("(a) t = 2 s, 4 s; (b) 4 m; (c) 3 m s^-1", q("variable-acceleration-e2"))).toBe(false);
+    expect(solutionAgrees("Do not reject H0.", q("hypothesis-binomial-p3"))).toBe(false);
+    expect(solutionAgrees("Cannot be determined without the table.", q("conditional-probability-w3"))).toBe(false);
+  });
+});
+
+describe("a final answer written as a sentence", () => {
+  it("reads the value at its end", () => {
+    const q = (id: string) => alevelQuestionById(id)!.accept;
+    expect(solutionAgrees("(a) 0.75 s (b) The ball clears the wall by 1.74 m. (c) Air resistance is ignored.", q("projectiles-e2"))).toBe(true);
+    expect(solutionAgrees("(b) They collide at 2 pm at (10i + j) km.", q("vectors-2d-e3"))).toBe(true);
+    expect(solutionAgrees("(a) 126.2 g (b) 11.1 g", q("data-measures-e1"))).toBe(true);
+    expect(solutionAgrees("The ball clears the wall by 1.47 m.", q("projectiles-e2"))).toBe(false);
   });
 });
