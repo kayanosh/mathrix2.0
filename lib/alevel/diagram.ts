@@ -13,7 +13,7 @@
  * picture can be drawn; the content tests run it on every question.
  */
 import { evaluate, parseMath, variablesOf } from "@/lib/alevel/expr";
-import type { QuestionDiagram } from "@/lib/question-diagram";
+import { describeDiagram, type QuestionDiagram } from "@/lib/question-diagram";
 
 export interface GraphCurve {
   /** y in terms of x, e.g. "x^3 - 3x", "ln(x)", "2sin(x)". */
@@ -128,4 +128,30 @@ export function diagramProblemsALevel(d: ALevelPicture): string[] {
     for (const f of d.forces ?? []) if (!f.label.trim()) problems.push("a force with no label");
   }
   return problems;
+}
+
+/** The picture in words, for Mr Mathrix when he writes a worked solution: he can't see it. */
+export function describeALevelPicture(d: AnyPicture): string {
+  if (!isALevelPicture(d)) return describeDiagram(d);
+  if (d.type === "graph") {
+    const curves = d.curves.map((c) => `y = ${c.expr}${c.label ? ` (labelled ${c.label})` : ""}${c.domain ? ` for ${c.domain[0]} ≤ x ≤ ${c.domain[1]}` : ""}`);
+    const points = (d.points ?? []).map((p) => `${p.label} (${p.x}, ${p.y})`);
+    const lines = (d.lines ?? []).map((l) => `a straight line from (${l.from.join(", ")}) to (${l.to.join(", ")})${l.label ? ` labelled ${l.label}` : ""}`);
+    const asymptotes = [...(d.asymptotes?.x ?? []).map((x) => `x = ${x}`), ...(d.asymptotes?.y ?? []).map((y) => `y = ${y}`)];
+    const shade = d.shade && `The region between ${d.curves[d.shade.curve]?.expr ? `y = ${d.curves[d.shade.curve].expr}` : "the curve"} and ${
+      d.shade.to !== undefined && d.curves[d.shade.to] ? `y = ${d.curves[d.shade.to].expr}` : "the x-axis"
+    } from x = ${d.shade.from} to x = ${d.shade.toX} is shaded.`;
+    return [
+      `A graph with x from ${d.xRange[0]} to ${d.xRange[1]} and y from ${d.yRange[0]} to ${d.yRange[1]}${d.axes?.x || d.axes?.y ? ` (axes labelled ${d.axes?.x ?? "x"} and ${d.axes?.y ?? "y"})` : ""}.`,
+      `Curves: ${curves.join("; ") || "none"}.`,
+      points.length && `Points: ${points.join("; ")}.`,
+      lines.length && `Lines: ${lines.join("; ")}.`,
+      asymptotes.length && `Dashed lines: ${asymptotes.join(", ")}.`,
+      shade,
+    ].filter(Boolean).join(" ");
+  }
+  const where = d.slope !== undefined ? `on a slope at ${d.slopeLabel ?? `${d.slope}°`} to the horizontal` : d.surface ? "on a horizontal surface" : "";
+  if (d.body === "pulley") return `Two particles${d.masses ? ` of ${d.masses.join(" and ")}` : ""} hanging over a fixed pulley${where ? `, ${where}` : ""}.`;
+  const forces = (d.forces ?? []).map((f) => `${f.label} at ${f.angle}° anticlockwise from the direction to the right`);
+  return `A ${d.body}${where ? ` ${where}` : ""}${d.slopeLabel && d.slope === undefined ? ` (angle ${d.slopeLabel})` : ""}. Forces: ${forces.join("; ") || "none"}.`;
 }

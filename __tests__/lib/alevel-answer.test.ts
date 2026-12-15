@@ -229,3 +229,27 @@ describe("last units and rounding", () => {
     right({ kind: "number", value: 3.225, sf: 3 }, ["3.23", "3.225"]);
   });
 });
+
+describe("answers typed with symbols", () => {
+  it("reads superscript units and the − sign", () => {
+    right({ kind: "number", value: 15, units: "cm^2" }, ["15 cm²", "15 cm^2"]);
+    right({ kind: "number", value: 13 }, ["13 m s⁻¹", "13 m s^-1"]);
+    right({ kind: "number", value: 8 }, ["8 cm² s⁻¹", "8 cm^2 s^-1"]);
+    right({ kind: "exact", expr: "81sqrt(3) - 27pi" }, ["81√3 − 27π cm²", "81√3 − 27π"]);
+    wrong({ kind: "number", value: 13 }, ["31 m s⁻¹"]);
+  });
+  it("reads a vector in brackets with units after it", () => {
+    right({ kind: "vector", components: ["2", "-5"] }, ["(2i − 5j) N", "F = (2i - 5j) N", "2i - 5j"]);
+    right({ kind: "vector", components: ["13", "-1"] }, ["(13i − j) m s⁻¹"]);
+    wrong({ kind: "vector", components: ["2", "-5"] }, ["(2i + 5j) N"]);
+  });
+  it("takes one exact fraction as finished, and other exact routes where allowed", () => {
+    right({ kind: "exact", expr: "pi/8 - 1/4" }, ["(pi - 2)/8", "π/8 - 1/4"]);
+    right({ kind: "exact", expr: "196/113", or: ["339/196"] }, ["196/113", "339/196"]);
+    wrong({ kind: "exact", expr: "196/113", or: ["339/196"] }, ["113/98"]);
+  });
+  it("reads a point with a bracketed coordinate, and a series ending + ...", () => {
+    right({ kind: "coordinates", points: [["ln(2)/3", "-1"]] }, ["((ln 2)/3, -1)", "P = ((ln 2)/3, -1)"]);
+    right({ kind: "expression", expr: "1 + x + 3x^2/2" }, ["1 + x + (3/2)x^2 + ...", "1 + x + 1.5x^2 + …"]);
+  });
+});

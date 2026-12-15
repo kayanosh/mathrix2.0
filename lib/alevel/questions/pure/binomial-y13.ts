@@ -149,8 +149,9 @@ export const QUESTIONS: ALevelQuestion[] = [
     calculator: false,
     question:
       "(a) Find the binomial expansion of $\\sqrt{\\dfrac{1 + x}{1 - x}}$, in ascending powers of $x$, up to and including the term in $x^2$. (b) State the values of $x$ for which the expansion is valid. (c) By substituting $x = \\dfrac{1}{7}$ into your expansion, find an approximation to $\\sqrt{3}$, giving your answer as a fraction.",
-    answer: "$\\dfrac{196}{113}$, from $\\sqrt{\\dfrac{1 + x}{1 - x}} \\approx 1 + x + \\dfrac{1}{2}x^2$, valid for $|x| < 1$, and $\\sqrt{\\dfrac{8/7}{6/7}} = \\dfrac{2}{\\sqrt{3}}$",
-    accept: { kind: "exact", expr: "196/113" },
+    answer: "$\\dfrac{196}{113}$ (or $\\dfrac{339}{196}$), from $\\sqrt{\\dfrac{1 + x}{1 - x}} \\approx 1 + x + \\dfrac{1}{2}x^2$, valid for $|x| < 1$, and $\\sqrt{\\dfrac{8/7}{6/7}} = \\dfrac{2}{\\sqrt{3}}$",
+    // 2/√3 ≈ 113/98 gives √3 ≈ 196/113 (dividing) or 339/196 (as √3 = (3/2)(2/√3)): both are right.
+    accept: { kind: "exact", expr: "196/113", or: ["339/196"] },
     check: { kind: "value", expr: "2/(1 + 1/7 + (1/7)^2/2)" },
   },
 ];
