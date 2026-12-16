@@ -25,7 +25,20 @@ export interface Point {
 }
 
 /** The first number in a label: "10 cm" → 10, "x" → null. */
+/**
+ * Whether a label is algebra ("3x°", "(x + 40)°", "2y cm"), not a size. Its
+ * first number is not its size: "3x°" was drawn as an angle of 3°.
+ */
+export function isAlgebraLabel(label: string | undefined | null): boolean {
+  const plain = String(label ?? "")
+    .replace(/\\(?:text|mathrm)\{([^{}]*)\}/g, " $1 ")
+    .replace(/\\circ|°|\$|\\[,;! ]/g, " ")
+    .replace(/(?<![a-z])(?:cm|mm|km|m|kg|g|ml|l|litres?|metres?|units?)(?![a-z])(?:\^?[23²³])?/gi, " ");
+  return /\d\s*[a-z](?![a-z])|[a-z]\s*[+\-−*/]\s*\d|\d\s*[+\-−*/]\s*[a-z]|\([^()]*[a-z][^()]*\)/i.test(plain);
+}
+
 export function labelLength(label: string | undefined | null): number | null {
+  if (isAlgebraLabel(label)) return null;
   const found = String(label ?? "")
     .replace(/,/g, "")
     .match(/\d+(?:\.\d+)?/);
@@ -424,7 +437,9 @@ export interface CrossingArc {
 }
 
 export interface ParallelLinesLayout {
-  /** The two parallel lines, top then bottom. */
+  /** False for two lines crossing: one line, no parallel arrows. */
+  parallel: boolean;
+  /** The two parallel lines, top then bottom (one line when they only cross). */
   lines: Array<{ x1: number; x2: number; y: number; name?: string }>;
   crossing: { x1: number; y1: number; x2: number; y2: number };
   top: Point;
@@ -463,7 +478,7 @@ function cornerRange(corner: CrossingCorner, lean: number): [number, number] {
 export function parallelLinesLayout(parallel: ParallelLines, width = 400, height = 300): ParallelLinesLayout {
   let lean = 60;
   for (const angle of parallel.angles) {
-    const size = labelLength(angle.label);
+    const size = angle.size ?? labelLength(angle.label);
     if (size === null || size >= 180) continue;
     const acuteSide = angle.corner === "above-right" || angle.corner === "below-left";
     lean = acuteSide ? size : 180 - size;
@@ -474,13 +489,15 @@ export function parallelLinesLayout(parallel: ParallelLines, width = 400, height
 
   const rad = (deg: number) => (deg * Math.PI) / 180;
   const centre = { x: width / 2, y: height / 2 };
+  // Two lines crossing: one line, through the middle, and the line across it.
+  const one = parallel.crossing === true;
   const gap = height * 0.37;
-  const yTop = centre.y - gap / 2;
-  const yBottom = centre.y + gap / 2;
-  const reach = gap / 2 / Math.sin(rad(lean));
+  const yTop = one ? centre.y : centre.y - gap / 2;
+  const yBottom = one ? centre.y : centre.y + gap / 2;
+  const reach = one ? 0 : gap / 2 / Math.sin(rad(lean));
   const top = { x: centre.x + reach * Math.cos(rad(lean)), y: yTop };
   const bottom = { x: centre.x - reach * Math.cos(rad(lean)), y: yBottom };
-  const extra = 46;
+  const extra = one ? 110 : 46;
   const crossing = {
     x1: bottom.x - extra * Math.cos(rad(lean)),
     y1: bottom.y + extra * Math.sin(rad(lean)),
@@ -507,10 +524,13 @@ export function parallelLinesLayout(parallel: ParallelLines, width = 400, height
 
   const margin = width * 0.09;
   return {
-    lines: [
-      { x1: margin, x2: width - margin, y: yTop, name: parallel.lines?.[0] },
-      { x1: margin, x2: width - margin, y: yBottom, name: parallel.lines?.[1] },
-    ],
+    parallel: !one,
+    lines: one
+      ? [{ x1: margin, x2: width - margin, y: yTop, name: parallel.lines?.[0] }]
+      : [
+          { x1: margin, x2: width - margin, y: yTop, name: parallel.lines?.[0] },
+          { x1: margin, x2: width - margin, y: yBottom, name: parallel.lines?.[1] },
+        ],
     crossing,
     top,
     bottom,

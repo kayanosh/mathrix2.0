@@ -13,6 +13,7 @@ import {
   altitudeFoot,
   isDiagonal,
   isHeightMark,
+  labelLength,
   quadrilateralPoints,
   shapeHeight,
   tidyShapeBlock,
@@ -104,9 +105,9 @@ function scaleAndCenter(
   }));
 }
 
+/** A side's length from its label: "5 cm" is 5; "x" and "2x cm" are not lengths. */
 function parseSideLength(label: string): number | null {
-  const m = label.match(/([\d.]+)/);
-  return m ? parseFloat(m[1]) : null;
+  return labelLength(label);
 }
 
 /** Build a triangle from 3 known angles (degrees) using the sine rule. */
@@ -197,8 +198,15 @@ function computeTriangleFromData(
   if (rightDef && labels.includes(rightDef.vertex)) {
     const rv = rightDef.vertex;
     const others = labels.filter((l) => l !== rv);
-    const l0 = sideMap[`${rv}-${others[0]}`] ?? sideMap[`${others[0]}-${rv}`] ?? 3;
-    const l1 = sideMap[`${rv}-${others[1]}`] ?? sideMap[`${others[1]}-${rv}`] ?? 4;
+    let l0: number | undefined = sideMap[`${rv}-${others[0]}`];
+    let l1: number | undefined = sideMap[`${rv}-${others[1]}`];
+    // One leg to find and the hypotenuse given: the leg is drawn its true
+    // length. Drawn 3 units long, a 15 cm leg looked shorter than an 8 cm one.
+    const hyp = sideMap[`${others[0]}-${others[1]}`];
+    if (hyp && l0 && !l1 && hyp > l0) l1 = Math.sqrt(hyp * hyp - l0 * l0);
+    if (hyp && l1 && !l0 && hyp > l1) l0 = Math.sqrt(hyp * hyp - l1 * l1);
+    l0 ??= 3;
+    l1 ??= 4;
     return buildRightTriangle(labels, rv, others, l0, l1, cx, cy, r);
   }
 

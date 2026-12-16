@@ -169,8 +169,10 @@ export type CrossingCorner = "above-left" | "above-right" | "below-left" | "belo
 export interface ParallelLines {
   /** Names of the two parallel lines, top then bottom, e.g. ["AB", "CD"]. */
   lines?: [string, string];
-  /** The angles marked where the crossing line meets each parallel line. */
-  angles: { at: "top" | "bottom"; corner: CrossingCorner; label: string }[];
+  /** The angles marked where the crossing line meets each parallel line. `size` is how big it is drawn, when its label is algebra ("3x°" with x = 35 is 105). */
+  angles: { at: "top" | "bottom"; corner: CrossingCorner; label: string; size?: number }[];
+  /** Only one line, crossed by another: "two straight lines cross", "angles on a straight line". No parallel arrows. */
+  crossing?: boolean;
 }
 
 export interface LabeledShapeBlock {
@@ -195,6 +197,8 @@ export interface LabeledShapeBlock {
   rectilinear?: RectilinearShape;
   /** For cuboids: [length, width, height] shown as edge labels */
   dimensions?: [number, number, number];
+  /** For cuboids: which of the three edge labels to show; a size the question never gives is drawn but not written. */
+  dimensionsShown?: [boolean, boolean, boolean];
   /** Vertex labels and optional explicit coordinates (usually omitted — renderer computes layout) */
   vertices?: { label: string; position?: Point2D }[];
   sides?: SideLabel[];

@@ -50,7 +50,10 @@ export default function CuboidRenderer({ block, baseDelay }: Props) {
   const dx = depthX * k;
   const dy = depthY * k;
   const ox = (width - fw - dx) / 2;
-  const oy = (height - fh + dy) / 2;
+  // The front's bottom edge, with the cuboid (front height plus the depth
+  // going up) centred top to bottom. Taken as (height - fh + dy) / 2, a tall
+  // cuboid was pushed off the top of its picture.
+  const oy = (height + fh + dy) / 2;
 
   // Front face corners (A bottom-left, B bottom-right, C top-right, D top-left)
   const A = { x: ox, y: oy };
@@ -153,9 +156,10 @@ export default function CuboidRenderer({ block, baseDelay }: Props) {
         ))}
         {dims
           ? [
-              label((A.x + B.x) / 2, A.y + 22, shown(dims?.[0], l), 0),
-              label(A.x - 22, (A.y + D.y) / 2, shown(dims?.[2], h), 1),
-              label((B.x + B2.x) / 2 + 16, (B.y + B2.y) / 2 + 10, shown(dims?.[1], w), 2),
+              // A size the question never gives is drawn but not written (lib/question-diagram.ts fitDiagramToQuestion).
+              block.dimensionsShown?.[0] !== false && label((A.x + B.x) / 2, A.y + 22, shown(dims?.[0], l), 0),
+              block.dimensionsShown?.[2] !== false && label(A.x - 22, (A.y + D.y) / 2, shown(dims?.[2], h), 1),
+              block.dimensionsShown?.[1] !== false && label((B.x + B2.x) / 2 + 16, (B.y + B2.y) / 2 + 10, shown(dims?.[1], w), 2),
             ]
           : null}
       </svg>

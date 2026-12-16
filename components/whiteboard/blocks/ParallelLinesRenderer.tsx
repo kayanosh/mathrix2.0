@@ -48,15 +48,15 @@ export default function ParallelLinesRenderer({ block, baseDelay }: Props) {
               transition={{ delay: baseDelay + i * 0.25, duration: 0.4 }}
             >
               <line x1={line.x1} y1={line.y} x2={line.x2} y2={line.y} stroke={LINE} strokeWidth="2.25" strokeLinecap="round" />
-              {/* the arrow that says "parallel" */}
-              <path
+              {/* the arrow that says "parallel"; none when two lines only cross */}
+              {layout.parallel && <path
                 d={`M ${mid - 7},${line.y - 6} L ${mid + 3},${line.y} L ${mid - 7},${line.y + 6}`}
                 fill="none"
                 stroke={LINE}
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-              />
+              />}
               {line.name && line.name.length >= 2 && (
                 <>
                   <text x={line.x1 - 12} y={line.y} textAnchor="middle" dominantBaseline="middle" fill={INK} fontSize="16" fontWeight="bold" fontFamily="var(--font-hand), cursive">

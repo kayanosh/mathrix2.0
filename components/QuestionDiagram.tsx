@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import BlockRenderer from "@/components/whiteboard/BlockRenderer";
 import CircleTheoremDiagram from "@/components/CircleTheoremDiagram";
 import { QuestionModeContext } from "@/components/whiteboard/blocks/question-mode";
-import { markPointsOnSides, type QuestionDiagram as Diagram } from "@/lib/question-diagram";
+import { fitDiagramToQuestion, type QuestionDiagram as Diagram } from "@/lib/question-diagram";
 
 /** The site's ordinary type: a question's picture is printed, not handwritten. */
 const PLAIN_TYPE = 'var(--font-brand), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
@@ -21,12 +21,12 @@ export default function QuestionDiagram({
   className = "",
 }: {
   diagram: Diagram | undefined;
-  /** The question's words, for the points it puts on the shape's sides (P on OA) that a saved picture may lack. */
+  /** The question's words, to put the picture right by them (lib/question-diagram.ts fitDiagramToQuestion), for a saved sheet too. */
   question?: string;
   className?: string;
 }) {
   if (!given) return null;
-  const diagram = question ? markPointsOnSides(question, given) : given;
+  const diagram = question ? fitDiagramToQuestion(question, given) : given;
   return (
     <figure
       className={`my-3 w-full max-w-md rounded-xl border border-gray-200 bg-white p-3 ${className}`}

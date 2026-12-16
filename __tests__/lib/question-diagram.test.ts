@@ -2,7 +2,7 @@
  * @jest-environment node
  */
 import { barScale, niceAxis, stepsAlong } from "@/components/whiteboard/blocks/question-mode";
-import { describeDiagram, diagramProblems, evaluatePlot, markPointsOnSides, plotMatchesEquation, readDiagram, repairDiagram, wantsDiagram } from "@/lib/question-diagram";
+import { describeDiagram, diagramProblems, evaluatePlot, fitDiagramToQuestion, markPointsOnSides, plotMatchesEquation, readDiagram, repairDiagram, wantsDiagram } from "@/lib/question-diagram";
 
 const triangle = (sides: Array<[string, string, string]>, angles: Array<{ vertex: string; label: string; right?: boolean }> = []) =>
   readDiagram({
@@ -390,5 +390,73 @@ describe("points part-way along a side", () => {
   it("is added when a new sheet's picture is repaired", () => {
     const d = repairDiagram("$\\overrightarrow{OA}=\\mathbf{a}$. $P$ lies on $OA$ with $\\overrightarrow{OP}=\\frac{3}{4}\\mathbf{a}$.", "$x$", triangle);
     expect(d.type === "labeled_shape" && d.pointsOnSides).toEqual([{ label: "P", from: "O", to: "A", t: 0.75 }]);
+  });
+});
+
+describe("a picture put right by its question", () => {
+  const parallel = (angles: { at: "top" | "bottom"; corner: "above-left" | "above-right" | "below-left" | "below-right"; label: string }[]) =>
+    ({ type: "labeled_shape" as const, shape: "parallel_lines" as const, parallel: { angles } });
+  const sizes = (d: ReturnType<typeof fitDiagramToQuestion>) => (d.type === "labeled_shape" ? d.parallel?.angles.map((a) => a.size) : null);
+
+  it("draws angles written as algebra their true size, not their first number", () => {
+    const crossing = fitDiagramToQuestion(
+      "Two straight lines cross. One of the angles is $3x°$. The angle next to it is $(x + 40)°$. Find $x$.",
+      parallel([{ at: "top", corner: "below-right", label: "$3x°$" }, { at: "top", corner: "below-left", label: "$(x + 40)°$" }]),
+    );
+    expect(sizes(crossing)).toEqual([105, 75]);
+    const alternate = fitDiagramToQuestion(
+      "The diagram shows two parallel lines. Find $x$.",
+      parallel([{ at: "top", corner: "below-right", label: "$(5x - 8)°$" }, { at: "bottom", corner: "above-left", label: "$(3x + 26)°$" }]),
+    );
+    expect(sizes(alternate)).toEqual([77, 77]);
+    const coInterior = fitDiagramToQuestion("Two parallel lines. Find $x$.", parallel([{ at: "top", corner: "below-right", label: "74°" }, { at: "bottom", corner: "above-right", label: "x" }]));
+    expect(sizes(coInterior)).toEqual([74, 106]);
+  });
+
+  it("draws two lines that cross as one line crossed by another, but keeps parallel lines parallel", () => {
+    const cross = fitDiagramToQuestion("Two straight lines cross. One angle is $112°$. Find $x$.", parallel([{ at: "top", corner: "below-right", label: "112°" }, { at: "top", corner: "above-left", label: "x" }]));
+    expect(cross.type === "labeled_shape" && cross.parallel?.crossing).toBe(true);
+    const kept = fitDiagramToQuestion("The diagram shows two parallel lines. Find $x$.", parallel([{ at: "top", corner: "below-right", label: "65°" }, { at: "top", corner: "below-left", label: "x" }]));
+    expect(kept.type === "labeled_shape" && kept.parallel?.crossing).toBeFalsy();
+  });
+
+  it("sizes a triangle's angles written as algebra so they add to 180°", () => {
+    const d = fitDiagramToQuestion("The angles in a triangle are $(x + 20)°$, $2x°$ and $40°$. Find $x$.", {
+      type: "labeled_shape", shape: "triangle", vertices: [{ label: "A" }, { label: "B" }, { label: "C" }],
+      angles: [{ vertex: "A", label: "$(x + 20)°$", degrees: 0 }, { vertex: "B", label: "$2x°$", degrees: 0 }, { vertex: "C", label: "40°", degrees: 40 }],
+    });
+    expect(d.type === "labeled_shape" && d.angles?.map((a) => a.degrees)).toEqual([60, 80, 40]);
+  });
+
+  it("labels only the cuboid edges the question gives a length for", () => {
+    const cuboid = (dimensions: [number, number, number]) => ({ type: "labeled_shape" as const, shape: "cuboid" as const, dimensions });
+    const shown = (q: string, dims: [number, number, number]) => {
+      const d = fitDiagramToQuestion(q, cuboid(dims));
+      return d.type === "labeled_shape" ? d.dimensionsShown ?? "all" : null;
+    };
+    expect(shown("The smaller cuboid has a volume of $343\\text{ cm}^3$. Work out the volume of the larger.", [3, 4, 5])).toEqual([false, false, false]);
+    expect(shown("A model at a scale of $1:20$ has volume $0.015\\text{ m}^3$.", [1, 2, 3])).toEqual([false, false, false]);
+    expect(shown("A cuboid has length $3$ cm and width $4$ cm.", [3, 4, 5])).toEqual([true, true, false]);
+    expect(shown("A cuboid is $6$ cm by $8$ cm by $3$ cm.", [6, 8, 3])).toBe("all");
+  });
+
+  it("labels a circle with its diameter when the question gives the diameter", () => {
+    const d = fitDiagramToQuestion("A cylinder has diameter $10\\text{ cm}$ and height $8\\text{ cm}$.", { type: "labeled_shape", shape: "circle", circle: { radius: "5 cm", showRadius: true } });
+    expect(d.type === "labeled_shape" && d.circle).toEqual({ radius: undefined, showRadius: false, diameter: "10 cm", showDiameter: true });
+    const radius = { type: "labeled_shape" as const, shape: "circle" as const, circle: { radius: "5 cm", showRadius: true } };
+    expect(fitDiagramToQuestion("A circle has radius $5$ cm. Find its diameter.", radius)).toBe(radius);
+  });
+});
+
+describe("labels that are algebra", () => {
+  it("are not read as a size from their first number", () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { isAlgebraLabel, labelLength, parallelLinesLayout } = require("@/lib/shape-geometry");
+    for (const label of ["3x°", "$(x + 40)°$", "(5x − 8)°", "2y cm"]) expect([isAlgebraLabel(label), labelLength(label)]).toEqual([true, null]);
+    for (const [label, n] of [["65°", 65], ["12m", 12], ["5 cm", 5], ["AB = 5 cm", 5], ["2.4 litres", 2.4]] as const) expect(labelLength(label)).toBe(n);
+    // "3x°" no longer leans the crossing line at 3°: with nothing to go on it keeps its usual lean.
+    expect(parallelLinesLayout({ angles: [{ at: "top", corner: "below-right", label: "$3x°$" }] }).lean).toBe(60);
+    expect(parallelLinesLayout({ angles: [{ at: "top", corner: "below-right", label: "$3x°$", size: 105 }] }).lean).toBe(75);
+    expect(parallelLinesLayout({ crossing: true, angles: [] }).lines).toHaveLength(1);
   });
 });

@@ -32,7 +32,7 @@ import type {
   TreeBranch,
   VennDiagramBlock,
 } from "@/types/whiteboard";
-import { describeShape, labelLength, tidyShapeBlock } from "@/lib/shape-geometry";
+import { describeShape, isAlgebraLabel, labelLength, tidyShapeBlock } from "@/lib/shape-geometry";
 import { CIRCLE_RULE, circleLabels, circleProblems, describeCircle, fitCircle, readCircleDiagram, type CircleTheoremBlock } from "@/lib/circle-diagram";
 
 /* eslint-disable @typescript-eslint/no-require-imports */
@@ -379,6 +379,116 @@ export function markPointsOnSides(question: string, d: QuestionDiagram): Questio
   return { ...d, pointsOnSides: placed, ...(joins.length ? { joins } : {}) };
 }
 
+/**
+ * An angle's label as a + b·x, in its one letter: "$(x + 40)°$" is
+ * { a: 40, b: 1, letter: "x" }, "65°" is { a: 65, b: 0 }. Null for anything else.
+ */
+function linearLabel(label: string): { a: number; b: number; letter?: string } | null {
+  const plain = String(label ?? "")
+    .replace(/\$|°|\\circ|\^\s*\{?\s*\}?|\s+/g, "")
+    .replace(/[−–]/g, "-");
+  if (/^\d+(?:\.\d+)?$/.test(plain)) return { a: Number(plain), b: 0 };
+  const letters = [...new Set(plain.match(/[a-z]/gi) ?? [])];
+  if (letters.length !== 1 || !/^[\da-z.+\-()*]+$/i.test(plain)) return null;
+  const letter = letters[0];
+  const fn = plain
+    .replace(new RegExp(letter, "g"), "x")
+    .replace(/(\d)\s*(?=[x(])/g, "$1*")
+    .replace(/\)\s*(?=[\dx(])/g, ")*");
+  const [v0, v1, v2] = [0, 1, 2].map((x) => evaluatePlot(fn, x));
+  if (![v0, v1, v2].every(Number.isFinite) || Math.abs(v2 - v0 - 2 * (v1 - v0)) > 1e-9) return null;
+  return { a: v0, b: v1 - v0, letter };
+}
+
+/**
+ * How big to draw two marked angles whose labels are algebra: solved from how
+ * they are placed (equal, or adding to 180°), so "3x°" next to "(x + 40)°" on
+ * a straight line is drawn as 105° and 75°, not as 3° from its first number.
+ */
+function sizeMarkedAngles(p: ParallelLines): ParallelLines {
+  if (p.angles.length !== 2 || p.angles.every((a) => a.size !== undefined)) return p;
+  const [l1, l2] = p.angles.map((a) => linearLabel(a.label));
+  if (!l1 || !l2 || (l1.letter && l2.letter && l1.letter !== l2.letter) || (l1.b === 0 && l2.b === 0)) return p;
+  const { equal } = parallelRelation(p.angles[0], p.angles[1]);
+  const denominator = equal ? l1.b - l2.b : l1.b + l2.b;
+  if (Math.abs(denominator) < 1e-12) return p;
+  const x = equal ? (l2.a - l1.a) / denominator : (180 - l1.a - l2.a) / denominator;
+  const sizes = [l1.a + l1.b * x, l2.a + l2.b * x];
+  if (!sizes.every((v) => v > 0 && v < 180)) return p;
+  return { ...p, angles: p.angles.map((a, i) => ({ ...a, size: Number(sizes[i].toFixed(6)) })) };
+}
+
+/** A triangle's angles, when they are given as algebra in one letter: sized so they add to 180°. */
+function sizeTriangleAngles(d: LabeledShapeBlock): LabeledShapeBlock {
+  const angles = d.angles ?? [];
+  if (d.shape !== "triangle" || angles.length !== 3 || angles.every((a) => a.degrees > 0)) return d;
+  const forms = angles.map((a) => (a.degrees > 0 && !isAlgebraLabel(a.label) ? { a: a.degrees, b: 0 } : linearLabel(a.label)));
+  if (forms.some((f) => !f) || new Set(forms.map((f) => f!.letter).filter(Boolean)).size !== 1) return d;
+  const b = forms.reduce((s, f) => s + f!.b, 0);
+  if (Math.abs(b) < 1e-12) return d;
+  const x = (180 - forms.reduce((s, f) => s + f!.a, 0)) / b;
+  const sizes = forms.map((f) => f!.a + f!.b * x);
+  if (!sizes.every((v) => v > 0 && v < 180)) return d;
+  return { ...d, angles: angles.map((a, i) => ({ ...a, degrees: Number(sizes[i].toFixed(6)) })) };
+}
+
+/**
+ * The lengths a question's words give, each a number with its unit: "$3$ cm
+ * by $4\text{ cm}$" gives 3 and 4. Not an area or a volume ("343 cm³"), and
+ * not a number without a unit (the 1 of a scale of 1 : 20).
+ */
+function lengthsInQuestion(question: string): number[] {
+  const text = String(question ?? "")
+    .replace(/\\text\{([^{}]*)\}|\\mathrm\{([^{}]*)\}/g, " $1$2 ")
+    .replace(/\$/g, " ")
+    .replace(/(?<=\d),(?=\d{3})/g, "");
+  return [...text.matchAll(/(\d+(?:\.\d+)?)\s*(?:mm|cm|km|m|metres?|centimetres?)(?![a-z])(?!\s*(?:\^|²|³))/gi)].map((m) => Number(m[1]));
+}
+
+/**
+ * A picture put right by its question's words, so it says what the question
+ * says and no more. Run when a sheet is written (repairDiagram) and again when
+ * a picture is shown, so a saved sheet is put right too.
+ *
+ * - Points part-way along sides (markPointsOnSides).
+ * - Angles written as algebra drawn their true size, not their first number.
+ * - "Two straight lines cross" (or one straight line) drawn as one line
+ *   crossed by another, not as two parallel lines.
+ * - A cuboid's edge labelled only with sizes the question gives: a writer made
+ *   up the rest, and a cuboid "of volume 343 cm³" was labelled 3, 4 and 5.
+ * - A circle labelled with its diameter when the question gives the diameter:
+ *   labelled with the radius, the picture halved it for the pupil.
+ */
+export function fitDiagramToQuestion(question: string, given: QuestionDiagram): QuestionDiagram {
+  const d = markPointsOnSides(question, given);
+  if (d.type !== "labeled_shape") return d;
+  const text = String(question ?? "");
+
+  if (d.shape === "parallel_lines" && d.parallel) {
+    const sized = sizeMarkedAngles(d.parallel);
+    const crossing = sized.angles.every((a) => a.at === "top") && !/parallel/i.test(text);
+    return sized === d.parallel && !crossing ? d : { ...d, parallel: crossing ? { ...sized, crossing: true } : sized };
+  }
+
+  if (d.shape === "triangle") return sizeTriangleAngles(d);
+
+  if (d.shape === "cuboid" && d.dimensions && !d.dimensionsShown) {
+    const given = lengthsInQuestion(text);
+    const shown = d.dimensions.map((n) => given.some((g) => Math.abs(g - Number(n)) < 1e-9)) as [boolean, boolean, boolean];
+    return shown.every(Boolean) ? d : { ...d, dimensionsShown: shown };
+  }
+
+  if (d.shape === "circle" && d.circle?.radius && !d.circle.diameter && /diameter/i.test(text)) {
+    const r = labelLength(d.circle.radius);
+    const given = lengthsInQuestion(text);
+    if (r && given.includes(2 * r) && !given.includes(r)) {
+      const diameter = d.circle.radius.replace(/\d+(?:\.\d+)?/, String(2 * r));
+      return { ...d, circle: { ...d.circle, radius: undefined, showRadius: false, diameter, showDiameter: true } };
+    }
+  }
+  return d;
+}
+
 const near = (a: number, b: number, tolerance = 0.01) => Math.abs(a - b) <= tolerance * Math.max(1, Math.abs(a), Math.abs(b));
 
 /**
@@ -391,7 +501,7 @@ const near = (a: number, b: number, tolerance = 0.01) => Math.abs(a - b) <= tole
 export function repairDiagram(question: string, answer: string, given: QuestionDiagram): QuestionDiagram {
   // A circle's points are placed so its angles are the sizes the question says.
   if (given.type === "circle_theorem") return fitCircle(given, answerAngle(answer));
-  const d = markPointsOnSides(question, given);
+  const d = fitDiagramToQuestion(question, given);
   if (d.type !== "labeled_shape" || d.shape !== "triangle") return d;
   const corners = (d.vertices ?? []).map((v) => v.label);
   const angles = d.angles ?? [];
