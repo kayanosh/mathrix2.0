@@ -6,10 +6,10 @@
  */
 import { mathsAnswersEquivalent } from "./ks2-maths-accuracy";
 
-// Units after a number (spaces are already gone: "13cm"), and degree signs anywhere.
+// Units after a number or π (spaces are already gone: "13cm", "9πcm^2"), and degree signs anywhere.
 // A one-letter unit (m, g, l, s, h) only at the very end, so "3m + 2" keeps its m.
 const UNITS =
-  /(?<=[\d)])(?:km\/h|m\/s\^?2|m\/s|g\/cm\^?3|cm\^?[23]|m\^?[23]|cm|mm|km|kg|ml|mph|litres?|metres?|seconds?|minutes?|mins?|hours?|hrs?|degrees?|units?|pupils?|people)(?![a-z])|(?<=[\d)])[mglsh]$|(?<=[\d)])%|°|\^\\?circ|\^°/gi;
+  /(?<=[\d)π])(?:km\/h|m\/s\^?2|m\/s|g\/cm\^?3|cm\^?[23]|m\^?[23]|cm|mm|km|kg|ml|mph|litres?|metres?|seconds?|minutes?|mins?|hours?|hrs?|degrees?|units?|pupils?|people)(?![a-z])|(?<=[\d)π])[mglsh]$|(?<=[\d)])%|°|\^\\?circ|\^°/gi;
 
 /** "1 5/12" or "1\frac{5}{12}" as "17/12": once spaces go, a mixed number would read as 15/12. */
 function improper(_: string, sign: string, whole: string, num: string, den: string): string {
@@ -45,6 +45,8 @@ export function plainAnswer(text: string): string {
     .replace(/\\leq?|≤/g, "<=")
     .replace(/\\geq?|≥/g, ">=")
     .replace(/\\pi/g, "π")
+    // π typed as letters: "9pi", "7pi/2", "6 pi".
+    .replace(/(?<![a-z\\])pi(?![a-z])/gi, "π")
     .replace(/\\left|\\right|\\,|\;|\\!|\\quad/g, "")
     .replace(/\^\{([^{}]*)\}/g, "^$1")
     .replace(/[{}]/g, "")
@@ -437,6 +439,51 @@ function sameCombination(x: Combination, y: Combination): boolean {
   return [...keys].every((k) => Math.abs((x.get(k) ?? 0) - (y.get(k) ?? 0)) < 1e-9);
 }
 
+/**
+ * The part of an answer that gives a reason, not a value: "corresponding
+ * angles are equal", "angle in a semicircle", "co-interior angles add to 180°".
+ * A box takes the value; a pupil who types the number alone has answered it.
+ */
+function isReason(part: string): boolean {
+  const words = String(part ?? "")
+    .replace(/\$[^$]*\$/g, " ")
+    .replace(/\\text\{([^{}]*)\}/g, "$1");
+  return !/=/.test(words) && (words.match(/[a-z]{2,}/gi) ?? []).length >= 3;
+}
+
+/** The names of the angle rules a reason gives, to catch a reason that names the wrong one. */
+const ANGLE_RULES = /corresponding|alternate|cointerior|allied|vertically|semicircle|tangent|cyclic|segment|centre|bisect/g;
+
+/**
+ * A transformation in a form two ways of saying it share: "reflect in the
+ * line x = 0", "reflection, y-axis" and "Reflection in the $y$-axis" are all
+ * "reflectionyaxis".
+ */
+function transformationWords(text: string): string {
+  return wordKey(
+    String(text ?? "")
+      .replace(/\$/g, " ")
+      .replace(/\b(?:the\s+)?(?:line\s+)?x\s*=\s*0(?![\d.])/gi, " y-axis ")
+      .replace(/\b(?:the\s+)?(?:line\s+)?y\s*=\s*0(?![\d.])/gi, " x-axis ")
+      .replace(/\breflect(?:ed|s)?\b/gi, "reflection")
+      .replace(/\brotate(?:d|s)?\b/gi, "rotation")
+      .replace(/\btranslate(?:d|s)?\b/gi, "translation")
+      .replace(/\benlarge(?:d|s)?\b/gi, "enlargement")
+      .replace(/[,.;:]/g, " ")
+      .replace(/\bin\b/gi, " "),
+  );
+}
+
+/**
+ * The surds and π a value is written with ("√3,π"), so that a value is only
+ * taken for another written with the same ones: "12 + 6π" for "6π + 12", but
+ * not "√72" for "6√2" (not simplified) or "28.27" for "9π" (not exact).
+ */
+function exactAtoms(s: string): string {
+  const roots = [...new Set([...s.matchAll(/√\(?(\d+)/g)].map((m) => m[1]))].sort();
+  return [...roots.map((r) => `√${r}`), ...(s.includes("π") ? ["π"] : [])].join(",");
+}
+
 export function answerMatches(supplied: string, expected: string): boolean {
   const said = simpleFractions(plainAnswer(supplied));
   const want = simpleFractions(plainAnswer(expected));
@@ -482,8 +529,27 @@ export function answerMatches(supplied: string, expected: string): boolean {
   // Two or more answers ("x = 6 or x = -1", "x < 2 or x > 3", "(1, 6) maximum;
   // (3, 2) minimum"): the same parts, in any order. Each part keeps its signs
   // and its words, so "x > 2 or x < 3" is not "x < 2 or x > 3".
-  const wantParts = answerParts(expected).map(partKey);
+  // A value and the reason for it ("65°, corresponding angles are equal"):
+  // the value is what is typed, with or without the reason.
+  const expectedParts = answerParts(expected);
+  if (expectedParts.length > 1 && /\d/.test(expectedParts[0]) && expectedParts.slice(1).every(isReason)) {
+    // A reason typed with it must not name a different rule ("65, alternate" for corresponding angles).
+    const reason = expectedParts.slice(1).join(" ").toLowerCase().replace(/-/g, "");
+    const named = supplied.toLowerCase().replace(/-/g, "").match(ANGLE_RULES) ?? [];
+    if (named.some((rule) => !reason.includes(rule))) return false;
+    return answerMatches(answerParts(supplied)[0] ?? supplied, expectedParts[0]);
+  }
+
+  const wantParts = expectedParts.map(partKey);
   if (wantParts.length > 1) {
+    // Parts named by what they are ("Area = 88 cm², perimeter = 42 cm"), typed
+    // as bare numbers: in the order the question asks for them.
+    const labelled = (p: string) => /[a-z]{3,}/.test(plainAnswer(p).replace(UNITS, ""));
+    const gotParts = answerParts(supplied);
+    if (expectedParts.every(labelled) && !gotParts.some(labelled)) {
+      const got = gotParts.map(partKey);
+      return wantParts.length === got.length && wantParts.every((p, i) => p === got[i]);
+    }
     const need = [...wantParts].sort();
     const got = answerParts(supplied).map(partKey).sort();
     return need.length === got.length && need.every((p, i) => p === got[i]);
@@ -500,10 +566,29 @@ export function answerMatches(supplied: string, expected: string): boolean {
 
   // A word answer ("positive" for "Positive correlation"; "reflection in y axis"
   // for "Reflection in the y-axis").
+  // A transformation, however it is worded: "reflect in x = 0" for "Reflection
+  // in the y-axis". All of it: "reflection" alone does not say which line.
+  const transformation = /^(?:reflection|rotation|translation|enlargement)/.test(transformationWords(expected));
+  if (transformation && transformationWords(supplied) === transformationWords(expected)) return true;
+
   if (!/\d/.test(a) && !/\d/.test(b)) {
     const said = wordKey(supplied);
     const want = wordKey(expected);
-    if (said === want || (said.length >= 4 && want.includes(said))) return true;
+    if (said === want || (!transformation && said.length >= 4 && want.includes(said))) return true;
+  }
+
+  // The same exact value written another way, with the same surds and π:
+  // "12 + 6π" for "(6π + 12)", "3.5π" for "7π/2", "(1 + √3)/2" for "(√3 + 1)/2".
+  // Not a surd left in the bottom of a fraction when the answer has none.
+  if (/[π√]/.test(b)) {
+    const left = afterEquals(a);
+    const right = afterEquals(b);
+    const need = valuesOf(right);
+    const got = valuesOf(left);
+    const rootBelow = (t: string) => /\/\(?√/.test(t);
+    if (need?.length === 1 && got?.length === 1 && exactAtoms(left) === exactAtoms(right) && (!rootBelow(left) || rootBelow(right))) {
+      return Math.abs(need[0] - got[0]) < 1e-9 * Math.max(1, Math.abs(need[0]));
+    }
   }
 
   // One value: compare it exactly (fractions, decimals, money).

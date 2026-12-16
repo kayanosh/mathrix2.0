@@ -171,6 +171,46 @@ describe("grade 1–7 answers", () => {
     expect(answerMatches("2b + 3a", "$3\\mathbf{a} + 2\\mathbf{b}$")).toBe(true);
   });
 
+  it("accepts an answer in terms of π without its unit, or with π typed as letters", () => {
+    for (const typed of ["9π", "9pi", "9 PI", "9π cm²", "9π cm^2"]) expect(answerMatches(typed, "$9\\pi$ cm$^2$")).toBe(true);
+    for (const typed of ["45π", "45pi"]) expect(answerMatches(typed, "$45\\pi\\text{ cm}^3$")).toBe(true);
+    for (const typed of ["9", "28.27", "28.3"]) expect(answerMatches(typed, "$9\\pi$ cm$^2$")).toBe(false);
+  });
+
+  it("accepts the same exact value written another way, with the same surds and π", () => {
+    for (const typed of ["12+6π", "6pi + 12", "(6π+12) cm"]) expect(answerMatches(typed, "$(6\\pi+12)$ cm")).toBe(true);
+    for (const typed of ["3.5π", "7pi/2", "7/2π"]) expect(answerMatches(typed, "$\\frac{7\\pi}{2}$ cm")).toBe(true);
+    for (const typed of ["(1+√3)/2", "√3/2 + 1/2"]) expect(answerMatches(typed, "$\\frac{\\sqrt{3}+1}{2}$")).toBe(true);
+    // Not simplified, not exact, or a surd left in the bottom: another answer.
+    expect(answerMatches("√72", "$6\\sqrt{2}$ cm")).toBe(false);
+    expect(answerMatches("8.49", "$6\\sqrt{2}$ cm")).toBe(false);
+    expect(answerMatches("1+1/√3", "$\\frac{3+\\sqrt{3}}{3}$")).toBe(false);
+    expect(answerMatches("18π", "$(6\\pi+12)$ cm")).toBe(false);
+  });
+
+  it("accepts an angle without the reason given with it, but not with the wrong reason", () => {
+    const want = "$65°$, corresponding angles are equal";
+    for (const typed of ["65", "65°", "65 degrees", "65, corresponding angles", "65 corresponding"]) expect(answerMatches(typed, want)).toBe(true);
+    for (const typed of ["115", "65, alternate angles are equal", "65 co-interior"]) expect(answerMatches(typed, want)).toBe(false);
+    for (const typed of ["90", "x = 90", "x=90°"]) expect(answerMatches(typed, "$x = 90°$, angle in a semicircle")).toBe(true);
+    expect(answerMatches("106", "$106°$, co-interior angles add to $180°$")).toBe(true);
+  });
+
+  it("keeps parts named by what they are in the order asked, when typed as bare numbers", () => {
+    const want = "Area $=88\\text{ cm}^2$, perimeter $=42\\text{ cm}$";
+    for (const typed of ["88, 42", "88cm² and 42cm", "area 88, perimeter 42"]) expect(answerMatches(typed, want)).toBe(true);
+    for (const typed of ["42, 88", "42cm, 88cm²", "88"]) expect(answerMatches(typed, want)).toBe(false);
+    expect(answerMatches("-1, 6", "$x = 6$ or $x = -1$")).toBe(true);
+  });
+
+  it("reads a transformation however it is worded, but wants all of it", () => {
+    const want = "Reflection in the $y$-axis";
+    for (const typed of ["reflection in the y-axis", "reflection in y axis", "reflect in the y-axis", "reflection in x = 0", "reflection in the line x=0", "reflection, y-axis"]) {
+      expect(answerMatches(typed, want)).toBe(true);
+    }
+    for (const typed of ["reflection", "reflection in the x-axis", "reflection in y = 0", "rotation"]) expect(answerMatches(typed, want)).toBe(false);
+  });
+
   it("reads \\left( as a bracket, not as ≤ followed by 'ft'", () => {
     expect(plainAnswer("$8\\left(n+1\\right)$")).toBe("8(n+1)");
   });
