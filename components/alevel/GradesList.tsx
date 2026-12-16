@@ -26,11 +26,13 @@ export default function GradesList({ topics, questionIds }: { topics: ALevelTopi
           </a>
         ))}
       </nav>
+      {/* Two grades to a row on a wide screen, in order E, D / C, B / A, A*. */}
+      <div className="mt-6 grid grid-cols-1 items-start gap-4 lg:grid-cols-2 [&>*]:min-w-0">
       {ALEVEL_GRADES.map((g) => {
         const list = GRADE_TOPICS[g].map((id) => byId.get(id)).filter((t): t is ALevelTopic => !!t);
         const ids = list.flatMap((t) => questionIds[t.id] ?? []);
         return (
-          <section key={g} id={`grade-${g === "A*" ? "a-star" : g.toLowerCase()}`} className="mt-6 scroll-mt-28 rounded-2xl border border-gray-200 overflow-hidden">
+          <section key={g} id={`grade-${g === "A*" ? "a-star" : g.toLowerCase()}`} className="scroll-mt-28 rounded-2xl border border-gray-200 overflow-hidden">
             <div className="flex items-center gap-3 bg-gray-50 px-4 py-3">
               <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg font-extrabold ${GRADE_COLOUR[g]}`}>{g}</span>
               <span className="min-w-0 flex-1">
@@ -44,7 +46,7 @@ export default function GradesList({ topics, questionIds }: { topics: ALevelTopi
             <ul>
               {list.map((t) => (
                 <li key={t.id} className="flex items-center border-t border-gray-100">
-                  <Link href={`/a-level/topics/${t.id}`} className="flex min-w-0 flex-1 items-center gap-3 px-4 py-3 hover:bg-gray-50">
+                  <Link href={`/a-level/topics/${t.id}`} className="flex min-w-0 flex-1 items-center gap-3 px-4 py-2.5 hover:bg-gray-50">
                     <ProgressRing value={shareRight(progress, questionIds[t.id] ?? [])} />
                     <span className="min-w-0 flex-1">
                       <span className="block font-medium text-gray-900">{t.name}</span>
@@ -67,6 +69,7 @@ export default function GradesList({ topics, questionIds }: { topics: ALevelTopi
           </section>
         );
       })}
+      </div>
     </>
   );
 }

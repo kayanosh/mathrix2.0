@@ -22,7 +22,7 @@ export default async function ALevelPastPapersPage({ searchParams }: { searchPar
   return (
     <div className="min-h-screen bg-white text-gray-900">
       <ALevelHeader back={{ href: "/a-level", label: "A-level Maths" }} />
-      <main className="max-w-4xl mx-auto px-4 py-8 sm:py-12">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         <p className="text-sm font-semibold text-indigo-600">A-level Maths</p>
         <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-gray-900">Past papers</h1>
         <p className="mt-2 max-w-2xl text-gray-600">
@@ -73,7 +73,7 @@ export default async function ALevelPastPapersPage({ searchParams }: { searchPar
             </a>
           </div>
         ) : (
-          <div className="mt-8 space-y-6">
+          <div className="mt-8 grid grid-cols-1 items-start gap-4 lg:grid-cols-2 [&>*]:min-w-0">
             {series.map((s) => (
               <section key={s.label} className="rounded-2xl border border-gray-200 px-4 py-3">
                 <h2 className="font-semibold text-gray-900">{s.label}</h2>

@@ -36,7 +36,7 @@ export default function ALevelFormulaePage() {
   return (
     <div className="min-h-screen bg-white text-gray-900">
       <ALevelHeader back={{ href: "/a-level", label: "A-level Maths" }} />
-      <main className="max-w-5xl mx-auto px-4 py-8 sm:py-12">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         <p className="text-sm font-semibold text-indigo-600">A-level Maths</p>
         <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-gray-900">Formulae</h1>
         <p className="mt-2 max-w-2xl text-gray-600">

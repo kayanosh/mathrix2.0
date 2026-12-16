@@ -40,7 +40,7 @@ export default function ALevelHub() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-indigo-50/70 via-white to-white text-gray-900">
       <ALevelHeader />
-      <main className="max-w-5xl mx-auto px-4 py-6 sm:py-10">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
           <div>
             <p className="text-sm font-semibold text-indigo-600">Years 12 and 13 · Pure, Statistics and Mechanics</p>
