@@ -76,6 +76,14 @@ describe("a graph is the line it says it is", () => {
     expect(evaluatePlot("2*x + 1", 3)).toBe(7);
     expect(evaluatePlot("x^2 - 4", 3)).toBe(5);
     expect(Number.isNaN(evaluatePlot("alert(1)", 3))).toBe(true);
+    // As Mr Mathrix writes them: Math. names, a guard near an asymptote, sec, cosec, cot, ln, e.
+    expect(evaluatePlot("x <= 2*Math.PI && Math.abs(Math.cos(x)) >= 0.2 ? 1/Math.cos(x) : NaN", 1)).toBeCloseTo(1 / Math.cos(1));
+    expect(evaluatePlot("Math.sin(x) + Math.PI", 0)).toBeCloseTo(Math.PI);
+    expect(evaluatePlot("sec(x)", 1)).toBeCloseTo(1 / Math.cos(1));
+    expect(evaluatePlot("cosec(x) + cot(x)", 1)).toBeCloseTo(1 / Math.sin(1) + Math.cos(1) / Math.sin(1));
+    expect(evaluatePlot("ln(x)", Math.E)).toBeCloseTo(1);
+    expect(evaluatePlot("2*e**x", 0)).toBeCloseTo(2);
+    expect(Number.isNaN(evaluatePlot("x > 0 ? alert(1) : NaN", 3))).toBe(true);
   });
 
   it("matches the written equation to the line drawn", () => {

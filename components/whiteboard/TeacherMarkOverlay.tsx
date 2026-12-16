@@ -44,13 +44,24 @@ export default function TeacherMarkOverlay({ containerRef, mark, delay }: Props)
       (container.querySelector(".katex") as HTMLElement | null);
     if (!target || cRect.width === 0) return;
 
-    const tRect = target.getBoundingClientRect();
+    // The whole of the tagged maths. KaTeX sets a fraction's top and bottom
+    // outside its own box (the box is one line high), so the box alone put
+    // the mark through the numerator: the extent of everything inside it.
+    let { left, top, right, bottom } = target.getBoundingClientRect();
+    for (const el of Array.from(target.querySelectorAll("*"))) {
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) continue;
+      left = Math.min(left, r.left);
+      top = Math.min(top, r.top);
+      right = Math.max(right, r.right);
+      bottom = Math.max(bottom, r.bottom);
+    }
     setMeasured({
       rect: {
-        x: tRect.left - cRect.left,
-        y: tRect.top - cRect.top,
-        width: tRect.width,
-        height: tRect.height,
+        x: left - cRect.left,
+        y: top - cRect.top,
+        width: right - left,
+        height: bottom - top,
       },
       container: { w: cRect.width, h: cRect.height },
     });

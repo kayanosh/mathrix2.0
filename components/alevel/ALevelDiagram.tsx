@@ -108,8 +108,18 @@ function Graph({ d }: { d: ALevelGraph }) {
         const runs = curvePoints(c, d.xRange, d.yRange);
         const last = runs[runs.length - 1]?.[runs[runs.length - 1].length - 1];
         if (!last) return null;
+        // Near the right edge, end the label there (above the curve) rather than run off the picture.
+        const x = sx(last[0]) + 4;
+        const tooWide = x + c.label.length * 6.2 > W - 4;
         return (
-          <text key={`cl${i}`} x={Math.min(W - 40, sx(last[0]) + 4)} y={Math.max(12, Math.min(H - 8, sy(last[1])))} fontSize={11} fill={COLOURS[i % COLOURS.length]}>
+          <text
+            key={`cl${i}`}
+            x={tooWide ? W - 4 : x}
+            y={Math.max(12, Math.min(H - 8, sy(last[1]) - (tooWide ? 10 : 0)))}
+            fontSize={11}
+            fill={COLOURS[i % COLOURS.length]}
+            textAnchor={tooWide ? "end" : "start"}
+          >
             {c.label}
           </text>
         );

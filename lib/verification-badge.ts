@@ -41,6 +41,13 @@ export function getVerificationBadge(
   // Nothing to assert — no verification ran (teaching content / pre-verification).
   if (!v && !verified) return null;
 
+  // Asked from a bank question with a hand-checked answer: that settles it,
+  // either way, whatever the other checks could or could not show.
+  if (v?.answerKeyVerified === true) return { level: "verified", label: "Checked against the answer" };
+  if (v?.answerKeyVerified === false) {
+    return { level: "unverified", label: "Doesn't match the checked answer — use Show the answer" };
+  }
+
   // A confidence value with NO passing check behind it asserts nothing.
   //
   // Three code paths (lesson mode, teacher mode, follow-up answers) send

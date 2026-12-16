@@ -26,6 +26,7 @@ import {
 import { casSolve } from "@/lib/cas-solver";
 import { sympySolve, inferSympyTask } from "@/lib/sympy-solver";
 import { buildGroundTruth } from "@/lib/ground-truth";
+import { checkAgainstAnswerKey } from "@/lib/alevel/answer-key";
 import { logAiUsage } from "@/lib/ai-usage-log";
 import type { CallUsage } from "@/lib/ai-cost";
 import { simplifyLanguage } from "@/lib/plain-language";
@@ -120,6 +121,8 @@ async function handlePOST(req: NextRequest) {
       lessonMode = false,
       topic: topicContext,
       subtopics: subtopicsContext,
+      // The bank question this was asked from (alevel:<id>), to check the answer against.
+      answerRef,
     } = body;
 
     if (!messages || !Array.isArray(messages)) {
@@ -374,6 +377,7 @@ async function handlePOST(req: NextRequest) {
             warnings: cachedChecks.warnings,
             crossModelVerified: storedVerification?.crossModelVerified === true,
           };
+          applyAnswerKey(board.verification, answerRef, board.conclusion);
           send("solver_done", {
             whiteboard: board,
             response: whiteboardToLegacy(board),
@@ -382,7 +386,7 @@ async function handlePOST(req: NextRequest) {
           });
           send("verification_done", {
             verification: {
-              confidence: cachedSummary.confidence,
+              confidence: board.verification.confidence,
               casVerified: cachedSummary.casVerified,
               criticVerified: cachedFlags.criticVerified,
               toolChecksPassed: cachedFlags.toolChecksPassed,
@@ -1231,8 +1235,9 @@ async function handlePOST(req: NextRequest) {
     });
     verification.agreementCount = summary.agreementCount;
     verification.confidence = summary.confidence;
-    verification.warnings = [...new Set(verification.warnings)];
     solutionData.casVerified = summary.casVerified;
+    applyAnswerKey(verification, answerRef, solutionData.conclusion);
+    verification.warnings = [...new Set(verification.warnings)];
 
     // Stamp verification onto the response
     solutionData.verification = verification;
@@ -1352,6 +1357,21 @@ async function handlePOST(req: NextRequest) {
  * Called again after a correction, because the flags describe the answer being
  * shown, not the question.
  */
+/**
+ * A question asked from the A-level bank (answerRef "alevel:<id>"): check the
+ * board's answer against that question's hand-checked answer. It settles the
+ * confidence either way: the whiteboard's own checks can't judge a question
+ * that isn't an equation to solve ("write down the asymptotes"), and marked
+ * right answers like that "Not fully verified".
+ */
+function applyAnswerKey(verification: VerificationStatus, answerRef: unknown, conclusion: string | undefined): void {
+  const agrees = checkAgainstAnswerKey(answerRef, conclusion ?? "");
+  if (agrees === null) return;
+  verification.answerKeyVerified = agrees;
+  verification.confidence = agrees ? "high" : "low";
+  if (!agrees) verification.warnings.push("The answer doesn't agree with the question's checked answer");
+}
+
 function applyCasChecks(
   board: WhiteboardResponse,
   verification: VerificationStatus,

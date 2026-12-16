@@ -161,7 +161,7 @@ export function readDiagram(raw: unknown): QuestionDiagram | null {
   }
 }
 
-const FUNCTION_NAMES = new Set(["Math", "sin", "cos", "tan", "sqrt", "abs", "log", "exp", "pow", "PI", "pi"]);
+const FUNCTION_NAMES = new Set(["Math", "sin", "cos", "tan", "sec", "csc", "cosec", "cot", "ln", "sqrt", "abs", "log", "exp", "pow", "PI", "pi", "NaN"]);
 
 /** A line written in one other letter ("12 - t**2/4") is drawn against x, the only letter the graph knows. */
 function inX(fn: string): string {
@@ -173,18 +173,37 @@ function inX(fn: string): string {
 
 // ── Checks ────────────────────────────────────────────────────────────────────
 
+// The reciprocal trig functions and ln, which Math doesn't have.
+const sec = (t: number) => 1 / Math.cos(t);
+const cosec = (t: number) => 1 / Math.sin(t);
+const cot = (t: number) => Math.cos(t) / Math.sin(t);
+
+/**
+ * A plot written with a guard, "x <= 2*Math.PI && Math.abs(Math.cos(x)) >= 0.2 ? 1/Math.cos(x) : NaN",
+ * as Mr Mathrix sometimes writes one near an asymptote: the value part. The graph leaves out what
+ * falls off the picture anyway.
+ */
+function withoutGuard(fn: string): string {
+  const m = fn.match(/^[^?]*\?\s*([^:]+?)\s*:\s*(?:NaN|null|undefined)\s*$/);
+  return m ? m[1] : fn;
+}
+
 /** y for a graph's JavaScript expression, as the graph draws it. NaN when it cannot be worked out. */
 export function evaluatePlot(fn: string, x: number): number {
+  const plot = withoutGuard(fn.trim());
   // Only arithmetic, x and the usual functions: nothing else is run.
-  if (!/^[\dx+\-*/^().,\s]*(?:(?:Math\.)?(?:sin|cos|tan|sqrt|abs|log|exp|pow|PI|pi)[\dx+\-*/^().,\s]*)*$/.test(fn)) return Number.NaN;
-  const expr = fn
+  if (!/^[\dx+\-*/^().,\s]*(?:(?:Math\.)?(?:sin|cos|tan|sec|csc|cosec|cot|ln|sqrt|abs|log|exp|pow|PI|pi|E|e)[\dx+\-*/^().,\s]*)*$/.test(plot)) return Number.NaN;
+  const expr = plot
     .replace(/Math\./g, "")
+    .replace(/\b[eE]\b/g, String(Math.E))
     .replace(/\bx\b/g, `(${x})`)
     .replace(/\bpi\b|\bPI\b/g, String(Math.PI))
+    .replace(/\bcsc\b/g, "cosec")
+    .replace(/\bln\b/g, "log")
     .replace(/\b(sin|cos|tan|sqrt|abs|log|exp|pow)\b/g, "Math.$1")
     .replace(/\^/g, "**");
   try {
-    const y = new Function("Math", `return ${expr}`)(Math);
+    const y = new Function("Math", "sec", "cosec", "cot", `return ${expr}`)(Math, sec, cosec, cot);
     return typeof y === "number" ? y : Number.NaN;
   } catch {
     return Number.NaN;

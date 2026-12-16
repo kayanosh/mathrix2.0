@@ -649,6 +649,12 @@ export interface VerificationStatus {
   crossModelVerified?: boolean;
   /** Number of independent sources (0–4) that agree on the answer */
   agreementCount?: number;
+  /**
+   * For a question asked from the A-level bank: whether the answer agrees with
+   * that question's hand-checked answer (lib/alevel/answer-key.ts). Unset when
+   * there is none to compare with.
+   */
+  answerKeyVerified?: boolean;
 }
 
 export interface WhiteboardResponse {

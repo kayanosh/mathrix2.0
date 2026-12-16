@@ -7,6 +7,7 @@ import { ArrowLeft, Calculator, Check, ClipboardCheck, ListOrdered, MonitorPlay,
 import InlineMath from "@/components/InlineMath";
 import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
 import ALevelDiagram from "@/components/alevel/ALevelDiagram";
+import { describeALevelPicture } from "@/lib/alevel/diagram";
 import { markALevelAnswer } from "@/lib/alevel/answer";
 import { ALEVEL_SETS, type ALevelQuestion, type ALevelSet } from "@/lib/alevel/question";
 import { loadALevelProgress, recordALevelAnswer, type ALevelProgress } from "@/lib/alevel/progress";
@@ -215,7 +216,7 @@ export default function TopicPractice({ topic, questions, initialSet }: { topic:
   const [progress, setProgress] = useState<ALevelProgress>({ right: [], tried: [] });
   // The subtopics are fixed when the whiteboard opens: a new list on each render would make it
   // start its request again (PracticeWhiteboardModal fetches when its props change).
-  const [whiteboard, setWhiteboard] = useState<{ question: string; mode: "teach" | "solve"; subtopics: string[] } | null>(null);
+  const [whiteboard, setWhiteboard] = useState<{ question: string; mode: "teach" | "solve"; subtopics: string[]; answerRef?: string } | null>(null);
 
   useEffect(() => {
     const first = setTimeout(() => setProgress(loadALevelProgress()), 0);
@@ -313,7 +314,15 @@ export default function TopicPractice({ topic, questions, initialSet }: { topic:
               setProgress((p) => recordALevelAnswer(p, q.id, right));
               recordAnswerForRecord({ topicKey: `alevel:${topic.id}`, source: "alevel_practice", correct: right, questionRef: q.id });
             }}
-            onAsk={() => setWhiteboard({ question: q.question.replace(/\$/g, ""), mode: "solve", subtopics: [q.subtopic] })}
+            onAsk={() =>
+              setWhiteboard({
+                // Mr Mathrix can't see the picture: it goes with the question in words.
+                question: `${q.question.replace(/\$/g, "")}${q.diagram ? `\n\nThe question shows this picture: ${describeALevelPicture(q.diagram)}` : ""}`,
+                mode: "solve",
+                subtopics: [q.subtopic],
+                answerRef: `alevel:${q.id}`,
+              })
+            }
           />
         ))}
       </ol>
@@ -328,6 +337,7 @@ export default function TopicPractice({ topic, questions, initialSet }: { topic:
             subject="Maths"
             topic={topic.name}
             subtopics={whiteboard.subtopics}
+            answerRef={whiteboard.answerRef}
             onClose={() => setWhiteboard(null)}
           />
         )}

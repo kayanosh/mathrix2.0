@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import type { CoordinateGraphBlock } from "@/types/whiteboard";
 import MathRenderer from "@/components/MathRenderer";
 import { inlineMathToPlainText } from "@/lib/inline-math";
+import { evaluatePlot } from "@/lib/question-diagram";
 
 interface Props {
   block: CoordinateGraphBlock;
@@ -81,23 +82,24 @@ export default function CoordinateGraphRenderer({ block, baseDelay }: Props) {
     yTicks.push(Math.round(v * 100) / 100);
   }
 
-  // Generate plot paths using sampled points
+  // Generate plot paths using sampled points. Where the curve leaves the
+  // picture (at an asymptote) the line stops and starts again, rather than
+  // joining the top of one branch to the bottom of the next.
   const plotPaths = safePlots.map((plot) => {
-    const samples = 200;
-    const pts: string[] = [];
+    const samples = 400;
+    const runs: string[][] = [[]];
     for (let i = 0; i <= samples; i++) {
       const x = xMin + (i / samples) * (xMax - xMin);
-      try {
-        // Safely evaluate the function
-        const y = evaluateFn(plot.fn, x);
-        if (isFinite(y) && y >= yMin - 10 && y <= yMax + 10) {
-          pts.push(`${xPos(x)},${yPos(y)}`);
-        }
-      } catch {
-        // Skip invalid points
-      }
+      const y = evaluatePlot(plot.fn, x);
+      // Inside the axes (a whisker over), so a branch heading to an asymptote stops at the edge of the plot.
+      const over = (yMax - yMin) * 0.03;
+      if (isFinite(y) && y >= yMin - over && y <= yMax + over) runs[runs.length - 1].push(`${xPos(x)},${yPos(y)}`);
+      else if (runs[runs.length - 1].length) runs.push([]);
     }
-    return pts.length > 1 ? `M ${pts[0]} ${pts.slice(1).map((p) => `L ${p}`).join(" ")}` : "";
+    return runs
+      .filter((pts) => pts.length > 1)
+      .map((pts) => `M ${pts[0]} ${pts.slice(1).map((p) => `L ${p}`).join(" ")}`)
+      .join(" ");
   });
 
   return (
@@ -349,26 +351,6 @@ export default function CoordinateGraphRenderer({ block, baseDelay }: Props) {
 }
 
 /* ── Helpers ──────────────────────────────────────────── */
-
-/** Safe function evaluator — uses a restricted set of math operations */
-function evaluateFn(fn: string, x: number): number {
-  // Replace common math functions
-  const expr = fn
-    .replace(/\bx\b/g, `(${x})`)
-    .replace(/\bpi\b/gi, String(Math.PI))
-    .replace(/\be\b/g, String(Math.E))
-    .replace(/\bsin\b/g, "Math.sin")
-    .replace(/\bcos\b/g, "Math.cos")
-    .replace(/\btan\b/g, "Math.tan")
-    .replace(/\bsqrt\b/g, "Math.sqrt")
-    .replace(/\babs\b/g, "Math.abs")
-    .replace(/\blog\b/g, "Math.log")
-    .replace(/\bexp\b/g, "Math.exp")
-    .replace(/\bpow\b/g, "Math.pow")
-    .replace(/\^/g, "**");
-
-  return new Function("Math", `return ${expr}`)(Math);
-}
 
 /** Compute a nice step size for axis ticks */
 function niceStep(range: number, targetTicks: number): number {

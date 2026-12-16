@@ -48,6 +48,11 @@ interface Props {
   topic?: string;
   subtopics?: string[];
   subject?: string;
+  /**
+   * The bank question this is about ("alevel:<id>"): its hand-checked answer is
+   * what Mr Mathrix's answer is checked against (lib/alevel/answer-key.ts).
+   */
+  answerRef?: string;
 }
 
 function buildQuestionWithContext(
@@ -82,6 +87,7 @@ export default function PracticeWhiteboardModal({
   topic,
   subtopics,
   subject,
+  answerRef,
 }: Props) {
   const [whiteboardData, setWhiteboardData] = useState<WhiteboardResponse | null>(null);
   const [playbackData, setPlaybackData] = useState<WhiteboardResponse | null>(null);
@@ -135,6 +141,7 @@ export default function PracticeWhiteboardModal({
           topic: teach ? topic ?? question : topic,
           subtopics,
           lessonMode: teach || undefined,
+          answerRef: teach ? undefined : answerRef,
         }),
         signal: controller.signal,
       });
@@ -218,7 +225,7 @@ export default function PracticeWhiteboardModal({
         setChecking(false);
       }
     }
-  }, [question, level, tierProp, topic, subtopics, subject, isKS2, teach]);
+  }, [question, level, tierProp, topic, subtopics, subject, isKS2, teach, answerRef]);
 
   useEffect(() => {
     fetchSolution();
