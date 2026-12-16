@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { getKS2TopicById } from "@/lib/ks2";
 import { membershipOf } from "@/lib/schools";
@@ -8,8 +8,12 @@ import { buildStudyPlan } from "@/lib/study-plan";
 export const dynamic = "force-dynamic";
 const NO_STORE = { "Cache-Control": "private, no-store" };
 
-/** GET /api/study-plan – today's plan for the signed-in student (lib/study-plan.ts). */
-export async function GET() {
+/**
+ * GET /api/study-plan – today's plan for the signed-in student (lib/study-plan.ts).
+ * ?level=A-Level: the student chose A-level (the level is kept in their browser),
+ * so with no record yet they start at the A-level check-in.
+ */
+export async function GET(req: NextRequest) {
   const supabase = await createClient();
   const {
     data: { user },
@@ -31,6 +35,7 @@ export async function GET() {
   }
   // A pupil at a KS2 school with no record yet starts in KS2.
   const membership = read.events.length === 0 ? await membershipOf(user.id).catch(() => null) : null;
-  const plan = buildStudyPlan(read.events, new Date(), names, { ks2: membership?.school.stage === "ks2" });
+  const alevel = req.nextUrl.searchParams.get("level") === "A-Level";
+  const plan = buildStudyPlan(read.events, new Date(), names, { ks2: membership?.school.stage === "ks2", alevel });
   return NextResponse.json({ setupNeeded: false, plan }, { headers: NO_STORE });
 }

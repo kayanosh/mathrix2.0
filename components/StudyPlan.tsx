@@ -57,7 +57,14 @@ export default function StudyPlan({ compact = false }: { compact?: boolean }) {
     let cancelled = false;
     void (async () => {
       try {
-        const res = await fetch("/api/study-plan", { cache: "no-store" });
+        // The level the student chose (the tutor's level picker): an A-level student with no answers starts at the A-level check-in.
+        let alevel = false;
+        try {
+          alevel = localStorage.getItem("mathrix_tier") === "A-Level";
+        } catch {
+          /* storage blocked */
+        }
+        const res = await fetch(alevel ? "/api/study-plan?level=A-Level" : "/api/study-plan", { cache: "no-store" });
         if (cancelled) return;
         if (res.status === 401) return setLoad({ kind: "signed-out" });
         const data = res.ok ? await res.json() : null;

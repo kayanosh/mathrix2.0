@@ -12,7 +12,8 @@
  *   practise  – a topic they're still learning
  *   new       – the next topic they haven't started: for GCSE, in the grade
  *               they work at; for A-level, in their year, in teaching order
- *   start     – no record yet: take the grade test to find a starting point
+ *   start     – no record yet: take the grade test to find a starting point,
+ *               or the A-level check-in for an A-level student
  *
  * Pure: no database here.
  */
@@ -160,8 +161,11 @@ export function buildStudyPlan(
   events: LearningEvent[],
   now = new Date(),
   names: Map<string, string> = new Map(),
-  /** A KS2 pupil with no record starts in KS2, not at the GCSE grade test. */
-  options: { ks2?: boolean } = {},
+  /**
+   * Where a student with no record starts, when it isn't the GCSE grade test:
+   * a KS2 pupil in KS2, an A-level student at the A-level check-in.
+   */
+  options: { ks2?: boolean; alevel?: boolean } = {},
 ): StudyPlan {
   const today = ukDay(now.getTime());
   const before = events.filter((e) => ukDay(Date.parse(e.at)) < today);
@@ -229,6 +233,18 @@ export function buildStudyPlan(
       title: "Start your first topic",
       detail: "Pick a topic from your year and answer the guided questions. Your plan is made from every answer.",
       href: "/ks2",
+      target: 1,
+      done: answered ? 1 : 0,
+      complete: answered,
+    });
+  } else if (before.length === 0 && tasks.length === 0 && options.alevel) {
+    const answered = todays.some((e) => e.source === "alevel_checkin");
+    tasks.push({
+      kind: "start",
+      topicKey: null,
+      title: "Find your starting point",
+      detail: "Take the 20-question A-level check-in on the Year 12 basics. Your plan is made from it, and from every answer after it.",
+      href: "/a-level/check-in",
       target: 1,
       done: answered ? 1 : 0,
       complete: answered,

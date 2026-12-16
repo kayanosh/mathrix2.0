@@ -40,6 +40,16 @@ describe("today's study plan", () => {
     expect(plan.streak).toBe(0);
   });
 
+  it("starts an A-level student with no record at the A-level check-in, ticked off once they take it", () => {
+    const plan = buildStudyPlan([], NOW, new Map(), { alevel: true });
+    expect(plan.tasks).toEqual([expect.objectContaining({ kind: "start", href: "/a-level/check-in", complete: false })]);
+    const taken = buildStudyPlan([ev("alevel:quadratics", true, daysAgo(0, 10), "alevel_checkin")], NOW, new Map(), { alevel: true });
+    expect(taken.tasks[0]).toMatchObject({ kind: "start", href: "/a-level/check-in", complete: true });
+    // With a record, the plan comes from it, not the check-in.
+    const later = buildStudyPlan(many("alevel:quadratics", [true, false, true], daysAgo(1)), NOW, new Map(), { alevel: true });
+    expect(later.tasks.some((t) => t.kind === "start")).toBe(false);
+  });
+
   it("never gives more than four tasks, or the same topic twice", () => {
     const due = ["surds", "standard-form", "pythagoras-theorem", "bounds"].flatMap((id) => many(`gcse:${id}`, [true, true, true, true, true], daysAgo(20)));
     const plan = buildStudyPlan(due, NOW);
