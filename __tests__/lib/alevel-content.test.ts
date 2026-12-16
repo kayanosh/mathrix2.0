@@ -15,6 +15,16 @@ const mathIn = (text: string) => [...text.matchAll(/\$([^$]+)\$/g)].map((m) => m
 /** Topics whose questions are written so far: every strand. Each must be complete. */
 const WRITTEN_STRANDS = new Set(["Pure", "Statistics", "Mechanics"]);
 
+describe("the A-level syllabus", () => {
+  it("labels every topic with the DfE content letters, A to S, of its own strand", () => {
+    const letters = { Pure: "ABCDEFGHIJ", Statistics: "KLMNO", Mechanics: "PQRS" } as const;
+    for (const t of ALEVEL_TOPICS) {
+      const own = t.dfe.split(/,\s*/);
+      expect([t.id, own.every((l) => l.length === 1 && letters[t.strand].includes(l))]).toEqual([t.id, true]);
+    }
+  });
+});
+
 describe("the A-level question bank", () => {
   it("has unique ids, real topics and subtopics, and sensible marks", () => {
     const ids = new Set<string>();

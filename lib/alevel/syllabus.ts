@@ -1,19 +1,27 @@
 /**
  * The A-level Maths syllabus.
  *
- * A-level Maths content is set nationally by the DfE ("Mathematics AS and A
- * level subject content") and every board teaches the same content, so there
- * is one syllabus here, with each board's papers attached. The DfE groups the
- * content under letters, kept on each topic as `dfe`:
+ * A-level Maths content is set nationally by the DfE, and every board teaches
+ * the same content, so there is one syllabus here, with each board's papers
+ * attached. Source: DfE, "Mathematics: AS and A level content", April 2016
+ * (DFE-00706-2014), gov.uk/government/publications/gce-as-and-a-level-mathematics.
+ * Checked topic by topic against it on 2026-12-16.
+ *
+ * The DfE groups the content under letters, kept on each topic as `dfe`:
  *   Pure: A proof, B algebra and functions, C coordinate geometry, D sequences
  *   and series, E trigonometry, F exponentials and logarithms,
  *   G differentiation, H integration, I numerical methods, J vectors.
- *   Statistics: K sampling, L data, M probability, N distributions,
- *   O hypothesis testing. Mechanics: P units, Q kinematics, R forces,
- *   S (Newton's laws), T moments.
+ *   Statistics: K sampling, L data presentation and interpretation,
+ *   M probability, N distributions, O hypothesis testing.
+ *   Mechanics: P quantities and units, Q kinematics, R forces and Newton's
+ *   laws, S moments.
  *
- * Year 12 is the AS content; Year 13 is the rest of the A level. Topics are in
- * teaching order within each year and strand.
+ * The DfE does not split the content by school year: it marks which of it is
+ * AS. Year 12 here holds all of the AS content, plus two A-level-only pieces
+ * that are usually taught with it: simplifying algebraic fractions (B6) and
+ * the area between two curves (H3). Year 13 is the rest of the A level.
+ * Topics are in teaching order within each year and strand, as the common
+ * textbooks teach them; that order is a convention, not the DfE's.
  *
  * Not the tutor portal's list (lib/curriculum/maths/a-level.ts): that one's
  * topic ids are saved with tutors' records, so it is left as it is.
@@ -393,7 +401,7 @@ export const ALEVEL_TOPICS: ALevelTopic[] = [
   ]),
 
   // ── Year 13 · Mechanics ───────────────────────────────────────────────────
-  t("moments", 13, "Mechanics", "T", "Moments", "Moments of forces, resultant moments, equilibrium and tilting.", [
+  t("moments", 13, "Mechanics", "S", "Moments", "Moments of forces, resultant moments, equilibrium and tilting.", [
     "Moments",
     "Resultant moments",
     "Equilibrium",
