@@ -317,6 +317,126 @@ function sameTerms(a: string, b: string): boolean {
   return !!x && !!y && x.length === y.length && x.every((t, i) => t === y[i]);
 }
 
+/**
+ * A column vector of plain numbers, top first: "$\begin{pmatrix}-5\\-7\end{pmatrix}$ km"
+ * is [-5, -7]. Null when the answer is anything more than one vector and its unit.
+ */
+function columnVector(text: string): number[] | null {
+  const raw = String(text ?? "");
+  const m = /\\begin\{([pb])matrix\}([\s\S]*?)\\end\{\1matrix\}/.exec(raw);
+  if (!m) return null;
+  const rest = raw.replace(m[0], "").replace(/\$/g, "").replace(/\\(?:text|mathrm)\{([^{}]*)\}/g, "$1");
+  if (!/^[a-z\s.]*$/i.test(rest)) return null;
+  const values = m[2].split(/\\\\/).map((part) => valuesOf(simpleFractions(plainAnswer(part))));
+  if (values.length < 2 || values.some((v) => !v || v.length !== 1)) return null;
+  return values.map((v) => v![0]);
+}
+
+/**
+ * The numbers of a column vector as a pupil types it on one line: "(7, 7)",
+ * "7,7", "7 7", "[6, -3]", "6 -3", "(-5, -7) km". Top number first. "6 - 3"
+ * is not read: it could be a sum.
+ */
+function typedVector(text: string): number[] | null {
+  if (/\\begin\{[pb]matrix\}/.test(text)) return columnVector(text);
+  const s = String(text ?? "")
+    .replace(/\$/g, "")
+    .replace(/[−–]/g, "-")
+    .trim()
+    .replace(/\s*(?:km|cm|mm|m|metres?|units?)\.?$/i, "")
+    .replace(/^[([{]\s*/, "")
+    .replace(/\s*[)\]}]$/, "");
+  const tokens = s.split(/\s*[,;]\s*|\s+/).filter(Boolean);
+  if (tokens.length < 2) return null;
+  const values = tokens.map((t) => (/^[-+]?[\d./]+$/.test(t) ? valuesOf(simpleFractions(plainAnswer(t))) : null));
+  if (values.some((v) => !v || v.length !== 1)) return null;
+  return values.map((v) => v![0]);
+}
+
+/** A bold vector letter in a sheet's answer: "\mathbf{a}", "\underline{b}". */
+const VECTOR_LETTER = /\\(?:mathbf|boldsymbol|bm|vec|underline)\s*\{[a-z]\}/;
+
+type Combination = Map<string, number>;
+
+/**
+ * A sum of vectors as how much of each letter it holds: "1/3(b-a)",
+ * "1/3b-1/3a", "(b-a)/3" and "-a/3+b/3" are all { a: -1/3, b: 1/3 }. Read
+ * left to right as a pupil means it, so "1/3a" is a third of a, not 1 ÷ 3a.
+ * Null for anything that is not a number times letters added up.
+ */
+function linearCombination(text: string): Combination | null {
+  const s = text;
+  if (!/^[\da-z.+\-*/()]+$/.test(s)) return null;
+  let i = 0;
+  const peek = () => s[i];
+  const constant = (v: Combination) => [...v].every(([k, x]) => k === "" || Math.abs(x) < 1e-12);
+  const scale = (v: Combination, k: number): Combination => new Map([...v].map(([key, x]) => [key, x * k]));
+  const add = (v: Combination, w: Combination, sign: number): Combination => {
+    const out = new Map(v);
+    for (const [key, x] of w) out.set(key, (out.get(key) ?? 0) + sign * x);
+    return out;
+  };
+  const sum = (): Combination | null => {
+    let v = term();
+    while (v && (peek() === "+" || peek() === "-")) {
+      const sign = s[i++] === "+" ? 1 : -1;
+      const w = term();
+      if (!w) return null;
+      v = add(v, w, sign);
+    }
+    return v;
+  };
+  const term = (): Combination | null => {
+    let v = unary();
+    while (v && i < s.length && peek() !== "+" && peek() !== "-" && peek() !== ")") {
+      const op = peek() === "*" || peek() === "/" ? s[i++] : "*";
+      const w = unary();
+      if (!w) return null;
+      if (op === "/") {
+        const d = w.get("") ?? 0;
+        if (!constant(w) || d === 0) return null;
+        v = scale(v, 1 / d);
+      } else if (constant(v)) v = scale(w, v.get("") ?? 0);
+      else if (constant(w)) v = scale(v, w.get("") ?? 0);
+      else return null;
+    }
+    return v;
+  };
+  const unary = (): Combination | null => {
+    if (peek() === "-" || peek() === "+") {
+      const sign = s[i++] === "-" ? -1 : 1;
+      const v = unary();
+      return v && scale(v, sign);
+    }
+    return atom();
+  };
+  const atom = (): Combination | null => {
+    const c = peek();
+    if (c === "(") {
+      i++;
+      const v = sum();
+      if (peek() !== ")") return null;
+      i++;
+      return v;
+    }
+    if (c && /[a-z]/.test(c)) {
+      i++;
+      return new Map([[c, 1]]);
+    }
+    const m = /^\d+(?:\.\d+)?|^\.\d+/.exec(s.slice(i));
+    if (!m) return null;
+    i += m[0].length;
+    return new Map([["", Number(m[0])]]);
+  };
+  const v = sum();
+  return v && i === s.length ? v : null;
+}
+
+function sameCombination(x: Combination, y: Combination): boolean {
+  const keys = new Set([...x.keys(), ...y.keys()]);
+  return [...keys].every((k) => Math.abs((x.get(k) ?? 0) - (y.get(k) ?? 0)) < 1e-9);
+}
+
 export function answerMatches(supplied: string, expected: string): boolean {
   const said = simpleFractions(plainAnswer(supplied));
   const want = simpleFractions(plainAnswer(expected));
@@ -328,6 +448,21 @@ export function answerMatches(supplied: string, expected: string): boolean {
   const b = noUnits(want);
   if (a === b) return true;
   if (afterEquals(a) === afterEquals(b) && afterEquals(b)) return true;
+
+  // A column vector, typed on one line however it is separated: "7 7",
+  // "[6, -3]", "(-5, -7) km". The same numbers, top first.
+  const wantVector = columnVector(expected);
+  const gotVector = wantVector && typedVector(supplied);
+  if (wantVector && gotVector) return wantVector.length === gotVector.length && wantVector.every((v, i) => Math.abs(v - gotVector[i]) < 1e-9);
+
+  // A vector in a and b, in any of the forms a mark scheme accepts:
+  // "1/3b - 1/3a" and "(b-a)/3" for ⅓(b − a). Only for vectors: in ordinary
+  // algebra, expanding is not factorising.
+  if (VECTOR_LETTER.test(expected)) {
+    const need = linearCombination(afterEquals(want));
+    const got = linearCombination(afterEquals(said));
+    if (need && got && [...need.keys()].some((k) => k !== "")) return sameCombination(need, got);
+  }
 
   // A number written in words: "four thousand five hundred and sixty-seven"
   // for "Four thousand five hundred sixty-seven". The British "and" is

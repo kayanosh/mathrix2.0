@@ -26,7 +26,7 @@ export default function DiagramSamplePage() {
                 <p>
                   <InlineMath text={q.question} />
                 </p>
-                <QuestionDiagram diagram={q.diagram} />
+                <QuestionDiagram diagram={q.diagram} question={q.question} />
                 <p className="text-sm text-gray-500">
                   Answer: <InlineMath text={q.answer} />
                 </p>

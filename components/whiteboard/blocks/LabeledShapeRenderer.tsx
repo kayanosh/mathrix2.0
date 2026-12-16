@@ -344,6 +344,58 @@ export default function LabeledShapeRenderer({ block: rawBlock, baseDelay }: Pro
           transition={{ delay: baseDelay, duration: 0.8 }}
         />
 
+        {/* Points part-way along a side (P on OA), and the lines the question draws between them (PQ). */}
+        {(() => {
+          const onSides = (block.pointsOnSides ?? [])
+            .map((p) => {
+              const i = vertexLabels.indexOf(p.from);
+              const j = vertexLabels.indexOf(p.to);
+              if (i < 0 || j < 0) return null;
+              const a = points[i];
+              const b = points[j];
+              const at = { x: a.x + (b.x - a.x) * p.t, y: a.y + (b.y - a.y) * p.t };
+              // The label sits off the side, on the outside of the shape.
+              const mid = { x: points.reduce((s, q) => s + q.x, 0) / points.length, y: points.reduce((s, q) => s + q.y, 0) / points.length };
+              const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+              let nx = -(b.y - a.y) / len;
+              let ny = (b.x - a.x) / len;
+              if (nx * (at.x - mid.x) + ny * (at.y - mid.y) < 0) [nx, ny] = [-nx, -ny];
+              return { label: p.label, at, labelAt: { x: at.x + nx * 18, y: at.y + ny * 18 } };
+            })
+            .filter((p): p is NonNullable<typeof p> => !!p);
+          if (onSides.length === 0) return null;
+          const where = (label: string) => onSides.find((p) => p.label === label)?.at ?? points[vertexLabels.indexOf(label)];
+          return (
+            <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: baseDelay + 0.7 }}>
+              {(block.joins ?? []).map((j, k) => {
+                const p = where(j.from);
+                const q = where(j.to);
+                return p && q ? <line key={`join-${k}`} x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke={COLORS.stroke} strokeWidth="2" strokeLinecap="round" /> : null;
+              })}
+              {onSides.map((p) => (
+                <g key={`on-side-${p.label}`}>
+                  <circle cx={p.at.x} cy={p.at.y} r="3.5" fill={COLORS.stroke} />
+                  <text
+                    x={p.labelAt.x}
+                    y={p.labelAt.y}
+                    textAnchor="middle"
+                    dominantBaseline="middle"
+                    fill={COLORS.label}
+                    fontSize="16"
+                    fontFamily="var(--font-hand), cursive"
+                    fontWeight="bold"
+                    stroke="#ffffff"
+                    strokeWidth={3.5}
+                    paintOrder="stroke"
+                  >
+                    {p.label}
+                  </text>
+                </g>
+              ))}
+            </motion.g>
+          );
+        })()}
+
         {/* Lines of symmetry (dashed) */}
         {block.symmetryLines
           ? (() => {

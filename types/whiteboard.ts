@@ -199,6 +199,10 @@ export interface LabeledShapeBlock {
   vertices?: { label: string; position?: Point2D }[];
   sides?: SideLabel[];
   angles?: AngleArc[];
+  /** Points part-way along a side: P a third of the way from O to A is { label: "P", from: "O", to: "A", t: 1/3 }. */
+  pointsOnSides?: { label: string; from: string; to: string; t: number }[];
+  /** Straight lines drawn between two labelled points, such as PQ across a triangle. */
+  joins?: { from: string; to: string }[];
   /** For circles */
   circle?: {
     center?: string;

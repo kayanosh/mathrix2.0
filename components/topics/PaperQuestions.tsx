@@ -30,7 +30,7 @@ export function PaperQuestions({
               <p className="text-gray-900 leading-relaxed">
                 <InlineMath text={q.question} />
               </p>
-              {renderDiagram ? renderDiagram(q) : <QuestionDiagram diagram={q.diagram} />}
+              {renderDiagram ? renderDiagram(q) : <QuestionDiagram diagram={q.diagram} question={q.question} />}
               <button
                 type="button"
                 onClick={() => onWatch(q)}
@@ -77,7 +77,7 @@ export function PaperMarkScheme({
               <p className="text-sm text-gray-500">
                 <InlineMath text={q.question} />
               </p>
-              {renderDiagram ? renderDiagram(q) : <QuestionDiagram diagram={q.diagram} />}
+              {renderDiagram ? renderDiagram(q) : <QuestionDiagram diagram={q.diagram} question={q.question} />}
               <button
                 type="button"
                 onClick={() => onWatch(q)}

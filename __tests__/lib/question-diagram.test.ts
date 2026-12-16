@@ -2,7 +2,7 @@
  * @jest-environment node
  */
 import { barScale, niceAxis, stepsAlong } from "@/components/whiteboard/blocks/question-mode";
-import { describeDiagram, diagramProblems, evaluatePlot, plotMatchesEquation, readDiagram, repairDiagram, wantsDiagram } from "@/lib/question-diagram";
+import { describeDiagram, diagramProblems, evaluatePlot, markPointsOnSides, plotMatchesEquation, readDiagram, repairDiagram, wantsDiagram } from "@/lib/question-diagram";
 
 const triangle = (sides: Array<[string, string, string]>, angles: Array<{ vertex: string; label: string; right?: boolean }> = []) =>
   readDiagram({
@@ -323,3 +323,45 @@ describe("pictures the grade 1–7 sheets needed", () => {
   });
 });
 
+
+describe("points part-way along a side", () => {
+  const triangle = { type: "labeled_shape" as const, shape: "triangle" as const, vertices: [{ label: "O" }, { label: "A" }, { label: "B" }] };
+
+  it("puts P and Q where the vectors say, and draws PQ", () => {
+    const question =
+      "The diagram shows triangle $OAB$. The vectors $\\overrightarrow{OA}=\\mathbf{a}$ and $\\overrightarrow{OB}=\\mathbf{b}$, where $\\mathbf{a}$ and $\\mathbf{b}$ are not parallel. Point $P$ lies on $OA$ and point $Q$ lies on $OB$, with $\\overrightarrow{OP}=\\frac{1}{3}\\mathbf{a}$ and $\\overrightarrow{OQ}=\\frac{1}{3}\\mathbf{b}$. Find $\\overrightarrow{PQ}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$.";
+    const d = markPointsOnSides(question, triangle);
+    expect(d.type === "labeled_shape" && d.pointsOnSides).toEqual([
+      { label: "P", from: "O", to: "A", t: 1 / 3 },
+      { label: "Q", from: "O", to: "B", t: 1 / 3 },
+    ]);
+    expect(d.type === "labeled_shape" && d.joins).toEqual([{ from: "P", to: "Q" }]);
+  });
+
+  it("finds the side from the words when the vectors are not written as arrows", () => {
+    const question =
+      "A triangular garden has corners $O$, $A$ and $B$. The vectors from $O$ to $A$ and from $O$ to $B$ are $\\mathbf{a}$ and $\\mathbf{b}$. A path joins points $P$ and $Q$, where $P$ lies on $OA$ and $\\overrightarrow{OP}=\\frac{2}{5}\\mathbf{a}$, and $Q$ lies on $OB$ and $\\overrightarrow{OQ}=\\frac{2}{5}\\mathbf{b}$. Find $k$ such that $\\overrightarrow{PQ}=k\\overrightarrow{AB}$.";
+    const d = markPointsOnSides(question, triangle);
+    expect(d.type === "labeled_shape" && d.pointsOnSides?.map((p) => `${p.label}:${p.from}${p.to}:${p.t}`)).toEqual(["P:OA:0.4", "Q:OB:0.4"]);
+  });
+
+  it("finds the side from 'P on OA', and from a fraction of a side's arrow", () => {
+    const fence = markPointsOnSides("A straight fence joins $P$ on $OA$ to $Q$ on $OB$, with $\\overrightarrow{OP}=\\frac{3}{7}\\mathbf{a}$ and $\\overrightarrow{OQ}=\\frac{3}{7}\\mathbf{b}$.", triangle);
+    expect(fence.type === "labeled_shape" && fence.pointsOnSides?.map((p) => `${p.label}:${p.from}${p.to}`)).toEqual(["P:OA", "Q:OB"]);
+    const arrow = markPointsOnSides("$\\overrightarrow{AM}=\\frac{1}{2}\\overrightarrow{AB}$. Find $\\overrightarrow{OM}$.", triangle);
+    expect(arrow.type === "labeled_shape" && arrow.pointsOnSides).toEqual([{ label: "M", from: "A", to: "B", t: 0.5 }]);
+  });
+
+  it("leaves a picture alone when the point is not on a side, or past its end", () => {
+    const parallelogram = { type: "labeled_shape" as const, shape: "parallelogram" as const, vertices: [{ label: "O" }, { label: "A" }, { label: "C" }, { label: "B" }] };
+    // OC is a diagonal of OACB, not a side.
+    expect(markPointsOnSides("$\\overrightarrow{OM}=\\frac{1}{2}\\overrightarrow{OC}$", parallelogram)).toBe(parallelogram);
+    expect(markPointsOnSides("$P$ lies on $OA$ extended, $\\overrightarrow{OP}=\\frac{3}{2}\\mathbf{a}$, $\\overrightarrow{OA}=\\mathbf{a}$", triangle)).toBe(triangle);
+    expect(markPointsOnSides("Find $\\overrightarrow{AB}$.", triangle)).toBe(triangle);
+  });
+
+  it("is added when a new sheet's picture is repaired", () => {
+    const d = repairDiagram("$\\overrightarrow{OA}=\\mathbf{a}$. $P$ lies on $OA$ with $\\overrightarrow{OP}=\\frac{3}{4}\\mathbf{a}$.", "$x$", triangle);
+    expect(d.type === "labeled_shape" && d.pointsOnSides).toEqual([{ label: "P", from: "O", to: "A", t: 0.75 }]);
+  });
+});

@@ -66,7 +66,7 @@ function QuestionCard({
       <div className="mt-2 text-gray-900 leading-relaxed">
         <InlineMath text={q.question} />
       </div>
-      <QuestionDiagram diagram={q.diagram} />
+      <QuestionDiagram diagram={q.diagram} question={q.question} />
 
       <div className="mt-4 flex flex-col sm:flex-row gap-2">
         <input

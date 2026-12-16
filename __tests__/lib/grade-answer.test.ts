@@ -150,6 +150,27 @@ describe("grade 1–7 answers", () => {
     expect(answerMatches(said, want)).toBe(false);
   });
 
+  it("reads a column vector however it is typed on one line", () => {
+    const want = "$\\begin{pmatrix}6\\\\-3\\end{pmatrix}$";
+    for (const typed of ["(6,-3)", "(6, −3)", "6,-3", "6 -3", "[6, -3]", "6; -3", "( 6  -3 )"]) expect(answerMatches(typed, want)).toBe(true);
+    for (const typed of ["(-3, 6)", "6 3", "6 - 3", "6", "(6, -3, 1)"]) expect(answerMatches(typed, want)).toBe(false);
+    expect(answerMatches("7 7", "$\\begin{pmatrix}7\\\\7\\end{pmatrix}$")).toBe(true);
+    expect(answerMatches("(-2,-2)m", "$\\begin{pmatrix}-2\\\\-2\\end{pmatrix}$ m")).toBe(true);
+    expect(answerMatches("-5 -7 km", "$\\begin{pmatrix}-5\\\\-7\\end{pmatrix}$ km")).toBe(true);
+    expect(answerMatches("1/2 3", "$\\begin{pmatrix}\\frac{1}{2}\\\\3\\end{pmatrix}$")).toBe(true);
+  });
+
+  it("accepts a vector in a and b in any form a mark scheme gives marks for", () => {
+    const third = "$\\frac{1}{3}(\\mathbf{b}-\\mathbf{a})$";
+    for (const typed of ["1/3(b-a)", "1/3b - 1/3a", "-1/3a + 1/3b", "(b-a)/3", "b/3 - a/3", "PQ = 1/3(b - a)", "-1/3(a-b)"]) expect(answerMatches(typed, third)).toBe(true);
+    for (const typed of ["1/3(a-b)", "3(b-a)", "b-a", "1/3b+1/3a", "0.33(b-a)", "1/3"]) expect(answerMatches(typed, third)).toBe(false);
+    for (const typed of ["2/5a", "2a/5", "0.4a", "2/5 a"]) expect(answerMatches(typed, "$\\frac{2}{5}\\mathbf{a}$")).toBe(true);
+    expect(answerMatches("5/2a", "$\\frac{2}{5}\\mathbf{a}$")).toBe(false);
+    expect(answerMatches("b", "$\\mathbf{b}$")).toBe(true);
+    expect(answerMatches("a", "$\\mathbf{b}$")).toBe(false);
+    expect(answerMatches("2b + 3a", "$3\\mathbf{a} + 2\\mathbf{b}$")).toBe(true);
+  });
+
   it("reads \\left( as a bracket, not as ≤ followed by 'ft'", () => {
     expect(plainAnswer("$8\\left(n+1\\right)$")).toBe("8(n+1)");
   });

@@ -297,6 +297,62 @@ function answerAngle(answer: string): { value: number; inDegrees: boolean } | nu
 /** A label that names something to find: a letter, a letter in degrees, or "?". */
 const UNKNOWN_LABEL = /^\s*\$?\s*(?:\\theta|[a-zθ?])\s*(?:°|\^\s*\{?\s*\\circ\s*\}?)?\s*\$?\s*$/i;
 
+const FRACTION = String.raw`\\[dt]?frac\s*\{\s*(\d+)\s*\}\s*\{\s*(\d+)\s*\}|(\d*\.\d+)`;
+const BOLD = String.raw`\\(?:mathbf|boldsymbol|bm|vec|underline)\s*\{([a-z])\}`;
+
+/**
+ * The points a vector question puts part-way along a shape's sides, drawn
+ * where it says: "P lies on OA with $\overrightarrow{OP}=\frac{1}{3}\mathbf{a}$"
+ * puts P a third of the way from O to A, and a line PQ the question names is
+ * drawn between them. A writer gives the corners of triangle OAB but never P
+ * and Q, so the picture left out the very points the question is about.
+ * Read from the words, so a saved question gets its points too.
+ */
+export function markPointsOnSides(question: string, d: QuestionDiagram): QuestionDiagram {
+  if (d.type !== "labeled_shape" || d.pointsOnSides?.length) return d;
+  const corners = (d.vertices ?? []).map((v) => v.label);
+  if (corners.length < 3 || !["triangle", "parallelogram", "square", "rectangle", "trapezium", "polygon"].includes(d.shape)) return d;
+  const text = String(question ?? "").replace(/\$/g, " ");
+  const isSide = (p: string, q: string) => {
+    const i = corners.indexOf(p);
+    const j = corners.indexOf(q);
+    return i >= 0 && j >= 0 && i !== j && (Math.abs(i - j) === 1 || Math.abs(i - j) === corners.length - 1);
+  };
+
+  // Which corner each bold letter runs to: "\overrightarrow{OA} = \mathbf{a}".
+  const runsTo = new Map<string, string>();
+  for (const m of text.matchAll(new RegExp(String.raw`\\overrightarrow\s*\{([A-Z])([A-Z])\}\s*=\s*${BOLD}`, "g"))) runsTo.set(`${m[1]}:${m[3]}`, m[2]);
+
+  const placed: NonNullable<LabeledShapeBlock["pointsOnSides"]> = [];
+  const along = new RegExp(String.raw`\\overrightarrow\s*\{([A-Z])([A-Z])\}\s*=\s*(?:${FRACTION})\s*(?:${BOLD}|\\overrightarrow\s*\{([A-Z])([A-Z])\})`, "g");
+  for (const m of text.matchAll(along)) {
+    const [, from, label, num, den, decimal, letter, sideFrom, sideTo] = m;
+    if (!corners.includes(from) || corners.includes(label) || placed.some((p) => p.label === label)) continue;
+    const t = num ? Number(num) / Number(den) : Number(decimal);
+    if (!(t > 0 && t < 1)) continue;
+    // The side: named in the words ("P lies on OA", "P on OA"), or the corner its letter runs to.
+    const said = new RegExp(String.raw`\b${label}\s+(?:lies\s+)?on\s+(?:the\s+(?:side|line)\s+)?([A-Z])([A-Z])\b`).exec(text);
+    let to: string | undefined;
+    if (sideFrom) to = sideFrom === from ? sideTo : undefined;
+    else if (said && said[1] === from) to = said[2];
+    else if (said && said[2] === from) to = said[1];
+    else to = runsTo.get(`${from}:${letter}`);
+    if (!to || !isSide(from, to)) continue;
+    placed.push({ label, from, to, t });
+  }
+  if (placed.length === 0) return d;
+
+  // A line between two of the new points that the question names (PQ).
+  const joins: NonNullable<LabeledShapeBlock["joins"]> = [];
+  for (let i = 0; i < placed.length; i++) {
+    for (let j = i + 1; j < placed.length; j++) {
+      const [p, q] = [placed[i].label, placed[j].label];
+      if (new RegExp(String.raw`(?:\b|\{)(?:${p}${q}|${q}${p})(?:\b|\})`).test(text)) joins.push({ from: p, to: q });
+    }
+  }
+  return { ...d, pointsOnSides: placed, ...(joins.length ? { joins } : {}) };
+}
+
 const near = (a: number, b: number, tolerance = 0.01) => Math.abs(a - b) <= tolerance * Math.max(1, Math.abs(a), Math.abs(b));
 
 /**
@@ -306,9 +362,10 @@ const near = (a: number, b: number, tolerance = 0.01) => Math.abs(a - b) <= tole
  * asked for becomes the hypotenuse. When the sides and the answer fit
  * Pythagoras at exactly one corner, the right angle is moved there.
  */
-export function repairDiagram(question: string, answer: string, d: QuestionDiagram): QuestionDiagram {
+export function repairDiagram(question: string, answer: string, given: QuestionDiagram): QuestionDiagram {
   // A circle's points are placed so its angles are the sizes the question says.
-  if (d.type === "circle_theorem") return fitCircle(d, answerAngle(answer));
+  if (given.type === "circle_theorem") return fitCircle(given, answerAngle(answer));
+  const d = markPointsOnSides(question, given);
   if (d.type !== "labeled_shape" || d.shape !== "triangle") return d;
   const corners = (d.vertices ?? []).map((v) => v.label);
   const angles = d.angles ?? [];

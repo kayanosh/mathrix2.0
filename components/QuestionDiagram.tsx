@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import BlockRenderer from "@/components/whiteboard/BlockRenderer";
 import CircleTheoremDiagram from "@/components/CircleTheoremDiagram";
 import { QuestionModeContext } from "@/components/whiteboard/blocks/question-mode";
-import type { QuestionDiagram as Diagram } from "@/lib/question-diagram";
+import { markPointsOnSides, type QuestionDiagram as Diagram } from "@/lib/question-diagram";
 
 /** The site's ordinary type: a question's picture is printed, not handwritten. */
 const PLAIN_TYPE = 'var(--font-brand), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
@@ -15,8 +15,18 @@ const PLAIN_TYPE = 'var(--font-brand), -apple-system, BlinkMacSystemFont, "Segoe
  * and a shape's labels are exactly what the question says. A shape is drawn
  * to look right, not to scale, and says so, as an exam paper does.
  */
-export default function QuestionDiagram({ diagram, className = "" }: { diagram: Diagram | undefined; className?: string }) {
-  if (!diagram) return null;
+export default function QuestionDiagram({
+  diagram: given,
+  question,
+  className = "",
+}: {
+  diagram: Diagram | undefined;
+  /** The question's words, for the points it puts on the shape's sides (P on OA) that a saved picture may lack. */
+  question?: string;
+  className?: string;
+}) {
+  if (!given) return null;
+  const diagram = question ? markPointsOnSides(question, given) : given;
   return (
     <figure
       className={`my-3 w-full max-w-md rounded-xl border border-gray-200 bg-white p-3 ${className}`}
