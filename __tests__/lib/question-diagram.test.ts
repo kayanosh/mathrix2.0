@@ -352,12 +352,39 @@ describe("points part-way along a side", () => {
     expect(arrow.type === "labeled_shape" && arrow.pointsOnSides).toEqual([{ label: "M", from: "A", to: "B", t: 0.5 }]);
   });
 
-  it("leaves a picture alone when the point is not on a side, or past its end", () => {
-    const parallelogram = { type: "labeled_shape" as const, shape: "parallelogram" as const, vertices: [{ label: "O" }, { label: "A" }, { label: "C" }, { label: "B" }] };
-    // OC is a diagonal of OACB, not a side.
-    expect(markPointsOnSides("$\\overrightarrow{OM}=\\frac{1}{2}\\overrightarrow{OC}$", parallelogram)).toBe(parallelogram);
+  const parallelogram = { type: "labeled_shape" as const, shape: "parallelogram" as const, vertices: [{ label: "O" }, { label: "A" }, { label: "C" }, { label: "B" }] };
+
+  it("reads a midpoint and a ratio, and draws a diagonal with a point on it", () => {
+    const d = markPointsOnSides(
+      "Parallelogram $OACB$ has $\\overrightarrow{OA}=\\mathbf{a}$ and $\\overrightarrow{OB}=\\mathbf{b}$. $M$ is the midpoint of $AB$. Find $k$ such that $\\overrightarrow{OM}=k\\overrightarrow{OC}$.",
+      parallelogram,
+    );
+    expect(d.type === "labeled_shape" && d.pointsOnSides).toEqual([{ label: "M", from: "A", to: "B", t: 0.5 }]);
+    expect(d.type === "labeled_shape" && d.joins).toEqual([{ from: "A", to: "B" }, { from: "M", to: "O" }]);
+
+    const ratio = markPointsOnSides("$P$ lies on $AB$ with $AP : PB = 1 : 3$. Find $\\overrightarrow{OP}$.", triangle);
+    expect(ratio.type === "labeled_shape" && ratio.pointsOnSides).toEqual([{ label: "P", from: "A", to: "B", t: 0.25 }]);
+    expect(ratio.type === "labeled_shape" && ratio.joins).toEqual([{ from: "P", to: "O" }]);
+    const divides = markPointsOnSides("$X$ divides $OB$ in the ratio $2 : 3$.", triangle);
+    expect(divides.type === "labeled_shape" && divides.pointsOnSides).toEqual([{ label: "X", from: "O", to: "B", t: 0.4 }]);
+  });
+
+  it("reads a point on a named diagonal, and adds to the points a saved picture already has", () => {
+    const question =
+      "$P$ lies on $OA$ with $\\overrightarrow{OP}=\\frac{1}{3}\\mathbf{a}$. $X$ lies on diagonal $AB$ with $AX:XB=2:3$. Find $k$ such that $\\overrightarrow{PX}=k\\overrightarrow{PC}$.";
+    const saved = { ...parallelogram, pointsOnSides: [{ label: "P", from: "O", to: "A", t: 1 / 3 }], joins: [{ from: "P", to: "C" }] };
+    const d = markPointsOnSides(question, saved);
+    expect(d.type === "labeled_shape" && d.pointsOnSides?.map((p) => `${p.label}:${p.from}${p.to}:${p.t}`)).toEqual(["P:OA:" + 1 / 3, "X:AB:0.4"]);
+    expect(d.type === "labeled_shape" && d.joins).toEqual([{ from: "P", to: "C" }, { from: "A", to: "B" }, { from: "P", to: "X" }]);
+    expect(markPointsOnSides(question, d)).toBe(d);
+    const midpoint = markPointsOnSides("$M$ is the midpoint of diagonal $AB$.", parallelogram);
+    expect(midpoint.type === "labeled_shape" && midpoint.pointsOnSides).toEqual([{ label: "M", from: "A", to: "B", t: 0.5 }]);
+  });
+
+  it("leaves a picture alone when a point is past the end of its line", () => {
     expect(markPointsOnSides("$P$ lies on $OA$ extended, $\\overrightarrow{OP}=\\frac{3}{2}\\mathbf{a}$, $\\overrightarrow{OA}=\\mathbf{a}$", triangle)).toBe(triangle);
     expect(markPointsOnSides("Find $\\overrightarrow{AB}$.", triangle)).toBe(triangle);
+    expect(markPointsOnSides("$P$ lies on $AB$ with $AP : PB = 0 : 3$.", triangle)).toBe(triangle);
   });
 
   it("is added when a new sheet's picture is repaired", () => {

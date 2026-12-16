@@ -301,53 +301,79 @@ const FRACTION = String.raw`\\[dt]?frac\s*\{\s*(\d+)\s*\}\s*\{\s*(\d+)\s*\}|(\d*
 const BOLD = String.raw`\\(?:mathbf|boldsymbol|bm|vec|underline)\s*\{([a-z])\}`;
 
 /**
- * The points a vector question puts part-way along a shape's sides, drawn
- * where it says: "P lies on OA with $\overrightarrow{OP}=\frac{1}{3}\mathbf{a}$"
- * puts P a third of the way from O to A, and a line PQ the question names is
- * drawn between them. A writer gives the corners of triangle OAB but never P
- * and Q, so the picture left out the very points the question is about.
- * Read from the words, so a saved question gets its points too.
+ * The points a vector question puts part-way along a shape's sides or
+ * diagonals, drawn where it says: "P lies on OA with
+ * $\overrightarrow{OP}=\frac{1}{3}\mathbf{a}$" puts P a third of the way from
+ * O to A; "M is the midpoint of AB" and "P lies on AB with AP : PB = 1 : 2"
+ * are read too. A diagonal with a point on it is drawn, and so is a line the
+ * question names from a new point (PQ, OM). A writer gives the corners of
+ * triangle OAB but never P and Q, so the picture left out the very points the
+ * question is about. Read from the words, so a saved question gets its points too.
  */
 export function markPointsOnSides(question: string, d: QuestionDiagram): QuestionDiagram {
-  if (d.type !== "labeled_shape" || d.pointsOnSides?.length) return d;
+  if (d.type !== "labeled_shape") return d;
   const corners = (d.vertices ?? []).map((v) => v.label);
   if (corners.length < 3 || !["triangle", "parallelogram", "square", "rectangle", "trapezium", "polygon"].includes(d.shape)) return d;
-  const text = String(question ?? "").replace(/\$/g, " ");
+  const text = String(question ?? "").replace(/\$/g, " ").replace(/\\(?:,|;|\s)/g, " ");
+  const isCorner = (c: string) => corners.includes(c);
   const isSide = (p: string, q: string) => {
     const i = corners.indexOf(p);
     const j = corners.indexOf(q);
     return i >= 0 && j >= 0 && i !== j && (Math.abs(i - j) === 1 || Math.abs(i - j) === corners.length - 1);
   };
 
+  // A saved picture may have some of its points already: keep them, add the rest.
+  const placed: NonNullable<LabeledShapeBlock["pointsOnSides"]> = [...(d.pointsOnSides ?? [])];
+  const before = placed.length;
+  const LINE = String.raw`(?:the\s+)?(?:(?:side|line|diagonal)\s+)?`;
+  const place = (label: string, from: string | undefined, to: string | undefined, t: number) => {
+    if (!from || !to || from === to || !isCorner(from) || !isCorner(to) || isCorner(label)) return;
+    if (!(t > 0 && t < 1) || placed.some((p) => p.label === label)) return;
+    placed.push({ label, from, to, t });
+  };
+
+  // "M is the midpoint of AB".
+  for (const m of text.matchAll(new RegExp(String.raw`\b([A-Z])\s+is\s+the\s+mid-?point\s+of\s+${LINE}([A-Z])([A-Z])\b`, "g"))) place(m[1], m[2], m[3], 0.5);
+
+  // "P lies on AB with AP : PB = 1 : 2", "P divides AB in the ratio 1 : 2".
+  for (const m of text.matchAll(new RegExp(String.raw`\b([A-Z])\s+(?:lies\s+on|divides)\s+${LINE}([A-Z])([A-Z])\b[^.]*?\b(?:ratio\s+|\2\1\s*:\s*\1\3\s*=\s*)(\d+)\s*:\s*(\d+)`, "g"))) {
+    place(m[1], m[2], m[3], Number(m[4]) / (Number(m[4]) + Number(m[5])));
+  }
+
   // Which corner each bold letter runs to: "\overrightarrow{OA} = \mathbf{a}".
   const runsTo = new Map<string, string>();
   for (const m of text.matchAll(new RegExp(String.raw`\\overrightarrow\s*\{([A-Z])([A-Z])\}\s*=\s*${BOLD}`, "g"))) runsTo.set(`${m[1]}:${m[3]}`, m[2]);
 
-  const placed: NonNullable<LabeledShapeBlock["pointsOnSides"]> = [];
+  // "\overrightarrow{OP} = \frac{1}{3}\mathbf{a}" or "= \frac{1}{3}\overrightarrow{OA}".
   const along = new RegExp(String.raw`\\overrightarrow\s*\{([A-Z])([A-Z])\}\s*=\s*(?:${FRACTION})\s*(?:${BOLD}|\\overrightarrow\s*\{([A-Z])([A-Z])\})`, "g");
   for (const m of text.matchAll(along)) {
-    const [, from, label, num, den, decimal, letter, sideFrom, sideTo] = m;
-    if (!corners.includes(from) || corners.includes(label) || placed.some((p) => p.label === label)) continue;
+    const [, from, label, num, den, decimal, letter, lineFrom, lineTo] = m;
+    if (!isCorner(from)) continue;
     const t = num ? Number(num) / Number(den) : Number(decimal);
-    if (!(t > 0 && t < 1)) continue;
-    // The side: named in the words ("P lies on OA", "P on OA"), or the corner its letter runs to.
-    const said = new RegExp(String.raw`\b${label}\s+(?:lies\s+)?on\s+(?:the\s+(?:side|line)\s+)?([A-Z])([A-Z])\b`).exec(text);
+    // The line: the arrow it is a fraction of, the words ("P lies on OA", "P on OA"), or the corner its letter runs to.
+    const said = new RegExp(String.raw`\b${label}\s+(?:lies\s+)?on\s+${LINE}([A-Z])([A-Z])\b`).exec(text);
     let to: string | undefined;
-    if (sideFrom) to = sideFrom === from ? sideTo : undefined;
+    if (lineFrom) to = lineFrom === from ? lineTo : undefined;
     else if (said && said[1] === from) to = said[2];
     else if (said && said[2] === from) to = said[1];
     else to = runsTo.get(`${from}:${letter}`);
-    if (!to || !isSide(from, to)) continue;
-    placed.push({ label, from, to, t });
+    place(label, from, to, t);
   }
-  if (placed.length === 0) return d;
+  if (placed.length === before) return d;
 
-  // A line between two of the new points that the question names (PQ).
-  const joins: NonNullable<LabeledShapeBlock["joins"]> = [];
-  for (let i = 0; i < placed.length; i++) {
-    for (let j = i + 1; j < placed.length; j++) {
-      const [p, q] = [placed[i].label, placed[j].label];
-      if (new RegExp(String.raw`(?:\b|\{)(?:${p}${q}|${q}${p})(?:\b|\})`).test(text)) joins.push({ from: p, to: q });
+  // A diagonal with a point on it is drawn; so is a line the question names
+  // between a new point and another point (PQ, OM), unless it lies along the
+  // point's own side.
+  const joins: NonNullable<LabeledShapeBlock["joins"]> = [...(d.joins ?? [])];
+  const join = (from: string, to: string) => {
+    if (!joins.some((j) => (j.from === from && j.to === to) || (j.from === to && j.to === from))) joins.push({ from, to });
+  };
+  for (const p of placed) if (!isSide(p.from, p.to)) join(p.from, p.to);
+  const named = (x: string, y: string) => new RegExp(String.raw`(?:\b|\{)(?:${x}${y}|${y}${x})(?:\b|\})`).test(text);
+  for (const p of placed) {
+    for (const other of [...placed.map((q) => q.label), ...corners]) {
+      if (other === p.label || other === p.from || other === p.to) continue;
+      if (named(p.label, other)) join(p.label, other);
     }
   }
   return { ...d, pointsOnSides: placed, ...(joins.length ? { joins } : {}) };
