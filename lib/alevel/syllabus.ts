@@ -17,9 +17,13 @@
  *   laws, S moments.
  *
  * The DfE does not split the content by school year: it marks which of it is
- * AS. Year 12 here holds all of the AS content, plus two A-level-only pieces
- * that are usually taught with it: simplifying algebraic fractions (B6) and
- * the area between two curves (H3). Year 13 is the rest of the A level.
+ * AS. Year 12 here holds all of the AS content, plus A-level-only pieces that
+ * are usually taught with it: simplifying algebraic fractions (B6), set
+ * notation in probability, and finding and reading the product moment
+ * correlation coefficient (O1). Pearson Edexcel's AS (8MA0, Issue 3, October
+ * 2025) leaves all three out. The area between a curve and a line is AS
+ * there (8MA0 Paper 1, 8.3); between two curves is A level. Year 13 is the
+ * rest of the A level.
  * Topics are in teaching order within each year and strand, as the common
  * textbooks teach them; that order is a convention, not the DfE's.
  *
