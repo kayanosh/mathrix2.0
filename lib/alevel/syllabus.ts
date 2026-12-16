@@ -17,12 +17,11 @@
  *   laws, S moments.
  *
  * The DfE does not split the content by school year: it marks which of it is
- * AS. Year 12 here holds all of the AS content, plus A-level-only pieces that
- * are usually taught with it: simplifying algebraic fractions (B6), set
- * notation in probability, and finding and reading the product moment
- * correlation coefficient (O1). Pearson Edexcel's AS (8MA0, Issue 3, October
- * 2025) leaves all three out. The area between a curve and a line is AS
- * there (8MA0 Paper 1, 8.3); between two curves is A level. Year 13 is the
+ * AS. Year 12 here is the AS content, checked against Pearson Edexcel's AS
+ * (8MA0, Issue 3, October 2025) too: algebraic fractions (B6), set notation
+ * for events and the product moment correlation coefficient (O1) are taught
+ * in Year 13, as that AS leaves them out. The area between a curve and a line
+ * is AS (8MA0 Paper 1, 8.3); between two curves is A level. Year 13 is the
  * rest of the A level.
  * Topics are in teaching order within each year and strand, as the common
  * textbooks teach them; that order is a convention, not the DfE's.
@@ -137,8 +136,8 @@ export const ALEVEL_TOPICS: ALevelTopic[] = [
     "Translations",
     "Stretches and reflections",
   ]),
-  t("algebraic-methods", 12, "Pure", "B", "Algebraic methods", "Algebraic fractions, dividing polynomials and the factor theorem.", [
-    "Simplifying algebraic fractions",
+  t("algebraic-methods", 12, "Pure", "B", "Algebraic methods", "Expanding and factorising polynomials, dividing them by a linear factor, and the factor theorem.", [
+    "Expanding and factorising",
     "Dividing polynomials",
     "The factor theorem",
   ]),
@@ -286,6 +285,7 @@ export const ALEVEL_TOPICS: ALevelTopic[] = [
     "Infinitely many primes",
   ]),
   t("partial-fractions", 13, "Pure", "B", "Algebraic fractions and partial fractions", "Adding and simplifying algebraic fractions and splitting them into partial fractions.", [
+    "Simplifying algebraic fractions",
     "Adding and subtracting algebraic fractions",
     "Partial fractions",
     "Repeated factors",

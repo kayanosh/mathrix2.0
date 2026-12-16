@@ -166,11 +166,14 @@ Solve the question fully and correctly. Return JSON only: {"steps": [...], "fina
   Use the precision the question asks for. For several values, separate them with commas.
 - Take g = 9.8 m s^-2 when needed. Use UK spelling.`;
 
+/** Year 12 is the AS content, which describes events in words: set notation is taught in Year 13. */
+const YEAR_12 = `- This is a Year 12 (AS) question. Describe events in words, not set notation: write P(A and B), P(A or B) and P(not A), never \\cap, \\cup, A' or \\varnothing.`;
+
 /** Have Mr Mathrix solve a question, and check his final answer against the hand-written one. */
 export async function writeSolution(q: ALevelQuestion): Promise<ALevelSolution | null> {
   const reply = await askOpenAI({
     model: SOL_MODEL,
-    system: SYSTEM,
+    system: alevelTopicById(q.topic)?.year === 12 ? `${SYSTEM}\n${YEAR_12}` : SYSTEM,
     messages: [{ role: "user", content: `Question (${q.marks} marks${q.calculator ? ", calculator allowed" : ", no calculator"}):\n${q.question}${
           q.diagram ? `\n\nThe question shows this picture: ${describeALevelPicture(q.diagram)}` : ""
         }` }],

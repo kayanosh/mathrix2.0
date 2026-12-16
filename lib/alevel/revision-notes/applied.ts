@@ -124,10 +124,10 @@ export const NOTES: Record<string, TopicNotes> = {
 
   "probability-y12": {
     ideas: [
-      "$P(A') = 1 - P(A)$. When the outcomes are equally likely, $P(A) = \\dfrac{\\text{number of outcomes in } A}{\\text{total number of outcomes}}$.",
-      "In a Venn diagram the regions do not overlap, so they add up to 1 (or to the total). $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.",
-      "$A$ and $B$ are mutually exclusive if they cannot both happen: $P(A \\cap B) = 0$, so $P(A \\cup B) = P(A) + P(B)$ and the circles do not overlap.",
-      "$A$ and $B$ are independent if one does not affect the other: $P(A \\cap B) = P(A) \\times P(B)$. Use this to test for independence.",
+      "The probability that $A$ does not happen is $1 - P(A)$. When the outcomes are equally likely, $P(A) = \\dfrac{\\text{number of outcomes in } A}{\\text{total number of outcomes}}$.",
+      "In a Venn diagram the regions do not overlap, so they add up to 1 (or to the total). P($A$ or $B$) = $P(A) + P(B)$ − P($A$ and $B$): adding $P(A)$ and $P(B)$ counts the overlap twice.",
+      "$A$ and $B$ are mutually exclusive if they cannot both happen: P($A$ and $B$) = 0, so P($A$ or $B$) = $P(A) + P(B)$ and the circles do not overlap.",
+      "$A$ and $B$ are independent if one does not affect the other: P($A$ and $B$) = $P(A) \\times P(B)$. Use this to test for independence.",
       "On a tree diagram, multiply along the branches for 'and', and add the results of different paths for 'or'. The branches from any point add up to 1; without replacement, the second-stage probabilities change.",
     ],
     pictures: [
@@ -143,7 +143,7 @@ export const NOTES: Record<string, TopicNotes> = {
           ],
         },
         caption:
-          "The four regions add to 1. $P(A) = 0.4$, $P(B) = 0.5$ and $P(A \\cap B) = 0.2 = 0.4 \\times 0.5$, so $A$ and $B$ are independent; $P(A \\cup B) = 0.4 + 0.5 - 0.2 = 0.7$.",
+          "The four regions add to 1. $P(A) = 0.4$, $P(B) = 0.5$ and P($A$ and $B$) = $0.2 = 0.4 \\times 0.5$, so $A$ and $B$ are independent; P($A$ or $B$) = $0.4 + 0.5 - 0.2 = 0.7$.",
       },
     ],
     mistakes: [
