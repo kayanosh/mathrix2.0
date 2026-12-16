@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, FastForward, Loader2 } from "lucide-react";
 import type { Board, Card } from "./WhiteboardRenderer";
@@ -17,6 +17,7 @@ import WhyExpander from "./blocks/WhyExpander";
 import { estimateMathWriteMs, inlineWriteMs, prefersReducedMotion, sentencesOf } from "@/lib/handwriting";
 import { inkPen } from "@/lib/ink-pen";
 import { pictureName } from "@/lib/answer-view";
+import { PAPER_PROSE, PAPER_SHEET, PAPER_STYLE as PAPER } from "@/lib/paper-style";
 
 /**
  * A worked answer written out on a sheet of paper, in the teacher's hand.
@@ -33,22 +34,8 @@ const PAPER_CHAR_MS = 20;
 /** The pause between finishing one part and starting the next. */
 const PART_GAP_MS = 320;
 
-/** Ruled paper with a margin line. A line of writing is one ruled line (LINE px) tall. */
-const LINE = 38;
-const PAPER: CSSProperties = {
-  backgroundColor: "#ffffff",
-  backgroundImage: [
-    "linear-gradient(90deg, transparent 39px, rgba(248,113,113,0.5) 39px, rgba(248,113,113,0.5) 40.5px, transparent 40.5px)",
-    `repeating-linear-gradient(180deg, transparent 0px, transparent ${LINE - 1}px, rgba(96,165,250,0.18) ${LINE - 1}px, rgba(96,165,250,0.18) ${LINE}px)`,
-  ].join(", "),
-  backgroundPosition: "0 20px",
-  // Mr Mathrix's hand (Patrick Hand), the same as on the whiteboard lesson.
-  fontFamily: "var(--font-hand)",
-  color: "#1e2a5a",
-};
-
 /** Lines of prose: each sentence starts a new line, so a paragraph does not read as a block. */
-const PROSE = "text-[20px] leading-[38px] sm:text-[21px]";
+const PROSE = PAPER_PROSE;
 
 type Part =
   | { kind: "answer"; card: Extract<Card, { kind: "answer" }> }
@@ -209,7 +196,7 @@ export default function PaperBoard({ board, answerOnTop, workingHeading, closing
   return (
     <div
       ref={rootRef}
-      className="relative overflow-hidden rounded-xl border border-slate-200 shadow-[0_1px_2px_rgba(15,23,42,0.05),0_14px_34px_-18px_rgba(15,23,42,0.25)]"
+      className={`relative overflow-hidden ${PAPER_SHEET}`}
       style={PAPER}
     >
       {animating && (

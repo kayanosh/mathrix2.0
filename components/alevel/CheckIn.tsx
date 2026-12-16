@@ -8,6 +8,7 @@ import ALevelDiagram from "@/components/alevel/ALevelDiagram";
 import { markALevelAnswer } from "@/lib/alevel/answer";
 import { checkInResult, type CheckInItem } from "@/lib/alevel/checkin";
 import { recordAnswers } from "@/lib/learning-client";
+import { loadALevelProgress, recordALevelAnswer } from "@/lib/alevel/progress";
 
 /** The check-in: one question at a time, then where to start. */
 export default function CheckIn({ items }: { items: CheckInItem[] }) {
@@ -26,6 +27,9 @@ export default function CheckIn({ items }: { items: CheckInItem[] }) {
     if (index + 1 < items.length) setIndex(index + 1);
     else {
       setDone(true);
+      // Into this browser's practice, for the A-level page's grade and "Study next" when signed out.
+      let progress = loadALevelProgress();
+      for (const i of items) progress = recordALevelAnswer(progress, i.question.id, updated.has(i.question.id));
       // Into the learning record, so the progress page and study plan know where to start.
       recordAnswers(items.map((i) => ({ topicKey: `alevel:${i.topic.id}`, source: "alevel_checkin", correct: updated.has(i.question.id), questionRef: i.question.id })));
     }

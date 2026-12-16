@@ -615,3 +615,8 @@ body {
     transition: none;
   }
 }
+
+/* Maths on Mr Mathrix's paper is in the same dark blue ink as the handwriting. */
+.paper-sheet .katex {
+  color: #1e2a5a !important;
+}

@@ -56,6 +56,16 @@ export const GRADE_BLURB: Record<ALevelGrade, string> = {
   "A*": "The longest, least routine questions on the papers.",
 };
 
+/** Each grade's badge colours (Tailwind classes), the same on every A-level page. */
+export const GRADE_COLOUR: Record<ALevelGrade, string> = {
+  E: "bg-slate-100 text-slate-700",
+  D: "bg-sky-100 text-sky-700",
+  C: "bg-emerald-100 text-emerald-700",
+  B: "bg-amber-100 text-amber-800",
+  A: "bg-orange-100 text-orange-800",
+  "A*": "bg-rose-100 text-rose-700",
+};
+
 export function gradeOfTopic(topicId: string): ALevelGrade | null {
   return ALEVEL_GRADES.find((g) => GRADE_TOPICS[g].includes(topicId)) ?? null;
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, ClipboardCheck, FileText, GraduationCap, MessageCircle, NotebookPen, Sigma, Target } from "lucide-react";
+import { BookOpen, ClipboardCheck, FileText, GraduationCap, MessageCircle, NotebookPen, Sigma, Target } from "lucide-react";
 import ALevelHeader from "@/components/alevel/ALevelHeader";
+import ALevelProgressPanel from "@/components/alevel/ALevelProgressPanel";
 import { ALEVEL_BOARDS, ALEVEL_STRANDS, ALEVEL_TOPICS, ALEVEL_YEARS, BOARD_PAPERS } from "@/lib/alevel/syllabus";
 import { ALEVEL_QUESTIONS } from "@/lib/alevel/questions";
 import { ALEVEL_PAST_PAPERS } from "@/lib/alevel/past-papers";
@@ -33,36 +34,27 @@ export default function ALevelHub() {
     { value: ALEVEL_PAST_PAPERS.length, label: "past papers" },
   ];
 
+  const questionIds: Record<string, string[]> = {};
+  for (const q of ALEVEL_QUESTIONS) (questionIds[q.topic] ??= []).push(q.id);
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-indigo-50/70 via-white to-white text-gray-900">
       <ALevelHeader />
-      <main className="max-w-5xl mx-auto px-4 py-8 sm:py-12">
-        <section className="rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-600 px-6 py-8 sm:px-10 sm:py-10 text-white shadow-sm">
-          <p className="text-sm font-semibold text-indigo-100">Years 12 and 13 · Pure, Statistics and Mechanics</p>
-          <h1 className="mt-1 text-3xl sm:text-4xl font-extrabold">A-level Maths</h1>
-          <p className="mt-3 max-w-2xl text-indigo-50">
-            For {ALEVEL_BOARDS.map((b) => `${b} ${BOARD_PAPERS[b].code}`).join(", ")}. The content is the same for every board, so every
-            topic here fits your course, and every answer has been checked.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            <Link href="/a-level/check-in" className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-indigo-700 hover:bg-indigo-50">
-              New here? Find where to start <ArrowRight size={16} />
-            </Link>
-            <Link href="/a-level/revision" className="inline-flex items-center gap-2 rounded-xl bg-white/15 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/30 hover:bg-white/25">
-              <NotebookPen size={16} /> Start revising
-            </Link>
+      <main className="max-w-5xl mx-auto px-4 py-6 sm:py-10">
+        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+          <div>
+            <p className="text-sm font-semibold text-indigo-600">Years 12 and 13 · Pure, Statistics and Mechanics</p>
+            <h1 className="mt-0.5 text-2xl sm:text-3xl font-extrabold text-gray-900">A-level Maths</h1>
           </div>
-          <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.label} className="rounded-2xl bg-white/10 px-4 py-3 ring-1 ring-white/15">
-                <dt className="text-xs text-indigo-100">{s.label}</dt>
-                <dd className="text-2xl font-extrabold">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+          <p className="text-sm text-gray-500">{ALEVEL_BOARDS.map((b) => `${b} ${BOARD_PAPERS[b].code}`).join(" · ")}</p>
+        </div>
 
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-5">
+          <ALevelProgressPanel questionIds={questionIds} />
+        </div>
+
+        <h2 className="mt-10 text-xl font-bold text-gray-900">Everything in the course</h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {PARTS.map(({ href, icon: Icon, title, body }) => (
             <Link key={href} href={href} className="group rounded-2xl border border-gray-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-sm">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-100">
@@ -78,6 +70,9 @@ export default function ALevelHub() {
           <h2 id="course" className="text-xl font-bold text-gray-900">
             The course at a glance
           </h2>
+          <p className="mt-1 text-sm text-gray-600">
+            {stats.map((s) => `${s.value} ${s.label}`).join(" · ")}. The content is the same for every board, and every answer has been checked.
+          </p>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             {ALEVEL_YEARS.map((year) => (
               <div key={year} className="rounded-2xl border border-gray-200 bg-white p-5">

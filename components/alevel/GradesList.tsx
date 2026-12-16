@@ -5,17 +5,8 @@ import Link from "next/link";
 import { ChevronRight, NotebookPen } from "lucide-react";
 import ProgressRing from "@/components/alevel/ProgressRing";
 import { loadALevelProgress, shareRight, type ALevelProgress } from "@/lib/alevel/progress";
-import { ALEVEL_GRADES, GRADE_BLURB, GRADE_TOPICS } from "@/lib/alevel/grades";
+import { ALEVEL_GRADES, GRADE_BLURB, GRADE_COLOUR, GRADE_TOPICS } from "@/lib/alevel/grades";
 import type { ALevelTopic } from "@/lib/alevel/syllabus";
-
-const GRADE_COLOUR: Record<string, string> = {
-  E: "bg-slate-100 text-slate-700",
-  D: "bg-sky-100 text-sky-700",
-  C: "bg-emerald-100 text-emerald-700",
-  B: "bg-amber-100 text-amber-800",
-  A: "bg-orange-100 text-orange-800",
-  "A*": "bg-rose-100 text-rose-700",
-};
 
 /** The A-level topics grouped by grade, E to A*, each with the student's progress, a link to practise and a link to revise. */
 export default function GradesList({ topics, questionIds }: { topics: ALevelTopic[]; questionIds: Record<string, string[]> }) {

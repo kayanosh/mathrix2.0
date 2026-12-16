@@ -7,6 +7,7 @@ import InlineMath from "@/components/InlineMath";
 import { ALEVEL_TOPICS, alevelTopicById } from "@/lib/alevel/syllabus";
 import { gradeOfTopic } from "@/lib/alevel/grades";
 import { revisionExamples, revisionNotes, type WorkedExample } from "@/lib/alevel/revision";
+import { PAPER_PROSE, PAPER_SHEET, PAPER_STYLE } from "@/lib/paper-style";
 
 export function generateStaticParams() {
   return ALEVEL_TOPICS.map((t) => ({ topic: t.id }));
@@ -21,11 +22,16 @@ export async function generateMetadata({ params }: { params: Promise<{ topic: st
 
 const SET_LABEL = { "warm-up": "Warm-up", practice: "Practice", exam: "Exam-style" } as const;
 
+/**
+ * A worked example written out by hand on ruled paper, the same sheet and hand
+ * as Mr Mathrix's answers in the chat: the question, the working a line at a
+ * time, and the answer underlined. The working folds away to try it first.
+ */
 function Example({ example, n }: { example: WorkedExample; n: number }) {
   const { question: q, steps } = example;
   return (
-    <li className="rounded-2xl border border-gray-200 bg-white overflow-hidden">
-      <div className="flex flex-wrap items-center gap-2 border-b border-gray-100 bg-gray-50 px-4 py-2.5 text-xs">
+    <li>
+      <div className="mb-2 flex flex-wrap items-center gap-2 px-1 text-xs">
         <span className="font-bold text-gray-900">Example {n}</span>
         <span className="rounded-full bg-white px-2 py-0.5 font-medium text-gray-600 ring-1 ring-gray-200">{SET_LABEL[q.set]}</span>
         <span className="text-gray-500">{q.subtopic}</span>
@@ -42,39 +48,58 @@ function Example({ example, n }: { example: WorkedExample; n: number }) {
           </span>
         </span>
       </div>
-      <div className="p-4 sm:p-5">
-        <div className="text-gray-900 leading-relaxed">
-          <InlineMath text={q.question} />
-        </div>
-        <ALevelDiagram diagram={q.diagram} />
-        <details open className="group mt-4 rounded-xl border border-indigo-100 bg-indigo-50/40">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-2.5 text-sm font-semibold text-indigo-700 select-none">
-            <span>{steps ? "Working" : "Model answer"}</span>
-            <span className="text-xs font-medium text-indigo-500">
-              <span className="group-open:hidden">Show</span>
-              <span className="hidden group-open:inline">Hide to try it first</span>
-            </span>
-          </summary>
-          <div className="px-4 pb-4">
-            {steps ? (
-              <ol className="space-y-2">
-                {steps.map((step, i) => (
-                  <li key={i} className="flex gap-3">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-[11px] font-bold text-indigo-700">{i + 1}</span>
-                    <span className="min-w-0 text-gray-900">
-                      <InlineMath text={step} />
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            ) : null}
-            <div className={`${steps ? "mt-3 border-t border-indigo-100 pt-3" : ""} text-gray-900`}>
-              {steps && <span className="text-xs font-semibold uppercase tracking-wide text-gray-500">Answer </span>}
-              <InlineMath text={q.answer} />
+      <article className={`paper-sheet relative overflow-hidden ${PAPER_SHEET}`} style={PAPER_STYLE} aria-label={`Example ${n}`}>
+        <div className="flex flex-col gap-4 py-6 pl-14 pr-5 sm:pl-16 sm:pr-10">
+          <div>
+            <p className="text-xl leading-[38px] text-slate-500">Question</p>
+            <div className={PAPER_PROSE}>
+              <InlineMath text={q.question} />
             </div>
+            {q.diagram && (
+              <div className="mt-2 font-sans">
+                <ALevelDiagram diagram={q.diagram} />
+              </div>
+            )}
           </div>
-        </details>
-      </div>
+          <details open className="group">
+            <summary className="flex cursor-pointer list-none items-baseline gap-3 select-none">
+              <span className="text-xl leading-[38px] text-slate-500">{steps ? "Working" : "Model answer"}</span>
+              <span className="font-sans text-xs font-medium text-indigo-600 hover:underline">
+                <span className="group-open:hidden">Show</span>
+                <span className="hidden group-open:inline">Hide to try it first</span>
+              </span>
+            </summary>
+            {steps ? (
+              <>
+                <ol>
+                  {steps.map((step, i) => (
+                    <li key={i} className="flex gap-3">
+                      <span className="mt-[5px] inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-[#1e2a5a] text-lg leading-none">
+                        {i + 1}
+                      </span>
+                      <span className={`min-w-0 ${PAPER_PROSE}`}>
+                        <InlineMath text={step} />
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+                <div className="mt-2">
+                  <p className="text-xl leading-[38px] text-emerald-700">Answer</p>
+                  <p className="text-[24px] leading-[1.7] sm:text-[26px]">
+                    <span className="border-b-[3px] border-emerald-500/70 pb-0.5 [box-decoration-break:clone]">
+                      <InlineMath text={q.answer} />
+                    </span>
+                  </p>
+                </div>
+              </>
+            ) : (
+              <div className={PAPER_PROSE}>
+                <InlineMath text={q.answer} />
+              </div>
+            )}
+          </details>
+        </div>
+      </article>
     </li>
   );
 }
@@ -172,7 +197,7 @@ export default async function ALevelTopicRevisionPage({ params }: { params: Prom
           <p className="mt-1 text-sm text-gray-600">
             From warm-up to exam-style. Every answer has been checked. Try each one first, then compare your working, step by step.
           </p>
-          <ol className="mt-4 space-y-5">
+          <ol className="mt-4 space-y-8">
             {examples.map((e, i) => (
               <Example key={e.question.id} example={e} n={i + 1} />
             ))}
