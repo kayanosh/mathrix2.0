@@ -159,18 +159,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     check: { kind: "roots", f: "3/(x - 1) - 2/(x + 1) - 1", range: [-10, 10] },
   },
 
-  // ── Moved from Year 12 Algebraic methods (A-level only: DfE B6) ──────────
-  {
-    id: `${topic}-w5`,
-    topic,
-    subtopic: "Simplifying algebraic fractions",
-    set: "warm-up",
-    marks: 2,
-    calculator: false,
-    question: "Simplify fully $\\dfrac{x^2 - 9}{x^2 + 5x + 6}$.",
-    answer: "$\\dfrac{x - 3}{x + 2}$",
-    accept: { kind: "expression", expr: "(x - 3)/(x + 2)", form: "simplified" },
-  },
+  // ── From Year 12 Algebraic methods: adding, dividing and solving with algebraic fractions are Year 13 work ──
   {
     id: `${topic}-p5`,
     topic,
@@ -181,17 +170,6 @@ export const QUESTIONS: ALevelQuestion[] = [
     question: "Write $\\dfrac{3}{x + 1} - \\dfrac{2}{x - 2}$ as a single fraction in its simplest form.",
     answer: "$\\dfrac{x - 8}{(x + 1)(x - 2)}$",
     accept: { kind: "expression", expr: "(x - 8)/((x + 1)(x - 2))", form: "single-fraction" },
-  },
-  {
-    id: `${topic}-p6`,
-    topic,
-    subtopic: "Simplifying algebraic fractions",
-    set: "practice",
-    marks: 4,
-    calculator: false,
-    question: "Simplify fully $\\dfrac{2x^3 + 5x^2 - 4x - 3}{x^2 + 2x - 3}$.",
-    answer: "$2x + 1$",
-    accept: { kind: "expression", expr: "2x + 1", form: "simplified" },
   },
   {
     id: `${topic}-e5`,

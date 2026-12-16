@@ -5,6 +5,17 @@ const topic = "algebraic-methods";
 export const QUESTIONS: ALevelQuestion[] = [
   // ── Warm-up ──────────────────────────────────────────────────────────────
   {
+    id: `${topic}-w1`,
+    topic,
+    subtopic: "Algebraic fractions",
+    set: "warm-up",
+    marks: 2,
+    calculator: false,
+    question: "Simplify fully $\\dfrac{x^2 - 9}{x^2 + 5x + 6}$.",
+    answer: "$\\dfrac{x - 3}{x + 2}$",
+    accept: { kind: "expression", expr: "(x - 3)/(x + 2)", form: "simplified" },
+  },
+  {
     id: `${topic}-w5`,
     topic,
     subtopic: "Expanding and factorising",
@@ -52,6 +63,17 @@ export const QUESTIONS: ALevelQuestion[] = [
   },
 
   // ── Practice ─────────────────────────────────────────────────────────────
+  {
+    id: `${topic}-p3`,
+    topic,
+    subtopic: "Algebraic fractions",
+    set: "practice",
+    marks: 4,
+    calculator: false,
+    question: "Simplify fully $\\dfrac{2x^3 + 5x^2 - 4x - 3}{x^2 + 2x - 3}$.",
+    answer: "$2x + 1$",
+    accept: { kind: "expression", expr: "2x + 1", form: "simplified" },
+  },
   {
     id: `${topic}-p1`,
     topic,

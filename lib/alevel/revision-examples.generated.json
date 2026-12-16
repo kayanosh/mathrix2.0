@@ -227,11 +227,11 @@
  ],
  "algebraic-methods": [
   {
-   "id": "algebraic-methods-w5",
+   "id": "algebraic-methods-w1",
    "steps": [
-    "Distribute both terms: $x(2x^2-x+4)+3(2x^2-x+4)$.",
-    "Multiply out: $2x^3-x^2+4x+6x^2-3x+12$.",
-    "Collect like terms: $2x^3+5x^2+x+12$."
+    "Factor the numerator: $x^2-9=(x-3)(x+3)$.",
+    "Factor the denominator: $x^2+5x+6=(x+2)(x+3)$.",
+    "Cancel the common factor $x+3$ to get $\\dfrac{x-3}{x+2}$, keeping the original restrictions $x\\ne -3$ and $x\\ne -2$."
    ]
   },
   {
@@ -245,23 +245,12 @@
    ]
   },
   {
-   "id": "algebraic-methods-p6",
+   "id": "algebraic-methods-p5",
    "steps": [
-    "Divide $2x^3$ by $2x$ to get $x^2$. Subtract $2x^3-x^2$ to leave $-2x^2-11x+6$.",
-    "Divide $-2x^2$ by $2x$ to get $-x$. Subtract $-2x^2+x$ to leave $-12x+6$.",
-    "Divide $-12x$ by $2x$ to get $-6$. Subtract $-12x+6$ to leave a remainder of $0$."
-   ]
-  },
-  {
-   "id": "algebraic-methods-e1",
-   "steps": [
-    "By the factor theorem, $f(1)=0$ and $f(-2)=0$.",
-    "Substitute $x=1$: $2+a+b-6=0$, so $a+b=4$.",
-    "Substitute $x=-2$: $-16+4a-2b-6=0$, so $2a-b=11$.",
-    "Add the two equations to get $3a=15$, so $a=5$.",
-    "Substitute into $a+b=4$ to get $b=-1$.",
-    "Using the given factors, $2x^3+5x^2-x-6=(x-1)(x+2)(2x+3)$.",
-    "Set each factor equal to zero: $x=1$, $x=-2$ or $x=-\\frac{3}{2}$."
+    "Take out the common factor: $2x^3+5x^2-3x=x(2x^2+5x-3)$.",
+    "Split the middle term using $6+(-1)=5$ and $6(-1)=-6$: $x(2x^2+6x-x-3)$.",
+    "Group the terms: $x[2x(x+3)-(x+3)]$.",
+    "Take out the common bracket: $x(2x-1)(x+3)$."
    ]
   },
   {
@@ -274,6 +263,16 @@
     "(c) The distinct roots are $-1$, $2$ and $3$, so the sign changes at each root.",
     "For $x>3$ all three factors are positive, so the signs from left to right are $-,+,-,+$.",
     "Take the negative intervals and exclude the roots: $x<-1$ or $2<x<3$."
+   ]
+  },
+  {
+   "id": "algebraic-methods-e6",
+   "steps": [
+    "$g(3)=81-63-21+3=0$, so $(x-3)$ is a factor by the factor theorem.",
+    "Dividing by $(x-3)$ gives $g(x)=(x-3)(3x^2+2x-1)$.",
+    "Factorise the quadratic: $3x^2+2x-1=(3x-1)(x+1)$.",
+    "The equation in part (c) is $g(y^2)=0$, so $y^2=3,\\ \\frac13,\\ -1$.",
+    "Reject $y^2=-1$ and take the positive square roots: $y=\\sqrt{3},\\ \\frac{\\sqrt{3}}{3}$."
    ]
   }
  ],
@@ -1058,18 +1057,19 @@
    ]
   },
   {
-   "id": "modelling-units-e2",
-   "steps": null
+   "id": "modelling-units-e1",
+   "steps": [
+    "(a) Differentiate: $\\frac{\\mathrm dh}{\\mathrm dt}=14-9.8t$.",
+    "Set $14-9.8t=0$ to get $t=\\frac{10}{7}$ s. Since the coefficient of $t^2$ is negative, this is a maximum.",
+    "Substitute: $h\\left(\\frac{10}{7}\\right)=1.5+20-10=11.5$ m.",
+    "(b) At ground level, $h=0$, so $4.9t^2-14t-1.5=0$.",
+    "Using the quadratic formula, $t=\\frac{14\\pm\\sqrt{225.4}}{9.8}$. Discard the negative root to get $t=2.96$ s (3 s.f.).",
+    "(c) Include air resistance acting opposite to the ball's motion."
+   ]
   },
   {
-   "id": "modelling-units-e4",
-   "steps": [
-    "(a) Convert the speed: $v = 108 \\times \\frac{1000}{3600} = 30\\,\\mathrm{m\\,s^{-1}}$.",
-    "(b) Reaction distance: $vT = 30 \\times 0.6 = 18\\,\\mathrm{m}$.",
-    "Braking distance: $\\frac{v^2}{2a} = \\frac{30^2}{2 \\times 7.5} = 60\\,\\mathrm{m}$.",
-    "Add the two distances: $d = 18 + 60 = 78\\,\\mathrm{m}$.",
-    "(c) The model assumes the deceleration is constant throughout braking."
-   ]
+   "id": "modelling-units-e2",
+   "steps": null
   }
  ],
  "constant-acceleration": [
@@ -1102,6 +1102,18 @@
    ]
   },
   {
+   "id": "constant-acceleration-e1",
+   "steps": [
+    "Put time $t$ (s) on the horizontal axis and velocity $v$ (m s$^{-1}$) on the vertical axis.",
+    "The car reaches $24$ m s$^{-1}$ at $t=24/2=12$ s. Draw a straight line from $(0,0)$ to $(12,24)$, then continue horizontally.",
+    "Draw the motorcycle's graph as a horizontal line at $v=20$; it crosses the car's graph at $t=10$ s, when their speeds are equal.",
+    "At $t=12$ s, the area under the car's graph is $\\tfrac12\\times12\\times24=144$ m.",
+    "At $t=12$ s, the motorcycle has travelled $20\\times12=240$ m, so it is $240-144=96$ m ahead.",
+    "The car closes the gap at $24-20=4$ m s$^{-1}$, so $T=12+96/4=36$ s.",
+    "The overtaking distance from $A$ is $20\\times36=720$ m."
+   ]
+  },
+  {
    "id": "constant-acceleration-e2",
    "steps": [
     "Let $t$ be the time in seconds after $A$ is projected. For $t\\geq 1$, ball $B$ has been in flight for $t-1$ seconds.",
@@ -1110,17 +1122,6 @@
     "Equating the heights and cancelling the quadratic terms gives $14.7t=29.4t-24.5$.",
     "Hence $t=\\frac{24.5}{14.7}=\\frac53$ s.",
     "Substituting gives $14.7\\left(\\frac53\\right)-4.9\\left(\\frac53\\right)^2=10.888\\ldots$ m, so the height is $10.9$ m to 3 significant figures."
-   ]
-  },
-  {
-   "id": "constant-acceleration-e3",
-   "steps": [
-    "Take the direction from $A$ to $C$ as positive. Let $u$ be the velocity at $A$ and $a$ the acceleration.",
-    "From $A$ to $B$, $s=ut+\\tfrac12at^2$ gives $32=4u+8a$, so $u+2a=8$.",
-    "From $A$ to $C$, the displacement is $140$ m and the time is $10$ s, so $140=10u+50a$ and $u+5a=14$.",
-    "Subtract the two equations: $3a=6$, so $a=2\\,\\mathrm{m\\,s^{-2}}$.",
-    "Substitute into $u+2a=8$ to get $u=4\\,\\mathrm{m\\,s^{-1}}$, so the speed at $A$ is $4\\,\\mathrm{m\\,s^{-1}}$.",
-    "At $C$, $v=u+at=4+2(10)=24\\,\\mathrm{m\\,s^{-1}}$, so the speed is $24\\,\\mathrm{m\\,s^{-1}}$."
    ]
   }
  ],
@@ -1203,6 +1204,19 @@
    ]
   },
   {
+   "id": "variable-acceleration-e1",
+   "steps": [
+    "(a) At rest, $v=0$, so $2t^2-14t+20=2(t-2)(t-5)=0$.",
+    "Hence $t=2$ or $t=5$.",
+    "(b) Differentiate the velocity: $a=\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}=4t-14$.",
+    "At $t=4$, $a=16-14=2\\,\\mathrm{m\\,s^{-2}}$.",
+    "(c) The velocity is positive on $[0,2)$, negative on $(2,5)$ and positive on $(5,6]$.",
+    "An antiderivative of $v$ is $F(t)=\\dfrac{2}{3}t^3-7t^2+20t$.",
+    "$F(0)=0$, $F(2)=\\dfrac{52}{3}$, $F(5)=\\dfrac{25}{3}$ and $F(6)=12$.",
+    "Adding the magnitudes of the three displacements gives $\\dfrac{52}{3}+\\left(\\dfrac{52}{3}-\\dfrac{25}{3}\\right)+\\left(12-\\dfrac{25}{3}\\right)=30\\,\\mathrm{m}$."
+   ]
+  },
+  {
    "id": "variable-acceleration-e2",
    "steps": [
     "(a) Differentiate displacement to find velocity: $v=\\frac{\\mathrm{d}s}{\\mathrm{d}t}=3t^2-18t+24$.",
@@ -1212,17 +1226,6 @@
     "The distance between the two points is $|20-16|=4$ m.",
     "(c) Complete the square: $v=3(t-3)^2-3$.",
     "Since $t=3$ is in the given interval, the minimum velocity is $-3\\,\\mathrm{m\\,s^{-1}}$."
-   ]
-  },
-  {
-   "id": "variable-acceleration-e3",
-   "steps": [
-    "Integrate $P$'s velocity: $s_P=3t^2-\\frac{t^3}{3}+C$.",
-    "Since $P$ starts at $O$, $s_P(0)=0$, so $C=0$.",
-    "Since $Q$ starts at $O$ and has constant velocity $5$, $s_Q=5t$.",
-    "Equate the displacements: $3t^2-\\frac{t^3}{3}=5t$.",
-    "Divide by $t$ (since $t>0$) and rearrange to get $t^2-9t+15=0$.",
-    "Using the quadratic formula, $t=\\frac{9\\pm\\sqrt{21}}{2}$, giving $2.21$ s and $6.79$ s to 3 significant figures."
    ]
   }
  ],
@@ -2038,20 +2041,11 @@
  ],
  "forces-friction": [
   {
-   "id": "forces-friction-w3",
+   "id": "forces-friction-w1",
    "steps": [
-    "Vertical equilibrium gives the normal reaction $R = 8(9.8) = 78.4\\,\\mathrm{N}$.",
-    "The maximum friction is $F_{\\max} = \\mu R = 0.35(78.4) = 27.44\\,\\mathrm{N}$.",
-    "To 3 significant figures, $F_{\\max} = 27.4\\,\\mathrm{N}$."
-   ]
-  },
-  {
-   "id": "forces-friction-p1",
-   "steps": [
-    "Resolve east: $R_x = 8 + 12\\cos 60^\\circ = 14$ N.",
-    "Resolve north: $R_y = 12\\sin 60^\\circ = 6\\sqrt{3}$ N.",
-    "Use Pythagoras: $|\\mathbf{R}| = \\sqrt{14^2 + (6\\sqrt{3})^2} = \\sqrt{304}$ N.",
-    "Round $17.4356\\ldots$ N to 3 significant figures."
+    "The horizontal component is adjacent to the $35^\\circ$ angle, so use cosine.",
+    "$F_x = 20\\cos 35^\\circ = 16.383\\ldots\\,\\mathrm{N}$.",
+    "$F_x = 16.4\\,\\mathrm{N}$ to 3 significant figures."
    ]
   },
   {
@@ -2061,6 +2055,15 @@
     "The component of the weight down the plane is $3(9.8)\\sin 25^\\circ$ N.",
     "Apply Newton’s second law along the plane: $22-3(9.8)\\sin 25^\\circ=3a$.",
     "Solve to get $a=3.19167\\ldots$ m s$^{-2}$, so the acceleration is up the plane."
+   ]
+  },
+  {
+   "id": "forces-friction-p3",
+   "steps": [
+    "Resolve perpendicular to the plane: $R = 6g\\cos 30^\\circ$.",
+    "Friction acts up the plane with magnitude $F = 0.25R$.",
+    "Apply Newton’s second law down the plane: $6g\\sin 30^\\circ - 0.25(6g\\cos 30^\\circ) = 6a$.",
+    "So $a = 9.8(\\sin 30^\\circ - 0.25\\cos 30^\\circ) = 2.778\\ldots\\ \\mathrm{m\\,s^{-2}}$."
    ]
   },
   {
@@ -2159,13 +2162,13 @@
    ]
   },
   {
-   "id": "applications-forces-p4",
+   "id": "applications-forces-p3",
    "steps": [
-    "The ladder's weight is $15g$ and acts at its midpoint, $3$ m from the foot.",
-    "Vertical equilibrium gives the ground reaction $R=15g$.",
-    "Horizontal equilibrium gives $F=S$, where $F$ is the friction at the foot and $S$ is the horizontal reaction at the smooth wall.",
-    "Taking moments about the foot gives $S(6\\sin 60^\\circ)=15g(3\\cos 60^\\circ)$.",
-    "The ladder is on the point of slipping, so $F=\\mu R$ and hence $\\mu=\\dfrac{S}{15g}=\\dfrac{3\\cos 60^\\circ}{6\\sin 60^\\circ}=0.288675\\ldots$."
+    "Perpendicular to the plane, the normal reaction is $R=2(9.8)\\cos35^\\circ$.",
+    "Friction acts up the plane with magnitude $0.4R$.",
+    "Taking down the plane as positive, Newton’s second law gives $2a=2(9.8)\\sin35^\\circ-0.4R$.",
+    "Substituting for $R$ gives $a=9.8(\\sin35^\\circ-0.4\\cos35^\\circ)$.",
+    "Using $v^2=u^2+2as$ with $u=0$ and $s=3$, we get $v=\\sqrt{6a}=3.80\\,\\mathrm{m\\,s^{-1}}$ to 3 significant figures."
    ]
   },
   {
@@ -2180,13 +2183,14 @@
    ]
   },
   {
-   "id": "applications-forces-e3",
+   "id": "applications-forces-e2",
    "steps": [
-    "Resolve perpendicular to the plane: $R=49\\cos 30^\\circ+60\\sin 30^\\circ=72.435\\ldots\\,\\text{N}$.",
-    "Friction acts down the slope and has magnitude $F=0.25R=18.109\\ldots\\,\\text{N}$.",
-    "Apply Newton's second law up the slope: $60\\cos 30^\\circ-49\\sin 30^\\circ-0.25R=5a$.",
-    "Hence $a=1.87055\\ldots\\,\\text{m s}^{-2}$ up the slope.",
-    "From rest, $s=ut+\\tfrac12at^2=0+\\tfrac12(1.87055\\ldots)(3^2)=8.41746\\ldots\\,\\text{m}$."
+    "Let $x$ m be the distance the man climbs along the ladder from $A$.",
+    "Since $\\tan\\alpha=4/3$, $\\sin\\alpha=4/5$ and $\\cos\\alpha=3/5$.",
+    "Vertical equilibrium gives the ground reaction $R=(20+80)g=980\\,\\mathrm{N}$.",
+    "At impending slip, the friction is $0.4R=392\\,\\mathrm{N}$. Horizontal equilibrium gives the same value for the wall reaction.",
+    "Taking moments about $A$: $392(5\\sin\\alpha)=20g(2.5\\cos\\alpha)+80g(x\\cos\\alpha)$.",
+    "Substituting gives $1568=294+470.4x$, so $x=2.7083\\ldots$."
    ]
   }
  ],

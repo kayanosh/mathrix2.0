@@ -18,11 +18,14 @@
  *
  * The DfE does not split the content by school year: it marks which of it is
  * AS. Year 12 here is the AS content, checked against Pearson Edexcel's AS
- * (8MA0, Issue 3, October 2025) too: algebraic fractions (B6), set notation
- * for events and the product moment correlation coefficient (O1) are taught
- * in Year 13, as that AS leaves them out. The area between a curve and a line
- * is AS (8MA0 Paper 1, 8.3); between two curves is A level. Year 13 is the
- * rest of the A level.
+ * (8MA0, Issue 3, October 2025) too, and taught in the order of Pearson's
+ * "Pure Mathematics Year 1/AS" textbook. Set notation for events and the
+ * product moment correlation coefficient (O1) are taught in Year 13, as that
+ * AS leaves them out. Simplifying algebraic fractions by cancelling is in
+ * Year 12, as the textbook teaches it (7.1), though the DfE lists it as A
+ * level only (B6); adding, dividing and solving with them is Year 13. The
+ * area between a curve and a line is AS (8MA0 Paper 1, 8.3); between two
+ * curves is A level. Year 13 is the rest of the A level.
  * Topics are in teaching order within each year and strand, as the common
  * textbooks teach them; that order is a convention, not the DfE's.
  *
@@ -136,7 +139,8 @@ export const ALEVEL_TOPICS: ALevelTopic[] = [
     "Translations",
     "Stretches and reflections",
   ]),
-  t("algebraic-methods", 12, "Pure", "B", "Algebraic methods", "Expanding and factorising polynomials, dividing them by a linear factor, and the factor theorem.", [
+  t("algebraic-methods", 12, "Pure", "B", "Algebraic methods", "Simplifying algebraic fractions, expanding and factorising polynomials, dividing them by a linear factor, and the factor theorem.", [
+    "Algebraic fractions",
     "Expanding and factorising",
     "Dividing polynomials",
     "The factor theorem",

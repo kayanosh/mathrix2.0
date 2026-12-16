@@ -149,6 +149,7 @@ export const NOTES: Record<string, TopicNotes> = {
   // ── Algebraic methods ────────────────────────────────────────────────────
   "algebraic-methods": {
     ideas: [
+      "Simplify an algebraic fraction by factorising the top and bottom fully, then cancelling common factors: $\\dfrac{x^2 - 9}{x^2 + 3x} = \\dfrac{(x + 3)(x - 3)}{x(x + 3)} = \\dfrac{x - 3}{x}$.",
       "Expand by multiplying every term in one bracket by every term in the other, then collect like terms. Factorise by taking out any common factor first, then factorising what is left: $2x^3 + 5x^2 - 3x = x(2x^2 + 5x - 3) = x(2x - 1)(x + 3)$.",
       "Divide a polynomial by a linear factor such as $(x \\pm p)$ or $(2x - 1)$ using long division, writing in any missing powers with a zero coefficient, e.g. $x^3 + 0x^2 - 7x + 6$.",
       "The factor theorem: if $f(p) = 0$ then $(x - p)$ is a factor of $f(x)$, and if $(x - p)$ is a factor then $f(p) = 0$. For $(ax - b)$, test $f\\left(\\dfrac{b}{a}\\right) = 0$.",
@@ -156,7 +157,7 @@ export const NOTES: Record<string, TopicNotes> = {
       "If a polynomial has unknown coefficients and given factors, use the factor theorem to make equations, then solve them simultaneously.",
     ],
     mistakes: [
-      "Stopping after taking out a common factor, when the quadratic left over still factorises.",
+      "Cancelling terms instead of factors, such as cancelling the $x$ in $\\dfrac{x + 3}{x}$.",
       "Testing $f(3)$ for the factor $(x + 3)$: it is a factor when $f(-3) = 0$.",
       "Leaving out a missing power, such as the $x^2$ term, when setting out long division.",
     ],
