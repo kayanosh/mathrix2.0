@@ -5,15 +5,35 @@ const topic = "correlation";
 export const QUESTIONS: ALevelQuestion[] = [
   // ── Warm-up ──────────────────────────────────────────────────────────────
   {
-    id: `${topic}-w1`,
+    id: `${topic}-w5`,
     topic,
     subtopic: "Correlation",
     set: "warm-up",
     marks: 1,
     calculator: false,
-    question: "The product moment correlation coefficient between the age of a car and its value is $-0.92$. Describe the correlation between the age of a car and its value.",
-    answer: "Strong negative correlation: older cars tend to be worth less",
+    question:
+      "The scatter diagram shows the outside temperature, $t$ °C, and the number of hot drinks sold, $h$, at a café on 8 days. Describe the correlation between $t$ and $h$.",
+    answer: "Strong negative correlation: on warmer days the café tends to sell fewer hot drinks",
     accept: { kind: "choice", any: [["strong", "negative"]], not: ["positive", "weak", "no"] },
+    diagram: {
+      type: "coordinate_graph",
+      xRange: [0, 22],
+      yRange: [0, 70],
+      plots: [],
+      points: [
+        { point: { x: 4, y: 62 }, label: " " },
+        { point: { x: 6, y: 58 }, label: " " },
+        { point: { x: 9, y: 49 }, label: " " },
+        { point: { x: 11, y: 47 }, label: " " },
+        { point: { x: 13, y: 40 }, label: " " },
+        { point: { x: 15, y: 36 }, label: " " },
+        { point: { x: 18, y: 30 }, label: " " },
+        { point: { x: 20, y: 24 }, label: " " },
+      ],
+      grid: true,
+      xLabel: "Temperature, t (°C)",
+      yLabel: "Hot drinks sold, h",
+    },
   },
   {
     id: `${topic}-w2`,
@@ -28,16 +48,16 @@ export const QUESTIONS: ALevelQuestion[] = [
     check: { kind: "value", expr: "4.2 + 1.5*6" },
   },
   {
-    id: `${topic}-w3`,
+    id: `${topic}-w6`,
     topic,
-    subtopic: "Correlation",
+    subtopic: "Linear regression",
     set: "warm-up",
-    marks: 2,
-    calculator: true,
-    question: "Use your calculator to find the product moment correlation coefficient, $r$, for these five pairs $(x, y)$: (1, 2), (2, 4), (3, 5), (4, 4), (5, 5). Give your answer to 3 significant figures.",
-    answer: "$r = 0.775$ (3 s.f.)",
-    accept: { kind: "number", value: 0.7745966692414834, sf: 3 },
-    check: { kind: "stat", measure: "pmcc", data: [1, 2, 3, 4, 5], y: [2, 4, 5, 4, 5] },
+    marks: 1,
+    calculator: false,
+    question:
+      "A shop records the hours of sunshine, $s$, and the number of cold drinks sold, $d$, on 30 days. It finds the regression line of $d$ on $s$, to estimate the drinks it will sell from the weather forecast. State which variable is the explanatory variable.",
+    answer: "The hours of sunshine, $s$: it is used to explain, or predict, the number of drinks sold",
+    accept: { kind: "choice", any: [["sunshine"]], not: ["drink", "drinks"] },
   },
   {
     id: `${topic}-w4`,
@@ -54,16 +74,18 @@ export const QUESTIONS: ALevelQuestion[] = [
 
   // ── Practice ─────────────────────────────────────────────────────────────
   {
-    id: `${topic}-p1`,
+    id: `${topic}-p5`,
     topic,
     subtopic: "Linear regression",
     set: "practice",
     marks: 4,
     calculator: false,
     question:
-      "For some bivariate data, $S_{xx} = 40$, $S_{xy} = 30$, $\\bar{x} = 6$ and $\\bar{y} = 14.5$. The regression line of $y$ on $x$ is $y = a + bx$, where $b = \\dfrac{S_{xy}}{S_{xx}}$ and $a = \\bar{y} - b\\bar{x}$. Find the equation of the regression line.",
-    answer: "$y = 10 + 0.75x$",
-    accept: { kind: "equation", expr: "y - (10 + 0.75x)" },
+      "Tests on a car measured its stopping distance, $d$ m, at speeds, $v$ km/h, between 30 km/h and 110 km/h. The regression line of $d$ on $v$ is $d = 0.9v - 12$. (a) Interpret the value 0.9 in context. (b) Estimate the stopping distance at 70 km/h. (c) Explain why the line should not be used to estimate the stopping distance at 10 km/h. Give the answer to (b) as your answer.",
+    answer:
+      "$51$ m. (a) The stopping distance rises by about 0.9 m for each extra 1 km/h of speed. (b) $0.9 \\times 70 - 12 = 51$. (c) 10 km/h is outside the range of the data (30 to 110 km/h), so it would be extrapolation; the line even gives a negative distance there ($-3$ m), which is impossible.",
+    accept: { kind: "number", value: 51 },
+    check: { kind: "value", expr: "0.9*70 - 12" },
   },
   {
     id: `${topic}-p2`,
@@ -80,18 +102,17 @@ export const QUESTIONS: ALevelQuestion[] = [
     check: { kind: "value", expr: "3.6*20 - 18" },
   },
   {
-    id: `${topic}-p3`,
+    id: `${topic}-p6`,
     topic,
     subtopic: "Correlation",
     set: "practice",
     marks: 4,
-    calculator: true,
+    calculator: false,
     question:
-      "Six students recorded the hours they spent revising, $x$, and their test score, $y$: (2, 35), (4, 48), (5, 50), (7, 61), (8, 70), (10, 76). (a) Find the product moment correlation coefficient, giving your answer to 3 significant figures. (b) Interpret your answer in context. Give the answer to (a) as your answer.",
+      "A study of 30 towns found that towns with more libraries tended to record more crimes, and the points on the scatter diagram lay close to a straight line. (a) Describe the correlation. (b) A councillor says that building libraries causes crime. Comment on this claim. (c) Suggest a third variable that could explain the correlation.",
     answer:
-      "$r = 0.992$ (3 s.f.). (b) There is strong positive correlation: students who revised for longer tended to score higher in the test.",
-    accept: { kind: "number", value: 0.9924652472012109, sf: 3 },
-    check: { kind: "stat", measure: "pmcc", data: [2, 4, 5, 7, 8, 10], y: [35, 48, 50, 61, 70, 76] },
+      "(a) Strong positive correlation. (b) Correlation does not imply causation: the data show the two tend to rise together, not that one causes the other. (c) The population of the town: bigger towns have more libraries and more crimes.",
+    accept: { kind: "self" },
   },
   {
     id: `${topic}-p4`,
@@ -109,18 +130,18 @@ export const QUESTIONS: ALevelQuestion[] = [
 
   // ── Exam-style ───────────────────────────────────────────────────────────
   {
-    id: `${topic}-e1`,
+    id: `${topic}-e5`,
     topic,
     subtopic: "Correlation",
     set: "exam",
     marks: 7,
-    calculator: true,
+    calculator: false,
     question:
-      "The table shows the age, $a$ years, and the value, $v$ (£1000s), of eight cars of the same model. (a) Find the product moment correlation coefficient between $a$ and $v$, giving your answer to 3 significant figures. (b) Interpret your answer in context. (c) The regression line of $v$ on $a$ is $v = 19.4 - 1.63a$. Interpret the gradient, and use the line to estimate the value of a car that is 5.5 years old. Give the answer to (a) as your answer.",
+      "The table shows the age, $a$ years, and the value, $v$ (£1000s), of eight cars of the same model. (a) Describe the correlation between $a$ and $v$ shown by the data. (b) The regression line of $v$ on $a$ is $v = 19.4 - 1.63a$. Interpret the value 1.63 in context. (c) Use the line to estimate the value of a car that is 5.5 years old, in £1000s to 3 significant figures. (d) Give a reason why the line should not be used to estimate the value of a car that is 15 years old. Give the answer to (c) as your answer.",
     answer:
-      "$r = -0.993$ (3 s.f.). (b) Strong negative correlation: older cars of this model tend to be worth less. (c) The value falls by about £1630 for each extra year of age. Estimate: $19.4 - 1.63 \\times 5.5 = 10.4$, about £10 400.",
-    accept: { kind: "number", value: -0.9932432838048804, sf: 3 },
-    check: { kind: "stat", measure: "pmcc", data: [1, 2, 3, 4, 5, 6, 7, 8], y: [18.5, 16.0, 14.2, 12.8, 10.5, 9.6, 8.1, 6.9] },
+      "$10.4$ (about £10 400). (a) Strong negative correlation: older cars of this model tend to be worth less. (b) The value falls by about £1630 for each extra year of age. (c) $19.4 - 1.63 \\times 5.5 = 10.435$, so about £10 400. (d) 15 years is outside the range of the data (1 to 8 years), so it would be extrapolation; the line would give a negative value ($-5.05$), which is impossible.",
+    accept: { kind: "number", value: 10.435, sf: 3 },
+    check: { kind: "value", expr: "19.4 - 1.63*5.5" },
     diagram: {
       type: "table",
       headers: ["Age, $a$ (years)", "1", "2", "3", "4", "5", "6", "7", "8"],
@@ -142,18 +163,18 @@ export const QUESTIONS: ALevelQuestion[] = [
     check: { kind: "value", expr: "15.3 + 0.82*25" },
   },
   {
-    id: `${topic}-e3`,
+    id: `${topic}-e6`,
     topic,
     subtopic: "Linear regression",
     set: "exam",
-    marks: 7,
-    calculator: true,
+    marks: 6,
+    calculator: false,
     question:
-      "For 10 pairs of data with $x$ between 2 and 9: $\\sum x = 50$, $\\sum y = 300$, $\\sum x^2 = 330$ and $\\sum xy = 1640$. (a) Find $S_{xx}$ and $S_{xy}$. (b) Find the equation of the regression line of $y$ on $x$, $y = a + bx$, where $b = \\dfrac{S_{xy}}{S_{xx}}$. (c) Use your line to estimate $y$ when $x = 6$. Give the answer to (c) as your answer.",
+      "A garden centre records the maximum temperature, $t$ °C, and the number of bags of compost sold, $c$, on 25 days in spring, with temperatures from 8 °C to 22 °C. The regression line of $c$ on $t$ is $c = 6t - 20$. (a) State the response variable. (b) Interpret the value 6 in context. (c) Estimate the number of bags sold on a day with a maximum temperature of 15 °C. (d) The manager uses the line for a day of 2 °C and gets a negative number of bags. Explain why. Give the answer to (c) as your answer.",
     answer:
-      "$31.75$. (a) $S_{xx} = 330 - \\tfrac{50^2}{10} = 80$, $S_{xy} = 1640 - \\tfrac{50 \\times 300}{10} = 140$. (b) $b = \\tfrac{140}{80} = 1.75$, $a = 30 - 1.75 \\times 5 = 21.25$, so $y = 21.25 + 1.75x$. (c) $21.25 + 1.75 \\times 6 = 31.75$.",
-    accept: { kind: "number", value: 31.75 },
-    check: { kind: "value", expr: "(300/10 - (1640 - 50*300/10)/(330 - 50^2/10)*50/10) + (1640 - 50*300/10)/(330 - 50^2/10)*6" },
+      "$70$ bags. (a) The number of bags sold, $c$. (b) About 6 more bags are sold for each extra 1 °C of maximum temperature. (c) $6 \\times 15 - 20 = 70$. (d) 2 °C is outside the range of the data (8 to 22 °C): this is extrapolation, and the straight-line relationship does not hold there.",
+    accept: { kind: "number", value: 70 },
+    check: { kind: "value", expr: "6*15 - 20" },
   },
   {
     id: `${topic}-e4`,
@@ -163,9 +184,9 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 5,
     calculator: false,
     question:
-      "A researcher collects data on the number of ice creams sold and the number of people treated for sunburn at a seaside resort on 20 summer days. The product moment correlation coefficient is 0.87. (a) Describe the correlation. (b) The researcher claims that eating ice cream causes sunburn. Comment on this claim. (c) The scatter diagram for the data shows two separate clusters of points. Suggest a reason for this, and explain how it could affect the interpretation of the correlation coefficient.",
+      "A researcher collects data on the number of ice creams sold and the number of people treated for sunburn at a seaside resort on 20 summer days. On the scatter diagram the points lie close to a straight line that slopes upwards. (a) Describe the correlation. (b) The researcher claims that eating ice cream causes sunburn. Comment on this claim. (c) The scatter diagram shows two separate clusters of points. Suggest a reason for this, and explain how it could affect the interpretation of the correlation.",
     answer:
-      "(a) Strong positive correlation. (b) Correlation does not imply causation: both are likely to be caused by a third factor, hot and sunny weather, which brings more people to the resort. (c) The data may come from two different groups, such as weekdays and weekends (or sunny and cloudy days). The correlation may come mostly from the difference between the two groups rather than a relationship within each group, so one coefficient for all the data could be misleading; each group should be considered separately.",
+      "(a) Strong positive correlation. (b) Correlation does not imply causation: both are likely to be caused by a third factor, hot and sunny weather, which brings more people to the resort. (c) The data may come from two different groups, such as weekdays and weekends (or sunny and cloudy days). The correlation may come mostly from the difference between the two groups rather than a relationship within each group, so describing all the data as one could be misleading; each group should be considered separately.",
     accept: { kind: "self" },
   },
 ];

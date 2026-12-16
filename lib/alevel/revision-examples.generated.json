@@ -846,19 +846,11 @@
  ],
  "correlation": [
   {
-   "id": "correlation-w1",
+   "id": "correlation-w2",
    "steps": [
-    "The correlation coefficient is $r=-0.92$.",
-    "The negative sign means older cars tend to have lower values.",
-    "Since $|r|=0.92$ is close to $1$, the correlation is strong."
-   ]
-  },
-  {
-   "id": "correlation-p1",
-   "steps": [
-    "Find the gradient: $b = \\frac{30}{40} = \\frac{3}{4}$.",
-    "Find the intercept: $a = 14.5 - \\frac{3}{4}\\times 6 = 14.5 - 4.5 = 10$.",
-    "Substitute into $y = a + bx$ to get $y = 10 + \\frac{3}{4}x$."
+    "Substitute $t = 6$ into the regression line: $h = 4.2 + 1.5(6)$.",
+    "Multiply: $h = 4.2 + 9$.",
+    "Add to get the estimate: $h = 13.2$."
    ]
   },
   {
@@ -871,6 +863,10 @@
    ]
   },
   {
+   "id": "correlation-p6",
+   "steps": null
+  },
+  {
    "id": "correlation-e2",
    "steps": [
     "(a) The intercept $15.3$ is the predicted cost of £15.30 for a delivery of $0$ km.",
@@ -880,15 +876,13 @@
    ]
   },
   {
-   "id": "correlation-e3",
+   "id": "correlation-e6",
    "steps": [
-    "$S_{xx}=\\sum x^2-\\dfrac{(\\sum x)^2}{10}=330-\\dfrac{50^2}{10}=80$.",
-    "$S_{xy}=\\sum xy-\\dfrac{(\\sum x)(\\sum y)}{10}=1640-\\dfrac{50\\times300}{10}=140$.",
-    "The gradient is $b=\\dfrac{140}{80}=1.75$.",
-    "The means are $\\bar{x}=5$ and $\\bar{y}=30$.",
-    "The intercept is $a=\\bar{y}-b\\bar{x}=30-1.75(5)=21.25$.",
-    "The regression line is $y=21.25+1.75x$.",
-    "Substitute $x=6$ to estimate $y$: $21.25+1.75(6)=31.75$."
+    "(a) The response variable is $c$, the number of bags of compost sold.",
+    "(b) For each $1\\,{}^\\circ\\mathrm{C}$ increase in maximum temperature, predicted sales increase by 6 bags.",
+    "(c) Substitute $t=15$: $c=6(15)-20=70$ bags.",
+    "(d) At $t=2$, the line gives $c=6(2)-20=-8$.",
+    "(d) Since $2<8$, this is extrapolation below the observed temperature range, where the line need not give realistic predictions."
    ]
   }
  ],

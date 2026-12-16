@@ -86,7 +86,8 @@ export const NOTES: Record<string, TopicNotes> = {
       "A scatter diagram shows bivariate data. Correlation describes how close the points are to a straight line: positive, negative or none, and strong or weak.",
       "Plot the explanatory (independent) variable on the $x$-axis and the response (dependent) variable on the $y$-axis.",
       "Correlation does not mean causation: two variables can be correlated because both depend on a third, or by chance.",
-      "The regression line of $y$ on $x$ is $y = a + bx$, with $b = \\dfrac{S_{xy}}{S_{xx}}$ and $a = \\bar{y} - b\\bar{x}$; it passes through $(\\bar{x}, \\bar{y})$. Interpret $b$ as the change in $y$ for each increase of 1 in $x$, and $a$ as the value of $y$ when $x = 0$ (only if that makes sense).",
+      "At AS you interpret a regression line you are given; you don't work one out. In the regression line of $y$ on $x$, $y = a + bx$, $b$ is the change in $y$ for each increase of 1 in $x$, and $a$ is the value of $y$ when $x = 0$ (only if that makes sense).",
+      "If a scatter diagram shows separate groups of points (distinct sections of the population, such as weekdays and weekends), describe each group on its own: one description for all the points can mislead.",
       "Use the line of $y$ on $x$ only to estimate $y$ from $x$. Interpolation (inside the range of the data) is reliable; extrapolation (outside it) may not be, because the trend may not continue.",
     ],
     pictures: [
@@ -111,7 +112,7 @@ export const NOTES: Record<string, TopicNotes> = {
           yLabel: "y",
         },
         caption:
-          "Strong positive correlation. The regression line of $y$ on $x$ is $y = 1.25 + 0.75x$: $y$ rises by $0.75$ for each extra 1 in $x$, and the line passes through $(\\bar{x}, \\bar{y}) = (4.5, 4.625)$.",
+          "Strong positive correlation: the points lie close to a straight line sloping upwards. The regression line of $y$ on $x$ is $y = 1.25 + 0.75x$: $y$ rises by $0.75$ for each extra 1 in $x$.",
       },
     ],
     mistakes: [
