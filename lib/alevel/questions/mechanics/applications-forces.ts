@@ -17,6 +17,7 @@ export const QUESTIONS: ALevelQuestion[] = [
       "A particle is in equilibrium under the action of three forces: $(3\\mathbf{i} - 2\\mathbf{j})$ N, $(-5\\mathbf{i} + 7\\mathbf{j})$ N and $\\mathbf{F}$ N. Find $\\mathbf{F}$.",
     answer: "$\\mathbf{F} = 2\\mathbf{i} - 5\\mathbf{j}$",
     accept: { kind: "vector", components: ["2", "-5"] },
+    diagram: { type: "vectors", arrows: [{ to: [3, -2], label: "3i − 2j" }, { to: [-5, 7], label: "−5i + 7j" }] },
   },
   {
     id: `${topic}-w2`,
@@ -74,6 +75,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer:
       "Uniform rod: the plank has no width or thickness (it is one-dimensional and does not bend), and its mass is spread evenly, so its weight acts at its midpoint. Particle: the box has no size, so its weight, and every other force on it, acts at a single point.",
     accept: { kind: "self" },
+    diagram: { type: "rod", length: 4, supports: [{ at: 0.5, kind: "support" }, { at: 3.5, kind: "support" }], forces: [{ at: 2, label: "plank", dir: "down" }, { at: 2.9, label: "box", dir: "down" }] },
   },
 
   // ── Practice ─────────────────────────────────────────────────────────────
@@ -157,6 +159,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$\\mu = 0.289$",
     accept: { kind: "number", value: 1 / (2 * Math.tan(60 * D)), sf: 3 },
     check: { kind: "value", expr: "(15*9.8*3*cos(60*pi/180)/(6*sin(60*pi/180)))/(15*9.8)" },
+    diagram: { type: "ladder", angle: 60, lengthLabel: "6 m", groundLabel: "rough", wallLabel: "smooth", forces: [{ at: 0, label: "R", dir: "up" }, { at: 0, label: "F", dir: "right" }, { at: 1, label: "S", dir: "left" }, { at: 0.5, label: "15g", dir: "down" }] },
   },
 
   // ── Exam-style ───────────────────────────────────────────────────────────
@@ -196,6 +199,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$2.71$ m",
     accept: { kind: "number", value: 130 / 48, sf: 3, units: "m" },
     check: { kind: "value", expr: "(0.4*100*9.8*5*0.8 - 20*9.8*2.5*0.6)/(80*9.8*0.6)" },
+    diagram: { type: "ladder", angle: 53.13, angleLabel: "α", lengthLabel: "5 m", groundLabel: "rough", wallLabel: "smooth", person: { at: 0.7, label: "man" }, forces: [{ at: 0, label: "R", dir: "up" }, { at: 0, label: "F", dir: "right" }, { at: 1, label: "S", dir: "left" }, { at: 0.5, label: "20g", dir: "down" }, { at: 0.7, label: "80g", dir: "down" }] },
   },
   {
     id: `${topic}-e3`,

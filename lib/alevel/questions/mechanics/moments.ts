@@ -18,6 +18,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$9$ N m",
     accept: { kind: "number", value: 9, units: "Nm" },
     check: { kind: "value", expr: "12*0.75" },
+    diagram: { type: "rod", length: 1.5, forces: [{ at: 0.75, label: "12 N", dir: "up" }], dims: [{ from: 0, to: 0.75, label: "0.75 m" }] },
   },
   {
     id: `${topic}-w2`,
@@ -31,6 +32,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$12$ N m, anticlockwise",
     accept: { kind: "number", value: 12, units: "Nm" },
     check: { kind: "value", expr: "6*4 - 8*1.5" },
+    diagram: { type: "rod", length: 4, forces: [{ at: 0, label: "5 N", dir: "up" }, { at: 1.5, label: "8 N", dir: "down" }, { at: 4, label: "6 N", dir: "up" }], dims: [{ from: 0, to: 1.5, label: "1.5 m" }, { from: 0, to: 4, label: "4 m" }] },
   },
   {
     id: `${topic}-w3`,
@@ -44,6 +46,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$R_A = 32.7$ N",
     accept: { kind: "number", value: (10 * 9.8) / 3, sf: 3, units: "N" },
     check: { kind: "value", expr: "(4*9.8*1.5 + 2*9.8*2)/3" },
+    diagram: { type: "rod", length: 3, supports: [{ at: 0, kind: "support" }, { at: 3, kind: "support" }], forces: [{ at: 0, label: "R_A", dir: "up" }, { at: 3, label: "R_B", dir: "up" }, { at: 1, label: "2g", dir: "down" }, { at: 1.5, label: "4g", dir: "down" }], dims: [{ from: 0, to: 1, label: "1 m" }, { from: 0, to: 3, label: "3 m" }] },
   },
   {
     id: `${topic}-w4`,
@@ -57,6 +60,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$1.25$ m",
     accept: { kind: "number", value: 1.25, units: "m" },
     check: { kind: "value", expr: "(3*0 + 5*2)/(3 + 5)" },
+    diagram: { type: "rod", length: 2, forces: [{ at: 0, label: "3g", dir: "down" }, { at: 2, label: "5g", dir: "down" }], dims: [{ from: 0, to: 2, label: "2 m" }] },
   },
 
   // ── Practice ─────────────────────────────────────────────────────────────
@@ -71,6 +75,7 @@ export const QUESTIONS: ALevelQuestion[] = [
       "A uniform plank $AB$ of length $6$ m and mass $30$ kg rests horizontally on two supports, at $C$ and $D$, where $AC = 1$ m and $DB = 2$ m. A woman of mass $60$ kg stands on the plank $2$ m from $A$. Modelling the woman as a particle and taking $g = 9.8$ m s$^{-2}$, find the reactions $R_C$ N and $R_D$ N at the two supports. Give both values.",
     answer: "$R_C = 490, R_D = 392$",
     accept: { kind: "set", values: ["50*9.8", "40*9.8"] },
+    diagram: { type: "rod", length: 6, marks: [{ at: 1, label: "C" }, { at: 4, label: "D" }], supports: [{ at: 1, kind: "support" }, { at: 4, kind: "support" }], forces: [{ at: 1, label: "R_C", dir: "up" }, { at: 4, label: "R_D", dir: "up" }, { at: 2, label: "60g", dir: "down" }, { at: 3, label: "30g", dir: "down" }], dims: [{ from: 0, to: 1, label: "1 m" }, { from: 0, to: 2, label: "2 m" }, { from: 4, to: 6, label: "2 m" }] },
   },
   {
     id: `${topic}-p2`,
@@ -84,6 +89,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$3.54$ m",
     accept: { kind: "number", value: 42.5 / 12, sf: 3, units: "m" },
     check: { kind: "value", expr: "((2/3)*15*5 - 3*2.5)/12" },
+    diagram: { type: "rod", length: 5, marks: [{ at: 3.3, label: "G" }], supports: [{ at: 0, kind: "support" }, { at: 5, kind: "support" }], forces: [{ at: 0, label: "R", dir: "up" }, { at: 5, label: "2R", dir: "up" }, { at: 2.5, label: "3g", dir: "down" }, { at: 3.3, label: "12g", dir: "down" }], dims: [{ from: 0, to: 3.3, label: "x" }, { from: 0, to: 5, label: "5 m" }] },
   },
   {
     id: `${topic}-p3`,
@@ -97,6 +103,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$1.43$ m",
     accept: { kind: "number", value: 2 - 40 / 70, sf: 3, units: "m" },
     check: { kind: "value", expr: "2 - 20*9.8*2/(70*9.8)" },
+    diagram: { type: "rod", length: 8, marks: [{ at: 2, label: "C" }, { at: 6, label: "D" }], supports: [{ at: 2, kind: "support" }, { at: 6, kind: "support" }], forces: [{ at: 2, label: "R_C", dir: "up" }, { at: 6, label: "R_D", dir: "up" }, { at: 4, label: "20g", dir: "down" }, { at: 7, label: "70g", dir: "down" }], dims: [{ from: 0, to: 2, label: "2 m" }, { from: 6, to: 8, label: "2 m" }, { from: 7, to: 8, label: "x" }] },
   },
   {
     id: `${topic}-p4`,
@@ -110,6 +117,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$9.71$ N m, clockwise",
     accept: { kind: "number", value: 10 * Math.sin(40 * D) * 4 - 16, sf: 3, units: "Nm" },
     check: { kind: "value", expr: "10*sin(40*pi/180)*4 - 8*2" },
+    diagram: { type: "rod", length: 4, marks: [{ at: 2, label: "M" }], forces: [{ at: 2, label: "8 N", dir: "up" }, { at: 4, label: "10 N, 40° to BA", dir: 220 }], dims: [{ from: 0, to: 4, label: "4 m" }] },
   },
 
   // ── Exam-style ───────────────────────────────────────────────────────────
@@ -125,6 +133,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$m = 20$ (in (a), the reactions are $32.7$ N at $C$ and $506$ N at $D$)",
     accept: { kind: "number", value: 20, units: "kg" },
     check: { kind: "value", expr: "40*9.8*1/(9.8*2)" },
+    diagram: { type: "rod", length: 6, marks: [{ at: 1, label: "C" }, { at: 4, label: "D" }], supports: [{ at: 1, kind: "support" }, { at: 4, kind: "support" }], forces: [{ at: 1, label: "R_C", dir: "up" }, { at: 4, label: "R_D", dir: "up" }, { at: 3, label: "40g", dir: "down" }, { at: 6, label: "15g", dir: "down" }], dims: [{ from: 0, to: 1, label: "1 m" }, { from: 1, to: 4, label: "3 m" }, { from: 0, to: 6, label: "6 m" }] },
   },
   {
     id: `${topic}-e2`,
@@ -138,6 +147,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$m = 5$ (the centre of mass is $2.375$ m from $A$)",
     accept: { kind: "number", value: 5, units: "kg" },
     check: { kind: "value", expr: "8*(3 - (2*0.5 + 6*3)/8)/1" },
+    diagram: { type: "rod", length: 4, marks: [{ at: 0.5, label: "C" }, { at: 3, label: "D" }, { at: 2.2, label: "G" }], supports: [{ at: 0.5, kind: "string" }, { at: 3, kind: "string" }], forces: [{ at: 0.5, label: "T", dir: "up" }, { at: 3, label: "3T", dir: "up" }, { at: 2.2, label: "8g", dir: "down" }], dims: [{ from: 0, to: 0.5, label: "0.5 m" }, { from: 3, to: 4, label: "1 m" }, { from: 0, to: 2.2, label: "x" }] },
   },
   {
     id: `${topic}-e3`,
@@ -151,6 +161,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$96.5$ N (the tension is $107.8$ N)",
     accept: { kind: "number", value: Math.hypot(11 * 9.8 * Math.cos(30 * D), 8 * 9.8 - 11 * 9.8 * Math.sin(30 * D)), sf: 3, units: "N" },
     check: { kind: "value", expr: "sqrt((11*9.8*cos(30*pi/180))^2 + (8*9.8 - 11*9.8*sin(30*pi/180))^2)" },
+    diagram: { type: "rod", length: 2, supports: [{ at: 0, kind: "hinge" }], tie: { at: 2, angle: 30, label: "T" }, forces: [{ at: 1, label: "5g", dir: "down" }, { at: 2, label: "3g", dir: "down" }], dims: [{ from: 0, to: 2, label: "2 m" }] },
   },
   {
     id: `${topic}-e4`,
@@ -164,5 +175,6 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$R_A = 245$ N (the centre of mass is $\\dfrac{8}{3}$ m from $A$)",
     accept: { kind: "number", value: 25 * 9.8, sf: 3, units: "N" },
     check: { kind: "value", expr: "(30*9.8*(4 - 8/3) + 40*9.8*1.5)/4" },
+    diagram: { type: "rod", length: 5, marks: [{ at: 4, label: "C" }, { at: 2, label: "G" }], supports: [{ at: 0, kind: "support" }, { at: 4, kind: "support" }], forces: [{ at: 0, label: "R_A", dir: "up" }, { at: 4, label: "R_C", dir: "up" }, { at: 2, label: "30g", dir: "down" }, { at: 5, label: "40g", dir: "down" }], dims: [{ from: 0, to: 2, label: "x" }, { from: 4, to: 5, label: "1 m" }, { from: 0, to: 5, label: "5 m" }] },
   },
 ];

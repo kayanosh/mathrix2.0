@@ -16,6 +16,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$3$ m s⁻²",
     accept: { kind: "number", value: 3 },
     check: { kind: "value", expr: "(22 - 4)/6" },
+    diagram: { type: "motion", points: [{ at: 0, label: "t = 0" }, { at: 1, label: "t = 6 s" }], body: "car", bodyAt: 0, arrows: [{ at: 0, label: "4 m s⁻¹", dir: 1 }, { at: 1, label: "22 m s⁻¹", dir: 1 }] },
   },
   {
     id: `${topic}-w2`,
@@ -29,6 +30,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$104$ m",
     accept: { kind: "number", value: 104 },
     check: { kind: "value", expr: "3*8 + 0.5*2.5*8^2" },
+    diagram: { type: "motion", points: [{ at: 0, label: "t = 0" }, { at: 1, label: "t = 8 s" }], bodyAt: 0, arrows: [{ at: 0, label: "3 m s⁻¹", dir: 1 }, { at: 0, label: "2.5 m s⁻²", dir: 1, kind: "acceleration" }], gaps: [{ from: 0, to: 1, label: "s" }] },
   },
   {
     id: `${topic}-w3`,
@@ -71,6 +73,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$29.4$ m s⁻¹",
     accept: { kind: "number", value: 29.4, sf: 3 },
     check: { kind: "value", expr: "9.8*3" },
+    diagram: { type: "motion", vertical: true, structure: "cliff", ground: "sea", points: [{ at: 1, label: "top" }, { at: 0, label: "sea" }], gaps: [{ from: 0, to: 1, label: "3 s to fall" }], body: "particle", bodyAt: 1, bodyLabel: "stone, from rest" },
   },
 
   // ── Practice ─────────────────────────────────────────────────────────────
@@ -110,6 +113,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$4$ s (the deceleration is $3$ m s⁻²)",
     accept: { kind: "number", value: 4 },
     check: { kind: "value", expr: "(18 - 6)/((18^2 - 6^2)/(2*48))" },
+    diagram: { type: "motion", points: [{ at: 0, label: "A" }, { at: 48, label: "B" }], bodyAt: 0, bodyLabel: "P", arrows: [{ at: 0, label: "18 m s⁻¹", dir: 1 }, { at: 48, label: "6 m s⁻¹", dir: 1 }], gaps: [{ from: 0, to: 48, label: "48 m" }] },
   },
   {
     id: `${topic}-p3`,
@@ -123,6 +127,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$4.38$ s (3 s.f.); the greatest height is $24.5$ m above the ground",
     accept: { kind: "number", value: 4.378925120356932, sf: 3 },
     check: { kind: "roots", f: "2 + 21x - 4.9x^2", range: [0, 10] },
+    diagram: { type: "motion", vertical: true, ground: "ground", points: [{ at: 0, label: "ground level" }, { at: 2, label: "start" }, { at: 12, label: "highest point" }], gaps: [{ from: 0, to: 2, label: "2 m" }], body: "ball", bodyAt: 2, arrows: [{ at: 2, label: "21 m s⁻¹", dir: 1 }] },
   },
   {
     id: `${topic}-p4`,
@@ -191,6 +196,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$10.9$ m (3 s.f.), when $t = \\tfrac{5}{3}$ s after $A$ is projected",
     accept: { kind: "number", value: 10.888888888888886, sf: 3 },
     check: { kind: "value", expr: "14.7*((19.6 + 4.9)/(19.6 - 14.7 + 9.8)) - 4.9*((19.6 + 4.9)/(19.6 - 14.7 + 9.8))^2" },
+    diagram: { type: "motion", vertical: true, ground: "ground", points: [{ at: 0, label: "O" }], bodyLabel: "B is projected 1 s after A", arrows: [{ at: 0, label: "A: 14.7 m s⁻¹", dir: 1 }, { at: 0, label: "B: 19.6 m s⁻¹", dir: 1 }] },
   },
   {
     id: `${topic}-e3`,
@@ -204,6 +210,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$24$ m s⁻¹ (the acceleration is $2$ m s⁻² and the speed at $A$ is $4$ m s⁻¹)",
     accept: { kind: "number", value: 24 },
     check: { kind: "value", expr: "(32/4 - 2*((140/10 - 32/4)/3)) + 10*((140/10 - 32/4)/3)" },
+    diagram: { type: "motion", points: [{ at: 0, label: "A" }, { at: 32, label: "B" }, { at: 140, label: "C" }], bodyAt: 0, bodyLabel: "P", arrows: [{ at: 0, label: "a", dir: 1, kind: "acceleration" }], gaps: [{ from: 0, to: 32, label: "32 m, 4 s" }, { from: 32, to: 140, label: "108 m, 6 s" }] },
   },
   {
     id: `${topic}-e4`,

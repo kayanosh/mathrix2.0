@@ -17,6 +17,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$17.3$ m s⁻¹ (exactly $10\\sqrt{3}$)",
     accept: { kind: "number", value: 17.320508075688775, sf: 3 },
     check: { kind: "value", expr: "20*cos(pi/6)" },
+    diagram: { type: "projectile", u: 20, angle: 30, uLabel: "20 m s⁻¹", start: "O" },
   },
   {
     id: `${topic}-w2`,
@@ -30,6 +31,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$24$ m (the ball takes $3$ s to fall)",
     accept: { kind: "number", value: 24, sf: 2 },
     check: { kind: "value", expr: "8*sqrt(2*44.1/9.8)" },
+    diagram: { type: "projectile", u: 8, angle: 0, height: 44.1, from: "cliff", below: "sea", uLabel: "8 m s⁻¹", heightLabel: "44.1 m", rangeLabel: "d" },
   },
   {
     id: `${topic}-w3`,
@@ -43,6 +45,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$22.6$° below the horizontal",
     accept: { kind: "number", value: 22.61986494804043, sf: 3 },
     check: { kind: "value", expr: "atan(5/12)*180/pi" },
+    diagram: { type: "vectors", axes: { x: "horizontal", y: "up" }, arrows: [{ to: [12, 0], label: "12 m s⁻¹", kind: "velocity" }, { from: [12, 0], to: [12, -5], label: "5 m s⁻¹", kind: "velocity" }, { to: [12, -5], label: "direction of motion", kind: "result" }] },
   },
   {
     id: `${topic}-w4`,
@@ -56,6 +59,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$2.5$ s",
     accept: { kind: "number", value: 2.5, sf: 2 },
     check: { kind: "value", expr: "2*24.5*sin(pi/6)/9.8" },
+    diagram: { type: "projectile", u: 24.5, angle: 30, uLabel: "24.5 m s⁻¹", start: "O" },
   },
 
   // ── Practice ─────────────────────────────────────────────────────────────
@@ -71,6 +75,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$24.7$ m s⁻¹ (3 s.f.), after $2$ s",
     accept: { kind: "number", value: 24.681166909204276, sf: 3 },
     check: { kind: "value", expr: "sqrt(15^2 + 2*9.8*19.6)" },
+    diagram: { type: "projectile", u: 15, angle: 0, height: 19.6, from: "tower", uLabel: "15 m s⁻¹", heightLabel: "19.6 m" },
   },
   {
     id: `${topic}-p2`,
@@ -84,6 +89,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$61.2$ m (3 s.f.); the greatest height is $11.5$ m",
     accept: { kind: "number", value: 61.224489795918366, sf: 3 },
     check: { kind: "value", expr: "2*(25*3/5)*(25*4/5)/9.8" },
+    diagram: { type: "projectile", u: 25, angle: 36.87, uLabel: "25 m s⁻¹", angleLabel: "α", start: "O", maxHeightLabel: "H", rangeLabel: "R" },
   },
   {
     id: `${topic}-p3`,
@@ -97,6 +103,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$16.8$ m",
     accept: { kind: "number", value: 16.822956799213344, sf: 3 },
     check: { kind: "value", expr: "30*tan(40*pi/180) - 4.9/(cos(40*pi/180))^2" },
+    diagram: { type: "projectile", u: 30, angle: 40, uLabel: "30 m s⁻¹", start: "O", mark: { x: 30, label: "30 m along" } },
   },
   {
     id: `${topic}-p4`,
@@ -110,6 +117,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$26.6$° and $63.4$°",
     accept: { kind: "set", values: ["asin(0.8)*90/pi", "90 - asin(0.8)*90/pi"], tolerance: 0.05 },
     check: { kind: "roots", f: "21^2*sin(2x)/9.8 - 36", range: [0.5, 89.5], degrees: true },
+    diagram: { type: "projectile", u: 21, angle: 45, uLabel: "u", angleLabel: "α", rangeLabel: "R" },
   },
 
   // ── Exam-style ───────────────────────────────────────────────────────────
@@ -125,6 +133,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$29.9$ m s⁻¹ (3 s.f.). (a) $U = 10.5$; (c) $69.4$° below the horizontal",
     accept: { kind: "number", value: 29.90401310861136, sf: 3 },
     check: { kind: "value", expr: "sqrt((30/sqrt(2*40/9.8))^2 + 2*9.8*40)" },
+    diagram: { type: "projectile", u: 10.5, angle: 0, height: 40, from: "tower", uLabel: "U m s⁻¹", heightLabel: "40 m", rangeLabel: "30 m" },
   },
   {
     id: `${topic}-e2`,
@@ -160,6 +169,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$45$° and $71.6$°",
     accept: { kind: "set", values: ["45", "atan(3)*180/pi"], tolerance: 0.05 },
     check: { kind: "roots", f: "10*tan(x) - 9.8*10^2/(2*14^2*(cos(x))^2) - 5", range: [0.5, 89.7], degrees: true },
+    diagram: { type: "projectile", u: 14, angle: 55, uLabel: "u", angleLabel: "α", start: "O", mark: { x: 10, label: "(10, 5)" } },
   },
   {
     id: `${topic}-e4`,
@@ -173,5 +183,6 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$60.6$ m (3 s.f.). (a) $3.50$ s; (c) $29.8$ m s⁻¹",
     accept: { kind: "number", value: 60.60395511389186, sf: 3 },
     check: { kind: "value", expr: "20*cos(pi/6)*(20*sin(pi/6) + sqrt((20*sin(pi/6))^2 + 2*9.8*25))/9.8" },
+    diagram: { type: "projectile", u: 20, angle: 30, height: 25, from: "cliff", below: "sea", uLabel: "20 m s⁻¹", start: "A", heightLabel: "25 m", rangeLabel: "d" },
   },
 ];

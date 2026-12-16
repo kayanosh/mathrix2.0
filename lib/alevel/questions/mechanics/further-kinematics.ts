@@ -16,6 +16,7 @@ export const QUESTIONS: ALevelQuestion[] = [
       "A particle has initial velocity $(3\\mathbf{i} + 4\\mathbf{j})$ m s⁻¹ and moves with constant acceleration $(2\\mathbf{i} - \\mathbf{j})$ m s⁻². Find the velocity of the particle after $5$ seconds.",
     answer: "$13\\mathbf{i} - \\mathbf{j}$ m s⁻¹",
     accept: { kind: "vector", components: ["13", "-1"] },
+    diagram: { type: "vectors", arrows: [{ to: [3, 4], label: "u = 3i + 4j", kind: "velocity" }, { to: [2, -1], label: "a = 2i − j", kind: "acceleration" }] },
   },
   {
     id: `${topic}-w2`,
@@ -29,6 +30,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$20$ m s⁻¹",
     accept: { kind: "number", value: 20 },
     check: { kind: "value", expr: "sqrt((3*2^2)^2 + (8*2)^2)" },
+    diagram: { type: "vectors", path: { x: "t^3", y: "4t^2", t: [0, 2.3], label: "path of P" } },
   },
   {
     id: `${topic}-w3`,
@@ -41,6 +43,7 @@ export const QUESTIONS: ALevelQuestion[] = [
       "A particle $P$ is at the origin $O$ when $t = 0$. At time $t$ seconds its velocity is $\\mathbf{v} = 6t\\mathbf{i} + 3t^2\\mathbf{j}$ m s⁻¹. Find the position vector of $P$ when $t = 2$.",
     answer: "$12\\mathbf{i} + 8\\mathbf{j}$ m",
     accept: { kind: "vector", components: ["12", "8"] },
+    diagram: { type: "vectors", points: [{ x: 0, y: 0, label: "P at t = 0" }], arrows: [{ to: [6, 3], label: "v at t = 1", kind: "velocity" }] },
   },
   {
     id: `${topic}-w4`,
@@ -54,6 +57,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$-0.552$ m s⁻²",
     accept: { kind: "number", value: -0.5518191617571635, sf: 3 },
     check: { kind: "gradient", f: "3e^(-0.5x)", at: "2" },
+    diagram: { type: "motion", points: [{ at: 0, label: "O" }], bodyAt: 1, arrows: [{ at: 1, label: "v = 3e^(−0.5t)", dir: 1 }] },
   },
 
   // ── Practice ─────────────────────────────────────────────────────────────
@@ -69,6 +73,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$12$ m, after $4$ s",
     accept: { kind: "number", value: 12 },
     check: { kind: "value", expr: "sqrt((-4*4 + 0.5*2*4^2)^2 + (6*4 - 0.5*1.5*4^2)^2)" },
+    diagram: { type: "vectors", origin: "A", arrows: [{ to: [-4, 6], label: "−4i + 6j", kind: "velocity" }, { to: [2, -1.5], label: "2i − 1.5j", kind: "acceleration" }] },
   },
   {
     id: `${topic}-p2`,
@@ -82,6 +87,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$8.96$ m s⁻¹ (3 s.f.); the position vector is $14\\mathbf{i} + 8.4\\mathbf{j}$ m",
     accept: { kind: "number", value: 8.964373932405989, sf: 3 },
     check: { kind: "value", expr: "sqrt(7^2 + (14 - 9.8*2)^2)" },
+    diagram: { type: "vectors", axes: { x: "i", y: "j (up)" }, path: { x: "7t", y: "14t - 4.9t^2", t: [0, 2.857], label: "path" }, arrows: [{ to: [7, 14], label: "7i + 14j", kind: "velocity" }] },
   },
   {
     id: `${topic}-p3`,
@@ -95,6 +101,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$7.21$ m s⁻² (3 s.f.), when $t = 1$",
     accept: { kind: "number", value: 7.211102550927978, sf: 3 },
     check: { kind: "value", expr: "sqrt((6*1)^2 + 4^2)" },
+    diagram: { type: "vectors", path: { x: "t^3 - 3t", y: "2t^2 - t", t: [0, 2.2], label: "path of P" } },
   },
   {
     id: `${topic}-p4`,
@@ -108,6 +115,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$5$ m (the velocity is $3t^2\\mathbf{i} - 4t\\mathbf{j}$ and the position vector at $t = 2$ is $3\\mathbf{i} - 4\\mathbf{j}$)",
     accept: { kind: "number", value: 5 },
     check: { kind: "value", expr: "sqrt((2^3 - 5)^2 + (4 - 2*2^2)^2)" },
+    diagram: { type: "vectors", points: [{ x: -5, y: 4, label: "start, at rest" }], arrows: [{ from: [-5, 4], to: [-2, 2], label: "a at t = 1", kind: "acceleration" }] },
   },
 
   // ── Exam-style ───────────────────────────────────────────────────────────
@@ -123,6 +131,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$2$ s. (b) $11.0$ m (3 s.f.); (d) $36$ m",
     accept: { kind: "number", value: 2 },
     check: { kind: "value", expr: "sqrt((14.7/4.9)^2 - 4*6.125/4.9)" },
+    diagram: { type: "vectors", axes: { x: "i", y: "j (up)" }, path: { x: "12t", y: "14.7t - 4.9t^2", t: [0, 3], label: "path" }, arrows: [{ to: [12, 14.7], label: "12i + 14.7j", kind: "velocity" }] },
   },
   {
     id: `${topic}-e2`,
@@ -136,6 +145,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$t = 1$ and $t = 7$",
     accept: { kind: "set", values: ["1", "7"] },
     check: { kind: "roots", f: "(x^2 + 3) - 2(4x - 2)", range: [0, 20] },
+    diagram: { type: "vectors", path: { x: "2t^2 - 2t", y: "t^3/3 + 3t", t: [0, 2.6], label: "path of P" } },
   },
   {
     id: `${topic}-e3`,
@@ -149,6 +159,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$6 - 4\\ln 2$ m. (a) $-2$ m s⁻²; (b) $t = 4\\ln 2$",
     accept: { kind: "exact", expr: "2(3 - 2ln(2))" },
     check: { kind: "definite", f: "4e^(-0.5x) - 1", a: "0", b: "4ln(2)" },
+    diagram: { type: "motion", points: [{ at: 0, label: "O" }], bodyAt: 1, arrows: [{ at: 1, label: "v = 4e^(−0.5t) − 1", dir: 1 }] },
   },
   {
     id: `${topic}-e4`,
@@ -162,5 +173,6 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$6.32$ m (3 s.f.). (a) $(3t^2 - 3)\\mathbf{i} + (8 - 4t)\\mathbf{j}$; (b) $t = 1$",
     accept: { kind: "number", value: 6.324555320336759, sf: 3 },
     check: { kind: "value", expr: "sqrt((1^3 - 3*1)^2 + (8*1 - 2*1^2)^2)" },
+    diagram: { type: "vectors", arrows: [{ to: [-3, 8], label: "−3i + 8j", kind: "velocity" }, { to: [0, -4], label: "a = −4j at t = 0", kind: "acceleration" }] },
   },
 ];

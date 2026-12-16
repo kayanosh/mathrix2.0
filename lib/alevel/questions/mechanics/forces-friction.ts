@@ -54,6 +54,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$F_{\\max} = 27.4$ N",
     accept: { kind: "number", value: 0.35 * 8 * 9.8, sf: 3, units: "N" },
     check: { kind: "value", expr: "0.35*8*9.8" },
+    diagram: { type: "forces", body: "block", surface: true, bodyLabel: "8 kg", forces: [{ label: "R", angle: 90 }, { label: "F", angle: 180 }, { label: "8g", angle: 270 }] },
   },
   {
     id: `${topic}-w4`,

@@ -17,6 +17,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$40$ m",
     accept: { kind: "number", value: 40 },
     check: { kind: "value", expr: "2*3^3 - 5*3 + 1" },
+    diagram: { type: "motion", points: [{ at: 0, label: "O" }], bodyAt: 1, bodyLabel: "P", gaps: [{ from: 0, to: 1, label: "s = 2t³ − 5t + 1" }] },
   },
   {
     id: `${topic}-w2`,
@@ -30,6 +31,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$8$ m s⁻²",
     accept: { kind: "number", value: 8 },
     check: { kind: "gradient", f: "3x^2 - 4x + 2", at: "2" },
+    diagram: { type: "motion", points: [{ at: 0, label: "O" }], bodyAt: 1, arrows: [{ at: 1, label: "v = 3t² − 4t + 2", dir: 1 }, { at: 1, label: "a", dir: 1, kind: "acceleration" }] },
   },
   {
     id: `${topic}-w3`,
@@ -43,6 +45,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$20$ m",
     accept: { kind: "number", value: 20 },
     check: { kind: "definite", f: "6x^2 + 2x", a: "0", b: "2" },
+    diagram: { type: "motion", points: [{ at: 0, label: "O (t = 0)" }], bodyAt: 1, arrows: [{ at: 1, label: "v = 6t² + 2t", dir: 1 }], gaps: [{ from: 0, to: 1, label: "s" }] },
   },
   {
     id: `${topic}-w4`,
@@ -56,6 +59,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$t = 2$ and $t = 5$",
     accept: { kind: "set", values: ["2", "5"] },
     check: { kind: "roots", f: "x^2 - 7x + 10", range: [0, 20] },
+    diagram: { type: "motion", points: [{ at: 0, label: "O" }], bodyAt: 1, arrows: [{ at: 1, label: "v = t² − 7t + 10", dir: 1 }] },
   },
 
   // ── Practice ─────────────────────────────────────────────────────────────
@@ -71,6 +75,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$6$ m s⁻²",
     accept: { kind: "number", value: 6 },
     check: { kind: "gradient", f: "3x^2 - 12x + 9", at: "3" },
+    diagram: { type: "motion", points: [{ at: 0, label: "O" }], bodyAt: 1, bodyLabel: "P", gaps: [{ from: 0, to: 1, label: "s = t³ − 6t² + 9t" }] },
   },
   {
     id: `${topic}-p2`,
@@ -84,6 +89,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$18$ m (the velocity is $v = 3t^2 - 4t + 3$)",
     accept: { kind: "number", value: 18 },
     check: { kind: "definite", f: "3x^2 - 4x + 3", a: "0", b: "3" },
+    diagram: { type: "motion", points: [{ at: 0, label: "O" }], bodyAt: 0, arrows: [{ at: 0, label: "3 m s⁻¹ at t = 0", dir: 1 }, { at: 0, label: "a = 6t − 4", dir: 1, kind: "acceleration" }] },
   },
   {
     id: `${topic}-p3`,
@@ -97,6 +103,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$9$ m s⁻¹, when $t = 2$",
     accept: { kind: "number", value: 9 },
     check: { kind: "value", expr: "1 + 8*2 - 2*2^2" },
+    diagram: { type: "motion", points: [{ at: 0, label: "start" }], bodyAt: 1, arrows: [{ at: 1, label: "v = 1 + 8t − 2t²", dir: 1 }] },
   },
   {
     id: `${topic}-p4`,
@@ -110,6 +117,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$4$ m",
     accept: { kind: "number", value: 4 },
     check: { kind: "definite", f: "abs(x^2 - 4x + 3)", a: "0", b: "4" },
+    diagram: { type: "motion", points: [{ at: 0, label: "start" }], bodyAt: 1, arrows: [{ at: 1, label: "v = t² − 4t + 3", dir: 1 }] },
   },
 
   // ── Exam-style ───────────────────────────────────────────────────────────
@@ -166,6 +174,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$t = 2.21$ and $t = 6.79$",
     accept: { kind: "set", values: ["(9 - sqrt(21))/2", "(9 + sqrt(21))/2"], tolerance: 0.005 },
     check: { kind: "roots", f: "3x^2 - x^3/3 - 5x", range: [0.5, 10] },
+    diagram: { type: "motion", points: [{ at: 0, label: "O" }, { at: 1, label: "Q" }, { at: 1.7, label: "P" }], arrows: [{ at: 1, label: "5 m s⁻¹", dir: 1 }, { at: 1.7, label: "6t − t²", dir: 1 }] },
   },
   {
     id: `${topic}-e4`,
@@ -179,5 +188,6 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$6$ m s⁻² ($p = -9$, $q = 15$)",
     accept: { kind: "number", value: 6 },
     check: { kind: "gradient", f: "3x^2 - 18x + 15", at: "4" },
+    diagram: { type: "motion", points: [{ at: 0, label: "O" }], bodyAt: 1, bodyLabel: "P", gaps: [{ from: 0, to: 1, label: "s = t³ + pt² + qt" }] },
   },
 ];

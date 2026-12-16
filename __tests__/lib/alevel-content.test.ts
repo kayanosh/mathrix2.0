@@ -93,6 +93,11 @@ describe("the A-level question bank", () => {
     for (const q of ALEVEL_QUESTIONS) expect([q.id, checkDisagreement(q)]).toEqual([q.id, null]);
   });
 
+  it("shows a drawing with every Mechanics question, so students can see the situation", () => {
+    const undrawn = ALEVEL_QUESTIONS.filter((q) => alevelTopicById(q.topic)?.strand === "Mechanics" && !q.diagram).map((q) => q.id);
+    expect(undrawn).toEqual([]);
+  });
+
   it("has a picture that can be drawn wherever there is one", () => {
     for (const q of ALEVEL_QUESTIONS) {
       if (isALevelPicture(q.diagram)) expect([q.id, diagramProblemsALevel(q.diagram)]).toEqual([q.id, []]);

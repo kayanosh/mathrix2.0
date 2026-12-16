@@ -15,6 +15,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$a = 4.5$ m s$^{-2}$",
     accept: { kind: "number", value: 4.5, units: "m s^-2" },
     check: { kind: "value", expr: "18/4" },
+    diagram: { type: "forces", body: "particle", bodyLabel: "4 kg", forces: [{ label: "18 N", angle: 0 }] },
   },
   {
     id: `${topic}-w2`,
@@ -49,6 +50,7 @@ export const QUESTIONS: ALevelQuestion[] = [
       "Three forces, $(3\\mathbf{i} - 5\\mathbf{j})$ N, $(-7\\mathbf{i} + 2\\mathbf{j})$ N and $(6\\mathbf{i} + 4\\mathbf{j})$ N, act on a particle. Find the resultant force, in the form $(a\\mathbf{i} + b\\mathbf{j})$ N.",
     answer: "$2\\mathbf{i} + \\mathbf{j}$ N",
     accept: { kind: "vector", components: ["2", "1"] },
+    diagram: { type: "vectors", arrows: [{ to: [3, -5], label: "3i − 5j" }, { to: [-7, 2], label: "−7i + 2j" }, { to: [6, 4], label: "6i + 4j" }] },
   },
   {
     id: `${topic}-w4`,
@@ -88,6 +90,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$5$ m s$^{-2}$",
     accept: { kind: "number", value: 5, units: "m s^-2" },
     check: { kind: "value", expr: "sqrt((4+2)^2 + (-3+11)^2)/2" },
+    diagram: { type: "vectors", arrows: [{ to: [4, -3], label: "F₁ = 4i − 3j" }, { to: [2, 11], label: "F₂ = 2i + 11j" }] },
   },
   {
     id: `${topic}-p2`,
@@ -100,6 +103,7 @@ export const QUESTIONS: ALevelQuestion[] = [
       "A particle of mass $0.5$ kg moves under the action of a single constant force $(2\\mathbf{i} - 1.5\\mathbf{j})$ N. At time $t = 0$ its velocity is $(\\mathbf{i} + 2\\mathbf{j})$ m s$^{-1}$. Find its velocity when $t = 6$.",
     answer: "$25\\mathbf{i} - 16\\mathbf{j}$ m s$^{-1}$",
     accept: { kind: "vector", components: ["25", "-16"] },
+    diagram: { type: "vectors", arrows: [{ to: [2, -1.5], label: "force 2i − 1.5j" }, { to: [1, 2], label: "velocity at t = 0", kind: "velocity" }] },
   },
   {
     id: `${topic}-p3`,
@@ -113,6 +117,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$T = 800$ N (the acceleration is $1.5$ m s$^{-2}$)",
     accept: { kind: "number", value: 800, units: "N" },
     check: { kind: "value", expr: "400*(2600 - 300 - 200)/1400 + 200" },
+    diagram: { type: "tow", bodies: ["Trailer 400 kg", "Car 1000 kg"], link: "T", motion: "a m s⁻²", forces: [{ body: 0, label: "T", dir: "right" }, { body: 1, label: "T", dir: "left" }, { body: 1, label: "2600 N", dir: "right" }, { body: 1, label: "300 N", dir: "left" }, { body: 0, label: "200 N", dir: "left" }] },
   },
   {
     id: `${topic}-p4`,
@@ -156,6 +161,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$3000$ N, a thrust (the deceleration is $4$ m s$^{-2}$ and the braking force is $7400$ N)",
     accept: { kind: "number", value: 3000, units: "N" },
     check: { kind: "value", expr: "800*(20^2/(2*50)) - 200" },
+    diagram: { type: "tow", bodies: ["Caravan 800 kg", "Car 1200 kg"], link: "T", motion: "20 m s⁻¹, braking", forces: [{ body: 0, label: "T", dir: "right" }, { body: 1, label: "T", dir: "left" }, { body: 1, label: "B", dir: "left" }, { body: 1, label: "400 N", dir: "left" }, { body: 0, label: "200 N", dir: "left" }] },
   },
   {
     id: `${topic}-e3`,
@@ -169,6 +175,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$45.1$ m (with $\\lambda = 1$ and acceleration $\\sqrt{13} \\approx 3.61$ m s$^{-2}$)",
     accept: { kind: "number", value: 0.5 * Math.sqrt(13) * 25, sf: 3, units: "m" },
     check: { kind: "value", expr: "0.5*(sqrt((3+1)^2 + (2+4)^2)/2)*5^2" },
+    diagram: { type: "vectors", arrows: [{ to: [3, 2], label: "F₁ = 3i + 2j" }, { to: [4, 6], label: "resultant, parallel to 2i + 3j", kind: "result" }] },
   },
   {
     id: `${topic}-e4`,

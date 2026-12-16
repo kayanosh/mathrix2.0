@@ -1,7 +1,8 @@
 "use client";
 
 import QuestionDiagram from "@/components/QuestionDiagram";
-import { curvePoints, isALevelPicture, type ALevelForces, type ALevelGraph, type AnyPicture } from "@/lib/alevel/diagram";
+import MechanicsDiagram from "@/components/alevel/MechanicsDiagram";
+import { curvePoints, isALevelPicture, isMechanicsPicture, type ALevelForces, type ALevelGraph, type AnyPicture } from "@/lib/alevel/diagram";
 import { evaluate, parseMath } from "@/lib/alevel/expr";
 
 const W = 360;
@@ -179,7 +180,8 @@ function Forces({ d }: { d: ALevelForces }) {
   const r = (slope * Math.PI) / 180;
   const baseLen = 280;
   const baseLeft = cx - baseLen / 2;
-  const baseY = H - 30;
+  // On flat ground, room underneath for the weight's arrow.
+  const baseY = !slope && d.surface ? H - 84 : H - 30;
   // The body sits on the slope (or the flat), half-way along.
   const surfaceY = (x: number) => baseY - (x - baseLeft) * Math.tan(r);
   const bodyX = cx;
@@ -216,6 +218,11 @@ function Forces({ d }: { d: ALevelForces }) {
       ) : (
         <circle cx={centreX} cy={centreY} r={5} fill="#111827" />
       )}
+      {d.bodyLabel && (
+        <text x={centreX + (d.body === "block" ? half + 6 : 10)} y={centreY + (d.body === "block" ? half + 14 : 16)} fontSize={11.5} fill="#1e1b4b">
+          {d.bodyLabel}
+        </text>
+      )}
       {(d.forces ?? []).map((f) => (
         <Arrow key={`${f.label}-${f.angle}`} x={centreX} y={centreY} angle={f.angle} size={f.size} label={f.label} />
       ))}
@@ -223,14 +230,14 @@ function Forces({ d }: { d: ALevelForces }) {
   );
 }
 
-/** An A-level question's picture: the two A-level kinds here, any GCSE kind through QuestionDiagram. */
+/** An A-level question's picture: the A-level kinds here and in MechanicsDiagram, any GCSE kind through QuestionDiagram. */
 export default function ALevelDiagram({ diagram }: { diagram: AnyPicture | undefined }) {
   if (!diagram) return null;
   if (!isALevelPicture(diagram)) return <QuestionDiagram diagram={diagram} />;
   return (
     <figure className="my-3 w-full max-w-md rounded-xl border border-gray-200 bg-white p-3">
-      {diagram.type === "graph" ? <Graph d={diagram} /> : <Forces d={diagram} />}
-      {diagram.type === "forces" && <figcaption className="mt-1 text-right text-[11px] italic text-gray-400">Not drawn accurately</figcaption>}
+      {diagram.type === "graph" ? <Graph d={diagram} /> : isMechanicsPicture(diagram) ? <MechanicsDiagram d={diagram} /> : <Forces d={diagram} />}
+      {diagram.type !== "graph" && <figcaption className="mt-1 text-right text-[11px] italic text-gray-400">Not drawn accurately</figcaption>}
     </figure>
   );
 }

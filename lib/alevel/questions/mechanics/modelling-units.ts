@@ -15,6 +15,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$20$ m s⁻¹",
     accept: { kind: "number", value: 20 },
     check: { kind: "value", expr: "72*1000/3600" },
+    diagram: { type: "motion", points: [], body: "car", bodyAt: 0, arrows: [{ at: 0, label: "72 km h⁻¹", dir: 1 }] },
   },
   {
     id: `${topic}-w2`,
@@ -27,6 +28,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$34.3$ N",
     accept: { kind: "number", value: 34.3, sf: 3 },
     check: { kind: "value", expr: "3.5*9.8" },
+    diagram: { type: "forces", body: "particle", bodyLabel: "3.5 kg", forces: [{ label: "W", angle: 270 }] },
   },
   {
     id: `${topic}-w3`,
@@ -39,6 +41,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$13$ m s⁻¹",
     accept: { kind: "number", value: 13 },
     check: { kind: "value", expr: "sqrt(5^2 + 12^2)" },
+    diagram: { type: "vectors", arrows: [{ to: [5, -12], label: "5i − 12j", kind: "velocity" }] },
   },
   {
     id: `${topic}-w4`,
@@ -52,6 +55,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer:
       "The ball's dimensions are negligible: its mass is treated as concentrated at a single point. So the ball's rotation (spin) and the effect of its size on air resistance are ignored.",
     accept: { kind: "self" },
+    diagram: { type: "projectile", u: 18, angle: 35, uLabel: "u", angleLabel: "α", start: "ball" },
   },
 
   // ── Practice ─────────────────────────────────────────────────────────────
@@ -67,6 +71,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$2.5$ m s⁻²",
     accept: { kind: "number", value: 2.5 },
     check: { kind: "value", expr: "(90*1000/3600)/10" },
+    diagram: { type: "motion", points: [{ at: 0, label: "at rest" }, { at: 1, label: "10 s later" }], body: "car", bodyAt: 0, arrows: [{ at: 1, label: "90 km h⁻¹", dir: 1 }] },
   },
   {
     id: `${topic}-p2`,
@@ -80,6 +85,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$126.9$° (and the speed is $10$ m s⁻¹)",
     accept: { kind: "number", value: 126.86989764584402, dp: 1 },
     check: { kind: "value", expr: "180 - atan(8/6)*180/pi" },
+    diagram: { type: "vectors", arrows: [{ to: [-6, 8], label: "−6i + 8j", kind: "velocity" }] },
   },
   {
     id: `${topic}-p3`,
@@ -93,6 +99,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$2.6$ m s⁻¹ (the displacement is $12\\mathbf{i} - 5\\mathbf{j}$ m and $AB = 13$ m)",
     accept: { kind: "number", value: 2.6 },
     check: { kind: "value", expr: "sqrt((14 - 2)^2 + (-2 - 3)^2)/5" },
+    diagram: { type: "vectors", points: [{ x: 2, y: 3, label: "A" }, { x: 14, y: -2, label: "B" }], arrows: [{ from: [2, 3], to: [14, -2], label: "5 s", kind: "velocity" }] },
   },
   {
     id: `${topic}-p4`,
@@ -107,6 +114,7 @@ export const QUESTIONS: ALevelQuestion[] = [
       "$30.6$ m (3 s.f.). (b) Air resistance slows the stone, so it takes longer to fall than it would freely: the true height is less than the model's estimate.",
     accept: { kind: "number", value: 30.625, sf: 3 },
     check: { kind: "value", expr: "0.5*9.8*2.5^2" },
+    diagram: { type: "motion", vertical: true, structure: "bridge", ground: "water", points: [{ at: 1, label: "bridge" }, { at: 0, label: "water" }], gaps: [{ from: 0, to: 1, label: "h" }], body: "particle", bodyAt: 1, bodyLabel: "stone, dropped" },
   },
 
   // ── Exam-style ───────────────────────────────────────────────────────────
@@ -143,6 +151,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer:
       "Particle: the box's dimensions are negligible, so it does not rotate and all forces act at one point. Light rope: the rope has negligible mass, so the tension is the same throughout it. Inextensible rope: the rope does not stretch, so the box and whatever pulls it have the same speed and acceleration. No air resistance: the only resistance to motion is friction from the floor, so no extra force needs to be included.",
     accept: { kind: "self" },
+    diagram: { type: "forces", body: "block", surface: true, bodyLabel: "box", forces: [{ label: "T", angle: 0 }, { label: "F", angle: 180 }, { label: "R", angle: 90 }, { label: "W", angle: 270 }] },
   },
   {
     id: `${topic}-e3`,
@@ -157,6 +166,7 @@ export const QUESTIONS: ALevelQuestion[] = [
       "$15.8$ km (3 s.f.). (a) $10$ km h⁻¹. (b) $036.9$°. (c) At 2:30 pm the ship is at $15\\mathbf{i} + 20\\mathbf{j}$, so the lighthouse is $5\\mathbf{i} - 15\\mathbf{j}$ from it, a distance of $\\sqrt{250}$ km.",
     accept: { kind: "number", value: 15.811388300841896, sf: 3 },
     check: { kind: "value", expr: "sqrt((20 - 6*2.5)^2 + (5 - 8*2.5)^2)" },
+    diagram: { type: "vectors", axes: { x: "i (east)", y: "j (north)" }, points: [{ x: 20, y: 5, label: "lighthouse" }], arrows: [{ to: [6, 8], label: "6i + 8j", kind: "velocity" }] },
   },
   {
     id: `${topic}-e4`,
@@ -171,5 +181,6 @@ export const QUESTIONS: ALevelQuestion[] = [
       "$78$ m. (a) $30$ m s⁻¹. (b) Thinking distance $18$ m plus braking distance $60$ m. (c) The deceleration is constant once the brakes are applied (and the car moves at constant speed during the reaction time).",
     accept: { kind: "number", value: 78 },
     check: { kind: "value", expr: "(108/3.6)*0.6 + (108/3.6)^2/(2*7.5)" },
+    diagram: { type: "motion", points: [{ at: 0, label: "sees hazard" }, { at: 1, label: "stops" }], body: "car", bodyAt: 0, arrows: [{ at: 0, label: "108 km h⁻¹", dir: 1 }], gaps: [{ from: 0, to: 1, label: "d" }] },
   },
 ];
