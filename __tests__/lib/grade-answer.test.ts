@@ -212,6 +212,64 @@ describe("grade 1–7 answers", () => {
     for (const typed of ["reflection", "reflection in the x-axis", "reflection in y = 0", "rotation"]) expect(answerMatches(typed, want)).toBe(false);
   });
 
+  it("does not take an equation for the number after its last '='", () => {
+    expect(answerMatches("8x + 6y = 100", "$8x-6y=100$")).toBe(false);
+    expect(answerMatches("3", "$x=-3$ or $x=3$")).toBe(false);
+    expect(answerMatches("x = 3", "$x=-3$ or $x=3$")).toBe(false);
+    expect(answerMatches("x + y = 10", "$10$")).toBe(true);
+    expect(answerMatches("k = 1/4", "$\\frac{1}{4}$")).toBe(true);
+  });
+
+  it("keeps a minus sign in function notation, and the order of a table of values", () => {
+    expect(answerMatches("y = f(-x)", "$y=-f(x)$")).toBe(false);
+    expect(answerMatches("y=-f(x)", "$y=-f(x)$")).toBe(true);
+    expect(answerMatches("1, -1, 5", "$-1, 1, 5$")).toBe(false);
+    expect(answerMatches("-1, 1, 5", "$-1, 1, 5$")).toBe(true);
+    expect(answerMatches("-3, -1/2", "$x = -\\frac{1}{2}$ or $x = -3$")).toBe(true);
+  });
+
+  it("accepts brackets multiplied in another order, but not an expanded answer", () => {
+    for (const typed of ["(x+3)(x+2)", "(x + 2)(x + 3)", "(3+x)(2+x)"]) expect(answerMatches(typed, "$(x+2)(x+3)$")).toBe(true);
+    expect(answerMatches("4(x+3)(x-3)", "$4(x-3)(x+3)$")).toBe(true);
+    expect(answerMatches("(2x+3)(3x+1)", "$(3x+1)(2x+3)$")).toBe(true);
+    for (const typed of ["x^2+5x+6", "(x+2)(x-3)", "2(x+2)(x+3)"]) expect(answerMatches(typed, "$(x+2)(x+3)$")).toBe(false);
+  });
+
+  it("accepts the answer without the label or unit after it", () => {
+    for (const typed of ["18a + 11b", "11b + 18a", "18a+11b beads"]) expect(answerMatches(typed, "$18a + 11b$ beads")).toBe(true);
+    expect(answerMatches("29ab", "$18a + 11b$ beads")).toBe(false);
+    for (const typed of ["-1", "-1°C", "−1 °C"]) expect(answerMatches(typed, "$-1$ °C")).toBe(true);
+    for (const typed of ["200", "200 m/min"]) expect(answerMatches(typed, "200 m/min")).toBe(true);
+    for (const typed of ["(3x-2) by (4x+3)", "3x-2 and 4x+3", "(4x+3) by (3x-2)"]) expect(answerMatches(typed, "$(3x-2)$ metres by $(4x+3)$ metres")).toBe(true);
+    expect(answerMatches("(3x+2) by (4x-3)", "$(3x-2)$ metres by $(4x+3)$ metres")).toBe(false);
+  });
+
+  it("reads a point given as x = and y =, and an inequality written the other way round", () => {
+    for (const typed of ["x = 5, y = 3", "x=5 y=3", "x = 5 and y = 3"]) expect(answerMatches(typed, "$(5,3)$")).toBe(true);
+    expect(answerMatches("x = 3, y = 5", "$(5,3)$")).toBe(false);
+    expect(answerMatches("5 < x", "$x > 5$; open circle at $5$, shade to the right")).toBe(true);
+    expect(answerMatches("5 > x", "$x > 5$; open circle at $5$, shade to the right")).toBe(false);
+  });
+
+  it("accepts either value of an answer given two ways, without its number-line description", () => {
+    const want = "$7$ booklets; $n \\leq 7$, filled circle at $7$, shade to the left";
+    for (const typed of ["7", "7 booklets", "n ≤ 7", "n <= 7"]) expect(answerMatches(typed, want)).toBe(true);
+    for (const typed of ["8", "n < 7"]) expect(answerMatches(typed, want)).toBe(false);
+  });
+
+  it("accepts the equation of a line in an equivalent form, keeping y = mx + c when asked for", () => {
+    const slope = "$y = -\\frac{3}{2}x + \\frac{7}{2}$";
+    for (const typed of ["y = -3/2x + 7/2", "y = -1.5x + 3.5", "y = (7 - 3x)/2", "y = 3.5 - 1.5x"]) expect(answerMatches(typed, slope)).toBe(true);
+    for (const typed of ["3x + 2y = 7", "y = 3/2x + 7/2", "x = -2/3y + 7/3"]) expect(answerMatches(typed, slope)).toBe(false);
+    const general = "$8x-6y=100$";
+    for (const typed of ["8x - 6y = 100", "4x - 3y = 50", "-4x + 3y = -50", "y = 4/3x - 50/3", "6y = 8x - 100"]) expect(answerMatches(typed, general)).toBe(true);
+    for (const typed of ["8x + 6y = 100", "4x - 3y = 25"]) expect(answerMatches(typed, general)).toBe(false);
+    expect(answerMatches("C = 3g + 5", "$C = 3g + 5$")).toBe(true);
+    expect(answerMatches("C = 5g + 3", "$C = 3g + 5$")).toBe(false);
+    // Making x the subject is not the same as making y the subject.
+    expect(answerMatches("y = x + 6", "$x=y-6$")).toBe(false);
+  });
+
   it("reads \\left( as a bracket, not as ≤ followed by 'ft'", () => {
     expect(plainAnswer("$8\\left(n+1\\right)$")).toBe("8(n+1)");
   });

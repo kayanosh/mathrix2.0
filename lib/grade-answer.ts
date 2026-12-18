@@ -9,7 +9,7 @@ import { mathsAnswersEquivalent } from "./ks2-maths-accuracy";
 // Units after a number or π (spaces are already gone: "13cm", "9πcm^2"), and degree signs anywhere.
 // A one-letter unit (m, g, l, s, h) only at the very end, so "3m + 2" keeps its m.
 const UNITS =
-  /(?<=[\d)π])(?:km\/h|m\/s\^?2|m\/s|g\/cm\^?3|cm\^?[23]|m\^?[23]|cm|mm|km|kg|ml|mph|litres?|metres?|seconds?|minutes?|mins?|hours?|hrs?|degrees?|units?|pupils?|people)(?![a-z])|(?<=[\d)π])[mglsh]$|(?<=[\d)])%|°|\^\\?circ|\^°/gi;
+  /(?<=[\d)π])(?:km\/h|km\/min|m\/min|m\/s\^?2|m\/s|g\/cm\^?3|cm\^?[23]|m\^?[23]|cm|mm|km|kg|ml|mph|litres?|metres?|seconds?|minutes?|mins?|hours?|hrs?|degrees?|units?|pupils?|people)(?![a-z])|(?<=[\d)π])[mglsh]$|(?<=[\d)])%|°|\^\\?circ|\^°/gi;
 
 /** "1 5/12" or "1\frac{5}{12}" as "17/12": once spaces go, a mixed number would read as 15/12. */
 function improper(_: string, sign: string, whole: string, num: string, den: string): string {
@@ -77,8 +77,14 @@ function simpleFractions(text: string): string {
 /** What follows the last "=", for answers like "x = 4". */
 function afterEquals(s: string): string {
   const i = s.lastIndexOf("=");
-  return i >= 0 && !/[<>]$/.test(s.slice(0, i)) ? s.slice(i + 1) : s;
+  if (i < 0 || /[<>]$/.test(s.slice(0, i))) return s;
+  // Only when what comes before is a name ("x", "pq", "f^-1(x)", "dy/dx", a
+  // label): "8x+6y=100" is an equation, not "100", and "x=-3orx=3" is not "3".
+  return EQUATION_NAME.test(s.slice(0, i)) ? s.slice(i + 1) : s;
 }
+
+// Letters with no numbers ("x", "pq", "x+y" when the question asks for x + y), an inverse or function, or dy/dx.
+const EQUATION_NAME = /^(?:[a-zθ+\-*/()]*|[a-z]+(?:\^?-1)?\([a-z]\)|dy\/dx)$/;
 
 /**
  * An answer of several parts ("x < 2 or x > 3", "(1, 6) maximum; (3, 2)
@@ -91,7 +97,8 @@ function answerParts(text: string): string[] {
     .replace(/\$/g, " ")
     .replace(/\\[,;!]|\\quad/g, " ")
     .replace(/\\\s/g, " ")
-    .replace(/\b(?:or|and)\b|;/gi, "|");
+    .replace(/\b(?:or|and)\b|;/gi, "|")
+    .replace(/\s+by\s+(?=\s*[(\d])/gi, "|");
   let depth = 0;
   let out = "";
   for (let i = 0; i < marked.length; i++) {
@@ -117,7 +124,7 @@ function partKey(part: string): string {
     .replace(/£/g, "");
   const words = plain.replace(/(?<!#)(?!(?:sin|cos|tan|log)(?![a-z]))[a-z]{3,}/g, "");
   const kept = /[\da-z]/.test(words) ? words : plain;
-  return afterEquals(simpleFractions(kept).replace(UNITS, ""))
+  return afterEquals(simpleFractions(kept).replace(UNITS, "").replace(/^\(([^()]*)\)$/, "$1"))
     .replace(/(?<![\d.√^])(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)(?![\d.])/g, (_, n, d) => String(Number((Number(n) / Number(d)).toFixed(9))))
     .replace(/\d+(?:\.\d+)?/g, (n) => String(Number(n)));
 }
@@ -484,17 +491,97 @@ function exactAtoms(s: string): string {
   return [...roots.map((r) => `√${r}`), ...(s.includes("π") ? ["π"] : [])].join(",");
 }
 
+/** A label after the maths of an answer: "$18a + 11b$ beads", "$-1$ °C", "$(4x+3)$ metres". Without it, or null. */
+function withoutTrailingLabel(text: string): string | null {
+  const m = /^([\s\S]*\$)\s*[a-zA-Z°\/²³^ ]+$/.exec(String(text ?? "").trim());
+  return m && /\$[^$]+\$/.test(m[1]) ? m[1] : null;
+}
+
+/**
+ * A product of brackets as its factors in a fixed order, so "(x+3)(x+2)" and
+ * "(x+2)(x+3)" agree: "4(x-3)(x+3)" is "4|(-3+x)|(3+x)". Null for anything
+ * that is not a number times brackets.
+ */
+function factorKey(plain: string): string | null {
+  const m = /^(-?\d*(?:\.\d+)?)((?:\([^()]+\)(?:\^\d)?)+)$/.exec(plain);
+  if (!m) return null;
+  const factors = [...m[2].matchAll(/\(([^()]+)\)(\^\d)?/g)].map(([, inside, power]) => {
+    const terms = inside.match(/[+-]?[^+-]+/g)?.map((t) => (/^[+-]/.test(t) ? t : `+${t}`)).sort() ?? [];
+    return `(${terms.join("")})${power ?? ""}`;
+  });
+  return [m[1] || "1", ...factors.sort()].join("|");
+}
+
+/**
+ * Whether two equations of a line say the same thing. With a subject
+ * ("y = -3/2x + 7/2") the other must have the same subject and the same right
+ * side however written ("y = (7 - 3x)/2", "y = 3.5 - 1.5x"): a question that
+ * asks for y = mx + c wants that form. In another form ("5x + 12y = 169") any
+ * equivalent equation will do, scaled ("4x - 3y = 50" for "8x - 6y = 100") or
+ * with y the subject. Null when either is not the equation of a line.
+ */
+function sameLine(said: string, want: string): boolean | null {
+  const sides = (s: string) => {
+    const parts = s.split("=");
+    if (parts.length !== 2 || /[<>]/.test(s)) return null;
+    const [l, r] = parts.map((p) => linearCombination(p));
+    return l && r ? { lhs: parts[0], l, r } : null;
+  };
+  const x = sides(said);
+  const y = sides(want);
+  if (!x || !y) return null;
+  const lettered = (m: Combination) => [...m].some(([k, v]) => k !== "" && Math.abs(v) > 1e-12);
+  if (!lettered(y.l) && !lettered(y.r)) return null;
+  const subject = (lhs: string) => (/^[a-z]$/.test(lhs) ? lhs : null);
+  if (subject(y.lhs)) return subject(x.lhs) === subject(y.lhs) && sameCombination(x.r, y.r);
+  // L − R for each, then the same up to a non-zero multiple.
+  const diff = (e: { l: Combination; r: Combination }) => {
+    const out = new Map(e.l);
+    for (const [k, v] of e.r) out.set(k, (out.get(k) ?? 0) - v);
+    return out;
+  };
+  const p = diff(x);
+  const q = diff(y);
+  const keys = [...new Set([...p.keys(), ...q.keys()])];
+  const pivot = keys.find((k) => Math.abs(q.get(k) ?? 0) > 1e-12);
+  if (!pivot) return null;
+  const ratio = (p.get(pivot) ?? 0) / q.get(pivot)!;
+  if (Math.abs(ratio) < 1e-12) return false;
+  return keys.every((k) => Math.abs((p.get(k) ?? 0) - ratio * (q.get(k) ?? 0)) < 1e-9);
+}
+
 export function answerMatches(supplied: string, expected: string): boolean {
   const said = simpleFractions(plainAnswer(supplied));
   const want = simpleFractions(plainAnswer(expected));
   if (!said || !want) return false;
   if (said === want) return true;
 
+  // A label after the answer's maths ("$18a + 11b$ beads", "$-1$ °C"): the
+  // maths is the answer. Left on, "11b beads" lost its b with the word.
+  const unlabelled = withoutTrailingLabel(expected);
+  if (unlabelled && answerMatches(withoutTrailingLabel(supplied) ?? supplied, unlabelled)) return true;
+
+  // An inequality written the other way round: "5 < x" for "x > 5".
+  const backwards = /^(-?[\d./]+)(<=|>=|<|>)([a-z])$/.exec(said);
+  if (backwards) {
+    const flip: Record<string, string> = { "<": ">", ">": "<", "<=": ">=", ">=": "<=" };
+    return answerMatches(`${backwards[3]}${flip[backwards[2]]}${backwards[1]}`, expected);
+  }
+
   const noUnits = (s: string) => s.replace(UNITS, "");
   const a = noUnits(said);
   const b = noUnits(want);
   if (a === b) return true;
   if (afterEquals(a) === afterEquals(b) && afterEquals(b)) return true;
+
+  // A point given as its two values: "x = 5, y = 3" for "(5, 3)".
+  const asPoint = /^x=([^,=]+?),?(?:and)?y=([^,=]+)$/.exec(a);
+  if (asPoint && /^\(.*,.*\)$/.test(b)) return answerMatches(`(${asPoint[1]},${asPoint[2]})`, expected);
+
+  // The equation of a line written another way: "y = (7 - 3x)/2" for
+  // "y = -3/2x + 7/2", "4x - 3y = 50" for "8x - 6y = 100".
+  const line = /=/.test(a) && /=/.test(b) ? sameLine(a, b) : null;
+  if (line !== null) return line;
 
   // A column vector, typed on one line however it is separated: "7 7",
   // "[6, -3]", "(-5, -7) km". The same numbers, top first.
@@ -531,15 +618,19 @@ export function answerMatches(supplied: string, expected: string): boolean {
   // and its words, so "x > 2 or x < 3" is not "x < 2 or x > 3".
   // A value and the reason for it ("65°, corresponding angles are equal"):
   // the value is what is typed, with or without the reason.
+  // The same goes for a description with it ("$x > 5$; open circle at 5,
+  // shade to the right"), and for an answer given two ways ("$7$ booklets;
+  // $n \leq 7$"): either value is the answer.
   const expectedParts = answerParts(expected);
-  if (expectedParts.length > 1 && /\d/.test(expectedParts[0]) && expectedParts.slice(1).every(isReason)) {
+  const values = expectedParts.filter((part) => !isReason(part));
+  if (values.length >= 1 && values.length < expectedParts.length && values.every((v) => /\d/.test(v))) {
     // A reason typed with it must not name a different rule ("65, alternate" for corresponding angles).
-    const reason = expectedParts.slice(1).join(" ").toLowerCase().replace(/-/g, "");
+    const reason = expectedParts.filter(isReason).join(" ").toLowerCase().replace(/-/g, "");
     const named = supplied.toLowerCase().replace(/-/g, "").match(ANGLE_RULES) ?? [];
     if (named.some((rule) => !reason.includes(rule))) return false;
     // The value is what comes before any reason typed after it with no comma: "106 co-interior".
     const value = (answerParts(supplied)[0] ?? supplied).replace(/(\d\s*°?)\s+[a-z][a-z\s-]*$/i, "$1");
-    return answerMatches(value, expectedParts[0]);
+    return values.some((v) => answerMatches(value, v));
   }
 
   const wantParts = expectedParts.map(partKey);
@@ -549,6 +640,13 @@ export function answerMatches(supplied: string, expected: string): boolean {
     const labelled = (p: string) => /[a-z]{3,}/.test(plainAnswer(p).replace(UNITS, ""));
     const gotParts = answerParts(supplied);
     if (expectedParts.every(labelled) && !gotParts.some(labelled)) {
+      const got = gotParts.map(partKey);
+      return wantParts.length === got.length && wantParts.every((p, i) => p === got[i]);
+    }
+    // A list of plain numbers, such as the y values of a table ("-1, 1, 5"),
+    // goes in the order asked: "1, -1, 5" is a different table.
+    const plainNumbers = (p: string) => /^-?\d+(?:\.\d+)?$/.test(plainAnswer(p));
+    if (!/\b(?:or|and)\b|;/i.test(expected) && expectedParts.every(plainNumbers)) {
       const got = gotParts.map(partKey);
       return wantParts.length === got.length && wantParts.every((p, i) => p === got[i]);
     }
@@ -563,6 +661,10 @@ export function answerMatches(supplied: string, expected: string): boolean {
   const key = partKey(expected);
   if (key && /\d/.test(key) && partKey(supplied) === key) return true;
 
+  // The same brackets in another order: "(x+3)(x+2)" for "(x+2)(x+3)".
+  const wantFactors = factorKey(afterEquals(b));
+  if (wantFactors && factorKey(afterEquals(a)) === wantFactors) return true;
+
   // The same terms in another order: "12 + 4x" for "4x + 12", "6q + 2p" for "2p + 6q".
   if (sameTerms(afterEquals(simpleFractions(a)), afterEquals(simpleFractions(b)))) return true;
 
@@ -573,7 +675,9 @@ export function answerMatches(supplied: string, expected: string): boolean {
   const transformation = /^(?:reflection|rotation|translation|enlargement)/.test(transformationWords(expected));
   if (transformation && transformationWords(supplied) === transformationWords(expected)) return true;
 
-  if (!/\d/.test(a) && !/\d/.test(b)) {
+  // Only for an answer in words: "y=-f(x)" read as words lost its minus sign,
+  // and "y = f(-x)" was taken for it.
+  if (!/\d/.test(a) && !/\d/.test(b) && /[a-z]{3,}/i.test(String(expected).replace(/\$[^$]*\$/g, " "))) {
     const said = wordKey(supplied);
     const want = wordKey(expected);
     if (said === want || (!transformation && said.length >= 4 && want.includes(said))) return true;
