@@ -172,7 +172,12 @@ export const GRADE_TOPICS: GradeTopic[] = [
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
     rev: 2,
   }),
-  t(4, "Geometry", "Angles in parallel lines", "alternate, corresponding and co-interior angles, with reasons"),
+  t(4, "Geometry", "Angles in parallel lines", "alternate, corresponding and co-interior angles, with reasons", {
+    guide:
+      "Cover these: one question each on corresponding, alternate and co-interior angles with numbers, asking for the angle and its reason (\"Give a reason for your answer\"); angles written as algebra that are equal, and that add to 180°, solving for $x$; and, for the hard and exam-style questions, two marked angles that need two facts in a row, such as $70°$ above-left at the top line and $x$ below-left at the bottom line (vertically opposite, then co-interior), or an angle found and then used on a straight line. A context (a road crossing railway tracks) at most once. Only ask for a reason when the question says \"Give a reason\".",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
   t(4, "Geometry", "Angles in polygons", "interior and exterior angles of polygons and regular polygons", {
     guide:
       "Every question about a different polygon: the sum of the interior angles; one interior angle of a regular polygon; one exterior angle of a regular polygon; the number of sides from an exterior angle; the number of sides from an interior angle; a missing angle in an irregular polygon; and a context (a tiled floor, a fence). No two answers the same number of sides.",
@@ -191,7 +196,12 @@ export const GRADE_TOPICS: GradeTopic[] = [
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
     rev: 2,
   }),
-  t(4, "Geometry", "Bearings", "measuring and working out bearings, including back bearings"),
+  t(4, "Geometry", "Bearings", "measuring and working out bearings, including back bearings", {
+    guide:
+      "These questions have no picture: the site cannot draw a compass bearing, so give everything in words. Cover these, one question each: the bearing of a compass direction (south-west, north-east); a back bearing found by adding 180°; a back bearing found by taking away 180°; a bearing from an angle turned clockwise from north or from another direction; the angle between two bearings from the same point; the bearing of $C$ from $B$ in a journey of two legs, using the angles in the triangle; how far east or north a ship has travelled from its bearing and distance (trigonometry); the bearing back to the start from distances east and north (trigonometry). Write every bearing with three figures.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
   t(4, "Statistics", "Averages from frequency tables", "the mean, median and mode from frequency tables, including grouped data"),
   t(4, "Statistics", "Scatter graphs", "correlation, lines of best fit and making estimates"),
   t(4, "Probability", "Relative frequency", "relative frequency and expected outcomes"),
@@ -239,7 +249,12 @@ export const GRADE_TOPICS: GradeTopic[] = [
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
     rev: 2,
   }),
-  t(5, "Geometry", "Vectors", "adding, subtracting and multiplying column vectors"),
+  t(5, "Geometry", "Vectors", "adding, subtracting and multiplying column vectors", {
+    guide:
+      "Cover these, one question each: adding two column vectors; subtracting; multiplying by a number, including a negative one; a combination such as $2\\mathbf{a} - 3\\mathbf{b}$; the vector $\\overrightarrow{AB}$ from the coordinates of $A$ and $B$; finding a missing number in an equation of vectors ($\\mathbf{a} + k\\mathbf{b} = \\ldots$, find $k$); a vector parallel to another (find $p$ so that $\\begin{pmatrix}p\\\\6\\end{pmatrix}$ is a multiple of $\\begin{pmatrix}2\\\\3\\end{pmatrix}$); and one journey in a context. Every answer is either a column vector or one number.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
   t(5, "Probability", "Tree diagrams", "tree diagrams for independent events and for events without replacement"),
   t(5, "Probability", "Venn diagrams", "Venn diagrams with two sets and the probabilities from them"),
 
