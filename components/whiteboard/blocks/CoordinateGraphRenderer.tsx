@@ -5,6 +5,7 @@ import type { CoordinateGraphBlock } from "@/types/whiteboard";
 import MathRenderer from "@/components/MathRenderer";
 import { inlineMathToPlainText } from "@/lib/inline-math";
 import { evaluatePlot } from "@/lib/question-diagram";
+import { gridStep } from "@/lib/shape-geometry";
 
 interface Props {
   block: CoordinateGraphBlock;
@@ -69,9 +70,10 @@ export default function CoordinateGraphRenderer({ block, baseDelay }: Props) {
     return padding.top + ((yMax - v) / (yMax - yMin)) * innerH;
   }
 
-  // Grid lines
-  const xStep = niceStep(xMax - xMin, 8);
-  const yStep = niceStep(yMax - yMin, 6);
+  // Grid lines, spaced so the graph's corners sit on them where they can.
+  const corners = [...safePoints.map((p) => p.point), ...safeSegments.flatMap((s) => [s.from, s.to]).map((p) => ({ x: Number(p.x), y: Number(p.y) }))];
+  const xStep = gridStep(xMin, xMax, 8, corners.map((p) => p.x));
+  const yStep = gridStep(yMin, yMax, 6, corners.map((p) => p.y));
 
   const xTicks: number[] = [];
   for (let v = Math.ceil(xMin / xStep) * xStep; v <= xMax; v += xStep) {
@@ -353,17 +355,6 @@ export default function CoordinateGraphRenderer({ block, baseDelay }: Props) {
 /* ── Helpers ──────────────────────────────────────────── */
 
 /** Compute a nice step size for axis ticks */
-function niceStep(range: number, targetTicks: number): number {
-  const rough = range / targetTicks;
-  const pow = Math.pow(10, Math.floor(Math.log10(rough)));
-  const frac = rough / pow;
-  let nice: number;
-  if (frac <= 1.5) nice = 1;
-  else if (frac <= 3) nice = 2;
-  else if (frac <= 7) nice = 5;
-  else nice = 10;
-  return nice * pow;
-}
 
 function validRange(range: unknown): range is [number, number] {
   return (

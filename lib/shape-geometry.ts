@@ -567,3 +567,33 @@ export function triangleHeight(block: LabeledShapeBlock): { apex: number; label:
   const apex = labels.indexOf(mark.from) >= 0 ? labels.indexOf(mark.from) : labels.indexOf(mark.to);
   return apex >= 0 ? { apex, label: heightText(mark.label) || "h" } : null;
 }
+
+
+/** A round step for gridlines across a range, about `target` of them: 1, 2, 5 or 10 times a power of ten. */
+export function niceStep(range: number, target: number): number {
+  const rough = range / target;
+  const pow = Math.pow(10, Math.floor(Math.log10(rough)));
+  const frac = rough / pow;
+  const nice = frac <= 1.5 ? 1 : frac <= 3 ? 2 : frac <= 7 ? 5 : 10;
+  return nice * pow;
+}
+
+/**
+ * The step between gridlines, chosen so every corner of the graph is on a
+ * labelled gridline where it can be: a journey with corners at 6 and 18 km is
+ * gridded every 6 km, not every 5, which left both between the lines and the
+ * distance unreadable. Without corners, or when the usual step already fits,
+ * the usual round step.
+ */
+export function gridStep(min: number, max: number, target: number, keys: number[]): number {
+  const range = max - min;
+  const usual = niceStep(range, target);
+  const inside = keys.filter((k) => k >= min - 1e-9 && k <= max + 1e-9);
+  const onGrid = (step: number) => inside.every((k) => Math.abs(k / step - Math.round(k / step)) < 1e-6);
+  if (inside.length === 0 || onGrid(usual)) return usual;
+  const power = Math.floor(Math.log10(range));
+  const steps = [power - 2, power - 1, power]
+    .flatMap((e) => [1, 2, 2.5, 3, 4, 5, 6, 8].map((m) => m * Math.pow(10, e)))
+    .sort((a, b) => b - a);
+  return steps.find((step) => onGrid(step) && range / step >= 2 && range / step <= 12) ?? usual;
+}

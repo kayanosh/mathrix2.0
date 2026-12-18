@@ -446,6 +446,41 @@ function lengthsInQuestion(question: string): number[] {
 }
 
 /**
+ * A circle centred at the origin with one point on it ("the tangent at
+ * (5, 12)"), the point placed where its coordinates put it. The writer gives
+ * its position as a bearing, and often gave 360° minus it: (5, 12) was drawn
+ * at the top left. Read from "(a, b)" on the circle, or from the tangent
+ * "ax + by = r²", whose point of contact is (a, b).
+ */
+function placeByCoordinates(question: string, d: CircleTheoremBlock): CircleTheoremBlock {
+  if (!d.centre || d.points.length !== 1) return d;
+  const text = String(question ?? "").replace(/\$|\\left|\\right|\s+/g, "").replace(/[−–]/g, "-");
+  const circle = /x\^\{?2\}?\+y\^\{?2\}?=(\d+(?:\.\d+)?)/.exec(text);
+  const radius = /radius(?:of)?(\d+(?:\.\d+)?)/i.exec(text);
+  const r2 = circle ? Number(circle[1]) : radius ? Number(radius[1]) ** 2 : null;
+  const onCircle = (a: number, b: number) => (r2 === null ? /origin/i.test(text) : Math.abs(a * a + b * b - r2) < 1e-6);
+  let at: [number, number] | null = null;
+  for (const m of text.matchAll(/\((-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)\)/g)) {
+    const [a, b] = [Number(m[1]), Number(m[2])];
+    if (onCircle(a, b) && (a !== 0 || b !== 0)) {
+      at = [a, b];
+      break;
+    }
+  }
+  if (!at && r2 !== null) {
+    const tangent = /(-?\d*)x([+-]\d*)y=(\d+(?:\.\d+)?)/.exec(text);
+    const coefficient = (c: string) => (c === "" || c === "+" ? 1 : c === "-" ? -1 : Number(c));
+    if (tangent && Math.abs(Number(tangent[3]) - r2) < 1e-6) {
+      const [a, b] = [coefficient(tangent[1]), coefficient(tangent[2])];
+      if (onCircle(a, b)) at = [a, b];
+    }
+  }
+  if (!at) return d;
+  const bearing = Number((((Math.atan2(at[0], at[1]) * 180) / Math.PI + 360) % 360).toFixed(1));
+  return bearing === d.points[0].at ? d : { ...d, points: [{ ...d.points[0], at: bearing }] };
+}
+
+/**
  * A picture put right by its question's words, so it says what the question
  * says and no more. Run when a sheet is written (repairDiagram) and again when
  * a picture is shown, so a saved sheet is put right too.
@@ -460,6 +495,7 @@ function lengthsInQuestion(question: string): number[] {
  *   labelled with the radius, the picture halved it for the pupil.
  */
 export function fitDiagramToQuestion(question: string, given: QuestionDiagram): QuestionDiagram {
+  if (given.type === "circle_theorem") return placeByCoordinates(question, given);
   const d = markPointsOnSides(question, given);
   if (d.type !== "labeled_shape") return d;
   const text = String(question ?? "");
@@ -500,7 +536,7 @@ const near = (a: number, b: number, tolerance = 0.01) => Math.abs(a - b) <= tole
  */
 export function repairDiagram(question: string, answer: string, given: QuestionDiagram): QuestionDiagram {
   // A circle's points are placed so its angles are the sizes the question says.
-  if (given.type === "circle_theorem") return fitCircle(given, answerAngle(answer));
+  if (given.type === "circle_theorem") return fitCircle(placeByCoordinates(question, given), answerAngle(answer));
   const d = fitDiagramToQuestion(question, given);
   if (d.type !== "labeled_shape" || d.shape !== "triangle") return d;
   const corners = (d.vertices ?? []).map((v) => v.label);

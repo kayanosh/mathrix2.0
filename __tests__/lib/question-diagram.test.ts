@@ -460,3 +460,39 @@ describe("labels that are algebra", () => {
     expect(parallelLinesLayout({ crossing: true, angles: [] }).lines).toHaveLength(1);
   });
 });
+
+describe("a tangent's point of contact, placed from its coordinates", () => {
+  const circle = (at: number) => ({ type: "circle_theorem" as const, centre: "O", points: [{ label: "A", at }], lines: [["O", "A"]] as [string, string][], tangents: [{ at: "A", ends: ["T", "S"] as [string, string] }], angles: [] });
+  const at = (d: ReturnType<typeof fitDiagramToQuestion>) => (d.type === "circle_theorem" ? d.points[0].at : null);
+
+  it("puts (5, 12) at the top right, not mirrored to the top left", () => {
+    expect(at(fitDiagramToQuestion("A circle has equation $x^2+y^2=169$. Find the equation of the tangent at $(5,12)$.", circle(337)))).toBe(22.6);
+    expect(at(fitDiagramToQuestion("A circle has equation $x^2+y^2=100$. Find the equation of the tangent at the point $(8,-6)$.", circle(143)))).toBe(126.9);
+    expect(at(fitDiagramToQuestion("A circle is centred at the origin and passes through $(4,3)$.", circle(307)))).toBe(53.1);
+    expect(at(fitDiagramToQuestion("A flower bed is centred at the origin and has radius $13$ metres. A border touches it at $(5,12)$.", circle(337)))).toBe(22.6);
+  });
+
+  it("reads the point from the tangent ax + by = r², and leaves alone a point it cannot place", () => {
+    expect(at(fitDiagramToQuestion("A circle has equation $x^2+y^2=65$. The tangent at $P$ is $4x+7y=65$. Find $P$.", circle(310)))).toBe(29.7);
+    const unknown = circle(143);
+    expect(fitDiagramToQuestion("A circle has equation $x^2+y^2=25$. The point $P$ has coordinates $(3,k)$, where $k<0$.", unknown)).toBe(unknown);
+    // A point not on the circle is not the point of contact.
+    const off = circle(40);
+    expect(fitDiagramToQuestion("A circle has equation $x^2+y^2=25$. The line passes through $(1,1)$.", off)).toBe(off);
+  });
+});
+
+describe("gridlines that pass through a graph's corners", () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { gridStep, niceStep } = require("@/lib/shape-geometry");
+  it("grids a journey so its corners can be read", () => {
+    expect(gridStep(0, 24, 6, [0, 6, 6, 18])).toBe(6);
+    expect(gridStep(0, 20, 6, [0, 8, 8, 20])).toBe(4);
+    expect(gridStep(0, 150, 6, [0, 60, 60, 150])).toBe(30);
+  });
+  it("keeps the usual round step when it already fits, or when there are no corners", () => {
+    expect(gridStep(0, 40, 6, [0, 10, 25, 40])).toBe(5);
+    expect(gridStep(-5, 5, 6, [])).toBe(niceStep(10, 6));
+    expect(gridStep(0, 12, 6, [0, 7.3])).toBe(niceStep(12, 6));
+  });
+});
