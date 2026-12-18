@@ -50,6 +50,10 @@ Write exactly ${SHEET_QUESTION_COUNT} questions, in this order: 3 easy, 3 medium
 
 RULES FOR THE QUESTIONS
 • Every question must be on "${topic.name}" and on the GCSE specification.
+• Every question uses a different set-up: never the same question again with new numbers, the same shape with new sizes, or the same context in other words. Between them the questions cover the different kinds of question in what the topic covers (a side and an angle, each shape it names, forwards and backwards). A hard question is harder to think through, not an easy one with bigger numbers.
+• Give only what the question needs, and nothing that does not fit the rest of it. Every situation must be one that can really happen.
+• Say the form the answer takes when it is not a plain number: "in terms of $\\pi$", "as a surd in its simplest form", "as a fraction". Say how to round when the answer must be rounded, and never ask for rounding when the answer comes out exact. When $x$ comes from solving an equation (angles written as $(x + 20)°$), choose numbers so $x$ is a whole number.
+• A picture shows only what the question gives: never a size the question does not give, and the unknown is labelled with the same letter or name the question asks for.
 ${wantsDiagram(topic.name, topic.covers, topic.strand) ? DIAGRAM_RULES : `• Every question must be complete in words and symbols. There are NO diagrams, so never write "the diagram shows", "in the figure" or "as shown". If a shape, graph or table is needed, describe it fully in words with every value given.`}
 • Choose numbers so the working is clean and the answer is exact, unless the question says how to round.
 • Plain, short sentences, the way a real exam paper is worded. UK spelling and units.

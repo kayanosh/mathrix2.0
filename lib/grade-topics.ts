@@ -78,7 +78,12 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(1, "Number", "Time", "reading and converting times, the 24-hour clock and timetables"),
   t(1, "Number", "Metric units", "converting between mm, cm, m, km, g, kg, ml and l"),
   t(1, "Number", "Simple fractions", "fractions of shapes, equivalent fractions, simplifying and ordering fractions"),
-  t(1, "Geometry", "Coordinates", "plotting and reading coordinates in all four quadrants"),
+  t(1, "Geometry", "Coordinates", "plotting and reading coordinates in all four quadrants", {
+    guide:
+      "Cover these, one question each: reading the coordinates of a point; which quadrant a point is in; a point moved a number of units right, left, up or down; the fourth corner of a rectangle or square; the distance between two points on the same horizontal or vertical line; the point where a vertical and a horizontal line meet (x = 3 and y = -2); and a context (a treasure map, a robot on a grid).",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
+    rev: 2,
+  }),
   t(1, "Statistics", "Tables and pictograms", "reading and completing tables, tally charts and pictograms", {
     guide:
       'A table never shows the value the question asks for: put "?" in that cell. Say that each person chose exactly one thing when the counts are added. Check that every total in the table and the question agrees before you write it. A pictogram\'s key names the symbol that is drawn ("one ★ stands for 4 cans").',
@@ -92,8 +97,18 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(2, "Algebra", "Writing expressions", "writing an expression or formula from words"),
   t(2, "Algebra", "Function machines", "using one- and two-step function machines, forwards and backwards"),
   t(2, "Algebra", "One-step equations", "solving equations like x + 7 = 12, 3x = 18 and x ÷ 4 = 5"),
-  t(2, "Geometry", "Angle facts", "angles on a straight line, around a point, in a triangle and vertically opposite"),
-  t(2, "Geometry", "Area and perimeter", "area and perimeter of rectangles, triangles and parallelograms"),
+  t(2, "Geometry", "Angle facts", "angles on a straight line, around a point, in a triangle and vertically opposite", {
+    guide:
+      "Cover each fact once or twice: angles on a straight line, angles around a point, angles in a triangle, vertically opposite angles, and the angles of an isosceles triangle; the hard and exam-style questions use two facts together. When two lines cross, say \"two straight lines cross\". A triangle's angle is vertically opposite only the angle made where its own two sides are extended.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
+    rev: 2,
+  }),
+  t(2, "Geometry", "Area and perimeter", "area and perimeter of rectangles, triangles and parallelograms", {
+    guide:
+      "Cover these, one question each: the area of a rectangle; the area of a triangle (half base times perpendicular height); the area of a parallelogram (base times perpendicular height, with the slant side also given); the perimeter of a rectangle; the perimeter of a triangle; a missing length from an area; a missing length from a perimeter; and a context with a cost (carpet, fencing). No more than two perimeter questions.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
+    rev: 2,
+  }),
   t(2, "Probability", "Probability basics", "the probability scale, probabilities of single events, and probabilities that add to 1"),
   t(2, "Statistics", "Averages and range", "mean, median, mode and range of a list of numbers"),
   t(2, "Statistics", "Bar charts and pie charts", "reading and drawing bar charts and working out pie chart angles"),
@@ -116,9 +131,24 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(3, "Algebra", "Substitution", "substituting positive and negative numbers into expressions and formulae"),
   t(3, "Algebra", "Solving equations", "solving two-step equations and equations with brackets"),
   t(3, "Algebra", "Straight line graphs", "completing a table of values for y = mx + c and reading points from a line"),
-  t(3, "Geometry", "Circles: area and circumference", "the area and circumference of circles and semicircles"),
-  t(3, "Geometry", "Compound shapes", "the area and perimeter of shapes made from rectangles and triangles"),
-  t(3, "Geometry", "Transformations", "describing reflections, rotations and translations, and the image of a point"),
+  t(3, "Geometry", "Circles: area and circumference", "the area and circumference of circles and semicircles", {
+    guide:
+      "Cover these, one question each: the area from the radius; the area from the diameter; the circumference from the radius; the circumference from the diameter; the radius from the circumference; the radius from the area; a semicircle's area; a semicircle's perimeter (the curved part plus the diameter); and a context (a wheel turning, a round garden). Never the same circle twice.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
+    rev: 2,
+  }),
+  t(3, "Geometry", "Compound shapes", "the area and perimeter of shapes made from rectangles and triangles", {
+    guide:
+      "Every shape different: an L-shape with all its lengths given; an L-shape with one length to work out first; a rectangle with a smaller rectangle cut from one corner; a rectangle with a right-angled triangle on one side (lengths in words); a rectangle with a rectangular hole (lengths in words); and a context (a garden, a room). Ask for area in some questions and perimeter in others; in at least two a missing length must be worked out first.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
+    rev: 2,
+  }),
+  t(3, "Geometry", "Transformations", "describing reflections, rotations and translations, and the image of a point", {
+    guide:
+      "Cover these, one question each: translating a point by a column vector; reflecting a point in the x-axis; in the y-axis; in a line x = a or y = b; in y = x; rotating a point 90° about the origin; 180° about the origin; describing a single transformation fully (\"Reflection in the line x = 2\"); and one combined transformation. Say the point's position is rotated or reflected: a robot or person \"turning\" does not move.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
+    rev: 2,
+  }),
   t(3, "Statistics", "Two-way tables and frequency trees", "completing two-way tables and frequency trees and using them", {
     guide:
       'Work out the whole table first, then show it with "?" in the cells the pupil finds: never show the value asked for. Every row and column must add up to its total; check them before you write. Say that everyone is in exactly one group of each kind. Ask for one value per question, not "complete the table". Give a frequency tree in words, branch by branch, as a list of counts.',
@@ -136,11 +166,31 @@ export const GRADE_TOPICS: GradeTopic[] = [
     guide:
       'Draw each journey as a graph picture of its corner points in order, with "joined": true and no "plots", so the site joins them with straight lines. Start at (0, 0) unless the question says otherwise, show a stop as two points at the same distance, and label the axes with the units ("Time (hours)", "Distance (km)").',
   }),
-  t(4, "Geometry", "Pythagoras' theorem", "finding the hypotenuse or a shorter side of a right-angled triangle"),
+  t(4, "Geometry", "Pythagoras' theorem", "finding the hypotenuse or a shorter side of a right-angled triangle", {
+    guide:
+      "Every triangle different, and no more than one 3-4-5 and one 5-12-13 triangle (or a multiple): the hypotenuse; a shorter side; an answer rounded to 1 decimal place; the diagonal of a rectangle; the height of an isosceles triangle from its sides; the length of a line between two points from their coordinates; a ladder against a wall; and a two-step question (two right-angled triangles sharing a side).",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
+    rev: 2,
+  }),
   t(4, "Geometry", "Angles in parallel lines", "alternate, corresponding and co-interior angles, with reasons"),
-  t(4, "Geometry", "Angles in polygons", "interior and exterior angles of polygons and regular polygons"),
-  t(4, "Geometry", "Volume of prisms and cylinders", "the volume of cuboids, prisms and cylinders"),
-  t(4, "Geometry", "Surface area", "the surface area of cuboids, prisms and cylinders"),
+  t(4, "Geometry", "Angles in polygons", "interior and exterior angles of polygons and regular polygons", {
+    guide:
+      "Every question about a different polygon: the sum of the interior angles; one interior angle of a regular polygon; one exterior angle of a regular polygon; the number of sides from an exterior angle; the number of sides from an interior angle; a missing angle in an irregular polygon; and a context (a tiled floor, a fence). No two answers the same number of sides.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
+    rev: 2,
+  }),
+  t(4, "Geometry", "Volume of prisms and cylinders", "the volume of cuboids, prisms and cylinders", {
+    guide:
+      "Cover these, one question each: a cuboid; a triangular prism; a prism with a trapezium cross-section (its parallel sides and height on the picture); an L-shaped prism; a cylinder from its radius; a cylinder from its diameter; a missing length from a volume; litres from cm³ (1 litre = 1000 cm³); and a context (filling a tank). No more than two cylinders. Give every length in the words of the question, with its unit, including the height of a triangle or trapezium.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
+    rev: 2,
+  }),
+  t(4, "Geometry", "Surface area", "the surface area of cuboids, prisms and cylinders", {
+    guide:
+      "Cover these, one question each: a cube; a cuboid; a triangular prism; a cylinder (the curved surface and both ends); an open box with no lid; a missing length from a surface area; the cost of painting a shape; and the curved surface alone of a cylinder. No more than two of any one shape.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
+    rev: 2,
+  }),
   t(4, "Geometry", "Bearings", "measuring and working out bearings, including back bearings"),
   t(4, "Statistics", "Averages from frequency tables", "the mean, median and mode from frequency tables, including grouped data"),
   t(4, "Statistics", "Scatter graphs", "correlation, lines of best fit and making estimates"),
@@ -165,10 +215,30 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(5, "Algebra", "Solving quadratics by factorising", "solving quadratic equations by factorising"),
   t(5, "Algebra", "Simultaneous equations", "solving linear simultaneous equations by elimination and substitution"),
   t(5, "Algebra", "Gradient and equation of a line", "the gradient of a line, y = mx + c and the equation of a line through two points"),
-  t(5, "Geometry", "Arcs and sectors", "arc length and sector area"),
-  t(5, "Geometry", "Similar shapes", "finding missing lengths in similar shapes using a scale factor"),
-  t(5, "Geometry", "Trigonometry", "SOH CAH TOA to find a missing side or angle in a right-angled triangle"),
-  t(5, "Geometry", "Exact trig values", "the exact values of sin, cos and tan of 0°, 30°, 45°, 60° and 90°"),
+  t(5, "Geometry", "Arcs and sectors", "arc length and sector area", {
+    guide:
+      "Cover these, one question each: an arc length; a sector area; the perimeter of a sector (two radii and the arc); the angle from an arc length; the angle from a sector area; the radius from a sector area; a quarter circle or semicircle; and a context (a pizza slice, a fan). These questions have no picture: the site cannot draw a sector or an arc, so give the radius and the angle in words.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
+    rev: 2,
+  }),
+  t(5, "Geometry", "Similar shapes", "finding missing lengths in similar shapes using a scale factor", {
+    guide:
+      "Cover these: the scale factor from two corresponding sides; a missing side when scaling up; a missing side when scaling down; similar rectangles; one triangle inside another (\"D lies on AB and E lies on AC, and DE is parallel to BC\"), where the pupil must see which sides correspond; a side of the small triangle found from a side of the large one that contains it (AB = AD + DB); and a context (a photo enlarged, a shadow). Marks rise with difficulty: 1 or 2 for easy, 4 or 5 for exam-style.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
+    rev: 2,
+  }),
+  t(5, "Geometry", "Trigonometry", "SOH CAH TOA to find a missing side or angle in a right-angled triangle", {
+    guide:
+      "Cover each of these once: a side with sin; a side with cos; a side with tan; the hypotenuse, where the pupil divides; an angle with sin⁻¹; an angle with cos⁻¹; an angle with tan⁻¹; an angle of elevation or depression in a context. Before writing an answer, work it out yourself to 4 decimal places and round once (this is for you: never tell the pupil how many places to work to). Mark the right angle, and label the side or angle to find with the letter the question asks for.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
+    rev: 2,
+  }),
+  t(5, "Geometry", "Exact trig values", "the exact values of sin, cos and tan of 0°, 30°, 45°, 60° and 90°", {
+    guide:
+      "Cover these, one question each: a single value; a sum or product of values; an angle from its exact value (sin x = 1/2, x acute); a side of a 30-60-90 or 45-45-90 triangle without a calculator; tan 45° or tan 60° in a side; an expression to simplify, such as 2 sin 30° + cos 60°; and a context. Never the same triangle twice.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
+    rev: 2,
+  }),
   t(5, "Geometry", "Vectors", "adding, subtracting and multiplying column vectors"),
   t(5, "Probability", "Tree diagrams", "tree diagrams for independent events and for events without replacement"),
   t(5, "Probability", "Venn diagrams", "Venn diagrams with two sets and the probabilities from them"),
@@ -180,10 +250,17 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(6, "Number", "Repeated percentage change", "growth and decay over several steps using multipliers"),
   t(6, "Algebra", "Expanding triple brackets", "expanding and simplifying three brackets"),
   t(6, "Algebra", "Parallel and perpendicular lines", "the equations of parallel and perpendicular lines"),
-  t(6, "Geometry", "Similar shapes: area and volume", "area and volume scale factors of similar shapes"),
+  t(6, "Geometry", "Similar shapes: area and volume", "area and volume scale factors of similar shapes", {
+    guide:
+      "Cover these, one question each: an area from the length scale factor; a volume from the length scale factor; the length scale factor from an area ratio; the length scale factor from a volume ratio; an area from a volume ratio; a volume from an area ratio; and a context (models, tins, statues). Give only the facts the question uses. Call a ratio a ratio and a scale factor a number. A picture of a solid has no sizes the question does not give. Use a volume ratio only for solids, and say whether the shape described is the smaller or the larger one.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
+    rev: 2,
+  }),
   t(6, "Geometry", "Circle theorems", "the circle theorems, with reasons", {
     guide:
-      "Say in the question's words which arc a point lies on when it matters (\"C is on the major arc AB\"), and draw every chord the question uses. A diameter makes the angle in the semicircle 90°: check every angle you give against the theorems before you write it.",
+      "Say in the question's words which arc a point lies on when it matters (\"C is on the major arc AB\"), and draw every chord the question uses. A diameter makes the angle in the semicircle 90°: check every angle you give against the theorems before you write it. Each question uses a different theorem: the angle at the centre is twice the angle at the circumference; the angle in a semicircle; angles in the same segment; opposite angles of a cyclic quadrilateral; a tangent meets a radius at 90°; two tangents from a point are equal; the alternate segment theorem. The hard and exam-style questions use two theorems together.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
+    rev: 2,
   }),
   t(6, "Statistics", "Cumulative frequency", "cumulative frequency tables and reading the median and quartiles"),
   t(6, "Statistics", "Box plots", "drawing and comparing box plots, the median and interquartile range", {
@@ -200,13 +277,30 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(7, "Algebra", "Algebraic fractions", "simplifying, adding and solving with algebraic fractions"),
   t(7, "Algebra", "Functions", "function notation, inverse functions and composite functions"),
   t(7, "Algebra", "Iteration", "using an iteration formula to find approximate solutions"),
-  t(7, "Geometry", "Area of any triangle", "the area of a triangle as ½ab sin C"),
+  t(7, "Geometry", "Area of any triangle", "the area of a triangle as ½ab sin C", {
+    guide:
+      "Cover these, one question each: an area from two sides and the angle between them; an exact area using sin 30°, 60° or 45° (\"give your answer as a surd\"); the angle from the area; a side from the area; an isosceles triangle; a parallelogram split into two triangles; and a context (a field, a sail).",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
+    rev: 2,
+  }),
   t(7, "Geometry", "The sine rule", "using the sine rule to find a missing side or angle", {
     guide:
-      "Choose triangles with only one possible shape: when finding an angle, it is opposite the shorter of the two known sides, so it is acute. Check that the angles add to 180° and that the longest side is opposite the largest angle. Work each answer to 4 decimal places, then round once, to the accuracy the question asks for.",
+      "Choose triangles with only one possible shape. When finding an angle, the angle you give must be opposite the LONGER of the two sides you give, and the angle to find opposite the shorter: for example angle $A = 50°$, $BC = 12$ cm (opposite $A$) and $AC = 9$ cm, find angle $B$ (opposite $AC$). Then the angle found is acute and there is only one answer. Check that the angles add to 180° and that the longest side is opposite the largest angle. Before writing an answer, work it out yourself to 4 decimal places, then round once, to the accuracy the question asks for (this is for you, not words for the question). Every triangle different: a side from two angles and a side; a side where the third angle must be found first; an angle from two sides and an angle; and a context (two lighthouses, a tower seen from two points). No more than three questions find a side.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
+    rev: 2,
   }),
-  t(7, "Geometry", "The cosine rule", "using the cosine rule to find a missing side or angle"),
-  t(7, "Geometry", "3D Pythagoras and trigonometry", "Pythagoras and trigonometry in cuboids and pyramids"),
+  t(7, "Geometry", "The cosine rule", "using the cosine rule to find a missing side or angle", {
+    guide:
+      "Before writing an answer, work it out yourself with the cosine rule to 4 decimal places, round once and check it (this is for you: never tell the pupil how many places to work to). Every triangle different: the third side from two sides and the angle between them (no more than three questions, each a different angle, one of them obtuse); an angle from three sides (at least three questions, one obtuse); a context (two ships leaving a port); and one that needs the cosine rule then another step (an area, or another angle). Never a triangle that needs no cosine rule, such as an equilateral or right-angled one.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
+    rev: 2,
+  }),
+  t(7, "Geometry", "3D Pythagoras and trigonometry", "Pythagoras and trigonometry in cuboids and pyramids", {
+    guide:
+      "Cover these, no more than two of each: the space diagonal of a cuboid; the diagonal of one face; the angle between a space diagonal and the base; the height of a pyramid from its sloping edge; the angle between a pyramid's sloping edge and its base; and a context (the longest pole that fits in a box, a tent). Say that a pyramid's top is directly above the centre of its base, and give a pyramid a square base. A cuboid's picture is labelled only with the lengths the question gives.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
+    rev: 2,
+  }),
   t(7, "Statistics", "Histograms", "frequency density and drawing and reading histograms with unequal widths"),
   t(7, "Probability", "Conditional probability", "conditional probability from tables, Venn diagrams and tree diagrams"),
 

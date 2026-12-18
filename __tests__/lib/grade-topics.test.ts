@@ -35,7 +35,7 @@ describe("topics by grade", () => {
     expect(prompt).toContain('"type": "labeled_shape"');
     expect(prompt).not.toContain("There are NO diagrams");
     expect(buildGradeSheetPrompt(gradeTopicById("surds")!)).toContain("There are NO diagrams");
-    expect(gradeSheetKey(gradeTopicById("circle-theorems")!)).toBe("grade-sheet:v1:circle-theorems");
+    expect(gradeSheetKey(gradeTopicById("surds")!)).toBe("grade-sheet:v1:surds");
   });
 
   it("tells the writer how to set a proof topic, and rewrites one topic's sheet alone", () => {
