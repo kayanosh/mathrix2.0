@@ -256,6 +256,15 @@ describe("grade 1–7 answers", () => {
     expect(answerMatches("B", "Bottle C")).toBe(false);
   });
 
+  it("reads a recurring decimal and a temperature written with \\degree", () => {
+    const want = "$0.\\overline{45}$";
+    for (const typed of ["0.45 recurring", "0.(45)", "0.4545...", "0.454545", "0.4545…"]) expect(answerMatches(typed, want)).toBe(true);
+    for (const typed of ["0.45", "0.4545", "0.46 recurring", "0.(54)"]) expect(answerMatches(typed, want)).toBe(false);
+    expect(answerMatches("0.1(6)", "$0.1\\dot{6}$")).toBe(true);
+    for (const typed of ["8", "8°C", "8 degrees"]) expect(answerMatches(typed, "$8\\degree\\text{C}$")).toBe(true);
+    expect(answerMatches("-8", "$8\\degree\\text{C}$")).toBe(false);
+  });
+
   it("reads a square root around a fraction", () => {
     const want = "$r=\\sqrt{\\frac{A}{\\pi}}$";
     for (const typed of ["r = √(A/π)", "sqrt(A/pi)", "√(A/π)"]) expect(answerMatches(typed, want)).toBe(true);

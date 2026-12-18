@@ -25,6 +25,7 @@ export function plainAnswer(text: string): string {
     .replace(/\$/g, "")
     .replace(/\\([{}])/g, "$1")
     .replace(/\{:\}/g, ":")
+    .replace(/\\degree/g, "°")
     // Before "\le" is read as ≤: "\left(" starts with "\le" too, and became "<=ft(".
     .replace(/\\left|\\right/g, "")
     // A column vector is typed as a pair: "\begin{pmatrix}7\\-3\end{pmatrix}" is "(7, -3)".
@@ -610,6 +611,39 @@ const OPPOSITES: [RegExp, RegExp][] = [
   [/\bprofit/i, /\bloss/i],
 ];
 
+/**
+ * A recurring decimal's digits, as many as asked for: "0.\overline{45}" is
+ * "0.454545…", "0.1\dot{6}" is "0.1666…". Null for anything else.
+ */
+function recurringDigits(text: string, places = 12): string | null {
+  const t = String(text ?? "").replace(/\$/g, "").replace(/\s+/g, "");
+  const m = /^(-?\d*)\.(\d*)(?:\\overline\{(\d+)\}|\\dot\{?(\d)\}?(?:(\d*)\\dot\{?(\d)\}?)?)$/.exec(t);
+  if (!m) return null;
+  const repeat = m[3] ?? (m[4] !== undefined ? `${m[4]}${m[5] ?? ""}${m[6] ?? ""}` : "");
+  if (!repeat) return null;
+  let decimals = m[2];
+  while (decimals.length < places) decimals += repeat;
+  return `${m[1] || "0"}.${decimals.slice(0, places)}`;
+}
+
+/**
+ * A recurring decimal as a pupil types it, made long enough to compare:
+ * "0.(45)", "0.45 recurring", "0.4545...", "0.454545". The digits typed
+ * must show the repeat at least once over. Null when it is not one.
+ */
+function typedRecurring(text: string, want: string): boolean | null {
+  const t = String(text ?? "").trim().toLowerCase();
+  const bracket = /^(-?\d*)\.(\d*)\((\d+)\)$/.exec(t.replace(/\s+/g, ""));
+  if (bracket) return recurringDigits(`${bracket[1]}.${bracket[2]}\\overline{${bracket[3]}}`) === want;
+  const plain = /^(-?\d*\.\d+)\s*(?:recurring|rec|r|\.{3}|…)?$/.exec(t);
+  if (!plain) return null;
+  const digits = plain[1].replace(/^\./, "0.");
+  // Typed digits are the start of the recurring decimal, with a sign that it recurs
+  // ("recurring", "...") or at least six decimal places: "0.4545" alone is not 0.4545… .
+  const marked = digits !== t.replace(/\s+/g, "");
+  return (marked || digits.split(".")[1].length >= 6) && want.startsWith(digits) && digits.split(".")[1].length >= 2;
+}
+
 export function answerMatches(supplied: string, expected: string): boolean {
   const said = simpleFractions(plainAnswer(supplied));
   const want = simpleFractions(plainAnswer(expected));
@@ -628,6 +662,13 @@ export function answerMatches(supplied: string, expected: string): boolean {
   // The name of the thing chosen, without the word before it: "C" for "Bottle C".
   const named = /^\s*[A-Za-z]+\s+([A-Z0-9])\s*$/.exec(expected);
   if (named && supplied.trim().toUpperCase() === named[1]) return true;
+
+  // A recurring decimal: "0.45 recurring", "0.(45)" or "0.4545..." for 0.\overline{45}.
+  const wantRecurring = recurringDigits(expected);
+  if (wantRecurring) {
+    const got = typedRecurring(supplied, wantRecurring) ?? (recurringDigits(supplied) === wantRecurring ? true : null);
+    if (got !== null) return got;
+  }
 
   // "x" typed for "×": "4.5 x 10^6", "2 x 2 x 3 x 7".
   if (/\\times|×/.test(expected) && /[\d)]\s*[xX]\s*[\d(]/.test(supplied)) {

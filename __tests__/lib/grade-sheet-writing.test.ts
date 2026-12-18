@@ -15,7 +15,7 @@ import { gradeSheetRow, lookupGradeSheet, writeGradeSheet } from "@/lib/grade-sh
 import { gradeTopicById } from "@/lib/grade-topics";
 import type { SheetQuestion } from "@/lib/topic-sheets";
 
-const topic = gradeTopicById("surds")!;
+const topic = gradeTopicById("the-quadratic-formula")!;
 const questions: SheetQuestion[] = Array.from({ length: 6 }, (_, i) => ({
   id: i + 1,
   question: `Q${i + 1}`,
@@ -36,7 +36,7 @@ describe("writing a grade sheet", () => {
     expect(got.saved).toBe(true);
     expect(got.sheet?.questions).toHaveLength(5);
     expect(got.rejected).toEqual([{ question: "Q6", answer: "6", problem: "The answer is wrong." }]);
-    expect(upsert).toHaveBeenCalledWith(expect.objectContaining({ cache_key: "grade-sheet:v1:surds", kind: "grade_sheet", level: "grade-7" }), { onConflict: "cache_key" });
+    expect(upsert).toHaveBeenCalledWith(expect.objectContaining({ cache_key: "grade-sheet:v1:the-quadratic-formula", kind: "grade_sheet", level: "grade-7" }), { onConflict: "cache_key" });
   });
 
   it("does not save a sheet the fallback checked when only the main checker will do", async () => {
@@ -60,14 +60,14 @@ describe("writing a grade sheet", () => {
   });
 
   it("reads a saved sheet back, and nothing for a row in the wrong shape", async () => {
-    maybeSingle.mockResolvedValueOnce({ data: { lesson_json: { topicId: "surds", questions } }, error: null });
+    maybeSingle.mockResolvedValueOnce({ data: { lesson_json: { topicId: "the-quadratic-formula", questions } }, error: null });
     expect((await lookupGradeSheet(topic))?.questions).toHaveLength(6);
     maybeSingle.mockResolvedValueOnce({ data: { lesson_json: { questions: [] } }, error: null });
     expect(await lookupGradeSheet(topic)).toBeNull();
   });
 
   it("saves a row with the topic's key, name and grade", () => {
-    const row = gradeSheetRow(topic, { topicId: "surds" } as never);
-    expect(row).toMatchObject({ cache_key: "grade-sheet:v1:surds", topic_id: "surds", topic_name: "Surds", stage_id: "gcse", hit_count: 0 });
+    const row = gradeSheetRow(topic, { topicId: "the-quadratic-formula" } as never);
+    expect(row).toMatchObject({ cache_key: "grade-sheet:v1:the-quadratic-formula", topic_id: "the-quadratic-formula", topic_name: "The quadratic formula", stage_id: "gcse", hit_count: 0 });
   });
 });

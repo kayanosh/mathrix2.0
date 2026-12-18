@@ -34,18 +34,18 @@ describe("topics by grade", () => {
     // A shape topic describes its pictures for the site to draw.
     expect(prompt).toContain('"type": "labeled_shape"');
     expect(prompt).not.toContain("There are NO diagrams");
-    expect(buildGradeSheetPrompt(gradeTopicById("surds")!)).toContain("There are NO diagrams");
-    expect(gradeSheetKey(gradeTopicById("surds")!)).toBe("grade-sheet:v1:surds");
+    expect(buildGradeSheetPrompt(gradeTopicById("the-quadratic-formula")!)).toContain("There are NO diagrams");
+    expect(gradeSheetKey(gradeTopicById("the-quadratic-formula")!)).toBe("grade-sheet:v1:the-quadratic-formula");
   });
 
   it("tells the writer how to set a proof topic, and rewrites one topic's sheet alone", () => {
     const proof = buildGradeSheetPrompt(gradeTopicById("algebraic-proof")!);
     expect(proof).toContain("HOW TO WRITE THIS TOPIC");
     expect(proof).toContain("$3(n+1)$");
-    expect(buildGradeSheetPrompt(gradeTopicById("surds")!)).not.toContain("HOW TO WRITE THIS TOPIC");
+    expect(buildGradeSheetPrompt(gradeTopicById("the-quadratic-formula")!)).not.toContain("HOW TO WRITE THIS TOPIC");
     // Harder probability's first sheet was too easy: its key moves on, the rest stay.
     expect(gradeSheetKey(gradeTopicById("harder-probability")!)).toBe("grade-sheet:v1:harder-probability:r2");
-    expect(gradeSheetKey(gradeTopicById("surds")!)).toBe("grade-sheet:v1:surds");
+    expect(gradeSheetKey(gradeTopicById("the-quadratic-formula")!)).toBe("grade-sheet:v1:the-quadratic-formula");
   });
 
   it("keeps only the questions the check passed, easiest first", () => {

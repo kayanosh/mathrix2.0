@@ -34,6 +34,9 @@ export function pupilTyped(answer: string): string {
     .replace(/\\left|\\right/g, "")
     // A set's braces: "\{1,3,5,7\}" is typed "{1,3,5,7}".
     .replace(/\\([{}])/g, "$1")
+    .replace(/\\degree/g, "°")
+    // A recurring decimal is typed with the repeat in brackets: "0.\overline{45}" is "0.(45)".
+    .replace(/\\overline\{(\d+)\}/g, "($1)")
     // A mixed number keeps its space: "1\frac{3}{5}" is typed "1 3/5", not "13/5".
     .replace(/(\d)\s*\\[dt]?frac/g, "$1 \\frac")
     // A column vector is typed as a pair.

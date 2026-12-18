@@ -496,3 +496,21 @@ describe("gridlines that pass through a graph's corners", () => {
     expect(gridStep(0, 12, 6, [0, 7.3])).toBe(niceStep(12, 6));
   });
 });
+
+describe("Venn diagram regions named by the sets' own labels", () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { vennRegionKey } = require("@/lib/shape-geometry");
+  it("places regions of sets C and D where the drawing puts the first and second sets", () => {
+    expect(vennRegionKey("C_only", ["C", "D"])).toBe("A_only");
+    expect(vennRegionKey("C_and_D", ["C", "D"])).toBe("A_and_B");
+    expect(vennRegionKey("D_only", ["C", "D"])).toBe("B_only");
+    expect(vennRegionKey("neither", ["C", "D"])).toBe("neither");
+  });
+  it("reads 'only' pairs and leaves the usual names alone", () => {
+    expect(vennRegionKey("A_and_B_only", ["A", "B", "C"])).toBe("A_and_B");
+    expect(vennRegionKey("B_and_C_only", ["A", "B", "C"])).toBe("B_and_C");
+    expect(vennRegionKey("A_and_B_and_C", ["A", "B", "C"])).toBe("A_and_B_and_C");
+    expect(vennRegionKey("C_only", ["A", "B", "C"])).toBe("C_only");
+    expect(vennRegionKey("F_and_S", ["F", "S"])).toBe("A_and_B");
+  });
+});

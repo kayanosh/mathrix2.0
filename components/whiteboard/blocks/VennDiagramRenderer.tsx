@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import type { VennDiagramBlock } from "@/types/whiteboard";
 import { inlineMathToPlainText } from "@/lib/inline-math";
+import { vennRegionKey } from "@/lib/shape-geometry";
 
 interface Props {
   block: VennDiagramBlock;
@@ -43,6 +44,23 @@ export default function VennDiagramRenderer({ block, baseDelay }: Props) {
 
   // Region positions for text — approximate centers of each region
   function getRegionPosition(region: string): { x: number; y: number } {
+    // Three sets: each number away from the middle, a set's own region out
+    // past its circle's centre, a pair's away from the third circle. Shifted
+    // sideways as for two sets, B's number sat on top of B and C's.
+    if (numSets >= 3) {
+      const away = (from: { x: number; y: number }, of: { x: number; y: number }, by: number) => {
+        const dx = from.x - of.x;
+        const dy = from.y - of.y;
+        const length = Math.hypot(dx, dy) || 1;
+        return { x: from.x + (dx / length) * by, y: from.y + (dy / length) * by };
+      };
+      const middle = (i: number, j: number) => ({ x: (centers[i].x + centers[j].x) / 2, y: (centers[i].y + centers[j].y) / 2 });
+      const single = ["A_only", "B_only", "C_only"].indexOf(region);
+      if (single >= 0) return away(centers[single], { x: cx, y: cy }, 35);
+      const pairs: Record<string, [number, number, number]> = { A_and_B: [0, 1, 2], A_and_C: [0, 2, 1], B_and_C: [1, 2, 0] };
+      const pair = pairs[region];
+      if (pair) return away(middle(pair[0], pair[1]), centers[pair[2]], 14);
+    }
     switch (region) {
       case "A_only":
         return numSets >= 2
@@ -174,7 +192,8 @@ export default function VennDiagramRenderer({ block, baseDelay }: Props) {
 
         {/* Region values */}
         {regions.map((reg, i) => {
-          const pos = getRegionPosition(reg.region);
+          // Read by the sets' positions, whatever their labels (lib/shape-geometry.ts).
+          const pos = getRegionPosition(vennRegionKey(reg.region, sets.map((s) => String(s.label ?? ""))));
           return (
             <motion.text
               key={`region-${i}`}

@@ -67,17 +67,72 @@ const t = (grade: Grade, strand: Strand, name: string, covers: string, extra: To
 
 export const GRADE_TOPICS: GradeTopic[] = [
   // ── Grade 1
-  t(1, "Number", "Place value", "reading, writing and ordering whole numbers and decimals; the value of a digit"),
-  t(1, "Number", "Adding and subtracting", "written methods for adding and subtracting whole numbers and decimals, and word problems"),
-  t(1, "Number", "Multiplying and dividing", "written multiplication and short and long division of whole numbers, and word problems"),
-  t(1, "Number", "Negative numbers", "ordering negative numbers and adding, subtracting, multiplying and dividing with them, including temperature"),
-  t(1, "Number", "Rounding", "rounding to the nearest 10, 100, 1000, to decimal places and to significant figures"),
-  t(1, "Number", "Squares, cubes and roots", "square numbers, cube numbers, square roots and cube roots"),
-  t(1, "Number", "Order of operations", "BIDMAS with whole numbers, brackets and powers"),
-  t(1, "Number", "Factors, multiples and primes", "listing factors and multiples and spotting prime numbers"),
-  t(1, "Number", "Time", "reading and converting times, the 24-hour clock and timetables"),
-  t(1, "Number", "Metric units", "converting between mm, cm, m, km, g, kg, ml and l"),
-  t(1, "Number", "Simple fractions", "fractions of shapes, equivalent fractions, simplifying and ordering fractions"),
+  t(1, "Number", "Place value", "reading, writing and ordering whole numbers and decimals; the value of a digit", {
+    guide:
+      "Every question about place value, not money sums. Cover these, one question each: the value of a digit in a whole number; the value of a digit after the decimal point; write a number from words in figures (\"forty thousand and six\"); order whole numbers; order decimals with different numbers of places (0.5, 0.45, 0.405); multiply or divide by 10, 100 or 1000; the number halfway between two numbers; the largest or smallest number made from given digit cards; and one context (a distance or a price written in figures). Never ask for a number to be written in words: it cannot be marked when typed.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(1, "Number", "Adding and subtracting", "written methods for adding and subtracting whole numbers and decimals, and word problems", {
+    guide:
+      "Cover these, one question each: add two whole numbers with carrying; subtract with exchanging across a zero (4003 − 1268); add decimals with different numbers of places; subtract decimals; a missing number (□ + 368 = 1000); the difference between two values in a table; change from a note; a total then a difference; and one context of a different kind (a journey, a temperature in the morning and evening). Never two money questions alike.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(1, "Number", "Multiplying and dividing", "written multiplication and short and long division of whole numbers, and word problems", {
+    guide:
+      "Cover these, one question each: short multiplication; long multiplication (two digits by two digits); multiply a decimal by a whole number; short division; long division; a division with a remainder, rounded up in context (how many coaches); rounded down in context (how many full boxes); a missing number; and one multi-step context. No more than two \"multiply then divide\" questions.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(1, "Number", "Negative numbers", "ordering negative numbers and adding, subtracting, multiplying and dividing with them, including temperature", {
+    guide:
+      "Cover these, one question each: order negative numbers; a temperature rise; a temperature fall; the difference between two temperatures across zero; add a negative; subtract a negative; multiply with negatives; divide with negatives; a calculation with two operations; and one context (a bank balance, a lift below ground). Every answer different.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(1, "Number", "Rounding", "rounding to the nearest 10, 100, 1000, to decimal places and to significant figures", {
+    guide:
+      "Cover these, one question each: to the nearest 10; to the nearest 1000; to one decimal place; to two decimal places, with a 9 that rolls over (4.597 → 4.60); to 1 significant figure for a large number; to 2 significant figures for a small decimal (0.004 72); to 3 significant figures; the smallest whole number that rounds to a value; and one context with rounding up or down in real life. Give a short method for every question.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(1, "Number", "Squares, cubes and roots", "square numbers, cube numbers, square roots and cube roots", {
+    guide:
+      "Cover these, one question each: a square number; a cube number; a square root; a cube root; the square of a negative number; list the square numbers between two values; a calculation mixing a power and a root; the side of a square from its area; the side of a cube from its volume; and which number is both a square and a cube below 100. Every answer different, and the hard questions harder.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(1, "Number", "Order of operations", "BIDMAS with whole numbers, brackets and powers", {
+    guide:
+      "Every question needs at least two operations, so the order matters. Cover these, one question each: × before +; ÷ before −; brackets first; a power first; a power and brackets; division written as a fraction line; a calculation with a negative number; brackets inside brackets; insert brackets to make a statement true (give the calculation with brackets); and one context written in words. No two of the same form.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(1, "Number", "Factors, multiples and primes", "listing factors and multiples and spotting prime numbers", {
+    guide:
+      "Cover these, one question each: list the factors of a number; the first five multiples; is a number prime (ask which of a list is prime, answer the number); a prime between two numbers; a common factor; the highest common factor of two small numbers; a common multiple; the lowest common multiple; and one context each for HCF (sharing into groups) and LCM (buses leaving together). No two the same kind.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(1, "Number", "Time", "reading and converting times, the 24-hour clock and timetables", {
+    guide:
+      "Cover these, one question each: convert hours and minutes to minutes; minutes to hours and minutes; 12-hour to 24-hour clock; 24-hour to 12-hour; a time after adding a duration; the length of time between two times on the same hour; across midnight or noon; read a timetable given in words to find a journey time; the latest train to arrive by a given time; and one context with a wait. No two duration questions alike.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(1, "Number", "Metric units", "converting between mm, cm, m, km, g, kg, ml and l", {
+    guide:
+      "Cover these, one question each: cm to mm; m to cm; km to m; g to kg; kg to g; ml to litres; litres to ml; add two lengths in different units; order lengths in mixed units; and one context where units are converted then shared or multiplied. No two \"how many containers\" questions.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(1, "Number", "Simple fractions", "fractions of shapes, equivalent fractions, simplifying and ordering fractions", {
+    guide:
+      "Cover these, one question each: the fraction of a shape shaded (described in words); an equivalent fraction with a given denominator; simplify a fraction; order three fractions; a fraction of a quantity in words (\"what fraction of an hour is 15 minutes\"); compare two fractions; a mixed number to an improper fraction; an improper fraction to a mixed number; and one two-step context. No two of the same kind.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
   t(1, "Geometry", "Coordinates", "plotting and reading coordinates in all four quadrants", {
     guide:
       "Cover these, one question each: reading the coordinates of a point; which quadrant a point is in; a point moved a number of units right, left, up or down; the fourth corner of a rectangle or square; the distance between two points on the same horizontal or vertical line; the point where a vertical and a horizontal line meet (x = 3 and y = -2); and a context (a treasure map, a robot on a grid).",
@@ -90,9 +145,24 @@ export const GRADE_TOPICS: GradeTopic[] = [
   }),
 
   // ── Grade 2
-  t(2, "Number", "Fractions of an amount", "finding a fraction of an amount, including in context"),
-  t(2, "Number", "Fractions, decimals and percentages", "converting between fractions, decimals and percentages and ordering them"),
-  t(2, "Number", "Using a calculator", "using a calculator with brackets, powers and roots, and interpreting the display"),
+  t(2, "Number", "Fractions of an amount", "finding a fraction of an amount, including in context", {
+    guide:
+      "Cover these, one question each: a unit fraction of an amount; a non-unit fraction; a fraction of a measure (kg, litres); the whole from a fraction (\"3/5 of a number is 24\"); a fraction of a fraction of an amount; what fraction one amount is of another; a fraction then the remainder shared; a fraction increase (\"increase £60 by 1/4\"); and one context. No more than two \"a/b of N\" questions.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(2, "Number", "Fractions, decimals and percentages", "converting between fractions, decimals and percentages and ordering them", {
+    guide:
+      "One answer per box. Cover these, one question each: a fraction to a decimal; a decimal to a percentage; a percentage to a fraction in simplest form; a fraction to a percentage; a decimal to a fraction; a recurring-free fraction with a denominator like 8 or 40 to a decimal; order a mixed list of fractions, decimals and percentages; which of two offers is bigger; and one context. No more than two ordering or comparing questions.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(2, "Number", "Using a calculator", "using a calculator with brackets, powers and roots, and interpreting the display", {
+    guide:
+      "Questions at grade 2: no Pythagoras or trigonometry. Cover these, one question each: brackets on a calculator; a fraction line over a sum; a power; a square root of a sum; a cube root; rounding the display to a given number of decimal places; interpreting a money display (12.5 means £12.50); a time display (2.75 hours as hours and minutes); and one context. Say how to round every answer that is not exact.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
   t(2, "Algebra", "Simplifying expressions", "collecting like terms and simplifying products like 3a × 4b"),
   t(2, "Algebra", "Writing expressions", "writing an expression or formula from words"),
   t(2, "Algebra", "Function machines", "using one- and two-step function machines, forwards and backwards", {
@@ -128,12 +198,37 @@ export const GRADE_TOPICS: GradeTopic[] = [
   }),
 
   // ── Grade 3
-  t(3, "Number", "Adding and subtracting fractions", "adding and subtracting fractions and mixed numbers"),
-  t(3, "Number", "Multiplying and dividing fractions", "multiplying and dividing fractions and mixed numbers"),
-  t(3, "Number", "Estimating", "estimating answers by rounding each number to 1 significant figure"),
-  t(3, "Number", "Error intervals", "writing error intervals for rounded and truncated numbers using inequalities"),
+  t(3, "Number", "Adding and subtracting fractions", "adding and subtracting fractions and mixed numbers", {
+    guide:
+      "Say the form of every answer: \"Give your answer in its simplest form\" or \"as a mixed number\". Cover these, one question each: same denominator; one denominator a multiple of the other; different denominators; subtract; add mixed numbers; subtract mixed numbers where you must borrow; a missing fraction; three fractions; and two contexts that use different fractions. Never the same fractions twice.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(3, "Number", "Multiplying and dividing fractions", "multiplying and dividing fractions and mixed numbers", {
+    guide:
+      "Say the form of every answer. Cover these, one question each: a fraction times a whole number; a fraction times a fraction; a mixed number times a fraction; two mixed numbers; a fraction divided by a whole number; a fraction divided by a fraction; a mixed number divided by a fraction; a fraction of a fraction in words; and two different contexts (one sharing, one scaling). No two of the same kind.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(3, "Number", "Estimating", "estimating answers by rounding each number to 1 significant figure", {
+    guide:
+      "Round each number to 1 significant figure and choose numbers that give easy mental arithmetic. Cover these, one question each: a product; a quotient; a sum and a product; a fraction with a sum on top; a square root; an estimate with a decimal less than 1 (÷ 0.48 → ÷ 0.5); whether an estimate is an over- or underestimate (ask for the estimate); an area or cost in context; and one context with money. No two of the same form.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(3, "Number", "Error intervals", "writing error intervals for rounded and truncated numbers using inequalities", {
+    guide:
+      "Cover these, one question each: rounded to the nearest whole number; to the nearest 10; to 1 decimal place; to 2 decimal places; to 1 significant figure; to 2 significant figures; truncated to a whole number; truncated to 1 decimal place; and one context with a measurement. Every one a different degree of accuracy, and the answer an inequality.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
   t(3, "Number", "Percentages of amounts", "finding a percentage of an amount with and without a calculator"),
-  t(3, "Number", "Percentage change", "increasing and decreasing by a percentage, and finding a percentage change"),
+  t(3, "Number", "Percentage change", "increasing and decreasing by a percentage, and finding a percentage change", {
+    guide:
+      "Cover these, one question each: increase by a percentage; decrease by a percentage; the percentage increase from two values; the percentage decrease; a percentage profit; a percentage loss; a value after a sale and a price rise (not the same as the original); a multiplier (\"what single multiplier\"); and one context comparing two offers. Never the same base price twice.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
   t(3, "Ratio", "Simplifying ratio", "writing and simplifying ratios, including with different units"),
   t(3, "Ratio", "Sharing in a ratio", "sharing an amount in a given ratio and finding a total from one share"),
   t(3, "Ratio", "Best buys", "comparing value for money using price per unit"),
@@ -176,8 +271,18 @@ export const GRADE_TOPICS: GradeTopic[] = [
 
   // ── Grade 4
   t(4, "Number", "Index laws", "multiplying and dividing powers, powers of powers and the zero index"),
-  t(4, "Number", "Prime factors, HCF and LCM", "writing a number as a product of primes and finding the HCF and LCM"),
-  t(4, "Number", "Compound interest and depreciation", "compound interest and depreciation over several years"),
+  t(4, "Number", "Prime factors, HCF and LCM", "writing a number as a product of primes and finding the HCF and LCM", {
+    guide:
+      "One value per answer box. Cover these, one question each: a number as a product of primes in index form; another with a larger prime; the HCF from products of primes; the LCM from products of primes; the HCF of two numbers; the LCM of two numbers; the HCF of three numbers; a number from its prime factors; and two contexts, one HCF (cutting into equal pieces) and one LCM (two lights flashing). Never two LCMs of three numbers.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(4, "Number", "Compound interest and depreciation", "compound interest and depreciation over several years", {
+    guide:
+      "Cover these, one question each: one year's interest; compound interest over 2 years; over 3 years to the nearest penny; depreciation over 2 years; depreciation over several years; the multiplier for a rate; the total interest earned (not the final amount); compare simple and compound interest (ask for the difference); the year a value first falls below an amount; and one context. Never the same rate and number of years twice.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
   t(4, "Algebra", "Expanding and factorising", "expanding single brackets and factorising into a single bracket", {
     guide:
       "Cover these, one question each: expand a bracket with a number outside; with a letter outside ($x(x + 3)$); with a negative outside; expand and simplify two brackets added; two brackets subtracted; factorise with a number; factorise with a letter ($x^2 + 5x$); factorise fully with both ($6x^2 + 9x$); and one context (a perimeter). Never the same rectangle twice.",
@@ -252,13 +357,28 @@ export const GRADE_TOPICS: GradeTopic[] = [
     "Number",
     "Set notation",
     "set language and notation: elements, the universal set, union, intersection and complement, n(A), and Venn diagrams with two or three sets",
-    { boards: IGCSE },
+    {
+      boards: IGCSE,
+      guide: "Say clearly whether a Venn diagram shows elements or the number of elements in each region. Cover these, one question each: list the elements of a set; the intersection; the union; the complement; n(A); n(A ∪ B) from a diagram; a missing region from a total; a three-set diagram; a probability from a diagram; and one context. No more than two \"missing region\" questions.",
+      // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+      rev: 2,
+    },
   ),
 
   // ── Grade 5
   t(5, "Ratio", "Direct and inverse proportion", "direct and inverse proportion problems, including recipes and workers"),
-  t(5, "Number", "Reverse percentages", "finding the original amount before a percentage change"),
-  t(5, "Number", "Standard form", "writing numbers in standard form and calculating with them"),
+  t(5, "Number", "Reverse percentages", "finding the original amount before a percentage change", {
+    guide:
+      "Cover these, one question each: original after a percentage decrease; after a percentage increase; with VAT at 20%; after a sale of 30%; after 12.5% off; the original from a percentage that is not a round number; the original after two changes; a percentage profit, then the cost price; and one context about wages. No more than two of each kind, and the hard questions need two steps.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(5, "Number", "Standard form", "writing numbers in standard form and calculating with them", {
+    guide:
+      "Cover these, one question each: a large number into standard form; a small decimal into standard form; standard form back to an ordinary number; order numbers in standard form; multiply; divide; add with different powers; subtract; a calculation on a calculator given in standard form; and one context (the mass of a planet, the size of a cell). No two of the same operation.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
   t(5, "Ratio", "Speed, distance and time", "calculating speed, distance and time, including changing units"),
   t(5, "Ratio", "Density and pressure", "density = mass ÷ volume and pressure = force ÷ area"),
   t(5, "Algebra", "Changing the subject", "rearranging formulae to change the subject", {
@@ -331,10 +451,30 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(5, "Probability", "Venn diagrams", "Venn diagrams with two sets and the probabilities from them"),
 
   // ── Grade 6
-  t(6, "Number", "Recurring decimals to fractions", "converting recurring decimals into fractions"),
-  t(6, "Number", "Fractional and negative indices", "evaluating powers with fractional and negative indices"),
-  t(6, "Number", "The product rule for counting", "counting the number of ways using the product rule"),
-  t(6, "Number", "Repeated percentage change", "growth and decay over several steps using multipliers"),
+  t(6, "Number", "Recurring decimals to fractions", "converting recurring decimals into fractions", {
+    guide:
+      "Cover these, one question each: a single recurring digit; two recurring digits; three recurring digits; one digit before a single recurring digit; one digit before two recurring digits; a recurring decimal greater than 1; a fraction to a recurring decimal (\"write 5/11 as a decimal\"); the sum of two recurring decimals as a fraction; and one context. Never the same decimal twice.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(6, "Number", "Fractional and negative indices", "evaluating powers with fractional and negative indices", {
+    guide:
+      "Cover these, one question each: a negative index; a unit fraction index (a square root); a cube root index; a non-unit fraction index; a negative fraction index; a power of a fraction with a negative index; find the index ($2^x = \\frac{1}{8}$); simplify with letters; and one context. Never the same value twice.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(6, "Number", "The product rule for counting", "counting the number of ways using the product rule", {
+    guide:
+      "Cover these, one question each: two choices; three choices; codes with repeated digits; codes without repeats; numbers with a condition (odd, three digits); arrangements of letters; choosing a captain and vice-captain; a PIN with a first digit that cannot be 0; and one context with menus. Every answer different.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(6, "Number", "Repeated percentage change", "growth and decay over several steps using multipliers", {
+    guide:
+      "Every question has more than one step of change. Say how to round every answer (\"to the nearest penny\", \"to the nearest whole number\") and give a population as a whole number. Cover these, one question each: growth over 2 years; over 3 years; decay over 2 years; over 4 years; the multiplier; the number of years until a value doubles or halves; the original from the final value; two different rates in two years; and one context. Never the same rate twice.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
   t(6, "Algebra", "Expanding triple brackets", "expanding and simplifying three brackets", {
     guide:
       "Cover these, one question each: three brackets $(x + a)(x + b)(x + c)$; with negatives; with a repeated bracket $(x + a)^2(x + b)$; a cube $(x + a)^3$; one with $ax$ terms; the coefficient of one term only (\"find the coefficient of $x^2$\"); an expansion to show equals another, finding a number; and one context (the volume of a box). No two with the same answer pattern.",
@@ -362,8 +502,18 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(6, "Statistics", "Capture-recapture", "estimating a population with the capture-recapture method"),
 
   // ── Grade 7
-  t(7, "Number", "Surds", "simplifying surds, multiplying them and rationalising the denominator"),
-  t(7, "Number", "Upper and lower bounds", "upper and lower bounds of calculations"),
+  t(7, "Number", "Surds", "simplifying surds, multiplying them and rationalising the denominator", {
+    guide:
+      "Cover these, one question each: simplify a surd; add surds; multiply surds; expand a bracket with surds; expand two brackets with surds; rationalise a denominator with one surd; rationalise with $a + \\sqrt{b}$; a surd in a length (Pythagoras with an exact answer); and one context that asks for an exact length, never an exact amount of money. Never the same surd twice.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(7, "Number", "Upper and lower bounds", "upper and lower bounds of calculations", {
+    guide:
+      "One value per answer box, never a yes or no. Cover these, one question each: the upper bound of a rounded value; the lower bound; the upper bound of a sum; the lower bound of a difference; the upper bound of a product; the lower bound of a quotient (smallest over largest); a speed with bounds; a value to a suitable degree of accuracy; and one context. Say how to round every answer that is not exact.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
   t(7, "Algebra", "The quadratic formula", "solving quadratic equations with the quadratic formula"),
   t(7, "Algebra", "Harder factorising", "factorising quadratics ax² + bx + c where a is not 1", {
     guide:

@@ -597,3 +597,28 @@ export function gridStep(min: number, max: number, target: number, keys: number[
     .sort((a, b) => b - a);
   return steps.find((step) => onGrid(step) && range / step >= 2 && range / step <= 12) ?? usual;
 }
+
+/**
+ * A Venn diagram region named the way the drawing knows it. The drawing
+ * places "A_only", "A_and_B", "A_and_B_and_C" and "neither", where A, B and C
+ * are the first, second and third sets, whatever their labels. A writer named
+ * regions by the sets' own labels ("C_only", "C_and_D" for sets C and D) or
+ * wrote "A_and_B_only", and every number was drawn in the middle, on top of
+ * the others.
+ */
+export function vennRegionKey(region: string, setLabels: string[]): string {
+  const raw = String(region ?? "").trim();
+  if (/^(?:neither|none|outside|not_any|complement)$/i.test(raw)) return "neither";
+  const positional = ["A", "B", "C"];
+  const parts = raw.replace(/_only$/i, "").split(/_and_|_∩_|∩/i).map((p) => p.trim()).filter(Boolean);
+  if (parts.length === 0) return raw;
+  const index = (p: string) => {
+    const byLabel = setLabels.findIndex((l) => l.trim().toLowerCase() === p.toLowerCase());
+    if (byLabel >= 0) return byLabel;
+    return positional.indexOf(p.toUpperCase());
+  };
+  const indices = parts.map(index);
+  if (indices.some((i) => i < 0 || i > 2)) return raw;
+  const sorted = [...new Set(indices)].sort((a, b) => a - b).map((i) => positional[i]);
+  return sorted.length === 1 ? `${sorted[0]}_only` : sorted.join("_and_");
+}
