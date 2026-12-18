@@ -212,6 +212,50 @@ describe("grade 1–7 answers", () => {
     for (const typed of ["reflection", "reflection in the x-axis", "reflection in y = 0", "rotation"]) expect(answerMatches(typed, want)).toBe(false);
   });
 
+  it("keeps the order of a list to put in order, and the direction of a change", () => {
+    expect(answerMatches("3/8, 0.4, 42%", "$\\frac{3}{8},\\ 0.4,\\ 42\\%$")).toBe(true);
+    expect(answerMatches("42%, 0.4, 3/8", "$\\frac{3}{8},\\ 0.4,\\ 42\\%$")).toBe(false);
+    expect(answerMatches("Cal, Ali, Beth", "Cal, Ali, Beth")).toBe(true);
+    expect(answerMatches("Ali, Beth, Cal", "Cal, Ali, Beth")).toBe(false);
+    expect(answerMatches("1 2 3 4 6 12", "$1, 2, 3, 4, 6, 12$")).toBe(true);
+    expect(answerMatches("12.5%", "$12.5\\%$ increase")).toBe(true);
+    expect(answerMatches("12.5% decrease", "$12.5\\%$ increase")).toBe(false);
+  });
+
+  it("reads a time of day and a length of time however they are written", () => {
+    for (const typed of ["15:25", "3:25 pm", "3:25pm", "1525"]) expect(answerMatches(typed, "15:25")).toBe(true);
+    for (const typed of ["3:25 am", "15:35"]) expect(answerMatches(typed, "15:25")).toBe(false);
+    for (const typed of ["7:40", "07:40", "7.40am"]) expect(answerMatches(typed, "7:40 am")).toBe(true);
+    expect(answerMatches("7:40 pm", "7:40 am")).toBe(false);
+    expect(answerMatches("9:36 am", "$9{:}36$")).toBe(true);
+    for (const typed of ["1 hour 35 minutes", "1h 35m", "95 minutes", "1 hr 35 min", "1:35"]) expect(answerMatches(typed, "1 hour 35 minutes")).toBe(true);
+    for (const typed of ["135 minutes", "1 hour 25 minutes"]) expect(answerMatches(typed, "1 hour 35 minutes")).toBe(false);
+  });
+
+  it("reads standard form and prime factors written with x, in any order", () => {
+    for (const typed of ["4.5 x 10^6", "4.5 × 10^6", "4.5×10⁶"]) expect(answerMatches(typed, "$4.5 \\times 10^6$")).toBe(true);
+    for (const typed of ["4.5 x 10^5", "4500000"]) expect(answerMatches(typed, "$4.5 \\times 10^6$")).toBe(false);
+    for (const typed of ["2 × 3^2", "3^2 × 2", "2 × 3 × 3", "2 x 3 x 3"]) expect(answerMatches(typed, "$2 \\times 3^2$")).toBe(true);
+    for (const typed of ["2 × 9", "18", "2 × 3"]) expect(answerMatches(typed, "$2 \\times 3^2$")).toBe(false);
+  });
+
+  it("reads a set in any order, with or without braces", () => {
+    for (const typed of ["{1,3,5,7}", "{7, 5, 3, 1}", "1, 3, 5, 7"]) expect(answerMatches(typed, "\\{1,3,5,7\\}")).toBe(true);
+    for (const typed of ["{1,3,5}", "{1,3,5,7,9}"]) expect(answerMatches(typed, "\\{1,3,5,7\\}")).toBe(false);
+    expect(answerMatches("2", "\\{2\\}")).toBe(true);
+  });
+
+  it("reads °C, labelled parts, a fraction in words and the name of a choice", () => {
+    for (const typed of ["8", "8°C", "8 degrees"]) expect(answerMatches(typed, "$8^\\circ\\text{C}$")).toBe(true);
+    expect(answerMatches("-8", "$8^\\circ\\text{C}$")).toBe(false);
+    expect(answerMatches("(a) 12 (b) 720", "(a) HCF $= 12$, (b) LCM $= 720$")).toBe(true);
+    expect(answerMatches("(a) 720 (b) 12", "(a) HCF $= 12$, (b) LCM $= 720$")).toBe(false);
+    expect(answerMatches("45.2325, 46.6125", "Lower bound: $45.2325$ cm$^2$; upper bound: $46.6125$ cm$^2$")).toBe(true);
+    for (const typed of ["half", "a half"]) expect(answerMatches(typed, "$\\frac{1}{2}$ of the bottle")).toBe(true);
+    expect(answerMatches("C", "Bottle C")).toBe(true);
+    expect(answerMatches("B", "Bottle C")).toBe(false);
+  });
+
   it("reads a square root around a fraction", () => {
     const want = "$r=\\sqrt{\\frac{A}{\\pi}}$";
     for (const typed of ["r = √(A/π)", "sqrt(A/pi)", "√(A/π)"]) expect(answerMatches(typed, want)).toBe(true);

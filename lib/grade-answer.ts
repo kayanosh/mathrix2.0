@@ -9,7 +9,7 @@ import { mathsAnswersEquivalent } from "./ks2-maths-accuracy";
 // Units after a number or π (spaces are already gone: "13cm", "9πcm^2"), and degree signs anywhere.
 // A one-letter unit (m, g, l, s, h) only at the very end, so "3m + 2" keeps its m.
 const UNITS =
-  /(?<=[\d)π])(?:km\/h|km\/min|m\/min|m\/s\^?2|m\/s|g\/cm\^?3|cm\^?[23]|m\^?[23]|cm|mm|km|kg|ml|mph|litres?|metres?|seconds?|minutes?|mins?|hours?|hrs?|degrees?|units?|pupils?|people)(?![a-z])|(?<=[\d)π])[mglsh]$|(?<=[\d)])%|°|\^\\?circ|\^°/gi;
+  /(?<=[\d)π])(?:km\/h|km\/min|m\/min|m\/s\^?2|m\/s|g\/cm\^?3|cm\^?[23]|m\^?[23]|cm|mm|km|kg|ml|mph|litres?|metres?|seconds?|minutes?|mins?|hours?|hrs?|degrees?|units?|pupils?|people)(?![a-z])|(?<=[\d)π])[mglsh]$|(?<=[\d)])%|(?:°|\^\\?circ)[cf](?![a-z])|°|\^\\?circ|\^°/gi;
 
 /** "1 5/12" or "1\frac{5}{12}" as "17/12": once spaces go, a mixed number would read as 15/12. */
 function improper(_: string, sign: string, whole: string, num: string, den: string): string {
@@ -23,6 +23,8 @@ const SUPERSCRIPT: Record<string, string> = { "⁰": "0", "¹": "1", "²": "2", 
 export function plainAnswer(text: string): string {
   return String(text ?? "")
     .replace(/\$/g, "")
+    .replace(/\\([{}])/g, "$1")
+    .replace(/\{:\}/g, ":")
     // Before "\le" is read as ≤: "\left(" starts with "\le" too, and became "<=ft(".
     .replace(/\\left|\\right/g, "")
     // A column vector is typed as a pair: "\begin{pmatrix}7\\-3\end{pmatrix}" is "(7, -3)".
@@ -100,7 +102,8 @@ function answerParts(text: string): string[] {
     .replace(/\\[,;!]|\\quad/g, " ")
     .replace(/\\\s/g, " ")
     .replace(/\b(?:or|and)\b|;/gi, "|")
-    .replace(/\s+by\s+(?=\s*[(\d])/gi, "|");
+    .replace(/\s+by\s+(?=\s*[(\d])/gi, "|")
+    .replace(/(?:^|\s)\(\s*[a-h]\s*\)(?=\s)/gi, "|");
   let depth = 0;
   let out = "";
   for (let i = 0; i < marked.length; i++) {
@@ -126,7 +129,7 @@ function partKey(part: string): string {
     .replace(/£/g, "");
   const words = plain.replace(/(?<!#)(?!(?:sin|cos|tan|log)(?![a-z]))[a-z]{3,}/g, "");
   const kept = /[\da-z]/.test(words) ? words : plain;
-  return afterEquals(simpleFractions(kept).replace(UNITS, "").replace(/^\(([^()]*)\)$/, "$1"))
+  return afterEquals(simpleFractions(kept).replace(UNITS, "").replace(/^:/, "").replace(/^\(([^()]*)\)$/, "$1"))
     .replace(/(?<![\d.√^])(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)(?![\d.])/g, (_, n, d) => String(Number((Number(n) / Number(d)).toFixed(9))))
     .replace(/\d+(?:\.\d+)?/g, (n) => String(Number(n)));
 }
@@ -552,11 +555,107 @@ function sameLine(said: string, want: string): boolean | null {
   return keys.every((k) => Math.abs((p.get(k) ?? 0) - ratio * (q.get(k) ?? 0)) < 1e-9);
 }
 
+/** A time of day as minutes after midnight: "15:25", "3:25 pm", "1525", "7.40am", "9:36". Null if it is not one. */
+function timeOfDay(text: string): number | null {
+  const t = String(text ?? "").replace(/\$|\\text\{([^{}]*)\}/g, "$1").replace(/\{:\}/g, ":").trim().toLowerCase();
+  let m = /^(\d{1,2})[:.](\d{2})\s*(a\.?m\.?|p\.?m\.?)?$/.exec(t) ?? /^(\d{1,2})\s*(a\.?m\.?|p\.?m\.?)$/.exec(t);
+  if (m) {
+    const [h, min, half] = m.length === 4 ? [Number(m[1]), Number(m[2]), m[3]] : [Number(m[1]), 0, m[2]];
+    if (min > 59) return null;
+    if (half) {
+      if (h < 1 || h > 12) return null;
+      return ((h % 12) + (half.startsWith("p") ? 12 : 0)) * 60 + min;
+    }
+    return h < 24 ? h * 60 + min : null;
+  }
+  m = /^(\d{2})(\d{2})(?:\s*(?:hours|hrs|h))?$/.exec(t);
+  return m && Number(m[1]) < 24 && Number(m[2]) < 60 ? Number(m[1]) * 60 + Number(m[2]) : null;
+}
+
+/** A length of time in minutes: "1 hour 35 minutes", "1h 35m", "95 minutes", "1 hr". Null if it is not one. */
+function duration(text: string, hoursAndMinutes = false): number | null {
+  const t = String(text ?? "").replace(/\$|\\text\{([^{}]*)\}/g, "$1").trim().toLowerCase();
+  if (hoursAndMinutes) {
+    const clock = /^(\d+):(\d{2})$/.exec(t);
+    if (clock && Number(clock[2]) < 60) return Number(clock[1]) * 60 + Number(clock[2]);
+  }
+  const m = /^(?:(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|h)\b\s*(?:and\s*)?)?(?:(\d+(?:\.\d+)?)\s*(?:minutes?|mins?|m)\b)?$/.exec(t);
+  if (!m || (m[1] === undefined && m[2] === undefined)) return null;
+  return Number(m[1] ?? 0) * 60 + Number(m[2] ?? 0);
+}
+
+/** A product of primes as its factors with their powers: "2 × 3^2", "3^2 × 2" and "2 × 3 × 3" are all "2^1,3^2". Null otherwise. */
+function primeFactors(plain: string): string | null {
+  const terms = plain.split("*");
+  if (terms.length < 2 && !/\^/.test(plain)) return null;
+  const counts = new Map<number, number>();
+  for (const term of terms) {
+    const m = /^(\d+)(?:\^(\d+))?$/.exec(term);
+    if (!m) return null;
+    const p = Number(m[1]);
+    if (p < 2 || [...Array(Math.floor(Math.sqrt(p)) - 1).keys()].some((k) => p % (k + 2) === 0)) return null;
+    counts.set(p, (counts.get(p) ?? 0) + Number(m[2] ?? 1));
+  }
+  return [...counts].sort((a, b) => a[0] - b[0]).map(([p, k]) => `${p}^${k}`).join(",");
+}
+
+/** Fractions a pupil may write in words. */
+const FRACTION_WORDS: Record<string, string> = {
+  half: "1/2", third: "1/3", quarter: "1/4", "two thirds": "2/3", "three quarters": "3/4", fifth: "1/5",
+};
+
+/** The two opposite words of a change: an answer of one is wrong with the other. */
+const OPPOSITES: [RegExp, RegExp][] = [
+  [/\bincrease/i, /\bdecrease/i],
+  [/\bprofit/i, /\bloss/i],
+];
+
 export function answerMatches(supplied: string, expected: string): boolean {
   const said = simpleFractions(plainAnswer(supplied));
   const want = simpleFractions(plainAnswer(expected));
   if (!said || !want) return false;
+
+  // The opposite change: "12.5% decrease" is not "12.5% increase".
+  for (const [one, other] of OPPOSITES) {
+    if ((one.test(expected) && other.test(supplied) && !one.test(supplied)) || (other.test(expected) && one.test(supplied) && !other.test(supplied))) return false;
+  }
   if (said === want) return true;
+
+  // A simple fraction in words: "a half" for 1/2, "three quarters" for 3/4.
+  const inWords = FRACTION_WORDS[supplied.trim().toLowerCase().replace(/^(?:a|an|one)\s+/, "")];
+  if (inWords) return answerMatches(inWords, expected);
+
+  // The name of the thing chosen, without the word before it: "C" for "Bottle C".
+  const named = /^\s*[A-Za-z]+\s+([A-Z0-9])\s*$/.exec(expected);
+  if (named && supplied.trim().toUpperCase() === named[1]) return true;
+
+  // "x" typed for "×": "4.5 x 10^6", "2 x 2 x 3 x 7".
+  if (/\\times|×/.test(expected) && /[\d)]\s*[xX]\s*[\d(]/.test(supplied)) {
+    return answerMatches(supplied.replace(/(?<=[\d)])\s*[xX]\s*(?=[\d(])/g, " × "), expected);
+  }
+
+  // A time of day however it is written: "3:25 pm", "1525" for "15:25"; "7:40" for "7:40 am".
+  const wantTime = timeOfDay(expected);
+  const gotTime = wantTime !== null ? timeOfDay(supplied) : null;
+  if (wantTime !== null && gotTime !== null) return wantTime === gotTime;
+
+  // A length of time: "95 minutes", "1h 35m" or "1:35" for "1 hour 35 minutes". "135 minutes" is not.
+  const wantDuration = duration(expected);
+  const gotDuration = wantDuration !== null ? duration(supplied, /h/i.test(expected)) : null;
+  if (wantDuration !== null && gotDuration !== null) return wantDuration === gotDuration;
+
+  // A set, in any order, with or without its braces: "{7, 5, 3, 1}" for {1, 3, 5, 7}.
+  if (/^\s*\$?\s*\\?\{[^{}]*\\?\}\s*\$?\s*$/.test(expected)) {
+    const elements = (t: string) => [...new Set(simpleFractions(plainAnswer(t)).split(",").filter(Boolean))].sort().join(",");
+    return elements(supplied) === elements(expected);
+  }
+
+  // A product of primes, in any order, powers written out or not: "3^2 × 2", "2 × 3 × 3" for 2 × 3².
+  const wantPrimes = primeFactors(want);
+  if (wantPrimes) {
+    const gotPrimes = primeFactors(said);
+    if (gotPrimes) return gotPrimes === wantPrimes;
+  }
 
   // A label after the answer's maths ("$18a + 11b$ beads", "$-1$ °C"): the
   // maths is the answer. Left on, "11b beads" lost its b with the word.
@@ -647,9 +746,13 @@ export function answerMatches(supplied: string, expected: string): boolean {
     }
     // A list of plain numbers, such as the y values of a table ("-1, 1, 5"),
     // goes in the order asked: "1, -1, 5" is a different table.
-    const plainNumbers = (p: string) => /^-?\d+(?:\.\d+)?$/.test(plainAnswer(p));
-    if (!/\b(?:or|and)\b|;/i.test(expected) && expectedParts.every(plainNumbers)) {
-      const got = gotParts.map(partKey);
+    // So does a list of values to put in order ("3/8, 0.4, 42%") or of names ("Cal, Ali, Beth").
+    const listValue = (p: string) =>
+      /^-?\d+(?:\.\d+)?(?:\/\d+)?%?$/.test(simpleFractions(plainAnswer(p)).replace(/^\((-?\d+)\)\/\((\d+)\)$/, "$1/$2")) || /^[A-Z][a-z]+$/.test(p.trim());
+    if (!/\b(?:or|and)\b|;/i.test(expected) && expectedParts.every(listValue)) {
+      // Typed with spaces between, not commas: "1 2 3 4 6 12".
+      const typed = gotParts.length === 1 && /^\s*\S+(?:\s+\S+)+\s*$/.test(supplied) && !/\d\s+\d+\/\d/.test(supplied) ? supplied.trim().split(/\s+/) : gotParts;
+      const got = typed.map(partKey);
       return wantParts.length === got.length && wantParts.every((p, i) => p === got[i]);
     }
     const need = [...wantParts].sort();
