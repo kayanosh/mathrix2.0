@@ -537,7 +537,9 @@ export function answerMatches(supplied: string, expected: string): boolean {
     const reason = expectedParts.slice(1).join(" ").toLowerCase().replace(/-/g, "");
     const named = supplied.toLowerCase().replace(/-/g, "").match(ANGLE_RULES) ?? [];
     if (named.some((rule) => !reason.includes(rule))) return false;
-    return answerMatches(answerParts(supplied)[0] ?? supplied, expectedParts[0]);
+    // The value is what comes before any reason typed after it with no comma: "106 co-interior".
+    const value = (answerParts(supplied)[0] ?? supplied).replace(/(\d\s*°?)\s+[a-z][a-z\s-]*$/i, "$1");
+    return answerMatches(value, expectedParts[0]);
   }
 
   const wantParts = expectedParts.map(partKey);

@@ -193,7 +193,8 @@ describe("grade 1–7 answers", () => {
     for (const typed of ["65", "65°", "65 degrees", "65, corresponding angles", "65 corresponding"]) expect(answerMatches(typed, want)).toBe(true);
     for (const typed of ["115", "65, alternate angles are equal", "65 co-interior"]) expect(answerMatches(typed, want)).toBe(false);
     for (const typed of ["90", "x = 90", "x=90°"]) expect(answerMatches(typed, "$x = 90°$, angle in a semicircle")).toBe(true);
-    expect(answerMatches("106", "$106°$, co-interior angles add to $180°$")).toBe(true);
+    for (const typed of ["106", "106 co-interior", "106° co-interior angles"]) expect(answerMatches(typed, "$106°$, co-interior angles add to $180°$")).toBe(true);
+    expect(answerMatches("106 alternate", "$106°$, co-interior angles add to $180°$")).toBe(false);
   });
 
   it("keeps parts named by what they are in the order asked, when typed as bare numbers", () => {
