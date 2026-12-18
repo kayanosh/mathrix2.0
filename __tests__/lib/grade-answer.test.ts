@@ -212,6 +212,12 @@ describe("grade 1–7 answers", () => {
     for (const typed of ["reflection", "reflection in the x-axis", "reflection in y = 0", "rotation"]) expect(answerMatches(typed, want)).toBe(false);
   });
 
+  it("reads a square root around a fraction", () => {
+    const want = "$r=\\sqrt{\\frac{A}{\\pi}}$";
+    for (const typed of ["r = √(A/π)", "sqrt(A/pi)", "√(A/π)"]) expect(answerMatches(typed, want)).toBe(true);
+    for (const typed of ["√A/π", "r = A/π"]) expect(answerMatches(typed, want)).toBe(false);
+  });
+
   it("does not take an equation for the number after its last '='", () => {
     expect(answerMatches("8x + 6y = 100", "$8x-6y=100$")).toBe(false);
     expect(answerMatches("3", "$x=-3$ or $x=3$")).toBe(false);

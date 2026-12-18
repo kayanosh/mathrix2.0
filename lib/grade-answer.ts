@@ -39,6 +39,8 @@ export function plainAnswer(text: string): string {
     // A root first: "\frac{\sqrt{10}}{2}" has braces inside braces until it is "√(10)".
     .replace(/\\sqrt\{([^{}]*)\}/g, "√($1)")
     .replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, "($1)/($2)")
+    // A root round a fraction, now the fraction is read: "\sqrt{\frac{A}{\pi}}" is "√((A)/(π))".
+    .replace(/\\sqrt\{([^{}]*)\}/g, "√($1)")
     .replace(/\\sqrt|sqrt|root/gi, "√")
     .replace(/\\times|×|\\cdot|·/g, "*")
     .replace(/\\div|÷/g, "/")

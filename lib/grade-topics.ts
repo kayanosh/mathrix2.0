@@ -95,8 +95,18 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(2, "Number", "Using a calculator", "using a calculator with brackets, powers and roots, and interpreting the display"),
   t(2, "Algebra", "Simplifying expressions", "collecting like terms and simplifying products like 3a × 4b"),
   t(2, "Algebra", "Writing expressions", "writing an expression or formula from words"),
-  t(2, "Algebra", "Function machines", "using one- and two-step function machines, forwards and backwards"),
-  t(2, "Algebra", "One-step equations", "solving equations like x + 7 = 12, 3x = 18 and x ÷ 4 = 5"),
+  t(2, "Algebra", "Function machines", "using one- and two-step function machines, forwards and backwards", {
+    guide:
+      "Cover these, one question each: a one-step machine forwards; a one-step machine backwards; a two-step machine forwards; a two-step machine backwards (the output given, find the input); a machine with a negative number or a decimal; a machine written as an expression (input $n$, output $2n + 3$); and a context (a phone plan, a taxi fare) worked backwards. No two machines the same pair of operations.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
+  t(2, "Algebra", "One-step equations", "solving equations like x + 7 = 12, 3x = 18 and x ÷ 4 = 5", {
+    guide:
+      "Every equation is solved in one step. Cover these, one question each: $x + a = b$; $x - a = b$; $ax = b$; $\\frac{x}{a} = b$; one with a negative answer; one with a decimal or a fraction answer; one with $x$ on the right ($15 = x + 6$); and a context written in words (\"I think of a number and add 7...\"). Never two steps.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
   t(2, "Geometry", "Angle facts", "angles on a straight line, around a point, in a triangle and vertically opposite", {
     guide:
       "Cover each fact once or twice: angles on a straight line, angles around a point, angles in a triangle, vertically opposite angles, and the angles of an isosceles triangle; the hard and exam-style questions use two facts together. When two lines cross, say \"two straight lines cross\". A triangle's angle is vertically opposite only the angle made where its own two sides are extended.",
@@ -128,9 +138,19 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(3, "Ratio", "Sharing in a ratio", "sharing an amount in a given ratio and finding a total from one share"),
   t(3, "Ratio", "Best buys", "comparing value for money using price per unit"),
   t(3, "Ratio", "Exchange rates", "converting between currencies using an exchange rate"),
-  t(3, "Algebra", "Substitution", "substituting positive and negative numbers into expressions and formulae"),
+  t(3, "Algebra", "Substitution", "substituting positive and negative numbers into expressions and formulae", {
+    guide:
+      "Cover these, one question each: a positive number into an expression; a negative number; two letters at once; a power ($x^2$ with $x$ negative); a fraction or a division; a formula from science or money ($v = u + at$, $C = 15 + 2.5n$); a formula worked backwards to find a letter; and a context. Never the same expression twice.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
   t(3, "Algebra", "Solving equations", "solving two-step equations and equations with brackets"),
-  t(3, "Algebra", "Straight line graphs", "completing a table of values for y = mx + c and reading points from a line"),
+  t(3, "Algebra", "Straight line graphs", "completing a table of values for y = mx + c and reading points from a line", {
+    guide:
+      "Cover these, one question each: complete a table of values; read the $y$ value for a given $x$ from the line; read the $x$ value for a given $y$; the gradient of a drawn line; the $y$-intercept; which of three equations a drawn line has; where two lines cross, read from the picture; whether a point lies on a line; and a context graph (a phone bill, a taxi fare) read both ways. Draw a line whenever the question reads from one.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
   t(3, "Geometry", "Circles: area and circumference", "the area and circumference of circles and semicircles", {
     guide:
       "Cover these, one question each: the area from the radius; the area from the diameter; the circumference from the radius; the circumference from the diameter; the radius from the circumference; the radius from the area; a semicircle's area; a semicircle's perimeter (the curved part plus the diameter); and a context (a wheel turning, a round garden). Never the same circle twice.",
@@ -158,13 +178,35 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(4, "Number", "Index laws", "multiplying and dividing powers, powers of powers and the zero index"),
   t(4, "Number", "Prime factors, HCF and LCM", "writing a number as a product of primes and finding the HCF and LCM"),
   t(4, "Number", "Compound interest and depreciation", "compound interest and depreciation over several years"),
-  t(4, "Algebra", "Expanding and factorising", "expanding single brackets and factorising into a single bracket"),
-  t(4, "Algebra", "Forming and solving equations", "forming an equation from a problem and solving it, including unknowns on both sides"),
-  t(4, "Algebra", "Inequalities", "solving linear inequalities and showing them on a number line"),
-  t(4, "Algebra", "Sequences and the nth term", "finding and using the nth term of a linear sequence"),
+  t(4, "Algebra", "Expanding and factorising", "expanding single brackets and factorising into a single bracket", {
+    guide:
+      "Cover these, one question each: expand a bracket with a number outside; with a letter outside ($x(x + 3)$); with a negative outside; expand and simplify two brackets added; two brackets subtracted; factorise with a number; factorise with a letter ($x^2 + 5x$); factorise fully with both ($6x^2 + 9x$); and one context (a perimeter). Never the same rectangle twice.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
+  t(4, "Algebra", "Forming and solving equations", "forming an equation from a problem and solving it, including unknowns on both sides", {
+    guide:
+      "Cover these, one question each: \"I think of a number\"; an angle sum (angles in a triangle written in $x$); a perimeter; ages (\"Ali is three times as old as Ben\"); unknowns on both sides; brackets; a fraction ($\\frac{x+4}{3} = 5$); and money. Every answer different.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
+  t(4, "Algebra", "Inequalities", "solving linear inequalities and showing them on a number line", {
+    guide:
+      "Cover these, one question each: solve a one-step inequality; a two-step one; one with brackets; one where you divide by a negative and the sign turns round; a double inequality ($-3 < 2x + 1 \\le 7$); the whole numbers that satisfy a double inequality; write down the inequality a number line shows; and a context asking for the greatest or smallest whole number. The box takes the inequality or the number only: put no number-line description in the answer. In a context with money, say clearly how much is left to spend (\"has £26 left\") or the total budget.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
+  t(4, "Algebra", "Sequences and the nth term", "finding and using the nth term of a linear sequence", {
+    guide:
+      "Cover these, one question each: the next term; the nth term of an increasing sequence; of a decreasing sequence; a term from the nth term; whether a number is in the sequence (answer yes or no as the number of the term, or \"not in the sequence\" — prefer asking which term it is when it is); the first term over a value; the position of a term; and a context (patterns of tiles, seats in rows). No two sequences with the same difference.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
   t(4, "Algebra", "Distance-time graphs", "reading distance-time graphs and working out speeds from them", {
     guide:
-      'Draw each journey as a graph picture of its corner points in order, with "joined": true and no "plots", so the site joins them with straight lines. Start at (0, 0) unless the question says otherwise, show a stop as two points at the same distance, and label the axes with the units ("Time (hours)", "Distance (km)").',
+      "Draw each journey as a graph picture of its corner points in order, with \"joined\": true and no \"plots\", so the site joins them with straight lines. Start at (0, 0) unless the question says otherwise, show a stop as two points at the same distance, and label the axes with the units (\"Time (hours)\", \"Distance (km)\"). Put every corner on a whole number of a round step (2, 5, 10, 20...) so it can be read. Cover these, one question each: the speed of the first part; the time spent stopped; the speed of a later part; the total distance; the average speed for the whole journey; the fastest part; the speed on the way back; when two journeys on one graph meet; a speed in different units (km/h from km and minutes). Never ask the same part of the journey twice.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
   }),
   t(4, "Geometry", "Pythagoras' theorem", "finding the hypotenuse or a shorter side of a right-angled triangle", {
     guide:
@@ -219,12 +261,42 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(5, "Number", "Standard form", "writing numbers in standard form and calculating with them"),
   t(5, "Ratio", "Speed, distance and time", "calculating speed, distance and time, including changing units"),
   t(5, "Ratio", "Density and pressure", "density = mass ÷ volume and pressure = force ÷ area"),
-  t(5, "Algebra", "Changing the subject", "rearranging formulae to change the subject"),
-  t(5, "Algebra", "Expanding double brackets", "expanding and simplifying two brackets"),
-  t(5, "Algebra", "Factorising quadratics", "factorising quadratics x² + bx + c and the difference of two squares"),
-  t(5, "Algebra", "Solving quadratics by factorising", "solving quadratic equations by factorising"),
-  t(5, "Algebra", "Simultaneous equations", "solving linear simultaneous equations by elimination and substitution"),
-  t(5, "Algebra", "Gradient and equation of a line", "the gradient of a line, y = mx + c and the equation of a line through two points"),
+  t(5, "Algebra", "Changing the subject", "rearranging formulae to change the subject", {
+    guide:
+      "Cover these, one question each: one step (add or take away); one step (divide); two steps; a formula with brackets; a formula with a fraction; a square root or a square ($A = \\pi r^2$, make $r$ the subject); the subject on both sides ($ax + b = cx + d$ form in letters); and a formula used afterwards to find a value. Every formula different.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
+  t(5, "Algebra", "Expanding double brackets", "expanding and simplifying two brackets", {
+    guide:
+      "Cover these, one question each: $(x + a)(x + b)$; $(x - a)(x + b)$; $(x - a)(x - b)$; a square $(x + a)^2$; the difference of two squares $(x + a)(x - a)$; $(ax + b)(cx + d)$; two products added or taken away; an expression to show equals another (\"find $k$\"); and a context where the expanded area is needed (not just a number substituted). Never the same pair of brackets twice.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
+  t(5, "Algebra", "Factorising quadratics", "factorising quadratics x² + bx + c and the difference of two squares", {
+    guide:
+      "Factorise, never solve: the answer is the factorised expression. Cover these, one question each: $x^2 + bx + c$ with both factors positive; with a negative constant; with both negative; the difference of two squares; a common factor taken out first, then a quadratic; a common factor then the difference of two squares; one with $x^2 - bx$ (factor $x$ only); and a context where an area is factorised to give the sides. Never the same factors twice.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
+  t(5, "Algebra", "Solving quadratics by factorising", "solving quadratic equations by factorising", {
+    guide:
+      "Ask for both solutions, and say so (\"give both solutions\"). Cover these, one question each: $x^2 + bx + c = 0$; one with a negative root; one that must be rearranged first; $x^2 = kx$ (one root is 0); the difference of two squares $= 0$; one with $ax^2$; one with brackets to expand first; and two contexts, different ones (an area, a number puzzle), where one root is rejected. Never the same quadratic twice.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
+  t(5, "Algebra", "Simultaneous equations", "solving linear simultaneous equations by elimination and substitution", {
+    guide:
+      "Cover these, one question each: add to eliminate; subtract to eliminate; multiply one equation first; multiply both; substitution ($y = 2x + 1$); one with negative answers; one with a fraction answer; and two contexts, different ones (tickets and costs, coins). Ask for both values, labelled (\"$x = \\ldots$, $y = \\ldots$\" or a point).",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
+  t(5, "Algebra", "Gradient and equation of a line", "the gradient of a line, y = mx + c and the equation of a line through two points", {
+    guide:
+      "Cover these, one question each: the gradient from two points; the gradient and intercept from an equation that must be rearranged ($2y = 6x + 4$); the equation from a gradient and the intercept; the equation from a gradient and a point; the equation through two points; a negative gradient; a fractional gradient; where a line crosses the $x$-axis; and one context formula from two data values. Never the same two points twice.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
   t(5, "Geometry", "Arcs and sectors", "arc length and sector area", {
     guide:
       "Cover these, one question each: an arc length; a sector area; the perimeter of a sector (two radii and the arc); the angle from an arc length; the angle from a sector area; the radius from a sector area; a quarter circle or semicircle; and a context (a pizza slice, a fan). These questions have no picture: the site cannot draw a sector or an arc, so give the radius and the angle in words.",
@@ -263,7 +335,12 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(6, "Number", "Fractional and negative indices", "evaluating powers with fractional and negative indices"),
   t(6, "Number", "The product rule for counting", "counting the number of ways using the product rule"),
   t(6, "Number", "Repeated percentage change", "growth and decay over several steps using multipliers"),
-  t(6, "Algebra", "Expanding triple brackets", "expanding and simplifying three brackets"),
+  t(6, "Algebra", "Expanding triple brackets", "expanding and simplifying three brackets", {
+    guide:
+      "Cover these, one question each: three brackets $(x + a)(x + b)(x + c)$; with negatives; with a repeated bracket $(x + a)^2(x + b)$; a cube $(x + a)^3$; one with $ax$ terms; the coefficient of one term only (\"find the coefficient of $x^2$\"); an expansion to show equals another, finding a number; and one context (the volume of a box). No two with the same answer pattern.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
   t(6, "Algebra", "Parallel and perpendicular lines", "the equations of parallel and perpendicular lines"),
   t(6, "Geometry", "Similar shapes: area and volume", "area and volume scale factors of similar shapes", {
     guide:
@@ -288,10 +365,30 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(7, "Number", "Surds", "simplifying surds, multiplying them and rationalising the denominator"),
   t(7, "Number", "Upper and lower bounds", "upper and lower bounds of calculations"),
   t(7, "Algebra", "The quadratic formula", "solving quadratic equations with the quadratic formula"),
-  t(7, "Algebra", "Harder factorising", "factorising quadratics ax² + bx + c where a is not 1"),
-  t(7, "Algebra", "Algebraic fractions", "simplifying, adding and solving with algebraic fractions"),
-  t(7, "Algebra", "Functions", "function notation, inverse functions and composite functions"),
-  t(7, "Algebra", "Iteration", "using an iteration formula to find approximate solutions"),
+  t(7, "Algebra", "Harder factorising", "factorising quadratics ax² + bx + c where a is not 1", {
+    guide:
+      "Factorise, never solve. Rising difficulty: $2x^2 + bx + c$ with all positive; with a negative constant; $ax^2 + bx + c$ where $a$ is 3, 4 or 6 with several factor pairs to try; a common factor first; the difference of two squares with a coefficient ($9x^2 - 25$); an expression to factorise that is given expanded (never \"expand then factorise\"); and one context (an area into length and width). Never the same pair of factors twice.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
+  t(7, "Algebra", "Algebraic fractions", "simplifying, adding and solving with algebraic fractions", {
+    guide:
+      "Cover these, one question each: simplify by cancelling a factor; simplify by factorising first (a quadratic over a quadratic); add two fractions; subtract; multiply; divide; solve an equation with fractions; solve one that leads to a quadratic (say \"give your answers in exact form\" if they are surds); and one context. No easy one-step equations: every question has an algebraic fraction.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
+  t(7, "Algebra", "Functions", "function notation, inverse functions and composite functions", {
+    guide:
+      "Cover these, one question each: $f(a)$ for a number; $f(a)$ with a negative or fraction; solve $f(x) = k$; a composite $fg(a)$; a composite $fg(x)$ as an expression; an inverse $f^{-1}(x)$; a value of the inverse; $f(x) = g(x)$ solved; and one context. Every answer different.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
+  t(7, "Algebra", "Iteration", "using an iteration formula to find approximate solutions", {
+    guide:
+      "Choose equations whose roots are not whole numbers, so iterating is the only way. Cover these: work out $x_1$ from $x_0$; work out $x_3$; the value an iteration settles to, to a stated number of decimal places (\"iterate until two answers agree to 2 d.p.\"); show a root lies between two numbers by a change of sign (ask for the two values of the function, or the interval); rearrange an equation into an iteration formula (ask for the formula); and one context. State the starting value and exactly which term or accuracy is wanted. Never the same formula twice.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
   t(7, "Geometry", "Area of any triangle", "the area of a triangle as ½ab sin C", {
     guide:
       "Cover these, one question each: an area from two sides and the angle between them; an exact area using sin 30°, 60° or 45° (\"give your answer as a surd\"); the angle from the area; a side from the area; an isosceles triangle; a parallelogram split into two triangles; and a context (a field, a sail).",
@@ -320,19 +417,53 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(7, "Probability", "Conditional probability", "conditional probability from tables, Venn diagrams and tree diagrams"),
 
   // ── Grades 8–9
-  t(8, "Algebra", "Completing the square", "completing the square and using it to find turning points and solve equations"),
-  t(8, "Algebra", "Quadratic inequalities", "solving quadratic inequalities"),
-  t(8, "Algebra", "Quadratic simultaneous equations", "solving a linear and a quadratic equation simultaneously"),
-  t(8, "Algebra", "Quadratic sequences", "finding the nth term of a quadratic sequence"),
+  t(8, "Algebra", "Completing the square", "completing the square and using it to find turning points and solve equations", {
+    guide:
+      "Cover these, one question each: $x^2 + bx + c$ into $(x + p)^2 + q$ with $b$ even; with $b$ odd; with a negative $q$; $ax^2 + bx + c$ with $a$ not 1; the turning point from completed form; the minimum value; solving an equation by completing the square (exact form); and one context (a maximum height or area) different from any other. Never the same quadratic twice.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
+  t(8, "Algebra", "Quadratic inequalities", "solving quadratic inequalities", {
+    guide:
+      "Cover these, one question each: between the roots; outside the roots; with $\\le$ or $\\ge$; one to rearrange first; a non-monic quadratic; the difference of two squares; surd roots (say \"give your answer in exact form\"); the whole numbers that satisfy one; and a context. Never the same pair of roots twice.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
+  t(8, "Algebra", "Quadratic simultaneous equations", "solving a linear and a quadratic equation simultaneously", {
+    guide:
+      "Cover these, one question each: a line and $y = x^2$; a line and a quadratic with whole-number answers; a line and a circle $x^2 + y^2 = r^2$ with whole-number answers; a tangent line (one point only); one with surd answers (say \"give your answers in exact form\"); one where the line must be rearranged first; and two contexts that need two equations. Every question is a pair of equations. Give every pair as points or as labelled values.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
+  t(8, "Algebra", "Quadratic sequences", "finding the nth term of a quadratic sequence", {
+    guide:
+      "Cover these, one question each: the nth term of $n^2 + bn$; of $n^2 + bn + c$; of $2n^2 + \\ldots$; of $3n^2 + \\ldots$ or a negative $b$; a term from the nth term; the next two terms; whether a number is in the sequence (ask which term it is); and a pattern context (tiles, dots) where the sequence must be found from the first terms. Never the same second difference twice in a row.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
   t(8, "Algebra", "Algebraic proof", "proving statements about odd, even and consecutive numbers with algebra", {
     guide:
-      "A proof cannot be typed into an answer box. So each question sets up a proof and asks for the line it rests on: the expression simplified or factorised to show the fact. For example: \"Prove that the sum of three consecutive integers is always a multiple of 3. Write the sum of $n$, $n+1$ and $n+2$ in its simplest factorised form.\" Answer: $3(n+1)$. The answer is always that expression, never a sentence such as \"it is always even\". For a difference, say which is taken from which (\"the larger square minus the smaller\"). Consecutive odd numbers are $2n+1$ and $2n+3$. Every statement to prove must be true.",
+      "A proof cannot be typed into an answer box. So each question sets up a proof and asks for the line it rests on: the expression simplified or factorised to show the fact. For example: \"Prove that the sum of three consecutive integers is always a multiple of 3. Write the sum of $n$, $n+1$ and $n+2$ in its simplest factorised form.\" Answer: $3(n+1)$. The answer is always that expression, never a sentence such as \"it is always even\". For a difference, say which is taken from which (\"the larger square minus the smaller\"). Consecutive odd numbers are $2n+1$ and $2n+3$. Every statement to prove must be true. At grade 8 to 9, use squares: the difference of the squares of two consecutive odd numbers; $(n+1)^2 - (n-1)^2$; $(2n+1)^2 - 1$ factorised fully; the sum of the squares of two consecutive integers written as $2(\\ldots) + 1$; a product of consecutive integers. No more than two questions on plain sums.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
   }),
-  t(8, "Algebra", "Graph transformations", "translations and reflections of y = f(x)"),
-  t(8, "Algebra", "Equation of a tangent to a circle", "the equation of a circle centred at the origin and the tangent at a point"),
+  t(8, "Algebra", "Graph transformations", "translations and reflections of y = f(x)", {
+    guide:
+      "Ask for answers \"in terms of $f$\" (\"Write the equation of the new graph in terms of $f$\"), or for the coordinates of a point after the transformation. Cover these, one question each: $y = f(x) + a$; $y = f(x + a)$; $y = -f(x)$; $y = f(-x)$; a point under $y = f(x - a) + b$; a point under a reflection; describe a transformation in words (\"translation by the vector ...\"); and a context. Never the same transformation twice.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
+  t(8, "Algebra", "Equation of a tangent to a circle", "the equation of a circle centred at the origin and the tangent at a point", {
+    guide:
+      "Say the form of every line's answer: \"Give your answer in the form $y = mx + c$\" or \"in the form $ax + by = c$ with $a$, $b$ and $c$ whole numbers\". Cover these, one question each: the radius of a circle from its equation; the equation of a circle from its radius; whether a point is on a circle; the gradient of a radius to a point; the gradient of the tangent there; the tangent's equation at a point; the point of contact from a tangent's equation; where a tangent crosses an axis; and a context. Never the same circle and point twice.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
+  }),
   t(8, "Algebra", "Gradients and areas under graphs", "estimating gradients of curves and areas under velocity-time graphs", {
     guide:
-      "A graph is drawn from one equation, so a velocity-time graph is one straight line or one curve (such as $v = 2t$), never a graph made of pieces. Label the axes with what they measure and the units, for example \"Time (s)\" and \"Velocity (m/s)\", so a distance comes out in metres. For a gradient from a tangent, ask for an estimate and give the exact gradient as the answer.",
+      "A graph is drawn from one equation, so a velocity-time graph is one straight line or one curve (such as $v = 2t$), never a graph made of pieces. Label the axes with what they measure and the units, for example \"Time (s)\" and \"Velocity (m/s)\", so a distance comes out in metres. Never ask for an exact area under a curve or the exact gradient of a curve: a GCSE pupil estimates them. Ask instead: the gradient (acceleration) of a straight-line graph; the gradient of the chord between two points of a curve (\"the average acceleration from $t = 1$ to $t = 3$\"); the area under a straight-line graph (the distance travelled); an estimate of the area under a curve using a stated number of strips of equal width as trapezia (\"use 2 strips\"), whose answer is the exact trapezium sum; and what a gradient or an area means in a context. Never the same graph twice.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+    rev: 2,
   }),
   t(8, "Geometry", "Vector proof", "proving that points lie on a straight line or that lines are parallel using vectors", {
     guide:
@@ -362,7 +493,12 @@ export const GRADE_TOPICS: GradeTopic[] = [
     "Algebra",
     "Differentiation",
     "differentiating sums of powers of x, the gradient of a curve at a point, and finding and classifying turning points",
-    { boards: IGCSE },
+    {
+      boards: IGCSE,
+      guide: "Cover these, one question each: differentiate a sum of powers; one with a negative or fractional power; the gradient at a point; the point where the gradient is a given value; the turning points; whether a turning point is a maximum or minimum; the equation of the tangent at a point (\"in the form $y = mx + c$\"); and one optimisation in context. No two contexts the same.",
+      // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
+      rev: 2,
+    },
   ),
 ];
 
