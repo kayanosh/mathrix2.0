@@ -216,7 +216,7 @@ export default function PaperSolutionsView({ course }: { course: "gcse" | "aleve
           ) : (
           <ol className="space-y-4">
             {solutions.items.map((item) => (
-              <li key={item.ref} className="print-avoid rounded-lg border border-gray-200 p-4">
+              <li key={item.ref} className="print-avoid rounded-lg border border-gray-200 p-4 overflow-x-auto">
                 <div className="flex items-baseline justify-between gap-3">
                   <h2 className="font-bold text-gray-900">Question {item.ref}</h2>
                   {item.marks !== null && (
