@@ -215,13 +215,17 @@ export function parseSheetQuestions(raw: string, limit = SHEET_QUESTION_COUNT): 
   for (const item of list) {
     if (!item || typeof item !== "object") continue;
     const q = item as Record<string, unknown>;
-    const question = text(q.question);
+    let question = text(q.question);
     const answer = text(q.answer) || (typeof q.answer === "number" ? String(q.answer) : "");
     if (!question || !answer) continue;
     // A picture is drawn from the writer's description, and kept only if it
     // can exist, agrees with the question and does not show the answer.
     const read = readDiagram(pictureOf(q));
     const diagram = read ? repairDiagram(question, answer, read) : null;
+    // The writer sometimes types the picture into the words as well (a markdown
+    // table, or a tree drawn in a code block), which the page shows as raw "|"
+    // and "---" beside the picture. With the picture drawn, the copy goes.
+    if (diagram) question = withoutTypedPicture(question);
     if (diagram) {
       const problems = diagramProblems(question, answer, diagram);
       if (problems.length > 0) {
@@ -389,4 +393,20 @@ export function readSavedSheet(value: unknown): TopicSheet | null {
   if (!sheet || !Array.isArray(sheet.questions) || sheet.questions.length === 0) return null;
   if (typeof sheet.subtopic !== "string" || typeof sheet.board !== "string") return null;
   return sheet as TopicSheet;
+}
+
+/**
+ * A question without the copy of its picture typed into its words: a code
+ * block ("```text 30 students / \\ Boys Girls```"), and a markdown table from
+ * its header row to the end ("… on Wednesday? | Day | Tally | |---|---| | Monday | 4 |").
+ */
+export function withoutTypedPicture(question: string): string {
+  let out = question.replace(/```[\s\S]*?(?:```|$)/g, " ");
+  const rule = /\|\s*:?-{3,}/.exec(out);
+  if (rule) {
+    const before = out.slice(0, rule.index);
+    const header = /(?:\|[^|.?!]*)+$/.exec(before);
+    out = before.slice(0, header ? header.index : before.length);
+  }
+  return out.replace(/\s+/g, " ").trim();
 }

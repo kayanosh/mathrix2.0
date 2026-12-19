@@ -355,6 +355,12 @@ describe("statistics answers", () => {
     expect(answerMatches("20 to 30", "$20<t\\leq30$ minutes")).toBe(true);
     expect(answerMatches("20-30", "$10\\leq s<20$")).toBe(false);
   });
+  it("takes a name in the plural, and a number and a half", () => {
+    expect(answerMatches("bananas", "Banana")).toBe(true);
+    expect(answerMatches("apples", "Banana")).toBe(false);
+    expect(answerMatches("3 and a half", "3.5 stars")).toBe(true);
+    expect(answerMatches("4 and a half", "3.5 stars")).toBe(false);
+  });
   it("takes an amount in thousands written out", () => {
     expect(answerMatches("£10,500", "$10.5$ thousand pounds")).toBe(true);
     expect(answerMatches("10500", "$10.5$ thousand pounds")).toBe(true);

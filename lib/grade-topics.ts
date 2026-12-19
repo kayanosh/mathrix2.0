@@ -141,7 +141,9 @@ export const GRADE_TOPICS: GradeTopic[] = [
   }),
   t(1, "Statistics", "Tables and pictograms", "reading and completing tables, tally charts and pictograms", {
     guide:
-      'A table never shows the value the question asks for: put "?" in that cell. Say that each person chose exactly one thing when the counts are added. Check that every total in the table and the question agrees before you write it. A pictogram\'s key names the symbol that is drawn ("one ★ stands for 4 cans").',
+      "Cover these, one question each: read a value from a frequency table; count tally marks into a frequency; the total of a table; how many more in one row than another; a pictogram row with a half symbol (draw half a symbol as ◐ and say in the question that ◐ stands for half a ★); work out the key from a row (\"Red's 3 ★ stand for 12 cans: how many cans does one ★ stand for?\"); how many symbols show a given number (\"how many ★ would show 14 cans?\", an answer such as 3.5); a missing row from the total; which item is most or least popular (a name for the answer); and one table read in context (a bus timetable or a distance chart: how long a journey takes, or how far). A table never shows the value the question asks for: put \"?\" in that cell. Say that each person chose exactly one thing when the counts are added. Check that every total in the table and the question agrees before you write it. A pictogram's key names the symbol that is drawn (\"one ★ stands for 4 cans\"). No more than two questions that are \"total minus the others\".",
+    // The first sheet asked the same set-up again with new numbers, and drew some charts that could not be read (checked 2026-12-19).
+    rev: 2,
   }),
 
   // ── Grade 2
@@ -190,11 +192,23 @@ export const GRADE_TOPICS: GradeTopic[] = [
     rev: 2,
   }),
   t(2, "Probability", "Probability basics", "the probability scale, probabilities of single events, and probabilities that add to 1"),
-  t(2, "Statistics", "Averages and range", "mean, median, mode and range of a list of numbers"),
-  t(2, "Statistics", "Bar charts and pie charts", "reading and drawing bar charts and working out pie chart angles"),
+  t(2, "Statistics", "Averages and range", "mean, median, mode and range of a list of numbers", {
+    guide:
+      "Cover these, one question each: the mean of a list; the median of an even number of values (halfway between two); the mode (one mode); the range; the range or median of temperatures with negative numbers; the total from a mean (\"the mean of 6 numbers is 8: what is their total?\"); one missing value from a given mean (only one question of this kind); one missing value from a given range; the new mean after one more value is added; which of two lists has the greater mean or range (a name for the answer); and, at exam level, the mean of two groups put together (\"12 boys have a mean of 15, 8 girls have a mean of 20\"). Give the list in the question in a jumbled order, so the pupil must order it for the median. Say how to round when a mean is not exact.",
+    // The first sheet asked the same set-up again with new numbers, and drew some charts that could not be read (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(2, "Statistics", "Bar charts and pie charts", "reading and drawing bar charts and working out pie chart angles", {
+    guide:
+      "Cover these, one question each: read one bar; the difference between two bars; the total of all the bars; which bar is the mode (a name); a pie chart angle from counts; how many are in a slice from its angle and the total; what fraction of the whole a slice is (an angle such as 90° or 120°); the total from one slice (\"the 60° slice stands for 10 people: how many people altogether?\"); the missing angle when the others are given (as a table of angles with \"?\", no pie picture); and one bar chart read with a scale going up in 2s or 5s. A pie chart picture gives each slice its count as its value: the page prints the counts when the question asks for an angle, and prints the angles when it asks anything else, so a question asking how many, or what fraction, must give the total in its words. Never print a bar's value in the question: it is read off the scale. No more than two questions that are \"angle = count ÷ total × 360\".",
+    // The first sheet asked the same set-up again with new numbers, and drew some charts that could not be read (checked 2026-12-19).
+    rev: 2,
+  }),
   t(2, "Statistics", "Stem and leaf diagrams", "reading stem and leaf diagrams and finding averages from them", {
     guide:
-      'Draw every stem and leaf diagram as a table picture: headers ["Stem", "Leaf"], one row per stem, with its leaves in order and separated by spaces (["1", "2 5 7"]). Give the key in the question, for example "Key: 1 | 2 means 12". Never type the diagram into the question\'s words: a question that says "the diagram" with no picture is thrown away.',
+      "Cover these, one question each: the highest or lowest value; the range; the mode; the median of an odd number of values; the median of an even number of values (halfway between two); how many values are more than (or less than) a given value; the mean (only one question); a diagram with a decimal key (\"Key: 4 | 3 means 4.3 cm\"); a back-to-back diagram comparing two groups (a table picture with headers [\"Boys' leaves\", \"Stem\", \"Girls' leaves\"], the left leaves written from largest to smallest), asking for the difference between the two medians or ranges; and, at exam level, the interquartile range from the diagram. Draw every stem and leaf diagram as a table picture: headers [\"Stem\", \"Leaf\"], one row per stem, with its leaves in order and separated by spaces ([\"1\", \"2 5 7\"]). Give the key in the question, for example \"Key: 1 | 2 means 12\". Never type the diagram into the question's words: a question that says \"the diagram\" with no picture is thrown away. Different data in every question.",
+    // The first sheet asked the same set-up again with new numbers, and drew some charts that could not be read (checked 2026-12-19).
+    rev: 2,
   }),
 
   // ── Grade 3
@@ -266,7 +280,9 @@ export const GRADE_TOPICS: GradeTopic[] = [
   }),
   t(3, "Statistics", "Two-way tables and frequency trees", "completing two-way tables and frequency trees and using them", {
     guide:
-      'Work out the whole table first, then show it with "?" in the cells the pupil finds: never show the value asked for. Every row and column must add up to its total; check them before you write. Say that everyone is in exactly one group of each kind. Ask for one value per question, not "complete the table". Give a frequency tree in words, branch by branch, as a list of counts.',
+      "Cover these, one question each: one missing cell in a two-way table; a row or column total; what fraction of everyone one cell is; a percentage from a table; a cell found in two steps (the cell needed first is also missing); a frequency tree with one count to find; a frequency tree built from fractions or percentages (\"3/5 of the 40 members are adults\"); a frequency tree's two-step count (as \"of those who…\"); a fraction \"of those who\" (\"what fraction of the boys walk?\", out of the boys, not everyone); and, at exam level, a two-way table built from several facts in words, asking for one cell. Work out the whole table first, then show it with \"?\" in the cells the pupil finds: never show the value asked for. Every row and column must add up to its total; check them before you write. Say that everyone is in exactly one group of each kind. Ask for one value per question, not \"complete the table\". Draw every frequency tree as a frequency tree picture (\"frequencies\": true), with an empty box (\"probability\": \"\") for each count the pupil must find and for the one asked for.",
+    // The first sheet asked the same set-up again with new numbers, and drew some charts that could not be read (checked 2026-12-19).
+    rev: 2,
   }),
 
   // ── Grade 4
@@ -349,8 +365,18 @@ export const GRADE_TOPICS: GradeTopic[] = [
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
     rev: 2,
   }),
-  t(4, "Statistics", "Averages from frequency tables", "the mean, median and mode from frequency tables, including grouped data"),
-  t(4, "Statistics", "Scatter graphs", "correlation, lines of best fit and making estimates"),
+  t(4, "Statistics", "Averages from frequency tables", "the mean, median and mode from frequency tables, including grouped data", {
+    guide:
+      "Cover these, one question each: the mode from a frequency table; the range from a frequency table; the total of all the values (sum of value × frequency, \"how many goals were scored altogether?\"); the median from a frequency table with an even total; the mean from a frequency table; the modal class of grouped data; the class containing the median of grouped data; an estimate of the mean from grouped data using midpoints; an estimate of the mean from grouped data with unequal class widths; and, at exam level, a missing frequency found from a given mean. Show each table as a table picture. When a mean is not a whole number or a short decimal, say how to give it (\"to 1 decimal place\"). Only one question asks for the plain mean of an ungrouped table, and only two ask for an estimated mean.",
+    // The first sheet asked the same set-up again with new numbers, and drew some charts that could not be read (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(4, "Statistics", "Scatter graphs", "correlation, lines of best fit and making estimates", {
+    guide:
+      "Cover these, one question each: the type of correlation (positive, negative or none, answered in one or two words); which point is the outlier (give its coordinates as the answer); how many points have a value above a given amount; an estimate of y from x using the line of best fit; an estimate of x from y using the line of best fit (read across, then down); whether an estimate is interpolation or extrapolation (the one word is the answer); the value of y for a given x from a stated line of best fit equation; and, at exam level, two estimates from the line, combined (\"how much more would a 9-year-old car lose than a 3-year-old car?\"). A scatter graph is points with no labels and a line of best fit as a plot where one is used. Every point has whole-number coordinates. Each value read from the line must be a whole number at a whole-number x, so it sits where lines cross: keep the y axis to 40 or less, or else make every value read a multiple of 5. Label both axes with what they measure and the units. Never ask the pupil to draw, describe or explain.",
+    // The first sheet asked the same set-up again with new numbers, and drew some charts that could not be read (checked 2026-12-19).
+    rev: 2,
+  }),
   t(4, "Probability", "Relative frequency", "relative frequency and expected outcomes"),
   t(
     4,
@@ -494,12 +520,24 @@ export const GRADE_TOPICS: GradeTopic[] = [
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
     rev: 2,
   }),
-  t(6, "Statistics", "Cumulative frequency", "cumulative frequency tables and reading the median and quartiles"),
+  t(6, "Statistics", "Cumulative frequency", "cumulative frequency tables and reading the median and quartiles", {
+    guide:
+      "Cover these, one question each: one cumulative frequency in the table (with \"?\"); the total frequency; the class containing the median from a table; the median read from a cumulative frequency graph; the lower or upper quartile read from the graph; the interquartile range from the graph; how many are below a value read from the graph; how many are above a value (the total minus the reading); and, at exam level, comparing with a second group whose median and interquartile range are given in words (\"how much greater is the second group's median?\"). Draw the graph as a cumulative frequency chart (\"cumulativePoints\"), starting at the lowest class boundary with cumulative frequency 0, one point at each upper class boundary. The page joins the points with straight lines, so make the total a multiple of 4 and every value read land exactly on a plotted point or exactly halfway along a straight piece between two points (check it). The graph prints none of its values: the pupil reads them. Never estimate the interquartile range from class midpoints.",
+    // The first sheet asked the same set-up again with new numbers, and drew some charts that could not be read (checked 2026-12-19).
+    rev: 2,
+  }),
   t(6, "Statistics", "Box plots", "drawing and comparing box plots, the median and interquartile range", {
     guide:
-      "A box plot picture shows one box plot. To compare two groups, draw one and give the other group's lowest value, quartiles, median and highest value in the question's words.",
+      "Cover these, one question each: the median read from a box plot; the range; the interquartile range; the lower quartile from an ordered list of 11 or 15 values; the median and interquartile range compared with a second group given in words, asking which group has the higher median (a name) — only one question like this; which group is more consistent (smaller interquartile range), with both interquartile ranges to work out; what fraction of the group is above the upper quartile, or how many of a given number of people lie between the quartiles; the difference between two groups' medians; and, at exam level, a box plot drawn from a list of values with one value then read from it, asked as \"what is the interquartile range?\". A box plot picture shows one box plot, with whole-number values. To compare two groups, draw one and give the other group's lowest value, quartiles, median and highest value in the question's words. Never ask the pupil to draw a box plot or say whether someone is correct.",
+    // The first sheet asked the same set-up again with new numbers, and drew some charts that could not be read (checked 2026-12-19).
+    rev: 2,
   }),
-  t(6, "Statistics", "Capture-recapture", "estimating a population with the capture-recapture method"),
+  t(6, "Statistics", "Capture-recapture", "estimating a population with the capture-recapture method", {
+    guide:
+      "Cover these, one question each: the population estimate N = M × n ÷ m (one question of this plain kind); the number marked first, from the estimate and the second sample; the size of the second sample, from the estimate; the number of marked animals recaught; an estimate that is not a whole number, rounded to the nearest whole animal (say so); an estimate from a percentage (\"5% of the second sample were marked\"); the number of unmarked animals in the second sample; two estimates from two different days, with their mean or difference asked for; and, at exam level, a two-step problem (\"after the estimate, 30 more fish are added: how many fish are now in the lake?\" or the number of marked animals still to be caught). Different animals and places in every question. Never ask for an assumption or an explanation.",
+    // The first sheet asked the same set-up again with new numbers, and drew some charts that could not be read (checked 2026-12-19).
+    rev: 2,
+  }),
 
   // ── Grade 7
   t(7, "Number", "Surds", "simplifying surds, multiplying them and rationalising the denominator", {
@@ -563,7 +601,12 @@ export const GRADE_TOPICS: GradeTopic[] = [
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
     rev: 2,
   }),
-  t(7, "Statistics", "Histograms", "frequency density and drawing and reading histograms with unequal widths"),
+  t(7, "Statistics", "Histograms", "frequency density and drawing and reading histograms with unequal widths", {
+    guide:
+      "Cover these, one question each: the frequency density of one class from a table; the frequency of one bar from the histogram (density × class width); the total frequency shown by a histogram; a missing frequency density in a table; a missing frequency in a table from a histogram bar; the number in part of a class (\"estimate how many took between 12 and 18 minutes\", assuming they are spread evenly); the class containing the median from a histogram; the number above a value that cuts through a class; the percentage of the total above a value; and, at exam level, an estimate of the mean from a histogram. Draw a histogram as a chart with \"classIntervals\" ({from, to, frequency}); the page draws each bar at frequency ÷ width on a density scale. Use unequal class widths in every histogram, and make every density a whole number or a half. No more than two questions that only multiply a density by a width.",
+    // The first sheet asked the same set-up again with new numbers, and drew some charts that could not be read (checked 2026-12-19).
+    rev: 2,
+  }),
   t(7, "Probability", "Conditional probability", "conditional probability from tables, Venn diagrams and tree diagrams"),
 
   // ── Grades 8–9

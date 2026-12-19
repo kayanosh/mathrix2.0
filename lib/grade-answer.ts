@@ -659,6 +659,10 @@ export function answerMatches(supplied: string, expected: string): boolean {
   }
   if (said === want) return true;
 
+  // A whole number and a half: "3 and a half" for 3.5.
+  const andAHalf = /^\s*(\d+)\s+and\s+a\s+half\b(.*)$/i.exec(supplied);
+  if (andAHalf) return answerMatches(`${andAHalf[1]}.5${andAHalf[2]}`, expected);
+
   // A simple fraction in words: "a half" for 1/2, "three quarters" for 3/4.
   const inWords = FRACTION_WORDS[supplied.trim().toLowerCase().replace(/^(?:a|an|one)\s+/, "")];
   if (inWords) return answerMatches(inWords, expected);
@@ -840,6 +844,8 @@ export function answerMatches(supplied: string, expected: string): boolean {
     const said = wordKey(supplied);
     const want = wordKey(expected);
     if (said === want || (!transformation && said.length >= 4 && want.includes(said))) return true;
+    // One word, written in the plural: "bananas" for "Banana".
+    if (/^[a-z]{3,}$/.test(want) && (said === `${want}s` || said === `${want}es`)) return true;
   }
 
   // The same exact value written another way, with the same surds and π:

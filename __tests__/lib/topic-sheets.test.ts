@@ -19,8 +19,7 @@ import {
   sheetsFor,
   slugify,
   topicSheetKey,
-  type SheetQuestion,
-} from "@/lib/topic-sheets";
+  type SheetQuestion, withoutTypedPicture } from "@/lib/topic-sheets";
 import {
   ALL_SERIES,
   PAPER_BOARDS,
@@ -427,5 +426,15 @@ describe("the past-paper list", () => {
       expect(linked.size + missing.length).toBe(ALL_SERIES.length);
       expect(missing.some((label) => linked.has(label))).toBe(false);
     }
+  });
+});
+
+describe("a picture typed into a question's words", () => {
+  it("goes when the picture is drawn: a markdown table or a code block", () => {
+    expect(withoutTypedPicture("How many on Wednesday? | Day | Tally | |---|---| | Monday | 4 |")).toBe("How many on Wednesday?");
+    expect(withoutTypedPicture("What fraction of the boys walk? ```text 30 students / \\ Boys Girls ```")).toBe("What fraction of the boys walk?");
+  });
+  it("leaves a stem and leaf key alone", () => {
+    expect(withoutTypedPicture("Key: $1 \\mid 2$ means $12$. Find the median.")).toBe("Key: $1 \\mid 2$ means $12$. Find the median.");
   });
 });
