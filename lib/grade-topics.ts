@@ -191,7 +191,12 @@ export const GRADE_TOPICS: GradeTopic[] = [
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
     rev: 2,
   }),
-  t(2, "Probability", "Probability basics", "the probability scale, probabilities of single events, and probabilities that add to 1"),
+  t(2, "Probability", "Probability basics", "the probability scale, probabilities of single events, and probabilities that add to 1", {
+    guide:
+      "Cover these, one question each: a probability from counts in a bag (only one plain question of this kind); the probability of not happening, 1 − p (only one question of this kind); a missing probability in a table of outcomes that add to 1; a fair dice with a condition (a prime number, more than 4); a spinner with unequal sections given as a table of probabilities; a letter chosen from a word; listing the outcomes of two spinners or two dice in a sample space and finding a probability (\"the total is 7\"); which of two bags gives the better chance of red (the bag's name is the answer); one outcome twice as likely as another, given in words, with the probability found; and, at exam level, a bag where counters are added or removed and the new probability asked for. Never say \"certain\" or \"impossible\" in a question that asks for the probability's value. Give probabilities as fractions in their simplest form unless the question says otherwise.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
   t(2, "Statistics", "Averages and range", "mean, median, mode and range of a list of numbers", {
     guide:
       "Cover these, one question each: the mean of a list; the median of an even number of values (halfway between two); the mode (one mode); the range; the range or median of temperatures with negative numbers; the total from a mean (\"the mean of 6 numbers is 8: what is their total?\"); one missing value from a given mean (only one question of this kind); one missing value from a given range; the new mean after one more value is added; which of two lists has the greater mean or range (a name for the answer); and, at exam level, the mean of two groups put together (\"12 boys have a mean of 15, 8 girls have a mean of 20\"). Give the list in the question in a jumbled order, so the pupil must order it for the median. Say how to round when a mean is not exact.",
@@ -397,7 +402,12 @@ export const GRADE_TOPICS: GradeTopic[] = [
     // The first sheet asked the same set-up again with new numbers, and drew some charts that could not be read (checked 2026-12-19).
     rev: 2,
   }),
-  t(4, "Probability", "Relative frequency", "relative frequency and expected outcomes"),
+  t(4, "Probability", "Relative frequency", "relative frequency and expected outcomes", {
+    guide:
+      "Cover these, one question each: the relative frequency from a number of results (only one plain question of this kind); the expected number from a probability and a number of trials (only one question of this kind); the expected number from a fair dice or spinner (theory, not results); a missing frequency in a results table with a given relative frequency; whose estimate is more reliable, from two people's numbers of trials (the person's name is the answer); the best estimate from two people's results put together; the relative frequency of one outcome from a frequency table of several outcomes; whether a dice is biased, from results compared with the theory (\"Yes\" or \"No\" is the answer, with numbers given); the number of times an outcome happened, from a relative frequency and a number of trials; and, at exam level, the expected profit or loss of a fairground game over many plays. A different context in every question.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
   t(
     4,
     "Number",
@@ -508,8 +518,18 @@ export const GRADE_TOPICS: GradeTopic[] = [
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
     rev: 2,
   }),
-  t(5, "Probability", "Tree diagrams", "tree diagrams for independent events and for events without replacement"),
-  t(5, "Probability", "Venn diagrams", "Venn diagrams with two sets and the probabilities from them"),
+  t(5, "Probability", "Tree diagrams", "tree diagrams for independent events and for events without replacement", {
+    guide:
+      "Cover these, one question each: two independent events, one path (only one plain question of this kind); without replacement, two picks (only one plain question of this kind); \"at least one\" by 1 − P(none); \"exactly one\" (two paths added); a missing branch probability (written \"x\" on the tree); a tree for events that are not counters (rain, then being late); a three-stage tree; the expected number of times from a tree (\"over 200 days, how many days is she late?\"); the same colour twice, without replacement; and, at exam level, a without-replacement problem with \"at least one\" or two colours of three. Draw every tree as a probability tree picture with the probabilities given; never show the path probabilities. At most two questions about counters in a bag. The question's words and the tree must agree: say how many picks are made.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(5, "Probability", "Venn diagrams", "Venn diagrams with two sets and the probabilities from them", {
+    guide:
+      "Cover these, one question each: how many are in exactly one of the two sets, or in at most one, from a Venn diagram (two regions added); a probability from a Venn diagram (only one plain question of this kind); P(A ∪ B); P(A ∩ B); P(A'), the complement; list the members of A ∩ B or A ∪ B from sets of numbers (a set answer such as {3, 6, 9}); complete a Venn diagram from words (the set sizes and the overlap) and then find a probability; a Venn diagram with x in a region, with x found from the total; a three-set Venn diagram, one region or a probability; and, at exam level, a Venn diagram from words with the region outside both sets needed. When the words give the set sizes, the picture shows only the overlap: the pupil works out the rest.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
 
   // ── Grade 6
   t(6, "Number", "Recurring decimals to fractions", "converting recurring decimals into fractions", {
@@ -642,7 +662,12 @@ export const GRADE_TOPICS: GradeTopic[] = [
     // The first sheet asked the same set-up again with new numbers, and drew some charts that could not be read (checked 2026-12-19).
     rev: 2,
   }),
-  t(7, "Probability", "Conditional probability", "conditional probability from tables, Venn diagrams and tree diagrams"),
+  t(7, "Probability", "Conditional probability", "conditional probability from tables, Venn diagrams and tree diagrams", {
+    guide:
+      "Cover these, one question each: from a two-way table (only one question of this kind); from a Venn diagram (only one question of this kind); the second pick given the first, without replacement; P(A | B) = P(A and B) ÷ P(B) with the probabilities given in words; from a frequency tree; whether two events are independent, from P(A), P(B) and P(A and B) (\"Yes\" or \"No\" is the answer); reversing a tree (\"given she was late, what is the probability it rained?\"); given that at least one is red, the probability both are red; conditional probability with x in a Venn diagram or table; and, at exam level, a two-stage problem from words alone. Every hard and exam question needs two steps or more. Give the answer form (\"as a fraction in its simplest form\") whenever the data are decimals.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
 
   // ── Grades 8–9
   t(8, "Algebra", "Completing the square", "completing the square and using it to find turning points and solve equations", {
@@ -711,9 +736,9 @@ export const GRADE_TOPICS: GradeTopic[] = [
     "probability problems that lead to an equation, including without replacement",
     {
       guide:
-        "These are the hardest probability questions on the Higher paper, not single events. Every question needs two or more events, and most are without replacement. The medium, hard and exam-style questions lead to an equation: for example \"A bag has $n$ red and $3$ blue counters. Two are taken without replacement. The probability both are red is $\\frac{1}{3}$. Find $n$.\" (a quadratic in $n$). Never ask for the probability of one draw, one roll or one spin.",
-      // The first sheet was written as one-step questions a grade 3 pupil could do.
-      rev: 2,
+        "These are the hardest probability questions on the Higher paper, not single events. Cover these, one question each: a bag of n counters with replacement leading to an equation (only one); without replacement, two picks, leading to a quadratic in n (only two questions about n counters in a bag, in all); probabilities written with x in a table that add to 1, then a probability found; P(A and B) for independent events in algebra (\"P(A) = x, P(B) = 2x and P(both) = 0.08\"); the product rule for counting (\"how many 4-digit codes have no digit repeated?\"); the probability of a code or arrangement from the product rule; a tree with x on its branches leading to a quadratic; a \"given that\" question with algebra; and, at exam level, a three-pick problem without replacement or a game played until someone wins. Every question needs two or more events or an equation. Never ask for the probability of one draw, one roll or one spin. An equation must lead to a quadratic or simpler, never a cubic.",
+      // The first sheet was written as one-step questions a grade 3 pupil could do; the second asked "find n" seven times (checked 2026-12-19).
+      rev: 3,
     },
   ),
   t(

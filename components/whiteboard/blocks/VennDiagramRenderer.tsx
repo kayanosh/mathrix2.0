@@ -42,6 +42,14 @@ export default function VennDiagramRenderer({ block, baseDelay }: Props) {
     centers.push({ x: cx + offset * 0.87, y: cy + offset * 0.5 });
   }
 
+  function labelAt(c: { x: number; y: number }): { x: number; y: number } {
+    if (numSets !== 3) return { x: c.x, y: c.y - r - 16 };
+    const dx = c.x - cx;
+    const dy = c.y - cy;
+    const len = Math.hypot(dx, dy) || 1;
+    return { x: c.x + (dx / len) * (r + 14), y: c.y + (dy / len) * (r + 14) };
+  }
+
   // Region positions for text — approximate centers of each region
   function getRegionPosition(region: string): { x: number; y: number } {
     // Three sets: each number away from the middle, a set's own region out
@@ -172,11 +180,14 @@ export default function VennDiagramRenderer({ block, baseDelay }: Props) {
               }}
               style={{ transformOrigin: `${c.x}px ${c.y}px` }}
             />
-            {/* Set label */}
+            {/* Set label: above the circle, or with three sets outward from the
+                middle, past the circle's edge. Above every circle, the lower two
+                labels fell inside the top circle, beside its numbers. */}
             <motion.text
-              x={c.x}
-              y={c.y - r - 10}
+              x={labelAt(c).x}
+              y={labelAt(c).y}
               textAnchor="middle"
+              dominantBaseline="middle"
               fill={SET_COLORS[i].stroke}
               fontSize="15"
               fontFamily="var(--font-hand), cursive"

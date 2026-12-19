@@ -961,9 +961,21 @@ export function describeDiagram(d: QuestionDiagram): string {
       )}.`;
     }
     case "venn_diagram":
-      return `A Venn diagram of ${d.sets.map((s) => s.label).join(" and ")}${d.universalTotal ? `, ${d.universalTotal} in all` : ""}. Regions: ${d.regions
-        .map((r) => `${r.region} = ${String(r.value ?? "").trim() || "(left empty, for the pupil to work out)"}`)
+    {
+      // Each region by the names of its sets ("French only", "French and Spanish"):
+      // named "A_only" for sets called French and Spanish, the checker took the
+      // picture for a different one and turned down right questions.
+      const labels = d.sets.map((set) => String(set.label ?? ""));
+      const name = (region: string) => {
+        const key = vennRegionKey(region, labels);
+        if (key === "neither") return labels.length > 2 ? "in none of the sets" : "in neither set";
+        const sets = key.replace(/_only$/, "").split("_and_").map((p) => labels[["A", "B", "C"].indexOf(p)] ?? p);
+        return /_only$/.test(key) ? `${sets[0]} only` : sets.join(" and ");
+      };
+      return `A Venn diagram of ${labels.join(" and ")}${d.universalTotal ? `, ${d.universalTotal} in all` : ""}. Regions: ${d.regions
+        .map((r) => `${name(r.region)} = ${String(r.value ?? "").trim() || "(left empty, for the pupil to work out)"}`)
         .join("; ")}.`;
+    }
     case "probability_tree": {
       const walk = (bs: TreeBranch[], depth: number): string =>
         bs.map((b) => `${"  ".repeat(depth)}${b.event}: ${b.probability}${b.children?.length ? `\n${walk(b.children, depth + 1)}` : ""}`).join("\n");

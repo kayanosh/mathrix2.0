@@ -438,3 +438,19 @@ describe("probability answers", () => {
     expect(answerMatches("40%", "$\\frac{2}{5}$")).toBe(false);
   });
 });
+
+describe("yes or no, and profit or loss", () => {
+  it("takes a yes or no with its reason after it", () => {
+    expect(answerMatches("Yes, it is biased", "Yes")).toBe(true);
+    expect(answerMatches("No, it is not", "Yes")).toBe(false);
+  });
+  it("wants a profit or loss to say which", () => {
+    expect(answerMatches("a loss of £100", "£100 loss")).toBe(true);
+    expect(answerMatches("-£100", "£100 loss")).toBe(true);
+    expect(answerMatches("£100", "£100 loss")).toBe(false);
+    expect(answerMatches("£100 profit", "£100 loss")).toBe(false);
+  });
+  it("reads P( ) as a probability question", () => {
+    expect(answerMatches("52%", "$0.52$", "P(A) = x, P(B) = 2x and P(A and B) = 0.08. Find P(A or B).")).toBe(true);
+  });
+});

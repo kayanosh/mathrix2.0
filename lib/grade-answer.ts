@@ -669,7 +669,7 @@ function probabilityValue(text: string): number | null {
 const FORM_ASKED = /\b(?:as|in) (?:a |an )?(?:fraction|decimal|percentage)\b|simplest form/i;
 
 function sameProbability(supplied: string, expected: string, question: string): boolean {
-  if (!/probabilit|relative frequency/i.test(question) || FORM_ASKED.test(question)) return false;
+  if (!/probabilit|relative frequency|\bP\s*\(/i.test(question) || FORM_ASKED.test(question)) return false;
   const want = probabilityValue(expected);
   if (want === null || want < 0 || want > 1) return false;
   const got = probabilityValue(supplied);
@@ -757,6 +757,26 @@ export function answerMatches(supplied: string, expected: string, question?: str
   // An exchange rate written as "£1 = $1.25": the rate alone is the answer.
   const rate = /^\s*\$?£\s*1\s*\$?\s*=\s*(.+)$/.exec(expected);
   if (rate && answerMatches(supplied.replace(/^\s*£\s*1\s*=\s*/, ""), rate[1])) return true;
+
+  // "Yes" or "No" with the reason after it: "Yes, it is biased" for Yes.
+  const yesNo = /^\s*(yes|no)\s*\.?\s*$/i.exec(expected);
+  if (yesNo) {
+    const said = /^\s*(yes|no)\b/i.exec(supplied);
+    return !!said && said[1].toLowerCase() === yesNo[1].toLowerCase();
+  }
+
+  // A profit or a loss must say which: "£100" alone is not "£100 loss";
+  // "-£100" is, and "a loss of £100".
+  const direction = /\b(profit|loss)\b/i.exec(expected);
+  if (direction && /\d/.test(expected)) {
+    const amount = (t: string) => t.replace(/\b(?:a|an|of|the|for|fairground|expected)\b|\b(?:profit|loss)\b|[-−]/gi, " ").replace(/\s+/g, " ").trim();
+    const negative = /^\s*[-−]/.test(supplied);
+    const named = /\b(profit|loss)\b/i.exec(supplied)?.[1].toLowerCase();
+    const want = direction[1].toLowerCase();
+    if ((named && named !== want) || (!named && !(negative && want === "loss"))) return false;
+    if (negative && want !== "loss") return false;
+    return answerMatches(amount(supplied), amount(expected));
+  }
 
   // Money in another currency is wrong ("£36" for €36); in the same one, or
   // with no sign, the sign or name can go: "36", "36 euros" for €36.

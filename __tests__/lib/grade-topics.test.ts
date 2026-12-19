@@ -43,8 +43,8 @@ describe("topics by grade", () => {
     expect(proof).toContain("HOW TO WRITE THIS TOPIC");
     expect(proof).toContain("$3(n+1)$");
     expect(buildGradeSheetPrompt(gradeTopicById("the-quadratic-formula")!)).not.toContain("HOW TO WRITE THIS TOPIC");
-    // Harder probability's first sheet was too easy: its key moves on, the rest stay.
-    expect(gradeSheetKey(gradeTopicById("harder-probability")!)).toBe("grade-sheet:v1:harder-probability:r2");
+    // Harder probability was written again twice (too easy, then all "find n"): its key moves on, the rest stay.
+    expect(gradeSheetKey(gradeTopicById("harder-probability")!)).toBe("grade-sheet:v1:harder-probability:r3");
     expect(gradeSheetKey(gradeTopicById("the-quadratic-formula")!)).toBe("grade-sheet:v1:the-quadratic-formula");
   });
 
