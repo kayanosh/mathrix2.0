@@ -367,3 +367,32 @@ describe("statistics answers", () => {
     expect(answerMatches("10000", "$10.5$ thousand pounds")).toBe(false);
   });
 });
+
+describe("ratio and measures answers", () => {
+  it("reads euros, yen and dollars, and turns down another currency", () => {
+    expect(answerMatches("36", "€36")).toBe(true);
+    expect(answerMatches("36 euros", "€36")).toBe(true);
+    expect(answerMatches("5,400 yen", "¥5400")).toBe(true);
+    expect(answerMatches("£36", "€36")).toBe(false);
+    expect(answerMatches("€18", "$18")).toBe(false);
+  });
+  it("reads pence and pounds both ways", () => {
+    expect(answerMatches("£0.35", "35p")).toBe(true);
+    expect(answerMatches("35", "35p")).toBe(true);
+    expect(answerMatches("180p", "£1.80")).toBe(true);
+    expect(answerMatches("3.5p", "35p")).toBe(false);
+    expect(answerMatches("£35", "35p")).toBe(false);
+  });
+  it("converts between units of one kind, and turns down the wrong size", () => {
+    expect(answerMatches("3600 m", "$3.6\\text{ km}$")).toBe(true);
+    expect(answerMatches("20 N/m²", "$20\\text{ Pa}$")).toBe(true);
+    expect(answerMatches("20", "$20\\text{ Pa}$")).toBe(true);
+    expect(answerMatches("3.6 m", "$3.6\\text{ km}$")).toBe(false);
+  });
+  it("reads a ratio with 'to', and a choice named by its size", () => {
+    expect(answerMatches("2 to 3", "$2:3$")).toBe(true);
+    expect(answerMatches("3 to 2", "$2:3$")).toBe(false);
+    expect(answerMatches("1500 ml", "The $1.5$ litre bottle")).toBe(true);
+    expect(answerMatches("900 ml", "The $1.5$ litre bottle")).toBe(false);
+  });
+});

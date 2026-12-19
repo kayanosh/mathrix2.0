@@ -9,7 +9,7 @@ import { mathsAnswersEquivalent } from "./ks2-maths-accuracy";
 // Units after a number or π (spaces are already gone: "13cm", "9πcm^2"), and degree signs anywhere.
 // A one-letter unit (m, g, l, s, h) only at the very end, so "3m + 2" keeps its m.
 const UNITS =
-  /(?<=[\d)π])(?:km\/h|km\/min|m\/min|m\/s\^?2|m\/s|g\/cm\^?3|cm\^?[23]|m\^?[23]|cm|mm|km|kg|ml|mph|litres?|metres?|seconds?|minutes?|mins?|hours?|hrs?|degrees?|units?|pupils?|people)(?![a-z])|(?<=[\d)π])[mglsh]$|(?<=[\d)])%|(?:°|\^\\?circ)[cf](?![a-z])|°|\^\\?circ|\^°/gi;
+  /(?<=[\d)π])(?:km\/h|km\/min|m\/min|m\/s\^?2|m\/s|g\/cm\^?3|kg\/m\^?3|n\/m\^?2|n\/cm\^?2|kpa|pa|cm\^?[23]|m\^?[23]|cm|mm|km|kg|ml|mph|litres?|metres?|seconds?|minutes?|mins?|hours?|hrs?|degrees?|units?|pupils?|people)(?![a-z])|(?<=[\d)π])[mglsh]$|(?<=[\d)])%|(?:°|\^\\?circ)[cf](?![a-z])|°|\^\\?circ|\^°/gi;
 
 /** "1 5/12" or "1\frac{5}{12}" as "17/12": once spaces go, a mixed number would read as 15/12. */
 function improper(_: string, sign: string, whole: string, num: string, den: string): string {
@@ -610,6 +610,51 @@ const FRACTION_WORDS: Record<string, string> = {
 };
 
 /** The two opposite words of a change: an answer of one is wrong with the other. */
+/** Which currency an answer is in, from its sign or name ("€36", "36 euros"); "$" is not read, as it also marks maths. */
+function currencyOf(text: string): string | null {
+  const t = String(text ?? "");
+  if (/€|\beuros?\b/i.test(t)) return "EUR";
+  if (/¥|\byen\b/i.test(t)) return "JPY";
+  if (/£|\bpounds?\b/i.test(t)) return "GBP";
+  // "$18" with no closing "$" is dollars, not maths: "$18$" would be.
+  if (/\bdollars?\b|US\$/i.test(t) || /^\s*\$\s*\d[\d.,]*\s*$/.test(t)) return "USD";
+  return null;
+}
+const CURRENCY_MARKS = /[£€¥]|US\$|\b(?:pounds?|euros?|yen|dollars?)\b/gi;
+
+/** An amount in pence, from "35p", "£0.35" or "0.35"; a whole number alone is pence only when `bare` says so. */
+function pence(text: string, bare: boolean): number | null {
+  const t = String(text ?? "").replace(/\$/g, "").replace(/(?<=\d),(?=\d{3})/g, "").trim();
+  const p = /^(\d+(?:\.\d+)?)\s*p(?:ence)?$/i.exec(t);
+  if (p) return Number(p[1]);
+  const pounds = /^£\s*(\d+(?:\.\d+)?)$/.exec(t) ?? /^(\d*\.\d+)$/.exec(t);
+  if (pounds) return Math.round(Number(pounds[1]) * 100 * 1e6) / 1e6;
+  if (bare && /^\d+$/.test(t)) return Number(t);
+  return null;
+}
+
+// Units of measure, each as a multiple of one base unit of its kind, so an
+// answer in another unit can be compared: "3600 m" for 3.6 km, "20 N/m²" for 20 Pa.
+const MEASURES: [string, number, RegExp][] = [
+  ["length", 0.001, /^(?:mm|millimetres?)$/], ["length", 0.01, /^(?:cm|centimetres?)$/], ["length", 1, /^(?:m|metres?)$/], ["length", 1000, /^(?:km|kilometres?)$/],
+  ["mass", 0.001, /^(?:mg)$/], ["mass", 1, /^(?:g|grams?)$/], ["mass", 1000, /^(?:kg|kilograms?)$/], ["mass", 1e6, /^(?:t|tonnes?)$/],
+  ["area", 1e-6, /^mm\^?2$/], ["area", 1e-4, /^cm\^?2$/], ["area", 1, /^m\^?2$/], ["area", 1e6, /^km\^?2$/],
+  ["volume", 1, /^(?:ml|cm\^?3)$/], ["volume", 1000, /^(?:l|litres?)$/], ["volume", 1e6, /^m\^?3$/],
+  ["time", 1, /^(?:s|secs?|seconds?)$/], ["time", 60, /^(?:mins?|minutes?)$/], ["time", 3600, /^(?:h|hrs?|hours?)$/],
+  ["pressure", 1, /^(?:pa|n\/m\^?2)$/], ["pressure", 1000, /^kpa$/], ["pressure", 1e4, /^n\/cm\^?2$/],
+  ["density", 1000, /^g\/cm\^?3$/], ["density", 1, /^kg\/m\^?3$/],
+  ["speed", 1, /^(?:m\/s)$/], ["speed", 1 / 3.6, /^(?:km\/h|kph|kmh)$/],
+  ["force", 1, /^(?:n|newtons?)$/], ["force", 1000, /^kn$/],
+];
+
+/** A single amount with a unit, as its kind and its size in the base unit: "3.6 km" is length 3600. */
+function measure(text: string): { kind: string; value: number } | null {
+  const m = /^(-?\d+(?:\.\d+)?)([a-z][a-z/^\d]*)$/.exec(plainAnswer(text).replace(/(?<=\d),(?=\d{3})/g, ""));
+  if (!m) return null;
+  const unit = MEASURES.find(([, , re]) => re.test(m[2]));
+  return unit ? { kind: unit[0], value: Number(m[1]) * unit[1] } : null;
+}
+
 const OPPOSITES: [RegExp, RegExp][] = [
   [/\bincrease/i, /\bdecrease/i],
   [/\bprofit/i, /\bloss/i],
@@ -658,6 +703,48 @@ export function answerMatches(supplied: string, expected: string): boolean {
     if ((one.test(expected) && other.test(supplied) && !one.test(supplied)) || (other.test(expected) && one.test(supplied) && !other.test(supplied))) return false;
   }
   if (said === want) return true;
+
+  // Money in another currency is wrong ("£36" for €36); in the same one, or
+  // with no sign, the sign or name can go: "36", "36 euros" for €36.
+  const wantCurrency = currencyOf(expected);
+  const gotCurrency = currencyOf(supplied);
+  if (wantCurrency && gotCurrency && wantCurrency !== gotCurrency) return false;
+  if ((wantCurrency && wantCurrency !== "GBP") || (gotCurrency && gotCurrency !== "GBP")) {
+    const bare = (t: string) => t.replace(CURRENCY_MARKS, " ").replace(/\s+/g, " ").trim();
+    if (/^\$?[\d.,\s]+\$?$/.test(bare(expected)) && /^[\d.,\s]+$/.test(bare(supplied))) return answerMatches(bare(supplied), bare(expected));
+  }
+
+  // Pence and pounds: "£0.35" or "35" for 35p, "180p" for £1.80.
+  const pennies = /p\s*\$?\s*$/i.test(expected);
+  const wantPence = pennies || /^\s*\$?£/.test(expected) ? pence(expected, false) : null;
+  if (wantPence !== null && (pennies || /p\s*$/i.test(supplied))) {
+    const got = pence(supplied, pennies);
+    if (got !== null) return Math.abs(got - wantPence) < 1e-6;
+  }
+
+  // An amount in another unit of the same kind: "3600 m" for 3.6 km, "20 N/m²" for 20 Pa.
+  // Of the same kind but a different size, it is wrong: "3.6 m" is not 3.6 km.
+  const wantMeasure = measure(expected);
+  const gotMeasure = measure(supplied);
+  if (wantMeasure && gotMeasure && wantMeasure.kind === gotMeasure.kind) {
+    return Math.abs(gotMeasure.value - wantMeasure.value) <= 1e-9 * Math.max(1, Math.abs(wantMeasure.value));
+  }
+
+  // The item chosen, named by its size: "1500 ml" or "the 1.5 l one" for "The 1.5 litre bottle",
+  // "4 x 250g" for "The 250 g packs". The one size in each must be the same.
+  if (/^\s*the\b/i.test(String(expected))) {
+    const sizes = (t: string) =>
+      [...String(t).replace(/\\text\{([^{}]*)\}/g, "$1").replace(/\$/g, "").replace(/(?<=\d),(?=\d{3})/g, "").toLowerCase()
+        .matchAll(/(\d+(?:\.\d+)?)\s*(mm|cm|km|kg|mg|ml|litres?|l|g|m)(?![a-z^²³])/g)].map((m) => measure(`${m[1]}${m[2]}`));
+    const wantSizes = sizes(expected);
+    const gotSizes = sizes(supplied);
+    if (wantSizes.length === 1 && gotSizes.length === 1 && wantSizes[0] && gotSizes[0] && wantSizes[0].kind === gotSizes[0].kind) {
+      return Math.abs(gotSizes[0].value - wantSizes[0].value) <= 1e-9 * Math.max(1, wantSizes[0].value);
+    }
+  }
+
+  // A ratio written with "to": "2 to 3" for 2:3.
+  if (/:/.test(want) && /^\s*\d+(?:\.\d+)?(?:\s+to\s+\d+(?:\.\d+)?)+\s*$/i.test(supplied)) return answerMatches(supplied.replace(/\s+to\s+/gi, ":"), expected);
 
   // A whole number and a half: "3 and a half" for 3.5.
   const andAHalf = /^\s*(\d+)\s+and\s+a\s+half\b(.*)$/i.exec(supplied);
