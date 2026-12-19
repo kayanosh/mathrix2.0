@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import PrintWorksheet from "@/components/alevel/PrintWorksheet";
 import { alevelTopicById } from "@/lib/alevel/syllabus";
-import { questionsForTopic } from "@/lib/alevel/questions";
+import { practiceQuestions } from "@/lib/alevel/questions";
 
 export async function generateMetadata({ params }: { params: Promise<{ topic: string }> }) {
   const topic = alevelTopicById((await params).topic);
@@ -15,7 +15,7 @@ export default async function ALevelWorksheetPage({ params }: { params: Promise<
   return (
     <div className="min-h-screen bg-white text-gray-900">
       <Suspense fallback={null}>
-        <PrintWorksheet topic={topic} questions={questionsForTopic(topic.id)} />
+        <PrintWorksheet topic={topic} questions={practiceQuestions(topic.id)} />
       </Suspense>
     </div>
   );

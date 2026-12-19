@@ -1,5 +1,6 @@
 /**
- * The A-level question bank, written by hand, topic by topic (lib/alevel/question.ts).
+ * The A-level question bank, topic by topic (lib/alevel/question.ts): written
+ * by hand, and drafted by Claude then checked (./generated).
  */
 import type { ALevelQuestion } from "@/lib/alevel/question";
 import { QUESTIONS as proofY12 } from "./pure/proof-y12";
@@ -49,6 +50,7 @@ import { QUESTIONS as forcesFriction } from "./mechanics/forces-friction";
 import { QUESTIONS as projectiles } from "./mechanics/projectiles";
 import { QUESTIONS as applicationsForces } from "./mechanics/applications-forces";
 import { QUESTIONS as furtherKinematics } from "./mechanics/further-kinematics";
+import { GENERATED } from "./generated";
 
 export const ALEVEL_QUESTIONS: ALevelQuestion[] = [
   ...proofY12,
@@ -98,10 +100,16 @@ export const ALEVEL_QUESTIONS: ALevelQuestion[] = [
   ...projectiles,
   ...applicationsForces,
   ...furtherKinematics,
+  ...GENERATED,
 ];
 
 export function questionsForTopic(topicId: string): ALevelQuestion[] {
   return ALEVEL_QUESTIONS.filter((q) => q.topic === topicId);
+}
+
+/** A topic's questions for practice, revision and worksheets: everything but the ones kept for online exams. */
+export function practiceQuestions(topicId: string): ALevelQuestion[] {
+  return ALEVEL_QUESTIONS.filter((q) => q.topic === topicId && !q.examOnly);
 }
 
 export function alevelQuestionById(id: string): ALevelQuestion | null {

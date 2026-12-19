@@ -30,15 +30,15 @@ const PLAN = [
 
 async function main() {
   const { ALEVEL_TOPICS } = await import("../lib/alevel/syllabus");
-  const { questionsForTopic } = await import("../lib/alevel/questions");
+  const { practiceQuestions } = await import("../lib/alevel/questions");
   const { canHaveSolution, loadSolution } = await import("../lib/alevel/solutions");
-  type Q = ReturnType<typeof questionsForTopic>[number];
+  type Q = ReturnType<typeof practiceQuestions>[number];
 
   const out: Record<string, Array<{ id: string; steps: string[] | null }>> = {};
   const short: string[] = [];
   for (const topic of ALEVEL_TOPICS) {
     const working = new Map<string, string[] | null>();
-    for (const q of questionsForTopic(topic.id)) {
+    for (const q of practiceQuestions(topic.id)) {
       if (!canHaveSolution(q)) working.set(q.id, null);
       else {
         const s = await loadSolution(q.id);
@@ -58,7 +58,7 @@ async function main() {
         used.add(q.subtopic);
       }
     };
-    const all = questionsForTopic(topic.id);
+    const all = practiceQuestions(topic.id);
     for (const [set, n] of PLAN) pick(all.filter((q) => q.set === set), n);
     // Too few in a set: make up the 5 from the others.
     if (chosen.length < 5) pick(all, 5 - chosen.length);

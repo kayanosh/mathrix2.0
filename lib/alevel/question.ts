@@ -64,6 +64,15 @@ export interface ALevelQuestion {
   answerInQuestion?: boolean;
   check?: MachineCheck;
   diagram?: AnyPicture;
+  /**
+   * How it was written: by hand, or drafted by Claude and kept only after it
+   * passed every gate (lib/alevel/question-gates.ts) and an independent solve
+   * by a second model agreed with its answer (scripts/draft-alevel-questions.ts).
+   * Unset means by hand.
+   */
+  source?: "ai-checked";
+  /** Kept out of practice, revision and worksheets, so online exams have questions the student hasn't seen. */
+  examOnly?: boolean;
 }
 
 const H = 1e-5;

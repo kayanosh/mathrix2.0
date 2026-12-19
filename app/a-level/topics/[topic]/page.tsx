@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import ALevelHeader from "@/components/alevel/ALevelHeader";
 import TopicPractice from "@/components/alevel/TopicPractice";
 import { alevelTopicById } from "@/lib/alevel/syllabus";
-import { questionsForTopic } from "@/lib/alevel/questions";
+import { practiceQuestions } from "@/lib/alevel/questions";
 import type { ALevelSet } from "@/lib/alevel/question";
 
 export async function generateMetadata({ params }: { params: Promise<{ topic: string }> }) {
@@ -19,7 +19,7 @@ export default async function ALevelTopicPage({ params, searchParams }: { params
   return (
     <div className="min-h-screen bg-gray-50/60 text-gray-900">
       <ALevelHeader back={{ href: "/a-level", label: "A-level Maths" }} />
-      <TopicPractice topic={topic} questions={questionsForTopic(topic.id)} initialSet={set} initialSubtopic={sub ?? null} />
+      <TopicPractice topic={topic} questions={practiceQuestions(topic.id)} initialSet={set} initialSubtopic={sub ?? null} />
     </div>
   );
 }
