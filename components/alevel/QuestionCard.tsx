@@ -31,7 +31,7 @@ type Result = "right" | "wrong" | null;
 type Working = { kind: "idle" } | { kind: "loading" } | { kind: "shown"; steps: string[] } | { kind: "failed"; message: string };
 
 /** What to type, for each kind of answer, so a right answer isn't marked wrong for its format. */
-const HINTS: Partial<Record<ALevelQuestion["accept"]["kind"], string>> = {
+export const HINTS: Partial<Record<ALevelQuestion["accept"]["kind"], string>> = {
   integral: "Include + c",
   set: "List every answer, separated by commas",
   coordinates: "As (x, y)",

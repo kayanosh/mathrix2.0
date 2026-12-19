@@ -112,7 +112,7 @@ export default function TopicPractice({
       >
         <NotebookPen size={15} /> <Label full="Revision and worked examples" short="Revise" />
       </Link>
-      <Link href={`/a-level/exam/${topic.id}`} className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3.5 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">
+      <Link href={`/a-level/exam/${topic.id}/online`} className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3.5 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">
         <ClipboardCheck size={15} /> <Label full="End-of-topic exam" short="Topic exam" />
       </Link>
       <Link href={`/a-level/topics/${topic.id}/print`} className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3.5 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">

@@ -49,6 +49,40 @@ export function topicExam(topic: ALevelTopic, questions: ALevelQuestion[]): ALev
   };
 }
 
+/** About how long an online end-of-topic exam is, in marks: under an hour. */
+export const ONLINE_TOPIC_MARKS = 45;
+
+/**
+ * A topic's end-of-topic exam to sit online: the questions kept for exams first
+ * (a student hasn't seen them in practice), then exam-style and practice ones,
+ * to about ONLINE_TOPIC_MARKS, easiest first.
+ */
+export function onlineTopicExam(topic: ALevelTopic, questions: ALevelQuestion[]): ALevelPaper | null {
+  const mine = questions.filter((q) => q.topic === topic.id);
+  const ordered = [
+    ...mine.filter((q) => q.examOnly),
+    ...mine.filter((q) => !q.examOnly && q.set === "exam"),
+    ...mine.filter((q) => !q.examOnly && q.set === "practice"),
+  ];
+  const picked: ALevelQuestion[] = [];
+  let marks = 0;
+  for (const q of ordered) {
+    if (marks + q.marks > ONLINE_TOPIC_MARKS && picked.length >= 4) continue;
+    picked.push(q);
+    marks += q.marks;
+  }
+  if (picked.length === 0) return null;
+  picked.sort((a, b) => a.marks - b.marks);
+  return {
+    title: `${topic.name}: end-of-topic exam`,
+    kicker: `A-level Maths · Year ${topic.year} · ${topic.strand}`,
+    sections: [{ questions: picked }],
+    totalMarks: marks,
+    minutes: paperMinutes(marks),
+    calculator: picked.some((q) => q.calculator),
+  };
+}
+
 /** A small seeded random number generator, so a version of a mock is always the same paper. */
 function seeded(seed: string): () => number {
   let h = 2166136261;
@@ -161,4 +195,15 @@ export function year12Mock(paper: Year12Paper, version: number, questions: ALeve
     minutes: 90,
     calculator: true,
   };
+}
+
+/** A mock from its address: /a-level/mock/<board>/<paper>?v=<version>, or /a-level/mock/year-12/<pure|applied>. */
+export function buildMock(board: string, paper: string, requestedVersion: number, questions: ALevelQuestion[]): { built: ALevelPaper | null; version: number } | null {
+  const version = (MOCK_VERSIONS as readonly number[]).includes(requestedVersion) ? requestedVersion : 1;
+  if (board === "year-12") {
+    if (paper !== "pure" && paper !== "applied") return null;
+    return { built: year12Mock(paper, version, questions), version };
+  }
+  if (!(board in BOARD_SLUGS)) return null;
+  return { built: mockPaper(board as BoardSlug, paper, version, questions), version };
 }

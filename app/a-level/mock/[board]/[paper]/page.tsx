@@ -2,20 +2,14 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import PrintPaper from "@/components/alevel/PrintPaper";
 import { ALEVEL_QUESTIONS } from "@/lib/alevel/questions";
-import { BOARD_SLUGS, MOCK_VERSIONS, mockPaper, year12Mock, type BoardSlug, type Year12Paper } from "@/lib/alevel/exams";
+import { buildMock } from "@/lib/alevel/exams";
 
 type Params = { params: Promise<{ board: string; paper: string }>; searchParams: Promise<{ v?: string }> };
 
 async function build({ params, searchParams }: Params) {
   const { board, paper } = await params;
-  const requested = Number((await searchParams).v ?? 1);
-  const version = (MOCK_VERSIONS as readonly number[]).includes(requested) ? requested : 1;
-  if (board === "year-12") {
-    if (paper !== "pure" && paper !== "applied") return null;
-    return { built: year12Mock(paper as Year12Paper, version, ALEVEL_QUESTIONS), board, paper, version };
-  }
-  if (!(board in BOARD_SLUGS)) return null;
-  return { built: mockPaper(board as BoardSlug, paper, version, ALEVEL_QUESTIONS), board, paper, version };
+  const found = buildMock(board, paper, Number((await searchParams).v ?? 1), ALEVEL_QUESTIONS);
+  return found ? { ...found, board, paper } : null;
 }
 
 export async function generateMetadata(props: Params) {

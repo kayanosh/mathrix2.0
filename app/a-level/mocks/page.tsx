@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FileText } from "lucide-react";
+import { Clock, Printer } from "lucide-react";
 import ALevelHeader from "@/components/alevel/ALevelHeader";
 import { BOARD_PAPERS } from "@/lib/alevel/syllabus";
 import { BOARD_SLUGS, MOCK_VERSIONS, type BoardSlug } from "@/lib/alevel/exams";
@@ -7,6 +7,24 @@ import { BOARD_SLUGS, MOCK_VERSIONS, type BoardSlug } from "@/lib/alevel/exams";
 export const metadata = { title: "A-level Maths mock papers · Mathrix" };
 
 /** Every mock paper: each board's A-level papers in three versions, and the Year 12 mocks. */
+/** A mock's versions: sit each online (timed and marked), or print it. */
+function Versions({ base }: { base: string }) {
+  return (
+    <div className="mt-3 flex flex-wrap gap-2">
+      {MOCK_VERSIONS.map((v) => (
+        <span key={v} className="inline-flex overflow-hidden rounded-lg border border-indigo-200">
+          <Link href={`${base}/online?v=${v}`} className="inline-flex items-center gap-1 bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-700">
+            <Clock size={14} /> Mock {v}
+          </Link>
+          <Link href={`${base}?v=${v}`} aria-label={`Print mock ${v}`} title="Print it" className="inline-flex items-center px-2 text-indigo-700 hover:bg-indigo-50">
+            <Printer size={14} />
+          </Link>
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export default function ALevelMocksPage() {
   return (
     <div className="min-h-screen bg-white text-gray-900">
@@ -15,7 +33,8 @@ export default function ALevelMocksPage() {
         <p className="text-sm font-semibold text-indigo-600">A-level Maths</p>
         <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-gray-900">Mock papers</h1>
         <p className="mt-2 max-w-2xl text-gray-600">
-          Timed papers in your board&apos;s format, built from Mathrix&apos;s checked questions, each with an answer sheet. Every paper
+          Timed papers in your board&apos;s format, built from Mathrix&apos;s checked questions. Sit one online and it&apos;s marked for you, with
+          a grade estimate on this year&apos;s grade boundaries and the topics to work on; or print it, with its answer sheet. Every paper
           comes in three versions, so you can sit it again with different questions. For each topic on its own, use the end-of-topic exam
           on its page.
         </p>
@@ -30,13 +49,7 @@ export default function ALevelMocksPage() {
               <div key={slug} className="rounded-2xl border border-gray-200 p-4">
                 <p className="font-semibold text-gray-900">{name}</p>
                 <p className="text-sm text-gray-500">{meta}</p>
-                <div className="mt-3 flex gap-2">
-                  {MOCK_VERSIONS.map((v) => (
-                    <Link key={v} href={`/a-level/mock/year-12/${slug}?v=${v}`} className="inline-flex items-center gap-1 rounded-lg border border-gray-200 px-3 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-50">
-                      <FileText size={14} /> Version {v}
-                    </Link>
-                  ))}
-                </div>
+                <Versions base={`/a-level/mock/year-12/${slug}`} />
               </div>
             ))}
           </div>
@@ -54,13 +67,7 @@ export default function ALevelMocksPage() {
                   <p className="text-sm text-gray-500">
                     {p.strands.join(" and ")} · {p.marks} marks · 2 hours
                   </p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {MOCK_VERSIONS.map((v) => (
-                      <Link key={v} href={`/a-level/mock/${slug}/${p.paper}?v=${v}`} className="inline-flex items-center gap-1 rounded-lg border border-gray-200 px-3 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-50">
-                        <FileText size={14} /> {v}
-                      </Link>
-                    ))}
-                  </div>
+                  <Versions base={`/a-level/mock/${slug}/${p.paper}`} />
                 </div>
               ))}
             </div>
