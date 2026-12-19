@@ -249,6 +249,10 @@ describe("a question bar chart's scale", () => {
     expect(barScale([150, 300, 250])).toEqual({ max: 300, step: 50, labelEvery: 1 });
   });
 
+  it("goes up in 1s to 30 when only 1s land on every bar", () => {
+    expect(barScale([24, 18, 15])).toEqual({ max: 24, step: 1, labelEvery: 2 });
+  });
+
   it("gives up on values no readable scale lands on", () => {
     expect(barScale([3.7, 12.1])).toBeNull();
     expect(barScale([0, 0])).toBeNull();
@@ -261,6 +265,43 @@ describe("a scale on graph paper", () => {
     expect(niceAxis(20, 80, 10)).toEqual({ from: 20, to: 80, step: 10, minor: 2 });
     expect(niceAxis(0, 80, 10)).toEqual({ from: 0, to: 80, step: 10, minor: 2 });
     expect(stepsAlong(0, 1, 0.2)).toEqual([0, 0.2, 0.4, 0.6, 0.8, 1]);
+  });
+
+  it("puts the finer lines on every value a pupil reads off", () => {
+    // A median of 25 fell between the lines at 24 and 26.
+    expect(niceAxis(0, 70, 8, [10, 20, 25, 45, 60]).minor).toBe(5);
+    expect(niceAxis(0, 60, 8, [12, 18, 25, 34, 50]).minor).toBe(1);
+    expect(niceAxis(0, 80, 10, [10, 22, 40]).minor).toBe(2);
+  });
+});
+
+describe("a question's pie chart prints what the question needs", () => {
+  const pie = { type: "chart" as const, chartType: "pie" as const, slices: [{ label: "Apples", value: 5 }, { label: "Bananas", value: 7 }, { label: "Oranges", value: 8 }] };
+  it("the counts, when it asks for an angle", () => {
+    expect(fitDiagramToQuestion("A class has 20 pupils. Work out the angle for apples.", pie)).toMatchObject({ sliceValues: "count" });
+  });
+  it("nothing more, when the question already gives the counts", () => {
+    expect(fitDiagramToQuestion("5 chose apples, 7 bananas and 8 oranges. Work out the angle for apples.", pie)).not.toHaveProperty("sliceValues");
+  });
+  it("the angles, when it asks how many", () => {
+    expect(fitDiagramToQuestion("20 pupils were asked. How many chose apples?", pie)).toMatchObject({ sliceValues: "angle" });
+  });
+  it("a pie of angles is left as it was", () => {
+    const angles = { ...pie, slices: [{ label: "A", value: 90 }, { label: "B", value: 270 }] };
+    expect(fitDiagramToQuestion("Work out the angle for A.", angles)).not.toHaveProperty("sliceValues");
+  });
+});
+
+describe("a frequency tree", () => {
+  const tree = (cold: string) => ({
+    type: "probability_tree" as const, frequencies: true, rootLabel: "20 people", rootCount: "20",
+    branches: [{ event: "Hot", probability: "12", probabilityValue: 12 }, { event: "Cold", probability: cold, probabilityValue: 0 }],
+  });
+  it("may leave a box empty for the pupil", () => {
+    expect(diagramProblems("How many choose cold?", "8", tree(""))).toEqual([]);
+  });
+  it("must have counts that add up", () => {
+    expect(diagramProblems("How many choose cold?", "8", tree("9"))).toEqual(["the counts in the first split do not add up to 20"]);
   });
 });
 

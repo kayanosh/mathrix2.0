@@ -6,6 +6,7 @@ import MathRenderer from "@/components/MathRenderer";
 import { inlineMathToPlainText } from "@/lib/inline-math";
 import { evaluatePlot } from "@/lib/question-diagram";
 import { gridStep } from "@/lib/shape-geometry";
+import { useQuestionMode } from "./question-mode";
 
 interface Props {
   block: CoordinateGraphBlock;
@@ -25,12 +26,27 @@ export default function CoordinateGraphRenderer({ block, baseDelay }: Props) {
     yLabel,
     segments,
   } = block;
+  const question = useQuestionMode();
 
   // Lessons generated before the coordinate schema was tightened may contain
   // flat points ({ x, y, label }) or omit optional graph arrays altogether.
   // Normalise that data here as a final rendering boundary so one malformed
   // visual can never take down the whole lesson page.
   const safePlots = Array.isArray(plots) ? plots : [];
+  // A question's scatter graph: four or more points with no names, nothing
+  // joined, all in the first quadrant. It is drawn as on an exam paper: the
+  // points are not labelled with their coordinates (every point printed its
+  // "(x,y)" and cluttered the graph) and there are finer lines between the
+  // labelled ones, so a value such as 17 can be read off a line of best fit.
+  const rawPoints = Array.isArray(points) ? points : [];
+  const scatter =
+    question &&
+    rawPoints.length >= 4 &&
+    !(Array.isArray(segments) && segments.length) &&
+    rawPoints.every((p) => {
+      const c = p as unknown as { point?: { x?: unknown; y?: unknown }; x?: unknown; y?: unknown; label?: unknown };
+      return !c.label && Number(c.point?.x ?? c.x) >= 0 && Number(c.point?.y ?? c.y) >= 0;
+    });
   const safePoints = (Array.isArray(points) ? points : []).flatMap((rawPoint) => {
     const candidate = rawPoint as unknown as {
       point?: { x?: unknown; y?: unknown };
@@ -43,7 +59,7 @@ export default function CoordinateGraphRenderer({ block, baseDelay }: Props) {
     if (!Number.isFinite(x) || !Number.isFinite(y)) return [];
     return [{
       point: { x, y },
-      label: String(candidate.label || `(${x},${y})`),
+      label: String(candidate.label || (scatter ? "" : `(${x},${y})`)),
     }];
   });
   const safeSegments = (Array.isArray(segments) ? segments : []).filter(
@@ -83,6 +99,22 @@ export default function CoordinateGraphRenderer({ block, baseDelay }: Props) {
   for (let v = Math.ceil(yMin / yStep) * yStep; v <= yMax; v += yStep) {
     yTicks.push(Math.round(v * 100) / 100);
   }
+  // Finer lines on a scatter graph: a fifth of the step (a quarter of a step of
+  // 2, 20, …), or a half when that would crowd the graph.
+  const finer = (min: number, max: number, step: number): number[] => {
+    if (!scatter) return [];
+    const quarter = /^2/.test(String(step).replace(/^0\.0*/, ""));
+    let minor = step / (quarter ? 4 : 5);
+    if ((max - min) / minor > 40) minor = step / 2;
+    const out: number[] = [];
+    for (let v = Math.ceil(min / minor - 1e-9) * minor; v <= max + 1e-9; v += minor) {
+      const r = Math.round(v * 1e6) / 1e6;
+      if (Math.abs(r / step - Math.round(r / step)) > 1e-6) out.push(r);
+    }
+    return out;
+  };
+  const xMinor = finer(xMin, xMax, xStep);
+  const yMinor = finer(yMin, yMax, yStep);
 
   // Generate plot paths using sampled points. Where the curve leaves the
   // picture (at an asymptote) the line stops and starts again, rather than
@@ -137,6 +169,12 @@ export default function CoordinateGraphRenderer({ block, baseDelay }: Props) {
         {/* Grid */}
         {grid && (
           <g>
+            {xMinor.map((v) => (
+              <line key={`xm-${v}`} x1={xPos(v)} y1={padding.top} x2={xPos(v)} y2={height - padding.bottom} stroke="#e2e8f0" strokeWidth="1" />
+            ))}
+            {yMinor.map((v) => (
+              <line key={`ym-${v}`} x1={padding.left} y1={yPos(v)} x2={width - padding.right} y2={yPos(v)} stroke="#e2e8f0" strokeWidth="1" />
+            ))}
             {xTicks.map((v) => (
               <line
                 key={`xg-${v}`}
@@ -144,7 +182,7 @@ export default function CoordinateGraphRenderer({ block, baseDelay }: Props) {
                 y1={padding.top}
                 x2={xPos(v)}
                 y2={height - padding.bottom}
-                stroke="#e2e8f0"
+                stroke={scatter ? "#cbd5e1" : "#e2e8f0"}
                 strokeWidth="1"
               />
             ))}
@@ -155,7 +193,7 @@ export default function CoordinateGraphRenderer({ block, baseDelay }: Props) {
                 y1={yPos(v)}
                 x2={width - padding.right}
                 y2={yPos(v)}
-                stroke="#e2e8f0"
+                stroke={scatter ? "#cbd5e1" : "#e2e8f0"}
                 strokeWidth="1"
               />
             ))}
@@ -332,7 +370,7 @@ export default function CoordinateGraphRenderer({ block, baseDelay }: Props) {
               stroke="#ffffff"
               strokeWidth="2"
             />
-            <text
+            {p.label && <text
               x={xPos(p.point.x) + 10}
               y={yPos(p.point.y) - 10}
               fill="#312e81"
@@ -344,7 +382,7 @@ export default function CoordinateGraphRenderer({ block, baseDelay }: Props) {
               fontFamily="var(--font-hand), cursive"
             >
               {inlineMathToPlainText(p.label)}
-            </text>
+            </text>}
           </motion.g>
         ))}
       </svg>

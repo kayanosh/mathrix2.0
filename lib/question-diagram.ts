@@ -497,6 +497,7 @@ function placeByCoordinates(question: string, d: CircleTheoremBlock): CircleTheo
 export function fitDiagramToQuestion(question: string, given: QuestionDiagram): QuestionDiagram {
   if (given.type === "circle_theorem") return placeByCoordinates(question, given);
   const d = markPointsOnSides(question, given);
+  if (d.type === "chart" && d.chartType === "pie" && !d.sliceValues) return pieValuesFor(question, d);
   if (d.type !== "labeled_shape") return d;
   const text = String(question ?? "");
 
@@ -523,6 +524,25 @@ export function fitDiagramToQuestion(question: string, given: QuestionDiagram): 
     }
   }
   return d;
+}
+
+/**
+ * What a question's pie chart prints in its slices. A pie of counts used to
+ * show only the names, so "work out the angle for apples" could not be done:
+ * the pupil never saw that 5 of the 20 chose apples. Asked for an angle, the
+ * chart prints the counts (unless the question gives them); asked anything
+ * else (how many, what fraction), it prints the angles, as an exam paper marks
+ * them. A pie drawn from angles prints its angles, as before.
+ */
+function pieValuesFor(question: string, d: ChartBlock): ChartBlock {
+  const slices = (d.slices ?? []).filter((s) => Number(s.value) > 0);
+  const total = slices.reduce((sum, s) => sum + Number(s.value), 0);
+  if (slices.length === 0 || Math.abs(total - 360) < 0.5) return d;
+  const text = String(question ?? "");
+  const given = [...text.replace(/(?<=\d),(?=\d{3})/g, "").matchAll(/\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
+  const countsGiven = slices.every((s) => given.some((g) => Math.abs(g - Number(s.value)) < 1e-9));
+  if (/\bangles?\b|degrees|°/i.test(text)) return countsGiven ? d : { ...d, sliceValues: "count" };
+  return { ...d, sliceValues: "angle" };
 }
 
 const near = (a: number, b: number, tolerance = 0.01) => Math.abs(a - b) <= tolerance * Math.max(1, Math.abs(a), Math.abs(b));
@@ -775,6 +795,20 @@ function treeProblems(branches: TreeBranch[], where = "first"): string[] {
   return problems;
 }
 
+/** A frequency tree's counts: where every count at a split is given, they add up to the count before it. */
+function frequencyTreeProblems(branches: TreeBranch[], total: number, where = "first"): string[] {
+  const counts = branches.map((b) => (String(b.probability ?? "").trim() === "" ? null : Number(b.probability)));
+  const problems: string[] = [];
+  if (counts.some((c) => c !== null && !(Number.isFinite(c) && c >= 0))) problems.push(`a count in the ${where} split is not a number`);
+  else if (Number.isFinite(total) && counts.every((c) => c !== null) && counts.reduce((s, c) => s + (c ?? 0), 0) !== total) {
+    problems.push(`the counts in the ${where} split do not add up to ${total}`);
+  }
+  branches.forEach((b, i) => {
+    if (b.children?.length) problems.push(...frequencyTreeProblems(b.children, counts[i] ?? NaN, `"${b.event}"`));
+  });
+  return problems;
+}
+
 function chartProblems(d: ChartBlock): string[] {
   const values = [
     ...(d.bars ?? []).map((b) => b.value),
@@ -815,7 +849,7 @@ export function diagramProblems(question: string, answer: string, d: QuestionDia
       problems.push(...graphProblems(question, d));
       break;
     case "probability_tree":
-      problems.push(...treeProblems(d.branches));
+      problems.push(...(d.frequencies ? frequencyTreeProblems(d.branches, Number(d.rootCount)) : treeProblems(d.branches)));
       break;
     case "chart":
       problems.push(...chartProblems(d));
@@ -891,6 +925,11 @@ export function describeDiagram(d: QuestionDiagram): string {
     case "probability_tree": {
       const walk = (bs: TreeBranch[], depth: number): string =>
         bs.map((b) => `${"  ".repeat(depth)}${b.event}: ${b.probability}${b.children?.length ? `\n${walk(b.children, depth + 1)}` : ""}`).join("\n");
+      if (d.frequencies) {
+        const counts = (bs: TreeBranch[], depth: number): string =>
+          bs.map((b) => `${"  ".repeat(depth)}${b.event}: ${String(b.probability ?? "").trim() || "(blank, for the pupil)"}${b.children?.length ? `\n${counts(b.children, depth + 1)}` : ""}`).join("\n");
+        return `A frequency tree (${d.rootLabel}), ${d.rootCount ?? "?"} in all:\n${counts(d.branches, 0)}`;
+      }
       return `A probability tree (${d.rootLabel}):\n${walk(d.branches, 0)}`;
     }
     case "circle_theorem":
@@ -936,4 +975,5 @@ ${CIRCLE_RULE}
   table: { "type": "table", "headers": ["Score", "Frequency"], "rows": [["1", "4"], ["2", "7"]] }
   Venn: { "type": "venn_diagram", "sets": [{ "label": "A" }, { "label": "B" }], "regions": [{ "region": "A_only", "value": "12" }, { "region": "A_and_B", "value": "5" }, { "region": "B_only", "value": "8" }, { "region": "neither", "value": "3" }], "universalTotal": 28 }
   tree: { "type": "probability_tree", "rootLabel": "First pick", "branches": [{ "event": "Red", "probability": "\\\\frac{3}{5}", "probabilityValue": 0.6, "children": [ … the same … ] }, { "event": "Blue", "probability": "\\\\frac{2}{5}", "probabilityValue": 0.4 }] }   (a branch the pupil must find has "probability": "x")
+  frequency tree: { "type": "probability_tree", "frequencies": true, "rootLabel": "50 people", "rootCount": "50", "branches": [{ "event": "Pasta", "probability": "28", "probabilityValue": 28, "children": [{ "event": "Salad", "probability": "17", "probabilityValue": 17 }, { "event": "No salad", "probability": "", "probabilityValue": 0 }] }, { "event": "Rice", "probability": "", "probabilityValue": 0 }] }   (each "probability" is the count at the end of the branch; "" leaves an empty box for the pupil. Draw one whenever a question says "a frequency tree shows…")
   number line: { "type": "number_line", "range": [-3, 6], "tickInterval": 1, "markers": [{ "value": 2, "style": "open" }], "shading": [{ "from": 2, "to": 6, "toInfinity": true }] }   (when the pupil must show an inequality on the number line, give it with no markers and no shading, and say in the answer what they draw: "open circle at 4, filled circle at 9, joined by a line")`;

@@ -664,7 +664,8 @@ function CumulativeFreqRenderer({
 /* ── A question's bar chart and pie chart ─────────────── */
 // Drawn at once, in print colours, with what an exam paper shows: a bar chart
 // has a scale to read each bar from and no number printed on a bar; a pie chart
-// shows its angles only when they are angles (they add up to 360).
+// prints what the question needs (block.sliceValues): the numbers when it asks
+// for an angle, the angles when it asks how many.
 
 function QuestionBarChart({ block, scale }: { block: ChartBlock; scale: NonNullable<ReturnType<typeof barScale>> }) {
   const bars = block.bars || [];
@@ -741,7 +742,12 @@ function QuestionPieChart({ block }: { block: ChartBlock }) {
   const slices = (block.slices || []).filter((s) => s.value > 0);
   if (slices.length === 0) return null;
   const total = slices.reduce((s, sl) => s + sl.value, 0);
-  const angles = Math.abs(total - 360) < 0.5;
+  const show = block.sliceValues ?? (Math.abs(total - 360) < 0.5 ? "angle" : "none");
+  const shown = (value: number) => {
+    if (show === "count") return String(Math.round(value * 100) / 100);
+    if (show === "angle") return `${Math.round((value / total) * 3600) / 10}°`;
+    return null;
+  };
   const cx = 150;
   const cy = 150;
   const r = 120;
@@ -773,10 +779,10 @@ function QuestionPieChart({ block }: { block: ChartBlock }) {
           const y = cy + at * Math.sin(mid);
           return (
             <text key={i} x={x} y={y} textAnchor="middle" fill="#1e293b" fontSize="12" fontWeight="600">
-              <tspan x={x} dy={angles ? "-0.2em" : "0.35em"}>{inlineMathToPlainText(slice.label)}</tspan>
-              {angles && (
+              <tspan x={x} dy={shown(slice.value) ? "-0.2em" : "0.35em"}>{inlineMathToPlainText(slice.label)}</tspan>
+              {shown(slice.value) && (
                 <tspan x={x} dy="1.2em">
-                  {Math.round(slice.value * 10) / 10}°
+                  {shown(slice.value)}
                 </tspan>
               )}
             </text>
@@ -887,7 +893,7 @@ function QuestionBoxPlot({ block }: { block: ChartBlock }) {
   if (!bp) return null;
   // A little room beyond the whiskers, so neither end sits on the edge.
   const room = (bp.max - bp.min) * 0.06;
-  const axis = niceAxis(block.xRange?.[0] ?? bp.min - room, block.xRange?.[1] ?? bp.max + room, 8);
+  const axis = niceAxis(block.xRange?.[0] ?? bp.min - room, block.xRange?.[1] ?? bp.max + room, 8, [bp.min, bp.q1, bp.median, bp.q3, bp.max]);
   const width = 420;
   const height = 170;
   const padding = { top: 16, right: 20, bottom: 50, left: 20 };
@@ -940,8 +946,8 @@ function QuestionCumulativeFrequency({ block }: { block: ChartBlock }) {
   const first = given[0];
   const start = first.cumulativeFrequency > 0 ? Math.max(block.xRange?.[0] ?? -Infinity, first.upperBound - (given[1].upperBound - first.upperBound)) : null;
   const points = start !== null && start < first.upperBound ? [{ upperBound: start, cumulativeFrequency: 0 }, ...given] : given;
-  const x = niceAxis(block.xRange?.[0] ?? points[0].upperBound, block.xRange?.[1] ?? points[points.length - 1].upperBound, 10);
-  const y = niceAxis(0, block.yRange?.[1] ?? Math.max(...points.map((p) => p.cumulativeFrequency)), 10);
+  const x = niceAxis(block.xRange?.[0] ?? points[0].upperBound, block.xRange?.[1] ?? points[points.length - 1].upperBound, 10, points.map((p) => p.upperBound));
+  const y = niceAxis(0, block.yRange?.[1] ?? Math.max(...points.map((p) => p.cumulativeFrequency)), 10, points.map((p) => p.cumulativeFrequency));
   const width = 420;
   const height = 320;
   const padding = { top: 14, right: 16, bottom: 52, left: block.yLabel ? 62 : 46 };

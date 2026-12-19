@@ -124,8 +124,9 @@ function answerParts(text: string): string[] {
  */
 function partKey(part: string): string {
   const plain = plainAnswer(part)
-    .replace(/maximum|max/g, "#max")
-    .replace(/minimum|min/g, "#min")
+    // Not inside another word: the "min" of "minute" became a marker and "3 students per minute" no longer read as 3.
+    .replace(/maximum|max(?![a-z])/g, "#max")
+    .replace(/minimum|min(?![a-z])/g, "#min")
     .replace(/(?<=\d),(?=\d{3}(?!\d))/g, "")
     .replace(/£/g, "");
   const words = plain.replace(/(?<!#)(?!(?:sin|cos|tan|log)(?![a-z]))[a-z]{3,}/g, "");
@@ -300,7 +301,10 @@ function wordKey(text: string): string {
     .replace(/\$|\\text\{|\}/g, " ")
     .replace(/[-_]/g, " ")
     .split(/\s+/)
-    .filter((w) => w && !["the", "a", "an", "of", "line"].includes(w))
+    .filter(Boolean)
+    // "a" is a word to drop only before another word: last, it is a label ("Group A"), and
+    // dropping it made "Group A" match "Group B".
+    .filter((w, i, all) => !["the", "an", "of", "line"].includes(w) && !(w === "a" && i < all.length - 1))
     .join("");
 }
 
@@ -669,6 +673,15 @@ export function answerMatches(supplied: string, expected: string): boolean {
     const got = typedRecurring(supplied, wantRecurring) ?? (recurringDigits(supplied) === wantRecurring ? true : null);
     if (got !== null) return got;
   }
+
+  // A class written by its ends: "10-20" or "10 to 20" for 10 ≤ s < 20.
+  const wantClass = /^(-?\d+(?:\.\d+)?)(?:<=|<)[a-z](?:<=|<)(-?\d+(?:\.\d+)?)$/.exec(want.replace(UNITS, ""));
+  const gotClass = wantClass ? /^(-?\d+(?:\.\d+)?)\s*(?:-|–|to)\s*(-?\d+(?:\.\d+)?)\s*[a-z]*$/i.exec(supplied.trim()) : null;
+  if (wantClass && gotClass) return Number(wantClass[1]) === Number(gotClass[1]) && Number(wantClass[2]) === Number(gotClass[2]);
+
+  // An amount in thousands: "£10,500" or "10500" for "10.5 thousand pounds".
+  const inThousands = (t: string) => t.replace(/(\d+(?:\.\d+)?)\$?\s*thousand/gi, (_, n) => String(Number(n) * 1000));
+  if (inThousands(expected) !== expected && answerMatches(inThousands(supplied), inThousands(expected))) return true;
 
   // "x" typed for "×": "4.5 x 10^6", "2 x 2 x 3 x 7".
   if (/\\times|×/.test(expected) && /[\d)]\s*[xX]\s*[\d(]/.test(supplied)) {

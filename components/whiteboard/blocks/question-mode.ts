@@ -21,21 +21,29 @@ export function barScale(values: number[]): { max: number; step: number; labelEv
   if (top <= 0 || values.some((v) => !Number.isFinite(v) || v < 0)) return null;
   const steps = [1000, 500, 250, 200, 100, 50, 25, 20, 10, 5, 2, 1, 0.5, 0.25, 0.2, 0.1];
   const lands = (v: number, step: number) => Math.abs(v / step - Math.round(v / step)) < 1e-6;
-  const step = steps.find((s) => top / s <= 20 && top / s >= 2 && values.every((v) => lands(v, s)));
+  // Up to 30 lines: bars of 24, 18 and 15 land only on a step of 1, and were
+  // drawn with each value printed on top instead of a scale to read.
+  const step = steps.find((s) => top / s <= 30 && top / s >= 2 && values.every((v) => lands(v, s)));
   if (!step) return null;
   const max = Math.ceil(top / step) * step;
-  return { max, step, labelEvery: max / step > 10 ? 2 : 1 };
+  const lines = max / step;
+  return { max, step, labelEvery: lines > 24 ? 5 : lines > 10 ? 2 : 1 };
 }
 
 /**
  * A scale from lo to hi as on graph paper: labelled steps of 1, 2, 2.5 or 5
  * times a power of ten, with at most `most` of them, and finer lines between.
+ * The finer lines fall on every one of `values` (the values a pupil reads off)
+ * when a split of the step can do that: with labels every 10, a median of 25
+ * fell between the lines at 24 and 26, so the lines go every 5 instead.
  */
-export function niceAxis(lo: number, hi: number, most = 10): { from: number; to: number; step: number; minor: number } {
+export function niceAxis(lo: number, hi: number, most = 10, values: number[] = []): { from: number; to: number; step: number; minor: number } {
   const span = Math.max(hi - lo, 1e-9);
   const steps = [0.1, 0.2, 0.25, 0.5, 1, 2, 2.5, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000, 10000, 20000, 50000];
   const step = steps.find((s) => span / s <= most) ?? 100000;
-  const minor = step / (String(step).replace(/0|\./g, "") === "2" ? 4 : 5);
+  const usual = step / (String(step).replace(/0|\./g, "") === "2" ? 4 : 5);
+  const lands = (m: number) => values.every((v) => !Number.isFinite(v) || Math.abs(v / m - Math.round(v / m)) < 1e-6);
+  const minor = lands(usual) ? usual : [2, 4, 5, 10].map((n) => step / n).find(lands) ?? usual;
   const round = (v: number) => Math.round(v * 1e6) / 1e6;
   return { from: round(Math.floor(lo / step) * step), to: round(Math.ceil(hi / step) * step), step, minor: round(minor) };
 }

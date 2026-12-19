@@ -251,6 +251,13 @@ export interface ProbabilityTreeBlock {
   highlightPaths?: number[][];
   /** Whether to show P(outcome) calculations at leaf nodes */
   showOutcomeProbabilities?: boolean;
+  /**
+   * A frequency tree: each branch's "probability" is the count at the end of it
+   * ("12", or "" for a box the pupil fills in), drawn in a box at the node with
+   * the event's name along the branch, and rootCount is the total in the first box.
+   */
+  frequencies?: boolean;
+  rootCount?: string;
 }
 
 // ── Block: Venn Diagram ───────────────────────────────────────────────────────
@@ -495,6 +502,14 @@ export interface ChartBlock {
   cumulativePoints?: CumulativeFrequencyPoint[];
   /** For pie chart */
   slices?: PieSlice[];
+  /**
+   * For a question's pie chart: what is printed in each slice besides its name.
+   * "count" prints each slice's value (the question asks for an angle, so the
+   * pupil needs the numbers); "angle" prints each slice's angle (the question
+   * asks how many, so the pupil reads the angles). Set from the question by
+   * fitDiagramToQuestion; without it, angles are printed only when the values are angles.
+   */
+  sliceValues?: "count" | "angle" | "none";
   /** Axis ranges if not auto-computed */
   xRange?: [number, number];
   yRange?: [number, number];

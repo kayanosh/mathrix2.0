@@ -340,3 +340,24 @@ describe("grade 1–7 answers", () => {
     expect(numberFromWords("x = 4")).toBeNull();
   });
 });
+
+describe("statistics answers", () => {
+  it("tells one group from another", () => {
+    expect(answerMatches("Group B", "Group B")).toBe(true);
+    expect(answerMatches("Group A", "Group B")).toBe(false);
+  });
+  it("reads a rate with minutes in it as its number", () => {
+    expect(answerMatches("3", "3 students per minute")).toBe(true);
+    expect(answerMatches("30", "3 students per minute")).toBe(false);
+  });
+  it("takes a class written by its ends", () => {
+    expect(answerMatches("10-20", "$10\\leq s<20$")).toBe(true);
+    expect(answerMatches("20 to 30", "$20<t\\leq30$ minutes")).toBe(true);
+    expect(answerMatches("20-30", "$10\\leq s<20$")).toBe(false);
+  });
+  it("takes an amount in thousands written out", () => {
+    expect(answerMatches("£10,500", "$10.5$ thousand pounds")).toBe(true);
+    expect(answerMatches("10500", "$10.5$ thousand pounds")).toBe(true);
+    expect(answerMatches("10000", "$10.5$ thousand pounds")).toBe(false);
+  });
+});

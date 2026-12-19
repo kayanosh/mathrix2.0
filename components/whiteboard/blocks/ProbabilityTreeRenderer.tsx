@@ -157,7 +157,7 @@ function SVGProbLabel({
 }
 
 export default function ProbabilityTreeRenderer({ block, baseDelay }: Props) {
-  const { rootLabel, branches, highlightPaths, showOutcomeProbabilities } = block;
+  const { rootLabel, branches, highlightPaths, showOutcomeProbabilities, frequencies, rootCount } = block;
   const maxDepth = getMaxDepth(branches);
   const totalLeaves = countLeaves(branches);
 
@@ -165,11 +165,12 @@ export default function ProbabilityTreeRenderer({ block, baseDelay }: Props) {
   // before, as a tree is drawn on paper: they used to start at the dot, and
   // the next branches ran through the names.
   const xStep = 170;
-  const gap = Math.min(130, 26 + longestEvent(branches) * 9);
+  // A frequency tree's names go along its branches and its counts in boxes at the nodes.
+  const gap = frequencies ? BOX_W + 20 : Math.min(130, 26 + longestEvent(branches) * 9);
   const height = Math.max(260, totalLeaves * 72 + 60);
   const startX = 30;
   const startY = height / 2 + 10;
-  const width = startX + maxDepth * (xStep + gap) + (showOutcomeProbabilities ? 110 : 0);
+  const width = startX + maxDepth * (xStep + gap) + (showOutcomeProbabilities ? 110 : 0) + (frequencies ? BOX_W : 0);
 
   // Flatten all paths for highlighting
   const highlightSet = new Set(
@@ -206,8 +207,10 @@ export default function ProbabilityTreeRenderer({ block, baseDelay }: Props) {
           {inlineMathToPlainText(rootLabel)}
         </motion.text>
 
-        {/* Root dot */}
-        <motion.circle
+        {/* Root: the total in a box on a frequency tree, else a dot */}
+        {frequencies ? (
+          <CountBox x={startX} y={startY} count={rootCount ?? ""} color={LEVEL_COLORS[0]} />
+        ) : <motion.circle
           cx={startX}
           cy={startY}
           r={6}
@@ -215,14 +218,15 @@ export default function ProbabilityTreeRenderer({ block, baseDelay }: Props) {
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ delay: baseDelay, type: "spring" }}
-        />
+        />}
 
         {/* Branches */}
         <BranchGroup
           branches={branches}
-          x={startX}
+          x={frequencies ? startX + BOX_W : startX}
           y={startY}
           level={0}
+          frequencies={frequencies}
           xStep={xStep}
           gap={gap}
           ySpan={height - 70}
@@ -253,7 +257,9 @@ function BranchGroup({
   showOutcomeProbs,
   pathProbability,
   pathWritten,
+  frequencies,
 }: {
+  frequencies?: boolean;
   branches: TreeBranch[];
   x: number;
   y: number;
@@ -319,6 +325,16 @@ function BranchGroup({
               transition={{ delay, duration: 0.4 }}
             />
 
+            {frequencies ? (
+              <>
+                {/* A frequency tree: the name along the branch, the count in a box at its end */}
+                <text x={fracX} y={fracY} textAnchor="middle" dominantBaseline="middle" fill={INK} fontSize="15" fontWeight="600">
+                  {inlineMathToPlainText(branch.event)}
+                </text>
+                <CountBox x={nextX} y={branchY} count={String(branch.probability ?? "").trim()} color={color} />
+              </>
+            ) : (
+            <>
             {/* Probability label — positioned along the branch */}
             <SVGProbLabel
               latex={branch.probability}
@@ -357,6 +373,8 @@ function BranchGroup({
             >
               {inlineMathToPlainText(branch.event)}
             </motion.text>
+            </>
+            )}
 
             {/* Outcome probability at leaves */}
             {showOutcomeProbs &&
@@ -381,8 +399,9 @@ function BranchGroup({
             {/* Recurse into children */}
             {branch.children && branch.children.length > 0 && (
               <BranchGroup
+                frequencies={frequencies}
                 branches={branch.children}
-                x={nextX + gap}
+                x={frequencies ? nextX + BOX_W : nextX + gap}
                 y={branchY}
                 level={level + 1}
                 xStep={xStep}
@@ -404,6 +423,22 @@ function BranchGroup({
 }
 
 /* ── Helpers ──────────────────────────────────────────── */
+const BOX_W = 46;
+
+/** A frequency tree's count in a box whose left edge is at x; an empty box is for the pupil to fill. */
+function CountBox({ x, y, count, color }: { x: number; y: number; count: string; color: string }) {
+  return (
+    <g>
+      <rect x={x} y={y - 15} width={BOX_W} height={30} rx={5} fill="#ffffff" stroke={color} strokeWidth="2" />
+      {count && (
+        <text x={x + BOX_W / 2} y={y} textAnchor="middle" dominantBaseline="middle" fill={INK} fontSize="16" fontWeight="700">
+          {count}
+        </text>
+      )}
+    </g>
+  );
+}
+
 function getMaxDepth(branches: TreeBranch[]): number {
   if (branches.length === 0) return 0;
   return (
