@@ -11,15 +11,15 @@ export async function generateMetadata({ params }: { params: Promise<{ topic: st
 }
 
 /** One A-level topic's practice. The questions are sent with the page: they're written by hand, not generated. */
-export default async function ALevelTopicPage({ params, searchParams }: { params: Promise<{ topic: string }>; searchParams: Promise<{ set?: string }> }) {
+export default async function ALevelTopicPage({ params, searchParams }: { params: Promise<{ topic: string }>; searchParams: Promise<{ set?: string; sub?: string }> }) {
   const topic = alevelTopicById((await params).topic);
   if (!topic) notFound();
-  const requested = (await searchParams).set;
+  const { set: requested, sub } = await searchParams;
   const set: ALevelSet = requested === "practice" || requested === "exam" ? requested : "warm-up";
   return (
-    <div className="min-h-screen bg-white text-gray-900">
+    <div className="min-h-screen bg-gray-50/60 text-gray-900">
       <ALevelHeader back={{ href: "/a-level", label: "A-level Maths" }} />
-      <TopicPractice topic={topic} questions={questionsForTopic(topic.id)} initialSet={set} />
+      <TopicPractice topic={topic} questions={questionsForTopic(topic.id)} initialSet={set} initialSubtopic={sub ?? null} />
     </div>
   );
 }
