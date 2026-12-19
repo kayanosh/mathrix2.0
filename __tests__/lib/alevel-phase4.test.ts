@@ -29,7 +29,7 @@ describe("A-level past papers", () => {
   it("links only the boards' own sites, over https", () => {
     for (const p of ALEVEL_PAST_PAPERS)
       for (const url of [p.questionPaper, p.markScheme].filter(Boolean) as string[])
-        expect(url).toMatch(/^https:\/\/(filestore\.aqa\.org\.uk|cdn\.sanity\.io\/files\/p28bar15|www\.ocr\.org\.uk)\//);
+        expect(url).toMatch(/^https:\/\/(filestore\.aqa\.org\.uk|cdn\.sanity\.io\/files\/p28bar15|qualifications\.pearson\.com|www\.ocr\.org\.uk)\//);
   });
   it("lists each series once, newest first, papers in order", () => {
     const series = alevelPaperSeries("AQA", "A-level");

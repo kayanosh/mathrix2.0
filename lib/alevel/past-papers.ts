@@ -9,12 +9,15 @@ import generated from "./past-papers.generated.json";
 import type { ALevelBoard } from "@/lib/alevel/syllabus";
 
 export type PaperLevel = "A-level" | "AS";
+/** The summer series, or the autumn one (Edexcel's 2020 autumn series was sat in October). */
+export type ALevelPaperMonth = "June" | "October" | "November";
 
 export interface ALevelPastPaper {
   board: ALevelBoard;
   level: PaperLevel;
   year: number;
-  month: "June" | "November";
+  month: ALevelPaperMonth;
+  /** The board's own paper number: Edexcel's applied papers are 31 and 32 (AS: 21 and 22). */
   paper: number;
   name: string;
   questionPaper: string;
@@ -46,8 +49,7 @@ export const ALEVEL_PAPER_BOARDS: ALevelPaperBoard[] = [
     codes: { "A-level": "9MA0", AS: "8MA0" },
     indexUrl:
       "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/mathematics-2017.coursematerials.html#%2FfilterQuery=category:Pearson-UK:Category%2FExam-materials",
-    indexLabel: "Edexcel's papers on pearson.com",
-    note: "Pearson lists its papers only on its own course-materials page, so they're linked from there rather than one by one. Choose Exam materials, then the series. Pearson keeps the newest series for teachers for a few months.",
+    indexLabel: "All Edexcel papers on pearson.com",
   },
   {
     board: "OCR A",
@@ -72,7 +74,7 @@ export const ALEVEL_PAPERS_CHECKED_ON: string = generated.checkedOn;
 export interface ALevelPaperSeries {
   label: string;
   year: number;
-  month: "June" | "November";
+  month: ALevelPaperMonth;
   papers: ALevelPastPaper[];
 }
 
@@ -87,5 +89,6 @@ export function alevelPaperSeries(board: ALevelBoard, level: PaperLevel, papers:
   }
   return [...groups.values()]
     .map((g) => ({ ...g, papers: [...g.papers].sort((a, b) => a.paper - b.paper) }))
-    .sort((a, b) => b.year - a.year || (a.month === b.month ? 0 : a.month === "November" ? -1 : 1));
+    // The autumn series comes after June in the same year.
+    .sort((a, b) => b.year - a.year || (a.month === b.month ? 0 : a.month === "June" ? 1 : -1));
 }

@@ -108,6 +108,39 @@ describe("where each solution goes", () => {
   it("says when a part is not on the paper", () => {
     expect(planPlacements([edexcel], ["9(c)"])[0]).toMatchObject({ working: null, answer: null });
   });
+
+  it("writes on AQA's A-level lines, printed as underscores, rather than below them", () => {
+    // AQA June 2025 A-level Paper 1, page 5: no Answer label, nine lines of underscores.
+    const lines = [126, 153, 179, 205, 232, 258, 285, 311, 337].map((y): [number, number, number, string] => [y, 105, 432, "_".repeat(85)]);
+    const alevel = page([
+      [86, 51, 6, "5"],
+      [86, 102, 20, "Find"],
+      [100, 484, 50, "[3 marks]"],
+      ...lines,
+      [377, 51, 6, "6"],
+      [377, 102, 300, "An arithmetic series has first term 3 and common difference"],
+    ]);
+    const [q5] = planPlacements([alevel], ["5"]);
+    expect(q5.answer).toBeNull();
+    expect(q5.working!.top).toBeLessThan(126);
+    expect(q5.working!.bottom).toBeGreaterThan(337);
+  });
+
+  it("does not take a printed equation, 'y = aˣ', for a line to write y's value on", () => {
+    // AQA June 2025 A-level Paper 1, page 6.
+    const sketch = page([
+      [78, 51, 6, "7"],
+      [78, 102, 70, "It is given that"],
+      [104, 102, 160, "Sketch the graph with equation"],
+      [131, 274, 6, "y"],
+      [131, 283, 6, "="],
+      [131, 293, 6, "a "],
+      [126, 300, 5, "x"],
+      [157, 102, 80, "on the axes below."],
+      [170, 484, 50, "[2 marks]"],
+    ]);
+    expect(planPlacements([sketch], ["7"])[0].answer).toBeNull();
+  });
 });
 
 describe("circling and ticking", () => {

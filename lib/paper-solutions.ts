@@ -18,11 +18,12 @@
  * question wording is not reproduced: the pupil reads the solutions next to the
  * board's own paper.
  *
- * A paper is identified by a short id made from the past-paper list, so the
- * only documents a model is ever sent are the two official PDFs of a paper on
- * that list.
+ * A paper is identified by a short id made from the past-paper lists (GCSE
+ * and A-level), so the only documents a model is ever sent are the two
+ * official PDFs of a paper on one of those lists.
  */
 import { PAST_PAPERS, tierName, type PastPaper } from "./past-papers";
+import { ALEVEL_PAPER_BOARDS, ALEVEL_PAST_PAPERS, type ALevelPastPaper, type PaperLevel } from "./alevel/past-papers";
 import { mathsInDollars } from "./maths-text";
 import { plainLanguage } from "./plain-language";
 import { PLAIN_ENGLISH_RULES } from "./prompts/plain-english";
@@ -31,6 +32,31 @@ import { PLAIN_ENGLISH_RULES } from "./prompts/plain-english";
 const SOLUTIONS_VERSION = 3;
 /** Fewer worked answers than this and the paper was not read properly. */
 export const SOLUTIONS_MIN_ITEMS = 8;
+
+/** A GCSE or International GCSE paper (with a tier), or an A-level or AS paper (with a level). */
+export type SolutionsPaper = PastPaper | ALevelPastPaper;
+export type SolutionsBoard = SolutionsPaper["board"];
+
+export function isALevelPaper(paper: Pick<SolutionsPaper, "board">): paper is ALevelPastPaper {
+  return "level" in paper;
+}
+
+/** Every paper solutions can be written for. */
+export const SOLUTIONS_PAPERS: readonly SolutionsPaper[] = [...PAST_PAPERS, ...ALEVEL_PAST_PAPERS];
+
+/**
+ * Whether the question paper has room to write the answers in. OCR's A-level
+ * and AS papers do not: students answer in a separate Printed Answer Booklet,
+ * so their solutions are shown written out rather than on the paper.
+ */
+export function hasAnswerSpace(paper: Pick<SolutionsPaper, "board"> & { level?: PaperLevel }): boolean {
+  return !(paper.level && /^OCR/.test(paper.board));
+}
+
+/** "Calculator" or "Non-calculator". Every A-level and AS Maths paper allows a calculator. */
+export function paperNote(paper: SolutionsPaper): string {
+  return isALevelPaper(paper) ? "Calculator" : paper.note;
+}
 
 export interface SolutionItem {
   /** The question reference as printed on the paper: "7", "12(a)", "3(b)(ii)". */
@@ -45,10 +71,13 @@ export interface SolutionItem {
 
 export interface PaperSolutions {
   paperId: string;
-  board: PastPaper["board"];
+  board: SolutionsBoard;
   year: number;
-  month: PastPaper["month"];
-  tier: PastPaper["tier"];
+  month: SolutionsPaper["month"];
+  /** A GCSE paper's tier. */
+  tier?: PastPaper["tier"];
+  /** An A-level paper's level, "A-level" or "AS". */
+  level?: PaperLevel;
   paperName: string;
   note: string;
   items: SolutionItem[];
@@ -59,48 +88,71 @@ export interface PaperSolutions {
   generatedAt: string;
 }
 
-export function paperId(paper: Pick<PastPaper, "board" | "year" | "month" | "tier" | "paper">): string {
+type PaperKey =
+  | Pick<PastPaper, "board" | "year" | "month" | "tier" | "paper">
+  | Pick<ALevelPastPaper, "board" | "year" | "month" | "level" | "paper">;
+
+/**
+ * "aqa-2022-june-higher-1" for a GCSE paper (unchanged, so saved solutions
+ * keep their keys); "alevel-ocr-b-mei-2023-june-2" or "as-aqa-2019-june-1"
+ * for an A-level or AS paper.
+ */
+export function paperId(paper: PaperKey): string {
+  if ("level" in paper) {
+    const board = paper.board.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return [paper.level === "AS" ? "as" : "alevel", board, paper.year, paper.month, paper.paper].join("-").toLowerCase();
+  }
   return [paper.board.replace(/\s+/g, "-"), paper.year, paper.month, paper.tier, paper.paper].join("-").toLowerCase();
 }
 
-/** The paper with this id, if it is on the list and has a mark scheme to check against. */
-export function findPaper(id: unknown, papers: PastPaper[] = PAST_PAPERS): PastPaper | null {
+/** The paper with this id, if it is on a list and has a mark scheme to check against. */
+export function findPaper<P extends SolutionsPaper = SolutionsPaper>(id: unknown, papers: readonly P[] = SOLUTIONS_PAPERS as readonly P[]): P | null {
   if (typeof id !== "string" || id.length > 60) return null;
   return papers.find((paper) => paperId(paper) === id.toLowerCase() && Boolean(paper.markScheme)) ?? null;
 }
 
-export function solutionsHref(paper: PastPaper): string {
-  return `/exam-papers/solutions?paper=${encodeURIComponent(paperId(paper))}`;
+export function solutionsHref(paper: SolutionsPaper): string {
+  const page = isALevelPaper(paper) ? "/a-level/past-papers/solutions" : "/exam-papers/solutions";
+  return `${page}?paper=${encodeURIComponent(paperId(paper))}`;
 }
 
-export function solutionsKey(paper: PastPaper, stage: "final" | "draft" = "final"): string {
+export function solutionsKey(paper: SolutionsPaper, stage: "final" | "draft" = "final"): string {
   return ["paper-solutions", `v${SOLUTIONS_VERSION}`, paperId(paper), stage].join(":");
 }
 
 /** The only places a paper's PDFs may be fetched from. */
-const OFFICIAL_HOSTS: Record<PastPaper["board"], RegExp> = {
+const OFFICIAL_HOSTS: Record<SolutionsBoard, RegExp> = {
   AQA: /^https:\/\/(?:filestore\.aqa\.org\.uk|cdn\.sanity\.io\/files\/p28bar15)\//,
   Edexcel: /^https:\/\/qualifications\.pearson\.com\//,
   OCR: /^https:\/\/www\.ocr\.org\.uk\//,
   Eduqas: /^https:\/\/pastpapers\.download\.wjec\.co\.uk\//,
   "Edexcel IGCSE": /^https:\/\/qualifications\.pearson\.com\//,
   "Cambridge IGCSE": /^https:\/\/www\.cambridgeinternational\.org\//,
+  "OCR A": /^https:\/\/www\.ocr\.org\.uk\//,
+  "OCR B (MEI)": /^https:\/\/www\.ocr\.org\.uk\//,
 };
 
-export function isOfficialUrl(board: PastPaper["board"], url: string): boolean {
-  return OFFICIAL_HOSTS[board].test(url) && /\.pdf$/i.test(url);
+export function isOfficialUrl(board: SolutionsBoard, url: string): boolean {
+  return Boolean(OFFICIAL_HOSTS[board]?.test(url)) && /\.pdf$/i.test(url);
 }
 
-export function paperTitle(paper: Pick<PastPaper, "board" | "year" | "month" | "tier" | "name">): string {
+/** "AQA June 2022 Higher Paper 1", or "AQA June 2023 A-level (7357) Paper 1 (Pure)". */
+export function paperTitle(paper: SolutionsPaper): string {
+  if (isALevelPaper(paper)) {
+    const code = ALEVEL_PAPER_BOARDS.find((b) => b.board === paper.board)?.codes[paper.level];
+    return `${paper.board} ${paper.month} ${paper.year} ${paper.level}${code ? ` (${code})` : ""} ${paper.name}`;
+  }
   return `${paper.board} ${paper.month} ${paper.year} ${tierName(paper.board, paper.tier)} ${paper.name}`;
 }
 
 // ── Writing ─────────────────────────────────────────────────────────────────
 
-export function buildSolutionsPrompt(paper: PastPaper): string {
-  return `You are an expert GCSE Maths teacher writing a worked-solutions paper for pupils.
+export function buildSolutionsPrompt(paper: SolutionsPaper): string {
+  const alevel = isALevelPaper(paper);
+  const note = paperNote(paper);
+  return `You are an expert ${alevel ? "A-level" : "GCSE"} Maths teacher writing a worked-solutions paper for ${alevel ? "students" : "pupils"}.
 
-You are given two PDFs: the ${paperTitle(paper)} question paper (${paper.note.toLowerCase()}), and the exam board's official mark scheme for it.
+You are given two PDFs: the ${paperTitle(paper)} ${alevel ? "Maths " : ""}question paper (${note.toLowerCase()}), and the exam board's official mark scheme for it.
 
 Write a worked solution for EVERY question and every part of every question on the paper, in order.
 
@@ -111,8 +163,8 @@ THE MARK SCHEME IS THE AUTHORITY
 
 HOW TO WRITE THE WORKING
 • Write for a pupil who got the question wrong and wants to see how it is done.
-• One short step per line, in plain everyday English: say what you do, then show it. Three to six steps for most questions; one step is enough for a one-mark question.
-• ${paper.note === "Non-calculator" ? "This is a NON-CALCULATOR paper. Every step must be one a pupil can do by hand. Never work out a large power, product or division in full when a rule gives the answer directly: for $3^{12} \\div 3^{7}$ take the powers away to get $3^{5}$, do not write out $531441 \\div 2187$." : "This is a calculator paper: say what to type where a calculator is used."}
+• One short step per line, in plain everyday English: say what you do, then show it. ${alevel ? "Three to eight steps for most parts; a long proof or a many-mark part may need more" : "Three to six steps for most questions"}; one step is enough for a one-mark question.
+• ${note === "Non-calculator" ? "This is a NON-CALCULATOR paper. Every step must be one a pupil can do by hand. Never work out a large power, product or division in full when a rule gives the answer directly: for $3^{12} \\div 3^{7}$ take the powers away to get $3^{5}$, do not write out $531441 \\div 2187$." : alevel ? "A calculator is allowed, but the marks are for the method: show every algebraic step a mark scheme looks for, and where a question says \"show that\", \"prove\", \"use algebra\", \"hence\" or \"show your working\", never let a calculator do the step being tested. Give answers to the accuracy the question asks for (3 significant figures when it does not say)." : "This is a calculator paper: say what to type where a calculator is used."}
 • UK spelling ("labelled", "centre", "metres").
 • When a value is read from a diagram, graph or table on the paper, say so: "From the diagram, angle $ABC = 40°$."
 • For "show that", "prove" and "explain" questions, write out the full argument as the working and put a short closing statement in "answer".
@@ -165,7 +217,8 @@ export function parseSolutions(raw: string): SolutionItem[] {
     const marks = Math.round(Number(e.marks));
     items.push({
       ref,
-      marks: Number.isFinite(marks) && marks >= 1 && marks <= 10 ? marks : null,
+      // A-level parts go up to a dozen marks or so; GCSE ones rarely past six.
+      marks: Number.isFinite(marks) && marks >= 1 && marks <= 20 ? marks : null,
       working: (Array.isArray(e.working) ? e.working : [])
         .map(text)
         .filter(Boolean)
@@ -180,7 +233,7 @@ export function parseSolutions(raw: string): SolutionItem[] {
 
 // ── Checking against the mark scheme ────────────────────────────────────────
 
-export function buildSolutionsCheckPrompt(paper: PastPaper): string {
+export function buildSolutionsCheckPrompt(paper: SolutionsPaper): string {
   return `You are checking a worked-solutions paper against the official mark scheme before it is given to pupils.
 
 You are given the exam board's mark scheme for the ${paperTitle(paper)} paper as a PDF, and a list of final answers from our worked solutions.
@@ -235,7 +288,7 @@ export const WITHHELD_ANSWER = "See the official mark scheme for this question."
  * method is the thing to avoid, and the official mark scheme is one tap away.
  */
 export function assembleSolutions(
-  paper: PastPaper,
+  paper: SolutionsPaper,
   items: SolutionItem[],
   confirmed: Set<string> | null,
   now: Date = new Date(),
@@ -250,9 +303,9 @@ export function assembleSolutions(
     board: paper.board,
     year: paper.year,
     month: paper.month,
-    tier: paper.tier,
+    ...(isALevelPaper(paper) ? { level: paper.level } : { tier: paper.tier }),
     paperName: paper.name,
-    note: paper.note,
+    note: paperNote(paper),
     items: finished,
     checked: confirmed !== null,
     withheld: confirmed === null ? 0 : finished.filter((item) => !item.confirmed).length,

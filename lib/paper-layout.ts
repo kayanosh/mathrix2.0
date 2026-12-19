@@ -140,9 +140,13 @@ function printedAfter(suffix: string): string[] {
     .split(/\s+/)
     .filter((t) => t && !/^\[\d+\]$|^\(\d+\)$/.test(t));
 }
-/** Marks and margin notes: not the part's own words. */
+/**
+ * Marks and margin notes: not the part's own words. Nor a writing line printed
+ * as underscores, as AQA's A-level papers print theirs: that is the space to
+ * write in.
+ */
 const NOT_QUESTION_TEXT =
-  /^\(\d+\)$|^\[\d+(?: marks?)?\]$|^\(Total for Question|^Do not write|^outside the$|^box$|^Turn over|^Total for|^DO NOT WRITE/i;
+  /^\(\d+\)$|^\[\d+(?: marks?)?\]$|^\(Total for Question|^Do not write|^outside the$|^box$|^Turn over|^Total for|^DO NOT WRITE|^_{5,}$/i;
 
 /** Page furniture at the very top and bottom: page numbers, barcodes, codes. */
 function inBody(page: PdfPage, item: PdfText): boolean {
@@ -243,8 +247,11 @@ export function findAnchors(pages: PdfPage[]): Anchor[] {
         const eq = body.find((o) => o.str.trim() === "=" && Math.abs(o.y - item.y) < 3 && o.x > item.x && o.x - item.x < 20);
         const line = body.filter((o) => Math.abs(o.y - item.y) < 3);
         const onlyLabels = line.every((o) => /^[a-z]$|^=$/i.test(o.str.trim()));
-        if (eq && onlyLabels) {
-          const nextLabel = line.filter((o) => /^[a-z]$/i.test(o.str.trim()) && o.x > item.x).sort((a, b) => a.x - b.x)[0];
+        const nextLabel = eq && line.filter((o) => /^[a-z]$/i.test(o.str.trim()) && o.x > item.x).sort((a, b) => a.x - b.x)[0];
+        // Room to write after the "=": a printed equation, "y = aˣ", has its
+        // right-hand side straight after it.
+        const room = eq && (!nextLabel || nextLabel.x - (eq.x + eq.w) > 40);
+        if (eq && onlyLabels && room) {
           const start = eq.x + eq.w + 6;
           const maxRight = nextLabel ? nextLabel.x - 10 : page.width * 0.82;
           anchors.push({ kind: "slot", label: s, page: p, x: start, y: item.y, w: maxRight - start, maxRight, insideBrackets: false, printed: [] });

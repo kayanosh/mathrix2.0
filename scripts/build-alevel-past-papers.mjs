@@ -15,7 +15,7 @@
  * AQA names its files to a pattern, so its links are worked out and checked.
  * OCR's are read from OCR's own pages. Pearson lists Edexcel's only through a
  * script on its course-materials page, with file names that can't be worked
- * out, so Edexcel is linked by that page rather than paper by paper.
+ * out, so they are written down here (EDEXCEL_FILES) and checked.
  */
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -147,6 +147,122 @@ async function aqaListed(code) {
   return checked([...found.values()]);
 }
 
+// ── Edexcel 9MA0 (A-level) and 8MA0 (AS) ────────────────────────────────────
+// Pearson names each file by a date that can't be worked out, and spelled them
+// differently from series to series, so the names are written down here, read
+// from Pearson's own course-materials page.
+//
+// To add a series: open
+//   https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/mathematics-2017.coursematerials.html
+// choose "Exam materials", then "Expand all", and copy the file names of each
+// paper's question paper and mark scheme (the standard versions, not the
+// modified ones). Files under /content/dam/secure/ are for teachers only.
+//
+// From 2019 the applied paper is two: 31/32 at A-level, 21/22 at AS. The
+// autumn 2020 series was sat in October.
+const EDEXCEL_FOLDER = "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials";
+const EDEXCEL_NAMES = {
+  "A-level": {
+    1: "Paper 1 (Pure Mathematics 1)",
+    2: "Paper 2 (Pure Mathematics 2)",
+    3: "Paper 3 (Statistics and Mechanics)",
+    31: "Paper 31 (Statistics)",
+    32: "Paper 32 (Mechanics)",
+  },
+  AS: { 1: "Paper 1 (Pure Mathematics)", 2: "Paper 2 (Statistics and Mechanics)", 21: "Paper 21 (Statistics)", 22: "Paper 22 (Mechanics)" },
+};
+/** [level, paper, question paper, mark scheme] for each series. */
+const EDEXCEL_FILES = {
+  "2025-June": [
+    ["A-level", 1, "9ma0-01-que-20250605.pdf", "9ma0-01-rms-20250814.pdf"],
+    ["A-level", 2, "9ma0-02-que-20250613.pdf", "9ma0-02-rms-20250814.pdf"],
+    ["A-level", 31, "9ma0-31-que-20250620.pdf", "9ma0-31-rms-20250814.pdf"],
+    ["A-level", 32, "9ma0-32-que-20250620.pdf", "9ma0-32-rms-20250814.pdf"],
+    ["AS", 1, "8ma0-01-que-20250516.pdf", "8ma0-01-rms-20250814.pdf"],
+    ["AS", 21, "8ma0-21-que-20250524.pdf", "8ma0-21-rms-20250814.pdf"],
+    ["AS", 22, "8ma0-22-que-20250524.pdf", "8ma0-22-rms-20250814.pdf"],
+  ],
+  "2024-June": [
+    ["A-level", 1, "9ma0-01-que-20240605.pdf", "9ma0-01-rms-20240815.pdf"],
+    ["A-level", 2, "9ma0-02-que-20240612.pdf", "9ma0-02-rms-20240815.pdf"],
+    ["A-level", 31, "9ma0-31-que-20240621.pdf", "9ma0-31-rms-20240815.pdf"],
+    ["A-level", 32, "9ma0-32-que-20240621.pdf", "9ma0-32-rms-20240815.pdf"],
+    ["AS", 1, "8ma0-01-que-20240517.pdf", "8ma0-01-rms-20240815.pdf"],
+    ["AS", 21, "8ma0-21-que-20240524.pdf", "8ma0-21-rms-20240815.pdf"],
+    ["AS", 22, "8ma0-22-que-20240524.pdf", "8ma0-22-rms-20240815.pdf"],
+  ],
+  "2023-June": [
+    ["A-level", 1, "9ma0-01-que-20230607.pdf", "9ma0-01-rms-20230817.pdf"],
+    ["A-level", 2, "9ma0-02-que-20230614.pdf", "9ma0-02-rms-20230817.pdf"],
+    ["A-level", 31, "9ma0-31-que-20230621.pdf", "9ma0-31-rms-20230817.pdf"],
+    ["A-level", 32, "9ma0-32-que-20230621.pdf", "9ma0-32-rms-20230817.pdf"],
+    ["AS", 1, "8ma0-01-que-20230519.pdf", "8ma0-01-rms-20230817.pdf"],
+    ["AS", 21, "8ma0-21-que-20230526.pdf", "8ma0-21-rms-20230817.pdf"],
+    ["AS", 22, "8ma0-22-que-20230526.pdf", "8ma0-22-rms-20230817.pdf"],
+  ],
+  "2022-June": [
+    ["A-level", 1, "9ma0-01-que-20220608.pdf", "9ma0-01-rms-20220818.pdf"],
+    ["A-level", 2, "9ma0-02-que-20220615.pdf", "9ma0-02-rms-20220818.pdf"],
+    ["A-level", 31, "9ma0-31-que-20220622.pdf", "9ma0-31-rms-20220818.pdf"],
+    ["A-level", 32, "9ma0-32-que-20220622.pdf", "9ma0-32-rms-20220818.pdf"],
+    ["AS", 1, "8ma0-01-que-20220520.pdf", "8ma0-01-rms-20220818.pdf"],
+    ["AS", 21, "8ma0-21-que-20220609.pdf", "8ma0-21-rms-20220818.pdf"],
+    ["AS", 22, "8ma0-22-que-20220609.pdf", "8ma0-22-rms-20220818.pdf"],
+  ],
+  "2021-November": [
+    ["A-level", 1, "9MA0_01_que_20211007.pdf", "9MA0_01_rms_20211216.pdf"],
+    ["A-level", 2, "9MA0_02_que_20211014.pdf", "9MA0_02_rms_20211216.pdf"],
+    ["A-level", 31, "9MA0_31_que_20211019.pdf", "9MA0_31_rms_20211216.pdf"],
+    ["A-level", 32, "9MA0_32_que_20211019.pdf", "9MA0_32_rms_20211216.pdf"],
+    ["AS", 1, "8MA0_01_que_20211007.pdf", "8MA0_01_rms_20211216.pdf"],
+    ["AS", 21, "8MA0_21_que_20211014.pdf", "8MA0_21_rms_20211216.pdf"],
+    ["AS", 22, "8MA0_22_que_20211014.pdf", "8MA0_22_rms_20211216.pdf"],
+  ],
+  "2020-October": [
+    ["A-level", 1, "9MA0_01_que_20201008.pdf", "9MA0_01_msc_20201217.pdf"],
+    ["A-level", 2, "9MA0_02_que_20201015.pdf", "9MA0_02_msc_20201217.pdf"],
+    ["A-level", 31, "9MA0_31_que_20201020.pdf", "9MA0_31_msc_20201217.pdf"],
+    ["A-level", 32, "9MA0_32_que_20201020.pdf", "9MA0_32_msc_20201217.pdf"],
+    ["AS", 1, "8MA0_01_que_20201008.pdf", "8MA0_01_msc_20201217.pdf"],
+    ["AS", 21, "8MA0_21_que_20201015.pdf", "8MA0_21_msc_20201217.pdf"],
+    ["AS", 22, "8MA0_22_que_20201015.pdf", "8MA0_22_msc_20201217.pdf"],
+  ],
+  "2019-June": [
+    ["A-level", 1, "9MA0_01_que_20190606.pdf", "9MA0_01_rms_20190815.pdf"],
+    ["A-level", 2, "9MA0_02_que_20190613.pdf", "9MA0_02_rms_20190815.pdf"],
+    ["A-level", 31, "9MA0_31_que_20190615.pdf", "9MA0_31_rms_20190815.pdf"],
+    ["A-level", 32, "9MA0_32_que_20190615.pdf", "9MA0_32_rms_20190815.pdf"],
+    ["AS", 1, "8MA0_01_que_20190516.pdf", "8MA0_01_rms_20190815.pdf"],
+    ["AS", 21, "8MA0_21_que_20190523.pdf", "8MA0_21_rms_20190815.pdf"],
+    // Pearson's own spelling and date for this one.
+    ["AS", 22, "8MA0_22_que_20190523.pdf", "8MA0_22_mcs_20180815.pdf"],
+  ],
+  "2018-June": [
+    ["A-level", 1, "9ma0-01-que-2018.pdf", "9ma0-01-ms-2018.pdf"],
+    ["A-level", 2, "9ma0-02-que-2018.pdf", "9ma0-02-ms-2018.pdf"],
+    ["A-level", 3, "9ma0-03-que-2018.pdf", "9ma0-03-ms-2018.pdf"],
+    ["AS", 1, "8ma0-01-que-2018.pdf", "8ma0-01-ms.pdf"],
+    ["AS", 2, "8ma0-02-que-2018.pdf", "8ma0-02-ms.pdf"],
+  ],
+};
+
+async function edexcel() {
+  const entries = Object.entries(EDEXCEL_FILES).flatMap(([series, files]) => {
+    const [year, month] = series.split("-");
+    return files.map(([level, paper, que, ms]) => ({
+      board: "Edexcel",
+      level,
+      year: Number(year),
+      month,
+      paper,
+      name: EDEXCEL_NAMES[level][paper],
+      questionPaper: `${EDEXCEL_FOLDER}/${que}`,
+      markScheme: `${EDEXCEL_FOLDER}/${ms}`,
+    }));
+  });
+  return checked(entries);
+}
+
 // ── OCR A (H240, H230) and OCR B MEI (H640, H630) ───────────────────────────
 // One page per qualification lists both the A-level and the AS papers by
 // series; each link is followed by its unit code (H240/01 …), which says which.
@@ -201,9 +317,9 @@ async function ocr({ board, page, alevel, as }) {
   return checked([...found.values()].filter((e) => e.year >= 2018));
 }
 
-const BOARDS = ["AQA", "OCR A", "OCR B (MEI)"];
-const MONTH_ORDER = { November: 0, June: 1 };
-const lists = await Promise.all([aqa(), ...OCR_PAGES.map(ocr)]);
+const BOARDS = ["AQA", "Edexcel", "OCR A", "OCR B (MEI)"];
+const MONTH_ORDER = { November: 0, October: 0, June: 1 };
+const lists = await Promise.all([aqa(), edexcel(), ...OCR_PAGES.map(ocr)]);
 const papers = lists
   .flat()
   .sort(

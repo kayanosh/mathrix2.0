@@ -1,5 +1,5 @@
 {
- "checkedOn": "2026-12-14",
+ "checkedOn": "2026-12-19",
  "papers": [
   {
    "board": "AQA",
@@ -400,6 +400,546 @@
    "name": "Paper 2 (Pure and Statistics)",
    "questionPaper": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2018/june/AQA-73562-QP-JUN18.PDF",
    "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2018/june/AQA-73562-W-MS-JUN18.PDF"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2025,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure Mathematics 1)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-01-que-20250605.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-01-rms-20250814.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2025,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure Mathematics 2)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-02-que-20250613.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-02-rms-20250814.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2025,
+   "month": "June",
+   "paper": 31,
+   "name": "Paper 31 (Statistics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-31-que-20250620.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-31-rms-20250814.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2025,
+   "month": "June",
+   "paper": 32,
+   "name": "Paper 32 (Mechanics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-32-que-20250620.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-32-rms-20250814.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2024,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure Mathematics 1)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-01-que-20240605.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-01-rms-20240815.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2024,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure Mathematics 2)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-02-que-20240612.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-02-rms-20240815.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2024,
+   "month": "June",
+   "paper": 31,
+   "name": "Paper 31 (Statistics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-31-que-20240621.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-31-rms-20240815.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2024,
+   "month": "June",
+   "paper": 32,
+   "name": "Paper 32 (Mechanics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-32-que-20240621.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-32-rms-20240815.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2023,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure Mathematics 1)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-01-que-20230607.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-01-rms-20230817.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2023,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure Mathematics 2)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-02-que-20230614.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-02-rms-20230817.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2023,
+   "month": "June",
+   "paper": 31,
+   "name": "Paper 31 (Statistics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-31-que-20230621.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-31-rms-20230817.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2023,
+   "month": "June",
+   "paper": 32,
+   "name": "Paper 32 (Mechanics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-32-que-20230621.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-32-rms-20230817.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2022,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure Mathematics 1)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-01-que-20220608.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-01-rms-20220818.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2022,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure Mathematics 2)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-02-que-20220615.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-02-rms-20220818.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2022,
+   "month": "June",
+   "paper": 31,
+   "name": "Paper 31 (Statistics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-31-que-20220622.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-31-rms-20220818.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2022,
+   "month": "June",
+   "paper": 32,
+   "name": "Paper 32 (Mechanics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-32-que-20220622.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-32-rms-20220818.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2021,
+   "month": "November",
+   "paper": 1,
+   "name": "Paper 1 (Pure Mathematics 1)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9MA0_01_que_20211007.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9MA0_01_rms_20211216.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2021,
+   "month": "November",
+   "paper": 2,
+   "name": "Paper 2 (Pure Mathematics 2)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9MA0_02_que_20211014.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9MA0_02_rms_20211216.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2021,
+   "month": "November",
+   "paper": 31,
+   "name": "Paper 31 (Statistics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9MA0_31_que_20211019.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9MA0_31_rms_20211216.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2021,
+   "month": "November",
+   "paper": 32,
+   "name": "Paper 32 (Mechanics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9MA0_32_que_20211019.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9MA0_32_rms_20211216.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2020,
+   "month": "October",
+   "paper": 1,
+   "name": "Paper 1 (Pure Mathematics 1)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9MA0_01_que_20201008.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9MA0_01_msc_20201217.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2020,
+   "month": "October",
+   "paper": 2,
+   "name": "Paper 2 (Pure Mathematics 2)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9MA0_02_que_20201015.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9MA0_02_msc_20201217.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2020,
+   "month": "October",
+   "paper": 31,
+   "name": "Paper 31 (Statistics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9MA0_31_que_20201020.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9MA0_31_msc_20201217.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2020,
+   "month": "October",
+   "paper": 32,
+   "name": "Paper 32 (Mechanics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9MA0_32_que_20201020.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9MA0_32_msc_20201217.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2019,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure Mathematics 1)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9MA0_01_que_20190606.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9MA0_01_rms_20190815.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2019,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure Mathematics 2)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9MA0_02_que_20190613.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9MA0_02_rms_20190815.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2019,
+   "month": "June",
+   "paper": 31,
+   "name": "Paper 31 (Statistics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9MA0_31_que_20190615.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9MA0_31_rms_20190815.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2019,
+   "month": "June",
+   "paper": 32,
+   "name": "Paper 32 (Mechanics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9MA0_32_que_20190615.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9MA0_32_rms_20190815.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2018,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure Mathematics 1)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-01-que-2018.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-01-ms-2018.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2018,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Pure Mathematics 2)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-02-que-2018.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-02-ms-2018.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "A-level",
+   "year": 2018,
+   "month": "June",
+   "paper": 3,
+   "name": "Paper 3 (Statistics and Mechanics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-03-que-2018.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-03-ms-2018.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "AS",
+   "year": 2025,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure Mathematics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-01-que-20250516.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-01-rms-20250814.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "AS",
+   "year": 2025,
+   "month": "June",
+   "paper": 21,
+   "name": "Paper 21 (Statistics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-21-que-20250524.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-21-rms-20250814.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "AS",
+   "year": 2025,
+   "month": "June",
+   "paper": 22,
+   "name": "Paper 22 (Mechanics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-22-que-20250524.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-22-rms-20250814.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "AS",
+   "year": 2024,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure Mathematics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-01-que-20240517.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-01-rms-20240815.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "AS",
+   "year": 2024,
+   "month": "June",
+   "paper": 21,
+   "name": "Paper 21 (Statistics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-21-que-20240524.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-21-rms-20240815.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "AS",
+   "year": 2024,
+   "month": "June",
+   "paper": 22,
+   "name": "Paper 22 (Mechanics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-22-que-20240524.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-22-rms-20240815.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "AS",
+   "year": 2023,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure Mathematics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-01-que-20230519.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-01-rms-20230817.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "AS",
+   "year": 2023,
+   "month": "June",
+   "paper": 21,
+   "name": "Paper 21 (Statistics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-21-que-20230526.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-21-rms-20230817.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "AS",
+   "year": 2023,
+   "month": "June",
+   "paper": 22,
+   "name": "Paper 22 (Mechanics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-22-que-20230526.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-22-rms-20230817.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "AS",
+   "year": 2022,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure Mathematics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-01-que-20220520.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-01-rms-20220818.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "AS",
+   "year": 2022,
+   "month": "June",
+   "paper": 21,
+   "name": "Paper 21 (Statistics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-21-que-20220609.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-21-rms-20220818.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "AS",
+   "year": 2022,
+   "month": "June",
+   "paper": 22,
+   "name": "Paper 22 (Mechanics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-22-que-20220609.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-22-rms-20220818.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "AS",
+   "year": 2021,
+   "month": "November",
+   "paper": 1,
+   "name": "Paper 1 (Pure Mathematics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8MA0_01_que_20211007.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8MA0_01_rms_20211216.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "AS",
+   "year": 2021,
+   "month": "November",
+   "paper": 21,
+   "name": "Paper 21 (Statistics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8MA0_21_que_20211014.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8MA0_21_rms_20211216.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "AS",
+   "year": 2021,
+   "month": "November",
+   "paper": 22,
+   "name": "Paper 22 (Mechanics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8MA0_22_que_20211014.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8MA0_22_rms_20211216.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "AS",
+   "year": 2020,
+   "month": "October",
+   "paper": 1,
+   "name": "Paper 1 (Pure Mathematics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8MA0_01_que_20201008.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8MA0_01_msc_20201217.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "AS",
+   "year": 2020,
+   "month": "October",
+   "paper": 21,
+   "name": "Paper 21 (Statistics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8MA0_21_que_20201015.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8MA0_21_msc_20201217.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "AS",
+   "year": 2020,
+   "month": "October",
+   "paper": 22,
+   "name": "Paper 22 (Mechanics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8MA0_22_que_20201015.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8MA0_22_msc_20201217.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "AS",
+   "year": 2019,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure Mathematics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8MA0_01_que_20190516.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8MA0_01_rms_20190815.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "AS",
+   "year": 2019,
+   "month": "June",
+   "paper": 21,
+   "name": "Paper 21 (Statistics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8MA0_21_que_20190523.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8MA0_21_rms_20190815.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "AS",
+   "year": 2019,
+   "month": "June",
+   "paper": 22,
+   "name": "Paper 22 (Mechanics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8MA0_22_que_20190523.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8MA0_22_mcs_20180815.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "AS",
+   "year": 2018,
+   "month": "June",
+   "paper": 1,
+   "name": "Paper 1 (Pure Mathematics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-01-que-2018.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-01-ms.pdf"
+  },
+  {
+   "board": "Edexcel",
+   "level": "AS",
+   "year": 2018,
+   "month": "June",
+   "paper": 2,
+   "name": "Paper 2 (Statistics and Mechanics)",
+   "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-02-que-2018.pdf",
+   "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/8ma0-02-ms.pdf"
   },
   {
    "board": "OCR A",

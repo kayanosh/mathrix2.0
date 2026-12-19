@@ -6,6 +6,7 @@
  */
 import { NextRequest } from "next/server";
 import { PAST_PAPERS, type PastPaper } from "@/lib/past-papers";
+import { ALEVEL_PAST_PAPERS, type ALevelPastPaper } from "@/lib/alevel/past-papers";
 import {
   WITHHELD_ANSWER,
   assembleSolutions,
@@ -14,6 +15,7 @@ import {
   findPaper,
   isOfficialUrl,
   paperId,
+  paperTitle,
   parseSolutions,
   solutionsHref,
   solutionsKey,
@@ -83,6 +85,94 @@ describe("which paper", () => {
     expect(prompt).toMatch(/must be the answer in the mark scheme/);
     expect(prompt).toMatch(/Never reproduce the wording of a question/);
     expect(prompt).toMatch(/NON-CALCULATOR paper/);
+  });
+});
+
+describe("A-level and AS papers", () => {
+  const find = (board: string, level: string, year: number, paper: number) =>
+    ALEVEL_PAST_PAPERS.find((p) => p.board === board && p.level === level && p.year === year && p.month === "June" && p.paper === paper)!;
+  const AQA_1 = find("AQA", "A-level", 2022, 1);
+  const MEI_AS = find("OCR B (MEI)", "AS", 2023, 2);
+  const EDEXCEL_STATS = find("Edexcel", "A-level", 2023, 31);
+  const WITH_MARK_SCHEME = ALEVEL_PAST_PAPERS.filter((p) => p.markScheme);
+
+  it("lists papers from every board, Edexcel included", () => {
+    expect(new Set(WITH_MARK_SCHEME.map((p) => p.board))).toEqual(new Set(["AQA", "Edexcel", "OCR A", "OCR B (MEI)"]));
+    expect(WITH_MARK_SCHEME.length).toBeGreaterThanOrEqual(160);
+  });
+
+  it("gives every A-level paper its own id, unlike any GCSE paper's, and finds it again", () => {
+    const ids = ALEVEL_PAST_PAPERS.map(paperId);
+    expect(new Set(ids).size).toBe(ALEVEL_PAST_PAPERS.length);
+    const gcse = new Set(PAST_PAPERS.map(paperId));
+    for (const id of ids) {
+      expect(gcse.has(id)).toBe(false);
+      expect(id).toMatch(/^(alevel|as)-[a-z0-9-]+$/);
+      expect(id.length).toBeLessThanOrEqual(60);
+    }
+    for (const paper of WITH_MARK_SCHEME) expect(findPaper(paperId(paper))).toBe(paper);
+  });
+
+  it("names the level, board and paper in the id", () => {
+    expect(paperId(AQA_1)).toBe("alevel-aqa-2022-june-1");
+    expect(paperId(MEI_AS)).toBe("as-ocr-b-mei-2023-june-2");
+    expect(paperId(EDEXCEL_STATS)).toBe("alevel-edexcel-2023-june-31");
+    expect(findPaper("ALEVEL-AQA-2022-JUNE-1")).toBe(AQA_1);
+  });
+
+  it("keeps the GCSE ids and cache keys as they were, so saved GCSE solutions are found", () => {
+    expect(paperId(PAPER)).toBe("aqa-2022-june-higher-1");
+    expect(solutionsKey(PAPER)).toBe("paper-solutions:v3:aqa-2022-june-higher-1:final");
+    expect(solutionsKey(AQA_1)).toBe("paper-solutions:v3:alevel-aqa-2022-june-1:final");
+  });
+
+  it("will not write answers for an A-level paper with no mark scheme", () => {
+    const bare = ALEVEL_PAST_PAPERS.find((p) => !p.markScheme);
+    if (bare) expect(findPaper(paperId(bare))).toBeNull();
+    const made: ALevelPastPaper = { ...AQA_1, markScheme: null };
+    expect(findPaper(paperId(made), [made])).toBeNull();
+  });
+
+  it("links to the A-level solutions page", () => {
+    expect(solutionsHref(AQA_1)).toBe("/a-level/past-papers/solutions?paper=alevel-aqa-2022-june-1");
+    expect(solutionsHref(PAPER)).toMatch(/^\/exam-papers\/solutions\?/);
+  });
+
+  it("only ever fetches an A-level paper from its own board's website", () => {
+    for (const paper of WITH_MARK_SCHEME) {
+      expect(isOfficialUrl(paper.board, paper.questionPaper)).toBe(true);
+      expect(isOfficialUrl(paper.board, paper.markScheme as string)).toBe(true);
+    }
+    expect(isOfficialUrl("OCR A", "https://qualifications.pearson.com/x.pdf")).toBe(false);
+    expect(isOfficialUrl("OCR B (MEI)", "https://www.ocr.org.uk.evil.example/x.pdf")).toBe(false);
+    expect(isOfficialUrl("Edexcel", "https://www.ocr.org.uk/Images/x.pdf")).toBe(false);
+  });
+
+  it("tells the writer the level and the board's code, and that the mark scheme decides", () => {
+    expect(paperTitle(AQA_1)).toBe("AQA June 2022 A-level (7357) Paper 1 (Pure)");
+    expect(paperTitle(MEI_AS)).toMatch(/^OCR B \(MEI\) June 2023 AS \(H630\) Paper 2/);
+    const prompt = buildSolutionsPrompt(EDEXCEL_STATS);
+    expect(prompt).toContain("expert A-level Maths teacher");
+    expect(prompt).toContain("Edexcel June 2023 A-level (9MA0) Paper 31 (Statistics)");
+    expect(prompt).toMatch(/must be the answer in the mark scheme/);
+    expect(prompt).toMatch(/Never reproduce the wording of a question/);
+    expect(prompt).not.toMatch(/NON-CALCULATOR|GCSE/);
+    expect(buildSolutionsPrompt(PAPER)).toContain("expert GCSE Maths teacher");
+  });
+
+  it("records the level, not a tier, on the finished paper", () => {
+    const paper = assembleSolutions(AQA_1, [item("1"), item("2")], new Set(["1"]));
+    expect(paper.paperId).toBe("alevel-aqa-2022-june-1");
+    expect(paper.level).toBe("A-level");
+    expect(paper.tier).toBeUndefined();
+    expect(paper.note).toBe("Calculator");
+    expect(paper.withheld).toBe(1);
+    expect(assembleSolutions(PAPER, [item("1")], null).tier).toBe("higher");
+  });
+
+  it("keeps the marks of a long A-level part", () => {
+    const [only] = parseSolutions(JSON.stringify({ solutions: [{ ref: "14(b)", marks: 12, working: ["Integrate."], answer: "$4$" }] }));
+    expect(only.marks).toBe(12);
   });
 });
 
@@ -330,6 +420,17 @@ describe("/api/paper-solutions", () => {
     const res = await ask({ paper: id, step: "write" });
     expect(res.status).toBe(500);
     expect(model).not.toHaveBeenCalled();
+  });
+
+  it("writes an A-level paper from its board's own two PDFs, and saves it under its own key", async () => {
+    const alevel = ALEVEL_PAST_PAPERS.find((p) => p.board === "OCR A" && p.level === "A-level" && p.markScheme)!;
+    const alevelId = paperId(alevel);
+    expect((await ask({ paper: alevelId, step: "write" })).data).toEqual({ status: "written" });
+    expect(fetched.sort()).toEqual([alevel.markScheme, alevel.questionPaper].sort());
+    const { data } = await ask({ paper: alevelId, step: "check" });
+    expect(data.solutions.level).toBe("A-level");
+    expect(saved.has(solutionsKey(alevel))).toBe(true);
+    expect(saved.has(solutionsKey(PAPER))).toBe(false);
   });
 
   it("stops one visitor having paper after paper written", async () => {

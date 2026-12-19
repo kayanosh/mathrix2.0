@@ -7,13 +7,13 @@
 import { check as askChecker } from "./checker";
 import { SOL_MODEL, askOpenAI } from "./ai-models";
 import { supabaseAdmin } from "./supabase/admin";
-import type { PastPaper } from "./past-papers";
 import {
   SOLUTIONS_MIN_ITEMS,
   assembleSolutions,
   buildSolutionsCheckPrompt,
   buildSolutionsPrompt,
   confirmedRefs,
+  isALevelPaper,
   isOfficialUrl,
   parseSolutions,
   readSavedDraft,
@@ -22,6 +22,7 @@ import {
   solutionsKey,
   type PaperSolutions,
   type SolutionItem,
+  type SolutionsPaper,
 } from "./paper-solutions";
 
 const MAX_PDF_BYTES = 25 * 1024 * 1024;
@@ -49,17 +50,17 @@ function withoutControlCharacters<T>(value: T): T {
 }
 
 /** Save to the shared cache. False when the database refused it. */
-export async function save(key: string, paper: PastPaper, kind: string, value: unknown): Promise<boolean> {
+export async function save(key: string, paper: SolutionsPaper, kind: string, value: unknown): Promise<boolean> {
   try {
     const { error } = await supabaseAdmin.from(TABLE).upsert(
       {
         cache_key: key,
-        stage_id: "gcse",
+        stage_id: isALevelPaper(paper) ? "a-level" : "gcse",
         subject: "Maths",
         exam_board: paper.board,
         topic_id: `${paper.year}-${paper.month}`.toLowerCase(),
         topic_name: `${paper.month} ${paper.year} ${paper.name}`,
-        level: paper.tier,
+        level: isALevelPaper(paper) ? paper.level : paper.tier,
         kind,
         lesson_json: withoutControlCharacters(value),
         hit_count: 0,
@@ -75,7 +76,7 @@ export async function save(key: string, paper: PastPaper, kind: string, value: u
 }
 
 /** One of the paper's official PDFs, as base64. Only ever an address from our own list. */
-async function fetchPdf(paper: PastPaper, url: string): Promise<string> {
+async function fetchPdf(paper: SolutionsPaper, url: string): Promise<string> {
   if (!isOfficialUrl(paper.board, url)) throw new Error("not an official paper address");
   const res = await fetch(url, {
     headers: { "User-Agent": "Mozilla/5.0 (compatible; Mathrix)" },
@@ -133,7 +134,7 @@ async function askWithPdfs(role: "write" | "check", system: string, pdfs: Pdf[],
   return reply.content;
 }
 
-export async function write(paper: PastPaper): Promise<SolutionItem[]> {
+export async function write(paper: SolutionsPaper): Promise<SolutionItem[]> {
   const [questionPaper, markScheme] = await Promise.all([
     fetchPdf(paper, paper.questionPaper),
     fetchPdf(paper, paper.markScheme as string),
@@ -145,12 +146,13 @@ export async function write(paper: PastPaper): Promise<SolutionItem[]> {
       { name: "mark-scheme.pdf", data: markScheme },
     ],
     "The first PDF is the question paper and the second is the mark scheme. Write the worked solutions now.",
-    16_000,
+    // An A-level paper is 100 marks of longer working.
+    isALevelPaper(paper) ? 24_000 : 16_000,
   );
   return parseSolutions(raw);
 }
 
-export async function check(paper: PastPaper, items: SolutionItem[]): Promise<Set<string> | null> {
+export async function check(paper: SolutionsPaper, items: SolutionItem[]): Promise<Set<string> | null> {
   try {
     const markScheme = await fetchPdf(paper, paper.markScheme as string);
     const raw = await askWithPdfs("check", 
@@ -167,7 +169,7 @@ export async function check(paper: PastPaper, items: SolutionItem[]): Promise<Se
 }
 
 /** The saved, checked solutions to a paper, if there are any. */
-export async function savedSolutions(paper: PastPaper): Promise<PaperSolutions | null> {
+export async function savedSolutions(paper: SolutionsPaper): Promise<PaperSolutions | null> {
   return readSavedSolutions(await load(solutionsKey(paper)));
 }
 
@@ -175,7 +177,7 @@ export async function savedSolutions(paper: PastPaper): Promise<PaperSolutions |
  * Write and check a paper's solutions from start to finish, reusing a saved
  * draft. Saved for everyone when checked. Returns why not, when it could not be done.
  */
-export async function writeSolutions(paper: PastPaper): Promise<{ solutions: PaperSolutions | null; problem: string | null }> {
+export async function writeSolutions(paper: SolutionsPaper): Promise<{ solutions: PaperSolutions | null; problem: string | null }> {
   const draftKey = solutionsKey(paper, "draft");
   let draft = readSavedDraft(await load(draftKey));
   if (!draft) {

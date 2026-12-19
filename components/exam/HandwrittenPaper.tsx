@@ -137,8 +137,17 @@ function fitWorking(lines: string[], space: Space, family: string, ctx: CanvasRe
     const size = Math.min(13, Math.max(9, gap * 0.62));
     ctx.font = `${size}px ${family}`;
     const wrapped = lines.flatMap((l) => wrap(l, width, ctx));
-    if (wrapped.length <= space.rules.length) {
-      return { size, complete: true, placed: wrapped.map((text, i) => ({ text, top: space.rules[i] - size * 1.12 })) };
+    // The writing lines are evenly spaced: a line well past them is the
+    // border of the answer box, not one to write on.
+    const rules = [space.rules[0]];
+    for (const y of space.rules.slice(1)) {
+      if (y - rules[rules.length - 1] > gap * 1.5) break;
+      rules.push(y);
+    }
+    // More to write than lines: carry on below them, as a pupil would.
+    while (rules.length < wrapped.length && rules[rules.length - 1] + gap <= space.bottom) rules.push(rules[rules.length - 1] + gap);
+    if (wrapped.length <= rules.length) {
+      return { size, complete: true, placed: wrapped.map((text, i) => ({ text, top: rules[i] - size * 1.12 })) };
     }
   }
   const height = space.bottom - space.top;

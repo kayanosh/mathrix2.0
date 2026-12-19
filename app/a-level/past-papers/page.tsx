@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { Download, ExternalLink, FileText } from "lucide-react";
+import { Download, ExternalLink, FileText, PenLine } from "lucide-react";
 import ALevelHeader from "@/components/alevel/ALevelHeader";
 import { ALEVEL_PAPER_BOARDS, ALEVEL_PAPERS_CHECKED_ON, alevelPaperSeries, type PaperLevel } from "@/lib/alevel/past-papers";
+import { solutionsHref } from "@/lib/paper-solutions";
 
 export const metadata = {
   title: "A-level Maths past papers · AQA, Edexcel, OCR A, OCR B (MEI) · Mathrix",
-  description: "Every A-level and AS Maths past paper and mark scheme the boards have published, linked from their own websites.",
+  description:
+    "Every A-level and AS Maths past paper and mark scheme the boards have published, linked from their own websites, with worked answers checked against the mark scheme.",
 };
 
 const LEVELS: PaperLevel[] = ["A-level", "AS"];
@@ -27,7 +29,8 @@ export default async function ALevelPastPapersPage({ searchParams }: { searchPar
         <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-gray-900">Past papers</h1>
         <p className="mt-2 max-w-2xl text-gray-600">
           Every paper and mark scheme your board has published, straight from its own website. Sit one timed, then mark it with the mark
-          scheme. For a paper with Mathrix answers, try a{" "}
+          scheme. Stuck on a question? Each paper&apos;s worked answers show the method step by step, checked against the mark scheme. For
+          more practice, try a{" "}
           <Link href="/a-level/mocks" className="font-semibold text-indigo-700 hover:underline">
             mock paper
           </Link>
@@ -79,28 +82,38 @@ export default async function ALevelPastPapersPage({ searchParams }: { searchPar
                 <h2 className="font-semibold text-gray-900">{s.label}</h2>
                 <ul className="divide-y divide-gray-100">
                   {s.papers.map((p) => (
-                    <li key={p.paper} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5">
-                      <p className="min-w-[12rem] flex-1 text-sm font-medium text-gray-900">{p.name}</p>
-                      <a
-                        href={p.questionPaper}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-500"
-                      >
-                        <Download size={12} /> Question paper
-                      </a>
-                      {p.markScheme ? (
+                    <li key={p.paper} className="py-3">
+                      <p className="text-sm font-medium text-gray-900">{p.name}</p>
+                      <div className="mt-2 flex flex-wrap gap-2">
                         <a
-                          href={p.markScheme}
+                          href={p.questionPaper}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-gray-100 px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-200"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-500"
                         >
-                          <FileText size={12} /> Mark scheme
+                          <Download size={12} /> Question paper
                         </a>
-                      ) : (
-                        <span className="px-3 py-2 text-xs text-gray-400">No mark scheme published</span>
-                      )}
+                        {p.markScheme ? (
+                          <a
+                            href={p.markScheme}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-gray-100 px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-200"
+                          >
+                            <FileText size={12} /> Mark scheme
+                          </a>
+                        ) : (
+                          <span className="px-3 py-2 text-xs text-gray-400">No mark scheme published</span>
+                        )}
+                        {p.markScheme && (
+                          <Link
+                            href={solutionsHref(p)}
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
+                          >
+                            <PenLine size={12} /> Worked answers
+                          </Link>
+                        )}
+                      </div>
                     </li>
                   ))}
                 </ul>
