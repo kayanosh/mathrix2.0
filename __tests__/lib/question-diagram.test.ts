@@ -317,6 +317,20 @@ describe("a Venn diagram's worked-out regions", () => {
   });
 });
 
+describe("an isosceles triangle and a cuboid's letter edge", () => {
+  const iso = { type: "labeled_shape" as const, shape: "triangle" as const, vertices: [{ label: "A" }, { label: "B" }, { label: "C" }],
+    sides: [{ from: "A", to: "B", label: "equal" }, { from: "A", to: "C", label: "equal" }], angles: [{ vertex: "A", label: "40°", degrees: 40 }] };
+  it("marks equal sides with ticks and draws the true angles, printing only the one given", () => {
+    const fitted = fitDiagramToQuestion("An isosceles triangle has AB = AC and angle A = 40°. Find angle B.", iso) as typeof iso;
+    expect(fitted.sides.map((s) => [s.label, (s as { parallelMarks?: number }).parallelMarks])).toEqual([["", 1], ["", 1]]);
+    expect(fitted.angles.map((a) => [a.vertex, a.label, a.degrees])).toEqual([["A", "40°", 40], ["B", "", 70], ["C", "", 70]]);
+  });
+  it("shows the edge to find, a letter, even where the lengths not in the words are hidden", () => {
+    const cuboid = { type: "labeled_shape" as const, shape: "cuboid" as const, dimensions: [10, 6, "h"] as unknown as [number, number, number], dimensionsShown: [true, true, false] as [boolean, boolean, boolean] };
+    expect(fitDiagramToQuestion("Its volume is 360 cm³, its length 10 cm and its width 6 cm. Work out its height, h.", cuboid)).not.toHaveProperty("dimensionsShown", [true, true, false]);
+  });
+});
+
 describe("a frequency tree", () => {
   const tree = (cold: string) => ({
     type: "probability_tree" as const, frequencies: true, rootLabel: "20 people", rootCount: "20",

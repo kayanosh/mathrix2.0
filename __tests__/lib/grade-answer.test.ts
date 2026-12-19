@@ -454,3 +454,28 @@ describe("yes or no, and profit or loss", () => {
     expect(answerMatches("52%", "$0.52$", "P(A) = x, P(B) = 2x and P(A and B) = 0.08. Find P(A or B).")).toBe(true);
   });
 });
+
+describe("transformation answers", () => {
+  const E = "Reflection in the line $x=2$";
+  it("must name the same transformation and the same line", () => {
+    expect(answerMatches("reflect in x = 2", E)).toBe(true);
+    expect(answerMatches("reflection, x=2", E)).toBe(true);
+    expect(answerMatches("reflection in y = 2", E)).toBe(false);
+    expect(answerMatches("reflection in x = -2", E)).toBe(false);
+    expect(answerMatches("x = 2", E)).toBe(false);
+    expect(answerMatches("2", E)).toBe(false);
+  });
+  it("reads an axis without its hyphen", () => {
+    expect(answerMatches("reflection in y axis", "Reflection in the $y$-axis")).toBe(true);
+    expect(answerMatches("reflection in x axis", "Reflection in the $y$-axis")).toBe(false);
+  });
+});
+
+describe("words and symbols for numbers", () => {
+  it("reads ordinals and one-character fractions", () => {
+    expect(answerMatches("third", "Third quadrant")).toBe(true);
+    expect(answerMatches("3rd quadrant", "Third quadrant")).toBe(true);
+    expect(answerMatches("second", "Third quadrant")).toBe(false);
+    expect(answerMatches("½b − a", "$\\frac{1}{2}\\mathbf{b}-\\mathbf{a}$")).toBe(true);
+  });
+});

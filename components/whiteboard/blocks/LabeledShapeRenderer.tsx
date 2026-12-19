@@ -522,7 +522,8 @@ export default function LabeledShapeRenderer({ block: rawBlock, baseDelay }: Pro
               transition={{ delay: baseDelay + 0.7 + i * 0.1 }}
             >
               {diagonal && <line x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke={COLORS.stroke} strokeWidth="2" />}
-              <foreignObject
+              {/* A side with no label (one marked equal with a tick) prints nothing. */}
+              {String(side.label ?? "").trim() !== "" && <foreignObject
                 x={mx + nx * 16 * sign - 80}
                 y={my + ny * 16 * sign - 12}
                 width={160}
@@ -536,7 +537,7 @@ export default function LabeledShapeRenderer({ block: rawBlock, baseDelay }: Pro
                     <InlineMath text={side.label} />
                   </span>
                 </div>
-              </foreignObject>
+              </foreignObject>}
 
               {/* Parallel marks */}
               {side.parallelMarks && side.parallelMarks > 0 && (
@@ -654,6 +655,8 @@ export default function LabeledShapeRenderer({ block: rawBlock, baseDelay }: Pro
         {angles?.map((angle, i) => {
           const vIdx = vertexLabels.indexOf(angle.vertex);
           if (vIdx < 0) return null;
+          // An angle with no label sizes the drawing only (an isosceles triangle's base angles).
+          if (!angle.isRightAngle && !String(angle.label ?? "").trim()) return null;
 
           const v = points[vIdx];
           const prev = points[(vIdx - 1 + points.length) % points.length];

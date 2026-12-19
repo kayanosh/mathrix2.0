@@ -219,7 +219,8 @@ export function tidyShapeBlock(given: LabeledShapeBlock): LabeledShapeBlock {
     given.shape === "circle" && c?.showDiameter && !c.showRadius && c.radius && !c.diameter
       ? { ...given, circle: { ...c, diameter: c.radius, radius: undefined } }
       : given;
-  const sides = block.sides?.filter((s) => hasText(s.label));
+  // A side with no text but tick marks (an equal side) stays: its ticks are drawn.
+  const sides = block.sides?.filter((s) => hasText(s.label) || (s.parallelMarks ?? 0) > 0);
   const withSides: LabeledShapeBlock = sides && sides.length !== block.sides?.length ? { ...block, sides } : block;
   const tidied = anglesFromSideLabels(withSides);
 

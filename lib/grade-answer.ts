@@ -33,6 +33,12 @@ export function plainAnswer(text: string): string {
     .replace(/\\%/g, "%")
     .replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (s) => `^${[...s].map((c) => SUPERSCRIPT[c]).join("")}`)
     .replace(/[−–]/g, "-")
+    // An ordinal as a word: "3rd quadrant" for "Third quadrant".
+    .replace(/\b1st\b/gi, "first").replace(/\b2nd\b/gi, "second").replace(/\b3rd\b/gi, "third").replace(/\b4th\b/gi, "fourth")
+    // Fractions as one character: "½b − a".
+    .replace(/½/g, "(1/2)")
+    .replace(/¼/g, "(1/4)")
+    .replace(/¾/g, "(3/4)")
     .replace(/\\pm|\+\/-|\+-/g, "±")
     .replace(/(-?)(\d+)\s*\\[dt]?frac\{(\d+)\}\{(\d+)\}/g, improper)
     .replace(/(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)/g, improper)
@@ -298,6 +304,8 @@ export function numberFromWords(text: string): number | null {
 function wordKey(text: string): string {
   return String(text ?? "")
     .toLowerCase()
+    // "3rd quadrant" for "Third quadrant".
+    .replace(/\b1st\b/g, "first").replace(/\b2nd\b/g, "second").replace(/\b3rd\b/g, "third").replace(/\b4th\b/g, "fourth")
     .replace(/\$|\\text\{|\}/g, " ")
     .replace(/[-_]/g, " ")
     .split(/\s+/)
@@ -489,6 +497,33 @@ function transformationWords(text: string): string {
       .replace(/[,.;:]/g, " ")
       .replace(/\bin\b/gi, " "),
   );
+}
+
+/**
+ * The same transformation: the same kind, and the same lines, numbers and
+ * directions in the same order ("reflect in x = 2" for "Reflection in the line
+ * $x=2$", "rotation 90° clockwise about (0, 0)"), whatever the little words.
+ */
+function sameTransformation(supplied: string, expected: string): boolean {
+  // Not by the words alone: they lose a minus sign, and "x = -2" read as "x = 2".
+  const words = (t: string) => transformationWords(t);
+  const kind = (t: string) => /^(reflection|rotation|translation|enlargement)/.exec(words(t))?.[1] ?? null;
+  if (!kind(supplied) || kind(supplied) !== kind(expected)) return false;
+  // What pins it down: lines ("x=2", "y=-x"), numbers, axes and turning directions, in order.
+  const facts = (t: string) =>
+    (plainAnswer(
+      String(t ?? "")
+        // "y axis" and "yaxis" for the y-axis.
+        .replace(/\b([xy])\s*-?\s*axis\b/gi, "$1-axis")
+        .replace(/\b(?:the\s+)?(?:line\s+)?x\s*=\s*0(?![\d.])/gi, " y-axis ")
+        .replace(/\b(?:the\s+)?(?:line\s+)?y\s*=\s*0(?![\d.])/gi, " x-axis "),
+    )
+      .replace(/anti-?clockwise/g, "#acw")
+      .replace(/clockwise/g, "#cw")
+      .match(/[xy]=-?[\dxy.\/]+|[xy]-axis|#a?cw|-?\d+(?:\.\d+)?(?:\/\d+)?/g) ?? []);
+  const got = facts(supplied);
+  const want = facts(expected);
+  return got.length === want.length && got.every((f, i) => f === want[i]);
 }
 
 /**
@@ -742,6 +777,11 @@ export function answerMatches(supplied: string, expected: string, question?: str
   const want = simpleFractions(plainAnswer(expected));
   if (!said || !want) return false;
 
+  // A transformation is compared as one, and only as one: read as an equation,
+  // "Reflection in the line x=2" was "… = 2", and "2", "x = 2" and
+  // "reflection in y = 2" were all taken for it.
+  if (/^(?:reflection|rotation|translation|enlargement)/.test(transformationWords(expected))) return sameTransformation(supplied, expected);
+
   // A probability, when the question asks for no particular form, is right as a
   // fraction, a decimal or a percentage ("40%" for 2/5, "1/4" for 25%), and one
   // that does not end as a decimal to 3 significant figures or a recurring
@@ -839,7 +879,8 @@ export function answerMatches(supplied: string, expected: string, question?: str
 
   // A simple fraction in words: "a half" for 1/2, "three quarters" for 3/4.
   const inWords = FRACTION_WORDS[supplied.trim().toLowerCase().replace(/^(?:a|an|one)\s+/, "")];
-  if (inWords) return answerMatches(inWords, expected);
+  // Not for a word answer: "third" for "Third quadrant" is not 1/3.
+  if (inWords && /\d/.test(plainAnswer(expected))) return answerMatches(inWords, expected);
 
   // The name of the thing chosen, without the word before it: "C" for "Bottle C".
   const named = /^\s*[A-Za-z]+\s+([A-Z0-9])\s*$/.exec(expected);

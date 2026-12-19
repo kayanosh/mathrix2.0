@@ -438,3 +438,13 @@ describe("a picture typed into a question's words", () => {
     expect(withoutTypedPicture("Key: $1 \\mid 2$ means $12$. Find the median.")).toBe("Key: $1 \\mid 2$ means $12$. Find the median.");
   });
 });
+
+describe("a reason the answer box cannot mark", () => {
+  it("is dropped when the answer is a value, and kept when the answer gives it", () => {
+    const raw = JSON.stringify({ questions: [
+      { id: 1, question: "Find x. Give a reason for your answer.", answer: "64°", method: ["a"], markScheme: [{ mark: "B1", award: "for 64" }], marks: 1, difficulty: "easy" },
+      { id: 2, question: "Find x. Give a reason for your answer.", answer: "65°, alternate angles", method: ["a"], markScheme: [{ mark: "B1", award: "for 65" }], marks: 1, difficulty: "easy" },
+    ] });
+    expect(parseSheetQuestions(raw).map((q) => q.question)).toEqual(["Find x.", "Find x. Give a reason for your answer."]);
+  });
+});

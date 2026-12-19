@@ -226,6 +226,11 @@ export function parseSheetQuestions(raw: string, limit = SHEET_QUESTION_COUNT): 
     // table, or a tree drawn in a code block), which the page shows as raw "|"
     // and "---" beside the picture. With the picture drawn, the copy goes.
     if (diagram) question = withoutTypedPicture(question);
+    // "Give a reason for your answer" asks for what the answer box cannot mark,
+    // when the answer is a value alone ("64°"): the request goes.
+    if (!/[a-z]{4,}/i.test(answer.replace(/\\(?:text|mathrm)\{[^{}]*\}|\\[a-z]+/gi, ""))) {
+      question = question.replace(/\s*Give (?:a )?reasons? for (?:your answer|each (?:step|stage|answer))\.?/gi, "").trim();
+    }
     if (diagram) {
       const problems = diagramProblems(question, answer, diagram);
       if (problems.length > 0) {

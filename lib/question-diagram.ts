@@ -419,6 +419,44 @@ function sizeMarkedAngles(p: ParallelLines): ParallelLines {
 }
 
 /** A triangle's angles, when they are given as algebra in one letter: sized so they add to 180°. */
+/** An edge labelled with a letter ("h", "2x"), not a length: the length to find. */
+function lengthToFind(n: unknown): boolean {
+  const label = String(n ?? "");
+  return /[a-zθ]/i.test(label.replace(/\\text\{[^{}]*\}|(?<![a-z])(?:cm|mm|km|m)(?![a-z])/gi, "")) && labelLength(label) === null;
+}
+
+/**
+ * Two sides labelled "equal" are drawn as an exam paper marks them, with a
+ * tick on each, and the triangle to its true angles: printed "equal" and
+ * drawn equilateral, a 40° apex looked like 67°. With the angle at the apex
+ * or at the foot of an equal side given, the other two are worked out and
+ * kept for the drawing only (no label, so nothing is printed).
+ */
+function isoscelesMarks(d: LabeledShapeBlock): LabeledShapeBlock {
+  const sides = d.sides ?? [];
+  const equal = sides.filter((s) => /^\s*(?:equal|equal length|=)\s*$/i.test(String(s.label ?? "")));
+  if (d.shape !== "triangle" || equal.length !== 2) return d;
+  const marked = { ...d, sides: sides.map((s) => (equal.includes(s) ? { ...s, label: "", parallelMarks: 1 } : s)) };
+  const apex = [equal[0].from, equal[0].to].find((v) => v === equal[1].from || v === equal[1].to);
+  const names = (d.vertices ?? []).map((v) => v.label);
+  if (!apex || names.length !== 3) return marked;
+  const bases = names.filter((n) => n !== apex);
+  const angles = d.angles ?? [];
+  const known = (v: string) => angles.find((a) => a.vertex === v && a.degrees > 0)?.degrees;
+  const sizes: Record<string, number> = {};
+  if (known(apex)) {
+    sizes[apex] = known(apex)!;
+    for (const b of bases) sizes[b] = (180 - sizes[apex]) / 2;
+  } else {
+    const base = bases.map(known).find((x) => x);
+    if (!base || base >= 90) return marked;
+    for (const b of bases) sizes[b] = base;
+    sizes[apex] = 180 - 2 * base;
+  }
+  const missing = names.filter((n) => !angles.some((a) => a.vertex === n));
+  return { ...marked, angles: [...angles, ...missing.map((v) => ({ vertex: v, label: "", degrees: Number(sizes[v].toFixed(6)) }))] };
+}
+
 function sizeTriangleAngles(d: LabeledShapeBlock): LabeledShapeBlock {
   const angles = d.angles ?? [];
   if (d.shape !== "triangle" || angles.length !== 3 || angles.every((a) => a.degrees > 0)) return d;
@@ -508,13 +546,20 @@ export function fitDiagramToQuestion(question: string, given: QuestionDiagram): 
     return sized === d.parallel && !crossing ? d : { ...d, parallel: crossing ? { ...sized, crossing: true } : sized };
   }
 
-  if (d.shape === "triangle") return sizeTriangleAngles(d);
+  if (d.shape === "triangle") return sizeTriangleAngles(isoscelesMarks(d));
 
+  // A length to find, written as a letter ("h"), is always drawn on its edge:
+  // hidden with the lengths the words do not give, the edge asked for was blank.
+  if (d.shape === "cuboid" && d.dimensions && d.dimensionsShown) {
+    const shown = d.dimensionsShown.map((s, i) => s || lengthToFind(d.dimensions![i])) as [boolean, boolean, boolean];
+    return shown.every((s, i) => s === d.dimensionsShown![i]) ? d : shown.every(Boolean) ? { ...d, dimensionsShown: undefined } : { ...d, dimensionsShown: shown };
+  }
   if (d.shape === "cuboid" && d.dimensions && !d.dimensionsShown) {
     const given = lengthsInQuestion(text);
     // A length may be written with its unit ("4 cm"): read as Number() it was
     // NaN, and every length of the cuboid was hidden.
     const shown = d.dimensions.map((n) => {
+      if (lengthToFind(n)) return true;
       const length = labelLength(String(n)) ?? Number(n);
       return given.some((g) => Math.abs(g - length) < 1e-9);
     }) as [boolean, boolean, boolean];
