@@ -271,7 +271,7 @@ export function markTest(test: GradeTest, answers: TestAnswer[]): MarkedQuestion
   const given = new Map(answers.map((a) => [a.questionId, a.given]));
   return test.questions.map((q) => {
     const typed = (given.get(q.id) ?? "").trim();
-    return { ...q, given: typed, correct: typed !== "" && answerMatches(typed, q.answer) };
+    return { ...q, given: typed, correct: typed !== "" && answerMatches(typed, q.answer, q.question) };
   });
 }
 

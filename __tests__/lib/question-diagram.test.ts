@@ -305,6 +305,18 @@ describe("a cuboid's lengths written with units", () => {
   });
 });
 
+describe("a Venn diagram's worked-out regions", () => {
+  const venn = { type: "venn_diagram" as const, sets: [{ label: "Swimming" }, { label: "Cycling" }], universalTotal: 80,
+    regions: [{ region: "A_only", value: "30" }, { region: "A_and_B", value: "18" }, { region: "B_only", value: "24" }, { region: "neither", value: "8" }] };
+  it("are left empty when the words give the set sizes and the overlap", () => {
+    const fitted = fitDiagramToQuestion("80 members: 48 swim, 42 cycle and 18 do both. Find P(cycle but not swim).", venn) as typeof venn;
+    expect(fitted.regions.map((r) => r.value)).toEqual(["", "18", "", ""]);
+  });
+  it("are kept when the diagram is where the numbers are given", () => {
+    expect(fitDiagramToQuestion("The Venn diagram shows the members of a club. Find P(cycle but not swim).", venn)).toEqual(venn);
+  });
+});
+
 describe("a frequency tree", () => {
   const tree = (cold: string) => ({
     type: "probability_tree" as const, frequencies: true, rootLabel: "20 people", rootCount: "20",

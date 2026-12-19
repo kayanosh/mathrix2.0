@@ -44,7 +44,7 @@ function QuestionCard({
 
   const check = () => {
     if (!answer.trim()) return;
-    const right = answerMatches(answer, q.answer);
+    const right = answerMatches(answer, q.answer, q.question);
     setResult(right ? "right" : "wrong");
     onResult(right);
   };

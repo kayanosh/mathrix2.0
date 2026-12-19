@@ -32,7 +32,7 @@ import type {
   TreeBranch,
   VennDiagramBlock,
 } from "@/types/whiteboard";
-import { describeShape, isAlgebraLabel, labelLength, tidyShapeBlock } from "@/lib/shape-geometry";
+import { describeShape, isAlgebraLabel, labelLength, tidyShapeBlock, vennRegionKey } from "@/lib/shape-geometry";
 import { CIRCLE_RULE, circleLabels, circleProblems, describeCircle, fitCircle, readCircleDiagram, type CircleTheoremBlock } from "@/lib/circle-diagram";
 
 /* eslint-disable @typescript-eslint/no-require-imports */
@@ -498,6 +498,7 @@ export function fitDiagramToQuestion(question: string, given: QuestionDiagram): 
   if (given.type === "circle_theorem") return placeByCoordinates(question, given);
   const d = markPointsOnSides(question, given);
   if (d.type === "chart" && d.chartType === "pie" && !d.sliceValues) return pieValuesFor(question, d);
+  if (d.type === "venn_diagram") return blankWorkedRegions(question, d);
   if (d.type !== "labeled_shape") return d;
   const text = String(question ?? "");
 
@@ -532,6 +533,39 @@ export function fitDiagramToQuestion(question: string, given: QuestionDiagram): 
     }
   }
   return d;
+}
+
+/**
+ * A two-set Venn diagram leaves empty the regions its question gives the pupil
+ * to work out. "48 swim, 42 cycle and 18 do both, of 80" with a diagram that
+ * printed 30, 24 and 8 turned "cycle but not swim" into reading off 24. When
+ * the words give both sets' sizes and the overlap, the "only" regions are
+ * left empty, and the outside one too when the words give the total: unless
+ * the words give that region's number themselves.
+ */
+function blankWorkedRegions(question: string, d: VennDiagramBlock): VennDiagramBlock {
+  if (d.sets.length !== 2) return d;
+  const labels = d.sets.map((set) => String(set.label ?? ""));
+  const value = (key: string) => {
+    const region = d.regions.find((r) => vennRegionKey(r.region, labels) === key);
+    const n = Number(region?.value);
+    return region && String(region.value).trim() !== "" && Number.isFinite(n) ? n : null;
+  };
+  const a = value("A_only");
+  const b = value("B_only");
+  const both = value("A_and_B");
+  const outside = value("neither");
+  if (a === null || b === null || both === null) return d;
+  const given = [...String(question ?? "").replace(/(?<=\d),(?=\d{3})/g, "").matchAll(/\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
+  const said = (n: number) => given.some((g) => Math.abs(g - n) < 1e-9);
+  if (!said(a + both) || !said(b + both) || !said(both)) return d;
+  const total = d.universalTotal ?? (outside !== null ? a + b + both + outside : null);
+  const blank = new Set<string>();
+  if (!said(a)) blank.add("A_only");
+  if (!said(b)) blank.add("B_only");
+  if (outside !== null && total !== null && said(total) && !said(outside)) blank.add("neither");
+  if (blank.size === 0) return d;
+  return { ...d, regions: d.regions.map((r) => (blank.has(vennRegionKey(r.region, labels)) ? { ...r, value: "" } : r)) };
 }
 
 /**
@@ -928,7 +962,7 @@ export function describeDiagram(d: QuestionDiagram): string {
     }
     case "venn_diagram":
       return `A Venn diagram of ${d.sets.map((s) => s.label).join(" and ")}${d.universalTotal ? `, ${d.universalTotal} in all` : ""}. Regions: ${d.regions
-        .map((r) => `${r.region} = ${r.value}`)
+        .map((r) => `${r.region} = ${String(r.value ?? "").trim() || "(left empty, for the pupil to work out)"}`)
         .join("; ")}.`;
     case "probability_tree": {
       const walk = (bs: TreeBranch[], depth: number): string =>

@@ -655,6 +655,50 @@ function measure(text: string): { kind: string; value: number } | null {
   return unit ? { kind: unit[0], value: Number(m[1]) * unit[1] } : null;
 }
 
+/** A probability's value from "2/5", "0.4" or "40%"; null for anything else. */
+function probabilityValue(text: string): number | null {
+  const t = plainAnswer(text).replace(/^\((\d+)\)\/\((\d+)\)$/, "$1/$2");
+  const percent = /^(\d*\.?\d+)%$/.exec(t);
+  if (percent) return Number(percent[1]) / 100;
+  const fraction = /^(\d+)\/(\d+)$/.exec(t);
+  if (fraction) return Number(fraction[2]) === 0 ? null : Number(fraction[1]) / Number(fraction[2]);
+  return /^\d*\.?\d+$/.test(t) ? Number(t) : null;
+}
+
+/** The question names the form it wants ("as a fraction", "in its simplest form"): then only that form will do. */
+const FORM_ASKED = /\b(?:as|in) (?:a |an )?(?:fraction|decimal|percentage)\b|simplest form/i;
+
+function sameProbability(supplied: string, expected: string, question: string): boolean {
+  if (!/probabilit|relative frequency/i.test(question) || FORM_ASKED.test(question)) return false;
+  const want = probabilityValue(expected);
+  if (want === null || want < 0 || want > 1) return false;
+  const got = probabilityValue(supplied);
+  if (got !== null && Math.abs(got - want) < 1e-12) return true;
+  // A decimal that does not end: to 3 significant figures or more, rounded or cut short.
+  // A percentage the same way: "22.2%" is 0.222.
+  const percent = /^(\d{1,2})\.(\d+)\s*%$/.exec(supplied.trim());
+  const asDecimal = percent ? `0.${percent[1].padStart(2, "0")}${percent[2]}` : supplied.trim();
+  const decimal = /^0?\.(\d+)$/.exec(asDecimal);
+  if (decimal) {
+    const places = decimal[1].length;
+    const figures = decimal[1].replace(/^0+/, "").length;
+    const scale = 10 ** places;
+    const typed = Number(`0.${decimal[1]}`);
+    if (figures >= 3 && (Math.abs(Math.round(want * scale) / scale - typed) < 1e-12 || Math.abs(Math.floor(want * scale + 1e-9) / scale - typed) < 1e-12)) return true;
+  }
+  // A recurring decimal: "0.2 recurring", "0.27...", "0.1 6 rec" with the last digit or digits repeating.
+  const recurring = /^0?\.(\d+)\s*(?:recurring|rec|r|\.{3}|…)$/i.exec(supplied.trim());
+  if (recurring) {
+    const digits = recurring[1];
+    for (let k = 1; k <= Math.min(3, digits.length); k++) {
+      const head = digits.slice(0, digits.length - k);
+      const cycle = digits.slice(digits.length - k);
+      if (Math.abs(Number(`0.${head}${cycle.repeat(Math.ceil(16 / k))}`.slice(0, 18)) - want) < 1e-12) return true;
+    }
+  }
+  return false;
+}
+
 const OPPOSITES: [RegExp, RegExp][] = [
   [/\bincrease/i, /\bdecrease/i],
   [/\bprofit/i, /\bloss/i],
@@ -693,10 +737,16 @@ function typedRecurring(text: string, want: string): boolean | null {
   return (marked || digits.split(".")[1].length >= 6) && want.startsWith(digits) && digits.split(".")[1].length >= 2;
 }
 
-export function answerMatches(supplied: string, expected: string): boolean {
+export function answerMatches(supplied: string, expected: string, question?: string): boolean {
   const said = simpleFractions(plainAnswer(supplied));
   const want = simpleFractions(plainAnswer(expected));
   if (!said || !want) return false;
+
+  // A probability, when the question asks for no particular form, is right as a
+  // fraction, a decimal or a percentage ("40%" for 2/5, "1/4" for 25%), and one
+  // that does not end as a decimal to 3 significant figures or a recurring
+  // decimal ("0.222" or "0.2 recurring" for 2/9).
+  if (question && sameProbability(supplied, expected, question)) return true;
 
   // The opposite change: "12.5% decrease" is not "12.5% increase".
   for (const [one, other] of OPPOSITES) {

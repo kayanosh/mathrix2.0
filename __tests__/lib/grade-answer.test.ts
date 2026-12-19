@@ -416,3 +416,25 @@ describe("ratio answers with two parts", () => {
     expect(answerMatches("5, 4", "$x=4$ or $x=5$")).toBe(true);
   });
 });
+
+describe("probability answers", () => {
+  const Q = "A bag has 2 red and 3 blue counters. What is the probability that a counter is red?";
+  it("are right as a fraction, a decimal or a percentage when no form is asked for", () => {
+    expect(answerMatches("40%", "$\\frac{2}{5}$", Q)).toBe(true);
+    expect(answerMatches("0.4", "$\\frac{2}{5}$", Q)).toBe(true);
+    expect(answerMatches("2:5", "$\\frac{2}{5}$", Q)).toBe(false);
+    expect(answerMatches("60%", "$\\frac{2}{5}$", Q)).toBe(false);
+  });
+  it("take a decimal that does not end to 3 significant figures, or recurring", () => {
+    expect(answerMatches("0.222", "$\\frac{2}{9}$", Q)).toBe(true);
+    expect(answerMatches("0.2 recurring", "$\\frac{2}{9}$", Q)).toBe(true);
+    expect(answerMatches("22.2%", "$\\frac{2}{9}$", Q)).toBe(true);
+    expect(answerMatches("0.22", "$\\frac{2}{9}$", Q)).toBe(false);
+    expect(answerMatches("0.223", "$\\frac{2}{9}$", Q)).toBe(false);
+  });
+  it("must be in the form the question asks for", () => {
+    expect(answerMatches("0.25", "$25\\%$", "Work out the relative frequency of a win as a percentage.")).toBe(false);
+    expect(answerMatches("40%", "$\\frac{2}{5}$", "Write 2/5 as a percentage.")).toBe(false);
+    expect(answerMatches("40%", "$\\frac{2}{5}$")).toBe(false);
+  });
+});
