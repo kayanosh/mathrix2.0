@@ -511,8 +511,16 @@ export function fitDiagramToQuestion(question: string, given: QuestionDiagram): 
 
   if (d.shape === "cuboid" && d.dimensions && !d.dimensionsShown) {
     const given = lengthsInQuestion(text);
-    const shown = d.dimensions.map((n) => given.some((g) => Math.abs(g - Number(n)) < 1e-9)) as [boolean, boolean, boolean];
-    return shown.every(Boolean) ? d : { ...d, dimensionsShown: shown };
+    // A length may be written with its unit ("4 cm"): read as Number() it was
+    // NaN, and every length of the cuboid was hidden.
+    const shown = d.dimensions.map((n) => {
+      const length = labelLength(String(n)) ?? Number(n);
+      return given.some((g) => Math.abs(g - length) < 1e-9);
+    }) as [boolean, boolean, boolean];
+    // With none of its lengths in the words and the question pointing at the picture
+    // ("the diagram shows a cuboid"), the picture is where they are given: all are shown.
+    const fromPicture = !shown.some(Boolean) && /\b(?:diagram|picture|shown)\b/i.test(text);
+    return shown.every(Boolean) || fromPicture ? d : { ...d, dimensionsShown: shown };
   }
 
   if (d.shape === "circle" && d.circle?.radius && !d.circle.diameter && /diameter/i.test(text)) {
@@ -895,7 +903,7 @@ export function describeDiagram(d: QuestionDiagram): string {
       const axes = [d.xLabel && `the axis across is labelled "${d.xLabel}"`, d.yLabel && `the axis up the side is labelled "${d.yLabel}"`].filter(Boolean);
       return `A graph with x from ${d.xRange[0]} to ${d.xRange[1]} and y from ${d.yRange[0]} to ${d.yRange[1]}${
         axes.length ? `; ${axes.join(" and ")}` : ""
-      }. Lines: ${d.plots.map((p) => p.equation || p.fn).join("; ") || "none"}. Points: ${
+      }. Lines: ${(d.plots ?? []).map((p) => p.equation || p.fn).join("; ") || "none"}. Points: ${
         (d.points ?? []).map((p) => `${p.label ? `${p.label} ` : ""}(${p.point.x}, ${p.point.y})`).join("; ") || "none"
       }.${d.segments?.length ? " The points are joined in order by straight lines." : ""}`;
     }

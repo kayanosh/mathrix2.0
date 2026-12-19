@@ -292,6 +292,19 @@ describe("a question's pie chart prints what the question needs", () => {
   });
 });
 
+describe("a cuboid's lengths written with units", () => {
+  const cuboid = (dimensions: string[]) => ({ type: "labeled_shape" as const, shape: "cuboid" as const, dimensions: dimensions as unknown as [number, number, number] });
+  it("are read as lengths, so the ones the question gives are drawn", () => {
+    expect(fitDiagramToQuestion("A solid cuboid measuring $4$ cm by $5$ cm by $10$ cm has a mass of 1600 g.", cuboid(["4 cm", "5 cm", "10 cm"]))).not.toHaveProperty("dimensionsShown");
+  });
+  it("are all drawn when the question gives none and points at the picture", () => {
+    expect(fitDiagramToQuestion("The diagram shows a cuboid. Its mass is 480 g. Work out its density.", cuboid(["4 cm", "3 cm", "5 cm"]))).not.toHaveProperty("dimensionsShown");
+  });
+  it("are all hidden when the question neither gives nor needs them", () => {
+    expect(fitDiagramToQuestion("Two similar cuboids have a volume ratio of 8:125. Find the length scale factor.", cuboid(["2 cm", "3 cm", "4 cm"]))).toMatchObject({ dimensionsShown: [false, false, false] });
+  });
+});
+
 describe("a frequency tree", () => {
   const tree = (cold: string) => ({
     type: "probability_tree" as const, frequencies: true, rootLabel: "20 people", rootCount: "20",

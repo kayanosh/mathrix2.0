@@ -704,13 +704,18 @@ export function answerMatches(supplied: string, expected: string): boolean {
   }
   if (said === want) return true;
 
+  // An exchange rate written as "£1 = $1.25": the rate alone is the answer.
+  const rate = /^\s*\$?£\s*1\s*\$?\s*=\s*(.+)$/.exec(expected);
+  if (rate && answerMatches(supplied.replace(/^\s*£\s*1\s*=\s*/, ""), rate[1])) return true;
+
   // Money in another currency is wrong ("£36" for €36); in the same one, or
   // with no sign, the sign or name can go: "36", "36 euros" for €36.
   const wantCurrency = currencyOf(expected);
   const gotCurrency = currencyOf(supplied);
   if (wantCurrency && gotCurrency && wantCurrency !== gotCurrency) return false;
   if ((wantCurrency && wantCurrency !== "GBP") || (gotCurrency && gotCurrency !== "GBP")) {
-    const bare = (t: string) => t.replace(CURRENCY_MARKS, " ").replace(/\s+/g, " ").trim();
+    // A lone "$" before an amount ("$18") goes too, or the comparison would never end.
+    const bare = (t: string) => t.replace(CURRENCY_MARKS, " ").replace(/^\s*\$(?=\s*\d[\d.,]*\s*$)/, " ").replace(/\s+/g, " ").trim();
     if (/^\$?[\d.,\s]+\$?$/.test(bare(expected)) && /^[\d.,\s]+$/.test(bare(supplied))) return answerMatches(bare(supplied), bare(expected));
   }
 
@@ -742,6 +747,18 @@ export function answerMatches(supplied: string, expected: string): boolean {
       return Math.abs(gotSizes[0].value - wantSizes[0].value) <= 1e-9 * Math.max(1, wantSizes[0].value);
     }
   }
+
+  // An amount "per" something, typed without it: "7p" for "£0.07 per 100 g".
+  const perTail = /\s*\bper\s+[\d\s$.,]*[a-z][a-z\s$]*$/i;
+  if (perTail.test(expected)) {
+    const short = expected.replace(perTail, "");
+    if (short.trim() && answerMatches(supplied.replace(perTail, ""), short)) return true;
+  }
+
+  // A choice and how much by: "France by £2" or "France £2" for "France, by £2".
+  const by = /^\s*(.+?),\s*by\s+(.+)$/i.exec(expected);
+  const gotBy = by ? /^\s*(.+?)[,\s]+(?:by\s+)?((?:[£€¥]|\$)?\s*\d[\d.,]*\s*[a-z]*)\s*$/i.exec(supplied) : null;
+  if (by && gotBy) return answerMatches(gotBy[1], by[1]) && answerMatches(gotBy[2], by[2]);
 
   // A ratio written with "to": "2 to 3" for 2:3.
   if (/:/.test(want) && /^\s*\d+(?:\.\d+)?(?:\s+to\s+\d+(?:\.\d+)?)+\s*$/i.test(supplied)) return answerMatches(supplied.replace(/\s+to\s+/gi, ":"), expected);
@@ -883,9 +900,13 @@ export function answerMatches(supplied: string, expected: string): boolean {
   if (wantParts.length > 1) {
     // Parts named by what they are ("Area = 88 cm², perimeter = 42 cm"), typed
     // as bare numbers: in the order the question asks for them.
-    const labelled = (p: string) => /[a-z]{3,}/.test(plainAnswer(p).replace(UNITS, ""));
+    // "k = 4.5" is named too, by its letter: typed bare, "45, 4.5" is k = 45.
+    const labelled = (p: string) => /[a-z]{3,}/.test(plainAnswer(p).replace(UNITS, "")) || /^[a-zθ]\w{0,2}=/.test(plainAnswer(p));
     const gotParts = answerParts(supplied);
-    if (expectedParts.every(labelled) && !gotParts.some(labelled)) {
+    // Not roots that share a letter ("x = 4 or x = 5"): those come in any order.
+    const names = expectedParts.map((p) => /^([a-zθ]\w{0,2})=/.exec(plainAnswer(p))?.[1] ?? p);
+    const sameLetter = names.every((n) => n === names[0]) && /^[a-zθ]\w{0,2}$/.test(names[0]);
+    if (expectedParts.every(labelled) && !sameLetter && !gotParts.some(labelled)) {
       const got = gotParts.map(partKey);
       return wantParts.length === got.length && wantParts.every((p, i) => p === got[i]);
     }

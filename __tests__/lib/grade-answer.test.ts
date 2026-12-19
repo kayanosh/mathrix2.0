@@ -396,3 +396,23 @@ describe("ratio and measures answers", () => {
     expect(answerMatches("900 ml", "The $1.5$ litre bottle")).toBe(false);
   });
 });
+
+describe("ratio answers with two parts", () => {
+  it("takes an amount per unit without the unit, and a rate alone", () => {
+    expect(answerMatches("7p", "£0.07 per 100 g")).toBe(true);
+    expect(answerMatches("70p", "£0.07 per 100 g")).toBe(false);
+    expect(answerMatches("1.25", "£1 = $1.25")).toBe(true);
+    expect(answerMatches("$1.25", "£1 = $1.25")).toBe(true);
+    expect(answerMatches("0.8", "£1 = $1.25")).toBe(false);
+  });
+  it("takes a choice and how much by", () => {
+    expect(answerMatches("France by £2", "France, by £2")).toBe(true);
+    expect(answerMatches("USA by £2", "France, by £2")).toBe(false);
+    expect(answerMatches("bank by $2.50", "The bank, by $2.50")).toBe(true);
+  });
+  it("wants parts named by different letters in order, roots of one letter in any", () => {
+    expect(answerMatches("4.5, 45", "$k=4.5$, $y=45$")).toBe(true);
+    expect(answerMatches("45, 4.5", "$k=4.5$, $y=45$")).toBe(false);
+    expect(answerMatches("5, 4", "$x=4$ or $x=5$")).toBe(true);
+  });
+});

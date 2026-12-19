@@ -243,10 +243,30 @@ export const GRADE_TOPICS: GradeTopic[] = [
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
     rev: 2,
   }),
-  t(3, "Ratio", "Simplifying ratio", "writing and simplifying ratios, including with different units"),
-  t(3, "Ratio", "Sharing in a ratio", "sharing an amount in a given ratio and finding a total from one share"),
-  t(3, "Ratio", "Best buys", "comparing value for money using price per unit"),
-  t(3, "Ratio", "Exchange rates", "converting between currencies using an exchange rate"),
+  t(3, "Ratio", "Simplifying ratio", "writing and simplifying ratios, including with different units", {
+    guide:
+      "Cover these, one question each: simplify a two-part ratio (only one plain question of this kind); simplify a three-part ratio; a ratio with decimals (\"0.6 : 1.5\"); a ratio with fractions (\"2/3 : 5/6\"); a ratio with mixed units (\"1.2 kg : 300 g\", only one question of this kind); write a ratio in the form 1 : n, where n is a decimal; write a ratio in the form n : 1; a ratio from a context where the order matters (\"there are 12 boys and 18 girls: write the ratio of girls to boys\"); the fraction one part is of the whole from a ratio (\"boys : girls = 3 : 5: what fraction are girls?\"); a missing number in equivalent ratios (\"3 : 5 = 12 : ?\"); and, at exam level, two ratios combined (\"a : b = 2 : 3 and b : c = 4 : 5: find a : b : c\"). Every question has a different answer. Give a ratio answer as \"2:5\" with numbers in the order asked.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(3, "Ratio", "Sharing in a ratio", "sharing an amount in a given ratio and finding a total from one share", {
+    guide:
+      "Cover these, one question each: share a total in a two-part ratio (only one plain question of this kind); share a total in a three-part ratio; one share given, find the other share; one share given, find the total; the difference between two shares given, find a share or the total; a share written as a fraction (\"Amy gets 2/5 of the money: write the ratio of Amy's share to Ben's share\"); share an amount, then one person spends or gives some away and a new amount is asked; a ratio that changes when some are added (\"red : blue is 3 : 5; 6 more red are added and the ratio becomes 1 : 1: how many blue?\"); share where the answer must be whole items (counters, pupils); and, at exam level, a share found from a percentage or from a second ratio. A different context in every question, and every share a whole number or exact money.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(3, "Ratio", "Best buys", "comparing value for money using price per unit", {
+    guide:
+      "Cover these, one question each: compare two sizes by price per unit or per 100 g (only one question of this plain kind); compare by the amount per pound (\"how many grams do you get for £1?\"); compare three options; compare sizes in different units (kg and g, or litres and ml); a multi-buy offer (\"3 for the price of 2\"); a percentage discount against a bigger pack (\"20% off\"); a \"buy one, get one half price\" offer; the cheapest way to buy at least a given amount with whole packs, where the pack cheaper per unit is not the cheapest overall; how much cheaper per item or per 100 g the better buy is (a money answer); and, at exam level, two shops with different offers. When the answer is a choice, the answer is only the name of the option as the question gives it (\"the 500 g bag\", \"Shop B\"), never with a count added. Every comparison must have a clear winner, never a tie.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(3, "Ratio", "Exchange rates", "converting between currencies using an exchange rate", {
+    guide:
+      "Cover these, one question each: change pounds into another currency (multiply, only one question of this plain kind); change another currency into pounds (divide); a rate given the other way round (\"€1 = £0.86\"); change between two currencies that are not pounds, through pounds; work out the exchange rate from an amount changed; compare a price in two countries (which is cheaper, or by how much in pounds); a fee or commission taken off (\"a 2% fee\"); change money, spend some and change the rest back (only one question of this kind); a rounding to the nearest penny or cent, said in the question; and, at exam level, a two-step problem with two different rates (a bureau rate and a bank rate, which gives more?). Use realistic rates: £1 = €1.10 to €1.20, £1 = $1.20 to $1.30, £1 = ¥180 to ¥190. Give money answers with the currency sign (€36, $18.40).",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
   t(3, "Algebra", "Substitution", "substituting positive and negative numbers into expressions and formulae", {
     guide:
       "Cover these, one question each: a positive number into an expression; a negative number; two letters at once; a power ($x^2$ with $x$ negative); a fraction or a division; a formula from science or money ($v = u + at$, $C = 15 + 2.5n$); a formula worked backwards to find a letter; and a context. Never the same expression twice.",
@@ -392,7 +412,12 @@ export const GRADE_TOPICS: GradeTopic[] = [
   ),
 
   // ── Grade 5
-  t(5, "Ratio", "Direct and inverse proportion", "direct and inverse proportion problems, including recipes and workers"),
+  t(5, "Ratio", "Direct and inverse proportion", "direct and inverse proportion problems, including recipes and workers", {
+    guide:
+      "Cover these, one question each: a recipe scaled for more people (only one question of this kind); the unitary method with a cost (\"7 pens cost £2.45: what do 12 pens cost?\"); workers and days, inverse (only one question of this kind); speed and time for a journey, inverse; y is directly proportional to x: find the formula's constant k, then y; y is directly proportional to x²; y is inversely proportional to x; which of two tables shows direct proportion (answer with the table's name); the effect on y of doubling or tripling x when y ∝ x² (\"y is multiplied by 4\"); and, at exam level, workers who change part-way through a job (only one question of this kind). A different context in every question.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
   t(5, "Number", "Reverse percentages", "finding the original amount before a percentage change", {
     guide:
       "Cover these, one question each: original after a percentage decrease; after a percentage increase; with VAT at 20%; after a sale of 30%; after 12.5% off; the original from a percentage that is not a round number; the original after two changes; a percentage profit, then the cost price; and one context about wages. No more than two of each kind, and the hard questions need two steps.",
@@ -405,8 +430,18 @@ export const GRADE_TOPICS: GradeTopic[] = [
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
     rev: 2,
   }),
-  t(5, "Ratio", "Speed, distance and time", "calculating speed, distance and time, including changing units"),
-  t(5, "Ratio", "Density and pressure", "density = mass ÷ volume and pressure = force ÷ area"),
+  t(5, "Ratio", "Speed, distance and time", "calculating speed, distance and time, including changing units", {
+    guide:
+      "Cover these, one question each: speed from distance and time (only one plain question of this kind); distance from speed and a time in hours and minutes; time from distance and speed, answered in hours and minutes (\"2 hours 15 minutes\"); change m/s into km/h; change km/h into m/s; the arrival time on a 24-hour clock (\"14:35\"); the speed of one section of a distance–time graph (a coordinate_graph of joined points, with whole-number corners on gridlines); the average speed of a whole journey made of two parts with different speeds; two people travelling towards each other, or one catching up (when or where they meet); and, at exam level, a journey with a stop and a speed limit or a target arrival time. Say how to round whenever an answer is not exact, and give the units.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
+  t(5, "Ratio", "Density and pressure", "density = mass ÷ volume and pressure = force ÷ area", {
+    guide:
+      "Cover these, one question each: density from mass and volume (only one plain question of this kind); mass from density and volume; volume from mass and density; density of a cuboid from its three lengths and its mass (only one cuboid density question); change a density between g/cm³ and kg/m³; the density of a mixture of two liquids or metals; pressure from force and area (only one plain question of this kind); force from pressure and area; area from force and pressure, with an area in cm² changed to m²; and, at exam level, the greatest or least pressure a cuboid makes resting on different faces. A picture of a cuboid shows all three lengths with their units (\"4 cm\"); a picture of a rectangle shows its two side lengths with units. Give a pressure in pascals (Pa) or N/m², as the question says.",
+    // The first sheet asked the same set-up again with new numbers (checked 2026-12-19).
+    rev: 2,
+  }),
   t(5, "Algebra", "Changing the subject", "rearranging formulae to change the subject", {
     guide:
       "Cover these, one question each: one step (add or take away); one step (divide); two steps; a formula with brackets; a formula with a fraction; a square root or a square ($A = \\pi r^2$, make $r$ the subject); the subject on both sides ($ax + b = cx + d$ form in letters); and a formula used afterwards to find a value. Every formula different.",

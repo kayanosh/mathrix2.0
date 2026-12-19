@@ -33,16 +33,18 @@ export default function CoordinateGraphRenderer({ block, baseDelay }: Props) {
   // Normalise that data here as a final rendering boundary so one malformed
   // visual can never take down the whole lesson page.
   const safePlots = Array.isArray(plots) ? plots : [];
-  // A question's scatter graph: four or more points with no names, nothing
-  // joined, all in the first quadrant. It is drawn as on an exam paper: the
+  // A question's scatter graph: four or more points with no names, all in the
+  // first quadrant. It is drawn as on an exam paper: the
   // points are not labelled with their coordinates (every point printed its
   // "(x,y)" and cluttered the graph) and there are finer lines between the
   // labelled ones, so a value such as 17 can be read off a line of best fit.
   const rawPoints = Array.isArray(points) ? points : [];
+  // A journey (points joined in order) is drawn the same way: its corners
+  // printed "(3,40)" and "(5,120)", the very readings the question asks for.
+  const joinedUp = Array.isArray(segments) && segments.length > 0;
   const scatter =
     question &&
-    rawPoints.length >= 4 &&
-    !(Array.isArray(segments) && segments.length) &&
+    rawPoints.length >= (joinedUp ? 3 : 4) &&
     rawPoints.every((p) => {
       const c = p as unknown as { point?: { x?: unknown; y?: unknown }; x?: unknown; y?: unknown; label?: unknown };
       return !c.label && Number(c.point?.x ?? c.x) >= 0 && Number(c.point?.y ?? c.y) >= 0;
