@@ -267,6 +267,10 @@ jest.mock("@/lib/supabase/admin", () => ({
         eq: (_column: string, key: string) => ({
           maybeSingle: async () => ({ data: saved.has(key) ? { lesson_json: saved.get(key) } : null, error: null }),
         }),
+        in: async (_column: string, keys: string[]) => ({
+          data: keys.filter((key) => saved.has(key)).map((cache_key) => ({ cache_key })),
+          error: null,
+        }),
       }),
       upsert: async (row: { cache_key: string; lesson_json: unknown }) => {
         saved.set(row.cache_key, row.lesson_json);
@@ -431,6 +435,17 @@ describe("/api/paper-solutions", () => {
     expect(data.solutions.level).toBe("A-level");
     expect(saved.has(solutionsKey(alevel))).toBe(true);
     expect(saved.has(solutionsKey(PAPER))).toBe(false);
+  });
+
+  it("knows which A-level papers have their worked answers saved, for the past-papers page", async () => {
+    const { papersWithSolutions } = await import("@/lib/paper-solution-writing");
+    const [done, notYet] = ALEVEL_PAST_PAPERS.filter((p) => p.board === "Edexcel" && p.markScheme);
+    await ask({ paper: paperId(done), step: "write" });
+    // A draft is not enough: only checked answers are offered.
+    expect(await papersWithSolutions([done, notYet])).toEqual(new Set());
+    await ask({ paper: paperId(done), step: "check" });
+    expect(await papersWithSolutions([done, notYet])).toEqual(new Set([paperId(done)]));
+    expect(await papersWithSolutions([])).toEqual(new Set());
   });
 
   it("stops one visitor having paper after paper written", async () => {

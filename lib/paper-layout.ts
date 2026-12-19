@@ -70,8 +70,10 @@ export interface Placement {
   circle?: { page: number; x: number; y: number; w: number; h: number };
   /** "Tick one box": where the tick goes, in the box beside the right statement. */
   tick?: { page: number; x: number; y: number };
-  /** Where the working may go, before looking at the drawn page. Null: the part was not found. */
+  /** Where the working may go, before looking at the drawn page. Null: the part was not found, or has no room of its own. */
   working: Box | null;
+  /** Where the part is printed (its page, and where its space would start), when it was found. */
+  at?: { page: number; y: number };
   /** The blank space below the answer line, for working that does not fit above it. */
   spare?: Box;
   /** Where the answer goes. Null: there is no line for it (complete a diagram, say). */
@@ -419,7 +421,7 @@ export function planPlacements(pages: PdfPage[], refs: string[]): Placement[] {
         spare = { page: answer.page, top: spareTop, bottom: spareBottom, left: Math.max(partX + 18, ap.width * 0.15), right: ap.width * 0.88 };
       }
     }
-    return { ref: rawRef, working, answer, ...(spare ? { spare } : {}) };
+    return { ref: rawRef, working, answer, at: { page, y: top }, ...(spare ? { spare } : {}) };
   });
 }
 

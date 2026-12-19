@@ -15,6 +15,7 @@ import {
   confirmedRefs,
   isALevelPaper,
   isOfficialUrl,
+  paperId,
   parseSolutions,
   readSavedDraft,
   readSavedSolutions,
@@ -164,6 +165,28 @@ export async function check(paper: SolutionsPaper, items: SolutionItem[]): Promi
     return confirmedRefs(raw, items);
   } catch (err) {
     console.error("[PaperSolutions] Check failed:", (err as Error).message);
+    return null;
+  }
+}
+
+/**
+ * The ids of those papers whose checked solutions are saved, in one query; null
+ * when the database could not be asked.
+ */
+export async function papersWithSolutions(papers: SolutionsPaper[]): Promise<Set<string> | null> {
+  if (papers.length === 0) return new Set();
+  try {
+    const { data, error } = await supabaseAdmin
+      .from(TABLE)
+      .select("cache_key")
+      .in(
+        "cache_key",
+        papers.map((paper) => solutionsKey(paper)),
+      );
+    if (error || !data) return null;
+    const saved = new Set(data.map((row: { cache_key: string }) => row.cache_key));
+    return new Set(papers.filter((paper) => saved.has(solutionsKey(paper))).map(paperId));
+  } catch {
     return null;
   }
 }

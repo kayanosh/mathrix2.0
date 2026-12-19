@@ -189,6 +189,30 @@ function slotValue(answer: string, label: string): string | null {
   return m ? m[1].trim() : null;
 }
 
+/** "(a)" of "1(a)", "(b)(ii)" of "3(b)(ii)"; empty for a whole question. */
+const partLabel = (ref: string) => ref.replace(/^\d+/, "");
+const questionOf = (ref: string) => ref.match(/^\d+/)?.[0] ?? ref;
+
+/**
+ * The writing space of the later parts of the same question, for a part with
+ * no answer line and too little room of its own. Edexcel's and AQA's A-level
+ * papers print a question's parts together, then leave one space for all of
+ * them: a student writes "(a) …", "(b) …" one under another in it. A part
+ * with its own answer line (every GCSE part) keeps to its own space.
+ */
+function sharedBoxes(plan: Placement[], k: number): Box[] {
+  const p = plan[k];
+  const page = p.working?.page ?? p.at?.page;
+  if (p.answer || page === undefined || !partLabel(p.ref)) return [];
+  const boxes: Box[] = [];
+  for (const later of plan.slice(k + 1)) {
+    if (questionOf(later.ref) !== questionOf(p.ref)) break;
+    if (later.answer) break;
+    if (later.working && later.working.page === page) boxes.push(later.working);
+  }
+  return boxes;
+}
+
 function notesFor(
   pageIndex: number,
   page: PdfPage,
@@ -199,6 +223,8 @@ function notesFor(
   family: string,
   ctx: CanvasRenderingContext2D,
   leftovers: Map<number, Leftover>,
+  /** How far down each writing space has been written, so parts sharing one stack in order. */
+  used: Map<Box, number>,
 ): Note[] {
   const notes: Note[] = [];
   plan.forEach((p, k) => {
@@ -228,19 +254,32 @@ function notesFor(
     // reasoning is under "Written out".
     const lines = p.fills.length >= 2 ? [] : item.working.map(handwritingText).filter(Boolean);
     if (!p.answer && !p.circle && !p.tick && !p.fills.length && answerText) lines.push(`Answer: ${answerText}`);
-    const boxes = [p.working, p.spare].filter((b): b is Box => !!b && b.page === pageIndex);
-    if (boxes.length && lines.length) {
-      const fits = boxes
-        .map((b) => blankPart(img, scale, b))
-        .filter((b): b is Space => b !== null)
-        .map((space) => ({ space, ...fitWorking(lines, space, family, ctx) }));
-      // A box it fits in whole, at the largest size; failing that, the one that shows most.
+    const own = [p.working, p.spare].filter((b): b is Box => !!b && b.page === pageIndex);
+    const shared = sharedBoxes(plan, k).filter((b) => b.page === pageIndex);
+    if ((own.length || shared.length) && lines.length) {
+      // Below anything already written in the space by an earlier part.
+      const fitsIn = (boxes: Box[], label: string) =>
+        boxes
+          .map((box) => {
+            const top = Math.max(box.top, used.get(box) ?? -Infinity);
+            const space = box.bottom - top > 10 ? blankPart(img, scale, { ...box, top }) : null;
+            const written = label && (used.has(box) || !own.includes(box)) ? [`${label} ${lines[0]}`, ...lines.slice(1)] : lines;
+            return space ? { box, space, ...fitWorking(written, space, family, ctx) } : null;
+          })
+          .filter((f): f is NonNullable<typeof f> => f !== null);
+      const mine = fitsIn(own, partLabel(item.ref));
+      const others = fitsIn(shared, partLabel(item.ref));
+      // A box of its own it fits in whole, at the largest size; then a later
+      // part's space; failing both, the one that shows most.
       const best =
-        fits.filter((f) => f.complete).sort((a, b) => b.size - a.size)[0] ??
-        fits.sort((a, b) => b.placed.length - a.placed.length)[0];
+        mine.filter((f) => f.complete).sort((a, b) => b.size - a.size)[0] ??
+        others.find((f) => f.complete) ??
+        [...mine, ...others].sort((a, b) => b.placed.length - a.placed.length)[0];
       if (!best) leftovers.set(k, { item, why: "no room on the paper" });
       else {
         best.placed.forEach(({ text, top }) => notes.push({ kind: "text", x: best.space.left, y: top, size: best.size, text }));
+        const last = best.placed[best.placed.length - 1];
+        if (last) used.set(best.box, last.top + best.size * LINE_HEIGHT + 4);
         if (!best.complete) leftovers.set(k, { item, why: "more working than room" });
       }
     }
@@ -325,8 +364,11 @@ export default function HandwrittenPaper({ paperId, items }: { paperId: string; 
         await document.fonts.load(`16px ${family}`);
         const ctx = document.createElement("canvas").getContext("2d")!;
         const left = new Map<number, Leftover>();
+        const used = new Map<Box, number>();
         plan.forEach((p, k) => {
-          if (!withheld(items[k]) && !p.working && !p.answer && !p.circle && !p.tick && !p.fills.length) left.set(k, { item: items[k], why: "not found on the paper" });
+          if (!withheld(items[k]) && !p.working && !p.answer && !p.circle && !p.tick && !p.fills.length && !sharedBoxes(plan, k).length) {
+            left.set(k, { item: items[k], why: p.at ? "no room on the paper" : "not found on the paper" });
+          }
         });
 
         for (let n = 1; n <= doc.numPages; n++) {
@@ -343,7 +385,7 @@ export default function HandwrittenPaper({ paperId, items }: { paperId: string; 
           c.fillRect(0, 0, canvas.width, canvas.height);
           await page.render({ canvasContext: c, viewport, canvas }).promise;
           const img = c.getImageData(0, 0, canvas.width, canvas.height);
-          const notes = notesFor(n - 1, text[n - 1], img, scale, items, plan, family, ctx, left);
+          const notes = notesFor(n - 1, text[n - 1], img, scale, items, plan, family, ctx, left, used);
           const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.86));
           if (!blob || cancelled) return;
           const url = URL.createObjectURL(blob);

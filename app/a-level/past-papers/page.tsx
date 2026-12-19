@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Download, ExternalLink, FileText, PenLine } from "lucide-react";
 import ALevelHeader from "@/components/alevel/ALevelHeader";
-import { ALEVEL_PAPER_BOARDS, ALEVEL_PAPERS_CHECKED_ON, alevelPaperSeries, type PaperLevel } from "@/lib/alevel/past-papers";
-import { solutionsHref } from "@/lib/paper-solutions";
+import { ALEVEL_PAPER_BOARDS, ALEVEL_PAPERS_CHECKED_ON, alevelPaperSeries, type ALevelPastPaper, type PaperLevel } from "@/lib/alevel/past-papers";
+import { paperId, solutionsHref } from "@/lib/paper-solutions";
+import { papersWithSolutions } from "@/lib/paper-solution-writing";
 
 export const metadata = {
   title: "A-level Maths past papers · AQA, Edexcel, OCR A, OCR B (MEI) · Mathrix",
@@ -18,6 +19,11 @@ export default async function ALevelPastPapersPage({ searchParams }: { searchPar
   const info = ALEVEL_PAPER_BOARDS.find((b) => b.slug === params.board) ?? ALEVEL_PAPER_BOARDS[0];
   const level: PaperLevel = params.level === "as" ? "AS" : "A-level";
   const series = alevelPaperSeries(info.board, level);
+  // Worked answers are offered where they have been written and checked. If
+  // the database cannot be asked, every paper with a mark scheme offers them
+  // (they are written on the spot if need be).
+  const withSolutions = await papersWithSolutions(series.flatMap((s) => s.papers).filter((p) => p.markScheme));
+  const hasAnswers = (p: ALevelPastPaper) => Boolean(p.markScheme) && (!withSolutions || withSolutions.has(paperId(p)));
   const href = (board: string, lvl: PaperLevel) => `/a-level/past-papers?board=${board}${lvl === "AS" ? "&level=as" : ""}`;
   const checked = new Date(ALEVEL_PAPERS_CHECKED_ON).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
@@ -105,7 +111,7 @@ export default async function ALevelPastPapersPage({ searchParams }: { searchPar
                         ) : (
                           <span className="px-3 py-2 text-xs text-gray-400">No mark scheme published</span>
                         )}
-                        {p.markScheme && (
+                        {hasAnswers(p) && (
                           <Link
                             href={solutionsHref(p)}
                             className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
