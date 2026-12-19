@@ -356,39 +356,45 @@ export const GRADE_TOPICS: GradeTopic[] = [
   }),
   t(4, "Geometry", "Pythagoras' theorem", "finding the hypotenuse or a shorter side of a right-angled triangle", {
     guide:
-      "Every triangle different, and no more than one 3-4-5 and one 5-12-13 triangle (or a multiple): the hypotenuse; a shorter side; an answer rounded to 1 decimal place; the diagonal of a rectangle; the height of an isosceles triangle from its sides; the length of a line between two points from their coordinates; a ladder against a wall; and a two-step question (two right-angled triangles sharing a side).",
+      "Cover these, one question each: the hypotenuse (only one plain question of this kind); a shorter side (only one plain question of this kind); the diagonal of a rectangle (only one question about a rectangle's diagonal); the height of an isosceles triangle from its sides; the length between two points from their coordinates; a ladder against a wall; whether a triangle with three given sides is right-angled (\"Yes\" or \"No\" is the answer); the perimeter of a right-angled triangle after finding a side; an answer as a surd in its simplest form; and, at exam level, two right-angled triangles sharing a side. Every triangle different, and no more than one 3-4-5 and one 5-12-13 triangle (or a multiple).",
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
-    rev: 2,
+    // The second sheet still asked the plain set-up again (checked 2026-12-19).
+    rev: 3,
   }),
   t(4, "Geometry", "Angles in parallel lines", "alternate, corresponding and co-interior angles, with reasons", {
     guide:
-      "Cover these: one question each on corresponding, alternate and co-interior angles with numbers, asking for the angle and its reason (\"Give a reason for your answer\"); angles written as algebra that are equal, and that add to 180°, solving for $x$; and, for the hard and exam-style questions, two marked angles that need two facts in a row, such as $70°$ above-left at the top line and $x$ below-left at the bottom line (vertically opposite, then co-interior), or an angle found and then used on a straight line. A context (a road crossing railway tracks) at most once. Only ask for a reason when the question says \"Give a reason\".",
+      "Cover these, one question each: corresponding angles with numbers; alternate angles with numbers; co-interior angles with numbers; vertically opposite then a parallel-line fact; angles written in algebra that are equal, solving for $x$; angles in algebra that add to 180°; a triangle between two parallel lines (alternate angles, then the angle sum); and, for the hard and exam-style questions, two marked angles that need two facts in a row, such as $70°$ above-left at the top line and $x$ below-left at the bottom line (vertically opposite, then co-interior), or an angle found and then used on a straight line. Every question marks its angles at different corners from the others. A context (a road crossing railway tracks) at most once. Never ask for a reason: the answer is the angle or the value of $x$.",
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
-    rev: 2,
+    // The second sheet still asked the plain set-up again (checked 2026-12-19).
+    rev: 3,
   }),
   t(4, "Geometry", "Angles in polygons", "interior and exterior angles of polygons and regular polygons", {
     guide:
-      "Every question about a different polygon: the sum of the interior angles; one interior angle of a regular polygon; one exterior angle of a regular polygon; the number of sides from an exterior angle; the number of sides from an interior angle; a missing angle in an irregular polygon; and a context (a tiled floor, a fence). No two answers the same number of sides.",
+      "Every question about a different polygon. Cover these, one question each: the sum of the interior angles; one interior angle of a regular polygon; one exterior angle of a regular polygon; the number of sides from an exterior angle; a missing angle in an irregular polygon; angles written in algebra in a polygon, solving for $x$; two regular polygons meeting at a point (the angle left between them); a triangle made by a diagonal of a regular polygon (an isosceles triangle: find one of its angles); a context (a tiled floor, a fence); and, at exam level, the number of sides from the ratio of an interior angle to an exterior angle. No more than two questions ask for the number of sides.",
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
-    rev: 2,
+    // The second sheet still asked the plain set-up again (checked 2026-12-19).
+    rev: 3,
   }),
   t(4, "Geometry", "Volume of prisms and cylinders", "the volume of cuboids, prisms and cylinders", {
     guide:
-      "Cover these, one question each: a cuboid; a triangular prism; a prism with a trapezium cross-section (its parallel sides and height on the picture); an L-shaped prism; a cylinder from its radius; a cylinder from its diameter; a missing length from a volume; litres from cm³ (1 litre = 1000 cm³); and a context (filling a tank). No more than two cylinders. Give every length in the words of the question, with its unit, including the height of a triangle or trapezium.",
+      "Cover these, one question each: a cuboid; a triangular prism; a prism with a trapezium cross-section (its parallel sides and height on the picture); an L-shaped prism; a cylinder in terms of π (only one plain cylinder question); a missing length from a volume (the length labelled with a letter); litres from cm³ (1 litre = 1000 cm³); the time to fill a tank at a given rate; how many small boxes or cubes fit in a larger box; and, at exam level, water poured from one container into another, or a cylinder's height or radius from its volume. No more than two cylinders. Give every length in the words of the question, with its unit, including the height of a triangle or trapezium.",
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
-    rev: 2,
+    // The second sheet still asked the plain set-up again (checked 2026-12-19).
+    rev: 3,
   }),
   t(4, "Geometry", "Surface area", "the surface area of cuboids, prisms and cylinders", {
     guide:
-      "Cover these, one question each: a cube; a cuboid; a triangular prism; a cylinder (the curved surface and both ends); an open box with no lid; a missing length from a surface area; the cost of painting a shape; and the curved surface alone of a cylinder. No more than two of any one shape.",
+      "Never two questions about the same shape. Cover these, one question each: a cube (only one cube); a cuboid; a triangular prism; a closed cylinder (only one closed cylinder); an open box with no lid; a missing length from a surface area; the cost of painting a cuboid or prism (not a cube); the curved surface alone of a cylinder (a label round a tin); an L-shaped prism; and, at exam level, the number of tins of paint needed (rounded up) or comparing the surface areas of two shapes.",
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
-    rev: 2,
+    // The second sheet still asked the plain set-up again (checked 2026-12-19).
+    rev: 3,
   }),
   t(4, "Geometry", "Bearings", "measuring and working out bearings, including back bearings", {
     guide:
-      "These questions have no picture: the site cannot draw a compass bearing, so give everything in words. Cover these, one question each: the bearing of a compass direction (south-west, north-east); a back bearing found by adding 180°; a back bearing found by taking away 180°; a bearing from an angle turned clockwise from north or from another direction; the angle between two bearings from the same point; the bearing of $C$ from $B$ in a journey of two legs, using the angles in the triangle; how far east or north a ship has travelled from its bearing and distance (trigonometry); the bearing back to the start from distances east and north (trigonometry). Write every bearing with three figures.",
+      "These questions have no picture: the site cannot draw a compass bearing, so give everything in words. Cover these, one question each: the bearing of a compass direction (south-west, north-east); a back bearing (only one question of this kind); a bearing from an angle turned clockwise from north or from another direction; the angle between two bearings from the same point; the bearing of $C$ from $B$ in a journey of two legs, using the angles in the triangle; how far east or north a ship has travelled from its bearing and distance (trigonometry); the bearing back to the start from distances east and north (trigonometry); the bearing of one point from another on a coordinate grid; the distance between two ships that sail on bearings at right angles (Pythagoras); and, at exam level, a two-leg journey that needs the cosine rule. Write every bearing with three figures.",
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-18).
-    rev: 2,
+    // The second sheet still asked the plain set-up again (checked 2026-12-19).
+    rev: 3,
   }),
   t(4, "Statistics", "Averages from frequency tables", "the mean, median and mode from frequency tables, including grouped data", {
     guide:
@@ -490,27 +496,31 @@ export const GRADE_TOPICS: GradeTopic[] = [
   }),
   t(5, "Geometry", "Arcs and sectors", "arc length and sector area", {
     guide:
-      "Cover these, one question each: an arc length; a sector area; the perimeter of a sector (two radii and the arc); the angle from an arc length; the angle from a sector area; the radius from a sector area; a quarter circle or semicircle; and a context (a pizza slice, a fan). These questions have no picture: the site cannot draw a sector or an arc, so give the radius and the angle in words.",
+      "These questions have no picture: the site cannot draw a sector or an arc, so give the radius and the angle in words. Cover these, one question each: an arc length (only one plain arc-length question); a sector area (only one plain sector-area question); the perimeter of a sector (two radii and the arc); the angle from an arc length; the angle from a sector area; the radius from a sector area; the perimeter of a semicircle or quarter circle; the area left when a sector is cut from a whole circle; a design made of arcs, its total length; and, at exam level, the radius from a sector's perimeter (an equation in r). Say whether to answer in terms of π or rounded, and to what accuracy.",
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
-    rev: 2,
+    // The second sheet still asked the plain set-up again (checked 2026-12-19).
+    rev: 3,
   }),
   t(5, "Geometry", "Similar shapes", "finding missing lengths in similar shapes using a scale factor", {
     guide:
-      "Cover these: the scale factor from two corresponding sides; a missing side when scaling up; a missing side when scaling down; similar rectangles; one triangle inside another (\"D lies on AB and E lies on AC, and DE is parallel to BC\"), where the pupil must see which sides correspond; a side of the small triangle found from a side of the large one that contains it (AB = AD + DB); and a context (a photo enlarged, a shadow). Marks rise with difficulty: 1 or 2 for easy, 4 or 5 for exam-style.",
+      "Cover these, one question each: the scale factor from two corresponding sides; a missing side when scaling up (only one plain question of this kind); a missing side when scaling down, with a decimal answer; similar rectangles; whether two rectangles are similar (\"Yes\" or \"No\" is the answer, with both ratios in the method); one triangle inside another (\"D lies on AB and E lies on AC, and DE is parallel to BC\"), finding a side of the small triangle (only one question with this set-up); two triangles meeting at a point with parallel sides (an hourglass), finding a side; a perimeter of a similar shape from the scale factor; a context (a photo enlarged, a shadow); and, at exam level, a two-step problem: the scale factor from one pair of sides, then a length that is part of a side (AB = AD + DB). Every question a different shape and different numbers.",
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
-    rev: 2,
+    // The second sheet still asked the plain set-up again (checked 2026-12-19).
+    rev: 3,
   }),
   t(5, "Geometry", "Trigonometry", "SOH CAH TOA to find a missing side or angle in a right-angled triangle", {
     guide:
-      "Cover each of these once: a side with sin; a side with cos; a side with tan; the hypotenuse, where the pupil divides; an angle with sin⁻¹; an angle with cos⁻¹; an angle with tan⁻¹; an angle of elevation or depression in a context. Before writing an answer, work it out yourself to 4 decimal places and round once (this is for you: never tell the pupil how many places to work to). Mark the right angle, and label the side or angle to find with the letter the question asks for.",
+      "Cover these, one question each: a side with sin; a side with cos; a side with tan (only one question that multiplies by tan); the hypotenuse, where the pupil divides; an angle with sin⁻¹; an angle with cos⁻¹; an angle with tan⁻¹; an angle of elevation in a context; an angle of depression in a context; and, at exam level, two right-angled triangles that share a side (a length found in one, used in the other). Put the right angle at different corners in different questions. Before writing an answer, work it out yourself to 4 decimal places and round once (this is for you: never tell the pupil how many places to work to). Mark the right angle, and label the side or angle to find with the letter the question asks for.",
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
-    rev: 2,
+    // The second sheet still asked the plain set-up again (checked 2026-12-19).
+    rev: 3,
   }),
   t(5, "Geometry", "Exact trig values", "the exact values of sin, cos and tan of 0°, 30°, 45°, 60° and 90°", {
     guide:
-      "Cover these, one question each: a single value; a sum or product of values; an angle from its exact value (sin x = 1/2, x acute); a side of a 30-60-90 or 45-45-90 triangle without a calculator; tan 45° or tan 60° in a side; an expression to simplify, such as 2 sin 30° + cos 60°; and a context. Never the same triangle twice.",
+      "Cover these, one question each: one exact value of sin or cos (only one question that asks for a single value); tan 30°, 45° or 60° used in an expression; a sum or product of exact values with a surd answer; an angle from its exact value (\"sin x = √3/2, x acute\"); a side of a 30-60-90 triangle without a calculator; a side of a 45-45-90 triangle without a calculator; a height from tan 60° or tan 30°; an expression simplified to a single fraction or surd; a context (a ramp, a roof); and, at exam level, two triangles or two exact values together (a perimeter or an area as a surd). Never the same triangle twice.",
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
-    rev: 2,
+    // The second sheet still asked the plain set-up again (checked 2026-12-19).
+    rev: 3,
   }),
   t(5, "Geometry", "Vectors", "adding, subtracting and multiplying column vectors", {
     guide:
@@ -565,15 +575,17 @@ export const GRADE_TOPICS: GradeTopic[] = [
   t(6, "Algebra", "Parallel and perpendicular lines", "the equations of parallel and perpendicular lines"),
   t(6, "Geometry", "Similar shapes: area and volume", "area and volume scale factors of similar shapes", {
     guide:
-      "Cover these, one question each: an area from the length scale factor; a volume from the length scale factor; the length scale factor from an area ratio; the length scale factor from a volume ratio; an area from a volume ratio; a volume from an area ratio; and a context (models, tins, statues). Give only the facts the question uses. Call a ratio a ratio and a scale factor a number. A picture of a solid has no sizes the question does not give. Use a volume ratio only for solids, and say whether the shape described is the smaller or the larger one.",
+      "Cover these, one question each: an area from the length scale factor; a volume from the length scale factor; the length scale factor from an area ratio; the length scale factor from a volume ratio; an area from a volume ratio; a volume from an area ratio; a mass or a capacity from the volume scale (mass goes with volume); a surface area or paint needed from a length scale; a missing length from two volumes given as numbers (not as a ratio); and, at exam level, a context going from areas to volumes (tins, models, statues). No two questions that do the same step with the roles swapped. Give only the facts the question uses. Call a ratio a ratio and a scale factor a number. Use a volume ratio only for solids, and say whether the shape described is the smaller or the larger one. A picture only when two shapes are drawn.",
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
-    rev: 2,
+    // The second sheet still asked the plain set-up again (checked 2026-12-19).
+    rev: 3,
   }),
   t(6, "Geometry", "Circle theorems", "the circle theorems, with reasons", {
     guide:
-      "Say in the question's words which arc a point lies on when it matters (\"C is on the major arc AB\"), and draw every chord the question uses. A diameter makes the angle in the semicircle 90°: check every angle you give against the theorems before you write it. Each question uses a different theorem: the angle at the centre is twice the angle at the circumference; the angle in a semicircle; angles in the same segment; opposite angles of a cyclic quadrilateral; a tangent meets a radius at 90°; two tangents from a point are equal; the alternate segment theorem. The hard and exam-style questions use two theorems together.",
+      "Say in the question's words which arc a point lies on when it matters (\"C is on the major arc AB\"), and draw every chord the question uses. A diameter makes the angle in the semicircle 90°: check every angle you give against the theorems before you write it. Each question uses a different theorem: the angle at the centre is twice the angle at the circumference; the angle in a semicircle; angles in the same segment; opposite angles of a cyclic quadrilateral (only one question of this kind); a tangent meets a radius at 90°; two tangents from a point are equal; the alternate segment theorem (only one question of this kind). Also one question with angles in algebra (2x and x + 40) and one with an isosceles triangle made by two radii. The hard and exam-style questions use two theorems together, and every given angle is used.",
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
-    rev: 2,
+    // The second sheet still asked the plain set-up again (checked 2026-12-19).
+    rev: 3,
   }),
   t(6, "Statistics", "Cumulative frequency", "cumulative frequency tables and reading the median and quartiles", {
     guide:
@@ -634,27 +646,31 @@ export const GRADE_TOPICS: GradeTopic[] = [
   }),
   t(7, "Geometry", "Area of any triangle", "the area of a triangle as ½ab sin C", {
     guide:
-      "Cover these, one question each: an area from two sides and the angle between them; an exact area using sin 30°, 60° or 45° (\"give your answer as a surd\"); the angle from the area; a side from the area; an isosceles triangle; a parallelogram split into two triangles; and a context (a field, a sail).",
+      "Cover these, one question each: an area from two sides and the angle between them (only one plain question of this kind); an exact area using sin 30°, 45° or 60° (\"give your answer as a surd\"); an area with an obtuse angle; the angle from the area (only one question that finds an angle); a side from the area (only one question that finds a side); an isosceles triangle from its equal sides and the angle between them; a parallelogram; a regular hexagon split into triangles at its centre; a quadrilateral split by a diagonal; and, at exam level, the area after finding an angle with the cosine rule. No two answers the same.",
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
-    rev: 2,
+    // The second sheet still asked the plain set-up again (checked 2026-12-19).
+    rev: 3,
   }),
   t(7, "Geometry", "The sine rule", "using the sine rule to find a missing side or angle", {
     guide:
-      "Choose triangles with only one possible shape. When finding an angle, the angle you give must be opposite the LONGER of the two sides you give, and the angle to find opposite the shorter: for example angle $A = 50°$, $BC = 12$ cm (opposite $A$) and $AC = 9$ cm, find angle $B$ (opposite $AC$). Then the angle found is acute and there is only one answer. Check that the angles add to 180° and that the longest side is opposite the largest angle. Before writing an answer, work it out yourself to 4 decimal places, then round once, to the accuracy the question asks for (this is for you, not words for the question). Every triangle different: a side from two angles and a side; a side where the third angle must be found first; an angle from two sides and an angle; and a context (two lighthouses, a tower seen from two points). No more than three questions find a side.",
+      "Choose triangles with only one possible shape. When finding an angle, the angle you give must be opposite the LONGER of the two sides you give, and the angle to find opposite the shorter: for example angle $A = 50°$, $BC = 12$ cm (opposite $A$) and $AC = 9$ cm, find angle $B$ (opposite $AC$). Then the angle found is acute and there is only one answer. Check that the angles add to 180° and that the longest side is opposite the largest angle. Before writing an answer, work it out yourself to 4 decimal places, then round once, to the accuracy the question asks for (this is for you, not words for the question). Cover these, one question each, every triangle different: a side from two angles and a side; a side where the third angle must be found first; an angle from two sides and an angle (only one plain question that finds an angle); a side opposite an obtuse angle; a context with two lighthouses or a ship's bearings; the height of a tower seen from two points (the sine rule, then right-angled trigonometry); a perimeter after finding two sides; and, at exam level, a problem with two triangles.",
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
-    rev: 2,
+    // The second sheet still asked the plain set-up again (checked 2026-12-19).
+    rev: 3,
   }),
   t(7, "Geometry", "The cosine rule", "using the cosine rule to find a missing side or angle", {
     guide:
-      "Before writing an answer, work it out yourself with the cosine rule to 4 decimal places, round once and check it (this is for you: never tell the pupil how many places to work to). Every triangle different: the third side from two sides and the angle between them (no more than three questions, each a different angle, one of them obtuse); an angle from three sides (at least three questions, one obtuse); a context (two ships leaving a port); and one that needs the cosine rule then another step (an area, or another angle). Never a triangle that needs no cosine rule, such as an equilateral or right-angled one.",
+      "Before writing an answer, work it out yourself with the cosine rule to 4 decimal places, round once and check it (this is for you: never tell the pupil how many places to work to). Every triangle different. Cover these, one question each: the third side with an acute angle between two sides; the third side with an obtuse angle; an acute angle from three sides; an obtuse angle from three sides; the largest angle of a triangle (the pupil chooses which angle); two ships leaving a port on given bearings (the angle between them found from the bearings first); the cosine rule then the area; the cosine rule then the sine rule for another angle; a quadrilateral split by a diagonal; and, at exam level, sides written in algebra (x, x + 2, ...) leading to an equation. Never a triangle that needs no cosine rule, such as an equilateral or right-angled one.",
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
-    rev: 2,
+    // The second sheet still asked the plain set-up again (checked 2026-12-19).
+    rev: 3,
   }),
   t(7, "Geometry", "3D Pythagoras and trigonometry", "Pythagoras and trigonometry in cuboids and pyramids", {
     guide:
-      "Cover these, no more than two of each: the space diagonal of a cuboid; the diagonal of one face; the angle between a space diagonal and the base; the height of a pyramid from its sloping edge; the angle between a pyramid's sloping edge and its base; and a context (the longest pole that fits in a box, a tent). Say that a pyramid's top is directly above the centre of its base, and give a pyramid a square base. A cuboid's picture is labelled only with the lengths the question gives.",
+      "Cover these, one question each: the space diagonal of a cuboid (only one question of this kind); the diagonal of one face; the angle between a space diagonal and the base; the height of a pyramid from its sloping edge (only one question of this kind); the angle between a pyramid's sloping edge and its base; the angle between a pyramid's sloping face and its base (through the midpoint of a base edge); the length from a corner to the midpoint of an edge; the longest pole that fits in a cylinder; and, at exam level, a wedge or triangular prism with the angle between a line and a plane. Say that a pyramid's top is directly above the centre of its base, and give a pyramid a square base. A cuboid's picture is labelled only with the lengths the question gives.",
     // The first sheet asked the same set-up again with new numbers (checked 2026-12-17).
-    rev: 2,
+    // The second sheet still asked the plain set-up again (checked 2026-12-19).
+    rev: 3,
   }),
   t(7, "Statistics", "Histograms", "frequency density and drawing and reading histograms with unequal widths", {
     guide:

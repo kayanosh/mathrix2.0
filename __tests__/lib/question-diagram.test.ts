@@ -331,6 +331,14 @@ describe("an isosceles triangle and a cuboid's letter edge", () => {
   });
 });
 
+describe("a triangle's height described to the checker", () => {
+  it("is a dashed perpendicular from its corner, not the side it names", () => {
+    const tri = readDiagram({ type: "labeled_shape", shape: "triangle", vertices: [{ label: "A" }, { label: "B" }, { label: "C" }],
+      sides: [{ from: "A", to: "B", label: "13 cm" }, { from: "B", to: "C", label: "8 cm" }, { from: "A", to: "B", label: "h (height)" }] })!;
+    expect(describeDiagram(tri)).toMatch(/dashed perpendicular height from A to the opposite side, labelled "h"/);
+  });
+});
+
 describe("a frequency tree", () => {
   const tree = (cold: string) => ({
     type: "probability_tree" as const, frequencies: true, rootLabel: "20 people", rootCount: "20",

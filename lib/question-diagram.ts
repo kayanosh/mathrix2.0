@@ -32,7 +32,7 @@ import type {
   TreeBranch,
   VennDiagramBlock,
 } from "@/types/whiteboard";
-import { describeShape, isAlgebraLabel, labelLength, tidyShapeBlock, vennRegionKey } from "@/lib/shape-geometry";
+import { describeShape, heightText, isAlgebraLabel, isHeightMark, labelLength, tidyShapeBlock, vennRegionKey } from "@/lib/shape-geometry";
 import { CIRCLE_RULE, circleLabels, circleProblems, describeCircle, fitCircle, readCircleDiagram, type CircleTheoremBlock } from "@/lib/circle-diagram";
 
 /* eslint-disable @typescript-eslint/no-require-imports */
@@ -972,7 +972,16 @@ export function describeDiagram(d: QuestionDiagram): string {
   switch (d.type) {
     case "labeled_shape": {
       if (d.shape === "parallel_lines" && d.parallel) return describeParallel(d.parallel);
-      const sides = (d.sides ?? []).map((s) => `${s.from}${s.to} labelled "${s.label}"`).join("; ");
+      // A height is drawn as a dashed perpendicular from its corner, not as the side
+      // it names: told "AB labelled h (height)", the checker took AB for the height.
+      const names = (d.vertices ?? []).map((v) => v.label);
+      const sides = (d.sides ?? [])
+        .map((s) =>
+          isHeightMark(s, names, d.shape)
+            ? `a dashed perpendicular height from ${s.from} to the opposite side, labelled "${heightText(s.label) || "h"}"`
+            : `${s.from}${s.to} labelled "${s.label}"`,
+        )
+        .join("; ");
       const angles = (d.angles ?? []).map((a) => `angle at ${a.vertex} labelled "${a.label}"${a.isRightAngle ? " (right angle)" : ""}`).join("; ");
       return [describeShape(d), sides && `Sides: ${sides}.`, angles && `Angles: ${angles}.`].filter(Boolean).join(" ");
     }
