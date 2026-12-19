@@ -457,6 +457,30 @@ function isoscelesMarks(d: LabeledShapeBlock): LabeledShapeBlock {
   return { ...marked, angles: [...angles, ...missing.map((v) => ({ vertex: v, label: "", degrees: Number(sizes[v].toFixed(6)) }))] };
 }
 
+/**
+ * A polygon's angles sized from their labels, so it is drawn to them: "85°"
+ * is 85, and with every corner labelled, a letter is solved from the angle
+ * sum, (n − 2) × 180°: "x" beside 85°, 110° and 95° in a quadrilateral is 70°,
+ * and (x + 10)° to (x + 60)° round a hexagon is 95° to 145°. Only the sizes
+ * change; the labels printed stay as they are.
+ */
+function sizePolygonAngles(d: LabeledShapeBlock): LabeledShapeBlock {
+  const names = (d.vertices ?? []).map((v) => v.label);
+  const angles = d.angles ?? [];
+  if (d.shape !== "polygon" || names.length < 4 || angles.length === 0 || angles.every((a) => a.degrees > 0)) return d;
+  const forms = angles.map((a) => (a.degrees > 0 && !isAlgebraLabel(a.label) ? { a: a.degrees, b: 0 } : linearLabel(a.label)));
+  if (forms.some((f) => !f) || new Set(forms.map((f) => f!.letter).filter(Boolean)).size > 1) return d;
+  const b = forms.reduce((s, f) => s + f!.b, 0);
+  let x = 0;
+  if (Math.abs(b) > 1e-12) {
+    if (!names.every((v) => angles.some((a) => a.vertex === v))) return d;
+    x = ((names.length - 2) * 180 - forms.reduce((s, f) => s + f!.a, 0)) / b;
+  }
+  const sizes = forms.map((f) => f!.a + f!.b * x);
+  if (!sizes.every((v) => v > 0 && v < 360)) return d;
+  return { ...d, angles: angles.map((a, i) => ({ ...a, degrees: Number(sizes[i].toFixed(6)) })) };
+}
+
 function sizeTriangleAngles(d: LabeledShapeBlock): LabeledShapeBlock {
   const angles = d.angles ?? [];
   if (d.shape !== "triangle" || angles.length !== 3 || angles.every((a) => a.degrees > 0)) return d;
@@ -547,6 +571,7 @@ export function fitDiagramToQuestion(question: string, given: QuestionDiagram): 
   }
 
   if (d.shape === "triangle") return sizeTriangleAngles(isoscelesMarks(d));
+  if (d.shape === "polygon") return sizePolygonAngles(d);
 
   // A length to find, written as a letter ("h"), is always drawn on its edge:
   // hidden with the lengths the words do not give, the edge asked for was blank.

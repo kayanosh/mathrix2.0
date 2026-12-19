@@ -222,3 +222,85 @@ export function computeTriangleFromData(
 
   return null; // fall back to equilateral
 }
+
+/**
+ * Where a polygon's corners go, from the interior angles and side lengths its
+ * picture gives. Drawn regular, a quadrilateral with angles of 85°, 110°, 95°
+ * and 70° was a square on its corner with those numbers written on it.
+ *
+ * The angles not given share what is left of the angle sum, (n − 2) × 180°.
+ * Walking round the shape, each corner turns by its exterior angle; the sides
+ * keep their labelled lengths (1 when not labelled), and two sides without a
+ * labelled length are stretched so the shape closes. With no angle given (a
+ * regular polygon), or when the shape cannot close, null: the caller draws it
+ * regular.
+ */
+export function polygonFromData(
+  angleDefs: LabeledShapeBlock["angles"],
+  sideDefs: LabeledShapeBlock["sides"],
+  vertexLabels: string[],
+  cx: number, cy: number, r: number,
+): { x: number; y: number }[] | null {
+  const n = vertexLabels.length;
+  if (n < 4) return null;
+  const interior: (number | null)[] = vertexLabels.map((v) => {
+    const a = (angleDefs ?? []).find((d) => d.vertex === v && d.degrees > 0 && d.degrees < 360);
+    return a ? a.degrees : null;
+  });
+  const given = interior.filter((a): a is number => a !== null);
+  if (given.length === 0) return null;
+  const total = (n - 2) * 180;
+  const missing = interior.filter((a) => a === null).length;
+  const left = total - given.reduce((s, a) => s + a, 0);
+  if (missing === 0 ? Math.abs(left) > 1 : left / missing <= 0 || left / missing >= 360) return null;
+  const angles = interior.map((a) => a ?? left / missing);
+
+  // Side i runs from corner i to corner i + 1.
+  const lengthOf = (i: number): number | null => {
+    const [p, q] = [vertexLabels[i], vertexLabels[(i + 1) % n]];
+    const side = (sideDefs ?? []).find((s) => (s.from === p && s.to === q) || (s.from === q && s.to === p));
+    return side ? labelLength(side.label) : null;
+  };
+  const labelled = vertexLabels.map((_, i) => lengthOf(i));
+  const known = labelled.filter((l): l is number => l !== null);
+  const usual = known.length ? known.reduce((s, l) => s + l, 0) / known.length : 1;
+  const lengths = labelled.map((l) => l ?? usual);
+
+  // Heading of each side: the first along the x-axis, then turning left by
+  // each exterior angle (180° minus the interior) at the corners in order.
+  const headings: number[] = [0];
+  for (let i = 1; i < n; i++) headings.push(headings[i - 1] + (180 - angles[i]) * (Math.PI / 180));
+
+  // Two sides without a labelled length (or, failing that, the last two) are
+  // solved so the walk ends where it began.
+  const free = labelled.map((l, i) => (l === null ? i : -1)).filter((i) => i >= 0);
+  const pairs: [number, number][] = [];
+  for (let a = 0; a < free.length; a++) for (let b = a + 1; b < free.length; b++) pairs.push([free[a], free[b]]);
+  pairs.push([n - 2, n - 1]);
+  for (const [i, j] of pairs) {
+    let sx = 0;
+    let sy = 0;
+    for (let k = 0; k < n; k++) {
+      if (k === i || k === j) continue;
+      sx += lengths[k] * Math.cos(headings[k]);
+      sy += lengths[k] * Math.sin(headings[k]);
+    }
+    // Li·ui + Lj·uj = −(sx, sy)
+    const [ax, ay] = [Math.cos(headings[i]), Math.sin(headings[i])];
+    const [bx, by] = [Math.cos(headings[j]), Math.sin(headings[j])];
+    const det = ax * by - ay * bx;
+    if (Math.abs(det) < 1e-9) continue;
+    const li = (-sx * by + sy * bx) / det;
+    const lj = (-ax * sy + ay * sx) / det;
+    // A side squashed to nothing, or stretched far past the others, is no drawing.
+    if (li <= usual * 0.15 || lj <= usual * 0.15 || li > usual * 8 || lj > usual * 8) continue;
+    const sized = lengths.map((l, k) => (k === i ? li : k === j ? lj : l));
+    const pts: { x: number; y: number }[] = [{ x: 0, y: 0 }];
+    for (let k = 0; k < n - 1; k++) {
+      // y grows downwards on the page: turning left in maths is turning right on screen, so flip.
+      pts.push({ x: pts[k].x + sized[k] * Math.cos(headings[k]), y: pts[k].y - sized[k] * Math.sin(headings[k]) });
+    }
+    return scaleAndCenter(pts, cx, cy, r);
+  }
+  return null;
+}

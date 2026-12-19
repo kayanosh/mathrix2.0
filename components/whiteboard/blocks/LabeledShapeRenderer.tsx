@@ -9,7 +9,7 @@ import RectilinearShapeRenderer from "@/components/whiteboard/blocks/Rectilinear
 import CuboidRenderer from "@/components/whiteboard/blocks/CuboidRenderer";
 import NetRenderer from "@/components/whiteboard/blocks/NetRenderer";
 import ParallelLinesRenderer from "@/components/whiteboard/blocks/ParallelLinesRenderer";
-import { computeTriangleFromData, scaleAndCenter } from "@/lib/triangle-layout";
+import { computeTriangleFromData, polygonFromData, scaleAndCenter } from "@/lib/triangle-layout";
 import {
   altitudeFoot,
   isDiagonal,
@@ -121,6 +121,11 @@ export default function LabeledShapeRenderer({ block: rawBlock, baseDelay }: Pro
     // marked 10 cm is longer on the board than the side marked 6 cm.
     const toScale = quadrilateralPoints(block);
     if (toScale) return scaleAndCenter(toScale, cx, cy, r);
+    // Any other polygon with angles given is drawn to them, not regular.
+    if (shape === "polygon" && vertexDefs && vertexDefs.length >= 4) {
+      const drawn = polygonFromData(angles, sides, vertexDefs.map((v) => v.label), cx, cy, r);
+      if (drawn) return drawn;
+    }
     return computeVertices(shape, numV, cx, cy, r);
   }, [shape, numV, cx, cy, r, vertexDefs, angles, sides, block]);
 
