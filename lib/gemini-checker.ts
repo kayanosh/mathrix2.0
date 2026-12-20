@@ -69,7 +69,7 @@ async function post(model: string, key: string, body: unknown): Promise<GeminiRe
 /** One check by Gemini. Throws when Gemini cannot be asked, is blocked or is cut off. */
 export async function geminiCheck(
   model: string,
-  opts: { system: string; input: CheckerInput[]; maxTokens?: number },
+  opts: { system: string; input: CheckerInput[]; maxTokens?: number; json?: boolean },
 ): Promise<CheckerReply> {
   const key = geminiKey();
   if (!key) throw new Error("No Gemini key: set GEMINI_API_KEY");
@@ -79,6 +79,8 @@ export async function geminiCheck(
     generationConfig: {
       // Thinking counts towards this, so leave it the same room Claude had.
       maxOutputTokens: opts.maxTokens ?? 16000,
+      // A reply that must be JSON (a past paper's worked solutions) is asked for as JSON.
+      ...(opts.json ? { responseMimeType: "application/json" } : {}),
       ...(THINKING ? { thinkingConfig: { thinkingLevel: THINKING } } : {}),
     },
   };

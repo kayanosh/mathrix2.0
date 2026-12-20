@@ -9,6 +9,8 @@
  *   npm run write:paper-solutions -- --alevel       (every A-level and AS paper)
  *   npm run write:paper-solutions -- --alevel --board "OCR A"
  *   npm run write:paper-solutions -- --alevel --dry-run   (count and rough cost, writes nothing)
+ *   npm run write:paper-solutions -- --alevel --writer gemini-3.8-flash   (Gemini writes, not Sol;
+ *                                                     needs GEMINI_API_KEY in .env.local)
  *
  * With no --board, --all or --alevel, it writes the GCSE boards added most
  * recently: Eduqas, Edexcel IGCSE and Cambridge IGCSE. Reads .env.local for
@@ -25,6 +27,14 @@ for (const line of fs.existsSync(".env.local") ? fs.readFileSync(".env.local", "
 function arg(name: string): string | undefined {
   const index = process.argv.indexOf(`--${name}`);
   return index >= 0 ? process.argv[index + 1] : undefined;
+}
+
+// Who writes the solutions (lib/paper-solution-writing.ts): Sol unless a Gemini model is named.
+const writer = arg("writer");
+if (writer) {
+  if (!writer.startsWith("gemini-")) throw new Error(`--writer takes a Gemini model, e.g. gemini-3.8-flash (not ${writer})`);
+  if (!process.env.GEMINI_API_KEY && !process.env.GOOGLE_API_KEY) throw new Error("--writer gemini-… needs GEMINI_API_KEY in .env.local");
+  process.env.PAPER_WRITER_MODEL = writer;
 }
 
 const NEW_BOARDS = ["Eduqas", "Edexcel IGCSE", "Cambridge IGCSE"];

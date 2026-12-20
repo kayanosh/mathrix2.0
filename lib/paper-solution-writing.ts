@@ -5,6 +5,7 @@
  * advance. Server only.
  */
 import { check as askChecker } from "./checker";
+import { geminiCheck } from "./gemini-checker";
 import { SOL_MODEL, askOpenAI } from "./ai-models";
 import { supabaseAdmin } from "./supabase/admin";
 import {
@@ -27,6 +28,15 @@ import {
 } from "./paper-solutions";
 
 const MAX_PDF_BYTES = 25 * 1024 * 1024;
+
+/**
+ * Who writes a paper's worked solutions: Sol, unless PAPER_WRITER_MODEL names a
+ * Gemini model (e.g. when OpenAI has no credit). The check against the mark
+ * scheme is the same either way.
+ */
+export function writerModel(): string {
+  return process.env.PAPER_WRITER_MODEL || SOL_MODEL;
+}
 /** Below this share of answers matching the mark scheme, the paper was misread. */
 export const MIN_CONFIRMED_SHARE = 0.6;
 
@@ -112,6 +122,17 @@ async function askWithPdfs(role: "write" | "check", system: string, pdfs: Pdf[],
     } catch {
       // Reported by the checker. Sol checks instead.
     }
+  }
+  const writer = writerModel();
+  if (role === "write" && writer.startsWith("gemini-")) {
+    const reply = await geminiCheck(writer, {
+      system,
+      input: [...pdfs.map((pdf) => ({ type: "pdf" as const, data: pdf.data })), { type: "text", text }],
+      // Room for the thinking as well as the written solutions.
+      maxTokens: Math.min(maxTokens * 2, 64_000),
+      json: true,
+    });
+    return reply.text;
   }
   const reply = await askOpenAI({
     model: SOL_MODEL,
