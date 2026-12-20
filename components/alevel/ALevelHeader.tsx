@@ -46,9 +46,13 @@ export default function ALevelHeader({ back = { href: "/", label: "Back to Mathr
           <img src="/logo.png" alt="Mathrix" className="h-6 sm:h-8" />
         </Link>
       </div>
-      <nav aria-label="A-level Maths" className="lg:hidden flex gap-1 overflow-x-auto px-3 pb-2 [scrollbar-width:none]">
-        {links}
-      </nav>
+      {/* On a phone the parts scroll sideways; the fade at the edge says there are more. */}
+      <div className="relative lg:hidden">
+        <nav aria-label="A-level Maths" className="flex gap-1 overflow-x-auto px-3 pb-2 pr-10 [scrollbar-width:none]">
+          {links}
+        </nav>
+        <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white to-transparent" />
+      </div>
     </header>
   );
 }

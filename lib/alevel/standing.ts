@@ -115,7 +115,7 @@ export interface ALevelStanding {
   next: NextTopic[];
 }
 
-export function alevelStanding(states: Map<string, TopicStanding>, topics: ALevelTopic[] = ALEVEL_TOPICS): ALevelStanding {
+export function alevelStanding(states: Map<string, TopicStanding>, topics: ALevelTopic[] = ALEVEL_TOPICS, count = NEXT_COUNT): ALevelStanding {
   const known = new Set(topics.map((t) => t.id));
   const bands: GradeBand[] = ALEVEL_GRADES.map((grade) => {
     const ids = GRADE_TOPICS[grade].filter((id) => known.has(id));
@@ -148,7 +148,7 @@ export function alevelStanding(states: Map<string, TopicStanding>, topics: ALeve
   const seen = new Set<string>();
   const next: NextTopic[] = [];
   for (const [topic, reason] of picks) {
-    if (seen.has(topic.id) || next.length >= NEXT_COUNT) continue;
+    if (seen.has(topic.id) || next.length >= count) continue;
     seen.add(topic.id);
     next.push({ topic, grade: gradeOfTopic(topic.id)!, reason, standing: states.get(topic.id) ?? null });
   }
