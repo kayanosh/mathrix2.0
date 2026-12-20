@@ -3,11 +3,11 @@ import { ChevronRight, NotebookPen } from "lucide-react";
 import ALevelHeader from "@/components/alevel/ALevelHeader";
 import { ALEVEL_STRANDS, ALEVEL_TOPICS, ALEVEL_YEARS } from "@/lib/alevel/syllabus";
 import { gradeOfTopic } from "@/lib/alevel/grades";
-import { revisionExamples } from "@/lib/alevel/revision";
+import { revisionSections } from "@/lib/alevel/revision";
 
 export const metadata = {
   title: "A-level Maths revision · Mathrix",
-  description: "Revision for every A-level Maths topic: the key ideas, pictures that explain them, and five worked examples with full working.",
+  description: "Revision for every A-level Maths topic: a lesson for every subtopic, with key points, what to watch out for, and worked examples with full working.",
 };
 
 /** Every topic's revision page, by year and strand. */
@@ -19,8 +19,8 @@ export default function ALevelRevisionPage() {
         <p className="text-sm font-semibold text-indigo-600">A-level Maths</p>
         <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-gray-900">Revision</h1>
         <p className="mt-2 text-gray-600 max-w-2xl">
-          For every topic: the key ideas, pictures that explain them, the mistakes to avoid, and five worked examples from warm-up to
-          exam-style, with every step of the working. Use them as a model for setting out your own answers.
+          For every topic: an overview, then a lesson for each subtopic with its key points, what to watch out for, a worked example
+          with every step, and one to try yourself. Use the working as a model for setting out your own answers.
         </p>
         {ALEVEL_YEARS.map((year) => {
           // Pure on the left; Statistics and Mechanics stacked on the right. One column on a phone.
@@ -42,7 +42,7 @@ export default function ALevelRevisionPage() {
                         <span className="block text-xs text-gray-500 truncate">{t.summary}</span>
                       </span>
                       <span className="hidden sm:inline text-xs text-gray-400 whitespace-nowrap">
-                        {revisionExamples(t.id).length} examples · grade {gradeOfTopic(t.id)}
+                        {t.subtopics.length} lessons · {revisionSections(t.id).reduce((n, x) => n + x.examples.length, 0)} examples · grade {gradeOfTopic(t.id)}
                       </span>
                       <ChevronRight size={16} className="text-gray-300" />
                     </Link>

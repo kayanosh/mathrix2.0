@@ -5,7 +5,7 @@ import ALevelProgressPanel from "@/components/alevel/ALevelProgressPanel";
 import { ALEVEL_BOARDS, ALEVEL_STRANDS, ALEVEL_TOPICS, ALEVEL_YEARS, BOARD_PAPERS } from "@/lib/alevel/syllabus";
 import { ALEVEL_QUESTIONS } from "@/lib/alevel/questions";
 import { ALEVEL_PAST_PAPERS } from "@/lib/alevel/past-papers";
-import { revisionExamples } from "@/lib/alevel/revision";
+import { revisionExampleCount } from "@/lib/alevel/revision";
 
 export const metadata = {
   title: "A-level Maths · Mathrix",
@@ -15,7 +15,7 @@ export const metadata = {
 
 const PARTS = [
   { href: "/a-level/topics", icon: BookOpen, title: "Topics", body: "Warm-up, practice and exam-style questions for every topic, marked as you go." },
-  { href: "/a-level/revision", icon: NotebookPen, title: "Revision", body: "Key ideas, pictures and five fully worked examples for every topic." },
+  { href: "/a-level/revision", icon: NotebookPen, title: "Revision", body: "A lesson for every subtopic: key points, watch-outs and fully worked examples." },
   { href: "/a-level/grades", icon: Target, title: "Topics by grade", body: "Work up from E to A*, one topic at a time." },
   { href: "/a-level/mocks", icon: ClipboardCheck, title: "Mocks and exams", body: "Timed mock papers in your board's format, and an exam for every topic." },
   { href: "/a-level/past-papers", icon: FileText, title: "Past papers", body: "Every board's real A-level and AS papers and mark schemes." },
@@ -27,7 +27,7 @@ const PARTS = [
 
 /** The A-level Maths course in one place, like the GCSE hub (app/gcse/page.tsx). */
 export default function ALevelHub() {
-  const examples = ALEVEL_TOPICS.reduce((n, t) => n + revisionExamples(t.id).length, 0);
+  const examples = revisionExampleCount();
   const stats = [
     { value: ALEVEL_TOPICS.length, label: "topics" },
     { value: ALEVEL_QUESTIONS.length, label: "marked questions" },

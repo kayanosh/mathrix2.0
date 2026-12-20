@@ -22,3 +22,18 @@ export interface TopicNotes {
   /** 2 or 3 common mistakes examiners see, each one sentence. */
   mistakes: string[];
 }
+
+/**
+ * One subtopic's lesson, shown as its own section of the revision page with
+ * worked examples from the bank under it. Like the textbook's sections: what to
+ * know and how to do it, then the one thing to watch out for.
+ */
+export interface SubtopicNotes {
+  /** 2 to 4 key points, each one to three sentences, most with a short example in maths. */
+  points: string[];
+  /** The mistake to watch out for in this subtopic: one or two sentences. */
+  watchOut: string;
+}
+
+/** A group of topics' subtopic lessons: topic id → subtopic name (exactly as in the syllabus) → notes. */
+export type SectionNotes = Record<string, Record<string, SubtopicNotes>>;

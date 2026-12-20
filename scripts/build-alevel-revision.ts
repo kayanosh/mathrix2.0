@@ -13,6 +13,10 @@
  * Examples go from easy to hard: one warm-up, two practice and two exam-style,
  * each on a different subtopic where there are enough, and a question with a
  * picture is preferred when there is a choice.
+ *
+ * It also picks up to 2 examples for every subtopic, for the subtopic's lesson
+ * on the page (revision-subtopic-examples.generated.json): the easiest first,
+ * then an exam-style one where there is one.
  */
 import fs from "node:fs";
 
@@ -22,6 +26,7 @@ for (const line of fs.existsSync(".env.local") ? fs.readFileSync(".env.local", "
 }
 
 const OUT = "lib/alevel/revision-examples.generated.json";
+const OUT_SUB = "lib/alevel/revision-subtopic-examples.generated.json";
 const PLAN = [
   ["warm-up", 1],
   ["practice", 2],
@@ -35,6 +40,8 @@ async function main() {
   type Q = ReturnType<typeof practiceQuestions>[number];
 
   const out: Record<string, Array<{ id: string; steps: string[] | null }>> = {};
+  const bySub: Record<string, Record<string, Array<{ id: string; steps: string[] | null }>>> = {};
+  const noExample: string[] = [];
   const short: string[] = [];
   for (const topic of ALEVEL_TOPICS) {
     const working = new Map<string, string[] | null>();
@@ -66,7 +73,23 @@ async function main() {
     chosen.sort((a, b) => order.indexOf(a.set) - order.indexOf(b.set) || all.indexOf(a) - all.indexOf(b));
     out[topic.id] = chosen.map((q) => ({ id: q.id, steps: working.get(q.id) ?? null }));
     if (chosen.length < 5) short.push(`${topic.id}: ${chosen.length}`);
+
+    // Each subtopic: the easiest with working, then an exam-style one (a picture preferred).
+    bySub[topic.id] = {};
+    const rank = (q: Q) => order.indexOf(q.set) * 2 + Number(!q.diagram);
+    for (const sub of topic.subtopics) {
+      const pool = all.filter((q) => q.subtopic === sub && usable(q)).sort((a, b) => rank(a) - rank(b) || all.indexOf(a) - all.indexOf(b));
+      const first = pool[0];
+      const second = first && (pool.find((q) => q !== first && q.set === "exam") ?? pool.find((q) => q !== first && q.set !== first.set) ?? pool[1]);
+      const picked = [first, second].filter((q): q is Q => !!q);
+      bySub[topic.id][sub] = picked.map((q) => ({ id: q.id, steps: working.get(q.id) ?? null }));
+      if (picked.length === 0) noExample.push(`${topic.id} / ${sub}`);
+    }
   }
+  fs.writeFileSync(OUT_SUB, JSON.stringify(bySub, null, 1) + "\n");
+  const m = Object.values(bySub).reduce((s, t) => s + Object.values(t).reduce((a, l) => a + l.length, 0), 0);
+  console.log(`Wrote ${m} subtopic examples to ${OUT_SUB}.`);
+  if (noExample.length) console.log(`Subtopics with no example (${noExample.length}):\n${noExample.join("\n")}`);
   fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + "\n");
   const n = Object.values(out).reduce((s, l) => s + l.length, 0);
   console.log(`Wrote ${n} worked examples for ${Object.keys(out).length} topics to ${OUT}.`);
