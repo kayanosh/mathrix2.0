@@ -3,17 +3,21 @@
  */
 import { NextRequest } from "next/server";
 import { ALEVEL_QUESTIONS, alevelQuestionById } from "@/lib/alevel/questions";
-import { CHECKIN_TOPICS, checkInQuestions, checkInResult } from "@/lib/alevel/checkin";
+import { CHECKIN_PICK, CHECKIN_TOPICS, checkInQuestions, checkInResult } from "@/lib/alevel/checkin";
 import { cleanEvent } from "@/lib/learning-record";
 
 describe("the A-level check-in", () => {
-  it("asks one typed warm-up question from each of 20 Year 12 topics, in teaching order", () => {
-    const items = checkInQuestions(ALEVEL_QUESTIONS);
+  it.each([12, 13] as const)("asks one typed warm-up question from each of 20 Year %i topics, in teaching order", (year) => {
+    const items = checkInQuestions(ALEVEL_QUESTIONS, year);
     expect(items).toHaveLength(20);
-    expect(items.map((i) => i.topic.id)).toEqual(CHECKIN_TOPICS);
+    expect(items.map((i) => i.topic.id)).toEqual(CHECKIN_TOPICS[year]);
     for (const i of items) {
-      expect([i.question.id, i.topic.year, i.question.set, i.question.accept.kind === "self"]).toEqual([i.question.id, 12, "warm-up", false]);
+      expect([i.question.id, i.topic.year, i.question.set, i.question.accept.kind === "self" || i.question.accept.kind === "choice"]).toEqual([i.question.id, year, "warm-up", false]);
     }
+  });
+  it("asks the topic's own question where its first warm-up is Year 12 work", () => {
+    const items = checkInQuestions(ALEVEL_QUESTIONS, 13);
+    for (const [topic, id] of Object.entries(CHECKIN_PICK)) expect(items.find((i) => i.topic.id === topic)?.question.id).toBe(id);
   });
   it("says where to start: the topics got wrong, in order", () => {
     const items = checkInQuestions(ALEVEL_QUESTIONS);

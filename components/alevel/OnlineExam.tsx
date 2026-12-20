@@ -30,6 +30,7 @@ import type { ALevelBoard } from "@/lib/alevel/syllabus";
 import { autoRight, markPaper, maxSelfMarks, paperQuestions, shorten, type ExamAnswer } from "@/lib/alevel/exam-marking";
 import { saveAttempt } from "@/lib/alevel/exam-attempts";
 import { recordAnswers } from "@/lib/learning-client";
+import { loadALevelProgress, recordALevelAnswer } from "@/lib/alevel/progress";
 
 type Phase = "intro" | "sitting" | "review" | "marking" | "results";
 
@@ -166,6 +167,9 @@ export default function OnlineExam({
       byTopic: result.byTopic,
       at: new Date().toISOString(),
     });
+    // Into this browser's practice too, for the grade and the mistakes list when signed out.
+    let progress = loadALevelProgress();
+    for (const r of result.results) progress = recordALevelAnswer(progress, r.question.id, r.marks === r.question.marks);
     recordAnswers(
       result.results.map((r) => ({
         topicKey: `alevel:${r.question.topic}`,

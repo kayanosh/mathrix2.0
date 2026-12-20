@@ -9,7 +9,7 @@
  * Used by topic practice (TopicPractice) and anywhere else a bank question is
  * answered.
  */
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Calculator, Check, Eye, ListOrdered, MonitorPlay, X } from "lucide-react";
 import InlineMath from "@/components/InlineMath";
 import ALevelDiagram from "@/components/alevel/ALevelDiagram";
@@ -46,12 +46,15 @@ export default function QuestionCard({
   alreadyRight,
   onResult,
   onAsk,
+  note,
 }: {
   q: ALevelQuestion;
   number: number;
   alreadyRight: boolean;
   onResult: (right: boolean) => void;
   onAsk: () => void;
+  /** A line above the question, e.g. how often it was got wrong. */
+  note?: ReactNode;
 }) {
   const [typed, setTyped] = useState("");
   const [result, setResult] = useState<Result>(null);
@@ -87,6 +90,7 @@ export default function QuestionCard({
 
   return (
     <li id={`q-${q.id}`} className="scroll-mt-28 rounded-2xl border border-gray-200 bg-white p-4 sm:p-5" data-question={q.id}>
+      {note && <div className="mb-2">{note}</div>}
       <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-gray-500">
         <span>Question {number}</span>
         <span>·</span>

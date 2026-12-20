@@ -6,12 +6,12 @@ import { ArrowRight, Check, X } from "lucide-react";
 import InlineMath from "@/components/InlineMath";
 import ALevelDiagram from "@/components/alevel/ALevelDiagram";
 import { markALevelAnswer } from "@/lib/alevel/answer";
-import { checkInResult, type CheckInItem } from "@/lib/alevel/checkin";
+import { checkInResult, type CheckInItem, type CheckInYear } from "@/lib/alevel/checkin";
 import { recordAnswers } from "@/lib/learning-client";
 import { loadALevelProgress, recordALevelAnswer } from "@/lib/alevel/progress";
 
 /** The check-in: one question at a time, then where to start. */
-export default function CheckIn({ items }: { items: CheckInItem[] }) {
+export default function CheckIn({ items, year = 12 }: { items: CheckInItem[]; year?: CheckInYear }) {
   const [index, setIndex] = useState(0);
   const [typed, setTyped] = useState("");
   const [right, setRight] = useState<Set<string>>(new Set());
@@ -44,7 +44,9 @@ export default function CheckIn({ items }: { items: CheckInItem[] }) {
         </p>
         <p className="mt-1 text-gray-600">
           {result.startWith.length === 0
-            ? "Every Year 12 basic is secure. Go straight on to the Year 13 topics, or try a mock paper."
+            ? year === 12
+              ? "Every Year 12 basic is secure. Go straight on to the Year 13 topics, or try a mock paper."
+              : "Every Year 13 topic is secure. Sit a full mock paper to check it holds up under time."
             : `Start with ${result.startWith.length === 1 ? "this topic" : `these ${result.startWith.length} topics`}, in this order. Each has a warm-up, practice and exam-style questions, and Mr Mathrix can teach it from the start.`}
         </p>
         {result.startWith.length > 0 && (
@@ -73,6 +75,16 @@ export default function CheckIn({ items }: { items: CheckInItem[] }) {
           <Link href="/a-level/topics" className="rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700">
             All topics
           </Link>
+          {year === 12 && result.startWith.length <= 4 && (
+            <Link href="/a-level/check-in?year=13" className="rounded-xl border border-indigo-200 px-4 py-2.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-50">
+              Try the Year 13 check-in
+            </Link>
+          )}
+          {result.startWith.length > 0 && (
+            <Link href="/a-level/mistakes" className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50">
+              Redo the ones I got wrong
+            </Link>
+          )}
           <button
             onClick={() => {
               setIndex(0);

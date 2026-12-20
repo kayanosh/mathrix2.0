@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, GraduationCap, NotebookPen, PencilLine, RotateCcw, Sparkles, TriangleAlert } from "lucide-react";
+import { ArrowRight, GraduationCap, History, NotebookPen, PencilLine, RotateCcw, Sparkles, TriangleAlert } from "lucide-react";
 import ProgressRing from "@/components/alevel/ProgressRing";
 import { loadALevelProgress } from "@/lib/alevel/progress";
 import { GRADE_COLOUR, type ALevelGrade } from "@/lib/alevel/grades";
@@ -18,7 +18,7 @@ import {
   type TopicStanding,
 } from "@/lib/alevel/standing";
 
-type Load = { kind: "loading" } | { kind: "ready"; standing: ALevelStanding; signedIn: boolean };
+type Load = { kind: "loading" } | { kind: "ready"; standing: ALevelStanding; signedIn: boolean; mistakes: number };
 
 const pct = (x: number | null | undefined) => `${Math.round((x ?? 0) * 100)}%`;
 
@@ -52,20 +52,29 @@ export default function ALevelProgressPanel({ questionIds }: { questionIds: Reco
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const local = standingsFromProgress(loadALevelProgress(), questionIds);
+      const progress = loadALevelProgress();
+      const local = standingsFromProgress(progress, questionIds);
       let record = new Map<string, TopicStanding>();
       let signedIn = false;
+      let mistakes = 0;
+      const [recordRes, mistakesRes] = await Promise.allSettled([
+        fetch("/api/learning-record", { cache: "no-store" }),
+        fetch("/api/alevel/mistakes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ local: progress }) }),
+      ]);
       try {
-        const res = await fetch("/api/learning-record", { cache: "no-store" });
-        if (res.ok) {
+        if (recordRes.status === "fulfilled" && recordRes.value.ok) {
           signedIn = true;
-          const data = (await res.json()) as { topics?: RecordTopic[] };
+          const data = (await recordRes.value.json()) as { topics?: RecordTopic[] };
           record = standingsFromRecord(data.topics ?? []);
+        }
+        if (mistakesRes.status === "fulfilled" && mistakesRes.value.ok) {
+          const data = (await mistakesRes.value.json()) as { mistakes?: unknown[] };
+          mistakes = data.mistakes?.length ?? 0;
         }
       } catch {
         /* offline: this browser's practice alone */
       }
-      if (!cancelled) setLoad({ kind: "ready", standing: alevelStanding(mergeStandings(record, local)), signedIn });
+      if (!cancelled) setLoad({ kind: "ready", standing: alevelStanding(mergeStandings(record, local)), signedIn, mistakes });
     })();
     return () => {
       cancelled = true;
@@ -89,7 +98,7 @@ export default function ALevelProgressPanel({ questionIds }: { questionIds: Reco
     );
   }
 
-  const { standing: s, signedIn } = load;
+  const { standing: s, signedIn, mistakes } = load;
   const targetBand = s.bands.find((b) => b.grade === s.target);
   const targetNeed = targetBand ? Math.ceil(targetBand.total * GRADE_SHARE) : 0;
   const share = s.topicsTotal ? s.topicsSecure / s.topicsTotal : 0;
@@ -233,6 +242,24 @@ export default function ALevelProgressPanel({ questionIds }: { questionIds: Reco
         </ol>
       </div>
 
+      {mistakes > 0 && (
+        <Link
+          href="/a-level/mistakes"
+          className="mt-5 flex items-center gap-3 rounded-2xl border border-rose-200 bg-rose-50/60 p-4 hover:border-rose-300 hover:bg-rose-50"
+        >
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-600 text-white">
+            <History size={20} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-bold text-gray-900">
+              {mistakes} question{mistakes === 1 ? "" : "s"} to redo
+            </span>
+            <span className="block text-sm text-gray-600">Got wrong and not right since. Answering {mistakes === 1 ? "it" : "them"} again is the quickest way to gain marks.</span>
+          </span>
+          <ArrowRight size={18} className="text-rose-600" />
+        </Link>
+      )}
+
       {!s.started && (
         <Link
           href="/a-level/check-in"
@@ -243,7 +270,7 @@ export default function ALevelProgressPanel({ questionIds }: { questionIds: Reco
           </span>
           <span className="min-w-0 flex-1">
             <span className="block font-bold text-gray-900">New here? Take the 20-question check-in</span>
-            <span className="block text-sm text-gray-600">It marks the Year 12 basics and fills this in with where to start.</span>
+            <span className="block text-sm text-gray-600">It marks the Year 12 (or Year 13) basics and fills this in with where to start.</span>
           </span>
           <ArrowRight size={18} className="text-indigo-600" />
         </Link>

@@ -16,7 +16,8 @@ export function learningTableMissing(error: { code?: string; message?: string } 
 
 export type ReadResult = { ok: true; events: LearningEvent[] } | { ok: false; setupNeeded: boolean; message: string };
 
-export async function readLearningEvents(userId: string, topicKey?: string): Promise<ReadResult> {
+/** One topic's answers (topicKey), every topic of a level (prefix, e.g. "alevel:"), or all. */
+export async function readLearningEvents(userId: string, topicKey?: string, prefix?: string): Promise<ReadResult> {
   let query = supabaseAdmin
     .from(TABLE)
     .select("topic_key, source, correct, question_ref, grade, created_at")
@@ -24,6 +25,7 @@ export async function readLearningEvents(userId: string, topicKey?: string): Pro
     .order("created_at", { ascending: false })
     .limit(READ_LIMIT);
   if (topicKey) query = query.eq("topic_key", topicKey);
+  else if (prefix) query = query.like("topic_key", `${prefix}%`);
   const { data, error } = await query;
   if (error) return { ok: false, setupNeeded: learningTableMissing(error), message: error.message ?? "" };
   return {

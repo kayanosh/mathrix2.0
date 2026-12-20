@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, ClipboardCheck, FileText, GraduationCap, MessageCircle, NotebookPen, Sigma, Target } from "lucide-react";
+import { BookOpen, ClipboardCheck, FileText, GraduationCap, MessageCircle, NotebookPen, RotateCcw, Sigma, Target } from "lucide-react";
 import ALevelHeader from "@/components/alevel/ALevelHeader";
 import ALevelProgressPanel from "@/components/alevel/ALevelProgressPanel";
 import { ALEVEL_BOARDS, ALEVEL_STRANDS, ALEVEL_TOPICS, ALEVEL_YEARS, BOARD_PAPERS } from "@/lib/alevel/syllabus";
@@ -20,7 +20,8 @@ const PARTS = [
   { href: "/a-level/mocks", icon: ClipboardCheck, title: "Mocks and exams", body: "Timed mock papers in your board's format, and an exam for every topic." },
   { href: "/a-level/past-papers", icon: FileText, title: "Past papers", body: "Every board's real A-level and AS papers and mark schemes." },
   { href: "/a-level/formulae", icon: Sigma, title: "Formulae", body: "What to learn by heart, and what the formula booklet gives you." },
-  { href: "/a-level/check-in", icon: GraduationCap, title: "Where am I?", body: "20 questions on the Year 12 basics that tell you where to start." },
+  { href: "/a-level/check-in", icon: GraduationCap, title: "Where am I?", body: "20 questions on the Year 12 or Year 13 basics that tell you where to start." },
+  { href: "/a-level/mistakes", icon: RotateCcw, title: "Redo my mistakes", body: "Every question you got wrong, from practice, exams and the check-in, to try again." },
   { href: "/?level=A-Level", icon: MessageCircle, title: "Ask Mr Mathrix", body: "Type or photograph any A-level question for a step-by-step answer." },
 ];
 
@@ -54,7 +55,7 @@ export default function ALevelHub() {
         </div>
 
         <h2 className="mt-10 text-xl font-bold text-gray-900">Everything in the course</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {PARTS.map(({ href, icon: Icon, title, body }) => (
             <Link key={href} href={href} className="group rounded-2xl border border-gray-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-sm">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-100">
