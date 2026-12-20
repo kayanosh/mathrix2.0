@@ -9,7 +9,7 @@ import ProgressRing from "@/components/alevel/ProgressRing";
 import QuestionCard, { whiteboardRequest } from "@/components/alevel/QuestionCard";
 import { GRADE_COLOUR, gradeOfTopic } from "@/lib/alevel/grades";
 import { ALEVEL_SETS, type ALevelQuestion, type ALevelSet } from "@/lib/alevel/question";
-import { loadALevelProgress, recordALevelAnswer, type ALevelProgress } from "@/lib/alevel/progress";
+import { loadALevelProgress, noteLastTopic, recordALevelAnswer, type ALevelProgress } from "@/lib/alevel/progress";
 import { recordAnswerForRecord } from "@/lib/learning-client";
 import type { ALevelTopic } from "@/lib/alevel/syllabus";
 
@@ -232,6 +232,7 @@ export default function TopicPractice({
                 alreadyRight={progress.right.includes(q.id)}
                 onResult={(right) => {
                   setProgress((p) => recordALevelAnswer(p, q.id, right));
+                  noteLastTopic(topic.id);
                   recordAnswerForRecord({ topicKey: `alevel:${topic.id}`, source: "alevel_practice", correct: right, questionRef: q.id });
                 }}
                 onAsk={() => setWhiteboard(whiteboardRequest(q))}

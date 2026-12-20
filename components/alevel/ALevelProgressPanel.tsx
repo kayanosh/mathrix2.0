@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, GraduationCap, History, NotebookPen, PencilLine, RotateCcw, Sparkles, TriangleAlert } from "lucide-react";
 import ProgressRing from "@/components/alevel/ProgressRing";
-import { loadALevelProgress } from "@/lib/alevel/progress";
+import HubStrip, { type LastTopic } from "@/components/alevel/HubStrip";
+import { loadALevelProgress, loadLastTopic } from "@/lib/alevel/progress";
 import { GRADE_COLOUR, type ALevelGrade } from "@/lib/alevel/grades";
 import {
   alevelStanding,
@@ -18,7 +19,7 @@ import {
   type TopicStanding,
 } from "@/lib/alevel/standing";
 
-type Load = { kind: "loading" } | { kind: "ready"; standing: ALevelStanding; signedIn: boolean; mistakes: number };
+type Load = { kind: "loading" } | { kind: "ready"; standing: ALevelStanding; signedIn: boolean; mistakes: number; last: LastTopic | null };
 
 const pct = (x: number | null | undefined) => `${Math.round((x ?? 0) * 100)}%`;
 
@@ -57,6 +58,7 @@ export default function ALevelProgressPanel({ questionIds }: { questionIds: Reco
       let record = new Map<string, TopicStanding>();
       let signedIn = false;
       let mistakes = 0;
+      let lastServer: { topic: string; at: string } | null = null;
       const [recordRes, mistakesRes] = await Promise.allSettled([
         fetch("/api/learning-record", { cache: "no-store" }),
         fetch("/api/alevel/mistakes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ local: progress }) }),
@@ -64,8 +66,11 @@ export default function ALevelProgressPanel({ questionIds }: { questionIds: Reco
       try {
         if (recordRes.status === "fulfilled" && recordRes.value.ok) {
           signedIn = true;
-          const data = (await recordRes.value.json()) as { topics?: RecordTopic[] };
+          const data = (await recordRes.value.json()) as { topics?: Array<RecordTopic & { lastAt?: string }> };
           record = standingsFromRecord(data.topics ?? []);
+          for (const t of data.topics ?? []) {
+            if (t.topicKey.startsWith("alevel:") && t.lastAt && (!lastServer || t.lastAt > lastServer.at)) lastServer = { topic: t.topicKey.slice(7), at: t.lastAt };
+          }
         }
         if (mistakesRes.status === "fulfilled" && mistakesRes.value.ok) {
           const data = (await mistakesRes.value.json()) as { mistakes?: unknown[] };
@@ -74,7 +79,25 @@ export default function ALevelProgressPanel({ questionIds }: { questionIds: Reco
       } catch {
         /* offline: this browser's practice alone */
       }
-      if (!cancelled) setLoad({ kind: "ready", standing: alevelStanding(mergeStandings(record, local)), signedIn, mistakes });
+      // The topic last practised, here or on another device, and how much of it is right.
+      const lastLocal = loadLastTopic();
+      const lastAny = [lastLocal, lastServer].filter((x): x is { topic: string; at: string } => !!x && !!questionIds[x.topic]).sort((a, b) => b.at.localeCompare(a.at))[0];
+      let last: LastTopic | null = null;
+      if (lastAny) {
+        const ids = questionIds[lastAny.topic];
+        const right = new Set(progress.right.filter((id) => ids.includes(id)));
+        if (signedIn) {
+          try {
+            const res = await fetch(`/api/learning-record?topic=${encodeURIComponent(`alevel:${lastAny.topic}`)}`, { cache: "no-store" });
+            const data = res.ok ? ((await res.json()) as { done?: { right: string[] } }) : {};
+            for (const id of data.done?.right ?? []) if (ids.includes(id)) right.add(id);
+          } catch {
+            /* this browser's count */
+          }
+        }
+        last = { topicId: lastAny.topic, right: right.size, total: ids.length, at: lastAny.at };
+      }
+      if (!cancelled) setLoad({ kind: "ready", standing: alevelStanding(mergeStandings(record, local)), signedIn, mistakes, last });
     })();
     return () => {
       cancelled = true;
@@ -98,7 +121,7 @@ export default function ALevelProgressPanel({ questionIds }: { questionIds: Reco
     );
   }
 
-  const { standing: s, signedIn, mistakes } = load;
+  const { standing: s, signedIn, mistakes, last } = load;
   const targetBand = s.bands.find((b) => b.grade === s.target);
   const targetNeed = targetBand ? Math.ceil(targetBand.total * GRADE_SHARE) : 0;
   const share = s.topicsTotal ? s.topicsSecure / s.topicsTotal : 0;
@@ -195,6 +218,8 @@ export default function ALevelProgressPanel({ questionIds }: { questionIds: Reco
           </ol>
         </div>
       </div>
+
+      <HubStrip last={last} />
 
       {/* What to study next */}
       <div className="mt-6">

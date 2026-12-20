@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Download, ExternalLink, FileText, PenLine } from "lucide-react";
 import ALevelHeader from "@/components/alevel/ALevelHeader";
+import MyBoardRedirect from "@/components/alevel/MyBoardRedirect";
 import { ALEVEL_PAPER_BOARDS, ALEVEL_PAPERS_CHECKED_ON, alevelPaperSeries, type ALevelPastPaper, type PaperLevel } from "@/lib/alevel/past-papers";
 import { paperId, solutionsHref } from "@/lib/paper-solutions";
 import { papersWithSolutions } from "@/lib/paper-solution-writing";
@@ -30,6 +31,7 @@ export default async function ALevelPastPapersPage({ searchParams }: { searchPar
   return (
     <div className="min-h-screen bg-white text-gray-900">
       <ALevelHeader back={{ href: "/a-level", label: "A-level Maths" }} />
+      <MyBoardRedirect shown={info.slug} />
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         <p className="text-sm font-semibold text-indigo-600">A-level Maths</p>
         <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-gray-900">Past papers</h1>

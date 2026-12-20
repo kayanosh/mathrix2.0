@@ -38,3 +38,23 @@ export function shareRight(progress: ALevelProgress, ids: string[]): number {
   if (ids.length === 0) return 0;
   return ids.filter((id) => progress.right.includes(id)).length / ids.length;
 }
+
+const LAST_KEY = "mathrix_alevel_last";
+
+/** The topic last practised in this browser, and when (ISO): for "Continue where you left off". */
+export function loadLastTopic(): { topic: string; at: string } | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(LAST_KEY) || "null") as { topic?: unknown; at?: unknown } | null;
+    return v && typeof v.topic === "string" && typeof v.at === "string" ? { topic: v.topic, at: v.at } : null;
+  } catch {
+    return null;
+  }
+}
+
+export function noteLastTopic(topic: string): void {
+  try {
+    localStorage.setItem(LAST_KEY, JSON.stringify({ topic, at: new Date().toISOString() }));
+  } catch {
+    /* storage blocked */
+  }
+}
