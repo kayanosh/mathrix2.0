@@ -44,7 +44,7 @@ export default function ALevelRevisionPage() {
                         <span className="block text-xs text-gray-500 truncate">{t.summary}</span>
                       </span>
                       <span className="hidden sm:inline text-xs text-gray-400 whitespace-nowrap">
-                        {t.subtopics.length} lessons · {revisionSections(t.id).reduce((n, x) => n + x.examples.length, 0)} examples · grade {gradeOfTopic(t.id)}
+                        {t.subtopics.length} lessons · {revisionSections(t.id).reduce((n, x) => n + x.examples.length, 0)} examples · {t.year === 12 ? "AS " : ""}grade {gradeOfTopic(t.id)}
                       </span>
                       <ChevronRight size={16} className="text-gray-300" />
                     </Link>

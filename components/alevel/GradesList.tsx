@@ -6,7 +6,7 @@ import { ChevronRight, NotebookPen } from "lucide-react";
 import ProgressRing from "@/components/alevel/ProgressRing";
 import { HASH_YEARS, YearBar, useShownYear } from "@/components/alevel/YearSections";
 import { loadALevelProgress, shareRight, type ALevelProgress } from "@/lib/alevel/progress";
-import { ALEVEL_GRADES, GRADE_BLURB, GRADE_COLOUR, GRADE_TOPICS } from "@/lib/alevel/grades";
+import { GRADE_BLURB, GRADE_COLOUR, GRADE_TOPICS, YEAR_GRADES, gradeName } from "@/lib/alevel/grades";
 import type { ALevelTopic } from "@/lib/alevel/syllabus";
 
 /** The A-level topics grouped by grade, E to A*, each with the student's progress, a link to practise and a link to revise. */
@@ -16,16 +16,16 @@ export default function GradesList({ topics, questionIds }: { topics: ALevelTopi
     const first = setTimeout(() => setProgress(loadALevelProgress()), 0);
     return () => clearTimeout(first);
   }, []);
-  // One year at a time: its own topics, at the grades they're at (Year 12 runs E to B, Year 13 B to A*).
+  // One year at a time, each on its own scale: Year 12 on the AS scale (E to A), Year 13 from B to A*.
   const year = useShownYear(HASH_YEARS.grades);
   const byId = new Map(topics.filter((t) => t.year === year).map((t) => [t.id, t]));
-  const grades = ALEVEL_GRADES.filter((g) => GRADE_TOPICS[g].some((id) => byId.has(id)));
+  const grades = YEAR_GRADES[year].filter((g) => GRADE_TOPICS[g].some((id) => byId.has(id)));
 
   return (
     <>
       <YearBar
         year={year}
-        note={year === 12 ? "Year 12 topics run from grade E to grade B" : "Year 13 topics run from grade B to A*, on top of Year 12"}
+        note={year === 12 ? "Graded on the AS scale, E to A, as AS is at the end of Year 12" : "Year 13 topics run from grade B to A*, on top of Year 12"}
       />
       <nav aria-label="Jump to a grade" className="mt-4 flex flex-wrap gap-1.5">
         {grades.map((g) => (
@@ -44,8 +44,8 @@ export default function GradesList({ topics, questionIds }: { topics: ALevelTopi
             <div className="flex items-center gap-3 bg-gray-50 px-4 py-3">
               <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg font-extrabold ${GRADE_COLOUR[g]}`}>{g}</span>
               <span className="min-w-0 flex-1">
-                <span className="block font-bold text-gray-900">Grade {g}</span>
-                <span className="block text-sm text-gray-600">{year === 12 && g === "B" ? "The hardest of Year 12: hypothesis testing, and longer exam questions." : GRADE_BLURB[g]}</span>
+                <span className="block font-bold text-gray-900">{gradeName(g, year)}</span>
+                <span className="block text-sm text-gray-600">{GRADE_BLURB[year][g]}</span>
               </span>
               <span className="hidden sm:flex items-center gap-2 text-xs text-gray-500">
                 <ProgressRing value={shareRight(progress, ids)} /> {list.length} topics

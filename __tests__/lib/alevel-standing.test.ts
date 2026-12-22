@@ -1,5 +1,5 @@
 import { ALEVEL_TOPICS } from "@/lib/alevel/syllabus";
-import { GRADE_TOPICS } from "@/lib/alevel/grades";
+import { GRADE_TOPICS, YEAR_GRADES, gradeName, gradeOfTopic } from "@/lib/alevel/grades";
 import {
   alevelStanding,
   mergeStandings,
@@ -24,11 +24,11 @@ describe("where an A-level student stands", () => {
 
   it("is working at a grade when two thirds of it, and of every grade below, are secure", () => {
     const e = GRADE_TOPICS.E.slice(0, 4); // 4 of 6
-    const d = GRADE_TOPICS.D.slice(0, 6); // 6 of 8
+    const d = GRADE_TOPICS.D.slice(0, 4); // 4 of 6
     let s = alevelStanding(states([...e, ...d].map((id) => [id, secure])));
     expect(s.grade).toBe("D");
     expect(s.target).toBe("C");
-    expect(s.topicsSecure).toBe(10);
+    expect(s.topicsSecure).toBe(8);
 
     // D's topics without E's are not a D.
     s = alevelStanding(states(GRADE_TOPICS.D.map((id) => [id, secure])));
@@ -77,5 +77,30 @@ describe("where an A-level student stands", () => {
     const merged = mergeStandings(record, local);
     expect(merged.get("circles")?.state).toBe("learning");
     expect(merged.get("quadratics")?.state).toBe("secure");
+  });
+});
+
+describe("each year on its own grade scale", () => {
+  const year12 = ALEVEL_TOPICS.filter((t) => t.year === 12);
+  const year13 = ALEVEL_TOPICS.filter((t) => t.year === 13);
+
+  it("grades Year 12 on the AS scale, E to A, and Year 13 from B to A*", () => {
+    for (const t of ALEVEL_TOPICS) expect([t.id, YEAR_GRADES[t.year].includes(gradeOfTopic(t.id)!)]).toEqual([t.id, true]);
+    expect(YEAR_GRADES[12].every((g) => year12.some((t) => gradeOfTopic(t.id) === g))).toBe(true);
+    expect(YEAR_GRADES[13].every((g) => year13.some((t) => gradeOfTopic(t.id) === g))).toBe(true);
+    expect(gradeName("A", 12)).toBe("AS grade A");
+    expect(gradeName("A", 13)).toBe("Grade A");
+  });
+
+  it("reaches an AS grade A in Year 12 with every Year 12 topic secure", () => {
+    const s = alevelStanding(states(year12.map((t) => [t.id, secure])), year12);
+    expect(s.bands.map((b) => b.grade)).toEqual(["E", "D", "C", "B", "A"]);
+    expect([s.grade, s.target]).toEqual(["A", null]);
+  });
+
+  it("starts Year 13 at B", () => {
+    const s = alevelStanding(new Map(), year13);
+    expect(s.bands.map((b) => b.grade)).toEqual(["B", "A", "A*"]);
+    expect(s.target).toBe("B");
   });
 });

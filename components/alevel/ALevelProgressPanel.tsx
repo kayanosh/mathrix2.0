@@ -15,7 +15,7 @@ import { ArrowRight, CalendarClock, GraduationCap, History, NotebookPen, PencilL
 import ProgressRing from "@/components/alevel/ProgressRing";
 import { BoardSelect, ResultsCard, YearSwitch, ago, useExamAttempts, useMyBoard, useMyYear } from "@/components/alevel/HubParts";
 import { loadALevelProgress, loadLastTopic } from "@/lib/alevel/progress";
-import { GRADE_COLOUR, gradeOfTopic, type ALevelGrade } from "@/lib/alevel/grades";
+import { GRADE_COLOUR, gradeName, gradeOfTopic, type ALevelGrade } from "@/lib/alevel/grades";
 import { ALEVEL_STRANDS, ALEVEL_TOPICS, alevelTopicById } from "@/lib/alevel/syllabus";
 import { BOARD_SLUGS } from "@/lib/alevel/exams";
 import { examDatesFor, examDay, nextExam } from "@/lib/alevel/exam-dates";
@@ -71,7 +71,7 @@ function why(n: NextTopic): string {
     case "continue":
       return `You've started this: ${pct(n.standing?.accuracy)} right so far. A few more right answers make it secure.`;
     case "new":
-      return `Not started yet. It's one of the grade ${n.grade} topics.`;
+      return `Not started yet. It's one of the ${gradeName(n.grade, n.topic.year).replace(/^Grade/, "grade")} topics.`;
   }
 }
 
@@ -308,9 +308,9 @@ function Hub({
               </span>
             </span>
             <span className="min-w-0">
-              <span className="block font-bold">{s.grade ? `Working at grade ${s.grade}` : s.started ? `Working towards ${s.target ?? "E"}` : "No grade yet"}</span>
+              <span className="block font-bold">{s.grade ? `Working at ${gradeName(s.grade, year).replace(/^Grade/, "grade")}` : s.started ? `Working towards ${year === 12 ? "AS " : ""}${s.target ?? "E"}` : "No grade yet"}</span>
               <span className="block text-xs text-indigo-100">
-                {targetBand ? `${targetBand.secure} of ${targetNeed} Year ${year} grade ${s.target} topics secure` : `The top grade in Year ${year}`}
+                {targetBand ? `${targetBand.secure} of ${targetNeed} ${year === 12 ? "AS" : "Year 13"} grade ${s.target} topics secure` : year === 12 ? "The top AS grade" : "The top grade"}
               </span>
             </span>
           </Link>
@@ -355,7 +355,7 @@ function Hub({
               return (
                 <li key={n.topic.id} className="flex flex-col gap-3 py-3.5 sm:flex-row sm:items-center">
                   <div className="flex min-w-0 flex-1 gap-3">
-                    <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold ${GRADE_COLOUR[n.grade]}`} title={`Grade ${n.grade} topic`}>
+                    <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold ${GRADE_COLOUR[n.grade]}`} title={`${gradeName(n.grade, n.topic.year)} topic`}>
                       {n.grade}
                     </span>
                     <div className="min-w-0">
@@ -421,7 +421,7 @@ function Hub({
                   <Link
                     href={`/a-level/grades#grade-${b.grade === "A*" ? "a-star" : b.grade.toLowerCase()}`}
                     className={`block rounded-lg px-0.5 py-1.5 ring-1 hover:ring-indigo-300 ${b.grade === s.target ? "ring-2 ring-indigo-400" : "ring-gray-200"}`}
-                    aria-label={`Grade ${b.grade}: ${b.secure} of ${b.total} topics secure`}
+                    aria-label={`${gradeName(b.grade, year)}: ${b.secure} of ${b.total} topics secure`}
                   >
                     <span className={`inline-block rounded-md px-1 text-[11px] font-extrabold ${GRADE_COLOUR[b.grade as ALevelGrade]}`}>{b.grade}</span>
                     <span className="mt-1 block text-[10px] text-gray-500">
@@ -509,7 +509,7 @@ function CourseMap({ states, year, topics }: { states: Map<string, TopicStanding
                     <li key={t.id}>
                       <Link
                         href={`/a-level/topics/${t.id}`}
-                        title={`${t.name}: ${MAP[st].label}${g ? ` · grade ${g} topic` : ""}`}
+                        title={`${t.name}: ${MAP[st].label}${g ? ` · ${gradeName(g, t.year)} topic` : ""}`}
                         className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ring-1 transition ${MAP[st].chip}`}
                       >
                         <span className={`h-1.5 w-1.5 rounded-full ${MAP[st].dot}`} aria-hidden />

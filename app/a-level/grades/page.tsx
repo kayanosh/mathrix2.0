@@ -19,8 +19,8 @@ export default function ALevelGradesPage() {
         <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-gray-900">Topics by grade</h1>
         <p className="mt-2 text-gray-600 max-w-2xl">
           Work up a grade at a time. Each topic sits at the grade where you need it secure: aiming for a B? Get every topic up to B
-          solid. Year 12 takes you from E to B; Year 13 builds on it from B to A*. Each topic has warm-up, practice and exam-style
-          questions, and a revision lesson for every subtopic.
+          solid. Year 12 is graded on the AS scale, E to A, as AS is sat at the end of Year 12; Year 13 builds on it from B to A*. A
+          guide to what to learn first: exam grades come from your marks across the papers.
         </p>
         <GradesList topics={ALEVEL_TOPICS} questionIds={questionIds} />
       </main>

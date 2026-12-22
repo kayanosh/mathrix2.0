@@ -5,7 +5,7 @@ import ALevelHeader from "@/components/alevel/ALevelHeader";
 import ALevelDiagram from "@/components/alevel/ALevelDiagram";
 import InlineMath from "@/components/InlineMath";
 import { ALEVEL_TOPICS, alevelTopicById } from "@/lib/alevel/syllabus";
-import { GRADE_COLOUR, gradeOfTopic } from "@/lib/alevel/grades";
+import { GRADE_COLOUR, gradeName, gradeOfTopic } from "@/lib/alevel/grades";
 import { revisionNotes, revisionSections, subtopicSlug, type RevisionSection, type WorkedExample } from "@/lib/alevel/revision";
 import { PAPER_PROSE, PAPER_SHEET, PAPER_STYLE } from "@/lib/paper-style";
 
@@ -209,7 +209,7 @@ export default async function ALevelTopicRevisionPage({ params }: { params: Prom
         <header className="mt-3 rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-600 px-5 py-6 text-white sm:px-8 sm:py-7">
           <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-indigo-100">
             Revision · Year {topic.year} · {topic.strand}
-            {grade && <span className={`rounded-md px-1.5 text-xs font-extrabold ${GRADE_COLOUR[grade]}`}>Grade {grade}</span>}
+            {grade && <span className={`rounded-md px-1.5 text-xs font-extrabold ${GRADE_COLOUR[grade]}`}>{gradeName(grade, topic.year)}</span>}
           </p>
           <h1 className="mt-1 text-2xl font-extrabold sm:text-3xl">{topic.name}</h1>
           <p className="mt-1.5 max-w-2xl text-indigo-50">{topic.summary}</p>
