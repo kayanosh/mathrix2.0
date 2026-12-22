@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Clock, Printer } from "lucide-react";
 import ALevelHeader from "@/components/alevel/ALevelHeader";
 import BoardFilter from "@/components/alevel/BoardFilter";
+import YearSections from "@/components/alevel/YearSections";
 import { BOARD_PAPERS } from "@/lib/alevel/syllabus";
 import { BOARD_SLUGS, MOCK_VERSIONS, type BoardSlug } from "@/lib/alevel/exams";
 
@@ -40,49 +41,71 @@ export default function ALevelMocksPage() {
           on its page.
         </p>
 
-        <section className="mt-8">
-          <h2 className="text-lg font-semibold text-gray-900">Year 12 (AS content)</h2>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            {([
-              ["pure", "Pure Mathematics", "80 marks · 1 hour 30"],
-              ["applied", "Statistics and Mechanics", "80 marks · 1 hour 30"],
-            ] as const).map(([slug, name, meta]) => (
-              <div key={slug} className="rounded-2xl border border-gray-200 p-4">
-                <p className="font-semibold text-gray-900">{name}</p>
-                <p className="text-sm text-gray-500">{meta}</p>
-                <Versions base={`/a-level/mock/year-12/${slug}`} />
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <BoardFilter
-          sections={(Object.entries(BOARD_SLUGS) as Array<[BoardSlug, keyof typeof BOARD_PAPERS]>).map(([slug, board]) => ({
-            slug,
-            node: (
-              <section id={slug} className="mt-6 scroll-mt-24">
-                <h2 className="text-lg font-semibold text-gray-900">
-                  {board} <span className="text-sm font-medium text-gray-500">{BOARD_PAPERS[board].code}</span>
-                </h2>
-                <div className="mt-3 grid gap-3 sm:grid-cols-3">
-                  {BOARD_PAPERS[board].papers.map((p) => (
-                    <div key={p.paper} className="rounded-2xl border border-gray-200 p-4">
-                      <p className="font-semibold text-gray-900">{p.name.startsWith("Paper") ? p.name : `Paper ${p.paper}: ${p.name}`}</p>
-                      <p className="text-sm text-gray-500">
-                        {p.strands.join(" and ")} · {p.marks} marks · 2 hours
-                      </p>
-                      <Versions base={`/a-level/mock/${slug}/${p.paper}`} />
+        <YearSections
+          hashes="mocks"
+          notes={{ 12: "The AS content only", 13: "The whole course, as in the real exams" }}
+          sections={[
+            {
+              year: 12,
+              node: (
+              <section className="mt-6">
+                <h2 className="text-lg font-semibold text-gray-900">Year 12 mocks</h2>
+                <p className="mt-1 max-w-2xl text-sm text-gray-600">
+                  On the Year 12 (AS) content only, nothing from Year 13: one Pure paper and one Statistics and Mechanics paper. Sit them for your
+                  end-of-Year 12 exams, or for AS if your school enters you for it.
+                </p>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  {([
+                    ["pure", "Pure Mathematics", "80 marks · 1 hour 30"],
+                    ["applied", "Statistics and Mechanics", "80 marks · 1 hour 30"],
+                  ] as const).map(([slug, name, meta]) => (
+                    <div key={slug} className="rounded-2xl border border-gray-200 p-4">
+                      <p className="font-semibold text-gray-900">{name}</p>
+                      <p className="text-sm text-gray-500">{meta}</p>
+                      <Versions base={`/a-level/mock/year-12/${slug}`} />
                     </div>
                   ))}
                 </div>
               </section>
-            ),
-          }))}
+              ),
+            },
+            {
+              year: 13,
+              node: (
+              <>
+              <BoardFilter
+                intro="Full A-level papers in your board's format. Like the real exams, they cover the whole course: Year 12 and Year 13."
+                sections={(Object.entries(BOARD_SLUGS) as Array<[BoardSlug, keyof typeof BOARD_PAPERS]>).map(([slug, board]) => ({
+                  slug,
+                  node: (
+                    <section id={slug} className="mt-6 scroll-mt-24">
+                      <h2 className="text-lg font-semibold text-gray-900">
+                        {board} <span className="text-sm font-medium text-gray-500">{BOARD_PAPERS[board].code}</span>
+                      </h2>
+                      <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                        {BOARD_PAPERS[board].papers.map((p) => (
+                          <div key={p.paper} className="rounded-2xl border border-gray-200 p-4">
+                            <p className="font-semibold text-gray-900">{p.name.startsWith("Paper") ? p.name : `Paper ${p.paper}: ${p.name}`}</p>
+                            <p className="text-sm text-gray-500">
+                              {p.strands.join(" and ")} · {p.marks} marks · 2 hours
+                            </p>
+                            <Versions base={`/a-level/mock/${slug}/${p.paper}`} />
+                          </div>
+                        ))}
+                      </div>
+                    </section>
+                  ),
+                }))}
+              />
+                <p className="mt-10 text-xs text-gray-500">
+                  Mock papers follow each board&apos;s paper structure and marks. OCR B (MEI) Paper 3&apos;s comprehension section isn&apos;t
+                  reproduced: its mock is Pure only.
+                </p>
+              </>
+              ),
+            },
+          ]}
         />
-        <p className="mt-10 text-xs text-gray-500">
-          Mock papers follow each board&apos;s paper structure and marks. OCR B (MEI) Paper 3&apos;s comprehension section isn&apos;t reproduced: its
-          mock is Pure only.
-        </p>
       </main>
     </div>
   );

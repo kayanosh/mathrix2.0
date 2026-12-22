@@ -8,7 +8,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { BOARD_SLUGS, type BoardSlug } from "@/lib/alevel/exams";
 import { BOARD_EVENT, isBoardSlug, loadMyBoard, saveMyBoard } from "@/lib/alevel/my-board";
 
-export default function BoardFilter({ sections }: { sections: Array<{ slug: BoardSlug; node: ReactNode }> }) {
+export default function BoardFilter({ sections, intro }: { sections: Array<{ slug: BoardSlug; node: ReactNode }>; intro?: string }) {
   const [board, setBoard] = useState<BoardSlug | null>(null);
   const [all, setAll] = useState(false);
 
@@ -29,7 +29,8 @@ export default function BoardFilter({ sections }: { sections: Array<{ slug: Boar
   const shown = board && !all ? sections.filter((s) => s.slug === board) : board ? [...sections].sort((a, b) => Number(b.slug === board) - Number(a.slug === board)) : sections;
 
   return (
-    <div className="mt-10">
+    <div className="mt-6">
+      {intro && <p className="mb-3 max-w-2xl text-sm text-gray-600">{intro}</p>}
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Your exam board">
         <span className="text-sm font-semibold text-gray-700">Your board:</span>
         {(Object.entries(BOARD_SLUGS) as Array<[BoardSlug, string]>).map(([slug, name]) => (

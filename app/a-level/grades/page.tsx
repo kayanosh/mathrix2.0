@@ -18,8 +18,9 @@ export default function ALevelGradesPage() {
         <p className="text-sm font-semibold text-indigo-600">A-level Maths</p>
         <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-gray-900">Topics by grade</h1>
         <p className="mt-2 text-gray-600 max-w-2xl">
-          Work up from E to A*. Each topic sits at the grade where you need it secure: aiming for a B? Get every topic from E to B
-          solid. Each one has warm-up, practice and exam-style questions, and a revision page with worked examples.
+          Work up a grade at a time. Each topic sits at the grade where you need it secure: aiming for a B? Get every topic up to B
+          solid. Year 12 takes you from E to B; Year 13 builds on it from B to A*. Each topic has warm-up, practice and exam-style
+          questions, and a revision lesson for every subtopic.
         </p>
         <GradesList topics={ALEVEL_TOPICS} questionIds={questionIds} />
       </main>

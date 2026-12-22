@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ChevronRight, NotebookPen } from "lucide-react";
 import ProgressRing from "@/components/alevel/ProgressRing";
+import { HASH_YEARS, YearBar, useShownYear } from "@/components/alevel/YearSections";
 import { loadALevelProgress, shareRight, type ALevelProgress } from "@/lib/alevel/progress";
 import { ALEVEL_GRADES, GRADE_BLURB, GRADE_COLOUR, GRADE_TOPICS } from "@/lib/alevel/grades";
 import type { ALevelTopic } from "@/lib/alevel/syllabus";
@@ -15,12 +16,19 @@ export default function GradesList({ topics, questionIds }: { topics: ALevelTopi
     const first = setTimeout(() => setProgress(loadALevelProgress()), 0);
     return () => clearTimeout(first);
   }, []);
-  const byId = new Map(topics.map((t) => [t.id, t]));
+  // One year at a time: its own topics, at the grades they're at (Year 12 runs E to B, Year 13 B to A*).
+  const year = useShownYear(HASH_YEARS.grades);
+  const byId = new Map(topics.filter((t) => t.year === year).map((t) => [t.id, t]));
+  const grades = ALEVEL_GRADES.filter((g) => GRADE_TOPICS[g].some((id) => byId.has(id)));
 
   return (
     <>
-      <nav aria-label="Jump to a grade" className="mt-6 flex flex-wrap gap-1.5">
-        {ALEVEL_GRADES.map((g) => (
+      <YearBar
+        year={year}
+        note={year === 12 ? "Year 12 topics run from grade E to grade B" : "Year 13 topics run from grade B to A*, on top of Year 12"}
+      />
+      <nav aria-label="Jump to a grade" className="mt-4 flex flex-wrap gap-1.5">
+        {grades.map((g) => (
           <a key={g} href={`#grade-${g === "A*" ? "a-star" : g.toLowerCase()}`} className={`rounded-full px-3 py-1.5 text-sm font-bold ${GRADE_COLOUR[g]} hover:opacity-80`}>
             {g}
           </a>
@@ -28,7 +36,7 @@ export default function GradesList({ topics, questionIds }: { topics: ALevelTopi
       </nav>
       {/* Two grades to a row on a wide screen, in order E, D / C, B / A, A*. */}
       <div className="mt-6 grid grid-cols-1 items-start gap-4 lg:grid-cols-2 [&>*]:min-w-0">
-      {ALEVEL_GRADES.map((g) => {
+      {grades.map((g) => {
         const list = GRADE_TOPICS[g].map((id) => byId.get(id)).filter((t): t is ALevelTopic => !!t);
         const ids = list.flatMap((t) => questionIds[t.id] ?? []);
         return (
@@ -37,7 +45,7 @@ export default function GradesList({ topics, questionIds }: { topics: ALevelTopi
               <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg font-extrabold ${GRADE_COLOUR[g]}`}>{g}</span>
               <span className="min-w-0 flex-1">
                 <span className="block font-bold text-gray-900">Grade {g}</span>
-                <span className="block text-sm text-gray-600">{GRADE_BLURB[g]}</span>
+                <span className="block text-sm text-gray-600">{year === 12 && g === "B" ? "The hardest of Year 12: hypothesis testing, and longer exam questions." : GRADE_BLURB[g]}</span>
               </span>
               <span className="hidden sm:flex items-center gap-2 text-xs text-gray-500">
                 <ProgressRing value={shareRight(progress, ids)} /> {list.length} topics

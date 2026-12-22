@@ -128,7 +128,7 @@ export function BoardSelect({ board, tone = "light" }: { board: BoardSlug | null
 }
 
 /** The last six papers' marks as bars, and the latest with its grade. */
-export function ResultsCard({ attempts, board }: { attempts: ExamAttempt[] | null; board: BoardSlug | null }) {
+export function ResultsCard({ attempts, board, year }: { attempts: ExamAttempt[] | null; board: BoardSlug | null; year: SchoolYear }) {
   const recent = (attempts ?? []).slice(-6);
   const latest = recent[recent.length - 1];
   return (
@@ -167,10 +167,10 @@ export function ResultsCard({ attempts, board }: { attempts: ExamAttempt[] | nul
         <p className="mt-2 text-sm text-gray-600">Sit a mock or a topic exam online. It&apos;s marked for you, with a grade, and your results show here.</p>
       )}
       <Link
-        href={board ? `/a-level/mocks#${board}` : "/a-level/mocks"}
+        href={year === 12 ? "/a-level/mocks#year-12" : board ? `/a-level/mocks#${board}` : "/a-level/mocks#year-13"}
         className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-indigo-600 hover:underline"
       >
-        <ClipboardCheck size={14} /> {board ? `${BOARD_SLUGS[board]} mocks` : "Sit a mock"} <ArrowRight size={14} />
+        <ClipboardCheck size={14} /> {year === 12 ? "Year 12 mocks" : board ? `${BOARD_SLUGS[board]} mocks` : "Sit a mock"} <ArrowRight size={14} />
       </Link>
     </div>
   );

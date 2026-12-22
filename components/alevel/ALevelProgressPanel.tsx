@@ -439,7 +439,7 @@ function Hub({
               </p>
             </details>
           </div>
-          <ResultsCard attempts={attempts} board={board} />
+          <ResultsCard attempts={attempts} board={board} year={year} />
           {board && (
             <p className="px-1 text-xs text-gray-500">
               {BOARD_SLUGS[board]}:{" "}
@@ -447,7 +447,7 @@ function Hub({
                 past papers
               </Link>{" "}
               ·{" "}
-              <Link href={`/a-level/mocks#${board}`} className="font-semibold text-indigo-600 hover:underline">
+              <Link href={year === 12 ? "/a-level/mocks#year-12" : `/a-level/mocks#${board}`} className="font-semibold text-indigo-600 hover:underline">
                 mocks
               </Link>
             </p>
