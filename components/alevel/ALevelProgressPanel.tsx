@@ -13,12 +13,13 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CalendarClock, GraduationCap, History, NotebookPen, PencilLine, RotateCcw, Sparkles, TriangleAlert } from "lucide-react";
 import ProgressRing from "@/components/alevel/ProgressRing";
-import { BoardSelect, ResultsCard, ago, useExamAttempts, useMyBoard } from "@/components/alevel/HubParts";
+import { BoardSelect, ResultsCard, YearSwitch, ago, useExamAttempts, useMyBoard, useMyYear } from "@/components/alevel/HubParts";
 import { loadALevelProgress, loadLastTopic } from "@/lib/alevel/progress";
 import { GRADE_COLOUR, gradeOfTopic, type ALevelGrade } from "@/lib/alevel/grades";
-import { ALEVEL_STRANDS, ALEVEL_TOPICS, ALEVEL_YEARS, alevelTopicById } from "@/lib/alevel/syllabus";
+import { ALEVEL_STRANDS, ALEVEL_TOPICS, alevelTopicById } from "@/lib/alevel/syllabus";
 import { BOARD_SLUGS } from "@/lib/alevel/exams";
-import { examDay, nextExam } from "@/lib/alevel/exam-dates";
+import { examDatesFor, examDay, nextExam } from "@/lib/alevel/exam-dates";
+import { saveMyYear, yearOfPaper, type SchoolYear } from "@/lib/alevel/my-year";
 import {
   alevelStanding,
   GRADE_SHARE,
@@ -40,8 +41,17 @@ interface LastTopic {
   at: string;
 }
 
-type Ready = { standing: ALevelStanding; states: Map<string, TopicStanding>; signedIn: boolean; mistakes: number; last: LastTopic | null };
+type Ready = {
+  states: Map<string, TopicStanding>;
+  signedIn: boolean;
+  /** The topic of each question to redo. */
+  mistakeTopics: string[];
+  /** The topic last practised in each year. */
+  lastByYear: Record<SchoolYear, LastTopic | null>;
+};
 type Load = { kind: "loading" } | ({ kind: "ready" } & Ready);
+
+const topicYear = (id: string): SchoolYear | null => alevelTopicById(id)?.year ?? null;
 
 const pct = (x: number | null | undefined) => `${Math.round((x ?? 0) * 100)}%`;
 
@@ -85,11 +95,11 @@ export default function ALevelProgressPanel({ questionIds }: { questionIds: Reco
     const tick = setTimeout(() => setNow(new Date()), 0);
     (async () => {
       const progress = loadALevelProgress();
-      const local = standingsFromProgress(progress, questionIds);
+      const localStates = standingsFromProgress(progress, questionIds);
       let record = new Map<string, TopicStanding>();
       let signedIn = false;
-      let mistakes = 0;
-      let lastServer: { topic: string; at: string } | null = null;
+      let mistakeTopics: string[] = [];
+      const lastSeen: Array<{ topic: string; at: string }> = [];
       const [recordRes, mistakesRes] = await Promise.allSettled([
         fetch("/api/learning-record", { cache: "no-store" }),
         fetch("/api/alevel/mistakes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ local: progress }) }),
@@ -100,38 +110,37 @@ export default function ALevelProgressPanel({ questionIds }: { questionIds: Reco
           const data = (await recordRes.value.json()) as { topics?: Array<RecordTopic & { lastAt?: string }> };
           record = standingsFromRecord(data.topics ?? []);
           for (const t of data.topics ?? []) {
-            if (t.topicKey.startsWith("alevel:") && t.lastAt && (!lastServer || t.lastAt > lastServer.at)) lastServer = { topic: t.topicKey.slice(7), at: t.lastAt };
+            if (t.topicKey.startsWith("alevel:") && t.lastAt) lastSeen.push({ topic: t.topicKey.slice(7), at: t.lastAt });
           }
         }
         if (mistakesRes.status === "fulfilled" && mistakesRes.value.ok) {
-          const data = (await mistakesRes.value.json()) as { mistakes?: unknown[] };
-          mistakes = data.mistakes?.length ?? 0;
+          const data = (await mistakesRes.value.json()) as { mistakes?: Array<{ topic: string }> };
+          mistakeTopics = (data.mistakes ?? []).map((m) => m.topic);
         }
       } catch {
         /* offline: this browser's practice alone */
       }
-      // The topic last practised, here or on another device, and how much of it is right.
-      const lastAny = [loadLastTopic(), lastServer]
-        .filter((x): x is { topic: string; at: string } => !!x && !!questionIds[x.topic])
-        .sort((a, b) => b.at.localeCompare(a.at))[0];
-      let last: LastTopic | null = null;
-      if (lastAny) {
-        const ids = questionIds[lastAny.topic];
+      // Each year's topic last practised, here or on another device, and how much of it is right.
+      const local = loadLastTopic();
+      if (local) lastSeen.push(local);
+      const lastByYear: Record<SchoolYear, LastTopic | null> = { 12: null, 13: null };
+      for (const year of [12, 13] as const) {
+        const latest = lastSeen.filter((x) => questionIds[x.topic] && topicYear(x.topic) === year).sort((a, b) => b.at.localeCompare(a.at))[0];
+        if (!latest) continue;
+        const ids = questionIds[latest.topic];
         const right = new Set(progress.right.filter((id) => ids.includes(id)));
         if (signedIn) {
           try {
-            const res = await fetch(`/api/learning-record?topic=${encodeURIComponent(`alevel:${lastAny.topic}`)}`, { cache: "no-store" });
+            const res = await fetch(`/api/learning-record?topic=${encodeURIComponent(`alevel:${latest.topic}`)}`, { cache: "no-store" });
             const data = res.ok ? ((await res.json()) as { done?: { right: string[] } }) : {};
             for (const id of data.done?.right ?? []) if (ids.includes(id)) right.add(id);
           } catch {
             /* this browser's count */
           }
         }
-        last = { topicId: lastAny.topic, right: right.size, total: ids.length, at: lastAny.at };
+        lastByYear[year] = { topicId: latest.topic, right: right.size, total: ids.length, at: latest.at };
       }
-      const states = mergeStandings(record, local);
-      // One more than Study next shows, so the topic in Today can be left out of it.
-      if (!cancelled) setLoad({ kind: "ready", standing: alevelStanding(states, ALEVEL_TOPICS, 4), states, signedIn, mistakes, last });
+      if (!cancelled) setLoad({ kind: "ready", states: mergeStandings(record, localStates), signedIn, mistakeTopics, lastByYear });
     })();
     return () => {
       cancelled = true;
@@ -139,7 +148,9 @@ export default function ALevelProgressPanel({ questionIds }: { questionIds: Reco
     };
   }, [questionIds]);
 
-  if (load.kind === "loading") {
+  const { year: savedYear, ready: yearRead } = useMyYear();
+
+  if (load.kind === "loading" || !yearRead) {
     return (
       <div aria-busy className="space-y-5">
         <div className="h-60 animate-pulse rounded-3xl bg-indigo-100/70" />
@@ -151,20 +162,30 @@ export default function ALevelProgressPanel({ questionIds }: { questionIds: Reco
     );
   }
 
-  return <Hub {...load} board={board} attempts={attempts} now={now} />;
+  // Not chosen yet: the year they've practised more of, else Year 12.
+  const answersIn = (y: SchoolYear) => ALEVEL_TOPICS.filter((t) => t.year === y).reduce((n, t) => n + (load.states.get(t.id)?.attempts ?? 0), 0);
+  const year: SchoolYear = savedYear ?? (answersIn(13) > answersIn(12) ? 13 : 12);
+
+  return <Hub {...load} year={year} board={board} attempts={attempts} now={now} />;
 }
 
 function Hub({
-  standing: s,
   states,
   signedIn,
-  mistakes,
-  last,
+  mistakeTopics,
+  lastByYear,
+  year,
   board,
-  attempts,
+  attempts: allAttempts,
   now,
-}: Ready & { board: ReturnType<typeof useMyBoard>; attempts: ReturnType<typeof useExamAttempts>; now: Date | null }) {
-  const exam = now ? nextExam(now) : null;
+}: Ready & { year: SchoolYear; board: ReturnType<typeof useMyBoard>; attempts: ReturnType<typeof useExamAttempts>; now: Date | null }) {
+  // Everything here is the chosen year's: its topics, grade, mistakes, papers and exams.
+  const yearTopics = useMemo(() => ALEVEL_TOPICS.filter((t) => t.year === year), [year]);
+  const s: ALevelStanding = useMemo(() => alevelStanding(states, yearTopics, 4), [states, yearTopics]);
+  const mistakes = mistakeTopics.filter((id) => topicYear(id) === year).length;
+  const last = lastByYear[year];
+  const attempts = allAttempts?.filter((a) => yearOfPaper(a.paper, topicYear) === year) ?? null;
+  const exam = now ? nextExam(now, examDatesFor(year)) : null;
   const lastTopic = last ? alevelTopicById(last.topicId) : null;
   const lastState = last ? states.get(last.topicId)?.state : undefined;
 
@@ -187,17 +208,24 @@ function Hub({
       {/* ── Today ─────────────────────────────────────────────────────── */}
       <section aria-labelledby="today" className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-600 to-violet-600 p-5 text-white shadow-sm sm:p-7">
         <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/10 blur-2xl" />
-        <div className="relative flex flex-wrap items-center justify-between gap-3">
-          {exam ? (
-            <p className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-sm font-semibold">
+        <div className="relative flex flex-wrap items-center gap-3">
+          <YearSwitch year={year} tone="dark" />
+          {exam && (
+            <p
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-sm font-semibold"
+              title={exam.level === "AS" ? "AS exams, for students their school enters for AS at the end of Year 12" : undefined}
+            >
               <CalendarClock size={15} />
-              {exam.days === 0 ? `Paper ${exam.paper} is today` : `${exam.days} day${exam.days === 1 ? "" : "s"} to Paper ${exam.paper}`}
-              <span className="hidden font-normal text-indigo-100 sm:inline">· {examDay(exam.date)}</span>
+              {exam.days === 0
+                ? `${exam.level ?? "A-level"} Paper ${exam.paper} is today`
+                : `${exam.days} day${exam.days === 1 ? "" : "s"} to ${exam.level === "AS" ? "AS " : ""}Paper ${exam.paper}`}
+              <span className="hidden font-normal text-indigo-100 sm:inline">
+                · {examDay(exam.date)}
+                {exam.level === "AS" ? " (if you sit AS)" : ""}
+              </span>
             </p>
-          ) : (
-            <span />
           )}
-          <div className="hidden sm:block">
+          <div className="ml-auto hidden sm:block">
             <BoardSelect board={board} tone="dark" />
           </div>
         </div>
@@ -216,8 +244,10 @@ function Hub({
               </>
             ) : !s.started ? (
               <>
-                <h2 className="mt-1 text-2xl font-extrabold leading-tight sm:text-3xl">Find out where to start</h2>
-                <p className="mt-1.5 max-w-xl text-indigo-50">20 short questions on the basics, marked as you go. At the end you&apos;ll see your first topics, in order.</p>
+                <h2 className="mt-1 text-2xl font-extrabold leading-tight sm:text-3xl">Find out where to start in Year {year}</h2>
+                <p className="mt-1.5 max-w-xl text-indigo-50">
+                  20 short questions on the Year {year} topics, marked as you go. At the end you&apos;ll see which to start with, in order.
+                </p>
               </>
             ) : first ? (
               <>
@@ -227,7 +257,7 @@ function Hub({
                 <p className="mt-1.5 max-w-xl text-indigo-50">{why(first)}</p>
               </>
             ) : (
-              <h2 className="mt-1 text-2xl font-extrabold leading-tight sm:text-3xl">Every topic is secure. Sit a full mock.</h2>
+              <h2 className="mt-1 text-2xl font-extrabold leading-tight sm:text-3xl">Every Year {year} topic is secure. Sit a full mock.</h2>
             )}
 
             <div className="mt-5 flex flex-wrap gap-2">
@@ -242,11 +272,11 @@ function Hub({
                 </>
               ) : !s.started ? (
                 <>
-                  <Link href="/a-level/check-in" className={primary}>
-                    <GraduationCap size={16} /> Year 12 check-in
+                  <Link href={year === 13 ? "/a-level/check-in?year=13" : "/a-level/check-in"} className={primary}>
+                    <GraduationCap size={16} /> Take the Year {year} check-in
                   </Link>
-                  <Link href="/a-level/check-in?year=13" className={secondary}>
-                    Year 13 check-in
+                  <Link href={`/a-level/topics#year-${year}`} className={secondary}>
+                    Year {year} topics
                   </Link>
                 </>
               ) : (
@@ -278,9 +308,9 @@ function Hub({
               </span>
             </span>
             <span className="min-w-0">
-              <span className="block font-bold">{s.grade ? `Working at grade ${s.grade}` : s.started ? "Working towards E" : "No grade yet"}</span>
+              <span className="block font-bold">{s.grade ? `Working at grade ${s.grade}` : s.started ? `Working towards ${s.target ?? "E"}` : "No grade yet"}</span>
               <span className="block text-xs text-indigo-100">
-                {targetBand ? `${targetBand.secure} of ${targetNeed} grade ${s.target} topics secure` : "The top grade: keep it secure"}
+                {targetBand ? `${targetBand.secure} of ${targetNeed} Year ${year} grade ${s.target} topics secure` : `The top grade in Year ${year}`}
               </span>
             </span>
           </Link>
@@ -378,14 +408,14 @@ function Hub({
               </span>
               <div className="min-w-0">
                 <h3 className="text-sm font-bold text-gray-900">
-                  {s.topicsSecure} of {s.topicsTotal} topics secure
+                  {s.topicsSecure} of {s.topicsTotal} Year {year} topics secure
                 </h3>
                 <p className="text-xs text-gray-500">
                   {s.topicsStarted} started · {s.answers} answer{s.answers === 1 ? "" : "s"}
                 </p>
               </div>
             </div>
-            <ol className="mt-3 grid grid-cols-6 gap-1" aria-label="Topics secure at each grade">
+            <ol className="mt-3 grid gap-1" style={{ gridTemplateColumns: `repeat(${s.bands.length}, minmax(0, 1fr))` }} aria-label="Topics secure at each grade">
               {s.bands.map((b) => (
                 <li key={b.grade} className="min-w-0 text-center">
                   <Link
@@ -425,27 +455,29 @@ function Hub({
         </aside>
       </div>
 
-      <CourseMap states={states} />
+      <CourseMap states={states} year={year} topics={yearTopics} />
     </div>
   );
 }
 
-/** Every topic, by year and strand, coloured by how it's going, each opening its practice. */
-function CourseMap({ states }: { states: Map<string, TopicStanding> }) {
+/** A year's topics, by strand, coloured by how they're going, each opening its practice. */
+function CourseMap({ states, year, topics }: { states: Map<string, TopicStanding>; year: SchoolYear; topics: typeof ALEVEL_TOPICS }) {
   const counts = useMemo(() => {
     const c: Record<TopicState, number> = { secure: 0, review: 0, learning: 0, struggling: 0, new: 0 };
-    for (const t of ALEVEL_TOPICS) c[states.get(t.id)?.state ?? "new"]++;
+    for (const t of topics) c[states.get(t.id)?.state ?? "new"]++;
     return c;
-  }, [states]);
+  }, [states, topics]);
 
   return (
     <section aria-labelledby="course-map" className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="course-map" className="text-lg font-bold text-gray-900">
-            Your course map
+            Your Year {year} map
           </h2>
-          <p className="text-sm text-gray-600">All {ALEVEL_TOPICS.length} topics, coloured by how they&apos;re going. Tap one to practise it.</p>
+          <p className="text-sm text-gray-600">
+            All {topics.length} Year {year} topics{year === 12 ? " (the AS content)" : ""}, coloured by how they&apos;re going. Tap one to practise it.
+          </p>
         </div>
         <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-gray-600" aria-label="Key">
           {(["secure", "learning", "struggling", "review", "new"] as TopicState[]).map((k) => (
@@ -456,52 +488,48 @@ function CourseMap({ states }: { states: Map<string, TopicStanding> }) {
           ))}
         </ul>
       </div>
-      <div className="mt-4 grid gap-4 md:grid-cols-2">
-        {ALEVEL_YEARS.map((year) => {
-          const yearTopics = ALEVEL_TOPICS.filter((t) => t.year === year);
-          const secure = yearTopics.filter((t) => isSecure(states.get(t.id))).length;
+      <div className="mt-4 grid gap-3 md:grid-cols-3">
+        {ALEVEL_STRANDS.map((strand) => {
+          const list = topics.filter((t) => t.strand === strand);
+          if (!list.length) return null;
+          const secure = list.filter((t) => isSecure(states.get(t.id))).length;
           return (
-            <div key={year} className="rounded-xl bg-gray-50/70 p-3.5 ring-1 ring-gray-100">
-              <h3 className="flex items-baseline justify-between gap-2 font-bold text-gray-900">
-                <span>
-                  Year {year} <span className="text-sm font-medium text-gray-500">{year === 12 ? "· AS content" : "· the rest of the A level"}</span>
-                </span>
-                <span className="shrink-0 text-xs font-medium text-gray-500">
-                  {secure}/{yearTopics.length} secure
+            <div key={strand} className="rounded-xl bg-gray-50/70 p-3.5 ring-1 ring-gray-100">
+              <h3 className="flex items-baseline justify-between gap-2 text-sm font-bold text-gray-900">
+                {strand}
+                <span className="text-xs font-medium text-gray-500">
+                  {secure}/{list.length} secure
                 </span>
               </h3>
-              {ALEVEL_STRANDS.map((strand) => {
-                const list = yearTopics.filter((t) => t.strand === strand);
-                if (!list.length) return null;
-                return (
-                  <div key={strand} className="mt-2.5">
-                    <p className="text-[11px] font-semibold uppercase tracking-wide text-gray-500">{strand}</p>
-                    <ul className="mt-1 flex flex-wrap gap-1.5">
-                      {list.map((t) => {
-                        const st: TopicState = states.get(t.id)?.state ?? "new";
-                        const g = gradeOfTopic(t.id);
-                        return (
-                          <li key={t.id}>
-                            <Link
-                              href={`/a-level/topics/${t.id}`}
-                              title={`${t.name}: ${MAP[st].label}${g ? ` · grade ${g} topic` : ""}`}
-                              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ring-1 transition ${MAP[st].chip}`}
-                            >
-                              <span className={`h-1.5 w-1.5 rounded-full ${MAP[st].dot}`} aria-hidden />
-                              {t.name}
-                              <span className="sr-only">: {MAP[st].label}</span>
-                            </Link>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                );
-              })}
+              <ul className="mt-2 flex flex-wrap gap-1.5">
+                {list.map((t) => {
+                  const st: TopicState = states.get(t.id)?.state ?? "new";
+                  const g = gradeOfTopic(t.id);
+                  return (
+                    <li key={t.id}>
+                      <Link
+                        href={`/a-level/topics/${t.id}`}
+                        title={`${t.name}: ${MAP[st].label}${g ? ` · grade ${g} topic` : ""}`}
+                        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ring-1 transition ${MAP[st].chip}`}
+                      >
+                        <span className={`h-1.5 w-1.5 rounded-full ${MAP[st].dot}`} aria-hidden />
+                        {t.name}
+                        <span className="sr-only">: {MAP[st].label}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
           );
         })}
       </div>
+      <p className="mt-3 text-xs text-gray-500">
+        {year === 12 ? "Year 13 builds on all of these." : "Year 13 builds on Year 12: if a Year 13 topic is hard, check the Year 12 one it uses."}{" "}
+        <button type="button" onClick={() => saveMyYear(year === 12 ? 13 : 12)} className="font-semibold text-indigo-600 hover:underline">
+          See Year {year === 12 ? 13 : 12}
+        </button>
+      </p>
     </section>
   );
 }

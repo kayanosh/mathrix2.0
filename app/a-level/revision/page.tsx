@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronRight, NotebookPen } from "lucide-react";
 import ALevelHeader from "@/components/alevel/ALevelHeader";
+import YearSections from "@/components/alevel/YearSections";
 import { ALEVEL_STRANDS, ALEVEL_TOPICS, ALEVEL_YEARS } from "@/lib/alevel/syllabus";
 import { gradeOfTopic } from "@/lib/alevel/grades";
 import { revisionSections } from "@/lib/alevel/revision";
@@ -22,7 +23,8 @@ export default function ALevelRevisionPage() {
           For every topic: an overview, then a lesson for each subtopic with its key points, what to watch out for, a worked example
           with every step, and one to try yourself. Use the working as a model for setting out your own answers.
         </p>
-        {ALEVEL_YEARS.map((year) => {
+        <YearSections
+          sections={ALEVEL_YEARS.map((year) => {
           // Pure on the left; Statistics and Mechanics stacked on the right. One column on a phone.
           const [first, ...rest] = ALEVEL_STRANDS.map((strand) => [strand, ALEVEL_TOPICS.filter((t) => t.year === year && t.strand === strand)] as const).filter(
             ([, list]) => list.length,
@@ -51,8 +53,10 @@ export default function ALevelRevisionPage() {
               </ul>
             </div>
           );
-          return (
-            <section key={year} className="mt-8">
+          return {
+            year,
+            node: (
+            <section className="mt-6">
               <h2 className="text-xl font-bold text-gray-900">
                 Year {year} <span className="text-sm font-medium text-gray-500">{year === 12 ? "· AS content" : "· the rest of the A level"}</span>
               </h2>
@@ -61,8 +65,10 @@ export default function ALevelRevisionPage() {
                 {rest.length > 0 && <div className="space-y-4">{rest.map(card)}</div>}
               </div>
             </section>
-          );
+            ),
+          };
         })}
+        />
       </main>
     </div>
   );

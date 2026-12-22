@@ -5,12 +5,14 @@ import Link from "next/link";
 import { ChevronRight, Search } from "lucide-react";
 import { loadALevelProgress, shareRight, type ALevelProgress } from "@/lib/alevel/progress";
 import ProgressRing from "@/components/alevel/ProgressRing";
+import { YearBar, useShownYear } from "@/components/alevel/YearSections";
 import { ALEVEL_STRANDS, ALEVEL_YEARS, type ALevelTopic } from "@/lib/alevel/syllabus";
 
 /** Every A-level topic, by year and strand, with how much of each the student has got right. */
 export default function TopicsList({ topics, questionIds }: { topics: ALevelTopic[]; questionIds: Record<string, string[]> }) {
   const [progress, setProgress] = useState<ALevelProgress>({ right: [], tried: [] });
   const [search, setSearch] = useState("");
+  const year = useShownYear();
   useEffect(() => {
     const first = setTimeout(() => setProgress(loadALevelProgress()), 0);
     return () => clearTimeout(first);
@@ -55,15 +57,17 @@ export default function TopicsList({ topics, questionIds }: { topics: ALevelTopi
         <Search size={16} className="text-gray-400" />
         <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search topics" aria-label="Search topics" className="flex-1 text-sm outline-none" />
       </label>
+      {/* The student's own year; a search looks through both. */}
+      {!term && <YearBar year={year} />}
       {shown.length === 0 && <p className="mt-6 text-gray-500">No topic matches &ldquo;{search}&rdquo;.</p>}
-      {ALEVEL_YEARS.map((year) => {
+      {ALEVEL_YEARS.filter((y) => term || y === year).map((year) => {
         const inYear = shown.filter((t) => t.year === year);
         if (inYear.length === 0) return null;
         const byStrand = ALEVEL_STRANDS.map((strand) => [strand, inYear.filter((t) => t.strand === strand)] as const).filter(([, list]) => list.length);
         // Pure on the left; Statistics and Mechanics stacked on the right. One column on a phone.
         const [first, ...rest] = byStrand;
         return (
-          <section key={year} id={`year-${year}`} className="mt-8 scroll-mt-28">
+          <section key={year} className="mt-6 scroll-mt-28">
             <h2 className="text-xl font-bold text-gray-900">
               Year {year} <span className="text-sm font-medium text-gray-500">{year === 12 ? "· AS content" : "· the rest of the A level"}</span>
             </h2>

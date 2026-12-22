@@ -1,4 +1,6 @@
-import { ALEVEL_EXAM_DATES, daysUntil, examDay, nextExam } from "@/lib/alevel/exam-dates";
+import { ALEVEL_EXAM_DATES, AS_EXAM_DATES, daysUntil, examDatesFor, examDay, nextExam } from "@/lib/alevel/exam-dates";
+import { yearOfPaper } from "@/lib/alevel/my-year";
+import { alevelTopicById } from "@/lib/alevel/syllabus";
 import { isBoardSlug } from "@/lib/alevel/my-board";
 
 describe("the A-level exam countdown", () => {
@@ -23,5 +25,23 @@ describe("the student's board", () => {
     expect(["aqa", "edexcel", "ocr-a", "ocr-b-mei"].every(isBoardSlug)).toBe(true);
     expect(isBoardSlug("ocr")).toBe(false);
     expect(isBoardSlug("toString")).toBe(false);
+  });
+});
+
+describe("Year 12 and Year 13 apart", () => {
+  it("counts Year 12 down to the AS papers and Year 13 to the A level", () => {
+    expect(examDatesFor(12)).toBe(AS_EXAM_DATES);
+    expect(examDatesFor(13)).toBe(ALEVEL_EXAM_DATES);
+    for (const p of AS_EXAM_DATES) expect(p.level).toBe("AS");
+    expect(AS_EXAM_DATES.map((p) => examDay(p.date))).toEqual(["Thursday 13 May", "Friday 21 May"]);
+    expect(nextExam(new Date("2027-05-14T09:00:00Z"), AS_EXAM_DATES)).toMatchObject({ paper: 2, days: 7 });
+  });
+  it("puts each finished paper in its year", () => {
+    const year = (id: string) => alevelTopicById(id)?.year ?? null;
+    expect(yearOfPaper("/a-level/exam/differentiation-y12/online", year)).toBe(12);
+    expect(yearOfPaper("/a-level/exam/moments", year)).toBe(13);
+    expect(yearOfPaper("/a-level/mock/year-12/pure?v=1", year)).toBe(12);
+    expect(yearOfPaper("/a-level/mock/aqa/1?v=2", year)).toBe(13);
+    expect(yearOfPaper("/a-level/elsewhere", year)).toBeNull();
   });
 });

@@ -121,7 +121,8 @@ export function alevelStanding(states: Map<string, TopicStanding>, topics: ALeve
     const ids = GRADE_TOPICS[grade].filter((id) => known.has(id));
     const secure = ids.filter((id) => isSecure(states.get(id))).length;
     return { grade, secure, total: ids.length, met: ids.length > 0 && secure >= Math.ceil(ids.length * GRADE_SHARE) };
-  });
+    // A grade with none of these topics (Year 12 has no A or A* topics) isn't one to work towards here.
+  }).filter((b) => b.total > 0);
   // Grades are met in order: a C needs the E and D topics too.
   const firstUnmet = bands.findIndex((b) => !b.met);
   const reached = firstUnmet === -1 ? bands.length : firstUnmet;

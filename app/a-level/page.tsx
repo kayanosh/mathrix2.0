@@ -44,7 +44,7 @@ export default function ALevelHub() {
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
           <div>
-            <p className="text-sm font-semibold text-indigo-600">Years 12 and 13 · Pure, Statistics and Mechanics</p>
+            <p className="text-sm font-semibold text-indigo-600">Pure, Statistics and Mechanics</p>
             <h1 className="mt-0.5 text-2xl sm:text-3xl font-extrabold text-gray-900">A-level Maths</h1>
           </div>
           <p className="text-sm text-gray-500">{ALEVEL_BOARDS.map((b) => `${b} ${BOARD_PAPERS[b].code}`).join(" · ")}</p>

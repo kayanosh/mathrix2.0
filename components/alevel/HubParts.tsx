@@ -9,6 +9,7 @@ import Link from "next/link";
 import { ArrowRight, ClipboardCheck } from "lucide-react";
 import { BOARD_SLUGS, type BoardSlug } from "@/lib/alevel/exams";
 import { BOARD_EVENT, isBoardSlug, loadMyBoard, saveMyBoard } from "@/lib/alevel/my-board";
+import { YEAR_EVENT, isSchoolYear, loadMyYear, saveMyYear, type SchoolYear } from "@/lib/alevel/my-year";
 import { loadAttempts, mergeAttempts, type ExamAttempt } from "@/lib/alevel/exam-attempts";
 import { GRADE_COLOUR, type ALevelGrade } from "@/lib/alevel/grades";
 
@@ -25,6 +26,55 @@ export function useMyBoard(): BoardSlug | null {
     };
   }, []);
   return board;
+}
+
+/** The student's year as saved; null until it's read, or if never chosen. `ready` once read. */
+export function useMyYear(): { year: SchoolYear | null; ready: boolean } {
+  const [state, setState] = useState<{ year: SchoolYear | null; ready: boolean }>({ year: null, ready: false });
+  useEffect(() => {
+    const first = setTimeout(() => setState({ year: loadMyYear(), ready: true }), 0);
+    const onYear = (e: Event) => {
+      const y = (e as CustomEvent).detail;
+      if (isSchoolYear(y)) setState({ year: y, ready: true });
+    };
+    window.addEventListener(YEAR_EVENT, onYear);
+    return () => {
+      clearTimeout(first);
+      window.removeEventListener(YEAR_EVENT, onYear);
+    };
+  }, []);
+  return state;
+}
+
+/** Year 12 or Year 13, as two tabs; choosing one saves it for every A-level page. */
+export function YearSwitch({ year, tone = "light", className = "" }: { year: SchoolYear; tone?: "light" | "dark"; className?: string }) {
+  return (
+    <div role="tablist" aria-label="Your year" className={`inline-flex rounded-xl p-1 ${tone === "dark" ? "bg-white/15" : "bg-gray-100"} ${className}`}>
+      {([12, 13] as const).map((y) => {
+        const on = y === year;
+        return (
+          <button
+            key={y}
+            type="button"
+            role="tab"
+            aria-selected={on}
+            onClick={() => saveMyYear(y)}
+            className={`rounded-lg px-3.5 py-1.5 text-sm font-bold ${
+              on
+                ? tone === "dark"
+                  ? "bg-white text-indigo-700 shadow-sm"
+                  : "bg-white text-indigo-700 shadow-sm"
+                : tone === "dark"
+                  ? "text-indigo-50 hover:bg-white/10"
+                  : "text-gray-600 hover:text-gray-900"
+            }`}
+          >
+            Year {y}
+          </button>
+        );
+      })}
+    </div>
+  );
 }
 
 /** Finished exams and mocks, from this browser and the server; null while loading. */
