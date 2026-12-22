@@ -57,7 +57,7 @@ function backTo(paper: SolutionsPaper | null, course: "gcse" | "alevel"): string
   if (course === "gcse") return "/exam-papers";
   if (!paper || !isALevelPaper(paper)) return "/a-level/past-papers";
   const slug = ALEVEL_PAPER_BOARDS.find((b) => b.board === paper.board)?.slug;
-  return `/a-level/past-papers${slug ? `?board=${slug}${paper.level === "AS" ? "&level=as" : ""}` : ""}`;
+  return `/a-level/past-papers${slug ? `?board=${slug}&year=${paper.level === "AS" ? 12 : 13}` : ""}`;
 }
 
 /** The solutions to the paper named by ?paper=. The GCSE page shows only GCSE papers, the A-level page only A-level ones. */

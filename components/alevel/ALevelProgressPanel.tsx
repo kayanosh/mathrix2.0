@@ -443,7 +443,7 @@ function Hub({
           {board && (
             <p className="px-1 text-xs text-gray-500">
               {BOARD_SLUGS[board]}:{" "}
-              <Link href={`/a-level/past-papers?board=${board}`} className="font-semibold text-indigo-600 hover:underline">
+              <Link href={`/a-level/past-papers?board=${board}&year=${year}`} className="font-semibold text-indigo-600 hover:underline">
                 past papers
               </Link>{" "}
               ·{" "}
