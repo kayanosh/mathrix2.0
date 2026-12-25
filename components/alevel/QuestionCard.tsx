@@ -3,7 +3,7 @@
 /**
  * One A-level question, answered and marked on the spot: typed answers are
  * marked by the question's own rule (lib/alevel/answer.ts), proofs and
- * explanations are marked by the student against the model answer. The
+ * explanations by Mr Mathrix (WrittenAnswer), never by the student. The
  * checked worked solution and Mr Mathrix are a tap away.
  *
  * Used by topic practice (TopicPractice) and anywhere else a bank question is
@@ -13,6 +13,7 @@ import { useState, type ReactNode } from "react";
 import { Calculator, Check, Eye, ListOrdered, MonitorPlay, X } from "lucide-react";
 import InlineMath from "@/components/InlineMath";
 import ALevelDiagram from "@/components/alevel/ALevelDiagram";
+import WrittenAnswer from "@/components/alevel/WrittenAnswer";
 import { describeALevelPicture } from "@/lib/alevel/diagram";
 import { markALevelAnswer } from "@/lib/alevel/answer";
 import type { ALevelQuestion } from "@/lib/alevel/question";
@@ -60,7 +61,7 @@ export default function QuestionCard({
   const [result, setResult] = useState<Result>(null);
   const [shown, setShown] = useState(false);
   const [working, setWorking] = useState<Working>({ kind: "idle" });
-  const selfMarked = q.accept.kind === "self";
+  const written = q.accept.kind === "self";
 
   // The saved worked solution, written once by Mr Mathrix and checked against the answer.
   // A disputed or missing one opens the whiteboard instead, so nothing unchecked is shown.
@@ -112,32 +113,15 @@ export default function QuestionCard({
       </div>
       <ALevelDiagram diagram={q.diagram} />
 
-      {selfMarked ? (
-        <div className="mt-4">
-          <p className="text-sm text-gray-600">Write your answer out in full, then compare it with the model answer and mark it yourself.</p>
-          {shown ? (
-            <div className="mt-2 flex flex-wrap gap-2">
-              <button
-                onClick={() => {
-                  setResult("right");
-                  onResult(true);
-                }}
-                className="rounded-xl bg-green-600 px-4 py-2 text-sm font-semibold text-white hover:bg-green-700"
-              >
-                I got it right
-              </button>
-              <button
-                onClick={() => {
-                  setResult("wrong");
-                  onResult(false);
-                }}
-                className="rounded-xl border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50"
-              >
-                Not yet
-              </button>
-            </div>
-          ) : null}
-        </div>
+      {written ? (
+        <WrittenAnswer
+          q={q}
+          number={number}
+          onResult={(right) => {
+            setResult(right ? "right" : null);
+            onResult(right);
+          }}
+        />
       ) : (
         <>
           <div className="mt-4 flex flex-col sm:flex-row gap-2">
@@ -164,7 +148,7 @@ export default function QuestionCard({
         </>
       )}
 
-      {result === "right" && (
+      {result === "right" && !written && (
         <p role="status" className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-green-700">
           <Check size={15} /> That&apos;s right.
         </p>
@@ -177,9 +161,9 @@ export default function QuestionCard({
 
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
         <button onClick={() => setShown((s) => !s)} className="inline-flex items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-700">
-          <Eye size={15} /> {shown ? "Hide the answer" : selfMarked ? "Show the model answer" : "Show the answer"}
+          <Eye size={15} /> {shown ? "Hide the answer" : written ? "Show the model answer" : "Show the answer"}
         </button>
-        {!selfMarked && (
+        {!written && (
           <button
             type="button"
             onClick={showWorking}

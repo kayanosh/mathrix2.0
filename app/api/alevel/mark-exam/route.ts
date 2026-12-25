@@ -15,7 +15,7 @@ const PER_WINDOW = 40;
 /**
  * POST /api/alevel/mark-exam { questions: [{ id, number, typed, working, photos }], pages }
  *
- * Mr Mathrix marks a few exam answers (lib/alevel/examiner.ts). The question,
+ * Mr Mathrix marks a few exam answers, or one proof from practice (lib/alevel/examiner.ts). The question,
  * its answer and its marks come from the bank, never from the page. Returns
  * { marks: { [id]: ExaminerMark } }; a question left out wasn't marked, and the
  * page asks again. Photos are read and not kept.

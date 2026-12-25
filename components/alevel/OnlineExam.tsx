@@ -323,6 +323,8 @@ export default function OnlineExam({
   // ── Results ────────────────────────────────────────────────────────────
   if (state.phase === "results") {
     const g = result.grade;
+    // From before Mr Mathrix marked papers (readSaved): marks with nothing to say what they were for.
+    const selfMarked = Object.values(state.answers).some((x) => x.marked && !x.marked.feedback && x.marked.lines.every((l) => !l.for));
     const gradeClass = g.grade in GRADE_COLOUR ? GRADE_COLOUR[g.grade as ALevelGrade] : "bg-gray-100 text-gray-700";
     return (
       <main className="mx-auto max-w-5xl px-4 py-8 sm:py-10">
@@ -369,13 +371,15 @@ export default function OnlineExam({
         </div>
         <section className="mt-6 rounded-3xl border border-gray-200 bg-white p-5">
           <h2 className="font-bold text-gray-900">Question by question</h2>
-          <p className="mt-1 text-sm text-gray-600">Marked by Mr Mathrix. Open a question to see what each mark was for.</p>
+          <p className="mt-1 text-sm text-gray-600">
+            {selfMarked ? "You marked this paper yourself. Sit it again to have Mr Mathrix mark it." : "Marked by Mr Mathrix. Open a question to see what each mark was for."}
+          </p>
           <ol className="mt-3 divide-y divide-gray-100">
             {result.results.map((r, i) => (
               <ExamMarkedQuestion key={r.question.id} result={r} number={i + 1} answer={state.answers[r.question.id]} photos={photos[r.question.id] ?? []} />
             ))}
           </ol>
-          <p className="mt-3 text-xs text-gray-500">Mr Mathrix is an AI and can misjudge a mark. If one looks wrong, check it with your teacher.</p>
+          {!selfMarked && <p className="mt-3 text-xs text-gray-500">Mr Mathrix is an AI and can misjudge a mark. If one looks wrong, check it with your teacher.</p>}
         </section>
         <div className="mt-6 flex flex-wrap gap-2">
           {result.byTopic[0] && result.byTopic[0].score < result.byTopic[0].total && (
