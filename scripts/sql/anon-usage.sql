@@ -38,6 +38,11 @@ begin
 end;
 $$;
 
+-- Only the site's server may count. Without this, anyone holding the public
+-- key could use up another visitor's question or fill the table.
+revoke execute on function public.increment_anon_usage(text, date) from public, anon, authenticated;
+grant execute on function public.increment_anon_usage(text, date) to service_role;
+
 -- Retention: nothing here is needed beyond the current day's counting. Run this
 -- on a schedule (or via a cron job) to keep the table empty of stale data:
 --   delete from public.anon_usage where usage_date < current_date - interval '2 days';
