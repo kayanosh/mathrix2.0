@@ -151,7 +151,21 @@ describe("answers in the form the question asks for", () => {
     wrong({ kind: "exact", expr: "2sqrt(3)" }, ["6/√3", "\\dfrac{6}{\\sqrt{3}}"]);
     wrong({ kind: "exact", expr: "-2/sqrt(3)" }, ["cosec(4pi/3)"]);
     wrong({ kind: "exact", expr: "29 - 12sqrt(5)" }, ["(3 - 2√5)^2"]);
+    // A number taken out as a factor is finished; a surd or another bracket isn't.
+    right({ kind: "exact", expr: "36sqrt(3) - 36" }, ["36√3 − 36", "36(√3 − 1)", "-36(1 - √3)"]);
+    right({ kind: "exact", expr: "pi/2 + 1" }, ["(1/2)(π + 2)", "(π + 2)/2"]);
+    wrong({ kind: "exact", expr: "6 + 2sqrt(3)" }, ["√3(2 + 2√3)", "(1 + √3)(3 - 1 + 2)", "2(√12 + 3)"]);
     wrong({ kind: "exact", expr: "1/9" }, ["27^(-2/3)"]);
+  });
+
+  it("wants a factorised answer factorised as far as it goes", () => {
+    const a: Accept = { kind: "expression", expr: "3x(2x - 5)(2x + 5)", form: "factorised" };
+    right(a, ["3x(2x - 5)(2x + 5)", "3x(5 + 2x)(2x - 5)", "-3x(5 - 2x)(2x + 5)", "(2x + 5)(2x - 5)3x"]);
+    wrong(a, ["3x(4x^2 - 25)", "12x^3 - 75x", "x(6x - 15)(2x + 5)"]);
+    const b: Accept = { kind: "expression", expr: "x(x + 3)^2", form: "factorised" };
+    right(b, ["x(x + 3)^2", "x(x+3)(x+3)", "(x + 3)^2 x"]);
+    wrong(b, ["x(x^2 + 6x + 9)", "(x^2 + 3x)(x + 3)"]);
+    right({ kind: "expression", expr: "(x - 1)(x^2 + x + 1)", form: "factorised" }, ["(x - 1)(x^2 + x + 1)", "(x^2 + x + 1)(x - 1)"]);
   });
   it("wants a decimal when a precision is asked for", () => {
     wrong({ kind: "number", value: 2.44949, dp: 4 }, ["√6", "sqrt(6)"]);

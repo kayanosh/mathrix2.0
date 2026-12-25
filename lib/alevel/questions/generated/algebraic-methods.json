@@ -1,0 +1,490 @@
+[
+ {
+  "id": "algebraic-methods-w6",
+  "topic": "algebraic-methods",
+  "subtopic": "Algebraic fractions",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Simplify fully $\\dfrac{12x^5 - 8x^3}{4x^2}$, where $x \\neq 0$.",
+  "answer": "$3x^3 - 2x$",
+  "accept": {
+   "kind": "expression",
+   "expr": "3x^3 - 2x",
+   "form": "simplified"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "algebraic-methods-w7",
+  "topic": "algebraic-methods",
+  "subtopic": "Expanding and factorising",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Factorise fully $12x^3 - 75x$.",
+  "answer": "$3x(2x - 5)(2x + 5)$",
+  "accept": {
+   "kind": "expression",
+   "expr": "3x(2x - 5)(2x + 5)",
+   "form": "factorised"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "algebraic-methods-w8",
+  "topic": "algebraic-methods",
+  "subtopic": "Expanding and factorising",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Expand and simplify $(2x - 1)^3$.",
+  "answer": "$8x^3 - 12x^2 + 6x - 1$",
+  "accept": {
+   "kind": "expression",
+   "expr": "8x^3 - 12x^2 + 6x - 1",
+   "form": "expanded"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "algebraic-methods-w9",
+  "topic": "algebraic-methods",
+  "subtopic": "Dividing polynomials",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Find the remainder when $x^3 - 4x^2 + 3x + 7$ is divided by $(x - 2)$.",
+  "answer": "$5$",
+  "accept": {
+   "kind": "number",
+   "value": 5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2^3 - 4*2^2 + 3*2 + 7"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "algebraic-methods-w10",
+  "topic": "algebraic-methods",
+  "subtopic": "Dividing polynomials",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Divide $2x^3 + 7x^2 - 9$ by $(x + 3)$.",
+  "answer": "$2x^2 + x - 3$",
+  "accept": {
+   "kind": "expression",
+   "expr": "2x^2 + x - 3"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "algebraic-methods-p7",
+  "topic": "algebraic-methods",
+  "subtopic": "Algebraic fractions",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Simplify fully $\\dfrac{2x^2 - 7x - 4}{16 - x^2}$, where $x \\neq \\pm 4$.",
+  "answer": "$-\\dfrac{2x + 1}{x + 4}$, since $16 - x^2 = -(x - 4)(x + 4)$",
+  "accept": {
+   "kind": "expression",
+   "expr": "-(2x + 1)/(x + 4)",
+   "form": "simplified"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "algebraic-methods-p8",
+  "topic": "algebraic-methods",
+  "subtopic": "Algebraic fractions",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The fraction $\\dfrac{x^2 + kx - 20}{x^2 - 25}$, where $k$ is a constant, can be simplified to a fraction with a linear numerator and a linear denominator. Find the two possible values of $k$.",
+  "answer": "$k = -1$, $k = 1$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "-1",
+    "1"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "algebraic-methods-p9",
+  "topic": "algebraic-methods",
+  "subtopic": "Expanding and factorising",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "When $(x^2 + 3x + k)(2x^2 - x + 5)$ is multiplied out, where $k$ is a constant, the coefficient of $x^2$ is $14$. Find the coefficient of $x$.",
+  "answer": "$9$ (with $k = 6$)",
+  "accept": {
+   "kind": "number",
+   "value": 9
+  },
+  "check": {
+   "kind": "value",
+   "expr": "3*5 - (14 - 5 + 3)/2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "algebraic-methods-p10",
+  "topic": "algebraic-methods",
+  "subtopic": "Expanding and factorising",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "Write $4x^4 - 37x^2 + 9$ as a product of four linear factors, and hence solve the equation $4x^4 - 37x^2 + 9 = 0$. Give the solutions of the equation as your answer.",
+  "answer": "$x = -3$, $x = -\\dfrac{1}{2}$, $x = \\dfrac{1}{2}$, $x = 3$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "-3",
+    "-1/2",
+    "1/2",
+    "3"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "4x^4 - 37x^2 + 9",
+   "range": [
+    -10,
+    10.3
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "algebraic-methods-p11",
+  "topic": "algebraic-methods",
+  "subtopic": "Dividing polynomials",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Divide $x^4 - 3x^3 - 6x^2 + 17x + 3$ by $(x - 3)$.",
+  "answer": "$x^3 - 6x - 1$",
+  "accept": {
+   "kind": "expression",
+   "expr": "x^3 - 6x - 1"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "algebraic-methods-p12",
+  "topic": "algebraic-methods",
+  "subtopic": "Dividing polynomials",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "A cuboid has volume $(2x^3 + 9x^2 + 7x - 6)$ cm³ and height $(x + 2)$ cm, where $x > \\dfrac{1}{2}$. The length and width of its base, in cm, are linear expressions in $x$ with integer coefficients. Find the perimeter of the base, in cm, in terms of $x$. Give your answer in its simplest form.",
+  "answer": "$6x + 4$ (the base measures $(2x - 1)$ cm by $(x + 3)$ cm)",
+  "accept": {
+   "kind": "expression",
+   "expr": "6x + 4",
+   "form": "simplified"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "algebraic-methods-p13",
+  "topic": "algebraic-methods",
+  "subtopic": "The factor theorem",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "$f(x) = 3x^3 + x^2 - 8x + 4$. Use the factor theorem to find one linear factor of $f(x)$, and hence factorise $f(x)$ fully.",
+  "answer": "$(x - 1)(x + 2)(3x - 2)$",
+  "accept": {
+   "kind": "expression",
+   "expr": "(x - 1)(x + 2)(3x - 2)",
+   "form": "factorised"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "algebraic-methods-e7",
+  "topic": "algebraic-methods",
+  "subtopic": "Algebraic fractions",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "$f(x) = \\dfrac{x^3 + 3x^2 - 10x}{x^2 - 4}$, where $x \\neq \\pm 2$. (a) Show that $f(x) = \\dfrac{x(x + 5)}{x + 2}$. (b) Hence solve the equation $f(x) = 6$. Give your answer to (b) as your answer.",
+  "answer": "$x = -3$, $x = 4$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "-3",
+    "4"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "(x^2 + 5x) - 6(x + 2)",
+   "range": [
+    -20,
+    20
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "algebraic-methods-e8",
+  "topic": "algebraic-methods",
+  "subtopic": "Algebraic fractions",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "A rectangle has area $(3x^3 + 11x^2 - 4x)$ cm² and width $(x^2 + 4x)$ cm, where $x > \\dfrac{1}{3}$. (a) Find the length of the rectangle in terms of $x$, in its simplest form. (b) The perimeter of the rectangle is $34$ cm. Find the area of the rectangle, in cm². Give your answer to (b) as your answer.",
+  "answer": "$60$ cm² (the length is $(3x - 1)$ cm, and $x = 2$)",
+  "accept": {
+   "kind": "number",
+   "value": 60,
+   "units": "cm²"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(3*2 - 1)*(34/2 - (3*2 - 1))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "algebraic-methods-e9",
+  "topic": "algebraic-methods",
+  "subtopic": "Algebraic fractions",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "$g(x) = \\dfrac{2x^3 - 3x^2 - 8x + 12}{2x^2 + x - 6}$, for all values of $x$ where the denominator is not zero. (a) Show that $(x - 2)$ is a factor of $2x^3 - 3x^2 - 8x + 12$. (b) Hence simplify $g(x)$ fully. (c) The graph of $y = g(x)$ is a straight line with two points missing. Find the coordinates of the two missing points. Give your answer to (c) as your answer.",
+  "answer": "$(-2, -4)$, $\\left(\\dfrac{3}{2}, -\\dfrac{1}{2}\\right)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "-2",
+     "-4"
+    ],
+    [
+     "3/2",
+     "-1/2"
+    ]
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "2x^2 + x - 6",
+   "range": [
+    -10,
+    10
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "algebraic-methods-e10",
+  "topic": "algebraic-methods",
+  "subtopic": "Algebraic fractions",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "$f(x) = \\dfrac{x^4 - 13x^2 + 36}{x^3 - x^2 - 6x}$, where $x \\neq -2$, $x \\neq 0$ and $x \\neq 3$. (a) Factorise $x^4 - 13x^2 + 36$ fully. (b) Hence show that $f(x) = x + 1 - \\dfrac{6}{x}$. (c) Find the exact solutions of the equation $f(x) = 1$. Give your answer to (c) as your answer.",
+  "answer": "$x = -\\sqrt{6}$, $x = \\sqrt{6}$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "-sqrt(6)",
+    "sqrt(6)"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "x^2 - 6",
+   "range": [
+    -10,
+    10
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "algebraic-methods-e11",
+  "topic": "algebraic-methods",
+  "subtopic": "Expanding and factorising",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "(a) Show that $(x + 2)^3 - (x - 2)^3 = 12x^2 + 16$. (b) The edges of one cube are $4$ cm longer than the edges of another cube. The volumes of the two cubes differ by $316$ cm³. Use part (a) to find the length of an edge of the larger cube, in cm. Give your answer to (b) as your answer.",
+  "answer": "$7$ cm",
+  "accept": {
+   "kind": "number",
+   "value": 7,
+   "units": "cm"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((316 - 16)/12) + 2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "algebraic-methods-e12",
+  "topic": "algebraic-methods",
+  "subtopic": "Expanding and factorising",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "(a) Factorise fully $2x^3 - 5x^2 - 12x$. (b) Hence solve the equation $2(y + 1)^3 - 5(y + 1)^2 - 12(y + 1) = 0$. Give your answer to (b) as your answer.",
+  "answer": "$y = -\\dfrac{5}{2}$, $y = -1$, $y = 3$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "-5/2",
+    "-1",
+    "3"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "2(x + 1)^3 - 5(x + 1)^2 - 12(x + 1)",
+   "range": [
+    -10,
+    10.3
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "algebraic-methods-e13",
+  "topic": "algebraic-methods",
+  "subtopic": "Expanding and factorising",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The diagram shows the curve $C$ with equation $y = (2x + 1)(x - 3)^2$ and the line $L$ with equation $y = 9$. (a) Show that $(2x + 1)(x - 3)^2 = 2x^3 - 11x^2 + 12x + 9$. (b) Hence find the coordinates of the three points where $C$ and $L$ meet. Give your answer to (b) as your answer.",
+  "answer": "$(0, 9)$, $\\left(\\dfrac{3}{2}, 9\\right)$, $(4, 9)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "0",
+     "9"
+    ],
+    [
+     "3/2",
+     "9"
+    ],
+    [
+     "4",
+     "9"
+    ]
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "(2x + 1)(x - 3)^2 - 9",
+   "range": [
+    -5,
+    10.3
+   ]
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -1.5,
+    5.5
+   ],
+   "yRange": [
+    -6,
+    20
+   ],
+   "curves": [
+    {
+     "expr": "(2x + 1)(x - 3)^2",
+     "label": "C"
+    },
+    {
+     "expr": "9",
+     "label": "L"
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "algebraic-methods-e14",
+  "topic": "algebraic-methods",
+  "subtopic": "Dividing polynomials",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "The curve $y = x^3 - 4x^2 + 7$ and the line $y = 3x - 11$ meet at the point $P$, where $x = 3$, and at one other point $Q$. (a) Show that the $x$-coordinates of $P$ and $Q$ satisfy $x^3 - 4x^2 - 3x + 18 = 0$. (b) Divide $x^3 - 4x^2 - 3x + 18$ by $(x - 3)$. (c) Hence find the coordinates of $Q$. (d) State what your working shows about the line and the curve at $P$. Give your answer to (c) as your answer.",
+  "answer": "$(-2, -17)$. (The cubic is $(x - 3)^2(x + 2)$. The repeated factor shows that the line is a tangent to the curve at $P$.)",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "-2",
+     "-17"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "algebraic-methods-e15",
+  "topic": "algebraic-methods",
+  "subtopic": "Dividing polynomials",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "$g(x) = 2x^3 + x^2 + 5x + 12$. (a) Use the factor theorem to show that $(2x + 3)$ is a factor of $g(x)$. (b) Hence write $g(x)$ in the form $(2x + 3)(ax^2 + bx + c)$, where $a$, $b$ and $c$ are integers. (c) Show that the equation $g(x) = 0$ has only one real root. (d) Hence solve the equation $g(3 - x) = 0$ for real values of $x$. Give your answer to (d) as your answer.",
+  "answer": "$x = \\dfrac{9}{2}$ (with $g(x) = (2x + 3)(x^2 - x + 4)$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "9/2"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "3 + 3/2"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "algebraic-methods-e16",
+  "topic": "algebraic-methods",
+  "subtopic": "The factor theorem",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "$f(x) = x^3 - 4x^2 - kx + 12$, where $k$ is an integer. Given that $(x - k)$ is a factor of $f(x)$, (a) show that $k^3 - 5k^2 + 12 = 0$; (b) find the value of $k$, showing that it is the only possible integer value; (c) find the exact values of all the solutions of the equation $f(x) = 0$. Give your answer to (c) as your answer.",
+  "answer": "$x = 2$, $x = 1 + \\sqrt{7}$, $x = 1 - \\sqrt{7}$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "2",
+    "1 + sqrt(7)",
+    "1 - sqrt(7)"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "x^3 - 4x^2 - 2x + 12",
+   "range": [
+    -10,
+    10.3
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ }
+]

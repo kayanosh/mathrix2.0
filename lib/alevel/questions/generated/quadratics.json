@@ -1,0 +1,648 @@
+[
+ {
+  "id": "quadratics-w5",
+  "topic": "quadratics",
+  "subtopic": "Factorising and the quadratic formula",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Solve the equation $6x^2 + 7x - 3 = 0$ by factorising.",
+  "answer": "$-\\dfrac{3}{2}$, $\\dfrac{1}{3}$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "-3/2",
+    "1/3"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "6x^2 + 7x - 3",
+   "range": [
+    -10,
+    10
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "quadratics-w6",
+  "topic": "quadratics",
+  "subtopic": "Completing the square",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Write $x^2 - 7x + 3$ in the form $(x + p)^2 + q$, where $p$ and $q$ are constants.",
+  "answer": "$\\left(x - \\dfrac{7}{2}\\right)^2 - \\dfrac{37}{4}$",
+  "accept": {
+   "kind": "expression",
+   "expr": "(x - 7/2)^2 - 37/4",
+   "form": "completed-square"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "quadratics-w7",
+  "topic": "quadratics",
+  "subtopic": "The discriminant",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "The equation $x^2 + 6x + k = 0$, where $k$ is a constant, has no real roots. Find the set of possible values of $k$.",
+  "answer": "$k > 9$",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     9,
+     null,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "quadratics-w8",
+  "topic": "quadratics",
+  "subtopic": "Quadratic graphs and turning points",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Write down the coordinates of the maximum point of the curve $y = 9 - (x + 4)^2$.",
+  "answer": "$(-4, 9)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "-4",
+     "9"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "quadratics-w9",
+  "topic": "quadratics",
+  "subtopic": "Disguised quadratics",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Solve the equation $x - 7\\sqrt{x} + 10 = 0$.",
+  "answer": "$4$, $25$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "4",
+    "25"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "x - 7sqrt(x) + 10",
+   "range": [
+    0,
+    100
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "quadratics-w10",
+  "topic": "quadratics",
+  "subtopic": "Disguised quadratics",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Find the real solutions of the equation $x^6 - 7x^3 - 8 = 0$.",
+  "answer": "$-1$, $2$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "-1",
+    "2"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "x^6 - 7x^3 - 8",
+   "range": [
+    -5,
+    5
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "quadratics-p5",
+  "topic": "quadratics",
+  "subtopic": "Factorising and the quadratic formula",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "Find the positive solution of the equation $3x(x - 2) = 4 - x$, giving your answer to 3 significant figures.",
+  "answer": "$2.26$",
+  "accept": {
+   "kind": "number",
+   "value": 2.257333957552922,
+   "sf": 3
+  },
+  "check": {
+   "kind": "roots",
+   "f": "3x*(x - 2) - 4 + x",
+   "range": [
+    0,
+    10
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "quadratics-p6",
+  "topic": "quadratics",
+  "subtopic": "Factorising and the quadratic formula",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "Solve the equation $\\dfrac{6}{x} + \\dfrac{6}{x + 1} = 5$, where $x \\neq 0$ and $x \\neq -1$.",
+  "answer": "$-\\dfrac{3}{5}$, $2$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "-3/5",
+    "2"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "6(x + 1) + 6x - 5x*(x + 1)",
+   "range": [
+    -10,
+    10
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "quadratics-p7",
+  "topic": "quadratics",
+  "subtopic": "Completing the square",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Express $5 + 12x - 3x^2$ in the form $a - b(x - c)^2$, where $a$, $b$ and $c$ are integers.",
+  "answer": "$17 - 3(x - 2)^2$",
+  "accept": {
+   "kind": "expression",
+   "expr": "17 - 3(x - 2)^2",
+   "form": "completed-square"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "quadratics-p8",
+  "topic": "quadratics",
+  "subtopic": "Completing the square",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "By completing the square, find the least value of $3x^2 - 9x + 10$ for real values of $x$. Give your answer as an exact fraction.",
+  "answer": "$\\dfrac{13}{4}$ (when $x = \\dfrac{3}{2}$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "13/4"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "3*(9/6)^2 - 9*(9/6) + 10"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "quadratics-p9",
+  "topic": "quadratics",
+  "subtopic": "The discriminant",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "The equation $x^2 + (k + 1)x + (k + 4) = 0$, where $k$ is a constant, has two distinct real roots. Find the set of possible values of $k$.",
+  "answer": "$k < -3 \\text{ or } k > 5$",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     null,
+     -3,
+     false,
+     false
+    ],
+    [
+     5,
+     null,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "quadratics-p10",
+  "topic": "quadratics",
+  "subtopic": "Quadratic graphs and turning points",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The diagram shows the curve $y = f(x)$, where $f(x)$ is a quadratic function. The curve crosses the $x$-axis at $(-1, 0)$ and $(4, 0)$, and crosses the $y$-axis at $(0, -12)$. Find $f(x)$ in the form $ax^2 + bx + c$, where $a$, $b$ and $c$ are integers.",
+  "answer": "$3x^2 - 9x - 12$",
+  "accept": {
+   "kind": "expression",
+   "expr": "3x^2 - 9x - 12",
+   "form": "expanded"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -3,
+    6
+   ],
+   "yRange": [
+    -21,
+    12
+   ],
+   "curves": [
+    {
+     "expr": "3x^2 - 9x - 12",
+     "label": "y = f(x)"
+    }
+   ],
+   "points": [
+    {
+     "x": -1,
+     "y": 0,
+     "label": "-1"
+    },
+    {
+     "x": 4,
+     "y": 0,
+     "label": "4"
+    },
+    {
+     "x": 0,
+     "y": -12,
+     "label": "-12"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "quadratics-p11",
+  "topic": "quadratics",
+  "subtopic": "Quadratic graphs and turning points",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "A curve has equation $y = f(x)$, where $f(x)$ is a quadratic function. The curve passes through the points $(-3, 5)$ and $(9, 5)$, and the least value of $f(x)$ is $-7$. (a) Write down the equation of the line of symmetry of the curve. (b) Find the coordinates of the point where the curve crosses the $y$-axis. Give your answer to (b) as your answer.",
+  "answer": "$(0, -4)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "0",
+     "-4"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "quadratics-p12",
+  "topic": "quadratics",
+  "subtopic": "Disguised quadratics",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "Use the substitution $u = x^2 - 3x$ to solve the equation $\\left(x^2 - 3x\\right)^2 - 2\\left(x^2 - 3x\\right) - 8 = 0$.",
+  "answer": "$-1$, $1$, $2$, $4$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "-1",
+    "1",
+    "2",
+    "4"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "(x^2 - 3x)^2 - 2(x^2 - 3x) - 8",
+   "range": [
+    -10,
+    10
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "quadratics-e5",
+  "topic": "quadratics",
+  "subtopic": "Factorising and the quadratic formula",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "A rectangular pond is $12$ m long and $5$ m wide. A path of the same width, $x$ m, goes all the way around the outside of the pond, so that the pond and path together form a larger rectangle. The area of the path is $84$ m². (a) Show that $2x^2 + 17x - 42 = 0$. (b) Find the width of the path. (c) Hence find the perimeter of the larger rectangle, in metres. Give your answer to (c) as your answer.",
+  "answer": "$50$ m (the path is $2$ m wide)",
+  "accept": {
+   "kind": "number",
+   "value": 50,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*(12 + 5) + 8*(-17 + sqrt(17^2 + 4*2*42))/4"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "quadratics-e6",
+  "topic": "quadratics",
+  "subtopic": "Factorising and the quadratic formula",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "Asha cycles $36$ km to the coast at a constant speed of $v$ km/h. She cycles home by the same route at a constant speed of $(v + 3)$ km/h, and the journey home takes $1$ hour less. (a) Show that $v^2 + 3v - 108 = 0$. (b) Hence find the value of $v$, giving a reason for rejecting the other solution. (c) Find the total time, in hours, that Asha spends cycling. Give your answer to (c) as your answer.",
+  "answer": "$7$ hours (with $v = 9$, because a speed can't be negative)",
+  "accept": {
+   "kind": "number",
+   "value": 7,
+   "units": "hours"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "36/((-3 + sqrt(9 + 432))/2) + 36/((3 + sqrt(9 + 432))/2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "quadratics-e7",
+  "topic": "quadratics",
+  "subtopic": "Factorising and the quadratic formula",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "A theatre sells $300$ tickets for a show when the price is £$12$ each. For every £$1$ added to the price, it sells $10$ fewer tickets. The price is increased by £$n$. (a) Show that the total money taken, £$T$, is given by $T = 3600 + 180n - 10n^2$. (b) Find the two values of $n$ for which the theatre takes £$4160$. (c) The theatre wants to take exactly £$4160$ and to sell as many tickets as possible. Find the price of a ticket, in pounds. Give your answer to (c) as your answer.",
+  "answer": "$16$ pounds (from (b), $n = 4$ or $n = 14$)",
+  "accept": {
+   "kind": "number",
+   "value": 16
+  },
+  "check": {
+   "kind": "roots",
+   "f": "x*(300 - 10(x - 12)) - 4160",
+   "range": [
+    12,
+    20
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "quadratics-e8",
+  "topic": "quadratics",
+  "subtopic": "Completing the square",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "(a) Write $x^2 + 8x + 21$ in the form $(x + a)^2 + b$, where $a$ and $b$ are integers. (b) Hence explain why the equation $x^2 + 8x + 21 = 0$ has no real roots. (c) Find the greatest value of $\\dfrac{30}{x^2 + 8x + 21}$ for real values of $x$. Give your answer to (c) as your answer.",
+  "answer": "$6$ (since $x^2 + 8x + 21 = (x + 4)^2 + 5$, which is never less than $5$)",
+  "accept": {
+   "kind": "number",
+   "value": 6
+  },
+  "check": {
+   "kind": "value",
+   "expr": "30/((-4)^2 + 8*(-4) + 21)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "quadratics-e9",
+  "topic": "quadratics",
+  "subtopic": "Completing the square",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "$f(x) = x^2 + 2kx + 3k + 10$, where $k$ is a constant. (a) Write $f(x)$ in the form $(x + k)^2 + c$, where $c$ is an expression in terms of $k$. (b) The minimum value of $f(x)$ is $6$. Show that $k^2 - 3k - 4 = 0$. (c) Given also that $k > 0$, find the coordinates of the minimum point of the curve $y = f(x)$. Give your answer to (c) as your answer.",
+  "answer": "$(-4, 6)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "-4",
+     "6"
+    ]
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "2x + 8",
+   "range": [
+    -10,
+    10
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "quadratics-e10",
+  "topic": "quadratics",
+  "subtopic": "The discriminant",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The equation $x^2 + (k + 2)x + k = 0$, where $k$ is a constant, has discriminant $D$. (a) Show that $D = k^2 + 4$. (b) Hence explain why the equation has two distinct real roots for every value of $k$. (c) Given that $k > 0$ and that the difference between the two roots is $2\\sqrt{10}$, find the value of $k$. Give your answer to (c) as your answer.",
+  "answer": "$6$",
+  "accept": {
+   "kind": "number",
+   "value": 6
+  },
+  "check": {
+   "kind": "roots",
+   "f": "sqrt(x^2 + 4) - 2sqrt(10)",
+   "range": [
+    0,
+    20
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "quadratics-e11",
+  "topic": "quadratics",
+  "subtopic": "The discriminant",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The equation $(k + 1)x^2 + 4x + (k - 2) = 0$, where $k$ is a constant and $k \\neq -1$, has no real roots. (a) Show that $k^2 - k - 6 > 0$. (b) Hence find the set of possible values of $k$. Give your answer to (b) as your answer.",
+  "answer": "$k < -2 \\text{ or } k > 3$",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     null,
+     -2,
+     false,
+     false
+    ],
+    [
+     3,
+     null,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "quadratics-e12",
+  "topic": "quadratics",
+  "subtopic": "Quadratic graphs and turning points",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "The diagram shows the cross-section of a tunnel. The roof of the tunnel is modelled by a quadratic curve that meets the horizontal road at $O(0, 0)$ and $A(12, 0)$, where $x$ and $y$ are measured in metres. The highest point of the roof is $4.5$ m above the road. (a) Show that the roof has equation $y = \\dfrac{1}{8}x(12 - x)$. (b) A lorry has a rectangular cross-section that is $6$ m wide. It drives along the centre of the road. Find the greatest height, in metres, that the lorry can have if it is to fit through the tunnel. Give your answer to (b) as your answer.",
+  "answer": "$3.375$ m",
+  "accept": {
+   "kind": "number",
+   "value": 3.375,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(1/8)*3*(12 - 3)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -1,
+    13.5
+   ],
+   "yRange": [
+    -1,
+    6
+   ],
+   "curves": [
+    {
+     "expr": "x(12 - x)/8",
+     "label": "roof",
+     "domain": [
+      0,
+      12
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": "O"
+    },
+    {
+     "x": 12,
+     "y": 0,
+     "label": "A"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "quadratics-e13",
+  "topic": "quadratics",
+  "subtopic": "Quadratic graphs and turning points",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "The diagram shows the curve $C$ with equation $y = -2x^2 + 12x - 10$. The curve crosses the $x$-axis at the points $A$ and $B$, crosses the $y$-axis at the point $P$, and has its maximum point at $V$. (a) Find the coordinates of $A$ and $B$. (b) By completing the square, find the coordinates of $V$. (c) Hence find the area of the quadrilateral $PAVB$. Give your answer to (c) as your answer.",
+  "answer": "$36$ (with $A(1, 0)$, $B(5, 0)$, $V(3, 8)$ and $P(0, -10)$)",
+  "accept": {
+   "kind": "number",
+   "value": 36
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(1/2)*(5 - 1)*8 + (1/2)*(5 - 1)*10"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -1,
+    7
+   ],
+   "yRange": [
+    -13,
+    10
+   ],
+   "curves": [
+    {
+     "expr": "-2x^2 + 12x - 10",
+     "label": "C"
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 0,
+     "label": "A"
+    },
+    {
+     "x": 5,
+     "y": 0,
+     "label": "B"
+    },
+    {
+     "x": 3,
+     "y": 8,
+     "label": "V"
+    },
+    {
+     "x": 0,
+     "y": -10,
+     "label": "P"
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "quadratics-e14",
+  "topic": "quadratics",
+  "subtopic": "Disguised quadratics",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "(a) Given that $u = \\sqrt{x}$, where $x > 0$, show that the equation $2\\sqrt{x} - \\dfrac{15}{\\sqrt{x}} = 7$ can be written as $2u^2 - 7u - 15 = 0$. (b) Solve the equation $2u^2 - 7u - 15 = 0$. (c) Hence solve the equation $2\\sqrt{x} - \\dfrac{15}{\\sqrt{x}} = 7$, explaining why it has only one solution. Give the solution in (c) as your answer.",
+  "answer": "$25$ (from (b), $u = 5$ or $u = -\\dfrac{3}{2}$, and $\\sqrt{x}$ can't be negative)",
+  "accept": {
+   "kind": "number",
+   "value": 25
+  },
+  "check": {
+   "kind": "roots",
+   "f": "2sqrt(x) - 15/sqrt(x) - 7",
+   "range": [
+    0.1,
+    100
+   ]
+  },
+  "source": "ai-checked"
+ }
+]

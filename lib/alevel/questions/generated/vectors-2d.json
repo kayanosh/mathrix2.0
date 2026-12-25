@@ -1,0 +1,498 @@
+[
+ {
+  "id": "vectors-2d-w5",
+  "topic": "vectors-2d",
+  "subtopic": "Vector notation",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The vectors $k\\mathbf{i} + 6\\mathbf{j}$ and $4\\mathbf{i} - 3\\mathbf{j}$ are parallel. Find the value of the constant $k$.",
+  "answer": "$-8$",
+  "accept": {
+   "kind": "number",
+   "value": -8
+  },
+  "check": {
+   "kind": "value",
+   "expr": "4*6/(-3)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-2d-w6",
+  "topic": "vectors-2d",
+  "subtopic": "Position vectors",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Relative to a fixed origin $O$, the point $A$ has position vector $5\\mathbf{i} - 2\\mathbf{j}$. Given that $\\overrightarrow{AB} = -3\\mathbf{i} + 6\\mathbf{j}$, find the position vector of the point $B$.",
+  "answer": "$2\\mathbf{i} + 4\\mathbf{j}$",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "2",
+    "4"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-2d-w7",
+  "topic": "vectors-2d",
+  "subtopic": "Solving geometric problems",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "$ABCD$ is a parallelogram with $\\overrightarrow{AB} = 5\\mathbf{i} + \\mathbf{j}$ and $\\overrightarrow{BC} = -2\\mathbf{i} + 4\\mathbf{j}$. Find $\\overrightarrow{BD}$ in terms of $\\mathbf{i}$ and $\\mathbf{j}$.",
+  "answer": "$-7\\mathbf{i} + 3\\mathbf{j}$",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "-7",
+    "3"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-2d-w8",
+  "topic": "vectors-2d",
+  "subtopic": "Solving geometric problems",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. The point $N$ lies on $AB$ with $AN : NB = 2 : 3$. Given that $\\overrightarrow{ON} = k\\mathbf{a} + m\\mathbf{b}$, find the value of $k$.",
+  "answer": "$\\dfrac{3}{5}$ (with $m = \\dfrac{2}{5}$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "3/5"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "1 - 2/(2 + 3)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-2d-w9",
+  "topic": "vectors-2d",
+  "subtopic": "Modelling with vectors",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "A drone flies in a straight line with constant velocity $(8\\mathbf{i} - 15\\mathbf{j})$ m s$^{-1}$. Find the distance it travels in $6$ seconds, in metres.",
+  "answer": "$102$ m",
+  "accept": {
+   "kind": "number",
+   "value": 102,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "6*sqrt(8^2 + 15^2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-2d-w10",
+  "topic": "vectors-2d",
+  "subtopic": "Modelling with vectors",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Three forces act on a particle: $(3\\mathbf{i} - 7\\mathbf{j})$ N, $(-5\\mathbf{i} + 2\\mathbf{j})$ N and $\\mathbf{F}$ N. The particle is in equilibrium, so the resultant of the three forces is zero. Find $\\mathbf{F}$ in terms of $\\mathbf{i}$ and $\\mathbf{j}$.",
+  "answer": "$2\\mathbf{i} + 5\\mathbf{j}$",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "2",
+    "5"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-2d-p5",
+  "topic": "vectors-2d",
+  "subtopic": "Vector notation",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "$\\mathbf{a} = 4\\mathbf{i} - \\mathbf{j}$ and $\\mathbf{b} = 2\\mathbf{i} + 7\\mathbf{j}$. The vector $\\mathbf{c}$ satisfies $3\\mathbf{a} - 2\\mathbf{c} = \\mathbf{b}$. Find $\\mathbf{c}$ in terms of $\\mathbf{i}$ and $\\mathbf{j}$.",
+  "answer": "$5\\mathbf{i} - 5\\mathbf{j}$",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "5",
+    "-5"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-2d-p6",
+  "topic": "vectors-2d",
+  "subtopic": "Vector notation",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "$p\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix} + q\\begin{pmatrix} -1 \\\\ 3 \\end{pmatrix} = \\begin{pmatrix} 8 \\\\ -3 \\end{pmatrix}$, where $p$ and $q$ are constants. Find the values of $p$ and $q$. Give the value of $pq$ as your answer.",
+  "answer": "$-6$ (with $p = 3$ and $q = -2$)",
+  "accept": {
+   "kind": "number",
+   "value": -6
+  },
+  "check": {
+   "kind": "value",
+   "expr": "((3*8 + (-3))/7)*((2*(-3) - 8)/7)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-2d-p7",
+  "topic": "vectors-2d",
+  "subtopic": "Magnitude and direction",
+  "set": "practice",
+  "marks": 3,
+  "calculator": true,
+  "question": "The vector $\\mathbf{v} = -7\\mathbf{i} + 4\\mathbf{j}$ is shown in the diagram, where $\\mathbf{i}$ is in the positive $x$-direction and $\\mathbf{j}$ is in the positive $y$-direction. Find the angle, measured anticlockwise, from the positive $x$-direction to $\\mathbf{v}$. Give your answer in degrees to 1 decimal place.",
+  "answer": "$150.3$°",
+  "accept": {
+   "kind": "number",
+   "value": 150.2551187,
+   "dp": 1
+  },
+  "check": {
+   "kind": "value",
+   "expr": "180 - atan(4/7)*180/pi"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -9,
+    4
+   ],
+   "yRange": [
+    -2,
+    6
+   ],
+   "curves": [],
+   "lines": [
+    {
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      -7,
+      4
+     ],
+     "label": "v"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-2d-p8",
+  "topic": "vectors-2d",
+  "subtopic": "Magnitude and direction",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "The vector $\\mathbf{p}$ has magnitude $26$ and points in the opposite direction to $5\\mathbf{i} - 12\\mathbf{j}$. Find $\\mathbf{p}$ in terms of $\\mathbf{i}$ and $\\mathbf{j}$.",
+  "answer": "$-10\\mathbf{i} + 24\\mathbf{j}$",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "-10",
+    "24"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-2d-p9",
+  "topic": "vectors-2d",
+  "subtopic": "Position vectors",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Relative to a fixed origin $O$, the points $A$, $B$ and $C$ have position vectors $-\\mathbf{i} + 2\\mathbf{j}$, $3\\mathbf{i} + 5\\mathbf{j}$ and $k\\mathbf{i} - 4\\mathbf{j}$, where $k$ is a constant. Given that $A$, $B$ and $C$ lie on a straight line, find the value of $k$.",
+  "answer": "$-9$",
+  "accept": {
+   "kind": "number",
+   "value": -9
+  },
+  "check": {
+   "kind": "roots",
+   "f": "3(x + 1) - 4(-4 - 2)",
+   "range": [
+    -50,
+    50
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-2d-p10",
+  "topic": "vectors-2d",
+  "subtopic": "Solving geometric problems",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "$OABC$ is a trapezium with $\\overrightarrow{OA} = \\mathbf{a}$, $\\overrightarrow{OC} = \\mathbf{c}$ and $\\overrightarrow{CB} = 3\\mathbf{a}$. The point $M$ is the midpoint of $AB$. Given that $\\overrightarrow{OM} = p\\mathbf{a} + q\\mathbf{c}$, find the value of $p$.",
+  "answer": "$2$ (with $q = \\dfrac{1}{2}$)",
+  "accept": {
+   "kind": "number",
+   "value": 2
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(1 + 3)/2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-2d-p11",
+  "topic": "vectors-2d",
+  "subtopic": "Solving geometric problems",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The vectors $\\mathbf{a}$ and $\\mathbf{b}$ are not parallel. The points $P$, $Q$ and $R$ have position vectors $2\\mathbf{a} - \\mathbf{b}$, $5\\mathbf{a} + 3\\mathbf{b}$ and $14\\mathbf{a} + k\\mathbf{b}$, where $k$ is a constant. Given that $P$, $Q$ and $R$ lie on a straight line, find the value of $k$.",
+  "answer": "$15$",
+  "accept": {
+   "kind": "number",
+   "value": 15
+  },
+  "check": {
+   "kind": "roots",
+   "f": "3(x + 1) - 4(14 - 2)",
+   "range": [
+    -50,
+    50
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-2d-p12",
+  "topic": "vectors-2d",
+  "subtopic": "Modelling with vectors",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "The unit vectors $\\mathbf{i}$ and $\\mathbf{j}$ point due east and due north. Priya walks $8$ km from a car park on a bearing of $120^\\circ$. She then walks $(-2\\mathbf{i} + 9\\mathbf{j})$ km to a café. Find the straight-line distance from the car park to the café, in km to 3 significant figures.",
+  "answer": "$7.02$ km (the café is at $\\left((4\\sqrt{3} - 2)\\mathbf{i} + 5\\mathbf{j}\\right)$ km from the car park)",
+  "accept": {
+   "kind": "number",
+   "value": 7.0205604,
+   "sf": 3,
+   "units": "km"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((8*sqrt(3)/2 - 2)^2 + (-4 + 9)^2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-2d-e5",
+  "topic": "vectors-2d",
+  "subtopic": "Vector notation",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "$\\mathbf{p} = (m + 1)\\mathbf{i} + 6\\mathbf{j}$ and $\\mathbf{q} = 2\\mathbf{i} + (m + 2)\\mathbf{j}$, where $m$ is a constant. The vectors $\\mathbf{p}$ and $\\mathbf{q}$ are parallel. (a) Show that $m^2 + 3m - 10 = 0$. (b) Find the two possible values of $m$. (c) For one of these values, $\\mathbf{p}$ and $\\mathbf{q}$ point in opposite directions. Find this value of $m$. Give your answer to (c) as your answer.",
+  "answer": "$-5$, since then $\\mathbf{p} = -4\\mathbf{i} + 6\\mathbf{j} = -2\\mathbf{q}$. (The other value, $m = 2$, gives $\\mathbf{p} = \\dfrac{3}{2}\\mathbf{q}$.)",
+  "accept": {
+   "kind": "number",
+   "value": -5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(-3 - sqrt(9 + 40))/2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-2d-e6",
+  "topic": "vectors-2d",
+  "subtopic": "Vector notation",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "The vectors $\\mathbf{a}$ and $\\mathbf{b}$ are not parallel, and neither is the zero vector. The constants $s$ and $t$ are such that $(3s - t)\\mathbf{a} + (s + 1)\\mathbf{b} = (s + 5)\\mathbf{a} + (2t - 1)\\mathbf{b}$. (a) Explain why $2s - t = 5$, and write down a second equation in $s$ and $t$. (b) Find the values of $s$ and $t$. (c) Given that $\\mathbf{a} = \\mathbf{i} - 2\\mathbf{j}$ and $\\mathbf{b} = -\\mathbf{i} + 3\\mathbf{j}$, find the vector $(s + 5)\\mathbf{a} + (2t - 1)\\mathbf{b}$ in terms of $\\mathbf{i}$ and $\\mathbf{j}$. Give your answer to (c) as your answer.",
+  "answer": "$4\\mathbf{i} - 3\\mathbf{j}$ (with $s = 4$ and $t = 3$)",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "4",
+    "-3"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-2d-e7",
+  "topic": "vectors-2d",
+  "subtopic": "Vector notation",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "$\\mathbf{a} = 2\\mathbf{i} + 3\\mathbf{j}$, $\\mathbf{b} = \\mathbf{i} - 2\\mathbf{j}$ and $\\mathbf{c} = 8\\mathbf{i} - 2\\mathbf{j}$. (a) Find the values of the constants $\\lambda$ and $\\mu$ for which $\\mathbf{c} = \\lambda\\mathbf{a} + \\mu\\mathbf{b}$. (b) Hence write down the value of the constant $t$ for which $\\mathbf{a} + t\\mathbf{b}$ is parallel to $\\mathbf{c}$. (c) Find the value of the constant $s$ for which $\\mathbf{c} + s\\mathbf{a}$ is parallel to $\\mathbf{i} - \\mathbf{j}$. Give your answer to (c) as your answer.",
+  "answer": "$-\\dfrac{6}{5}$ (with $\\lambda = 2$, $\\mu = 4$ and $t = 2$)",
+  "accept": {
+   "kind": "number",
+   "value": -1.2
+  },
+  "check": {
+   "kind": "roots",
+   "f": "(8 + 2x) + (-2 + 3x)",
+   "range": [
+    -10,
+    10
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "vectors-2d-e8",
+  "topic": "vectors-2d",
+  "subtopic": "Magnitude and direction",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "$\\mathbf{a} = k\\mathbf{i} + (k + 7)\\mathbf{j}$, where $k$ is a positive constant, and $|\\mathbf{a}| = 13$. (a) Show that $k^2 + 7k - 60 = 0$. (b) Find the value of $k$. (c) Find the acute angle between $\\mathbf{a}$ and the unit vector $\\mathbf{j}$, in degrees to 1 decimal place. Give your answer to (c) as your answer.",
+  "answer": "$22.6$° (with $k = 5$)",
+  "accept": {
+   "kind": "number",
+   "value": 22.61986495,
+   "dp": 1
+  },
+  "check": {
+   "kind": "value",
+   "expr": "atan(5/12)*180/pi"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-2d-e9",
+  "topic": "vectors-2d",
+  "subtopic": "Magnitude and direction",
+  "set": "exam",
+  "marks": 10,
+  "calculator": false,
+  "question": "$\\mathbf{a} = \\mathbf{i} + 7\\mathbf{j}$ and $\\mathbf{b} = 2\\mathbf{i} - \\mathbf{j}$. The vector $\\mathbf{r}$ is given by $\\mathbf{r} = \\mathbf{a} + t\\mathbf{b}$, where $t$ is a real number. (a) Show that $|\\mathbf{r}|^2 = 5t^2 - 10t + 50$. (b) Find the two values of $t$ for which $|\\mathbf{r}| = 3\\sqrt{10}$. (c) By completing the square, find the least possible value of $|\\mathbf{r}|$, as a simplified surd. Give your answer to (c) as your answer.",
+  "answer": "$3\\sqrt{5}$, when $t = 1$ (the values in part (b) are $t = -2$ and $t = 4$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "3sqrt(5)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(5*1^2 - 10*1 + 50)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "vectors-2d-e10",
+  "topic": "vectors-2d",
+  "subtopic": "Position vectors",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "Relative to a fixed origin $O$, the points $A$, $B$ and $C$ have position vectors $\\mathbf{i} + \\mathbf{j}$, $5\\mathbf{i} + 4\\mathbf{j}$ and $9\\mathbf{i} + \\mathbf{j}$. The point $D$ is such that $ABCD$ is a parallelogram. (a) Find the position vector of $D$. (b) Show that $ABCD$ is a rhombus. (c) Find the area of $ABCD$. Give your answer to (c) as your answer.",
+  "answer": "$24$ (with $\\overrightarrow{OD} = 5\\mathbf{i} - 2\\mathbf{j}$ and every side of length $5$)",
+  "accept": {
+   "kind": "number",
+   "value": 24
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(9 - 1)*(4 - (-2))/2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-2d-e11",
+  "topic": "vectors-2d",
+  "subtopic": "Position vectors",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "Relative to a fixed origin $O$, the points $A$ and $B$ have position vectors $4\\mathbf{i} + \\mathbf{j}$ and $2\\mathbf{i} + 7\\mathbf{j}$. The point $P$ has position vector $p\\mathbf{j}$, where $p$ is a constant, and $|\\overrightarrow{AP}| = |\\overrightarrow{BP}|$. (a) Find the value of $p$. (b) Find the exact value of $|\\overrightarrow{AP}|$, as a simplified surd. (c) Prove that angle $APB$ is a right angle. Give your answer to (b) as your answer.",
+  "answer": "$2\\sqrt{5}$ (with $p = 3$). For (c), $AP^2 + BP^2 = 20 + 20 = 40$ and $AB^2 = 2^2 + 6^2 = 40$, so the angle at $P$ is $90^\\circ$ by the converse of Pythagoras' theorem.",
+  "accept": {
+   "kind": "exact",
+   "expr": "2sqrt(5)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(4^2 + (3 - 1)^2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-2d-e12",
+  "topic": "vectors-2d",
+  "subtopic": "Position vectors",
+  "set": "exam",
+  "marks": 10,
+  "calculator": false,
+  "question": "Relative to a fixed origin $O$, the points $A$, $B$ and $C$ have position vectors $-2\\mathbf{i} + \\mathbf{j}$, $6\\mathbf{i} + 5\\mathbf{j}$ and $2\\mathbf{i} - 7\\mathbf{j}$. The point $P$ lies on $AB$ with $AP : PB = 1 : 3$, and the point $Q$ lies on $CB$ with $CQ : QB = 1 : 3$. (a) Find the position vectors of $P$ and $Q$. (b) Show that $PQ$ is parallel to $AC$. (c) Find the exact perimeter of the trapezium $APQC$, in the form $a\\sqrt{5} + \\sqrt{b}$, where $a$ and $b$ are integers. Give your answer to (c) as your answer.",
+  "answer": "$8\\sqrt{5} + \\sqrt{10}$ (with $\\overrightarrow{OP} = 2\\mathbf{j}$ and $\\overrightarrow{OQ} = 3\\mathbf{i} - 4\\mathbf{j}$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "8sqrt(5) + sqrt(10)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(4 + 1) + sqrt(9 + 36) + sqrt(1 + 9) + sqrt(16 + 64)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "vectors-2d-e13",
+  "topic": "vectors-2d",
+  "subtopic": "Solving geometric problems",
+  "set": "exam",
+  "marks": 10,
+  "calculator": false,
+  "question": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. The point $M$ lies on $OA$ with $OM : MA = 2 : 1$, and $N$ is the midpoint of $OB$. The lines $AN$ and $BM$ meet at the point $X$. (a) Show that $\\overrightarrow{OX} = (1 - s)\\mathbf{a} + \\dfrac{s}{2}\\mathbf{b}$, where $\\overrightarrow{AX} = s\\overrightarrow{AN}$. (b) Write down a similar expression for $\\overrightarrow{OX}$ using $\\overrightarrow{BX} = t\\overrightarrow{BM}$. (c) Hence find $\\overrightarrow{OX}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$. (d) The line $OX$ is extended to meet $AB$ at the point $Y$. Given that $\\overrightarrow{OY} = k\\overrightarrow{OX}$, find the value of $k$. Give your answer to (d) as your answer.",
+  "answer": "$\\dfrac{4}{3}$ (with $s = \\dfrac{1}{2}$, $t = \\dfrac{3}{4}$ and $\\overrightarrow{OX} = \\dfrac{1}{2}\\mathbf{a} + \\dfrac{1}{4}\\mathbf{b}$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "4/3"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "1/(1/2 + 1/4)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "vectors-2d-e14",
+  "topic": "vectors-2d",
+  "subtopic": "Modelling with vectors",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "The unit vectors $\\mathbf{i}$ and $\\mathbf{j}$ point due east and due north, and position vectors are given relative to a harbour $O$. A buoy is fixed at the point with position vector $(6\\mathbf{i} + 5\\mathbf{j})$ km. At noon a yacht is at the point with position vector $(-10\\mathbf{i} + 3\\mathbf{j})$ km. It moves with constant velocity $(4\\mathbf{i} + 2\\mathbf{j})$ km h$^{-1}$. (a) Find the position vector of the yacht $t$ hours after noon. (b) Find the time when the yacht is due north of the buoy. (c) Find the exact distance between the yacht and the buoy when the yacht is north-east of the buoy. Give your answer to (c) as your answer.",
+  "answer": "$12\\sqrt{2}$ km (at 7 pm; the yacht is due north of the buoy at 4 pm)",
+  "accept": {
+   "kind": "exact",
+   "expr": "12sqrt(2)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((4*7 - 16)^2 + (2*7 - 2)^2)"
+  },
+  "source": "ai-checked"
+ }
+]

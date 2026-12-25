@@ -1,0 +1,491 @@
+[
+ {
+  "id": "indices-surds-w5",
+  "topic": "indices-surds",
+  "subtopic": "Laws of indices",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Simplify fully $(3x^2)^3 \\times 2x^{-4}$.",
+  "answer": "$54x^2$",
+  "accept": {
+   "kind": "expression",
+   "expr": "54x^2",
+   "form": "simplified"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "indices-surds-w6",
+  "topic": "indices-surds",
+  "subtopic": "Laws of indices",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Given that $\\dfrac{5^9 \\times 25}{5^4} = 5^n$, find the value of $n$.",
+  "answer": "$7$",
+  "accept": {
+   "kind": "number",
+   "value": 7
+  },
+  "check": {
+   "kind": "value",
+   "expr": "9 + 2 - 4"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "indices-surds-w7",
+  "topic": "indices-surds",
+  "subtopic": "Fractional and negative indices",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Given that $\\dfrac{x}{\\sqrt[3]{x^5}} = x^n$ for all $x > 0$, find the value of $n$.",
+  "answer": "$-\\dfrac{2}{3}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "-2/3"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "1 - 5/3"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "indices-surds-w8",
+  "topic": "indices-surds",
+  "subtopic": "Simplifying surds",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "A rectangle is $\\sqrt{30}$ cm long and $\\sqrt{6}$ cm wide. Find its area, in cm², in the form $k\\sqrt{5}$, where $k$ is an integer.",
+  "answer": "$6\\sqrt{5}$ cm²",
+  "accept": {
+   "kind": "exact",
+   "expr": "6sqrt(5)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(6)*sqrt(30)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "indices-surds-w9",
+  "topic": "indices-surds",
+  "subtopic": "Rationalising denominators",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Rationalise the denominator of $\\dfrac{10}{3\\sqrt{5}}$, giving your answer in its simplest form.",
+  "answer": "$\\dfrac{2\\sqrt{5}}{3}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "2sqrt(5)/3"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "10/(3sqrt(5))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "indices-surds-w10",
+  "topic": "indices-surds",
+  "subtopic": "Rationalising denominators",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Express $\\dfrac{4}{\\sqrt{7} + \\sqrt{3}}$ in the form $\\sqrt{a} - \\sqrt{b}$, where $a$ and $b$ are integers.",
+  "answer": "$\\sqrt{7} - \\sqrt{3}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "sqrt(7) - sqrt(3)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "4/(sqrt(7) + sqrt(3))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "indices-surds-p5",
+  "topic": "indices-surds",
+  "subtopic": "Laws of indices",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "Given that $3^a = 5$ and $3^b = 2$, find the exact value of $3^{2a - b + 1}$.",
+  "answer": "$\\dfrac{75}{2}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "75/2"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "5^2/2*3"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "indices-surds-p6",
+  "topic": "indices-surds",
+  "subtopic": "Laws of indices",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "Given that $\\dfrac{(2x^n)^3 \\times x^4}{8x^{2n}} = x^9$ for all $x > 0$, find the value of the constant $n$.",
+  "answer": "$5$",
+  "accept": {
+   "kind": "number",
+   "value": 5
+  },
+  "check": {
+   "kind": "roots",
+   "f": "(2*2^x)^3 - 8*2^(2x)*2^5",
+   "range": [
+    -10,
+    10
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "indices-surds-p7",
+  "topic": "indices-surds",
+  "subtopic": "Fractional and negative indices",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Without using a calculator, find the exact value of $\\left(\\dfrac{16}{81}\\right)^{-\\frac{3}{4}} - 4^{-\\frac{1}{2}}$. Give your answer as a single fraction.",
+  "answer": "$\\dfrac{23}{8}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "23/8"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(16/81)^(-3/4) - 4^(-1/2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "indices-surds-p8",
+  "topic": "indices-surds",
+  "subtopic": "Fractional and negative indices",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "Solve the equation $5x^{-\\frac{3}{2}} = 40$, where $x > 0$.",
+  "answer": "$\\dfrac{1}{4}$",
+  "accept": {
+   "kind": "number",
+   "value": 0.25
+  },
+  "check": {
+   "kind": "roots",
+   "f": "5x^(-3/2) - 40",
+   "range": [
+    0.01,
+    10
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "indices-surds-p9",
+  "topic": "indices-surds",
+  "subtopic": "Simplifying surds",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "Given that $\\sqrt{98} + \\sqrt{50} = n\\sqrt{8}$, where $n$ is an integer, find the value of $n$. Show each step of your working.",
+  "answer": "$6$",
+  "accept": {
+   "kind": "number",
+   "value": 6
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(sqrt(98) + sqrt(50))/sqrt(8)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "indices-surds-p10",
+  "topic": "indices-surds",
+  "subtopic": "Simplifying surds",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Expand and simplify $\\left(4\\sqrt{3} - 1\\right)\\left(2 + \\sqrt{27}\\right)$, giving your answer in the form $a + b\\sqrt{3}$, where $a$ and $b$ are integers.",
+  "answer": "$34 + 5\\sqrt{3}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "34 + 5sqrt(3)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(4sqrt(3) - 1)*(2 + sqrt(27))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "indices-surds-p11",
+  "topic": "indices-surds",
+  "subtopic": "Rationalising denominators",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Express $\\dfrac{4\\sqrt{6}}{\\sqrt{6} - \\sqrt{2}}$ in the form $a + b\\sqrt{3}$, where $a$ and $b$ are integers.",
+  "answer": "$6 + 2\\sqrt{3}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "6 + 2sqrt(3)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "4sqrt(6)/(sqrt(6) - sqrt(2))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "indices-surds-p12",
+  "topic": "indices-surds",
+  "subtopic": "Rationalising denominators",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The points $P\\left(\\sqrt{3}, 2\\right)$ and $Q\\left(3, 5 + \\sqrt{3}\\right)$ lie on a straight line. Find the gradient of the line, giving your answer in the form $a + b\\sqrt{3}$, where $a$ and $b$ are integers.",
+  "answer": "$2 + \\sqrt{3}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "2 + sqrt(3)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(5 + sqrt(3) - 2)/(3 - sqrt(3))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "indices-surds-e5",
+  "topic": "indices-surds",
+  "subtopic": "Laws of indices",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "The numbers $x$ and $y$ satisfy $2^x \\times 4^y = 64$ and $\\dfrac{9^x}{3^y} = 3$. (a) Show that $x + 2y = 6$. (b) Find a second linear equation connecting $x$ and $y$. (c) Hence find the value of $x$ and the value of $y$. Give the value of $x$ as your answer.",
+  "answer": "$\\dfrac{8}{5}$ (and $y = \\dfrac{11}{5}$)",
+  "accept": {
+   "kind": "number",
+   "value": 1.6
+  },
+  "check": {
+   "kind": "roots",
+   "f": "9^x/3^((6 - x)/2) - 3",
+   "range": [
+    -10,
+    10
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "indices-surds-e6",
+  "topic": "indices-surds",
+  "subtopic": "Laws of indices",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "Let $p = 2^x$. (a) Show that $\\dfrac{8^x}{4^{x - 1}} = 4p$. (b) Write $2^{x + 1}$ in terms of $p$. (c) Hence solve the equation $\\dfrac{8^x}{4^{x - 1}} = 2^{x + 1} + 16$. Give your answer to (c) as your answer.",
+  "answer": "$3$",
+  "accept": {
+   "kind": "number",
+   "value": 3
+  },
+  "check": {
+   "kind": "roots",
+   "f": "8^x/4^(x - 1) - 2^(x + 1) - 16",
+   "range": [
+    -10,
+    10
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "indices-surds-e7",
+  "topic": "indices-surds",
+  "subtopic": "Laws of indices",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The numbers $x$ and $y$ satisfy the equations $25^x \\times 5^y = 3125$ and $(8^x)^y = 64$. (a) Show that $y = 5 - 2x$. (b) Show that $2x^2 - 5x + 2 = 0$. (c) Hence find the possible values of $x$. Give your answer to (c) as your answer.",
+  "answer": "$\\dfrac{1}{2}$, $2$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "1/2",
+    "2"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "3x*(5 - 2x) - 6",
+   "range": [
+    -10,
+    10
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "indices-surds-e8",
+  "topic": "indices-surds",
+  "subtopic": "Fractional and negative indices",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "$f(x) = \\dfrac{\\left(2x^{\\frac{1}{2}} - 3\\right)^2}{x^{\\frac{3}{2}}}$, $x > 0$. (a) Show that $f(x)$ can be written as $4x^{-\\frac{1}{2}} + Ax^{-1} + 9x^{-\\frac{3}{2}}$, where $A$ is a constant to be found. (b) Hence, showing each step, find the value of $f\\left(\\dfrac{1}{4}\\right)$. Give your answer to (b) as your answer.",
+  "answer": "$32$ (with $A = -12$)",
+  "accept": {
+   "kind": "number",
+   "value": 32
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(2*(1/4)^(1/2) - 3)^2/(1/4)^(3/2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "indices-surds-e9",
+  "topic": "indices-surds",
+  "subtopic": "Fractional and negative indices",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "A biologist models the energy, $E$ units, that an animal of mass $m$ kg needs each day by $E = km^{\\frac{3}{4}}$, where $k$ is a constant. An animal of mass $16$ kg needs $2400$ units each day. (a) Show that $k = 300$. (b) Show that $m = \\left(\\dfrac{E}{300}\\right)^{\\frac{4}{3}}$. (c) Hence find the mass, in kg, of an animal that needs $8100$ units each day. Give your answer to (c) as your answer.",
+  "answer": "$81$ kg",
+  "accept": {
+   "kind": "number",
+   "value": 81,
+   "units": "kg"
+  },
+  "check": {
+   "kind": "roots",
+   "f": "300x^(3/4) - 8100",
+   "range": [
+    1,
+    1000
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "indices-surds-e10",
+  "topic": "indices-surds",
+  "subtopic": "Fractional and negative indices",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "$g(x) = \\dfrac{8x^2 - 5\\sqrt{x}}{2\\sqrt{x}}$, $x > 0$. (a) Show that $g(x)$ can be written in the form $px^a + q$, and state the values of the constants $p$, $a$ and $q$. (b) Hence solve the equation $g(x) = 11$, giving your answer as an exact fraction. Give your answer to (b) as your answer.",
+  "answer": "$\\dfrac{9}{4}$ (with $g(x) = 4x^{\\frac{3}{2}} - \\dfrac{5}{2}$)",
+  "accept": {
+   "kind": "number",
+   "value": 2.25
+  },
+  "check": {
+   "kind": "roots",
+   "f": "(8x^2 - 5sqrt(x))/(2sqrt(x)) - 11",
+   "range": [
+    0.1,
+    20
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "indices-surds-e11",
+  "topic": "indices-surds",
+  "subtopic": "Simplifying surds",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "In triangle $ABC$, angle $ABC = 90^\\circ$, $AB = \\left(\\sqrt{7} + \\sqrt{3}\\right)$ cm and $BC = \\left(\\sqrt{7} - \\sqrt{3}\\right)$ cm. (a) Find the length of $AC$, giving your answer as a simplified surd. (b) Find the area of triangle $ABC$. (c) Hence find the exact shortest distance from $B$ to the line $AC$, in cm, giving your answer with a rational denominator. Give your answer to (c) as your answer.",
+  "answer": "$\\dfrac{2\\sqrt{5}}{5}$ cm (with $AC = 2\\sqrt{5}$ cm and area $2$ cm²)",
+  "accept": {
+   "kind": "exact",
+   "expr": "2sqrt(5)/5"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(sqrt(7) + sqrt(3))*(sqrt(7) - sqrt(3))/sqrt((sqrt(7) + sqrt(3))^2 + (sqrt(7) - sqrt(3))^2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "indices-surds-e12",
+  "topic": "indices-surds",
+  "subtopic": "Simplifying surds",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "A square has area $\\left(28 + 16\\sqrt{3}\\right)$ cm². Each side of the square is $\\left(a + b\\sqrt{3}\\right)$ cm long, where $a$ and $b$ are positive integers. (a) Show that $ab = 8$ and $a^2 + 3b^2 = 28$. (b) Find the value of $a$ and the value of $b$. (c) Hence find the exact perimeter of the square, in cm, in the form $c + d\\sqrt{3}$, where $c$ and $d$ are integers. Give your answer to (c) as your answer.",
+  "answer": "$16 + 8\\sqrt{3}$ cm (with $a = 4$ and $b = 2$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "16 + 8sqrt(3)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "4*sqrt(28 + 16sqrt(3))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "indices-surds-e13",
+  "topic": "indices-surds",
+  "subtopic": "Simplifying surds",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "(a) Show that the discriminant of $x^2 - 6\\sqrt{2}\\,x + 10$ is $32$. (b) Hence solve the equation $x^2 - 6\\sqrt{2}\\,x + 10 = 0$, giving each solution in the form $k\\sqrt{2}$, where $k$ is an integer. (c) The two solutions are the length and the width, in cm, of a rectangle. Find the exact length of a diagonal of the rectangle, in cm, as a simplified surd. Give your answer to (c) as your answer.",
+  "answer": "$2\\sqrt{13}$ cm (the solutions are $\\sqrt{2}$ and $5\\sqrt{2}$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "2sqrt(13)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((6sqrt(2))^2 - 2*10)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "indices-surds-e14",
+  "topic": "indices-surds",
+  "subtopic": "Rationalising denominators",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "A solid cuboid has a square base of side $\\left(1 + \\sqrt{3}\\right)$ cm. Its volume is $\\left(14 + 6\\sqrt{3}\\right)$ cm³. (a) Show that the area of the base is $\\left(4 + 2\\sqrt{3}\\right)$ cm². (b) Find the height of the cuboid, in cm, giving your answer in the form $a + b\\sqrt{3}$, where $a$ and $b$ are integers. (c) Hence find the total surface area of the cuboid, in cm², giving your answer in the form $p + q\\sqrt{3}$, where $p$ and $q$ are integers. Give your answer to (c) as your answer.",
+  "answer": "$16 + 20\\sqrt{3}$ cm² (the height is $5 - \\sqrt{3}$ cm)",
+  "accept": {
+   "kind": "exact",
+   "expr": "16 + 20sqrt(3)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*(1 + sqrt(3))^2 + 4*(14 + 6sqrt(3))/(1 + sqrt(3))"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ }
+]

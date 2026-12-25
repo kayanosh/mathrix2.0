@@ -52,12 +52,13 @@
     ]
    },
    {
-    "id": "indices-surds-p3",
+    "id": "indices-surds-e5",
     "steps": [
-     "Write both sides as powers of $2$: $2^{2(x+1)}=2^{3(2x-1)}$.",
-     "Equate the exponents: $2(x+1)=3(2x-1)$.",
-     "Expand and rearrange: $2x+2=6x-3$, so $4x=5$.",
-     "Divide by $4$: $x=\\frac{5}{4}$."
+     "(a) $2^x \\times 2^{2y} = 2^6$",
+     "Equate powers: $x + 2y = 6$",
+     "(b) $\\dfrac{3^{2x}}{3^y} = 3^1$, so $2x - y = 1$",
+     "(c) Substitute $y = 2x - 1$: $x + 4x - 2 = 6$",
+     "$x = \\dfrac{8}{5}$, $y = \\dfrac{11}{5}$"
     ]
    }
   ],
@@ -132,12 +133,13 @@
     ]
    },
    {
-    "id": "quadratics-p1",
+    "id": "quadratics-e5",
     "steps": [
-     "Divide by $2$ and rearrange: $x^2-2x=\\frac{3}{2}$.",
-     "Complete the square: $(x-1)^2=\\frac{5}{2}$.",
-     "Take both square roots: $x-1=\\pm\\sqrt{\\frac{5}{2}}$.",
-     "Simplify the surd and add $1$: $x=1\\pm\\frac{\\sqrt{10}}{2}$."
+     "(a) Path area: $(12 + 2x)(5 + 2x) - 60 = 84$",
+     "$4x^2 + 34x - 84 = 0$, so $2x^2 + 17x - 42 = 0$",
+     "(b) $(2x + 21)(x - 2) = 0$",
+     "$x > 0$, so the path is $2$ m wide",
+     "(c) Larger rectangle is $16$ m by $9$ m, perimeter $= 50$ m"
     ]
    }
   ],
@@ -206,12 +208,11 @@
   ],
   "Disguised quadratics": [
    {
-    "id": "quadratics-p4",
+    "id": "quadratics-w9",
     "steps": [
-     "Let $u=x^2$, so $u^2-5u+4=0$.",
-     "Factorise: $(u-1)(u-4)=0$.",
-     "Hence $u=1$ or $u=4$, so $x^2=1$ or $x^2=4$.",
-     "Taking both square roots gives $x=\\pm 1$ or $x=\\pm 2$."
+     "$(\\sqrt{x} - 2)(\\sqrt{x} - 5) = 0$",
+     "$\\sqrt{x} = 2$ or $\\sqrt{x} = 5$",
+     "$x = 4$ or $x = 25$"
     ]
    },
    {
@@ -239,34 +240,33 @@
     ]
    },
    {
-    "id": "equations-inequalities-p3",
+    "id": "equations-inequalities-e5",
     "steps": [
-     "Let $a$ and $c$ be the costs, in pounds, of one adult ticket and one child ticket respectively.",
-     "The totals give $2a+3c=44.50$ and $3a+2c=48$.",
-     "Multiply the first equation by $2$ and the second by $3$ to obtain $4a+6c=89$ and $9a+6c=144$.",
-     "Subtract to eliminate $c$: $5a=144-89=55$.",
-     "Divide by $5$ to get $a=11$."
+     "(a) $y = 2x + 1$ with $x + y = 7$: $(2, 5)$",
+     "$y = 2x + 1$ with $x - 2y = 4$: $(-2, -3)$",
+     "$x + y = 7$ with $x - 2y = 4$: $(6, 1)$",
+     "(b) Enclose the triangle in an $8$ by $8$ square: area $64$",
+     "Subtract corner triangles: $64 - 16 - 8 - 16 = 24$"
     ]
    }
   ],
   "One linear and one quadratic equation": [
    {
-    "id": "equations-inequalities-p1",
+    "id": "equations-inequalities-w6",
     "steps": [
-     "Substitute $y=x+1$ into the circle equation: $x^2+(x+1)^2=25$.",
-     "Expand and simplify: $2x^2+2x-24=0$, so $x^2+x-12=0$.",
-     "Factorise: $(x+4)(x-3)=0$, so $x=-4$ or $x=3$.",
-     "Using $y=x+1$, the corresponding $y$-coordinates are $-3$ and $4$."
+     "$x^2 - 3x = x + 5$, so $x^2 - 4x - 5 = 0$",
+     "$(x - 5)(x + 1) = 0$",
+     "Points $(5, 10)$ and $(-1, 4)$"
     ]
    },
    {
-    "id": "equations-inequalities-e1",
+    "id": "equations-inequalities-e8",
     "steps": [
-     "Rearrange the line equation to give $y=2x-3$.",
-     "Substitute into the curve equation: $x^2+x(2x-3)=6$.",
-     "Expand and divide by $3$ to obtain $x^2-x-2=0$.",
-     "Factorise: $(x-2)(x+1)=0$, so $x=2$ or $x=-1$.",
-     "Using $y=2x-3$, find $y=1$ when $x=2$ and $y=-5$ when $x=-1$."
+     "(a) $x^2 - 5x + 9 = x + 4$, so $x^2 - 6x + 5 = 0$",
+     "$x = 1$ or $x = 5$",
+     "$A(1, 5)$, $B(5, 9)$",
+     "(b) $AB = \\sqrt{4^2 + 4^2} = \\sqrt{32}$",
+     "$= 4\\sqrt{2}$"
     ]
    }
   ],
@@ -314,11 +314,10 @@
   ],
   "Regions on graphs": [
    {
-    "id": "equations-inequalities-w4",
+    "id": "equations-inequalities-w10",
     "steps": [
-     "$(1,1)$ fails $y>x^2$ because $1=1^2$.",
-     "$(2,5)$ fails $x+y<5$ because $2+5=7$.",
-     "$(-1,3)$ satisfies both inequalities: $3>(-1)^2=1$ and $-1+3=2<5$."
+     "Need positive integers with $x + y \\leqslant 4$",
+     "$(1,1), (1,2), (1,3), (2,1), (2,2), (3,1)$: there are $6$"
     ]
    },
    {
@@ -381,13 +380,20 @@
   ],
   "Points of intersection": [
    {
-    "id": "graphs-transformations-p2",
+    "id": "graphs-transformations-w5",
     "steps": [
-     "Equate the expressions for $y$: $x^2(x-3)=4x$.",
-     "Rearrange and factorise: $x(x^2-3x-4)=0$.",
-     "Factorise the quadratic: $x(x-4)(x+1)=0$.",
-     "Set each factor equal to zero: $x=-1, 0, 4$.",
-     "Substitute into $y=4x$ to get $y=-4, 0, 16$, respectively."
+     "Set equal: $x^3 = 9x \\Rightarrow x(x-3)(x+3) = 0$.",
+     "$x = -3, 0, 3$, so the points are $(-3,-27)$, $(0,0)$, $(3,27)$."
+    ]
+   },
+   {
+    "id": "graphs-transformations-e5",
+    "steps": [
+     "(a) Positive cubic through $(0,0)$, touching the $x$-axis at $(4,0)$.",
+     "(b) $x(x-4)^2 = kx \\Rightarrow x\\left((x-4)^2-k\\right)=0$.",
+     "(c) $x=0$ or $(x-4)^2 = k$, which has two distinct roots when $k>0$.",
+     "Neither root may be $0$: $(0-4)^2 \\neq k$, so $k \\neq 16$.",
+     "$0<k<16$ or $k>16$."
     ]
    }
   ],
@@ -443,12 +449,13 @@
     ]
    },
    {
-    "id": "algebraic-methods-p3",
+    "id": "algebraic-methods-e7",
     "steps": [
-     "Factor the denominator: $x^2+2x-3=(x+3)(x-1)$.",
-     "Group the numerator: $2x^3+5x^2-4x-3=2x(x^2+2x-3)+(x^2+2x-3)$.",
-     "Factor out the common bracket to get $(2x+1)(x^2+2x-3)$.",
-     "Cancel $x^2+2x-3$ to get $2x+1$, with $x\\ne -3$ and $x\\ne 1$."
+     "Top: $x(x^2 + 3x - 10) = x(x + 5)(x - 2)$.",
+     "Bottom: $(x - 2)(x + 2)$.",
+     "Cancel $(x - 2)$: $f(x) = \\dfrac{x(x + 5)}{x + 2}$.",
+     "$x^2 + 5x = 6x + 12 \\Rightarrow x^2 - x - 12 = 0$",
+     "$(x - 4)(x + 3) = 0 \\Rightarrow x = -3$ or $x = 4$"
     ]
    }
   ],
@@ -462,12 +469,13 @@
     ]
    },
    {
-    "id": "algebraic-methods-p5",
+    "id": "algebraic-methods-e11",
     "steps": [
-     "Take out the common factor: $2x^3+5x^2-3x=x(2x^2+5x-3)$.",
-     "Split the middle term using $6+(-1)=5$ and $6(-1)=-6$: $x(2x^2+6x-x-3)$.",
-     "Group the terms: $x[2x(x+3)-(x+3)]$.",
-     "Take out the common bracket: $x(2x-1)(x+3)$."
+     "(a) $(x + 2)^3 = x^3 + 6x^2 + 12x + 8$ and $(x - 2)^3 = x^3 - 6x^2 + 12x - 8$.",
+     "Subtracting gives $12x^2 + 16$.",
+     "(b) The edges are $x + 2$ and $x - 2$, which differ by $4$.",
+     "$12x^2 + 16 = 316 \\Rightarrow x^2 = 25$, so $x = 5$.",
+     "Larger edge $= 7$ cm"
     ]
    }
   ],
@@ -586,11 +594,10 @@
   ],
   "Modelling with straight lines": [
    {
-    "id": "straight-lines-p4",
+    "id": "straight-lines-w8",
     "steps": [
-     "The cost per mile is the gradient: $(130-85)/(250-100)=0.30$.",
-     "Write the model as $C=0.30d+b$. Using $d=100$ gives $85=30+b$, so $b=55$.",
-     "At $d=400$, the cost is $C=0.30(400)+55=175$."
+     "Empty when $V=0$: $240-15t=0$.",
+     "$t=16$."
     ]
    },
    {
@@ -617,11 +624,12 @@
     ]
    },
    {
-    "id": "circles-w3",
+    "id": "circles-e5",
     "steps": [
-     "Use the circle equation $(x-a)^2+(y-b)^2=r^2$ with centre $(a,b)=(1,2)$.",
-     "Find the squared radius using $(4,6)$: $r^2=(4-1)^2+(6-2)^2=9+16=25$.",
-     "Substitute the centre and squared radius to get $(x-1)^2+(y-2)^2=25$."
+     "(a) Centre $(a,2a-7)$: $a^2+(2a-10)^2=(a-7)^2+(2a-9)^2$.",
+     "$-40a+100=-50a+130 \\Rightarrow a=3$. Centre $(3,-1)$.",
+     "(b) $r^2=3^2+4^2=25$.",
+     "$(x-3)^2+(y+1)^2=25$."
     ]
    }
   ],
@@ -635,24 +643,21 @@
     ]
    },
    {
-    "id": "circles-p1",
+    "id": "circles-e8",
     "steps": [
-     "Complete the squares: $(x+2)^2-4+(y-5)^2-25+k=0$.",
-     "Rearrange to get $(x+2)^2+(y-5)^2=29-k$.",
-     "The radius is $6$, so $29-k=6^2=36$.",
-     "Hence $k=29-36=-7$."
+     "(a) $(x-5)^2+(y+p)^2=p^2+16$: centre $(5,-p)$, radius $\\sqrt{p^2+16}$.",
+     "(b) $y=0$: $x^2-10x+9=0$, so $x=1,9$ for every $p$.",
+     "(c) $p^2+16=32$.",
+     "$p>0$, so $p=4$."
     ]
    }
   ],
   "Tangents and normals to circles": [
    {
-    "id": "circles-p2",
+    "id": "circles-w6",
     "steps": [
-     "The centre of the circle is $C(1,-2)$.",
-     "The gradient of the radius $CP$ is $\\frac{2-(-2)}{3-1}=2$.",
-     "The tangent is perpendicular to $CP$, so its gradient is $-\\frac12$.",
-     "Using $P(3,2)$ gives $y-2=-\\frac12(x-3)$.",
-     "Multiply by $2$ and rearrange to get $x+2y-7=0$."
+     "Gradient of radius $=\\dfrac23$.",
+     "Gradient of tangent $=-\\dfrac32$."
     ]
    },
    {
@@ -671,12 +676,11 @@
   ],
   "Intersections of lines and circles": [
    {
-    "id": "circles-p3",
+    "id": "circles-w8",
     "steps": [
-     "Substitute $y=x+1$ into the circle equation: $x^2+(x+1)^2=13$.",
-     "Expand and simplify: $2x^2+2x-12=0$, so $x^2+x-6=0$.",
-     "Factorise: $(x+3)(x-2)=0$, so $x=-3$ or $x=2$.",
-     "Using $y=x+1$, $x=-3$ gives $y=-2$, and $x=2$ gives $y=3$."
+     "$x=0$: $36+(y-1)^2=40$.",
+     "$y-1=\\pm2$.",
+     "Points $(0,3)$ and $(0,-1)$."
     ]
    },
    {
@@ -724,11 +728,12 @@
     ]
    },
    {
-    "id": "binomial-y12-p1",
+    "id": "binomial-y12-e5",
     "steps": [
-     "The row of Pascal's triangle for power $5$ is $1, 5, 10, 10, 5, 1$.",
-     "Use descending powers of $2$ and ascending powers of $-x$: $2^5+5(2^4)(-x)+10(2^3)(-x)^2+10(2^2)(-x)^3+5(2)(-x)^4+(-x)^5$.",
-     "Simplify each term, noting that odd powers of $-x$ are negative: $32-80x+80x^2-40x^3+10x^4-x^5$."
+     "(a) $1 + 5x + 10x^2 + 10x^3 + 5x^4 + x^5$",
+     "(b) With $x = \\pm\\sqrt{2}$, the odd powers cancel.",
+     "Sum $= 2(1 + 10x^2 + 5x^4)$",
+     "$= 2(1 + 20 + 20) = 82$"
     ]
    }
   ],
@@ -774,11 +779,10 @@
   ],
   "Finding a coefficient": [
    {
-    "id": "binomial-y12-p2",
+    "id": "binomial-y12-w7",
     "steps": [
-     "The general term is $\\binom{7}{r}3^{7-r}(2x)^r$.",
-     "Set $r=3$ to get the $x^3$ term.",
-     "The coefficient is $\\binom{7}{3}3^4\\times 2^3=35\\times 81\\times 8=22680$."
+     "Term: $\\dbinom{6}{4}(-2x)^4 = 15 \\times 16x^4$",
+     "Coefficient $= 240$"
     ]
    },
    {
@@ -795,12 +799,9 @@
   ],
   "Estimating with a binomial expansion": [
    {
-    "id": "binomial-y12-p4",
+    "id": "binomial-y12-w9",
     "steps": [
-     "The first three terms are $1+\\binom{10}{1}\\frac{x}{2}+\\binom{10}{2}\\left(\\frac{x}{2}\\right)^2$.",
-     "Simplifying gives $1+5x+\\frac{45}{4}x^2$.",
-     "For (b), set $1+\\frac{x}{2}=1.01$, so $x=0.02$.",
-     "Substituting into the three-term expansion gives $1.01^{10}\\approx 1+5(0.02)+\\frac{45}{4}(0.02)^2=1.1045$."
+     "$1 + 3x = 1.06 \\Rightarrow x = 0.02$"
     ]
    },
    {
@@ -887,34 +888,31 @@
     ]
    },
    {
-    "id": "trig-y12-p4",
+    "id": "trig-y12-e12",
     "steps": [
-     "On the same axes, mark $x=0^\\circ,90^\\circ,180^\\circ,270^\\circ,360^\\circ$ and $y=-1,0,1$.",
-     "For $y=\\sin x$, plot the heights $0,1,0,-1,0$ at these angles and join with a smooth curve.",
-     "For $y=\\cos x$, plot the heights $1,0,-1,0,1$ at the same angles and join with a smooth curve. Label both curves.",
-     "At an intersection, $\\sin x=\\cos x$. Since $\\cos x\\ne 0$ there, divide by $\\cos x$ to get $\\tan x=1$.",
-     "The two crossings on the sketch correspond to $x=45^\\circ$ and $x=225^\\circ$, since $\\tan 45^\\circ=1$ and tangent has period $180^\\circ$.",
-     "Substitute into $y=\\sin x$: $\\sin 45^\\circ=\\frac{\\sqrt{2}}{2}$ and $\\sin 225^\\circ=-\\frac{\\sqrt{2}}{2}$."
+     "Curve is symmetrical about $x=180$, so $A$: $180-106=74$, $B$: $180+106=286$",
+     "$k=\\cos74^\\circ=0.276$",
+     "$M=(180,-1)$, so height of triangle $=k+1=1.2756$",
+     "Area $=\\dfrac12(212)(1.2756)=135$"
     ]
    }
   ],
   "Transforming trigonometric graphs": [
    {
-    "id": "trig-y12-p2",
+    "id": "trig-y12-w9",
     "steps": [
-     "The maximum value of $\\cos(x-30^\\circ)$ is $1$.",
-     "In the given interval this occurs at $x-30^\\circ=0^\\circ$, so $x=30^\\circ$.",
-     "The maximum value of $y$ is $2(1)+1=3$."
+     "Translation $50^\\circ$ in the negative $x$-direction",
+     "Maximum at $(40,1)$"
     ]
    },
    {
-    "id": "trig-y12-e3",
+    "id": "trig-y12-e14",
     "steps": [
-     "At an $x$-axis crossing, $y=0$, so $3\\cos(x-40^\\circ)-1=0$.",
-     "Rearrange to get $\\cos(x-40^\\circ)=\\frac13$.",
-     "Let $\\theta=x-40^\\circ$, so $-40^\\circ\\leq\\theta\\leq320^\\circ$.",
-     "The two solutions in this interval are $\\theta=\\cos^{-1}(\\frac13)=70.5288\\ldots^\\circ$ and $\\theta=360^\\circ-\\cos^{-1}(\\frac13)=289.4712\\ldots^\\circ$.",
-     "Add $40^\\circ$ to each solution and round to 1 decimal place: $x=110.5^\\circ$ or $329.5^\\circ$."
+     "Period is $120^\\circ$, so $k=3$",
+     "$D$: $y=\\sin3(x-20^\\circ)=\\sin(3x-60^\\circ)$",
+     "$\\sin(3x-60^\\circ)=\\dfrac12$ with $-60^\\circ\\leqslant3x-60^\\circ\\leqslant480^\\circ$",
+     "$3x-60^\\circ=30^\\circ,150^\\circ,390^\\circ$",
+     "$x=30^\\circ,70^\\circ,150^\\circ$"
     ]
    }
   ]
@@ -948,6 +946,14 @@
      "Cosine is positive in the fourth quadrant, so $\\cos 330^\\circ = \\cos 30^\\circ$.",
      "Use the exact value $\\cos 30^\\circ = \\frac{\\sqrt{3}}{2}$."
     ]
+   },
+   {
+    "id": "trig-identities-y12-e7",
+    "steps": [
+     "$\\sin60^\\circ-\\tan30^\\circ=\\dfrac{\\sqrt3}{2}-\\dfrac{\\sqrt3}{3}=\\dfrac{\\sqrt3}{6}$",
+     "$x(\\sin60^\\circ-\\tan30^\\circ)=3$",
+     "$x=\\dfrac{18}{\\sqrt3}=6\\sqrt3$"
+    ]
    }
   ],
   "The two identities": [
@@ -980,25 +986,22 @@
     ]
    },
    {
-    "id": "trig-identities-y12-p1",
+    "id": "trig-identities-y12-e12",
     "steps": [
-     "Since $0° \\le x < 360°$, the angle $2x$ satisfies $0° \\le 2x < 720°$.",
-     "Use the exact value $\\tan 60° = \\sqrt{3}$ and the tangent period of $180°$: $2x = 60° + 180°k$, where $k$ is an integer.",
-     "In the required range, $2x = 60°, 240°, 420°, 600°$.",
-     "Divide each angle by $2$ to get $x = 30°, 120°, 210°, 300°$."
+     "$\\sin(3x+15^\\circ)=\\dfrac{\\sqrt2}{2}$",
+     "$15^\\circ\\leqslant3x+15^\\circ\\leqslant555^\\circ$",
+     "$3x+15^\\circ=45^\\circ,135^\\circ,405^\\circ,495^\\circ$",
+     "$x=10^\\circ,40^\\circ,130^\\circ,160^\\circ$"
     ]
    }
   ],
   "Harder equations and quadratics in trigonometry": [
    {
-    "id": "trig-identities-y12-p4",
+    "id": "trig-identities-y12-w9",
     "steps": [
-     "Use $\\cos^2 x=1-\\sin^2 x$ to obtain $6(1-\\sin^2 x)+\\sin x-5=0$.",
-     "Rearrange to get $6\\sin^2 x-\\sin x-1=0$.",
-     "Factorise: $(3\\sin x+1)(2\\sin x-1)=0$, so $\\sin x=-\\frac13$ or $\\sin x=\\frac12$.",
-     "For $\\sin x=\\frac12$, the exact solutions are $x=30^\\circ,150^\\circ$.",
-     "For $\\sin x=-\\frac13$, the reference angle is $\\alpha=\\sin^{-1}(\\frac13)=19.471\\ldots^\\circ$.",
-     "Sine is negative in quadrants III and IV, so $x=180^\\circ+\\alpha$ or $360^\\circ-\\alpha$, giving $199.5^\\circ$ and $340.5^\\circ$ to 1 decimal place."
+     "$\\sin x=\\pm\\dfrac{1}{\\sqrt2}$",
+     "$x=45^\\circ,135^\\circ$",
+     "$x=225^\\circ,315^\\circ$"
     ]
    },
    {
@@ -1025,12 +1028,12 @@
     ]
    },
    {
-    "id": "vectors-2d-p3",
+    "id": "vectors-2d-e5",
     "steps": [
-     "$\\mathbf{a}+\\lambda\\mathbf{b}=(2+\\lambda)\\mathbf{i}+(3-4\\lambda)\\mathbf{j}$ by collecting components.",
-     "A vector parallel to $\\mathbf{i}+\\mathbf{j}$ has equal components, so $2+\\lambda=3-4\\lambda$.",
-     "Rearranging gives $5\\lambda=1$.",
-     "Dividing by $5$ gives $\\lambda=\\frac{1}{5}$."
+     "(a) Parallel: $\\dfrac{m + 1}{2} = \\dfrac{6}{m + 2}$.",
+     "$(m + 1)(m + 2) = 12 \\Rightarrow m^2 + 3m - 10 = 0$",
+     "(b) $(m + 5)(m - 2) = 0$, so $m = -5$ or $2$.",
+     "(c) $m = -5$: $\\mathbf{p} = -4\\mathbf{i} + 6\\mathbf{j} = -2\\mathbf{q}$, so opposite directions."
     ]
    }
   ],
@@ -1064,15 +1067,24 @@
     ]
    },
    {
-    "id": "vectors-2d-p2",
+    "id": "vectors-2d-e10",
     "steps": [
-     "Average the position vectors: $\\overrightarrow{OM}=\\tfrac12[(3\\mathbf{i}-\\mathbf{j})+(7\\mathbf{i}+5\\mathbf{j})]$.",
-     "Simplify: $\\overrightarrow{OM}=5\\mathbf{i}+2\\mathbf{j}$.",
-     "Find the magnitude: $|\\overrightarrow{OM}|=\\sqrt{5^2+2^2}=\\sqrt{29}$."
+     "(a) $\\mathbf{d} = \\mathbf{a} + \\mathbf{c} - \\mathbf{b} = 5\\mathbf{i} - 2\\mathbf{j}$",
+     "(b) $\\overrightarrow{AB} = 4\\mathbf{i} + 3\\mathbf{j}$ and $\\overrightarrow{BC} = 4\\mathbf{i} - 3\\mathbf{j}$, both of length $5$.",
+     "A parallelogram with equal adjacent sides is a rhombus.",
+     "(c) Diagonals: $AC = 8$, $BD = 6$.",
+     "Area $= \\dfrac{1}{2} \\times 8 \\times 6 = 24$"
     ]
    }
   ],
   "Solving geometric problems": [
+   {
+    "id": "vectors-2d-w7",
+    "steps": [
+     "$\\overrightarrow{BD} = \\overrightarrow{BC} + \\overrightarrow{CD} = \\overrightarrow{BC} - \\overrightarrow{AB}$",
+     "$= -7\\mathbf{i} + 3\\mathbf{j}$"
+    ]
+   },
    {
     "id": "vectors-2d-e1",
     "steps": [
@@ -1083,25 +1095,14 @@
      "Take the inverse cosine: $\\angle AOC=57.5^\\circ$ to 1 decimal place.",
      "Take the absolute value of the determinant of the adjacent sides: $\\text{Area}=|4(3)-1(1)|=11$ square units."
     ]
-   },
-   {
-    "id": "vectors-2d-e2",
-    "steps": [
-     "(a) Subtract the position vector of $A$ from that of $B$: $\\overrightarrow{AB}=(9-1)\\mathbf{i}+(1-5)\\mathbf{j}=8\\mathbf{i}-4\\mathbf{j}$.",
-     "(b) Find the magnitude: $|\\overrightarrow{AB}|=\\sqrt{8^2+(-4)^2}=\\sqrt{80}=4\\sqrt{5}$.",
-     "(c) Since $AP:PB=3:1$, $\\overrightarrow{AP}=\\frac34\\overrightarrow{AB}=6\\mathbf{i}-3\\mathbf{j}$.",
-     "Add this to the position vector of $A$: $\\overrightarrow{OP}=(\\mathbf{i}+5\\mathbf{j})+(6\\mathbf{i}-3\\mathbf{j})=7\\mathbf{i}+2\\mathbf{j}$."
-    ]
    }
   ],
   "Modelling with vectors": [
    {
-    "id": "vectors-2d-p4",
+    "id": "vectors-2d-w9",
     "steps": [
-     "Displacement in $3$ hours is $3(3\\mathbf{i}+4\\mathbf{j})=9\\mathbf{i}+12\\mathbf{j}$ km.",
-     "Add the initial position vector: $(2\\mathbf{i}-5\\mathbf{j})+(9\\mathbf{i}+12\\mathbf{j})=11\\mathbf{i}+7\\mathbf{j}$ km.",
-     "The distance from $O$ is the magnitude $\\sqrt{11^2+7^2}=\\sqrt{170}=13.038\\ldots$ km.",
-     "Round to $3$ significant figures: $13.0$ km."
+     "Speed $= \\sqrt{8^2 + 15^2} = 17$ m s$^{-1}$",
+     "Distance $= 17 \\times 6 = 102$ m"
     ]
    },
    {
@@ -1367,12 +1368,13 @@
     ]
    },
    {
-    "id": "exponentials-logs-p2",
+    "id": "exponentials-logs-e6",
     "steps": [
-     "Both logarithms are defined only when $x>8$.",
-     "Using the product rule, $\\log_3[x(x-8)]=2$, so $x(x-8)=3^2=9$.",
-     "Rearrange and factorise: $x^2-8x-9=(x-9)(x+1)=0$.",
-     "The roots are $9$ and $-1$; reject $-1$ since $x>8$."
+     "$\\log_2\\dfrac{(x+3)^2}{x}=4$",
+     "$(x+3)^2=16x$",
+     "$x^2-10x+9=0$",
+     "$(x-1)(x-9)=0$",
+     "$x=1$ or $x=9$; both have $x>0$, so both are valid"
     ]
    }
   ],
@@ -1405,24 +1407,21 @@
     ]
    },
    {
-    "id": "exponentials-logs-p3",
+    "id": "exponentials-logs-e10",
     "steps": [
-     "The logarithms require $x>0$.",
-     "Use the log laws to obtain $\\ln\\left(\\frac{x^2}{x+2}\\right)=\\ln 3$.",
-     "Equate the arguments: $x^2=3(x+2)$, so $x^2-3x-6=0$.",
-     "The quadratic formula gives $x=\\frac{3\\pm\\sqrt{33}}{2}$.",
-     "Reject $\\frac{3-\\sqrt{33}}{2}$ because it is negative."
+     "Asymptote: $x=\\dfrac52$",
+     "$P$: $2x-5=e\\Rightarrow x=\\dfrac{e+5}{2}$",
+     "$Q$: $x=\\dfrac{e^3+5}{2}$",
+     "Gradient $=\\dfrac{3-1}{\\frac{e^3-e}{2}}=\\dfrac{4}{e^3-e}$"
     ]
    }
   ],
   "Logarithms to estimate parameters": [
    {
-    "id": "exponentials-logs-p4",
+    "id": "exponentials-logs-w9",
     "steps": [
-     "Take base-10 logarithms: $\\log_{10}y=\\log_{10}k+n\\log_{10}x$.",
-     "The gradient is $n=\\frac{4.9-0.9}{2-0}=2$.",
-     "The vertical intercept is $\\log_{10}k=0.9$, so $k=10^{0.9}$.",
-     "When $x=5$, $y=10^{0.9}\\times 5^2=198.582\\ldots$, which rounds to $199$ (3 s.f.)."
+     "$\\log_{10}y=\\log_{10}a+x\\log_{10}b$",
+     "$\\log_{10}a=2\\Rightarrow a=100$"
     ]
    },
    {
@@ -1438,6 +1437,13 @@
    }
   ],
   "Exponential modelling": [
+   {
+    "id": "exponentials-logs-w10",
+    "steps": [
+     "$m=80e^{-1.5}$",
+     "$m=17.9$ mg"
+    ]
+   },
    {
     "id": "exponentials-logs-e1",
     "steps": [

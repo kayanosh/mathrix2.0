@@ -170,7 +170,7 @@ function markExactValue(given: string, expr: string): boolean {
   const allowed = functionsIn(expected);
   if ([...functionsIn(node)].some((f) => !allowed.has(f))) return false;
   // (π − 2)/8 is as simple as π/8 − 1/4: one fraction is finished too.
-  if (isExpanded(expected) && !isExpanded(node) && !isSingleFraction(node)) return false;
+  if (isExpanded(expected) && !isExpanded(node) && !isSingleFraction(node) && !isNumberTimesSum(node)) return false;
   // A power of a number left unworked: 27^(-2/3) isn't 1/9 written out.
   if (numberPowers(node) > numberPowers(expected)) return false;
   const v = valueOf(text);
@@ -229,6 +229,14 @@ export function isExpanded(n: Node): boolean {
   return true;
 }
 
+/** A plain number taken out of a finished sum: 36(√3 − 1), ½(π + 2). Not √3(√3 − 1), which still multiplies out to something simpler. */
+function isNumberTimesSum(n: Node): boolean {
+  const m = unNeg(n);
+  if (!(m.t === "bin" && m.op === "*")) return false;
+  const plain = (x: Node): boolean => x.t === "num" || (x.t === "neg" && plain(x.a)) || (x.t === "bin" && x.op === "/" && plain(x.a) && plain(x.b));
+  return (plain(m.a) && isSum(m.b) && isExpanded(m.b)) || (plain(m.b) && isSum(m.a) && isExpanded(m.a));
+}
+
 /** How many parts an expression has: a measure of how simplified it is. */
 export function sizeOf(n: Node): number {
   if (n.t === "bin") return 1 + sizeOf(n.a) + sizeOf(n.b);
@@ -243,6 +251,35 @@ export function isFactorised(n: Node): boolean {
 }
 
 const hasVariable = (n: Node) => variablesOf(n).size > 0;
+
+/** The factors of a product that have a variable in them, a power written out: 3x(x − 2)² → x, x − 2, x − 2. */
+function variableFactors(n: Node): Node[] {
+  if (n.t === "neg") return variableFactors(n.a);
+  if (n.t === "bin" && n.op === "*") return [...variableFactors(n.a), ...variableFactors(n.b)];
+  if (n.t === "bin" && n.op === "/" && !hasVariable(n.b)) return variableFactors(n.a);
+  if (n.t === "bin" && n.op === "^" && n.b.t === "num" && Number.isInteger(n.b.v) && n.b.v > 0) return Array.from({ length: n.b.v }, () => variableFactors(n.a)).flat();
+  return hasVariable(n) ? [n] : [];
+}
+
+/** A linear factor in one variable with a whole number still to take out: 2x + 4. */
+function hasCommonNumber(n: Node): boolean {
+  const vars = [...variablesOf(n)];
+  if (vars.length !== 1) return false;
+  const at = (v: number) => evaluate(n, { [vars[0]]: v });
+  const b = at(0);
+  const a = at(1) - b;
+  if (!Number.isInteger(a) || !Number.isInteger(b) || Math.abs(at(2) - (2 * a + b)) > 1e-9 || b === 0) return false;
+  let [p, r] = [Math.abs(a), Math.abs(b)];
+  while (r) [p, r] = [r, p % r];
+  return p > 1;
+}
+
+/** Factorised no less fully than the answer: not 3x(4x² − 25) for 3x(2x − 5)(2x + 5), nor 2(2x + 4)(x − 1) for 4(x + 2)(x − 1). */
+function isFactorisedAsFarAs(given: Node, expected: Node): boolean {
+  const g = variableFactors(given);
+  const e = variableFactors(expected);
+  return g.length >= e.length && (!g.some(hasCommonNumber) || e.some(hasCommonNumber));
+}
 
 /** The terms of a sum, with their signs folded in: a − b + c → [a, −b, c]. */
 function termsOf(n: Node): Node[] {
@@ -359,7 +396,7 @@ function markExpression(given: string, a: Extract<Accept, { kind: "expression" }
   const e = parseMath(a.expr);
   if (!g || !e || !sameExpression(g, e)) return false;
   if (a.form === "expanded") return isExpanded(g);
-  if (a.form === "factorised") return isFactorised(g);
+  if (a.form === "factorised") return isFactorised(g) && isFactorisedAsFarAs(g, e);
   if (a.form === "simplified") return sizeOf(g) <= Math.ceil(sizeOf(e) * 1.5) + 1;
   if (a.form === "completed-square") return isCompletedSquare(g);
   if (a.form === "single-fraction") return isSingleFraction(g);

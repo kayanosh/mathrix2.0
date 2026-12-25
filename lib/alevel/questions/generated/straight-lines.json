@@ -1,0 +1,540 @@
+[
+ {
+  "id": "straight-lines-w5",
+  "topic": "straight-lines",
+  "subtopic": "Equations of straight lines",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Find the gradient of the line with equation $5x - 2y + 9 = 0$.",
+  "answer": "$\\dfrac{5}{2}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "5/2"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "((5*3 + 9)/2 - (5*1 + 9)/2)/(3 - 1)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "straight-lines-w6",
+  "topic": "straight-lines",
+  "subtopic": "Equations of straight lines",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Find the coordinates of the points where the line $3x + 4y = 24$ crosses the coordinate axes.",
+  "answer": "$(8, 0)$ and $(0, 6)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "8",
+     "0"
+    ],
+    [
+     "0",
+     "6"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "straight-lines-w7",
+  "topic": "straight-lines",
+  "subtopic": "Parallel and perpendicular lines",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Find the equation of the line that is parallel to $y = 5x + 2$ and passes through the point $(2, 3)$. Give your answer in the form $y = mx + c$.",
+  "answer": "$y = 5x - 7$",
+  "accept": {
+   "kind": "equation",
+   "expr": "y - (5x - 7)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "straight-lines-w8",
+  "topic": "straight-lines",
+  "subtopic": "Modelling with straight lines",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Water drains out of a tank. The volume of water in the tank, $V$ litres, after $t$ minutes is modelled by $V = 240 - 15t$. Use the model to find how many minutes the tank takes to empty.",
+  "answer": "$16$ minutes",
+  "accept": {
+   "kind": "number",
+   "value": 16,
+   "units": "minutes"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "240/15"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "straight-lines-w9",
+  "topic": "straight-lines",
+  "subtopic": "Modelling with straight lines",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "A candle burns so that its height, $h$ cm, decreases linearly with time, $t$ hours. Its height is $18$ cm when it is lit and $12$ cm after $4$ hours. Find the gradient of the graph of $h$ against $t$.",
+  "answer": "$-1.5$ (the height falls by $1.5$ cm each hour)",
+  "accept": {
+   "kind": "number",
+   "value": -1.5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(12 - 18)/(4 - 0)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "straight-lines-w10",
+  "topic": "straight-lines",
+  "subtopic": "Modelling with straight lines",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The cost, £$C$, of a taxi journey of $d$ miles is modelled by $C = 2.4d + 3.5$. Explain what the numbers $2.4$ and $3.5$ represent in this model.",
+  "answer": "$2.4$ is the gradient: the cost goes up by £2.40 for each extra mile travelled. $3.5$ is the value of $C$ when $d = 0$: there is a fixed charge of £3.50 before any distance is travelled.",
+  "accept": {
+   "kind": "self"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "straight-lines-p5",
+  "topic": "straight-lines",
+  "subtopic": "Equations of straight lines",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The points $A(-2, 11)$, $B(4, -1)$ and $C(k, -9)$ lie on the same straight line. Find the value of the constant $k$.",
+  "answer": "$k = 8$",
+  "accept": {
+   "kind": "number",
+   "value": 8
+  },
+  "check": {
+   "kind": "value",
+   "expr": "4 + (-9 + 1)/((-1 - 11)/(4 + 2))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "straight-lines-p6",
+  "topic": "straight-lines",
+  "subtopic": "Parallel and perpendicular lines",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The line through the points $P(-2, 1)$ and $Q(4, k)$ is perpendicular to the line $3x + 2y = 8$. Find the value of the constant $k$.",
+  "answer": "$k = 5$",
+  "accept": {
+   "kind": "number",
+   "value": 5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "1 + (4 + 2)*(-1/(-3/2))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "straight-lines-p7",
+  "topic": "straight-lines",
+  "subtopic": "Parallel and perpendicular lines",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "The line $l$ is perpendicular to the line $x - 3y + 6 = 0$ and passes through the point $(-3, 5)$. (a) Find an equation of $l$. (b) The line $l$ crosses the $x$-axis at $A$ and the $y$-axis at $B$, and $O$ is the origin. Find the exact area of triangle $OAB$. Give your answer to (b) as your answer.",
+  "answer": "$\\dfrac{8}{3}$ (the line is $y = -3x - 4$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "8/3"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.5*abs(5 - 3*3)*abs(-3 + 5/3)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "straight-lines-p8",
+  "topic": "straight-lines",
+  "subtopic": "Length and midpoint of a line segment",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "The point $M(2, -1)$ is the midpoint of the line segment $AB$. The point $A$ has coordinates $(-4, 3)$. Find the coordinates of $B$.",
+  "answer": "$(8, -5)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "8",
+     "-5"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "straight-lines-p9",
+  "topic": "straight-lines",
+  "subtopic": "Length and midpoint of a line segment",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The point $P$ lies on the $x$-axis and is the same distance from the point $A(1, 5)$ as it is from the point $B(7, -1)$. Find the coordinates of $P$.",
+  "answer": "$(2, 0)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "2",
+     "0"
+    ]
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "(x - 1)^2 + 25 - (x - 7)^2 - 1",
+   "range": [
+    -20,
+    20
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "straight-lines-p10",
+  "topic": "straight-lines",
+  "subtopic": "Length and midpoint of a line segment",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "The triangle $ABC$ has vertices $A(1, -2)$, $B(5, 0)$ and $C(3, 4)$. (a) Show that the triangle is isosceles. (b) Find the exact perimeter of the triangle, giving your answer in its simplest surd form. Give your answer to (b) as your answer.",
+  "answer": "$4\\sqrt{5} + 2\\sqrt{10}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "4sqrt(5) + 2sqrt(10)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(4^2 + 2^2) + sqrt(2^2 + 4^2) + sqrt(2^2 + 6^2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "straight-lines-p11",
+  "topic": "straight-lines",
+  "subtopic": "Modelling with straight lines",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "A pool that already has some water in it is filled at a constant rate. The depth of water is $45$ cm after $2$ hours of filling and $81$ cm after $5$ hours of filling. The filling stops when the depth reaches $150$ cm. Use a linear model to find the total time, in hours, for which the pool is filled.",
+  "answer": "$10.75$ hours (the model is $d = 12t + 21$)",
+  "accept": {
+   "kind": "number",
+   "value": 10.75,
+   "units": "hours"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "5 + (150 - 81)/((81 - 45)/(5 - 2))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "straight-lines-p12",
+  "topic": "straight-lines",
+  "subtopic": "Modelling with straight lines",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Two firms print leaflets. Firm A charges a fixed fee of £40 plus 12p for each leaflet. Firm B charges a fixed fee of £15 plus 17p for each leaflet. (a) For each firm, write down an equation for the cost, £$C$, of printing $n$ leaflets. (b) Find the value of $n$ for which the two firms charge the same amount. Give your answer to (b) as your answer.",
+  "answer": "$500$ (the equations are $C = 40 + 0.12n$ and $C = 15 + 0.17n$)",
+  "accept": {
+   "kind": "number",
+   "value": 500
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(40 - 15)/(0.17 - 0.12)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "straight-lines-e5",
+  "topic": "straight-lines",
+  "subtopic": "Equations of straight lines",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "The line $l_1$ passes through the points $(2, 6)$ and $(8, -3)$. (a) Find an equation of $l_1$ in the form $ax + by + c = 0$, where $a$, $b$ and $c$ are integers. The line $l_2$ has equation $y = x - 1$. The lines $l_1$ and $l_2$ meet at the point $P$. (b) Find the coordinates of $P$. The lines $l_1$ and $l_2$ cross the $x$-axis at the points $A$ and $B$ respectively. (c) Find the area of triangle $ABP$. Give your answer to (c) as your answer.",
+  "answer": "$7.5$ (with $l_1$: $3x + 2y - 18 = 0$, $P(4, 3)$, $A(6, 0)$ and $B(1, 0)$)",
+  "accept": {
+   "kind": "number",
+   "value": 7.5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.5*abs(6*(0 - 3) + 1*(3 - 0) + 4*(0 - 0))"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -2,
+    9
+   ],
+   "yRange": [
+    -4,
+    10
+   ],
+   "curves": [
+    {
+     "expr": "9 - 1.5x",
+     "label": "l₁"
+    },
+    {
+     "expr": "x - 1",
+     "label": "l₂"
+    }
+   ],
+   "points": [
+    {
+     "x": 6,
+     "y": 0,
+     "label": "A"
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "label": "B"
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "label": "P"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "straight-lines-e6",
+  "topic": "straight-lines",
+  "subtopic": "Equations of straight lines",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "The line $l$ passes through the point $(3, 4)$ and has gradient $m$, where $m < 0$. It crosses the $x$-axis at $A$ and the $y$-axis at $B$. (a) Find, in terms of $m$, the $x$-coordinate of $A$ and the $y$-coordinate of $B$. The area of triangle $OAB$, where $O$ is the origin, is $25$. (b) Show that $9m^2 + 26m + 16 = 0$. (c) Find the possible values of $m$. Give your answer to (c) as your answer.",
+  "answer": "$m = -2$ or $m = -\\dfrac{8}{9}$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "-2",
+    "-8/9"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "9x^2 + 26x + 16",
+   "range": [
+    -10,
+    10
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "straight-lines-e7",
+  "topic": "straight-lines",
+  "subtopic": "Parallel and perpendicular lines",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The line $l$ has equation $y = 2x - 1$ and the point $P$ has coordinates $(7, 3)$. (a) Find an equation of the line that passes through $P$ and is perpendicular to $l$. (b) Find the coordinates of the point where this line meets $l$. (c) Hence find the exact shortest distance from $P$ to $l$, giving your answer as a simplified surd. Give your answer to (c) as your answer.",
+  "answer": "$2\\sqrt{5}$ (the lines meet at $(3, 5)$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "2sqrt(5)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "abs(2*7 - 3 - 1)/sqrt(2^2 + 1^2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "straight-lines-e8",
+  "topic": "straight-lines",
+  "subtopic": "Parallel and perpendicular lines",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "The triangle $PQR$ has vertices $P(-3, 8)$, $Q(-3, -2)$ and $R(9, 4)$. (a) Find an equation of the line through $P$ that is perpendicular to $QR$. (b) Find an equation of the line through $Q$ that is perpendicular to $PR$. These two lines meet at the point $H$. (c) Find the coordinates of $H$. (d) Show that the line through $H$ and $R$ is perpendicular to $PQ$. Give your answer to (c) as your answer.",
+  "answer": "$(-1, 4)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "-1",
+     "4"
+    ]
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "(-2x + 2) - (3x + 7)",
+   "range": [
+    -10,
+    10
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "straight-lines-e9",
+  "topic": "straight-lines",
+  "subtopic": "Parallel and perpendicular lines",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "$ABCD$ is a rectangle. The point $A$ has coordinates $(1, 2)$ and the point $B$ has coordinates $(7, 5)$. (a) Find an equation of the line through $B$ and $C$, giving your answer in the form $ax + by + c = 0$, where $a$, $b$ and $c$ are integers. The point $C$ lies on the line with equation $y = x - 8$. (b) Find the coordinates of $C$. (c) Find the area of the rectangle $ABCD$. Give your answer to (c) as your answer.",
+  "answer": "$30$ (the line $BC$ is $2x + y - 19 = 0$ and $C$ is $(9, 1)$)",
+  "accept": {
+   "kind": "number",
+   "value": 30
+  },
+  "check": {
+   "kind": "value",
+   "expr": "abs((7 - 1)*(1 - 5) - (5 - 2)*(9 - 7))"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "straight-lines-e10",
+  "topic": "straight-lines",
+  "subtopic": "Length and midpoint of a line segment",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "$ABCD$ is a rhombus. The points $A(-3, -1)$ and $C(5, 5)$ are opposite vertices, and $B$ is the point $(-5, 10)$. (a) Find the coordinates of the midpoint of $AC$. (b) Hence find the coordinates of $D$. (c) Find the area of the rhombus. Give your answer to (c) as your answer.",
+  "answer": "$100$ (the midpoint is $(1, 2)$ and $D$ is $(7, -6)$)",
+  "accept": {
+   "kind": "number",
+   "value": 100
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.5*sqrt((5 + 3)^2 + (5 + 1)^2)*sqrt((7 + 5)^2 + (-6 - 10)^2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "straight-lines-e11",
+  "topic": "straight-lines",
+  "subtopic": "Length and midpoint of a line segment",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The point $A$ has coordinates $(3, 2)$. The point $P$ lies on the line $y = 2x + 1$ and has $x$-coordinate $p$. The length of $AP$ is $5\\sqrt{2}$. (a) Show that $p^2 - 2p - 8 = 0$. (b) Find the coordinates of the two possible positions of $P$. Give your answer to (b) as your answer.",
+  "answer": "$(4, 9)$ and $(-2, -3)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "4",
+     "9"
+    ],
+    [
+     "-2",
+     "-3"
+    ]
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "(x - 3)^2 + (2x + 1 - 2)^2 - 50",
+   "range": [
+    -20,
+    20
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "straight-lines-e12",
+  "topic": "straight-lines",
+  "subtopic": "Length and midpoint of a line segment",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "The points $A$, $B$ and $C$ have coordinates $(2, 7)$, $(-1, 3)$ and $(10, 1)$ respectively. (a) By finding the lengths of its sides, show that triangle $ABC$ has a right angle at $A$. (b) Find the area of triangle $ABC$. The point $M$ is the midpoint of $BC$, and the point $D$ is such that $M$ is also the midpoint of $AD$. (c) Find the coordinates of $D$. (d) State, with a reason, what type of quadrilateral $ABDC$ is. Give your answer to (c) as your answer.",
+  "answer": "$(7, -3)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "7",
+     "-3"
+    ]
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "straight-lines-e13",
+  "topic": "straight-lines",
+  "subtopic": "Modelling with straight lines",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "On one day, the air temperature on a mountain is $13.4$ °C at a height of $400$ m above sea level and $6.9$ °C at a height of $1400$ m above sea level. The temperature, $T$ °C, at a height of $h$ m above sea level is modelled as a linear function of $h$. (a) Find an equation for $T$ in terms of $h$. (b) Interpret the constant term in your equation. (c) Use the model to find the height at which the temperature is $0$ °C, giving your answer in metres to 3 significant figures. (d) Give a reason why the model may not be suitable for a height of $50\\,000$ m. Give your answer to (c) as your answer.",
+  "answer": "$2460$ m (the model is $T = 16 - 0.0065h$, so the temperature at sea level is $16$ °C; at $50\\,000$ m it would give about $-309$ °C, which is colder than is possible)",
+  "accept": {
+   "kind": "number",
+   "value": 2461.5384615384614,
+   "sf": 3,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "400 + 13.4/((13.4 - 6.9)/1000)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "straight-lines-e14",
+  "topic": "straight-lines",
+  "subtopic": "Modelling with straight lines",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "The height of a sunflower was measured at three times after it was planted out. It was $9.5$ cm after $2$ weeks, $17.5$ cm after $6$ weeks and $27.5$ cm after $11$ weeks. (a) Show that these measurements fit a linear model. (b) Find an equation for the height, $H$ cm, in terms of the time, $t$ weeks. (c) Interpret the gradient of your equation in context. The height, $K$ cm, of a second sunflower planted out at the same time is modelled by $K = 3.2t + 1.3$. (d) Find the value of $t$ at which the models give the two sunflowers the same height. (e) Give one reason why these linear models may not be suitable for large values of $t$. Give your answer to (d) as your answer.",
+  "answer": "$3.5$ (the first model is $H = 2t + 5.5$, so that sunflower grows $2$ cm each week; a sunflower does not keep growing at the same rate for ever)",
+  "accept": {
+   "kind": "number",
+   "value": 3.5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "((9.5 - 2*(17.5 - 9.5)/(6 - 2)) - 1.3)/(3.2 - (17.5 - 9.5)/(6 - 2))"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ }
+]

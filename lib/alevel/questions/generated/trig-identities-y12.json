@@ -1,0 +1,585 @@
+[
+ {
+  "id": "trig-identities-y12-w5",
+  "topic": "trig-identities-y12",
+  "subtopic": "Angles in all four quadrants",
+  "set": "warm-up",
+  "marks": 1,
+  "calculator": false,
+  "question": "Write down the angle $\\theta$, where $180^\\circ < \\theta < 360^\\circ$, for which $\\tan\\theta = \\tan 75^\\circ$.",
+  "answer": "$255°$",
+  "accept": {
+   "kind": "number",
+   "value": 255
+  },
+  "check": {
+   "kind": "roots",
+   "f": "tan(x) - tan(75)",
+   "range": [
+    180,
+    360
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-identities-y12-w6",
+  "topic": "trig-identities-y12",
+  "subtopic": "Exact values",
+  "set": "warm-up",
+  "marks": 1,
+  "calculator": false,
+  "question": "Without using a calculator, write down the exact value of $\\sin 225^\\circ$.",
+  "answer": "$-\\dfrac{\\sqrt{2}}{2}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "-sqrt(2)/2",
+   "or": [
+    "-1/sqrt(2)"
+   ]
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sin(5pi/4)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-identities-y12-w7",
+  "topic": "trig-identities-y12",
+  "subtopic": "The two identities",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Given that $5\\sin\\theta = 2\\cos\\theta$, find the exact value of $\\tan\\theta$.",
+  "answer": "$\\dfrac{2}{5}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "2/5"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-identities-y12-w8",
+  "topic": "trig-identities-y12",
+  "subtopic": "Solving simple equations",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Solve $\\tan x = -1$ for $-180^\\circ \\leqslant x \\leqslant 180^\\circ$.",
+  "answer": "$x = -45°, 135°$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "-45",
+    "135"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "tan(x) + 1",
+   "range": [
+    -180,
+    180
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-identities-y12-w9",
+  "topic": "trig-identities-y12",
+  "subtopic": "Harder equations and quadratics in trigonometry",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Without using a calculator, solve $2\\sin^2 x = 1$ for $0^\\circ \\leqslant x < 360^\\circ$.",
+  "answer": "$x = 45°, 135°, 225°, 315°$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "45",
+    "135",
+    "225",
+    "315"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "2(sin(x))^2 - 1",
+   "range": [
+    0,
+    360
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-identities-y12-w10",
+  "topic": "trig-identities-y12",
+  "subtopic": "Harder equations and quadratics in trigonometry",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Without using a calculator, solve $\\sin x\\,(2\\cos x - 1) = 0$ for $0^\\circ \\leqslant x < 360^\\circ$.",
+  "answer": "$x = 0°, 60°, 180°, 300°$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "0",
+    "60",
+    "180",
+    "300"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "sin(x)*(2cos(x) - 1)",
+   "range": [
+    0,
+    359.5
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-identities-y12-p5",
+  "topic": "trig-identities-y12",
+  "subtopic": "Angles in all four quadrants",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "Given that $\\sin 35^\\circ = p$, express $\\sin 145^\\circ + 2\\sin 325^\\circ - 3\\sin 215^\\circ$ in terms of $p$, as a single term.",
+  "answer": "$2p$",
+  "accept": {
+   "kind": "expression",
+   "expr": "2p",
+   "form": "simplified"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-identities-y12-p6",
+  "topic": "trig-identities-y12",
+  "subtopic": "Angles in all four quadrants",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "The diagram shows the point $P(-5, 12)$ and the origin $O$. The angle $\\theta$ is measured anticlockwise from the positive $x$-axis to the line $OP$, with $0^\\circ < \\theta < 360^\\circ$. Find the exact value of $\\sin\\theta + \\cos\\theta$.",
+  "answer": "$\\dfrac{7}{13}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "7/13"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sin(pi - arctan(12/5)) + cos(pi - arctan(12/5))"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -8,
+    6
+   ],
+   "yRange": [
+    -2,
+    14
+   ],
+   "curves": [],
+   "points": [
+    {
+     "x": -5,
+     "y": 12,
+     "label": "P(−5, 12)"
+    },
+    {
+     "x": 0,
+     "y": 0,
+     "label": "O"
+    }
+   ],
+   "lines": [
+    {
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      -5,
+      12
+     ]
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-identities-y12-p7",
+  "topic": "trig-identities-y12",
+  "subtopic": "Angles in all four quadrants",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Find the set of values of $x$, where $0^\\circ \\leqslant x \\leqslant 360^\\circ$, for which both $\\sin x < 0$ and $\\cos x > \\dfrac{1}{2}$.",
+  "answer": "$300° < x < 360°$",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     300,
+     360,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-identities-y12-p8",
+  "topic": "trig-identities-y12",
+  "subtopic": "Exact values",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "Without using a calculator, find the exact value of $\\sin 240^\\circ \\tan 330^\\circ + \\cos 180^\\circ$.",
+  "answer": "$-\\dfrac{1}{2}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "-1/2"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sin(4pi/3)*tan(11pi/6) + cos(pi)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-identities-y12-p9",
+  "topic": "trig-identities-y12",
+  "subtopic": "Exact values",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "In triangle $ABC$, $AB = AC = 10$ cm and angle $BAC = 120^\\circ$. Without using a calculator, find the exact length of $BC$, in cm.",
+  "answer": "$10\\sqrt{3}$ cm",
+  "accept": {
+   "kind": "exact",
+   "expr": "10sqrt(3)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(200 - 200cos(2pi/3))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-identities-y12-p10",
+  "topic": "trig-identities-y12",
+  "subtopic": "Exact values",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Without using a calculator, find the exact value of $\\dfrac{1}{1 - \\tan 30^\\circ}$. Give your answer in the form $\\dfrac{a + \\sqrt{b}}{c}$, where $a$, $b$ and $c$ are integers and the fraction is in its lowest terms.",
+  "answer": "$\\dfrac{3 + \\sqrt{3}}{2}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "(3 + sqrt(3))/2"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "1/(1 - tan(pi/6))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-identities-y12-p11",
+  "topic": "trig-identities-y12",
+  "subtopic": "The two identities",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "Given that $\\sin\\theta + \\cos\\theta = \\dfrac{6}{5}$, find the exact value of $\\sin\\theta\\cos\\theta$.",
+  "answer": "$\\dfrac{11}{50}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "11/50"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sin(arcsin(6/(5sqrt(2))) - pi/4)*cos(arcsin(6/(5sqrt(2))) - pi/4)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-identities-y12-p12",
+  "topic": "trig-identities-y12",
+  "subtopic": "Harder equations and quadratics in trigonometry",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "Solve $\\tan^2 x - 2\\tan x - 3 = 0$ for $0^\\circ \\leqslant x < 360^\\circ$. Give your answers in degrees, to 1 decimal place where they are not exact.",
+  "answer": "$x = 71.6°, 135°, 251.6°, 315°$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "71.6",
+    "135",
+    "251.6",
+    "315"
+   ],
+   "tolerance": 0.05
+  },
+  "check": {
+   "kind": "roots",
+   "f": "(tan(x))^2 - 2tan(x) - 3",
+   "range": [
+    0,
+    360
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-identities-y12-e5",
+  "topic": "trig-identities-y12",
+  "subtopic": "Angles in all four quadrants",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "Given that $\\sin\\theta = -\\dfrac{2}{3}$ and $\\tan\\theta > 0$, where $0^\\circ < \\theta < 360^\\circ$, (a) explain why $180^\\circ < \\theta < 270^\\circ$; (b) find the exact value of $\\cos\\theta$; (c) find the exact value of $\\tan\\theta + \\cos\\theta$, giving your answer as a single fraction with a rational denominator. Give your answer to (c) as your answer.",
+  "answer": "$\\dfrac{\\sqrt{5}}{15}$ (with $\\cos\\theta = -\\dfrac{\\sqrt{5}}{3}$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "sqrt(5)/15"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "tan(pi + arcsin(2/3)) + cos(pi + arcsin(2/3))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-identities-y12-e6",
+  "topic": "trig-identities-y12",
+  "subtopic": "Angles in all four quadrants",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The angle $\\alpha$ is obtuse and $\\cos\\alpha = -\\dfrac{8}{17}$. The angle $\\beta$ is reflex and $\\tan\\beta = \\dfrac{3}{4}$. Without using a calculator, (a) find the exact value of $\\sin\\alpha$; (b) find the exact values of $\\sin\\beta$ and $\\cos\\beta$; (c) find the exact value of $\\sin\\alpha\\cos\\beta + \\cos\\alpha\\sin\\beta$. Give your answer to (c) as your answer.",
+  "answer": "$-\\dfrac{36}{85}$ (with $\\sin\\alpha = \\dfrac{15}{17}$, $\\sin\\beta = -\\dfrac{3}{5}$ and $\\cos\\beta = -\\dfrac{4}{5}$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "-36/85"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sin(arccos(-8/17) + pi + arctan(3/4))"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "trig-identities-y12-e7",
+  "topic": "trig-identities-y12",
+  "subtopic": "Exact values",
+  "set": "exam",
+  "marks": 5,
+  "calculator": false,
+  "question": "Do not use a calculator in this question. (a) Show that $\\sin 60^\\circ - \\tan 30^\\circ = \\dfrac{\\sqrt{3}}{6}$. (b) Hence solve the equation $x\\sin 60^\\circ = 3 + x\\tan 30^\\circ$, giving your answer in the form $k\\sqrt{3}$, where $k$ is an integer. Give your answer to (b) as your answer.",
+  "answer": "$6\\sqrt{3}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "6sqrt(3)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "3/(sin(pi/3) - tan(pi/6))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-identities-y12-e8",
+  "topic": "trig-identities-y12",
+  "subtopic": "Exact values",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "In the trapezium $ABCD$, $AB$ is parallel to $DC$, and $AB$ is longer than $DC$. $AD = 6\\sqrt{2}$ cm, $DC = 5$ cm, angle $DAB = 45^\\circ$ and angle $ABC = 30^\\circ$. Without using a calculator, (a) show that the perpendicular distance between $AB$ and $DC$ is $6$ cm; (b) find the exact length of $AB$; (c) find the exact area of the trapezium, in cm², in the form $a + b\\sqrt{3}$, where $a$ and $b$ are integers. Give your answer to (c) as your answer.",
+  "answer": "$48 + 18\\sqrt{3}$ cm² (with $AB = 11 + 6\\sqrt{3}$ cm)",
+  "accept": {
+   "kind": "exact",
+   "expr": "48 + 18sqrt(3)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "5*6 + 0.5*6*6/tan(pi/4) + 0.5*6*6/tan(pi/6)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-identities-y12-e9",
+  "topic": "trig-identities-y12",
+  "subtopic": "Exact values",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "In triangle $ABC$, angle $ABC = 45^\\circ$, angle $ACB = 30^\\circ$ and $BC = 12$ cm. The point $D$ lies on $BC$ so that $AD$ is perpendicular to $BC$, and $AD = h$ cm. Without using a calculator, (a) show that $h\\left(1 + \\sqrt{3}\\right) = 12$; (b) find the exact value of $h$, with a rational denominator; (c) find the exact area of triangle $ABC$, in cm², in the form $a\\sqrt{3} + b$, where $a$ and $b$ are integers. Give your answer to (c) as your answer.",
+  "answer": "$36\\sqrt{3} - 36$ cm² (with $h = 6\\sqrt{3} - 6$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "36sqrt(3) - 36"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.5*12^2*sin(pi/4)*sin(pi/6)/sin(105pi/180)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "trig-identities-y12-e10",
+  "topic": "trig-identities-y12",
+  "subtopic": "The two identities",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "(a) Prove that $\\dfrac{1 - \\tan^2 x}{1 + \\tan^2 x} \\equiv 2\\cos^2 x - 1$, for $\\cos x \\neq 0$. (b) Hence solve the equation $\\dfrac{1 - \\tan^2 x}{1 + \\tan^2 x} = \\dfrac{1}{2}$ for $0^\\circ \\leqslant x < 360^\\circ$. Give your answer to (b) as your answer.",
+  "answer": "$x = 30°, 150°, 210°, 330°$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "30",
+    "150",
+    "210",
+    "330"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "(1 - (tan(x))^2)/(1 + (tan(x))^2) - 0.5",
+   "range": [
+    0,
+    360
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-identities-y12-e11",
+  "topic": "trig-identities-y12",
+  "subtopic": "The two identities",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "(a) Prove that $\\tan x + \\dfrac{1}{\\tan x} \\equiv \\dfrac{1}{\\sin x\\cos x}$, for $\\sin x \\neq 0$ and $\\cos x \\neq 0$. (b) An acute angle $x$ satisfies $\\tan x + \\dfrac{1}{\\tan x} = 4$. By considering $(\\sin x + \\cos x)^2$, find the exact value of $\\sin x + \\cos x$. Give your answer to (b) as your answer.",
+  "answer": "$\\dfrac{\\sqrt{6}}{2}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "sqrt(6)/2",
+   "or": [
+    "sqrt(3/2)",
+    "sqrt(3)/sqrt(2)"
+   ]
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sin(arctan(2 + sqrt(3))) + cos(arctan(2 + sqrt(3)))"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "trig-identities-y12-e12",
+  "topic": "trig-identities-y12",
+  "subtopic": "Solving simple equations",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "Without using a calculator, solve $2\\sin(3x + 15^\\circ) = \\sqrt{2}$ for $0^\\circ \\leqslant x \\leqslant 180^\\circ$.",
+  "answer": "$x = 10°, 40°, 130°, 160°$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "10",
+    "40",
+    "130",
+    "160"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "2sin(3x + 15) - sqrt(2)",
+   "range": [
+    0,
+    180
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-identities-y12-e13",
+  "topic": "trig-identities-y12",
+  "subtopic": "Solving simple equations",
+  "set": "exam",
+  "marks": 5,
+  "calculator": true,
+  "question": "(a) Show that the equation $5\\sin 2x = 4\\cos 2x$ can be written as $\\tan 2x = 0.8$. (b) Hence solve $5\\sin 2x = 4\\cos 2x$ for $0^\\circ \\leqslant x \\leqslant 180^\\circ$, giving your answers to 1 decimal place. Give your answer to (b) as your answer.",
+  "answer": "$x = 19.3°, 109.3°$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "19.3",
+    "109.3"
+   ],
+   "tolerance": 0.05
+  },
+  "check": {
+   "kind": "roots",
+   "f": "5sin(2x) - 4cos(2x)",
+   "range": [
+    0,
+    180
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-identities-y12-e14",
+  "topic": "trig-identities-y12",
+  "subtopic": "Solving simple equations",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "(a) Solve $3\\cos(x + 20^\\circ) + 2 = 0$ for $0^\\circ \\leqslant x < 360^\\circ$, giving your answers to 1 decimal place. (b) Hence, or otherwise, solve $3\\cos(2y + 20^\\circ) + 2 = 0$ for $0^\\circ \\leqslant y < 360^\\circ$, giving your answers to 1 decimal place. Give your answer to (b) as your answer.",
+  "answer": "$y = 55.9°, 104.1°, 235.9°, 284.1°$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "55.9",
+    "104.1",
+    "235.9",
+    "284.1"
+   ],
+   "tolerance": 0.05
+  },
+  "check": {
+   "kind": "roots",
+   "f": "3cos(2x + 20) + 2",
+   "range": [
+    0,
+    360
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ }
+]

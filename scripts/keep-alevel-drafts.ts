@@ -60,6 +60,22 @@ async function keep(name: string, dryRun: boolean) {
   const { solutionAgrees } = await import("../lib/alevel/agree");
   const { repairLatex, saveSolution } = await import("../lib/alevel/solutions");
   const { fromJson } = await import("../lib/alevel/questions/generated/from-json");
+  const { default: katex } = await import("katex");
+  /** Maths in the working that a student would see as an error: unpaired $, bare LaTeX, or a piece KaTeX can't draw. */
+  const badMaths = (steps: string[]) =>
+    steps.find((step) => {
+      const parts = repairLatex(step).split("$");
+      if (parts.length % 2 === 0) return true;
+      return parts.some((part, i) => {
+        if (i % 2 === 0) return /\\[a-z]/i.test(part);
+        try {
+          katex.renderToString(part, { throwOnError: true, strict: false });
+          return false;
+        } catch {
+          return true;
+        }
+      });
+    });
   const dir = path.join(OUT, name);
   const pending = fromJson(read(path.join(dir, "pending.json")));
   type Solved = { steps?: string[]; finalAnswer?: string; correct?: boolean; problems?: string };
@@ -68,7 +84,9 @@ async function keep(name: string, dryRun: boolean) {
   for (const q of pending) {
     const s = solved[q.id];
     const agrees = q.accept.kind === "self" ? s?.correct === true : !!s?.steps?.length && !!s.finalAnswer && solutionAgrees(s.finalAnswer, q.accept);
-    if (agrees) kept.push(q);
+    const bad = agrees && s.steps ? badMaths(s.steps) : undefined;
+    if (bad) console.log(`✗ ${q.id}: its working can't be shown: ${bad}`);
+    else if (agrees) kept.push(q);
     else console.log(`✗ ${q.id}: ${s ? `solver says "${s.finalAnswer ?? s.problems}", the draft says "${q.answer.slice(0, 80)}"` : "not solved"}`);
   }
   console.log(`${kept.length} of ${pending.length} agree.`);

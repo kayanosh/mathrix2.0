@@ -1,0 +1,512 @@
+[
+ {
+  "id": "exponentials-logs-w5",
+  "topic": "exponentials-logs",
+  "subtopic": "Exponential functions and e^x",
+  "set": "warm-up",
+  "marks": 1,
+  "calculator": false,
+  "question": "Write down the coordinates of the point where the curve $y = 2e^{-x} + 7$ meets the $y$-axis.",
+  "answer": "$(0, 9)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "0",
+     "9"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "exponentials-logs-w6",
+  "topic": "exponentials-logs",
+  "subtopic": "Logarithms and the laws of logarithms",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Given that $2\\log_a 6 - \\log_a 4 = \\log_a n$, where $a > 1$, find the value of $n$.",
+  "answer": "$9$",
+  "accept": {
+   "kind": "number",
+   "value": 9
+  },
+  "check": {
+   "kind": "value",
+   "expr": "exp(2ln(6) - ln(4))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "exponentials-logs-w7",
+  "topic": "exponentials-logs",
+  "subtopic": "Solving equations with exponentials",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "Solve $2^{x - 3} = 50$, giving your answer to 3 significant figures.",
+  "answer": "$x = 8.64$",
+  "accept": {
+   "kind": "number",
+   "value": 8.643856189774723,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "ln(400)/ln(2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "exponentials-logs-w8",
+  "topic": "exponentials-logs",
+  "subtopic": "Natural logarithms",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Solve $\\ln(3x - 1) = 2$, giving your answer in exact form.",
+  "answer": "$x = \\dfrac{e^2 + 1}{3}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "(e^2 + 1)/3"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(exp(2) + 1)/3"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "exponentials-logs-w9",
+  "topic": "exponentials-logs",
+  "subtopic": "Logarithms to estimate parameters",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Two variables $x$ and $y$ are connected by $y = ab^x$, where $a$ and $b$ are constants. The graph of $\\log_{10} y$ against $x$ is a straight line with gradient $0.3$ that meets the vertical axis at $(0, 2)$. Find the value of $a$.",
+  "answer": "$100$",
+  "accept": {
+   "kind": "number",
+   "value": 100
+  },
+  "check": {
+   "kind": "value",
+   "expr": "10^2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "exponentials-logs-w10",
+  "topic": "exponentials-logs",
+  "subtopic": "Exponential modelling",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "The mass, $m$ mg, of a medicine left in a patient's blood $t$ hours after an injection is modelled by $m = 80e^{-0.25t}$. Find the mass left after $6$ hours, in mg to 3 significant figures.",
+  "answer": "$17.9$ mg",
+  "accept": {
+   "kind": "number",
+   "value": 17.850412811874385,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "80/exp(1.5)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "exponentials-logs-p5",
+  "topic": "exponentials-logs",
+  "subtopic": "Exponential functions and e^x",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The curve $y = ka^x$, where $k$ and $a$ are positive constants, passes through the points $(1, 12)$ and $(3, 108)$. (a) Find the values of $k$ and $a$. (b) Find the exact value of $y$ when $x = -2$. Give your answer to (b) as your answer.",
+  "answer": "$\\dfrac{4}{9}$ (with $k = 4$ and $a = 3$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "4/9"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "12*(108/12)^(-3/2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "exponentials-logs-p6",
+  "topic": "exponentials-logs",
+  "subtopic": "Exponential functions and e^x",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The curve $C$ has equation $y = e^{3x} - 2$. The tangent to $C$ at the point where $C$ crosses the $y$-axis meets the $x$-axis at the point $T$. Find the exact $x$-coordinate of $T$.",
+  "answer": "$\\dfrac{1}{3}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "1/3"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "exponentials-logs-p7",
+  "topic": "exponentials-logs",
+  "subtopic": "Logarithms and the laws of logarithms",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "Given that $p = \\log_2 3$, express $\\log_2 72$ in terms of $p$.",
+  "answer": "$3 + 2p$",
+  "accept": {
+   "kind": "expression",
+   "expr": "3 + 2p"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "exponentials-logs-p8",
+  "topic": "exponentials-logs",
+  "subtopic": "Solving equations with exponentials",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "Solve $4 \\times 3^{2x + 1} = 100$, giving your answer to 3 significant figures.",
+  "answer": "$x = 0.965$",
+  "accept": {
+   "kind": "number",
+   "value": 0.9649735207179273,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "ln(25/3)/ln(9)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "exponentials-logs-p9",
+  "topic": "exponentials-logs",
+  "subtopic": "Natural logarithms",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "Given that $y = 4e^{3x} - 1$, express $x$ in terms of $y$.",
+  "answer": "$x = \\dfrac{1}{3}\\ln\\left(\\dfrac{y + 1}{4}\\right)$",
+  "accept": {
+   "kind": "expression",
+   "expr": "ln((y + 1)/4)/3"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "exponentials-logs-p10",
+  "topic": "exponentials-logs",
+  "subtopic": "Logarithms to estimate parameters",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Two positive variables $x$ and $y$ are connected by $y = kx^n$, where $k$ and $n$ are constants. The graph of $\\ln y$ against $\\ln x$ is a straight line with gradient $-2$ that passes through the point $(0, \\ln 48)$. (a) Write down the values of $k$ and $n$. (b) Find the value of $x$ when $y = 3$. Give your answer to (b) as your answer.",
+  "answer": "$4$ (with $k = 48$ and $n = -2$)",
+  "accept": {
+   "kind": "number",
+   "value": 4
+  },
+  "check": {
+   "kind": "value",
+   "expr": "exp((ln(48) - ln(3))/2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "exponentials-logs-p11",
+  "topic": "exponentials-logs",
+  "subtopic": "Exponential modelling",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "The temperature, $\\theta$ °C, of a cup of tea $t$ minutes after it is made is modelled by $\\theta = 20 + 65e^{-0.04t}$. Find the time taken for the tea to cool to $45$ °C, in minutes to 3 significant figures.",
+  "answer": "$23.9$ minutes",
+  "accept": {
+   "kind": "number",
+   "value": 23.88778612568591,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "25ln(2.6)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "exponentials-logs-p12",
+  "topic": "exponentials-logs",
+  "subtopic": "Exponential modelling",
+  "set": "practice",
+  "marks": 3,
+  "calculator": true,
+  "question": "The number of rabbits, $N$, on an island $t$ years after they were first counted is modelled by $N = 300e^{0.15t}$. Find the rate at which the number of rabbits is increasing when $t = 5$, in rabbits per year to 3 significant figures.",
+  "answer": "$95.3$ rabbits per year",
+  "accept": {
+   "kind": "number",
+   "value": 95.26500074757037,
+   "sf": 3
+  },
+  "check": {
+   "kind": "gradient",
+   "f": "300exp(0.15x)",
+   "at": "5"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "exponentials-logs-e5",
+  "topic": "exponentials-logs",
+  "subtopic": "Exponential functions and e^x",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "The curve $C$ has equation $y = 10 - 4e^{-\\frac{1}{2}x}$. (a) Write down the equation of the asymptote to $C$. (b) The gradient of $C$ at the point $P$ is $\\dfrac{1}{2}$. Show that the $x$-coordinate of $P$ is $4\\ln 2$. (c) The tangent to $C$ at $P$ meets the $y$-axis at the point $Q$. Find the exact $y$-coordinate of $Q$, in the form $a - b\\ln 2$, where $a$ and $b$ are integers. Give your answer to (c) as your answer.",
+  "answer": "$9 - 2\\ln 2$ (the asymptote is $y = 10$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "9 - 2ln(2)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "10 - 4exp(-2ln(2)) - 0.5*4ln(2)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "exponentials-logs-e6",
+  "topic": "exponentials-logs",
+  "subtopic": "Logarithms and the laws of logarithms",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "(a) Show that the equation $2\\log_2 (x + 3) - \\log_2 x = 4$ can be written as $x^2 - 10x + 9 = 0$. (b) Hence find all the solutions of $2\\log_2 (x + 3) - \\log_2 x = 4$, checking that each one is valid. Give your answer to (b) as your answer.",
+  "answer": "$x = 1, 9$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "1",
+    "9"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "(2ln(x + 3) - ln(x))/ln(2) - 4",
+   "range": [
+    0.01,
+    60
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "exponentials-logs-e7",
+  "topic": "exponentials-logs",
+  "subtopic": "Logarithms and the laws of logarithms",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The positive numbers $x$ and $y$ satisfy the simultaneous equations $2\\log_5 x - \\log_5 y = 1$ and $y = 2x + 15$. (a) Show that $x^2 = 5y$. (b) Hence solve the simultaneous equations, explaining why there is only one solution. Give the value of $y$ as your answer.",
+  "answer": "$45$ (with $x = 15$; the other root of the quadratic, $x = -5$, is not positive)",
+  "accept": {
+   "kind": "number",
+   "value": 45
+  },
+  "check": {
+   "kind": "roots",
+   "f": "2ln((x - 15)/2)/ln(5) - ln(x)/ln(5) - 1",
+   "range": [
+    15.5,
+    200
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "exponentials-logs-e8",
+  "topic": "exponentials-logs",
+  "subtopic": "Solving equations with exponentials",
+  "set": "exam",
+  "marks": 6,
+  "calculator": true,
+  "question": "(a) Using the substitution $u = 2^x$, show that the equation $2^x + 12 \\times 2^{-x} = 8$ can be written as $u^2 - 8u + 12 = 0$. (b) Hence solve $2^x + 12 \\times 2^{-x} = 8$, giving any answer that is not exact to 3 significant figures. Give your answer to (b) as your answer.",
+  "answer": "$x = 1, 2.58$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "1",
+    "ln(6)/ln(2)"
+   ],
+   "tolerance": 0.005
+  },
+  "check": {
+   "kind": "roots",
+   "f": "2^x + 12*2^(-x) - 8",
+   "range": [
+    -5,
+    8
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "exponentials-logs-e9",
+  "topic": "exponentials-logs",
+  "subtopic": "Solving equations with exponentials",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "The diagram shows the curves $y = 4^x$ and $y = 3(2^x) + 10$, which intersect at the point $P$. (a) Show that the $x$-coordinate of $P$ satisfies $u^2 - 3u - 10 = 0$, where $u = 2^x$. (b) Explain why the curves intersect at only one point. (c) Find the $x$-coordinate of $P$, to 3 significant figures. Give your answer to (c) as your answer.",
+  "answer": "$2.32$ (since $2^x > 0$, only $u = 5$ is possible)",
+  "accept": {
+   "kind": "number",
+   "value": 2.321928094887362,
+   "sf": 3
+  },
+  "check": {
+   "kind": "roots",
+   "f": "4^x - 3*2^x - 10",
+   "range": [
+    -5,
+    6
+   ]
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -2,
+    3
+   ],
+   "yRange": [
+    -2,
+    40
+   ],
+   "curves": [
+    {
+     "expr": "4^x",
+     "label": "y = 4ˣ"
+    },
+    {
+     "expr": "3*2^x + 10",
+     "label": "y = 3(2ˣ) + 10"
+    }
+   ],
+   "points": [
+    {
+     "x": 2.321928094887362,
+     "y": 25,
+     "label": "P"
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "exponentials-logs-e10",
+  "topic": "exponentials-logs",
+  "subtopic": "Natural logarithms",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The curve $C$ has equation $y = \\ln(2x - 5)$, $x > \\dfrac{5}{2}$. (a) Write down the equation of the asymptote to $C$. (b) The line $y = 1$ meets $C$ at $P$, and the line $y = 3$ meets $C$ at $Q$. Find the exact $x$-coordinates of $P$ and $Q$. (c) Find the exact gradient of the line $PQ$, as a single fraction in terms of $e$. Give your answer to (c) as your answer.",
+  "answer": "$\\dfrac{4}{e^3 - e}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "4/(e^3 - e)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(3 - 1)/((exp(3) + 5)/2 - (exp(1) + 5)/2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "exponentials-logs-e11",
+  "topic": "exponentials-logs",
+  "subtopic": "Natural logarithms",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "(a) Show that the equation $3e^x - 8e^{-x} = 10$ can be written as $3e^{2x} - 10e^x - 8 = 0$. (b) Hence find the exact solution of $3e^x - 8e^{-x} = 10$, giving your answer in the form $k\\ln 2$, where $k$ is an integer. Give your answer to (b) as your answer.",
+  "answer": "$x = 2\\ln 2$",
+  "accept": {
+   "kind": "exact",
+   "expr": "2ln(2)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "ln((10 + sqrt(100 + 96))/6)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "exponentials-logs-e12",
+  "topic": "exponentials-logs",
+  "subtopic": "Natural logarithms",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "The curves $y = 2\\ln x$ and $y = \\ln(5x - 6)$, for $x > \\dfrac{6}{5}$, intersect at the points $A$ and $B$. (a) Find the $x$-coordinates of $A$ and $B$. (b) Show that the gradient of the line $AB$ is $\\ln\\left(\\dfrac{9}{4}\\right)$. (c) The line $AB$ meets the $y$-axis at the point $C$. Find the exact $y$-coordinate of $C$, as a single logarithm. Give your answer to (c) as your answer.",
+  "answer": "$\\ln\\left(\\dfrac{64}{81}\\right)$ (the $x$-coordinates are $2$ and $3$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "ln(64/81)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2ln(3) - 3*(2ln(3) - 2ln(2))"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "exponentials-logs-e13",
+  "topic": "exponentials-logs",
+  "subtopic": "Logarithms to estimate parameters",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A biologist models the rate, $P$ watts, at which an animal of mass $M$ kg uses energy when it is resting by $P = aM^b$, where $a$ and $b$ are constants. (a) Show that the graph of $\\log_{10} P$ against $\\log_{10} M$ is a straight line. The line of best fit for her data passes through $(0.4, 0.82)$ and $(2, 2.02)$. (b) Find the value of $b$, and the value of $a$ to 3 significant figures. (c) Use the model to estimate the mass of an animal that uses energy at a rate of $250$ watts when it is resting, in kg to 3 significant figures. Give your answer to (c) as your answer.",
+  "answer": "$319$ kg (with $b = 0.75$ and $a = 10^{0.52} \\approx 3.31$)",
+  "accept": {
+   "kind": "number",
+   "value": 319.095009120249,
+   "sf": 3,
+   "units": "kg"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "100*(250/10^2.02)^(4/3)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "exponentials-logs-e14",
+  "topic": "exponentials-logs",
+  "subtopic": "Exponential modelling",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "The value, £$V$, of a van $t$ years after it was bought is modelled by $V = 24\\,000e^{-kt}$, where $k$ is a constant. After $2$ years the van is worth £$18\\,000$. (a) Show that $k = \\dfrac{1}{2}\\ln\\left(\\dfrac{4}{3}\\right)$. (b) The value, £$W$, of a car bought on the same day as the van is modelled by $W = 15\\,000e^{-0.08t}$. Use the exact value of $k$ to find the value of $t$ when the van and the car are worth the same amount, to 3 significant figures. Give your answer to (b) as your answer.",
+  "answer": "$7.36$",
+  "accept": {
+   "kind": "number",
+   "value": 7.362092738951,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "ln(24/15)/(ln(sqrt(4/3)) - 0.08)"
+  },
+  "source": "ai-checked"
+ }
+]

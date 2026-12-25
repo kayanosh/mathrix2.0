@@ -21,11 +21,11 @@
    ]
   },
   {
-   "id": "proof-y12-e1",
+   "id": "proof-y12-e2",
    "steps": null
   },
   {
-   "id": "proof-y12-e2",
+   "id": "proof-y12-e8",
    "steps": null
   }
  ],
@@ -56,22 +56,22 @@
    ]
   },
   {
-   "id": "indices-surds-e1",
-   "steps": [
-    "Divide the area by the width: $L=\\dfrac{10+4\\sqrt{2}}{2+\\sqrt{2}}$.",
-    "Rationalise the denominator: $L=\\dfrac{(10+4\\sqrt{2})(2-\\sqrt{2})}{(2+\\sqrt{2})(2-\\sqrt{2})}$.",
-    "Simplify to get $L=\\dfrac{12-2\\sqrt{2}}{2}=6-\\sqrt{2}$ cm.",
-    "By Pythagoras, the diagonal satisfies $d^2=(6-\\sqrt{2})^2+(2+\\sqrt{2})^2$.",
-    "Expand and collect terms: $d^2=(38-12\\sqrt{2})+(6+4\\sqrt{2})=44-8\\sqrt{2}$ cm²."
-   ]
-  },
-  {
    "id": "indices-surds-e3",
    "steps": [
     "Simplify $\\sqrt{12}=2\\sqrt{3}$.",
     "Collect the $x$ terms to get $(\\sqrt{3}-1)x=6$.",
     "Divide and rationalise: $x=\\frac{6}{\\sqrt{3}-1}\\times\\frac{\\sqrt{3}+1}{\\sqrt{3}+1}$.",
     "Simplify: $x=\\frac{6(\\sqrt{3}+1)}{3-1}=3+3\\sqrt{3}$."
+   ]
+  },
+  {
+   "id": "indices-surds-e11",
+   "steps": [
+    "(a) $AC^2 = (\\sqrt{7} + \\sqrt{3})^2 + (\\sqrt{7} - \\sqrt{3})^2 = 20$",
+    "$AC = 2\\sqrt{5}$ cm",
+    "(b) Area $= \\dfrac{1}{2}(\\sqrt{7} + \\sqrt{3})(\\sqrt{7} - \\sqrt{3}) = 2$ cm²",
+    "(c) Using base $AC$: $\\dfrac{1}{2} \\times 2\\sqrt{5} \\times d = 2$",
+    "$d = \\dfrac{2}{\\sqrt{5}} = \\dfrac{2\\sqrt{5}}{5}$"
    ]
   }
  ],
@@ -114,13 +114,13 @@
    ]
   },
   {
-   "id": "quadratics-e2",
+   "id": "quadratics-e14",
    "steps": [
-    "(a) Complete the square: $x^2-4x+1=(x-2)^2-4+1=(x-2)^2-3$.",
-    "(b) The square is zero at $x=2$, so the minimum point is $(2,-3)$.",
-    "(c) On the $x$-axis, $y=0$, so $(x-2)^2=3$.",
-    "Taking square roots gives $x=2-\\sqrt{3}$ or $x=2+\\sqrt{3}$.",
-    "Subtract the smaller $x$-coordinate from the larger: $AB=(2+\\sqrt{3})-(2-\\sqrt{3})=2\\sqrt{3}$."
+    "(a) $2u - \\dfrac{15}{u} = 7$; multiply by $u$: $2u^2 - 7u - 15 = 0$",
+    "(b) $(2u + 3)(u - 5) = 0$",
+    "$u = 5$ or $u = -\\dfrac{3}{2}$",
+    "(c) $u = \\sqrt{x} > 0$, so $u = -\\dfrac{3}{2}$ is rejected",
+    "$\\sqrt{x} = 5 \\Rightarrow x = 25$, the only solution"
    ]
   }
  ],
@@ -163,14 +163,13 @@
    ]
   },
   {
-   "id": "equations-inequalities-e3",
+   "id": "equations-inequalities-e10",
    "steps": [
-    "At the intersections, $4-x^2=x+2$.",
-    "Rearrange and factorise: $x^2+x-2=(x+2)(x-1)=0$.",
-    "So $x=-2$ or $x=1$.",
-    "Substitute into $y=x+2$ to get $(-2,0)$ and $(1,3)$.",
-    "Between the intersections, the curve is above the line: $(4-x^2)-(x+2)=(x+2)(1-x)\\ge 0$.",
-    "Include both boundaries: $x+2\\le y\\le 4-x^2$."
+    "(a) $48 + 0.15x < 30 + 0.24x$",
+    "$18 < 0.09x$, so $x > 200$",
+    "(b) $48 + 0.15x \\leqslant 84$",
+    "$0 \\leqslant x \\leqslant 240$",
+    "(c) Both: $200 < x \\leqslant 240$"
    ]
   }
  ],
@@ -303,18 +302,6 @@
    ]
   },
   {
-   "id": "straight-lines-e1",
-   "steps": [
-    "The midpoint of $AB$ is $M=\\left(\\frac{-2+4}{2},\\frac{3+7}{2}\\right)=(1,5)$.",
-    "The gradient of $AB$ is $\\frac{7-3}{4-(-2)}=\\frac23$, so the perpendicular gradient is $-\\frac32$.",
-    "The perpendicular bisector is $y-5=-\\frac32(x-1)$, which rearranges to $3x+2y-13=0$.",
-    "At $C$, $y=0$, so $3x=13$ and $C=\\left(\\frac{13}{3},0\\right)$.",
-    "The base length is $AB=\\sqrt{6^2+4^2}=2\\sqrt{13}$.",
-    "Since $CM$ is perpendicular to $AB$, the height is $CM=\\sqrt{\\left(\\frac{13}{3}-1\\right)^2+5^2}=\\frac{5\\sqrt{13}}{3}$.",
-    "The area is $\\frac12\\times 2\\sqrt{13}\\times\\frac{5\\sqrt{13}}{3}=\\frac{65}{3}$ square units."
-   ]
-  },
-  {
    "id": "straight-lines-e2",
    "steps": [
     "Using the distance formula, $(5-k)^2+(-4-2)^2=10^2$.",
@@ -323,6 +310,15 @@
     "The midpoint of $AB$ is $\\left(\\frac{-3+5}{2},\\frac{2-4}{2}\\right)=(1,-1)$.",
     "Rearranging the given line gives $y=2x+3$, so the parallel line has gradient $2$.",
     "Substitute $(1,-1)$ into $y=2x+c$: $-1=2+c$, so $c=-3$."
+   ]
+  },
+  {
+   "id": "straight-lines-e10",
+   "steps": [
+    "(a) Midpoint of $AC$ is $(1,2)$.",
+    "(b) This is also the midpoint of $BD$, so $D(7,-6)$.",
+    "(c) $AC=10$, $BD=\\sqrt{12^2+16^2}=20$.",
+    "Area $=\\dfrac12\\times10\\times20=100$."
    ]
   }
  ],
@@ -459,13 +455,13 @@
    ]
   },
   {
-   "id": "trig-y12-e2",
+   "id": "trig-y12-e9",
    "steps": [
-    "By the sine rule, $\\dfrac{\\sin(\\angle ACB)}{12}=\\dfrac{\\sin 42^\\circ}{9}$.",
-    "The acute solution is $\\sin^{-1}\\!\\left(\\dfrac{12\\sin 42^\\circ}{9}\\right)\\approx 63.1477^\\circ$.",
-    "Since $\\angle ACB$ is obtuse, $\\angle ACB\\approx 180^\\circ-63.1477^\\circ=116.8523^\\circ$.",
-    "Using the angle sum, $\\angle BAC\\approx 180^\\circ-42^\\circ-116.8523^\\circ=21.1477^\\circ$.",
-    "Using the unrounded included angle, the area is $\\tfrac12(12)(9)\\sin(\\angle BAC)\\approx 19.482\\text{ cm}^2$, which rounds to $19.5\\text{ cm}^2$."
+    "$\\dfrac12(13)(5)\\sin BAC=30\\Rightarrow\\sin BAC=\\dfrac{12}{13}$",
+    "$\\cos^2BAC=1-\\dfrac{144}{169}=\\dfrac{25}{169}$",
+    "Obtuse, so $\\cos BAC=-\\dfrac{5}{13}$",
+    "$BC^2=13^2+5^2-2(13)(5)\\left(-\\dfrac5{13}\\right)=244$",
+    "$BC=2\\sqrt{61}$ cm"
    ]
   }
  ],

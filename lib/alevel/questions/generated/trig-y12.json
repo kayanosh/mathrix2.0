@@ -1,0 +1,658 @@
+[
+ {
+  "id": "trig-y12-w5",
+  "topic": "trig-y12",
+  "subtopic": "The cosine rule",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "In triangle $XYZ$, $XY = 7$ cm, $YZ = 4$ cm and angle $XYZ = 120^\\circ$. Without using a calculator, find the exact length of $XZ$, in cm.",
+  "answer": "$\\sqrt{93}$ cm",
+  "accept": {
+   "kind": "exact",
+   "expr": "sqrt(93)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(49 + 16 - 56cos(120pi/180))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-y12-w6",
+  "topic": "trig-y12",
+  "subtopic": "The sine rule and the ambiguous case",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "In triangle $DEF$, $DE = 9$ cm, $EF = 13$ cm and angle $EDF = 72^\\circ$. Find the size of angle $DFE$, in degrees to 1 decimal place.",
+  "answer": "$41.2°$",
+  "accept": {
+   "kind": "number",
+   "value": 41.17976891302368,
+   "dp": 1
+  },
+  "check": {
+   "kind": "value",
+   "expr": "180/pi*arcsin(9sin(72pi/180)/13)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-y12-w7",
+  "topic": "trig-y12",
+  "subtopic": "Area of a triangle",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "An acute-angled triangle has two sides of length $7$ cm and $12$ cm, and the angle between them is $\\theta$. The area of the triangle is $21\\sqrt{2}$ cm². Without using a calculator, find the size of $\\theta$, in degrees.",
+  "answer": "$45°$",
+  "accept": {
+   "kind": "number",
+   "value": 45
+  },
+  "check": {
+   "kind": "value",
+   "expr": "180/pi*arcsin(2*21*sqrt(2)/84)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-y12-w8",
+  "topic": "trig-y12",
+  "subtopic": "Graphs of sine, cosine and tangent",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The graph of $y = \\tan x$, for $0^\\circ \\leqslant x \\leqslant 360^\\circ$, has two vertical asymptotes. Write down their equations.",
+  "answer": "$x = 90°, x = 270°$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "90",
+    "270"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "cos(x)",
+   "range": [
+    0,
+    360
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-y12-w9",
+  "topic": "trig-y12",
+  "subtopic": "Transforming trigonometric graphs",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "For $0^\\circ \\leqslant x \\leqslant 360^\\circ$, the graph of $y = \\sin x$ has its maximum point at $(90, 1)$. Write down the coordinates of the maximum point of the graph of $y = \\sin(x + 50^\\circ)$ in the same range.",
+  "answer": "$(40, 1)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "40",
+     "1"
+    ]
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "cos(x + 50)",
+   "range": [
+    0,
+    180
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-y12-w10",
+  "topic": "trig-y12",
+  "subtopic": "Transforming trigonometric graphs",
+  "set": "warm-up",
+  "marks": 1,
+  "calculator": false,
+  "question": "The graph of $y = \\sin x$ is stretched parallel to the $x$-axis with scale factor $\\dfrac{1}{4}$. Write down the period of the new graph, in degrees.",
+  "answer": "$90°$",
+  "accept": {
+   "kind": "number",
+   "value": 90
+  },
+  "check": {
+   "kind": "value",
+   "expr": "360/4"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-y12-p5",
+  "topic": "trig-y12",
+  "subtopic": "The cosine rule",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "In triangle $ABC$, $AB = x$ cm, $AC = (x + 3)$ cm, $BC = 7$ cm and angle $BAC = 60^\\circ$. Use the cosine rule to form an equation in $x$, and solve it to find the value of $x$.",
+  "answer": "$5$",
+  "accept": {
+   "kind": "number",
+   "value": 5
+  },
+  "check": {
+   "kind": "roots",
+   "f": "x^2 + (x + 3)^2 - 2x*(x + 3)*cos(60) - 49",
+   "range": [
+    0,
+    50
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-y12-p6",
+  "topic": "trig-y12",
+  "subtopic": "The cosine rule",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "$ABCD$ is a parallelogram with $AB = 9$ cm and $BC = 6$ cm. The shorter diagonal, $AC$, has length $7$ cm. (a) Find the exact value of $\\cos ABC$. (b) Hence find the exact length of the longer diagonal, $BD$, in cm. Give your answer to (b) as your answer.",
+  "answer": "$\\sqrt{185}$ cm (with $\\cos ABC = \\dfrac{17}{27}$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "sqrt(185)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(81 + 36 - 108cos(pi - arccos((81 + 36 - 49)/108)))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-y12-p7",
+  "topic": "trig-y12",
+  "subtopic": "The sine rule and the ambiguous case",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "In triangle $PQR$, $PQ = 9$ cm, $QR = 6$ cm and angle $QPR = 35^\\circ$. There are two triangles that fit this information. Find the two possible lengths of $PR$, in cm, each to 1 decimal place.",
+  "answer": "$4.3, 10.4$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "4.3",
+    "10.4"
+   ],
+   "tolerance": 0.05
+  },
+  "check": {
+   "kind": "roots",
+   "f": "x^2 - 18x*cos(35) + 45",
+   "range": [
+    0,
+    20
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-y12-p8",
+  "topic": "trig-y12",
+  "subtopic": "The sine rule and the ambiguous case",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "In triangle $ABC$, $AB = 12$ cm, angle $ABC = 30^\\circ$ and $AC = x$ cm. Find the set of values of $x$ for which two different triangles $ABC$ can be drawn.",
+  "answer": "$6 < x < 12$",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     6,
+     12,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-y12-p9",
+  "topic": "trig-y12",
+  "subtopic": "Area of a triangle",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Two sides of a triangle have lengths $x$ cm and $(x + 2)$ cm. The angle between them is $150^\\circ$ and the area of the triangle is $12$ cm². Find the value of $x$.",
+  "answer": "$6$",
+  "accept": {
+   "kind": "number",
+   "value": 6
+  },
+  "check": {
+   "kind": "roots",
+   "f": "0.5x*(x + 2)*sin(150) - 12",
+   "range": [
+    0,
+    50
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-y12-p10",
+  "topic": "trig-y12",
+  "subtopic": "Area of a triangle",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "All eight vertices of a regular octagon lie on a circle of radius $10$ cm. By splitting the octagon into triangles, find its exact area, in cm².",
+  "answer": "$200\\sqrt{2}$ cm²",
+  "accept": {
+   "kind": "exact",
+   "expr": "200sqrt(2)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "8*0.5*10^2*sin(2pi/8)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-y12-p11",
+  "topic": "trig-y12",
+  "subtopic": "Graphs of sine, cosine and tangent",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "The diagram shows the graph of $y = \\sin x$ for $0^\\circ \\leqslant x \\leqslant 360^\\circ$ and the line $y = k$. One solution of the equation $\\sin x = k$ is $x = 28^\\circ$. Use the symmetry of the graph to find all the solutions of $\\sin x = -k$ for $0^\\circ \\leqslant x \\leqslant 360^\\circ$.",
+  "answer": "$x = 208°, 332°$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "208",
+    "332"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "sin(x) + sin(28)",
+   "range": [
+    0,
+    360
+   ],
+   "degrees": true
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    360
+   ],
+   "yRange": [
+    -1.3,
+    1.3
+   ],
+   "curves": [
+    {
+     "expr": "sin(pi*x/180)",
+     "label": "y = sin x"
+    },
+    {
+     "expr": "0.46947",
+     "label": "y = k",
+     "dashed": true
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-y12-p12",
+  "topic": "trig-y12",
+  "subtopic": "Transforming trigonometric graphs",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The diagram shows the curve $y = p + q\\cos x$ for $0^\\circ \\leqslant x \\leqslant 360^\\circ$, where $p$ and $q$ are positive constants. The curve has maximum points at $(0, 5)$ and $(360, 5)$, and a minimum point at $(180, -1)$. (a) Find the values of $p$ and $q$. (b) Find the exact value of $y$ when $x = 30^\\circ$. Give your answer to (b) as your answer.",
+  "answer": "$2 + \\dfrac{3\\sqrt{3}}{2}$ (with $p = 2$ and $q = 3$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "2 + 3sqrt(3)/2"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(5 - 1)/2 + (5 + 1)/2*cos(pi/6)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    360
+   ],
+   "yRange": [
+    -2,
+    6
+   ],
+   "curves": [
+    {
+     "expr": "2 + 3cos(pi*x/180)"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 5,
+     "label": "(0, 5)"
+    },
+    {
+     "x": 180,
+     "y": -1,
+     "label": "(180, −1)"
+    },
+    {
+     "x": 360,
+     "y": 5,
+     "label": "(360, 5)"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-y12-e5",
+  "topic": "trig-y12",
+  "subtopic": "The cosine rule",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A field is in the shape of a convex quadrilateral $ABCD$. $AB = 8$ m, $BC = 5$ m, $CD = 7$ m, $DA = 9$ m and angle $ABC = 105^\\circ$. (a) Find the length of the diagonal $AC$. (b) Find the size of angle $ADC$. (c) Find the area of the field, in m², giving your answer to 3 significant figures. Give your answer to (c) as your answer.",
+  "answer": "$50.4$ m² ($AC = 10.5$ m and angle $ADC = 80.7^\\circ$)",
+  "accept": {
+   "kind": "number",
+   "value": 50.40723456382406,
+   "sf": 3,
+   "units": "m²"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "20sin(105pi/180) + 0.5*63*sqrt(1 - ((130 - 89 + 80cos(105pi/180))/126)^2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-y12-e6",
+  "topic": "trig-y12",
+  "subtopic": "The cosine rule",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "The sides of a triangle have lengths $x$ cm, $(x + 2)$ cm and $(x + 4)$ cm. The largest angle of the triangle is $120^\\circ$. (a) Show that $x^2 - x - 6 = 0$. (b) Hence find the lengths of the three sides. (c) Find the size of the smallest angle of the triangle, in degrees to 1 decimal place. Give your answer to (c) as your answer.",
+  "answer": "$21.8°$ (the sides are $3$ cm, $5$ cm and $7$ cm)",
+  "accept": {
+   "kind": "number",
+   "value": 21.78678929826181,
+   "dp": 1
+  },
+  "check": {
+   "kind": "value",
+   "expr": "180/pi*arcsin(3sin(120pi/180)/7)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "trig-y12-e7",
+  "topic": "trig-y12",
+  "subtopic": "The sine rule and the ambiguous case",
+  "set": "exam",
+  "marks": 6,
+  "calculator": true,
+  "question": "A vertical mast $FT$ stands on horizontal ground with its foot at $F$ and its top at $T$. The points $A$, $B$ and $F$ lie in that order on a straight line on the ground, with $AB = 60$ m. The angle of elevation of $T$ is $28^\\circ$ from $A$ and $47^\\circ$ from $B$. (a) Show that angle $ATB = 19^\\circ$. (b) Find the length of $BT$. (c) Find the height of the mast, in metres to 3 significant figures. Give your answer to (c) as your answer.",
+  "answer": "$63.3$ m (with $BT = 86.5$ m)",
+  "accept": {
+   "kind": "number",
+   "value": 63.277030117559846,
+   "sf": 3,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "60/(1/tan(28pi/180) - 1/tan(47pi/180))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-y12-e8",
+  "topic": "trig-y12",
+  "subtopic": "The sine rule and the ambiguous case",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "In triangle $ABC$, $AB = 15$ cm, $BC = 11$ cm and angle $BAC = 38^\\circ$. (a) Find the two possible sizes of angle $ACB$, in degrees to 1 decimal place. (b) There are two triangles that fit this information. Find the difference between their areas, in cm² to 3 significant figures. Give your answer to (b) as your answer.",
+  "answer": "$55.2$ cm² (angle $ACB$ is $57.1^\\circ$ or $122.9^\\circ$)",
+  "accept": {
+   "kind": "number",
+   "value": 55.19070496538805,
+   "sf": 3,
+   "units": "cm²"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "15sin(38pi/180)*sqrt(121 - (15sin(38pi/180))^2)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "trig-y12-e9",
+  "topic": "trig-y12",
+  "subtopic": "Area of a triangle",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "In triangle $ABC$, $AB = 13$ cm and $AC = 5$ cm. Angle $BAC$ is obtuse, and the area of the triangle is $30$ cm². (a) Show that $\\sin BAC = \\dfrac{12}{13}$. (b) Find the exact value of $\\cos BAC$. (c) Hence find the exact length of $BC$, in cm, as a surd in its simplest form. Give your answer to (c) as your answer.",
+  "answer": "$2\\sqrt{61}$ cm (with $\\cos BAC = -\\dfrac{5}{13}$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "2sqrt(61)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(169 + 25 - 130cos(pi - arcsin(60/65)))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-y12-e10",
+  "topic": "trig-y12",
+  "subtopic": "Area of a triangle",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "In triangle $ABC$, angle $BAC = 60^\\circ$ and the lengths of $AB$ and $AC$ add up to $20$ cm. The length of $AB$ is $x$ cm. (a) Show that the area of the triangle, $S$ cm², is given by $S = \\dfrac{\\sqrt{3}}{4}\\left(20x - x^2\\right)$. (b) By completing the square, or otherwise, find the exact greatest possible area of the triangle. (c) Show that the triangle with this area is equilateral. Give your answer to (b) as your answer.",
+  "answer": "$25\\sqrt{3}$ cm² (when $x = 10$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "25sqrt(3)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.5*10*10*sin(pi/3)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "trig-y12-e11",
+  "topic": "trig-y12",
+  "subtopic": "Graphs of sine, cosine and tangent",
+  "set": "exam",
+  "marks": 5,
+  "calculator": true,
+  "question": "(a) On the same axes, sketch the graphs of $y = \\cos x$ and $y = \\tan x$ for $0^\\circ \\leqslant x \\leqslant 360^\\circ$. (b) Write down the number of solutions of $\\cos x = \\tan x$ in this range. (c) One solution is $x = 38.2^\\circ$, correct to 1 decimal place. Use the symmetry of the graphs to find the largest solution in this range, in degrees to 1 decimal place. Give your answer to (c) as your answer.",
+  "answer": "$141.8°$ (there are $2$ solutions)",
+  "accept": {
+   "kind": "number",
+   "value": 141.82729237298776,
+   "dp": 1
+  },
+  "check": {
+   "kind": "value",
+   "expr": "180 - 180/pi*arcsin((sqrt(5) - 1)/2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-y12-e12",
+  "topic": "trig-y12",
+  "subtopic": "Graphs of sine, cosine and tangent",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "The diagram shows the curve $y = \\cos x^\\circ$ for $0 \\leqslant x \\leqslant 360$. The line $y = k$, where $k$ is a constant, meets the curve at the points $A$ and $B$, and $M$ is the minimum point of the curve. The length of $AB$ is $212$ units. (a) Find the $x$-coordinates of $A$ and $B$. (b) Find the value of $k$, to 3 significant figures. (c) Find the area of triangle $ABM$, in square units to 3 significant figures. Give your answer to (c) as your answer.",
+  "answer": "$135$ square units (with $x = 74$ at $A$, $x = 286$ at $B$ and $k = 0.276$)",
+  "accept": {
+   "kind": "number",
+   "value": 135.2175597166019,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.5*212*(1 + sin(16pi/180))"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    360
+   ],
+   "yRange": [
+    -1.3,
+    1.3
+   ],
+   "curves": [
+    {
+     "expr": "cos(pi*x/180)",
+     "label": "y = cos x°"
+    },
+    {
+     "expr": "0.27564",
+     "label": "y = k",
+     "dashed": true
+    }
+   ],
+   "points": [
+    {
+     "x": 74,
+     "y": 0.27564,
+     "label": "A"
+    },
+    {
+     "x": 286,
+     "y": 0.27564,
+     "label": "B"
+    },
+    {
+     "x": 180,
+     "y": -1,
+     "label": "M"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-y12-e13",
+  "topic": "trig-y12",
+  "subtopic": "Graphs of sine, cosine and tangent",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "The height, $H$ metres, of a passenger above the ground $t$ minutes after a big wheel starts to turn is modelled by $H = 13 - 12\\cos(30t)^\\circ$. (a) Write down the greatest height of the passenger above the ground. (b) Find the time taken for one complete turn of the wheel. (c) Find the length of time, during the first complete turn, for which the passenger is more than $20$ m above the ground. Give your answer in minutes to 3 significant figures. Give your answer to (c) as your answer.",
+  "answer": "$3.62$ minutes (the greatest height is $25$ m and one turn takes $12$ minutes)",
+  "accept": {
+   "kind": "number",
+   "value": 3.620977685823196,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2/30*180/pi*arccos(7/12)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "trig-y12-e14",
+  "topic": "trig-y12",
+  "subtopic": "Transforming trigonometric graphs",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The diagram shows the curve $C$ with equation $y = \\sin kx$ for $0^\\circ \\leqslant x \\leqslant 180^\\circ$, where $k$ is a positive constant. $C$ meets the $x$-axis only at $x = 0^\\circ$, $60^\\circ$, $120^\\circ$ and $180^\\circ$. (a) Write down the value of $k$. (b) The curve $y = \\sin kx$ is translated by $20^\\circ$ in the positive $x$-direction to give the curve $D$. Write down an equation for $D$. (c) Find the $x$-coordinates of all the points where $D$ meets the line $y = \\dfrac{1}{2}$ for $0^\\circ \\leqslant x \\leqslant 180^\\circ$. Give your answer to (c) as your answer.",
+  "answer": "$x = 30°, 70°, 150°$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "30",
+    "70",
+    "150"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "sin(3x - 60) - 0.5",
+   "range": [
+    0,
+    180
+   ],
+   "degrees": true
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    180
+   ],
+   "yRange": [
+    -1.3,
+    1.3
+   ],
+   "curves": [
+    {
+     "expr": "sin(3*pi*x/180)",
+     "label": "C"
+    }
+   ],
+   "points": [
+    {
+     "x": 60,
+     "y": 0,
+     "label": "60°"
+    },
+    {
+     "x": 120,
+     "y": 0,
+     "label": "120°"
+    },
+    {
+     "x": 180,
+     "y": 0,
+     "label": "180°"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ }
+]

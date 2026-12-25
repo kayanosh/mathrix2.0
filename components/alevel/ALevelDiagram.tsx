@@ -134,7 +134,12 @@ function Graph({ d }: { d: ALevelGraph }) {
       {(d.points ?? []).map((p) => (
         <g key={`p${p.label}`}>
           <circle cx={sx(p.x)} cy={sy(p.y)} r={3.2} fill="#111827" />
-          <text x={sx(p.x) + 5} y={sy(p.y) - 5} fontSize={11} fill="#111827">{p.label}</text>
+          {/* To the point's right, or its left where the label would run off the edge. */}
+          {sx(p.x) + 5 + p.label.length * 6 > W ? (
+            <text x={sx(p.x) - 5} y={sy(p.y) - 5} textAnchor="end" fontSize={11} fill="#111827">{p.label}</text>
+          ) : (
+            <text x={sx(p.x) + 5} y={sy(p.y) - 5} fontSize={11} fill="#111827">{p.label}</text>
+          )}
         </g>
       ))}
     </svg>
