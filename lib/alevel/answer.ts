@@ -78,16 +78,28 @@ export function stripPrefix(text: string): string {
   return (parts.length > 1 ? parts[parts.length - 1] : t).trim();
 }
 
-/** A number's value part: also drops units after it ("5 m/s", "12 N", "30°"). Only for numbers. */
+/** Words after a number that change its value, so they are never dropped as what is being counted. */
+const VALUE_WORDS = /^(?:tens?|dozens?|hundreds?|thousands?|millions?|billions?|half|halves|thirds?|quarters?|fifths?|tenths?|squared|cubed|root|sqrt|over|plus|minus|times|divided|point|theta|alpha|beta|lambda|sigma|log|ln|exp|sin|cos|tan|sec|cosec|cot|percent|and|not)$/i;
+
+/** "Line 4", "day 124" → "4", "124"; "23 people", "6 red counters" → "23", "6": the words around a bare count. */
+function stripCounted(t: string): string {
+  const named = t.match(/^(?:(?:in|on|at|after)\s+)?(?:line|step|day|week|month|year|term|case|stage)\s+(\d+)$/i);
+  if (named) return named[1];
+  const counted = t.match(/^(\d[\d,]*(?:\.\d+)?)\s+([a-z]{3,}(?:\s+[a-z]{3,}){0,2})$/i);
+  return counted && !counted[2].split(/\s+/).some((w) => VALUE_WORDS.test(w)) ? counted[1] : t;
+}
+
+/** A number's value part: also drops units after it ("5 m/s", "12 N", "30°") and what it counts ("23 people"). Only for numbers. */
 export function stripAnswer(text: string): string {
-  let t = stripPrefix(text);
+  let t = stripCounted(stripPrefix(text));
   // Compound units come off a piece at a time: "8 cm^2 s^-1" → "8 cm^2" → "8".
   for (let i = 0; i < 3; i++) {
     const shorter = stripUnit(t);
     if (shorter === t) break;
     t = shorter;
   }
-  return t;
+  // "1,200" → "1200".
+  return /^-?\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(t) ? t.replace(/,/g, "") : t;
 }
 
 function stripUnit(t: string): string {
@@ -95,7 +107,7 @@ function stripUnit(t: string): string {
     // Units written inside the maths: "14 \text{ m s}^{-1}", "3\,\mathrm{N}".
     .replace(/\\(?:text|mathrm)\{[^}]*\}(?:\^\{?-?\d\}?)?/g, " ")
     .replace(/^\s*£\s*/, "")
-    .replace(/(?<=[\d)\s])\s*(?:m\/s\^?2|m\s*s\^-?[12]|s\^-?[12]|cm\^?3|m\^?3|m\/s|ms-?1|km\/h|kg|g|N\s*m|N|J|W|°\s*C|mm|minutes?|mins?|hours?|hrs?|seconds?|secs?|years?|m|cm|km|s|°|degrees?|rad|radians|units?\^?2?|cm\^?2|m\^?2)\s*$/, "")
+    .replace(/(?<=[\d)\s])(?<![-+*/^]\s*)\s*(?:m\/s\^?2|m\s*s\^-?[12]|s\^-?[12]|cm\^?3|m\^?3|m\/s|ms-?1|km\/h|kg|g|N\s*m|N|J|W|°\s*C|mm|minutes?|mins?|hours?|hrs?|seconds?|secs?|years?|m|cm|km|s|°|degrees?|rad|radians|units?\^?2?|cm\^?2|m\^?2)\s*$/, "")
     .trim();
 }
 
@@ -126,6 +138,14 @@ function shortEnough(text: string, limit: number): boolean {
 }
 
 function markNumber(given: string, a: Extract<Accept, { kind: "number" }>): boolean {
+  // "2.4 h" is a time. Only here: in an expression, h is a letter ("6 + h").
+  if (/^[^a-z]*\d\s*h$/i.test(stripPrefix(given))) return markNumber(stripPrefix(given).replace(/\s*h$/i, ""), a);
+  // "1.34%" is 1.34 where a percentage was asked for, and 0.0134 where a probability was.
+  const percent = stripPrefix(given).match(/^(-?\d*\.?\d+)\s*(?:\\?%|per ?cent)$/i);
+  if (percent) {
+    const places = (percent[1].split(".")[1] ?? "").length;
+    return markNumber(percent[1], a) || markNumber((Number(percent[1]) / 100).toFixed(places + 2), a);
+  }
   if (!shortEnough(stripAnswer(given), 5)) return false;
   // "To 3 s.f." or "to 2 d.p." asks for a decimal. An exact value is right only when it is
   // the true answer itself (√3/6 for 0.2887…), not when it is what was estimated (√6 for
@@ -674,6 +694,15 @@ export function readIntervals(text: string): Interval[] | null {
       out.push([lo, hi, between[2] === "<=", between[3] === "<="]);
       continue;
     }
+    // Written from the top down: 11 >= t >= 2.5.
+    const down = part.match(/^(.+?)\s*(>=|>)\s*[a-zθ]\s*(>=|>)\s*(.+)$/i);
+    if (down) {
+      const hi = valueOf(down[1]);
+      const lo = valueOf(down[4]);
+      if (!Number.isFinite(lo) || !Number.isFinite(hi)) return null;
+      out.push([lo, hi, down[3] === ">=", down[2] === ">="]);
+      continue;
+    }
     const one = part.match(/^[a-zθ]\s*(<=|>=|<|>)\s*(.+)$/i) ?? part.match(/^(.+?)\s*(<=|>=|<|>)\s*[a-zθ]$/i);
     if (one) {
       const flipped = !/^[a-zθ]\s*[<>]/i.test(part);
@@ -702,11 +731,11 @@ function sameIntervals(a: Interval[], b: Interval[]): boolean {
   return x.length === y.length && x.every((k, i) => k === y[i]);
 }
 
-/** The whole numbers from -1000 to 1000 in a union of intervals. */
+/** The whole numbers from 0 to 1000 in a union of intervals: a count is never negative, so X ≤ 7 is 0 ≤ X ≤ 7. */
 function wholeNumbersIn(list: Interval[]): string {
   const inside = (v: number) => list.some(([lo, hi, loInc, hiInc]) => (v > lo || (loInc && v === lo)) && (v < hi || (hiInc && v === hi)));
   const out: number[] = [];
-  for (let v = -1000; v <= 1000; v++) if (inside(v)) out.push(v);
+  for (let v = 0; v <= 1000; v++) if (inside(v)) out.push(v);
   return out.join(",");
 }
 

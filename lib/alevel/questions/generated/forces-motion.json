@@ -1,0 +1,1076 @@
+[
+ {
+  "id": "forces-motion-w5",
+  "topic": "forces-motion",
+  "subtopic": "Force diagrams",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "A horizontal sign $AB$ of mass $5$ kg hangs at rest from two vertical chains, one at each end. The tension in each chain is $T$ N. Taking $g = 9.8$ m s⁻², find the value of $T$.",
+  "answer": "$T = 24.5$",
+  "accept": {
+   "kind": "number",
+   "value": 24.5,
+   "sf": 3,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "5*9.8/2"
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 4,
+   "supports": [
+    {
+     "at": 0,
+     "kind": "string"
+    },
+    {
+     "at": 4,
+     "kind": "string"
+    }
+   ],
+   "forces": [
+    {
+     "at": 0,
+     "label": "T",
+     "dir": "up"
+    },
+    {
+     "at": 4,
+     "label": "T",
+     "dir": "up"
+    },
+    {
+     "at": 2,
+     "label": "5g",
+     "dir": "down"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-motion-w6",
+  "topic": "forces-motion",
+  "subtopic": "Motion in two dimensions",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "An ice puck of mass $0.4$ kg slides on smooth horizontal ice. A single horizontal force of $(2\\mathbf{i} - 3\\mathbf{j})$ N acts on it, where $\\mathbf{i}$ and $\\mathbf{j}$ are perpendicular horizontal unit vectors. Find the acceleration of the puck, in m s⁻², in the form $a\\mathbf{i} + b\\mathbf{j}$.",
+  "answer": "$5\\mathbf{i} - 7.5\\mathbf{j}$ m s⁻²",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "5",
+    "-7.5"
+   ]
+  },
+  "diagram": {
+   "type": "vectors",
+   "arrows": [
+    {
+     "to": [
+      2,
+      -3
+     ],
+     "label": "2i − 3j"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-motion-w7",
+  "topic": "forces-motion",
+  "subtopic": "Motion in two dimensions",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": true,
+  "question": "A drone of mass $2$ kg flies in a horizontal plane with constant acceleration. In $4$ seconds its velocity changes from $(-2\\mathbf{i} + 5\\mathbf{j})$ m s⁻¹ to $(6\\mathbf{i} - 4\\mathbf{j})$ m s⁻¹, where $\\mathbf{i}$ and $\\mathbf{j}$ are perpendicular horizontal unit vectors. Find the resultant force on the drone, in newtons, in the form $a\\mathbf{i} + b\\mathbf{j}$.",
+  "answer": "$4\\mathbf{i} - 4.5\\mathbf{j}$ N (the acceleration is $(2\\mathbf{i} - 2.25\\mathbf{j})$ m s⁻²)",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "4",
+    "-4.5"
+   ]
+  },
+  "diagram": {
+   "type": "vectors",
+   "arrows": [
+    {
+     "to": [
+      -2,
+      5
+     ],
+     "label": "−2i + 5j at first",
+     "kind": "velocity"
+    },
+    {
+     "to": [
+      6,
+      -4
+     ],
+     "label": "6i − 4j after 4 s",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-motion-w8",
+  "topic": "forces-motion",
+  "subtopic": "Connected particles",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "A toy engine of mass $0.9$ kg pulls a carriage of mass $0.4$ kg along a straight, smooth horizontal track. They are joined by a light rigid coupling. The acceleration of the engine and carriage is $1.5$ m s⁻². There is no resistance to motion. Find the tension in the coupling, in newtons.",
+  "answer": "$0.6$ N",
+  "accept": {
+   "kind": "number",
+   "value": 0.6,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.4*1.5"
+  },
+  "diagram": {
+   "type": "tow",
+   "bodies": [
+    "Carriage 0.4 kg",
+    "Engine 0.9 kg"
+   ],
+   "link": "T",
+   "motion": "1.5 m s⁻²",
+   "forces": [
+    {
+     "body": 0,
+     "label": "T",
+     "dir": "right"
+    },
+    {
+     "body": 1,
+     "label": "T",
+     "dir": "left"
+    },
+    {
+     "body": 1,
+     "label": "D",
+     "dir": "right"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-motion-w9",
+  "topic": "forces-motion",
+  "subtopic": "Connected particles",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "A lorry pulls a trailer along a straight horizontal road at a constant velocity, using a light horizontal towbar. The driving force of the lorry's engine is $5200$ N and the resistance to the motion of the lorry is $3100$ N. Find the resistance to the motion of the trailer, in newtons.",
+  "answer": "$2100$ N",
+  "accept": {
+   "kind": "number",
+   "value": 2100,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "5200 - 3100"
+  },
+  "diagram": {
+   "type": "tow",
+   "bodies": [
+    "Trailer",
+    "Lorry"
+   ],
+   "link": "T",
+   "motion": "constant velocity",
+   "forces": [
+    {
+     "body": 0,
+     "label": "T",
+     "dir": "right"
+    },
+    {
+     "body": 0,
+     "label": "F",
+     "dir": "left"
+    },
+    {
+     "body": 1,
+     "label": "T",
+     "dir": "left"
+    },
+    {
+     "body": 1,
+     "label": "3100 N",
+     "dir": "left"
+    },
+    {
+     "body": 1,
+     "label": "5200 N",
+     "dir": "right"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-motion-w10",
+  "topic": "forces-motion",
+  "subtopic": "Pulleys",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": true,
+  "question": "Particles $P$ and $Q$, of masses $5$ kg and $2$ kg, are attached to the ends of a light inextensible string which passes over a smooth fixed pulley. The system is released from rest with the string taut and its hanging parts vertical. $Q$ moves upwards with acceleration $4.2$ m s⁻². Taking $g = 9.8$ m s⁻², find the tension in the string, in newtons.",
+  "answer": "$28$ N",
+  "accept": {
+   "kind": "number",
+   "value": 28,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "5*(9.8 - 4.2)"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "pulley",
+   "masses": [
+    "P: 5 kg",
+    "Q: 2 kg"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-motion-p5",
+  "topic": "forces-motion",
+  "subtopic": "Force diagrams",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The diagram shows the four forces acting on a particle, in newtons. The particle is in equilibrium. A force of $3p$ acts upwards and a force of $p + 14$ acts downwards. A force of $5q$ acts to the right and a force of $p + q$ acts to the left. Find the value of $q$.",
+  "answer": "$q = \\dfrac{7}{4}$ (with $p = 7$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "7/4"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(14/2)/4"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "particle",
+   "forces": [
+    {
+     "label": "3p",
+     "angle": 90
+    },
+    {
+     "label": "p + 14",
+     "angle": 270
+    },
+    {
+     "label": "5q",
+     "angle": 0
+    },
+    {
+     "label": "p + q",
+     "angle": 180
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-motion-p6",
+  "topic": "forces-motion",
+  "subtopic": "Force diagrams",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "A parachutist and their parachute have a total mass of $90$ kg and fall vertically. When their speed is $v$ m s⁻¹, the air resistance is $18v^2$ N upwards. Take $g = 9.8$ m s⁻². (a) State the resultant force on the parachutist and parachute when they fall at a constant speed. (b) Find this constant speed, in m s⁻¹. Give your answer to (b) as your answer.",
+  "answer": "$7$ m s⁻¹ (at constant speed the resultant force is zero, so $18v^2 = 90g$)",
+  "accept": {
+   "kind": "number",
+   "value": 7,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(90*9.8/18)"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "particle",
+   "bodyLabel": "90 kg",
+   "forces": [
+    {
+     "label": "18v² N",
+     "angle": 90
+    },
+    {
+     "label": "90g N",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-motion-p7",
+  "topic": "forces-motion",
+  "subtopic": "Forces as vectors",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "A particle is in equilibrium under the action of three forces, $\\mathbf{F}_1$, $\\mathbf{F}_2$ and $\\mathbf{F}_3$. $\\mathbf{F}_1 = (4\\mathbf{i} - 7\\mathbf{j})$ N and $\\mathbf{F}_2 = (-10\\mathbf{i} + 4\\mathbf{j})$ N. The diagram shows $\\mathbf{F}_1$ and $\\mathbf{F}_2$. Find the exact magnitude of $\\mathbf{F}_3$, in newtons.",
+  "answer": "$3\\sqrt{5}$ N, as $\\mathbf{F}_3 = (6\\mathbf{i} + 3\\mathbf{j})$ N",
+  "accept": {
+   "kind": "exact",
+   "expr": "3sqrt(5)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((4 - 10)^2 + (-7 + 4)^2)"
+  },
+  "diagram": {
+   "type": "vectors",
+   "arrows": [
+    {
+     "to": [
+      4,
+      -7
+     ],
+     "label": "F₁ = 4i − 7j"
+    },
+    {
+     "to": [
+      -10,
+      4
+     ],
+     "label": "F₂ = −10i + 4j"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-motion-p8",
+  "topic": "forces-motion",
+  "subtopic": "Forces and acceleration",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "A curling stone of mass $18$ kg slides in a straight line across horizontal ice. It leaves the player's hand at $2.4$ m s⁻¹ and comes to rest after travelling $36$ m. The resistance to its motion is constant. (a) Find the deceleration of the stone. (b) Find the size of the resistance, in newtons. Give your answer to (b) as your answer.",
+  "answer": "$1.44$ N (the deceleration is $0.08$ m s⁻²)",
+  "accept": {
+   "kind": "number",
+   "value": 1.44,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "18*2.4^2/(2*36)"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "released"
+    },
+    {
+     "at": 1,
+     "label": "stops"
+    }
+   ],
+   "bodyAt": 0,
+   "arrows": [
+    {
+     "at": 0,
+     "label": "2.4 m s⁻¹",
+     "dir": 1
+    },
+    {
+     "at": 0,
+     "label": "F",
+     "dir": -1,
+     "kind": "force"
+    }
+   ],
+   "gaps": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "36 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-motion-p9",
+  "topic": "forces-motion",
+  "subtopic": "Forces and acceleration",
+  "set": "practice",
+  "marks": 6,
+  "calculator": true,
+  "question": "A metal ball of mass $1.5$ kg is dropped from rest $1.6$ m above the surface of some wet clay. It falls freely until it reaches the clay, then sinks $0.35$ m into the clay before it stops. The clay exerts a constant upward force of $F$ N on the ball. Take $g = 9.8$ m s⁻². (a) Find the speed of the ball as it reaches the clay. (b) Find the value of $F$. Give your answer to (b) as your answer.",
+  "answer": "$F = 81.9$ (the ball reaches the clay at $5.6$ m s⁻¹)",
+  "accept": {
+   "kind": "number",
+   "value": 81.9,
+   "sf": 3,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "1.5*9.8*(1.6 + 0.35)/0.35"
+  },
+  "diagram": {
+   "type": "motion",
+   "vertical": true,
+   "points": [
+    {
+     "at": 2,
+     "label": "released"
+    },
+    {
+     "at": 0.6,
+     "label": "surface of clay"
+    },
+    {
+     "at": 0,
+     "label": "stops"
+    }
+   ],
+   "body": "ball",
+   "bodyAt": 2,
+   "arrows": [
+    {
+     "at": 0,
+     "label": "F",
+     "dir": 1,
+     "kind": "force"
+    }
+   ],
+   "gaps": [
+    {
+     "from": 0.6,
+     "to": 2,
+     "label": "1.6 m"
+    },
+    {
+     "from": 0,
+     "to": 0.6,
+     "label": "0.35 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-motion-p10",
+  "topic": "forces-motion",
+  "subtopic": "Motion in two dimensions",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "A particle of mass $4$ kg is at rest at the point $A$ with position vector $(5\\mathbf{i} + 9\\mathbf{j})$ m, relative to a fixed origin $O$. At time $t = 0$ two constant forces, $\\mathbf{F}_1 = (10\\mathbf{i} - 3\\mathbf{j})$ N and $\\mathbf{F}_2 = (-2\\mathbf{i} - 9\\mathbf{j})$ N, start to act on it. No other forces act. Find the position vector of the particle when $t = 4$ seconds, in the form $a\\mathbf{i} + b\\mathbf{j}$.",
+  "answer": "$21\\mathbf{i} - 15\\mathbf{j}$ m (the acceleration is $(2\\mathbf{i} - 3\\mathbf{j})$ m s⁻²)",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "21",
+    "-15"
+   ]
+  },
+  "diagram": {
+   "type": "vectors",
+   "points": [
+    {
+     "x": 5,
+     "y": 9,
+     "label": "A"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      5,
+      9
+     ],
+     "to": [
+      15,
+      6
+     ],
+     "label": "F₁"
+    },
+    {
+     "from": [
+      5,
+      9
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "F₂"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-motion-p11",
+  "topic": "forces-motion",
+  "subtopic": "Connected particles",
+  "set": "practice",
+  "marks": 6,
+  "calculator": true,
+  "question": "A box $A$ of mass $40$ kg hangs from a crane by a light vertical cable. A second box $B$, of mass $60$ kg, hangs below $A$ by another light vertical cable. The diagram shows the tensions, $T_1$ N in the upper cable and $T_2$ N in the lower cable. Ignore air resistance and take $g = 9.8$ m s⁻². (a) The boxes are raised with an upward acceleration of $0.5$ m s⁻². Find $T_1$. (b) Later the boxes are moving downwards and $T_1 = 920$. Find $T_2$ at this time. Give your answer to (b) as your answer.",
+  "answer": "$T_2 = 552$ (in (a), $T_1 = 1030$; in (b), the acceleration is $0.6$ m s⁻² downwards)",
+  "accept": {
+   "kind": "number",
+   "value": 552,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "920*60/100"
+  },
+  "diagram": {
+   "type": "motion",
+   "vertical": true,
+   "points": [
+    {
+     "at": 2.2,
+     "label": "crane"
+    },
+    {
+     "at": 1.2,
+     "label": "A: 40 kg"
+    },
+    {
+     "at": 0,
+     "label": "B: 60 kg"
+    }
+   ],
+   "arrows": [
+    {
+     "at": 1.2,
+     "label": "T₁",
+     "dir": 1,
+     "kind": "force"
+    },
+    {
+     "at": 0,
+     "label": "T₂",
+     "dir": 1,
+     "kind": "force"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-motion-p12",
+  "topic": "forces-motion",
+  "subtopic": "Pulleys",
+  "set": "practice",
+  "marks": 6,
+  "calculator": true,
+  "question": "Particles $A$ and $B$, of masses $m$ kg and $5$ kg, are attached to the ends of a light inextensible string which passes over a smooth fixed pulley. The system is released from rest with the string taut and its hanging parts vertical. In the first $2$ seconds $B$ moves down $4.9$ m, and $A$ does not reach the pulley. Take $g = 9.8$ m s⁻². (a) Find the acceleration of $B$. (b) Find the tension in the string. (c) Find the value of $m$. Give your answer to (c) as your answer.",
+  "answer": "$m = 3$ (the acceleration is $2.45$ m s⁻² and the tension is $36.75$ N)",
+  "accept": {
+   "kind": "number",
+   "value": 3,
+   "units": "kg"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "5*(9.8 - 2*4.9/2^2)/(9.8 + 2*4.9/2^2)"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "pulley",
+   "masses": [
+    "A: m kg",
+    "B: 5 kg"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-motion-e5",
+  "topic": "forces-motion",
+  "subtopic": "Force diagrams",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A horizontal platform $AB$ of mass $60$ kg is held at rest by two vertical cables, one at $A$ and one at $B$. A worker of mass $75$ kg and a toolbox of mass $m$ kg are on the platform. The tension in the cable at $A$ is $784$ N and the tension in the cable at $B$ is $637$ N, as shown in the diagram. Take $g = 9.8$ m s⁻². (a) Find the value of $m$. (b) The toolbox is taken away and the worker moves so that the two tensions are equal. Find the tension in each cable. (c) The worker then walks towards $A$ and stops. The platform is at rest and horizontal, and the tension at $A$ is now $98$ N greater than the tension at $B$. Find the tension in the cable at $A$, in newtons. Give your answer to (c) as your answer, to 3 significant figures or better.",
+  "answer": "$710.5$ N ($m = 10$, and the equal tensions are $661.5$ N)",
+  "accept": {
+   "kind": "number",
+   "value": 710.5,
+   "sf": 3,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(60*9.8 + 75*9.8 + 98)/2"
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 4,
+   "supports": [
+    {
+     "at": 0,
+     "kind": "string"
+    },
+    {
+     "at": 4,
+     "kind": "string"
+    }
+   ],
+   "forces": [
+    {
+     "at": 0,
+     "label": "784 N",
+     "dir": "up"
+    },
+    {
+     "at": 4,
+     "label": "637 N",
+     "dir": "up"
+    },
+    {
+     "at": 1.5,
+     "label": "75g",
+     "dir": "down"
+    },
+    {
+     "at": 2,
+     "label": "60g",
+     "dir": "down"
+    },
+    {
+     "at": 2.75,
+     "label": "mg",
+     "dir": "down"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-motion-e6",
+  "topic": "forces-motion",
+  "subtopic": "Force diagrams",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "An underwater robot of mass $120$ kg carries a ballast weight of mass $m$ kg. The upthrust from the water is $1225$ N. The robot moves horizontally in a straight line, driven by a horizontal thrust of $P$ N. When its speed is $v$ m s⁻¹, the resistance to its motion is $kv$ N, where $k$ is a constant. Take $g = 9.8$ m s⁻². (a) The vertical forces on the robot and its ballast balance. Find the value of $m$. (b) When $P = 90$, the robot moves at a constant speed of $2.5$ m s⁻¹. Find the value of $k$. (c) Find the value of $P$ needed for a constant speed of $4$ m s⁻¹. (d) The robot is moving at $2.5$ m s⁻¹ when the thrust is suddenly increased to the value found in part (c). Find the acceleration of the robot and its ballast at that instant, in m s⁻². Give your answer to (d) as your answer.",
+  "answer": "$0.432$ m s⁻² ($m = 5$, $k = 36$ and $P = 144$)",
+  "accept": {
+   "kind": "number",
+   "value": 0.432,
+   "units": "m s^-2"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(90/2.5*4 - 90)/(1225/9.8)"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "forces": [
+    {
+     "label": "1225 N",
+     "angle": 90
+    },
+    {
+     "label": "(120 + m)g",
+     "angle": 270
+    },
+    {
+     "label": "P",
+     "angle": 0
+    },
+    {
+     "label": "kv",
+     "angle": 180
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-motion-e7",
+  "topic": "forces-motion",
+  "subtopic": "Force diagrams",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A helicopter raises and lowers a crate of mass $300$ kg on a light vertical cable. The crate moves vertically, and a constant air resistance of $120$ N always acts against its motion. The diagram shows the forces on the crate while it is rising, where $T$ N is the tension in the cable. Take $g = 9.8$ m s⁻². (a) Find the tension in the cable when the crate rises at a constant speed. (b) Find the tension in the cable when the crate is lowered at a constant speed. (c) The cable will break if the tension in it is more than $3600$ N. Find the greatest possible upward acceleration of the crate as it rises. (d) The crate starts from rest. Find the least time, in seconds, in which it can be raised $22.5$ m without breaking the cable. The crate may still be moving at the end of this time. Give your answer to (d) as your answer.",
+  "answer": "$5$ s ((a) $3060$ N, (b) $2820$ N, (c) $1.8$ m s⁻²)",
+  "accept": {
+   "kind": "number",
+   "value": 5,
+   "units": "s"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(2*22.5*300/(3600 - 120 - 300*9.8))"
+  },
+  "diagram": {
+   "type": "motion",
+   "vertical": true,
+   "ground": "ground",
+   "points": [
+    {
+     "at": 0,
+     "label": "ground"
+    },
+    {
+     "at": 2,
+     "label": "helicopter"
+    }
+   ],
+   "bodyAt": 1,
+   "arrows": [
+    {
+     "at": 1,
+     "label": "T",
+     "dir": 1,
+     "kind": "force"
+    },
+    {
+     "at": 1,
+     "label": "300g",
+     "dir": -1,
+     "kind": "force"
+    },
+    {
+     "at": 0.95,
+     "label": "120 N",
+     "dir": -1,
+     "kind": "force"
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "forces-motion-e8",
+  "topic": "forces-motion",
+  "subtopic": "Forces as vectors",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "Two forces, $\\mathbf{P} = (5\\mathbf{i} - 2\\mathbf{j})$ N and $\\mathbf{Q} = (k\\mathbf{i} + 8\\mathbf{j})$ N, act on a particle, where $k$ is a constant. The resultant of $\\mathbf{P}$ and $\\mathbf{Q}$ has magnitude $10$ N. The diagram shows $\\mathbf{P}$. (a) Show that $(k + 5)^2 = 64$. (b) Find the two possible values of $k$. (c) Given that $k$ is negative, find the angle between the resultant force and the vector $\\mathbf{i}$, in degrees to 1 decimal place. Give your answer to (c) as your answer.",
+  "answer": "$143.1^\\circ$ ($k = 3$ or $k = -13$; with $k = -13$ the resultant is $(-8\\mathbf{i} + 6\\mathbf{j})$ N)",
+  "accept": {
+   "kind": "number",
+   "value": 143.13010235415598,
+   "dp": 1,
+   "units": "°"
+  },
+  "diagram": {
+   "type": "vectors",
+   "arrows": [
+    {
+     "to": [
+      5,
+      -2
+     ],
+     "label": "P = 5i − 2j"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-motion-e9",
+  "topic": "forces-motion",
+  "subtopic": "Forces as vectors",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "A particle of mass $2$ kg moves with constant velocity $(4\\mathbf{i} - 6\\mathbf{j})$ m s⁻¹ while exactly three forces act on it: $\\mathbf{F}_1 = (11\\mathbf{i} + a\\mathbf{j})$ N, $\\mathbf{F}_2 = (b\\mathbf{i} - 15\\mathbf{j})$ N and $\\mathbf{F}_3 = (-3\\mathbf{i} + 5\\mathbf{j})$ N, where $a$ and $b$ are constants. (a) Explain why the resultant of the three forces is zero, and find the values of $a$ and $b$. (b) The force $\\mathbf{F}_2$ is now removed. The other two forces do not change. Find the acceleration of the particle, in terms of $\\mathbf{i}$ and $\\mathbf{j}$. (c) Find the speed of the particle, in m s⁻¹, $2$ seconds after $\\mathbf{F}_2$ is removed. Give your answer to (c) as your answer.",
+  "answer": "$15$ m s⁻¹ ($a = 10$, $b = -8$ and the acceleration is $(4\\mathbf{i} + 7.5\\mathbf{j})$ m s⁻²)",
+  "accept": {
+   "kind": "number",
+   "value": 15,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((4 + 2*(11 - 3)/2)^2 + (-6 + 2*15/2)^2)"
+  },
+  "diagram": {
+   "type": "vectors",
+   "arrows": [
+    {
+     "to": [
+      -3,
+      5
+     ],
+     "label": "F₃ = −3i + 5j"
+    },
+    {
+     "to": [
+      4,
+      -6
+     ],
+     "label": "velocity 4i − 6j",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-motion-e10",
+  "topic": "forces-motion",
+  "subtopic": "Forces as vectors",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "The unit vectors $\\mathbf{i}$ and $\\mathbf{j}$ are horizontal, with $\\mathbf{i}$ due east and $\\mathbf{j}$ due north. Two people pull a floating log of mass $500$ kg across a still lake with horizontal ropes. The forces in the ropes are $\\mathbf{F}_1 = (90\\mathbf{i} + 210\\mathbf{j})$ N and $\\mathbf{F}_2 = (4c\\mathbf{i} + c\\mathbf{j})$ N, where $c$ is a positive constant. The resultant of $\\mathbf{F}_1$ and $\\mathbf{F}_2$ acts due north-east. The diagram shows $\\mathbf{F}_1$. (a) Show that $c = 40$. (b) Find the exact magnitude of the resultant of $\\mathbf{F}_1$ and $\\mathbf{F}_2$. (c) The log starts from rest and moves north-east. The only other horizontal force on it is a constant resistance of $200$ N, acting south-west. Modelling the log as a particle, find the distance it travels in the first $12$ seconds, in metres to 3 significant figures. Give your answer to (c) as your answer.",
+  "answer": "$22.1$ m (the resultant of the two forces is $250\\sqrt{2}$ N and the acceleration is $0.307$ m s⁻²)",
+  "accept": {
+   "kind": "number",
+   "value": 22.111688245431424,
+   "sf": 3,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.5*(sqrt((90 + 160)^2 + (210 + 40)^2) - 200)/500*12^2"
+  },
+  "diagram": {
+   "type": "vectors",
+   "arrows": [
+    {
+     "to": [
+      90,
+      210
+     ],
+     "label": "F₁"
+    }
+   ],
+   "axes": {
+    "x": "i (east)",
+    "y": "j (north)"
+   }
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "forces-motion-e11",
+  "topic": "forces-motion",
+  "subtopic": "Forces and acceleration",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A model rocket of mass $0.8$ kg is launched from rest at ground level and moves vertically upwards. Its engine gives a constant upward thrust of $12$ N for $3$ seconds and then stops. The mass of the rocket is modelled as constant, and air resistance is ignored. Take $g = 9.8$ m s⁻². The diagram shows the forces on the rocket while the engine is on. (a) Find the acceleration of the rocket while the engine is on. (b) Find the speed and the height of the rocket when the engine stops. (c) Find the greatest height the rocket reaches above the ground, in metres to 3 significant figures. Give your answer to (c) as your answer.",
+  "answer": "$35.8$ m (the acceleration is $5.2$ m s⁻²; when the engine stops the speed is $15.6$ m s⁻¹ and the height is $23.4$ m)",
+  "accept": {
+   "kind": "number",
+   "value": 35.816326530612244,
+   "sf": 3,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.5*(12/0.8 - 9.8)*3^2*(1 + (12/0.8 - 9.8)/9.8)"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "particle",
+   "forces": [
+    {
+     "label": "12 N",
+     "angle": 90
+    },
+    {
+     "label": "0.8g",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-motion-e12",
+  "topic": "forces-motion",
+  "subtopic": "Forces and acceleration",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A car of mass $1250$ kg travels along a straight horizontal road between two sets of traffic lights. The diagram shows its velocity-time graph, with $t$ in seconds and $v$ in m s⁻¹. The car accelerates uniformly from rest to $15$ m s⁻¹ in $6$ s, travels at this speed until $t = 20$, and then slows down uniformly to rest at $t = 30$. The total resistance to motion is constant and equal to $400$ N. (a) Find the driving force of the engine during the first $6$ seconds. (b) During the last $10$ seconds the engine gives no driving force. Find the braking force. (c) On another day the car carries an extra load of $250$ kg along the same road. The driving force is the same as in part (a) and the resistance is still $400$ N. Find the time, in seconds, that the car takes to reach $15$ m s⁻¹ from rest. Give your answer to (c) as your answer.",
+  "answer": "$7.2$ s ((a) $3525$ N, (b) $1475$ N)",
+  "accept": {
+   "kind": "number",
+   "value": 7.2,
+   "units": "s"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "15*(1250 + 250)/(1250*15/6)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    32
+   ],
+   "yRange": [
+    0,
+    18
+   ],
+   "curves": [],
+   "lines": [
+    {
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      15
+     ]
+    },
+    {
+     "from": [
+      6,
+      15
+     ],
+     "to": [
+      20,
+      15
+     ]
+    },
+    {
+     "from": [
+      20,
+      15
+     ],
+     "to": [
+      30,
+      0
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": 6,
+     "y": 15,
+     "label": "(6, 15)"
+    },
+    {
+     "x": 20,
+     "y": 15,
+     "label": "(20, 15)"
+    },
+    {
+     "x": 30,
+     "y": 0,
+     "label": "30"
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "v"
+   }
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "forces-motion-e13",
+  "topic": "forces-motion",
+  "subtopic": "Motion in two dimensions",
+  "set": "exam",
+  "marks": 10,
+  "calculator": false,
+  "question": "The unit vectors $\\mathbf{i}$ and $\\mathbf{j}$ are horizontal, with $\\mathbf{i}$ due east and $\\mathbf{j}$ due north. A model boat of mass $2$ kg moves on a pond with constant acceleration. At time $t = 0$ its velocity is $(-3\\mathbf{i} + 4\\mathbf{j})$ m s⁻¹, and at time $t = 6$ seconds its velocity is $(9\\mathbf{i} - 2\\mathbf{j})$ m s⁻¹. The only horizontal forces on the boat are a constant force from its motor and a constant force of $(-\\mathbf{i} + 3\\mathbf{j})$ N from the wind. (a) Find the acceleration of the boat. (b) Find the magnitude of the force from the motor. (c) Find the time at which the boat is moving due east. (d) Find the exact distance, in metres, of the boat from its position at $t = 0$ at the instant when it is moving due east. Give your answer to (d) as your answer.",
+  "answer": "$4\\sqrt{5}$ m ((a) $(2\\mathbf{i} - \\mathbf{j})$ m s⁻², (b) $5\\sqrt{2}$ N, (c) $t = 4$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "4sqrt(5)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((4*(-3 + 5)/2)^2 + (4*(4 + 0)/2)^2)"
+  },
+  "diagram": {
+   "type": "vectors",
+   "arrows": [
+    {
+     "to": [
+      -3,
+      4
+     ],
+     "label": "t = 0",
+     "kind": "velocity"
+    },
+    {
+     "to": [
+      9,
+      -2
+     ],
+     "label": "t = 6",
+     "kind": "velocity"
+    }
+   ],
+   "axes": {
+    "x": "i (east)",
+    "y": "j (north)"
+   }
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "forces-motion-e14",
+  "topic": "forces-motion",
+  "subtopic": "Pulleys",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "Two particles, $A$ of mass $3$ kg and $B$ of mass $7$ kg, are attached to the ends of a light inextensible string which passes over a smooth fixed pulley. The system is released from rest with the string taut and its hanging parts vertical. Take $g = 9.8$ m s⁻² and ignore air resistance. (a) Find the acceleration of the particles and the tension in the string. (b) Find the size of the force that the string exerts on the pulley. (c) The string breaks $0.5$ seconds after the particles are released. At that instant $B$ is $2.94$ m above the ground and $A$ has not reached the pulley. Find the time, in seconds, from the string breaking until $B$ hits the ground. Give your answer to (c) as your answer.",
+  "answer": "$0.6$ s ((a) $3.92$ m s⁻² and $41.16$ N, (b) $82.32$ N; $B$ is moving at $1.96$ m s⁻¹ when the string breaks)",
+  "accept": {
+   "kind": "number",
+   "value": 0.6,
+   "units": "s"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(-0.5*(4/10)*9.8 + sqrt((0.5*(4/10)*9.8)^2 + 2*9.8*2.94))/9.8"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "pulley",
+   "masses": [
+    "A: 3 kg",
+    "B: 7 kg"
+   ]
+  },
+  "source": "ai-checked"
+ }
+]

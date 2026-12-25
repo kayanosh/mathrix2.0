@@ -7,7 +7,7 @@ import { ALEVEL_QUESTIONS } from "@/lib/alevel/questions";
 import { ALEVEL_TOPICS, alevelTopicById } from "@/lib/alevel/syllabus";
 import { markALevelAnswer } from "@/lib/alevel/answer";
 import { checkDisagreement, ALEVEL_SETS } from "@/lib/alevel/question";
-import { diagramProblemsALevel, isALevelPicture } from "@/lib/alevel/diagram";
+import { axisNumber, diagramProblemsALevel, isALevelPicture } from "@/lib/alevel/diagram";
 
 /** The $…$ maths in a piece of text. */
 const mathIn = (text: string) => [...text.matchAll(/\$([^$]+)\$/g)].map((m) => m[1]);
@@ -102,5 +102,11 @@ describe("the A-level question bank", () => {
     for (const q of ALEVEL_QUESTIONS) {
       if (isALevelPicture(q.diagram)) expect([q.id, diagramProblemsALevel(q.diagram)]).toEqual([q.id, []]);
     }
+  });
+});
+
+describe("a graph's dashed-line labels", () => {
+  it("print a multiple of π as a fraction, and no long decimals", () => {
+    expect([-Math.PI / 2, Math.PI, (5 * Math.PI) / 6, 0, 2, -1.5, 1 / 3].map(axisNumber)).toEqual(["−π/2", "π", "5π/6", "0", "2", "−1.5", "0.333"]);
   });
 });

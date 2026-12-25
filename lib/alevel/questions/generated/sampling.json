@@ -1,0 +1,940 @@
+[
+ {
+  "id": "sampling-w5",
+  "topic": "sampling",
+  "subtopic": "Populations and samples",
+  "set": "warm-up",
+  "marks": 1,
+  "calculator": false,
+  "question": "A librarian wants to choose some of the library's members for a survey. She uses the library's database, which lists every member with a membership number. State the statistical name for a list like this, from which a sample is chosen.",
+  "answer": "A sampling frame",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "sampling frame"
+    ],
+    [
+     "sample frame"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-w6",
+  "topic": "sampling",
+  "subtopic": "Random sampling",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The 640 members of a club are numbered from 001 to 640. A simple random sample of members is chosen using this list of random digits, reading three digits at a time from the left: 35871 20413 58900 62711 9. Numbers that do not match a member are ignored, and no member can be chosen twice. Find the number of the fourth member chosen.",
+  "answer": "$119$. The groups are 358, 712 (too big), 041, 358 (repeated), 900 (too big), 627 and 119, so the members chosen are 358, 041, 627 and 119.",
+  "accept": {
+   "kind": "number",
+   "value": 119
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-w7",
+  "topic": "sampling",
+  "subtopic": "Non-random sampling",
+  "set": "warm-up",
+  "marks": 1,
+  "calculator": false,
+  "question": "An interviewer in a town centre must question 30 people aged under 40 and 30 people aged 40 or over. She stops people as they pass, and ignores anyone from an age group once she has enough people from that group. Name this sampling method.",
+  "answer": "Quota sampling",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "quota"
+    ]
+   ],
+   "not": [
+    "stratified",
+    "opportunity",
+    "convenience",
+    "systematic",
+    "cluster"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-w8",
+  "topic": "sampling",
+  "subtopic": "Non-random sampling",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "In both stratified sampling and quota sampling, the population is split into groups and a set number of people is taken from each group. In a stratified sample, the people within each group are chosen at random. Explain how this is different in a quota sample.",
+  "answer": "In a quota sample the people in each group are not chosen at random: the interviewer chooses who to ask, for example whoever is available, until the quota is full.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "not",
+     "random"
+    ],
+    [
+     "non random"
+    ],
+    [
+     "isn t",
+     "random"
+    ],
+    [
+     "aren t",
+     "random"
+    ],
+    [
+     "isnt",
+     "random"
+    ],
+    [
+     "arent",
+     "random"
+    ],
+    [
+     "no random"
+    ],
+    [
+     "without random"
+    ],
+    [
+     "nothing random"
+    ],
+    [
+     "interviewer"
+    ],
+    [
+     "researcher"
+    ],
+    [
+     "available"
+    ],
+    [
+     "convenien"
+    ],
+    [
+     "opportunity"
+    ],
+    [
+     "whoever"
+    ],
+    [
+     "the first"
+    ]
+   ],
+   "not": [
+    "picks at random",
+    "picks randomly",
+    "randomly picks",
+    "randomly chooses",
+    "chooses randomly",
+    "chooses at random",
+    "chooses them at random",
+    "chooses them randomly",
+    "picks them at random",
+    "picks them randomly",
+    "selects at random",
+    "selects randomly",
+    "randomly selects",
+    "also random",
+    "also at random"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-w9",
+  "topic": "sampling",
+  "subtopic": "Types of data",
+  "set": "warm-up",
+  "marks": 1,
+  "calculator": false,
+  "question": "A nurse records the blood group (A, B, AB or O) of each person who gives blood. State whether blood group is a qualitative variable or a quantitative variable.",
+  "answer": "Qualitative: it is described in words or letters, not by a numerical value",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "qualitative"
+    ],
+    [
+     "categorical"
+    ]
+   ],
+   "not": [
+    "quantitative",
+    "not qualitative"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-w10",
+  "topic": "sampling",
+  "subtopic": "Types of data",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The times taken by some runners to run 100 metres are recorded to the nearest second. In a grouped frequency table, one class is written as 15 – 19 seconds. Find the class width, in seconds.",
+  "answer": "$5$ seconds: the class boundaries are $14.5$ and $19.5$",
+  "accept": {
+   "kind": "number",
+   "value": 5,
+   "units": "seconds"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "19.5 - 14.5"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-p5",
+  "topic": "sampling",
+  "subtopic": "Populations and samples",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "A company makes a batch of 4000 fireworks. An inspector suggests lighting every firework in the batch to check that it works. (a) State the name for a survey that uses every member of a population. (b) Give one reason, other than time or cost, why this is not a sensible way to check the batch. Give your answer to (b) as your answer.",
+  "answer": "Lighting a firework destroys it, so there would be no fireworks left to sell. (a) A census.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "destroy"
+    ],
+    [
+     "destruct"
+    ],
+    [
+     "none left"
+    ],
+    [
+     "no fireworks"
+    ],
+    [
+     "nothing left"
+    ],
+    [
+     "not have any left"
+    ],
+    [
+     "not be any left"
+    ],
+    [
+     "wouldn t be any"
+    ],
+    [
+     "won t be any"
+    ],
+    [
+     "any left"
+    ],
+    [
+     "used up"
+    ],
+    [
+     "use up"
+    ],
+    [
+     "use them all"
+    ],
+    [
+     "use all"
+    ],
+    [
+     "all be used"
+    ],
+    [
+     "all",
+     "been used"
+    ],
+    [
+     "be used again"
+    ],
+    [
+     "only be used once"
+    ],
+    [
+     "be reused"
+    ],
+    [
+     "sell"
+    ],
+    [
+     "sold"
+    ],
+    [
+     "ruin"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-p6",
+  "topic": "sampling",
+  "subtopic": "Populations and samples",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "Asha and Ben each want to estimate the mean time that the 900 students at their college spend travelling each day. Asha takes a random sample of 20 students and finds a mean of 27.5 minutes. Ben takes a random sample of 80 students and finds a mean of 31 minutes. (a) Explain why the two means are different, even though neither of them has made a mistake. (b) State, with a reason, whose mean is likely to be the better estimate. (c) No student was in both samples. Combine the two samples to find a better estimate of the mean travelling time, in minutes. Give your answer to (c) as your answer.",
+  "answer": "$30.3$ minutes, from $\\dfrac{20 \\times 27.5 + 80 \\times 31}{100}$. (a) The two samples contain different students, so their means vary. (b) Ben's, because his sample is larger.",
+  "accept": {
+   "kind": "number",
+   "value": 30.3,
+   "units": "minutes"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(20*27.5 + 80*31)/(20 + 80)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-p7",
+  "topic": "sampling",
+  "subtopic": "Populations and samples",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "A phone company wants to know what percentage of the households in a city have a landline phone. It takes a random sample of 500 households from a directory of landline phone numbers. (a) State the population for this survey. (b) Explain why the directory is not a suitable sampling frame for this survey. Give your answer to (b) as your answer.",
+  "answer": "Only households with a landline are in the directory, so households without a landline can never be chosen (and the result would be 100%). (a) All the households in the city.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "without"
+    ],
+    [
+     "no landline"
+    ],
+    [
+     "not have"
+    ],
+    [
+     "not got"
+    ],
+    [
+     "don t have"
+    ],
+    [
+     "dont have"
+    ],
+    [
+     "doesn t have"
+    ],
+    [
+     "only",
+     "with"
+    ],
+    [
+     "only",
+     "landline"
+    ],
+    [
+     "only",
+     "have"
+    ],
+    [
+     "everyone",
+     "landline"
+    ],
+    [
+     "everybody",
+     "landline"
+    ],
+    [
+     "every",
+     "have a landline"
+    ],
+    [
+     "every",
+     "has a landline"
+    ],
+    [
+     "all",
+     "have a landline"
+    ],
+    [
+     "all have landline"
+    ],
+    [
+     "already have"
+    ],
+    [
+     "100"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-p8",
+  "topic": "sampling",
+  "subtopic": "Non-random sampling",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "An interviewer uses quota sampling to question 80 people in a town. The quota for each age group is in proportion to the population of the town. The table shows the percentage of the town's population in each age group, and how many people the interviewer has questioned so far. (a) Find how many more people aged 18 to 39 the interviewer must question. (b) The next person she meets is 52 years old. Explain what she should do. Give your answer to (a) as your answer.",
+  "answer": "$6$: the quota is $0.35 \\times 80 = 28$, and $28 - 22 = 6$. (b) Ignore this person: the quota for ages 40 to 64 is $0.3 \\times 80 = 24$, which is already full.",
+  "accept": {
+   "kind": "number",
+   "value": 6
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.35*80 - 22"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Age group",
+    "Percentage of population",
+    "Questioned so far"
+   ],
+   "rows": [
+    [
+     "Under 18",
+     "15%",
+     "7"
+    ],
+    [
+     "18 to 39",
+     "35%",
+     "22"
+    ],
+    [
+     "40 to 64",
+     "30%",
+     "24"
+    ],
+    [
+     "65 and over",
+     "20%",
+     "9"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-p9",
+  "topic": "sampling",
+  "subtopic": "Non-random sampling",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "Kofi wants to estimate the mean time per week that students at his school spend exercising. He asks the first 30 students who arrive at the school gym one lunchtime. (a) Name this sampling method. (b) State, with a reason, whether the mean from his sample is likely to be too high or too low as an estimate for the whole school. Give your answer to (b) as your answer.",
+  "answer": "Too high, because students who go to the gym are likely to exercise more than other students. (a) Opportunity (convenience) sampling.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "high"
+    ],
+    [
+     "overestimate"
+    ],
+    [
+     "over estimate"
+    ],
+    [
+     "greater"
+    ],
+    [
+     "bigger"
+    ],
+    [
+     "larger"
+    ],
+    [
+     "too big"
+    ],
+    [
+     "too large"
+    ],
+    [
+     "be more than"
+    ],
+    [
+     "above"
+    ]
+   ],
+   "not": [
+    "too low",
+    "underestimate",
+    "under estimate",
+    "be low",
+    "low because",
+    "low as",
+    "low since",
+    "not too high",
+    "not high"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-p10",
+  "topic": "sampling",
+  "subtopic": "Types of data",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "The ages of the members of a choir are recorded in complete years, so a person is recorded as 29 until the day of their 30th birthday. A grouped frequency table has a class written as 20 – 29. (a) State whether a person's exact age is a discrete or a continuous variable. (b) Find the midpoint that should be used for this class when estimating the mean age. Give your answer to (b) as your answer.",
+  "answer": "$25$: the class contains every age from 20 up to, but not including, 30, so the midpoint is $\\dfrac{20 + 30}{2}$. (a) Continuous.",
+  "accept": {
+   "kind": "number",
+   "value": 25
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(20 + 30)/2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-p11",
+  "topic": "sampling",
+  "subtopic": "Types of data",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "A publisher records these six variables for each book it sells. Variable 1: the number of pages. Variable 2: the time taken by a tester to read the first chapter. Variable 3: the mass of the book. Variable 4: the number of chapters. Variable 5: the genre of the book. Variable 6: the width of the cover. Three of the variables are continuous. Find which three, and give their numbers as your answer.",
+  "answer": "$2$, $3$, $6$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "2",
+    "3",
+    "6"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-p12",
+  "topic": "sampling",
+  "subtopic": "Types of data",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "A weather station records the daily rainfall, in mm, on ten days: 0, 1.2, tr, 3.6, 0.4, n/a, tr, 5.0, 0, 2.4. Here \"tr\" (trace) means a tiny amount, less than 0.05 mm, and \"n/a\" means that no reading is available. (a) State whether rainfall is a discrete or a continuous variable. (b) Taking each trace as 0 mm, find the mean daily rainfall, in mm, for the days that have a reading. Give your answer to (b) as your answer.",
+  "answer": "$1.4$ mm: the total is $12.6$ mm over the $9$ days that have a reading. (a) Continuous.",
+  "accept": {
+   "kind": "number",
+   "value": 1.4,
+   "units": "mm"
+  },
+  "check": {
+   "kind": "stat",
+   "measure": "mean",
+   "data": [
+    0,
+    1.2,
+    0,
+    3.6,
+    0.4,
+    0,
+    5,
+    0,
+    2.4
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-e5",
+  "topic": "sampling",
+  "subtopic": "Populations and samples",
+  "set": "exam",
+  "marks": 6,
+  "calculator": true,
+  "question": "A builder receives 800 boxes of tiles. He opens a random sample of 80 boxes and counts the broken tiles in each one. The table shows his results. (a) Give one reason why he uses a sample instead of a census. (b) Estimate how many of the 800 boxes contain at least 2 broken tiles. (c) Estimate the total number of broken tiles in all 800 boxes. (d) State one way he could make his estimates more reliable. Give your answer to (c) as your answer.",
+  "answer": "$680$ broken tiles: the sample has $0 \\times 40 + 1 \\times 22 + 2 \\times 10 + 3 \\times 6 + 4 \\times 2 = 68$ broken tiles, and $\\dfrac{68}{80} \\times 800 = 680$. (a) It is quicker (or cheaper) than opening all 800 boxes. (b) $\\dfrac{18}{80} \\times 800 = 180$ boxes. (d) Open a larger random sample of boxes.",
+  "accept": {
+   "kind": "number",
+   "value": 680
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(22 + 2*10 + 3*6 + 4*2)/80*800"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Number of broken tiles",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "rows": [
+    [
+     "Number of boxes",
+     "40",
+     "22",
+     "10",
+     "6",
+     "2"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-e6",
+  "topic": "sampling",
+  "subtopic": "Populations and samples",
+  "set": "exam",
+  "marks": 6,
+  "calculator": true,
+  "question": "An online shop has 1200 customers. It emails a survey to all of them. Only 90 customers reply, and 72 of these say they are satisfied. (a) Find the percentage of the customers who replied. (b) Give a reason why the replies may not represent all the customers. (c) The shop then takes a random sample of 100 customers and phones every one of them until it gets an answer. In this sample, 66 customers say they are satisfied. Use this sample to estimate how many of the 1200 customers are satisfied. Give your answer to (c) as your answer.",
+  "answer": "$792$ customers, from $\\dfrac{66}{100} \\times 1200$. (a) $\\dfrac{90}{1200} \\times 100 = 7.5$, so 7.5% replied. (b) Customers choose whether to reply, and those with strong opinions may be more likely to do so.",
+  "accept": {
+   "kind": "number",
+   "value": 792
+  },
+  "check": {
+   "kind": "value",
+   "expr": "66/100*1200"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-e7",
+  "topic": "sampling",
+  "subtopic": "Populations and samples",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A charity has 36 employees and 450 volunteers. (a) The charity wants the views of its employees on their working hours. State, with a reason, whether it should use a census or a sample. (b) The charity also wants to estimate how much time its volunteers gave last week. Give two reasons for using a sample of the volunteers instead of a census. (c) Suggest a suitable sampling frame for the volunteers. (d) The 30 volunteers in a random sample gave a total of 63 hours last week. Estimate the total time, in hours, given last week by all 450 volunteers. (e) A second random sample of 30 volunteers leads to a different estimate. Explain why this does not mean that a mistake was made. Give your answer to (d) as your answer.",
+  "answer": "$945$ hours, from $\\dfrac{63}{30} \\times 450 = 2.1 \\times 450$. (a) A census: there are only 36 employees, so it is easy to ask them all, and everyone's view is included. (b) A sample is cheaper and quicker, and gives less data to process. (c) The charity's list (database) of its volunteers. (e) A different sample contains different volunteers, so estimates vary naturally from sample to sample.",
+  "accept": {
+   "kind": "number",
+   "value": 945,
+   "units": "hours"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "63/30*450"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "sampling-e8",
+  "topic": "sampling",
+  "subtopic": "Random sampling",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "The table shows the number of members in each age group of a sports club. The secretary takes a sample stratified by age group. The sample contains 15 juniors. (a) Show that there are 60 members in the sample. (b) Find the number of adults in the sample. (c) Describe how the secretary could use random numbers to choose the 15 juniors. (d) Give one advantage of a stratified sample over a simple random sample of 60 members. Give your answer to (b) as your answer.",
+  "answer": "$35$ adults, from $\\dfrac{15}{126} \\times 294$. (a) There are $126 + 294 + 84 = 504$ members, and $\\dfrac{15}{126} \\times 504 = 60$. (c) Number the juniors from 1 to 126. Generate random whole numbers from 1 to 126, ignoring repeats, until there are 15 different numbers, and choose the juniors with those numbers. (d) Each age group is represented in the same proportion as in the club.",
+  "accept": {
+   "kind": "number",
+   "value": 35
+  },
+  "check": {
+   "kind": "value",
+   "expr": "60*294/(126 + 294 + 84)"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Age group",
+    "Junior",
+    "Adult",
+    "Senior"
+   ],
+   "rows": [
+    [
+     "Number of members",
+     "126",
+     "294",
+     "84"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-e9",
+  "topic": "sampling",
+  "subtopic": "Random sampling",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "A machine fills 1500 jars, which are numbered from 1 to 1500 in the order they are filled. A systematic sample of 60 jars is taken. The first jar in the sample is jar number 8. (a) Find the sampling interval. (b) Find the number of the last jar in the sample. (c) The machine has five nozzles, numbered 1 to 5, which take turns in order: nozzle 1 fills the first jar, nozzle 2 the second jar, and so on, and nozzle 1 also fills the sixth jar. Explain why the sample is not representative of all the jars, and find the number of the nozzle that filled the jars in the sample. Give the number of the nozzle as your answer.",
+  "answer": "$3$. (a) $1500 \\div 60 = 25$. (b) $8 + 59 \\times 25 = 1483$. (c) The interval of 25 is a multiple of 5, so every jar in the sample was filled by the same nozzle as jar 8. Nozzles 1 to 5 fill jars 1 to 5, so jars 6, 7 and 8 are filled by nozzles 1, 2 and 3. The other four nozzles are never checked.",
+  "accept": {
+   "kind": "number",
+   "value": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "8 - 5"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-e10",
+  "topic": "sampling",
+  "subtopic": "Random sampling",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "The table shows the numbers of workers of each type on the three shifts at a factory. There are 600 workers. A sample of 50 workers is taken, stratified by both shift and type of job. (a) Explain why a stratified sample is more suitable here than a simple random sample. (b) Find how many packers from the evening shift are in the sample. (c) Show that 20 workers in the sample are on the day shift, and find how many are on each of the other two shifts. (d) For the workers in the sample, the mean distance travelled to work is 8.5 km for the day shift, 7 km for the evening shift and 11 km for the night shift. Estimate the mean distance travelled by all the workers at the factory, in km. Give your answer to (d) as your answer.",
+  "answer": "$8.72$ km, from $\\dfrac{20 \\times 8.5 + 16 \\times 7 + 14 \\times 11}{50}$. (a) The shifts and jobs form clear groups of different sizes that may give different results, and stratifying makes sure each is fairly represented. (b) $\\dfrac{60}{600} \\times 50 = 5$. (c) Day: $\\dfrac{240}{600} \\times 50 = 20$; evening: $\\dfrac{192}{600} \\times 50 = 16$; night: $\\dfrac{168}{600} \\times 50 = 14$.",
+  "accept": {
+   "kind": "number",
+   "value": 8.72,
+   "units": "km"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(240*8.5 + 192*7 + 168*11)/600"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Shift",
+    "Machine operators",
+    "Packers"
+   ],
+   "rows": [
+    [
+     "Day",
+     "156",
+     "84"
+    ],
+    [
+     "Evening",
+     "132",
+     "60"
+    ],
+    [
+     "Night",
+     "96",
+     "72"
+    ]
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "sampling-e11",
+  "topic": "sampling",
+  "subtopic": "Non-random sampling",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "The organiser of an outdoor street market, which anyone can walk into, wants to survey 50 of the visitors on one Saturday. (a) Explain why she cannot take a simple random sample of the visitors. (b) She decides to use quota sampling, with separate quotas for visitors with children and visitors without children. In the first hour she counts 126 visitors with children and 84 without. Use these counts to find a suitable quota for each group. (c) Describe how she would then collect the sample. (d) Give one disadvantage of quota sampling. Give your answer to (a) as your answer.",
+  "answer": "There is no sampling frame: she has no list of all the visitors, so she cannot number them and choose at random. (b) $\\dfrac{126}{210} \\times 50 = 30$ with children and $\\dfrac{84}{210} \\times 50 = 20$ without. (c) Stop and question visitors as they pass, counting the two groups separately. Once a group's quota is full, ignore any more visitors from that group, and carry on until both are full. (d) It is not random, so the interviewer's choice of who to stop may cause bias.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "sampling frame"
+    ],
+    [
+     "sample frame"
+    ],
+    [
+     "list"
+    ],
+    [
+     "register"
+    ],
+    [
+     "number them"
+    ],
+    [
+     "number the visitors"
+    ],
+    [
+     "number all"
+    ],
+    [
+     "number every"
+    ],
+    [
+     "number each"
+    ],
+    [
+     "assign",
+     "number"
+    ],
+    [
+     "give",
+     "number"
+    ],
+    [
+     "know who"
+    ],
+    [
+     "know exactly who"
+    ],
+    [
+     "know all"
+    ],
+    [
+     "know how many"
+    ],
+    [
+     "record of"
+    ],
+    [
+     "population is unknown"
+    ],
+    [
+     "population is not known"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-e12",
+  "topic": "sampling",
+  "subtopic": "Non-random sampling",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A café manager wants to know whether customers would like the café to stay open later. On Monday morning, she asks the first 40 customers who come in. (a) Name this sampling method. (b) Give two reasons why this sample may not represent all the customers. (c) The café has 900 customers on a typical day, as shown in the table. The manager decides to use quota sampling to question 60 customers, with quotas in proportion to the numbers in the table. Find the quota for each time of day. (d) When the quotas are filled, 10 of the morning customers, 14 of the afternoon customers and 9 of the evening customers would like the café to stay open later. Estimate how many of the 900 customers on a typical day would like this. (e) Give one reason why the estimate in (d) may still be unreliable. Give your answer to (d) as your answer.",
+  "answer": "$495$ customers, from $\\dfrac{10 + 14 + 9}{60} \\times 900$. (a) Opportunity (convenience) sampling. (b) All the customers are from one time of day, and all from one day of the week, so afternoon, evening and weekend customers have no chance of being asked. (c) $18$ in the morning, $30$ in the afternoon and $12$ in the evening. (e) Quota sampling is not random, so the choice of customers may be biased.",
+  "accept": {
+   "kind": "number",
+   "value": 495
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(10 + 14 + 9)/60*900"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Time of day",
+    "Morning",
+    "Afternoon",
+    "Evening"
+   ],
+   "rows": [
+    [
+     "Number of customers",
+     "270",
+     "450",
+     "180"
+    ]
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "sampling-e13",
+  "topic": "sampling",
+  "subtopic": "Types of data",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "A leisure centre records three variables for each of 40 members: the type of membership, the number of visits last month, and the length of the last visit in minutes. (a) For each variable, state whether it is qualitative, discrete or continuous. (b) The table shows the number of visits. Explain why it does not matter that there is a gap between 4 and 5 in the classes. (c) A student groups the lengths of the visits, in minutes, using the classes 0 – 30, 30 – 60 and 60 – 90. Explain what is wrong with these classes, and write them correctly. (d) Use the midpoints of the classes in the table to estimate the mean number of visits. Give your answer to (d) as your answer.",
+  "answer": "$7.5$ visits: the midpoints are $2$, $7$, $12$ and $19.5$, and $\\dfrac{2 \\times 14 + 7 \\times 14 + 12 \\times 8 + 19.5 \\times 4}{40} = \\dfrac{300}{40}$. (a) Type of membership is qualitative, the number of visits is discrete, and the length of a visit is continuous. (b) The number of visits is a whole number, so no value can lie between 4 and 5. (c) A visit of exactly 30 minutes (or 60 minutes) belongs to two classes. With $t$ minutes for the length, use $0 \\leqslant t < 30$, $30 \\leqslant t < 60$ and $60 \\leqslant t < 90$.",
+  "accept": {
+   "kind": "number",
+   "value": 7.5
+  },
+  "check": {
+   "kind": "stat",
+   "measure": "mean",
+   "data": [
+    2,
+    7,
+    12,
+    19.5
+   ],
+   "freq": [
+    14,
+    14,
+    8,
+    4
+   ]
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Number of visits",
+    "0 – 4",
+    "5 – 9",
+    "10 – 14",
+    "15 – 24"
+   ],
+   "rows": [
+    [
+     "Number of members",
+     "14",
+     "14",
+     "8",
+     "4"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-e14",
+  "topic": "sampling",
+  "subtopic": "Types of data",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A bus company records the type of ticket and the journey time of each of 50 passengers. The journey times are recorded to the nearest minute, and the table shows the results. (a) State which of the two variables is qualitative. (b) Explain why journey time is a continuous variable, even though every value recorded is a whole number. (c) Write down the lower and upper class boundaries of the class 15 – 24. (d) Use linear interpolation to estimate the median journey time, in minutes, taking the median as the 25th value. (e) Explain why your answer to (d) is only an estimate. Give your answer to (d) as your answer.",
+  "answer": "$13.25$ minutes: the 25th value is in the class with boundaries $9.5$ and $14.5$, so the median is $9.5 + \\dfrac{25 - 10}{20} \\times 5$. (a) Type of ticket. (b) Time is measured, and can take any value; the whole numbers are only the result of rounding. (c) $14.5$ and $24.5$. (e) The exact times are not known, and interpolation assumes they are evenly spread through the class.",
+  "accept": {
+   "kind": "number",
+   "value": 13.25,
+   "tolerance": 0.05,
+   "units": "minutes"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "9.5 + (25 - 10)/20*5"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Journey time (minutes, to the nearest minute)",
+    "Number of passengers"
+   ],
+   "rows": [
+    [
+     "5 – 9",
+     "10"
+    ],
+    [
+     "10 – 14",
+     "20"
+    ],
+    [
+     "15 – 24",
+     "14"
+    ],
+    [
+     "25 – 44",
+     "6"
+    ]
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ }
+]

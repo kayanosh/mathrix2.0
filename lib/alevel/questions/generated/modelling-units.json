@@ -1,0 +1,1083 @@
+[
+ {
+  "id": "modelling-units-w5",
+  "topic": "modelling-units",
+  "subtopic": "Constructing a model",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The air resistance, $R$ newtons, on a cyclist moving at $v$ m s⁻¹ is modelled by $R = kv^2$, where $k$ is a constant. When $v = 5$, the air resistance is $8$ N. Use the model to predict the air resistance, in newtons, when the cyclist moves at $7.5$ m s⁻¹.",
+  "answer": "$18$ N. From $8 = 25k$, $k = 0.32$, so $R = 0.32 \\times 7.5^2 = 18$.",
+  "accept": {
+   "kind": "number",
+   "value": 18
+  },
+  "check": {
+   "kind": "value",
+   "expr": "8*(7.5/5)^2"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [],
+   "bodyAt": 0,
+   "bodyLabel": "cyclist",
+   "arrows": [
+    {
+     "at": 0,
+     "label": "v m s⁻¹",
+     "dir": 1
+    },
+    {
+     "at": 0,
+     "label": "R N",
+     "dir": -1,
+     "kind": "force"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "modelling-units-w6",
+  "topic": "modelling-units",
+  "subtopic": "Constructing a model",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "A boat's engine is switched off. The speed of the boat, $v$ m s⁻¹, $t$ seconds later is modelled by $v = 12 - 0.8t$. Once the boat has stopped it stays at rest. Find the greatest value of $t$ for which this model can be used.",
+  "answer": "$t = 15$. The boat stops when $12 - 0.8t = 0$. After that the model would give a negative speed, but the boat is at rest.",
+  "accept": {
+   "kind": "number",
+   "value": 15
+  },
+  "check": {
+   "kind": "roots",
+   "f": "12 - 0.8x",
+   "range": [
+    0,
+    100
+   ]
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "engine off"
+    },
+    {
+     "at": 1,
+     "label": "stops"
+    }
+   ],
+   "bodyAt": 0,
+   "bodyLabel": "boat",
+   "arrows": [
+    {
+     "at": 0,
+     "label": "12 m s⁻¹",
+     "dir": 1
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "modelling-units-w7",
+  "topic": "modelling-units",
+  "subtopic": "Constructing a model",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "A go-kart starts from rest on a straight track. Its speed $t$ seconds later is modelled as $1.4t$ m s⁻¹. When $t = 6$, a sensor records the go-kart's true speed as $8$ m s⁻¹. Find the percentage by which the model overestimates the speed at this time, as a percentage of the true speed.",
+  "answer": "$5$%. The model predicts $1.4 \\times 6 = 8.4$ m s⁻¹, which is $0.4$ m s⁻¹ too big, and $\\dfrac{0.4}{8} \\times 100 = 5$.",
+  "accept": {
+   "kind": "number",
+   "value": 5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "100*(1.4*6 - 8)/8"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "at rest, t = 0"
+    },
+    {
+     "at": 1,
+     "label": "sensor, t = 6 s"
+    }
+   ],
+   "body": "car",
+   "bodyAt": 0,
+   "arrows": [
+    {
+     "at": 1,
+     "label": "true speed 8 m s⁻¹",
+     "dir": 1
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "modelling-units-w8",
+  "topic": "modelling-units",
+  "subtopic": "Modelling assumptions",
+  "set": "warm-up",
+  "marks": 1,
+  "calculator": false,
+  "question": "A box is pulled across a horizontal floor by a horizontal force $P$. In a model of the motion, the floor is described as smooth. Name the force that the word \"smooth\" tells us to leave out of the model.",
+  "answer": "Friction. A smooth surface is one with no friction, so there is no friction force between the floor and the box.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "friction"
+    ]
+   ],
+   "not": [
+    "air",
+    "drag",
+    "reaction",
+    "weight"
+   ]
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "surface": true,
+   "bodyLabel": "box",
+   "forces": [
+    {
+     "label": "P",
+     "angle": 0
+    },
+    {
+     "label": "R",
+     "angle": 90
+    },
+    {
+     "label": "W",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "modelling-units-w9",
+  "topic": "modelling-units",
+  "subtopic": "Working with vectors",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "A robot moves across a level floor. It makes a displacement of $(7\\mathbf{i} - 2\\mathbf{j})$ m, followed by a displacement of $(-3\\mathbf{i} + 8\\mathbf{j})$ m. Find the resultant displacement of the robot, in terms of $\\mathbf{i}$ and $\\mathbf{j}$.",
+  "answer": "$4\\mathbf{i} + 6\\mathbf{j}$ (in metres). Add the two displacements: $7 - 3 = 4$ and $-2 + 8 = 6$.",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "4",
+    "6"
+   ]
+  },
+  "diagram": {
+   "type": "vectors",
+   "arrows": [
+    {
+     "to": [
+      7,
+      -2
+     ],
+     "label": "7i − 2j",
+     "kind": "position"
+    },
+    {
+     "to": [
+      -3,
+      8
+     ],
+     "label": "−3i + 8j",
+     "kind": "position"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "modelling-units-w10",
+  "topic": "modelling-units",
+  "subtopic": "Working with vectors",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "A particle moves with constant velocity $\\big((2k - 7)\\mathbf{i} + 3\\mathbf{j}\\big)$ m s⁻¹, where $k$ is a constant. The particle moves parallel to the vector $\\mathbf{j}$. Find the value of $k$.",
+  "answer": "$k = 3.5$. The velocity has no $\\mathbf{i}$ component, so $2k - 7 = 0$.",
+  "accept": {
+   "kind": "number",
+   "value": 3.5
+  },
+  "check": {
+   "kind": "roots",
+   "f": "2x - 7",
+   "range": [
+    -20,
+    20
+   ]
+  },
+  "diagram": {
+   "type": "vectors",
+   "arrows": [
+    {
+     "to": [
+      0,
+      3
+     ],
+     "label": "velocity",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "modelling-units-p5",
+  "topic": "modelling-units",
+  "subtopic": "Constructing a model",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "A walking club models the time, $T$ hours, needed for a walk of $D$ kilometres with a total climb of $H$ metres by $T = \\dfrac{D}{5} + \\dfrac{H}{600}$. The club plans a walk of $12$ km with a total climb of $450$ m. (a) Find the walking time that the model predicts, in minutes. (b) The club refines the model by adding a rest of $10$ minutes after each complete hour of walking. Find the total time, in minutes, that the refined model predicts for this walk. Give your answer to (b) as your answer.",
+  "answer": "$219$ minutes. (a) $T = 2.4 + 0.75 = 3.15$ hours, which is $189$ minutes. (b) There are $3$ complete hours of walking, so $30$ minutes of rest are added.",
+  "accept": {
+   "kind": "number",
+   "value": 219
+  },
+  "check": {
+   "kind": "value",
+   "expr": "60*(12/5 + 450/600) + 3*10"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "start"
+    },
+    {
+     "at": 12,
+     "label": "finish"
+    }
+   ],
+   "bodyAt": 0,
+   "bodyLabel": "walker",
+   "gaps": [
+    {
+     "from": 0,
+     "to": 12,
+     "label": "12 km, climbing 450 m in all"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "modelling-units-p6",
+  "topic": "modelling-units",
+  "subtopic": "Constructing a model",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "A train passes a signal and moves along a straight track. Its distance, $x$ metres, beyond the signal $t$ seconds later is modelled by $x = pt + qt^2$, where $p$ and $q$ are constants. The train is $70$ m beyond the signal when $t = 10$, and $240$ m beyond it when $t = 20$. (a) Find the values of $p$ and $q$. (b) Use the model to predict the distance, in metres, of the train beyond the signal when $t = 30$. (c) Give one reason why the model may not be suitable for large values of $t$. Give your answer to (b) as your answer.",
+  "answer": "$510$ m. (a) $10p + 100q = 70$ and $20p + 400q = 240$ give $p = 2$ and $q = 0.5$. (b) $2 \\times 30 + 0.5 \\times 30^2 = 510$. (c) The model makes the train go faster and faster without limit, but a real train has a greatest speed.",
+  "accept": {
+   "kind": "number",
+   "value": 510
+  },
+  "check": {
+   "kind": "value",
+   "expr": "3*240 - 3*70"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "signal"
+    },
+    {
+     "at": 70,
+     "label": "t = 10 s"
+    },
+    {
+     "at": 240,
+     "label": "t = 20 s"
+    }
+   ],
+   "gaps": [
+    {
+     "from": 0,
+     "to": 70,
+     "label": "70 m"
+    },
+    {
+     "from": 0,
+     "to": 240,
+     "label": "240 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "modelling-units-p7",
+  "topic": "modelling-units",
+  "subtopic": "Modelling assumptions",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "Two buckets $P$ and $Q$ hang from the ends of a string that passes over a fixed pulley. The buckets are released from rest and move vertically. A model of the motion makes three assumptions: the string is light, the string is inextensible, and the pulley is smooth. (a) Explain what is meant by saying that the string is light. (b) State what a light string and a smooth pulley together tell us about the tension in the two parts of the string. (c) State which one of the three assumptions tells us that the accelerations of $P$ and $Q$ have the same size. Give your answer to (c) as your answer.",
+  "answer": "The string is inextensible: it does not stretch, so in any time both buckets move the same distance, and they have the same speed and the same size of acceleration. (a) The mass of the string is negligible. (b) The tension is the same in both parts of the string.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "inextens"
+    ],
+    [
+     "not",
+     "stretch"
+    ],
+    [
+     "t",
+     "stretch"
+    ],
+    [
+     "no stretch"
+    ]
+   ],
+   "not": [
+    "light",
+    "smooth"
+   ]
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "pulley",
+   "masses": [
+    "P",
+    "Q"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "modelling-units-p8",
+  "topic": "modelling-units",
+  "subtopic": "Modelling assumptions",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "A beach ball is dropped from rest from a balcony $8.1$ m above horizontal ground. A model ignores air resistance, so that the distance fallen after $t$ seconds is $\\tfrac{1}{2}gt^2$ metres, where $g = 9.8$ m s⁻². (a) Use the model to find the time that the ball takes to reach the ground, to 3 significant figures. (b) In fact air resistance acts on the ball. State, with a reason, whether the true time is longer or shorter than the time found in (a). Give your answer to (b) as your answer, starting with the word \"longer\" or \"shorter\".",
+  "answer": "Longer. Air resistance acts upwards on the falling ball, so its acceleration is less than $g$ and it takes more time to fall the same distance. (a) $8.1 = 4.9t^2$, so $t = 1.29$ s (3 s.f.).",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "longer"
+    ],
+    [
+     "more time"
+    ],
+    [
+     "greater than"
+    ]
+   ],
+   "not": [
+    "shorter",
+    "quicker",
+    "sooner",
+    "less time"
+   ]
+  },
+  "diagram": {
+   "type": "motion",
+   "vertical": true,
+   "structure": "tower",
+   "ground": "ground",
+   "points": [
+    {
+     "at": 1,
+     "label": "balcony"
+    },
+    {
+     "at": 0,
+     "label": "ground"
+    }
+   ],
+   "gaps": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "8.1 m"
+    }
+   ],
+   "body": "ball",
+   "bodyAt": 1,
+   "bodyLabel": "ball, from rest"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "modelling-units-p9",
+  "topic": "modelling-units",
+  "subtopic": "Modelling assumptions",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "A crate of mass $12$ kg hangs at rest from the lower end of a vertical rope. Take $g = 9.8$ m s⁻². (a) By modelling the rope as light, find the tension at the top of the rope. (b) In fact the rope has mass $0.8$ kg. Find the true tension at the top of the rope. (c) Find the error in the answer to (a) as a percentage of the true tension. Give your answer to (c) as your answer.",
+  "answer": "$6.25$%. (a) $12 \\times 9.8 = 117.6$ N. (b) The top of the rope holds up the crate and the rope: $12.8 \\times 9.8 = 125.44$ N. (c) $\\dfrac{125.44 - 117.6}{125.44} \\times 100 = 6.25$.",
+  "accept": {
+   "kind": "number",
+   "value": 6.25
+  },
+  "check": {
+   "kind": "value",
+   "expr": "100*(1 - (12*9.8)/((12 + 0.8)*9.8))"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "bodyLabel": "crate, 12 kg",
+   "forces": [
+    {
+     "label": "T",
+     "angle": 90
+    },
+    {
+     "label": "W",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "modelling-units-p10",
+  "topic": "modelling-units",
+  "subtopic": "Quantities and units",
+  "set": "practice",
+  "marks": 3,
+  "calculator": true,
+  "question": "A tram moves along a straight track with constant acceleration $3240$ km h⁻². Find the acceleration of the tram in m s⁻².",
+  "answer": "$0.25$ m s⁻². There are $1000$ m in a kilometre and $3600$ s in an hour, so the acceleration is $\\dfrac{3240 \\times 1000}{3600^2}$.",
+  "accept": {
+   "kind": "number",
+   "value": 0.25
+  },
+  "check": {
+   "kind": "value",
+   "expr": "3240*1000/3600^2"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [],
+   "bodyAt": 0,
+   "bodyLabel": "tram",
+   "arrows": [
+    {
+     "at": 0,
+     "label": "3240 km h⁻²",
+     "dir": 1,
+     "kind": "acceleration"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "modelling-units-p11",
+  "topic": "modelling-units",
+  "subtopic": "Quantities and units",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "A swimming pool is $50$ m long. A swimmer starts at one end and swims three lengths of the pool, there and back and there again, in $2$ minutes $5$ seconds. (a) Find the swimmer's average speed in m s⁻¹. (b) State which of distance and displacement is a vector quantity. (c) Find the size of the swimmer's average velocity in m s⁻¹. Give your answer to (c) as your answer.",
+  "answer": "$0.4$ m s⁻¹. The time is $125$ s. (a) $150 \\div 125 = 1.2$ m s⁻¹. (b) Displacement. (c) The swimmer finishes $50$ m from the start, so the average velocity is $50 \\div 125 = 0.4$.",
+  "accept": {
+   "kind": "number",
+   "value": 0.4
+  },
+  "check": {
+   "kind": "value",
+   "expr": "50/(2*60 + 5)"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "start"
+    },
+    {
+     "at": 50,
+     "label": "other end"
+    }
+   ],
+   "bodyAt": 0,
+   "bodyLabel": "swimmer",
+   "gaps": [
+    {
+     "from": 0,
+     "to": 50,
+     "label": "50 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "modelling-units-p12",
+  "topic": "modelling-units",
+  "subtopic": "Working with vectors",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "In this question $\\mathbf{i}$ and $\\mathbf{j}$ are unit vectors due east and due north, and position vectors are given relative to a harbour $O$. At noon a yacht is at the point with position vector $(-12\\mathbf{i} + 5\\mathbf{j})$ km. It sails with constant velocity $(8\\mathbf{i} + 3\\mathbf{j})$ km h⁻¹. (a) Find the position vector of the yacht $t$ hours after noon. (b) Find the value of $t$ when the yacht is due north of $O$. (c) Find the distance of the yacht from $O$, in kilometres, at this time. Give your answer to (c) as your answer.",
+  "answer": "$9.5$ km. (a) $(-12 + 8t)\\mathbf{i} + (5 + 3t)\\mathbf{j}$. (b) The $\\mathbf{i}$ component is $0$, so $t = 1.5$. (c) The $\\mathbf{j}$ component is then $5 + 3 \\times 1.5 = 9.5$.",
+  "accept": {
+   "kind": "number",
+   "value": 9.5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "5 + 3*(12/8)"
+  },
+  "diagram": {
+   "type": "vectors",
+   "axes": {
+    "x": "i (east)",
+    "y": "j (north)"
+   },
+   "arrows": [
+    {
+     "to": [
+      -12,
+      5
+     ],
+     "label": "−12i + 5j",
+     "kind": "position"
+    },
+    {
+     "from": [
+      -12,
+      5
+     ],
+     "to": [
+      -4,
+      8
+     ],
+     "label": "8i + 3j",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "modelling-units-e5",
+  "topic": "modelling-units",
+  "subtopic": "Constructing a model",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A sprinter runs a $100$ m race in $12$ s along a straight track, starting from rest. In a first model, she accelerates uniformly for the first $4$ s until she reaches a speed of $V$ m s⁻¹, then runs at this constant speed to the finish. The sketch shows the velocity-time graph for this model. (a) Show that $V = 10$. (b) Find the time at which the first model predicts that she has run $50$ m. A video shows that she slows down in the second part of the race. In a refined model, she accelerates uniformly from rest for the first $4$ s to a speed of $U$ m s⁻¹, then slows down uniformly for the last $8$ s, finishing the race with a speed of $0.9U$ m s⁻¹. She still runs the $100$ m in $12$ s. (c) Find the value of $U$, giving your answer to 3 significant figures. (d) Suggest one further improvement to the refined model. Give your answer to (c) as your answer.",
+  "answer": "$U = 10.4$ (3 s.f.). (a) $\\tfrac{1}{2} \\times 4V + 8V = 100$, so $10V = 100$ and $V = 10$. (b) She has run $20$ m after $4$ s, then $30$ m at $10$ m s⁻¹ takes $3$ s, so the time is $7$ s. (c) $\\tfrac{1}{2} \\times 4U + \\tfrac{1}{2}(U + 0.9U) \\times 8 = 100$, so $9.6U = 100$. (d) For example, include her reaction time at the start, or let her acceleration get smaller gradually rather than change suddenly.",
+  "accept": {
+   "kind": "number",
+   "value": 10.416666666666668,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "100/(0.5*4 + 0.5*1.9*8)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    13
+   ],
+   "yRange": [
+    0,
+    12
+   ],
+   "curves": [
+    {
+     "expr": "2.5x",
+     "domain": [
+      0,
+      4
+     ]
+    },
+    {
+     "expr": "10",
+     "domain": [
+      4,
+      12
+     ]
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "v"
+   },
+   "points": [
+    {
+     "x": 4,
+     "y": 10,
+     "label": "(4, V)"
+    },
+    {
+     "x": 12,
+     "y": 10,
+     "label": "(12, V)"
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "modelling-units-e6",
+  "topic": "modelling-units",
+  "subtopic": "Modelling assumptions",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "A ball is thrown vertically upwards from ground level. Two models are suggested for its height, $h$ metres, $t$ seconds after it is thrown, while it is moving upwards. Model 1 ignores air resistance and gives $h = 14t - 4.9t^2$. Model 2 includes air resistance and gives $h = 14t - 5.6t^2$. (a) Find the greatest height of the ball in Model 1. (b) Find the greatest height of the ball in Model 2. (c) Find how many metres higher the greatest height is in Model 1 than in Model 2. (d) Explain why the ball goes higher in Model 1. Give your answer to (c) as your answer.",
+  "answer": "$1.25$ m. (a) $h = 10 - 4.9\\left(t - \\tfrac{10}{7}\\right)^2$, so the greatest height is $10$ m. (b) $h = 8.75 - 5.6(t - 1.25)^2$, so the greatest height is $8.75$ m. (d) Air resistance acts downwards while the ball rises. With it left out, the ball slows down less quickly, so it goes higher before it stops.",
+  "accept": {
+   "kind": "number",
+   "value": 1.25
+  },
+  "check": {
+   "kind": "value",
+   "expr": "14^2/(4*4.9) - 14^2/(4*5.6)"
+  },
+  "diagram": {
+   "type": "motion",
+   "vertical": true,
+   "ground": "ground",
+   "points": [
+    {
+     "at": 0,
+     "label": "ground"
+    },
+    {
+     "at": 1,
+     "label": "highest point"
+    }
+   ],
+   "gaps": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "h"
+    }
+   ],
+   "body": "ball",
+   "bodyAt": 0,
+   "arrows": [
+    {
+     "at": 0,
+     "label": "ball thrown up",
+     "dir": 1
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "modelling-units-e7",
+  "topic": "modelling-units",
+  "subtopic": "Modelling assumptions",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "On a straight road, a car travels at a constant $28$ m s⁻¹ behind a lorry travelling at a constant $22$ m s⁻¹ in the next lane. At first the front of the car is $30$ m behind the back of the lorry. (a) By modelling the car and the lorry as particles $30$ m apart, find the time the car takes to draw level with the lorry. (b) In fact the lorry is $16.8$ m long and the car is $4.2$ m long. Find the time from the start until the back of the car is level with the front of the lorry. (c) The driver changes lane when the back of the car is $21$ m ahead of the front of the lorry. Find the distance, in metres, that the car travels from the start until this moment. (d) State why it is not suitable to model the vehicles as particles here. Give your answer to (c) as your answer.",
+  "answer": "$336$ m. The car gains $6$ m on the lorry each second. (a) $30 \\div 6 = 5$ s. (b) The car must gain $30 + 16.8 + 4.2 = 51$ m, which takes $8.5$ s. (c) It must gain $51 + 21 = 72$ m, which takes $12$ s, and $28 \\times 12 = 336$. (d) The lengths of the vehicles are not negligible compared with the distance between them.",
+  "accept": {
+   "kind": "number",
+   "value": 336
+  },
+  "check": {
+   "kind": "value",
+   "expr": "28*(30 + 16.8 + 4.2 + 21)/(28 - 22)"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "car's front"
+    },
+    {
+     "at": 30,
+     "label": "lorry's back"
+    },
+    {
+     "at": 46.8,
+     "label": "lorry's front"
+    }
+   ],
+   "arrows": [
+    {
+     "at": 0,
+     "label": "28 m s⁻¹",
+     "dir": 1
+    },
+    {
+     "at": 30,
+     "label": "22 m s⁻¹",
+     "dir": 1
+    }
+   ],
+   "gaps": [
+    {
+     "from": 0,
+     "to": 30,
+     "label": "30 m"
+    },
+    {
+     "from": 30,
+     "to": 46.8,
+     "label": "16.8 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "modelling-units-e8",
+  "topic": "modelling-units",
+  "subtopic": "Modelling assumptions",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A suitcase of mass $14$ kg is pulled from rest along a horizontal floor by a horizontal rope. The tension in the rope is constant and equal to $35$ N. The suitcase is modelled as a particle. (a) By modelling the floor as smooth, find the acceleration of the suitcase. In fact the suitcase moves $4$ m in the first $2$ s, with constant acceleration. (b) Find the true acceleration of the suitcase. (c) The model is refined by including a constant friction force. Find the size of this force. (d) The rope comes loose $2$ s after the start. Use the refined model to find how much further, in metres, the suitcase slides before it stops. (e) State what the first model predicts will happen after the rope comes loose. Give your answer to (d) as your answer.",
+  "answer": "$16$ m. (a) $35 = 14a$, so $a = 2.5$ m s⁻². (b) $4 = \\tfrac{1}{2}a \\times 2^2$, so $a = 2$ m s⁻². (c) $35 - F = 14 \\times 2$, so $F = 7$ N. (d) The speed is $2 \\times 2 = 4$ m s⁻¹ when the rope comes loose. Then $-7 = 14a$, so $a = -0.5$ m s⁻², and $0 = 4^2 - 2 \\times 0.5s$ gives $s = 16$. (e) With no friction, the suitcase keeps moving at a constant speed and never stops.",
+  "accept": {
+   "kind": "number",
+   "value": 16
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(2*4/2)^2/(2*((35 - 14*(2*4/2^2))/14))"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "surface": true,
+   "bodyLabel": "14 kg",
+   "forces": [
+    {
+     "label": "35 N",
+     "angle": 0
+    },
+    {
+     "label": "R",
+     "angle": 90
+    },
+    {
+     "label": "W",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "modelling-units-e9",
+  "topic": "modelling-units",
+  "subtopic": "Quantities and units",
+  "set": "exam",
+  "marks": 6,
+  "calculator": true,
+  "question": "A space probe carries a camera. The camera's weight is $24.5$ N on Earth, where $g = 9.8$ m s⁻², and $9.5$ N on the surface of a planet. (a) Find the mass of the camera. (b) Find the acceleration due to gravity on the planet. (c) On the planet, the probe picks up a rock of mass $750$ g. Find the weight of the rock on the planet, in newtons. (d) State which of mass and weight is a scalar quantity. Give your answer to (c) as your answer.",
+  "answer": "$2.85$ N. (a) $24.5 \\div 9.8 = 2.5$ kg. (b) The mass is the same on the planet, so $g = 9.5 \\div 2.5 = 3.8$ m s⁻². (c) $0.75 \\times 3.8 = 2.85$. (d) Mass is a scalar. Weight is a force, so it is a vector.",
+  "accept": {
+   "kind": "number",
+   "value": 2.85
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.75*9.5*9.8/24.5"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "particle",
+   "bodyLabel": "rock, 750 g",
+   "forces": [
+    {
+     "label": "W",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "modelling-units-e10",
+  "topic": "modelling-units",
+  "subtopic": "Quantities and units",
+  "set": "exam",
+  "marks": 6,
+  "calculator": true,
+  "question": "Speeds at sea are measured in knots. One knot is one nautical mile per hour, and one nautical mile is $1852$ m. A ferry moves in a straight line at $20$ knots. As it nears a harbour, it slows down uniformly to $12$ km h⁻¹ in $3$ minutes. (a) Find the speed of the ferry in m s⁻¹ before it slows down. (b) Convert $12$ km h⁻¹ into m s⁻¹. (c) Find the deceleration of the ferry in m s⁻², giving your answer to 3 significant figures. Give your answer to (c) as your answer.",
+  "answer": "$0.0386$ m s⁻² (3 s.f.). (a) $\\dfrac{20 \\times 1852}{3600} = 10.28\\ldots$ m s⁻¹. (b) $\\dfrac{12\\,000}{3600} = 3.33\\ldots$ m s⁻¹. (c) The speed falls by $6.955\\ldots$ m s⁻¹ in $180$ s.",
+  "accept": {
+   "kind": "number",
+   "value": 0.038641975308641975,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(20*1.852 - 12)/3.6/180"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "t = 0"
+    },
+    {
+     "at": 1,
+     "label": "3 minutes later"
+    }
+   ],
+   "bodyAt": 0,
+   "bodyLabel": "ferry",
+   "arrows": [
+    {
+     "at": 0,
+     "label": "20 knots",
+     "dir": 1
+    },
+    {
+     "at": 1,
+     "label": "12 km h⁻¹",
+     "dir": 1
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "modelling-units-e11",
+  "topic": "modelling-units",
+  "subtopic": "Quantities and units",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "The air resistance, $R$ newtons, on a motorcyclist is modelled by $R = kAv^2$, where $A$ m² is the area facing the wind, $v$ m s⁻¹ is the speed, and $k$ is a constant. At a speed of $54$ km h⁻¹ the air resistance is $90$ N, and the area is $5000$ cm². (a) Convert the speed into m s⁻¹. (b) Convert the area into m². (c) Find the value of $k$. (d) Given that $1$ N is the same as $1$ kg m s⁻², show that the units of $k$ are kg m⁻³. Give your answer to (c) as your answer.",
+  "answer": "$k = 0.8$. (a) $54\\,000 \\div 3600 = 15$ m s⁻¹. (b) $1$ m² is $10\\,000$ cm², so the area is $0.5$ m². (c) $90 = k \\times 0.5 \\times 15^2 = 112.5k$. (d) $k = \\dfrac{R}{Av^2}$, so its units are $\\dfrac{\\text{kg m s}^{-2}}{\\text{m}^2 \\times \\text{m}^2\\,\\text{s}^{-2}} = \\text{kg m}^{-3}$.",
+  "accept": {
+   "kind": "number",
+   "value": 0.8
+  },
+  "check": {
+   "kind": "value",
+   "expr": "90/((5000/100^2)*(54/3.6)^2)"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [],
+   "bodyAt": 0,
+   "bodyLabel": "motorcyclist",
+   "arrows": [
+    {
+     "at": 0,
+     "label": "54 km h⁻¹",
+     "dir": 1
+    },
+    {
+     "at": 0,
+     "label": "90 N",
+     "dir": -1,
+     "kind": "force"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "modelling-units-e12",
+  "topic": "modelling-units",
+  "subtopic": "Quantities and units",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A lorry of mass $6.5$ tonnes moves along a straight horizontal road at $64.8$ km h⁻¹. The driver sees a hazard, and $800$ milliseconds later the brakes are applied. The lorry then slows down uniformly and comes to rest $7.5$ s after the brakes are applied. (a) Show that the speed of the lorry before braking is $18$ m s⁻¹. (b) Find the deceleration of the lorry. (c) Find the resultant force on the lorry while it is braking, giving your answer in kilonewtons. (d) Find the total distance, in metres, that the lorry travels from the moment the driver sees the hazard until it comes to rest. Give your answer to (d) as your answer.",
+  "answer": "$81.9$ m. (a) $64\\,800 \\div 3600 = 18$. (b) $18 \\div 7.5 = 2.4$ m s⁻². (c) $6500 \\times 2.4 = 15\\,600$ N, which is $15.6$ kN, in the opposite direction to the motion. (d) $18 \\times 0.8 + \\tfrac{1}{2} \\times 18 \\times 7.5 = 14.4 + 67.5$.",
+  "accept": {
+   "kind": "number",
+   "value": 81.9
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(64.8/3.6)*(800/1000 + 7.5/2)"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "sees hazard"
+    },
+    {
+     "at": 1.1,
+     "label": "brakes on"
+    },
+    {
+     "at": 3,
+     "label": "stops"
+    }
+   ],
+   "body": "car",
+   "bodyAt": 0,
+   "bodyLabel": "lorry",
+   "arrows": [
+    {
+     "at": 0,
+     "label": "64.8 km h⁻¹",
+     "dir": 1
+    }
+   ],
+   "gaps": [
+    {
+     "from": 0,
+     "to": 1.1,
+     "label": "800 milliseconds"
+    },
+    {
+     "from": 1.1,
+     "to": 3,
+     "label": "7.5 s"
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "modelling-units-e13",
+  "topic": "modelling-units",
+  "subtopic": "Working with vectors",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "In this question $\\mathbf{i}$ and $\\mathbf{j}$ are unit vectors due east and due north. Two model boats, $P$ and $Q$, move on a lake with constant velocities. When $t = 0$, $P$ is at the point with position vector $(-6\\mathbf{i} + 14\\mathbf{j})$ m and $Q$ is at the point with position vector $(10\\mathbf{i} - 2\\mathbf{j})$ m. The velocity of $P$ is $(3\\mathbf{i} - 2\\mathbf{j})$ m s⁻¹. The boats collide when $t = 4$, where $t$ is in seconds. (a) Find the position vector of the point where the boats collide. (b) Find the velocity of $Q$. (c) Find the exact speed of $Q$. (d) Find the bearing on which $Q$ moves, in degrees to 1 decimal place. Give your answer to (d) as your answer.",
+  "answer": "$333.4$° (1 d.p.). (a) $(-6 + 12)\\mathbf{i} + (14 - 8)\\mathbf{j} = 6\\mathbf{i} + 6\\mathbf{j}$. (b) $Q$ moves $(6 - 10)\\mathbf{i} + (6 + 2)\\mathbf{j} = -4\\mathbf{i} + 8\\mathbf{j}$ in $4$ s, so its velocity is $(-\\mathbf{i} + 2\\mathbf{j})$ m s⁻¹. (c) $\\sqrt{1 + 4} = \\sqrt{5}$ m s⁻¹. (d) $Q$ moves at $\\tan^{-1}\\tfrac{1}{2} = 26.6$° to the west of north, and $360 - 26.6 = 333.4$.",
+  "accept": {
+   "kind": "number",
+   "value": 333.434948822922,
+   "dp": 1
+  },
+  "check": {
+   "kind": "value",
+   "expr": "270 + atan(8/4)*180/pi"
+  },
+  "diagram": {
+   "type": "vectors",
+   "axes": {
+    "x": "i (east)",
+    "y": "j (north)"
+   },
+   "points": [
+    {
+     "x": -6,
+     "y": 14,
+     "label": "P"
+    },
+    {
+     "x": 10,
+     "y": -2,
+     "label": "Q"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -6,
+      14
+     ],
+     "to": [
+      -3,
+      12
+     ],
+     "label": "3i − 2j",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "modelling-units-e14",
+  "topic": "modelling-units",
+  "subtopic": "Working with vectors",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "In this question $\\mathbf{i}$ and $\\mathbf{j}$ are unit vectors due east and due north, and position vectors are given relative to a fixed point $O$. A ship $S$ moves with constant velocity $(8\\mathbf{i} + 6\\mathbf{j})$ km h⁻¹. At midnight $S$ is at the point with position vector $(-10\\mathbf{i} - 5\\mathbf{j})$ km. A lighthouse $L$ is at the point with position vector $(3\\mathbf{i} + 11\\mathbf{j})$ km. (a) Find the speed of $S$. (b) Find the position vector of $S$ at time $t$ hours after midnight. (c) The light at $L$ can be seen from $S$ when $S$ is no more than $13$ km from $L$. Show that the light can first be seen, and last be seen, at the values of $t$ for which $25t^2 - 100t + 64 = 0$. (d) Hence find the length of time, in hours, for which the light can be seen from $S$. Give your answer to (d) as your answer.",
+  "answer": "$2.4$ hours. (a) $\\sqrt{8^2 + 6^2} = 10$ km h⁻¹. (b) $(-10 + 8t)\\mathbf{i} + (-5 + 6t)\\mathbf{j}$. (c) $\\overrightarrow{SL} = (13 - 8t)\\mathbf{i} + (16 - 6t)\\mathbf{j}$, and $SL = 13$ gives $(13 - 8t)^2 + (16 - 6t)^2 = 169$. This is $100t^2 - 400t + 256 = 0$, and dividing by $4$ gives the equation. (d) $(5t - 4)(5t - 16) = 0$, so $t = 0.8$ and $t = 3.2$, and the light can be seen between these times.",
+  "accept": {
+   "kind": "number",
+   "value": 2.4
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(100^2 - 4*25*64)/25"
+  },
+  "diagram": {
+   "type": "vectors",
+   "points": [
+    {
+     "x": 3,
+     "y": 11,
+     "label": "L"
+    }
+   ],
+   "arrows": [
+    {
+     "to": [
+      -10,
+      -5
+     ],
+     "label": "−10i − 5j",
+     "kind": "position"
+    },
+    {
+     "from": [
+      -10,
+      -5
+     ],
+     "to": [
+      -2,
+      1
+     ],
+     "label": "8i + 6j",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ }
+]

@@ -1,0 +1,893 @@
+[
+ {
+  "id": "conditional-probability-w5",
+  "topic": "conditional-probability",
+  "subtopic": "Set notation",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The two-way table shows the 80 members of a sports club. A member is chosen at random. $T$ is the event that the member plays tennis, and $J$ is the event that the member is a junior. Find $P(T' \\cap J)$.",
+  "answer": "$0.275$, from $\\dfrac{22}{80}$: the juniors who do not play tennis",
+  "accept": {
+   "kind": "number",
+   "value": 0.275
+  },
+  "check": {
+   "kind": "value",
+   "expr": "22/80"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "",
+    "Plays tennis",
+    "Does not play tennis"
+   ],
+   "rows": [
+    [
+     "Junior",
+     "14",
+     "22"
+    ],
+    [
+     "Senior",
+     "26",
+     "18"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-w6",
+  "topic": "conditional-probability",
+  "subtopic": "Conditional probabilities in Venn diagrams",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The Venn diagram shows the probabilities for two events $A$ and $B$. Find $P(B \\mid A)$.",
+  "answer": "$0.36$, from $\\dfrac{0.18}{0.32 + 0.18}$",
+  "accept": {
+   "kind": "number",
+   "value": 0.36
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.18/(0.32 + 0.18)"
+  },
+  "diagram": {
+   "type": "venn_diagram",
+   "sets": [
+    {
+     "label": "A"
+    },
+    {
+     "label": "B"
+    }
+   ],
+   "regions": [
+    {
+     "region": "A_only",
+     "value": "0.32"
+    },
+    {
+     "region": "A_and_B",
+     "value": "0.18"
+    },
+    {
+     "region": "B_only",
+     "value": "0.27"
+    },
+    {
+     "region": "neither",
+     "value": "0.23"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-w7",
+  "topic": "conditional-probability",
+  "subtopic": "Conditional probabilities in Venn diagrams",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "The Venn diagram shows how many of the 50 pupils in a year group own a dog and how many own a cat. A pupil is chosen at random. Given that the pupil does not own a cat, find the probability that the pupil owns a dog. Give your answer as a fraction, or as a decimal to 3 significant figures.",
+  "answer": "$\\dfrac{17}{31}$ ($0.548$ to 3 s.f.): $17 + 14 = 31$ pupils do not own a cat, and 17 of them own a dog",
+  "accept": {
+   "kind": "number",
+   "value": 0.5483870967741935,
+   "tolerance": 0.0005
+  },
+  "check": {
+   "kind": "value",
+   "expr": "17/(17 + 14)"
+  },
+  "diagram": {
+   "type": "venn_diagram",
+   "sets": [
+    {
+     "label": "Dog"
+    },
+    {
+     "label": "Cat"
+    }
+   ],
+   "regions": [
+    {
+     "region": "A_only",
+     "value": "17"
+    },
+    {
+     "region": "A_and_B",
+     "value": "8"
+    },
+    {
+     "region": "B_only",
+     "value": "11"
+    },
+    {
+     "region": "neither",
+     "value": "14"
+    }
+   ],
+   "universalTotal": 50
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-w8",
+  "topic": "conditional-probability",
+  "subtopic": "Probability formulae",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "For two events $A$ and $B$, $P(A) = 0.8$ and $P(B \\mid A) = 0.15$. Find $P(A \\cap B')$.",
+  "answer": "$0.68$, from $P(A) \\times P(B' \\mid A) = 0.8 \\times 0.85$",
+  "accept": {
+   "kind": "number",
+   "value": 0.68
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.8 - 0.8*0.15"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-w9",
+  "topic": "conditional-probability",
+  "subtopic": "Tree diagrams",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "The tree diagram shows the probabilities that it rains on a school day, and that Tariq's bus is late. Find the probability that Tariq's bus is late on a school day chosen at random.",
+  "answer": "$0.19$, from $0.3 \\times 0.4 + 0.7 \\times 0.1$",
+  "accept": {
+   "kind": "number",
+   "value": 0.19
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.3*0.4 + 0.7*0.1"
+  },
+  "diagram": {
+   "type": "probability_tree",
+   "rootLabel": "Weather, then bus",
+   "branches": [
+    {
+     "event": "Rain",
+     "probability": "0.3",
+     "probabilityValue": 0.3,
+     "children": [
+      {
+       "event": "Late",
+       "probability": "0.4",
+       "probabilityValue": 0.4
+      },
+      {
+       "event": "Not late",
+       "probability": "0.6",
+       "probabilityValue": 0.6
+      }
+     ]
+    },
+    {
+     "event": "No rain",
+     "probability": "0.7",
+     "probabilityValue": 0.7,
+     "children": [
+      {
+       "event": "Late",
+       "probability": "0.1",
+       "probabilityValue": 0.1
+      },
+      {
+       "event": "Not late",
+       "probability": "0.9",
+       "probabilityValue": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-w10",
+  "topic": "conditional-probability",
+  "subtopic": "Tree diagrams",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Priya plays two games of chess. The tree diagram shows the probabilities that she wins each game, where $x$ is a probability. The probability that she wins both games is 0.42. Find the value of $x$.",
+  "answer": "$x = 0.7$, since $0.6x = 0.42$",
+  "accept": {
+   "kind": "number",
+   "value": 0.7
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.42/0.6"
+  },
+  "diagram": {
+   "type": "probability_tree",
+   "rootLabel": "Game 1, then game 2",
+   "branches": [
+    {
+     "event": "Wins",
+     "probability": "0.6",
+     "probabilityValue": 0.6,
+     "children": [
+      {
+       "event": "Wins",
+       "probability": "x",
+       "probabilityValue": 0.7
+      },
+      {
+       "event": "Does not win",
+       "probability": "1 - x",
+       "probabilityValue": 0.3
+      }
+     ]
+    },
+    {
+     "event": "Does not win",
+     "probability": "0.4",
+     "probabilityValue": 0.4,
+     "children": [
+      {
+       "event": "Wins",
+       "probability": "0.35",
+       "probabilityValue": 0.35
+      },
+      {
+       "event": "Does not win",
+       "probability": "0.65",
+       "probabilityValue": 0.65
+      }
+     ]
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-p5",
+  "topic": "conditional-probability",
+  "subtopic": "Set notation",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "A whole number from 1 to 20 is chosen at random. $A$ is the event that the number is a multiple of 3, and $B$ is the event that the number is a factor of 24. Find $P(A' \\cup B)$.",
+  "answer": "$0.85$. $A' \\cup B$ is everything except $A \\cap B'$. The multiples of 3 up to 20 that are not factors of 24 are 9, 15 and 18, so the probability is $1 - \\dfrac{3}{20}$",
+  "accept": {
+   "kind": "number",
+   "value": 0.85
+  },
+  "check": {
+   "kind": "value",
+   "expr": "1 - 3/20"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-p6",
+  "topic": "conditional-probability",
+  "subtopic": "Set notation",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "For two events $A$ and $B$, $P(A) = 0.55$, $P(B') = 0.65$ and $P(A' \\cup B') = 0.82$. Find $P(A \\cup B)$.",
+  "answer": "$0.72$. $A' \\cup B'$ is the complement of $A \\cap B$, so $P(A \\cap B) = 1 - 0.82 = 0.18$. $P(B) = 0.35$, so $P(A \\cup B) = 0.55 + 0.35 - 0.18$",
+  "accept": {
+   "kind": "number",
+   "value": 0.72
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.55 + (1 - 0.65) - (1 - 0.82)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-p7",
+  "topic": "conditional-probability",
+  "subtopic": "Conditional probability",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "The two-way table shows the type of book borrowed by each of 200 people who used a library one day. Each person borrowed one book. A person is chosen at random. Given that the person did not borrow fiction, find the probability that the person is an adult.",
+  "answer": "$0.57$. $35 + 22 + 18 + 25 = 100$ people did not borrow fiction, and $35 + 22 = 57$ of them are adults",
+  "accept": {
+   "kind": "number",
+   "value": 0.57
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(35 + 22)/(35 + 22 + 18 + 25)"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "",
+    "Fiction",
+    "Non-fiction",
+    "Audiobook"
+   ],
+   "rows": [
+    [
+     "Adult",
+     "48",
+     "35",
+     "22"
+    ],
+    [
+     "Child",
+     "52",
+     "18",
+     "25"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-p8",
+  "topic": "conditional-probability",
+  "subtopic": "Conditional probability",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "A pack of 12 cards contains 5 cards with a star and 7 blank cards. Three cards are taken from the pack at random, one after the other, without replacement. Given that the first card has a star, find the probability that exactly one of the other two cards has a star. Give your answer as a fraction, or as a decimal to 3 significant figures.",
+  "answer": "$\\dfrac{28}{55}$ ($0.509$ to 3 s.f.). After the first star, 4 stars and 7 blank cards are left, so the probability is $\\dfrac{4}{11} \\times \\dfrac{7}{10} + \\dfrac{7}{11} \\times \\dfrac{4}{10}$",
+  "accept": {
+   "kind": "number",
+   "value": 0.509090909090909,
+   "tolerance": 0.0005
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(4/11)*(7/10) + (7/11)*(4/10)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-p9",
+  "topic": "conditional-probability",
+  "subtopic": "Conditional probability",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "Two fair six-sided dice are rolled, and the two scores are multiplied together. Given that this product is even, find the probability that the sum of the two scores is greater than 8. Give your answer as a fraction, or as a decimal to 3 significant figures.",
+  "answer": "$\\dfrac{1}{3}$. The product is odd only if both scores are odd, so it is even for $36 - 9 = 27$ outcomes. The sum is greater than 8 for 10 outcomes, and only $(5, 5)$ of these has an odd product, so the probability is $\\dfrac{9}{27}$",
+  "accept": {
+   "kind": "number",
+   "value": 0.3333333333333333,
+   "tolerance": 0.0005
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(4 + 2 + 2 + 1)/(36 - 3*3)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-p10",
+  "topic": "conditional-probability",
+  "subtopic": "Conditional probabilities in Venn diagrams",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "The Venn diagram shows the probabilities for two events $A$ and $B$, where $x$ and $y$ are probabilities. Given that $P(A \\mid B) = 0.25$, (a) find the value of $x$; (b) find $P(B' \\mid A')$. Give your answer to (b) as your answer.",
+  "answer": "$0.4$. (a) $\\dfrac{x}{x + 0.36} = 0.25$, so $0.75x = 0.09$ and $x = 0.12$. (b) $y = 1 - (0.28 + 0.12 + 0.36) = 0.24$, so $P(B' \\mid A') = \\dfrac{0.24}{0.24 + 0.36}$",
+  "accept": {
+   "kind": "number",
+   "value": 0.4
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(1 - 0.28 - 0.36/0.75)/(1 - 0.28 - 0.36/3)"
+  },
+  "diagram": {
+   "type": "venn_diagram",
+   "sets": [
+    {
+     "label": "A"
+    },
+    {
+     "label": "B"
+    }
+   ],
+   "regions": [
+    {
+     "region": "A_only",
+     "value": "0.28"
+    },
+    {
+     "region": "A_and_B",
+     "value": "x"
+    },
+    {
+     "region": "B_only",
+     "value": "0.36"
+    },
+    {
+     "region": "neither",
+     "value": "y"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-p11",
+  "topic": "conditional-probability",
+  "subtopic": "Probability formulae",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The events $A$ and $B$ are independent, with $P(A) = 0.3$ and $P(A \\cup B) = 0.58$. Find $P(B)$.",
+  "answer": "$0.4$. Let $P(B) = b$. The events are independent, so $P(A \\cap B) = 0.3b$ and $0.58 = 0.3 + b - 0.3b$. This gives $0.7b = 0.28$",
+  "accept": {
+   "kind": "number",
+   "value": 0.4
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(0.58 - 0.3)/(1 - 0.3)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-p12",
+  "topic": "conditional-probability",
+  "subtopic": "Tree diagrams",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "A gardener has a large mixed box of two types of seed. The proportion of the seeds that are type X is $p$, and the rest are type Y. The tree diagram shows the probability that each type of seed germinates. A seed is chosen at random from the box, and the probability that it germinates is 0.8. (a) Find the value of $p$. (b) Given that the seed does not germinate, find the probability that it is type X. Give your answer to (b) as your answer.",
+  "answer": "$0.3$. (a) $0.9p + 0.65(1 - p) = 0.8$, so $0.25p = 0.15$ and $p = 0.6$. (b) $\\dfrac{0.6 \\times 0.1}{1 - 0.8} = \\dfrac{0.06}{0.2}$",
+  "accept": {
+   "kind": "number",
+   "value": 0.3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.1*((0.8 - 0.65)/(0.9 - 0.65))/(1 - 0.8)"
+  },
+  "diagram": {
+   "type": "probability_tree",
+   "rootLabel": "Type, then germinates",
+   "branches": [
+    {
+     "event": "Type X",
+     "probability": "p",
+     "probabilityValue": 0.6,
+     "children": [
+      {
+       "event": "Germinates",
+       "probability": "0.9",
+       "probabilityValue": 0.9
+      },
+      {
+       "event": "Does not",
+       "probability": "0.1",
+       "probabilityValue": 0.1
+      }
+     ]
+    },
+    {
+     "event": "Type Y",
+     "probability": "1 - p",
+     "probabilityValue": 0.4,
+     "children": [
+      {
+       "event": "Germinates",
+       "probability": "0.65",
+       "probabilityValue": 0.65
+      },
+      {
+       "event": "Does not",
+       "probability": "0.35",
+       "probabilityValue": 0.35
+      }
+     ]
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-e5",
+  "topic": "conditional-probability",
+  "subtopic": "Set notation",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "The Venn diagram shows the probabilities for three events $A$, $B$ and $C$, where $x$ and $y$ are probabilities. Given that $P(C') = 0.55$, (a) find the value of $x$; (b) find the value of $y$; (c) find $P\\big(B \\cup (A' \\cap C')\\big)$. Give your answer to (c) as your answer.",
+  "answer": "$0.56$. (a) $P(C) = 0.45 = 0.09 + 0.05 + x + 0.2$, so $x = 0.11$. (b) $y = 1 - (0.15 + 0.07 + 0.12) - 0.45 = 0.21$. (c) $A' \\cap C'$ is the part outside both $A$ and $C$. The part of it that is not in $B$ is $y$, so the probability is $P(B) + y = 0.35 + 0.21$",
+  "accept": {
+   "kind": "number",
+   "value": 0.56
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(0.07 + 0.12 + 0.05 + (0.45 - 0.09 - 0.05 - 0.2)) + (0.55 - 0.15 - 0.07 - 0.12)"
+  },
+  "diagram": {
+   "type": "venn_diagram",
+   "sets": [
+    {
+     "label": "A"
+    },
+    {
+     "label": "B"
+    },
+    {
+     "label": "C"
+    }
+   ],
+   "regions": [
+    {
+     "region": "A_only",
+     "value": "0.15"
+    },
+    {
+     "region": "A_and_B",
+     "value": "0.07"
+    },
+    {
+     "region": "B_only",
+     "value": "0.12"
+    },
+    {
+     "region": "A_and_C",
+     "value": "0.09"
+    },
+    {
+     "region": "A_and_B_and_C",
+     "value": "0.05"
+    },
+    {
+     "region": "B_and_C",
+     "value": "x"
+    },
+    {
+     "region": "C_only",
+     "value": "0.2"
+    },
+    {
+     "region": "neither",
+     "value": "y"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-e6",
+  "topic": "conditional-probability",
+  "subtopic": "Set notation",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The events $A$ and $B$ are such that $P(A) = 2k$, $P(B) = 3k$, $P(A \\cap B) = k^2$ and $P(A' \\cap B') = 0.04$, where $k$ is a constant. (a) Show that $k^2 - 5k + 0.96 = 0$. (b) Find the value of $k$, explaining why there is only one possible value. (c) Find $P(A \\cup B')$. Give your answer to (c) as your answer.",
+  "answer": "$0.44$. (a) $P(A \\cup B) = 1 - 0.04 = 0.96$, so $2k + 3k - k^2 = 0.96$. (b) $(k - 0.2)(k - 4.8) = 0$. $k = 4.8$ would make $P(A)$ greater than 1, so $k = 0.2$. (c) $A \\cup B'$ is everything except $A' \\cap B$, and $P(A' \\cap B) = 0.6 - 0.04 = 0.56$, so $P(A \\cup B') = 1 - 0.56$",
+  "accept": {
+   "kind": "number",
+   "value": 0.44
+  },
+  "check": {
+   "kind": "value",
+   "expr": "1 - (3*0.2 - 0.2^2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-e7",
+  "topic": "conditional-probability",
+  "subtopic": "Set notation",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "The events $A$, $B$ and $C$ have $P(A) = 0.35$, $P(B) = 0.5$ and $P(C) = 0.3$. The events $A$ and $B$ are independent, the events $A$ and $C$ are mutually exclusive, and $P(B' \\cap C) = 0.18$. (a) Find $P(A \\cap B)$ and $P(B \\cap C)$. (b) Draw a Venn diagram to show the events $A$, $B$ and $C$, with the probability of each region. (c) Show that $B$ and $C$ are not independent. (d) Find $P(A' \\cap B' \\cap C')$. (e) Find $P\\big((A \\cup C)' \\cup B\\big)$. Give your answer to (e) as your answer.",
+  "answer": "$0.645$. (a) $P(A \\cap B) = 0.35 \\times 0.5 = 0.175$ and $P(B \\cap C) = 0.3 - 0.18 = 0.12$. (b) The regions are $A$ only 0.175, $A \\cap B$ 0.175, $B$ only 0.205, $B \\cap C$ 0.12, $C$ only 0.18, outside 0.145, with $A$ and $C$ not overlapping. (c) $P(B) \\times P(C) = 0.15 \\neq 0.12$. (d) $1 - (0.175 + 0.175 + 0.205 + 0.12 + 0.18) = 0.145$. (e) This is everything except $(A \\cup C) \\cap B'$, which has probability $0.175 + 0.18 = 0.355$, so $1 - 0.355$",
+  "accept": {
+   "kind": "number",
+   "value": 0.645
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(1 - 0.35 - 0.5 - 0.3 + 0.35*0.5 + (0.3 - 0.18)) + 0.5"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "conditional-probability-e8",
+  "topic": "conditional-probability",
+  "subtopic": "Conditional probability",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "A bag contains $n$ red counters and 6 blue counters. Two counters are taken from the bag at random, one after the other, without replacement. The probability that both counters are red is $\\dfrac{3}{8}$. (a) Show that $5n^2 - 41n - 90 = 0$. (b) Hence find the value of $n$. (c) Given that the two counters are the same colour, find the probability that they are both blue. Give your answer to (c) as your answer.",
+  "answer": "$0.25$. (a) $\\dfrac{n}{n + 6} \\times \\dfrac{n - 1}{n + 5} = \\dfrac{3}{8}$, so $8n^2 - 8n = 3n^2 + 33n + 90$. (b) $(5n + 9)(n - 10) = 0$, and $n$ is a positive whole number, so $n = 10$. (c) $P(\\text{both blue}) = \\dfrac{6}{16} \\times \\dfrac{5}{15} = \\dfrac{1}{8}$, so the probability is $\\dfrac{1/8}{3/8 + 1/8} = \\dfrac{1}{4}$",
+  "accept": {
+   "kind": "number",
+   "value": 0.25
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(6*5)/(6*5 + 10*9)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-e9",
+  "topic": "conditional-probability",
+  "subtopic": "Conditional probability",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "The two-way table shows the age group of each of the 160 members of a leisure centre, and whether they use the pool. (a) A member is chosen at random. Show that the events \"the member uses the pool\" and \"the member is under 30\" are independent. (b) A member is chosen at random. Given that the member is 30 or over, find the probability that the member does not use the pool. (c) Two different members are chosen at random. Given that both of them use the pool, find the probability that at least one of them is over 50. Give your answer to (c) as your answer, as a fraction or as a decimal to 3 significant figures.",
+  "answer": "$\\dfrac{65}{224}$ ($0.290$ to 3 s.f.). (a) $P(\\text{pool}) = \\dfrac{64}{160} = 0.4$ and $P(\\text{pool} \\mid \\text{under 30}) = \\dfrac{24}{60} = 0.4$. These are equal, so the events are independent. (b) $\\dfrac{40 + 20}{100} = 0.6$. (c) 64 members use the pool and 54 of them are not over 50, so the probability is $1 - \\dfrac{54}{64} \\times \\dfrac{53}{63}$",
+  "accept": {
+   "kind": "number",
+   "value": 0.29017857142857145,
+   "tolerance": 0.0005
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(10*9 + 2*10*54)/(64*63)"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "",
+    "Uses the pool",
+    "Does not use the pool"
+   ],
+   "rows": [
+    [
+     "Under 30",
+     "24",
+     "36"
+    ],
+    [
+     "30 to 50",
+     "30",
+     "40"
+    ],
+    [
+     "Over 50",
+     "10",
+     "20"
+    ]
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "conditional-probability-e10",
+  "topic": "conditional-probability",
+  "subtopic": "Conditional probabilities in Venn diagrams",
+  "set": "exam",
+  "marks": 6,
+  "calculator": true,
+  "question": "The Venn diagram shows how many of 100 music students play the piano ($P$), the guitar ($G$) and the drums ($D$). (a) Find the value of $x$. A student is chosen at random. (b) Given that the student plays the guitar, find the probability that the student also plays at least one of the other two instruments. (c) Given that the student plays exactly two of the three instruments, find the probability that the student plays the drums. Give your answer to (c) as your answer, as a fraction or as a decimal to 3 significant figures.",
+  "answer": "$\\dfrac{13}{22}$ ($0.591$ to 3 s.f.). (a) The other regions add to 96, so $x = 4$. (b) $\\dfrac{9 + 8 + 4}{18 + 9 + 8 + 4} = \\dfrac{21}{39} = \\dfrac{7}{13}$. (c) $9 + 5 + 8 = 22$ students play exactly two, and $5 + 8 = 13$ of them play the drums",
+  "accept": {
+   "kind": "number",
+   "value": 0.5909090909090909,
+   "tolerance": 0.0005
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(5 + 8)/(9 + 5 + 8)"
+  },
+  "diagram": {
+   "type": "venn_diagram",
+   "sets": [
+    {
+     "label": "P"
+    },
+    {
+     "label": "G"
+    },
+    {
+     "label": "D"
+    }
+   ],
+   "regions": [
+    {
+     "region": "A_only",
+     "value": "22"
+    },
+    {
+     "region": "A_and_B",
+     "value": "9"
+    },
+    {
+     "region": "B_only",
+     "value": "18"
+    },
+    {
+     "region": "A_and_C",
+     "value": "5"
+    },
+    {
+     "region": "B_and_C",
+     "value": "8"
+    },
+    {
+     "region": "A_and_B_and_C",
+     "value": "x"
+    },
+    {
+     "region": "C_only",
+     "value": "14"
+    },
+    {
+     "region": "neither",
+     "value": "20"
+    }
+   ],
+   "universalTotal": 100
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-e11",
+  "topic": "conditional-probability",
+  "subtopic": "Conditional probabilities in Venn diagrams",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "The Venn diagram shows how many of 80 people at a film festival like comedy ($C$), drama ($D$) and horror ($H$), where $x$ and $y$ are numbers of people. (a) Show that $x + y = 14$. (b) A person is chosen at random. Given that the person likes drama, the probability that the person likes horror is $\\dfrac{7}{19}$. Find the values of $x$ and $y$. (c) Given that a person chosen at random likes at least two of the three types of film, find the probability that the person likes all three. (d) Two different people who like drama are chosen at random. Find the probability that exactly one of them likes horror. Give your answer to (d) as your answer, as a fraction or as a decimal to 3 significant figures.",
+  "answer": "$\\dfrac{336}{703}$ ($0.478$ to 3 s.f.). (a) $12 + 15 + 6 + 9 + 10 + 14 = 66$, so $x + y = 80 - 66$. (b) $x + 15 + y + 9 = 38$ people like drama, so $\\dfrac{y + 9}{38} = \\dfrac{7}{19}$, giving $y = 5$ and $x = 9$. (c) $\\dfrac{5}{9 + 6 + 9 + 5} = \\dfrac{5}{29}$. (d) Of the 38 people who like drama, 14 like horror and 24 do not: $2 \\times \\dfrac{14}{38} \\times \\dfrac{24}{37}$",
+  "accept": {
+   "kind": "number",
+   "value": 0.4779516358463727,
+   "tolerance": 0.0005
+  },
+  "check": {
+   "kind": "value",
+   "expr": "1 - (14*13 + 24*23)/(38*37)"
+  },
+  "diagram": {
+   "type": "venn_diagram",
+   "sets": [
+    {
+     "label": "C"
+    },
+    {
+     "label": "D"
+    },
+    {
+     "label": "H"
+    }
+   ],
+   "regions": [
+    {
+     "region": "C_only",
+     "value": "12"
+    },
+    {
+     "region": "C_and_D",
+     "value": "x"
+    },
+    {
+     "region": "D_only",
+     "value": "15"
+    },
+    {
+     "region": "C_and_H",
+     "value": "6"
+    },
+    {
+     "region": "C_and_D_and_H",
+     "value": "y"
+    },
+    {
+     "region": "D_and_H",
+     "value": "9"
+    },
+    {
+     "region": "H_only",
+     "value": "10"
+    },
+    {
+     "region": "neither",
+     "value": "14"
+    }
+   ],
+   "universalTotal": 80
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "conditional-probability-e12",
+  "topic": "conditional-probability",
+  "subtopic": "Probability formulae",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "The events $A$ and $B$ are such that $P(B \\mid A) = 0.7$, $P(B \\mid A') = 0.25$ and $P(B) = 0.43$. (a) Show that $P(A) = 0.4$. (b) Find $P(A \\cup B)$. (c) State, with a reason, whether $A$ and $B$ are independent. (d) Find $P(A \\mid B')$. Give your answer to (d) as your answer, as a fraction or as a decimal to 3 significant figures.",
+  "answer": "$\\dfrac{4}{19}$ ($0.211$ to 3 s.f.). (a) Let $P(A) = a$. Then $0.7a + 0.25(1 - a) = 0.43$, so $0.45a = 0.18$ and $a = 0.4$. (b) $P(A \\cap B) = 0.28$, so $P(A \\cup B) = 0.4 + 0.43 - 0.28 = 0.55$. (c) Not independent, since $P(B \\mid A) = 0.7 \\neq 0.43 = P(B)$. (d) $P(A \\cap B') = 0.4 - 0.28 = 0.12$ and $P(B') = 0.57$, so $P(A \\mid B') = \\dfrac{0.12}{0.57}$",
+  "accept": {
+   "kind": "number",
+   "value": 0.21052631578947367,
+   "tolerance": 0.0005
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.4*(1 - 0.7)/(1 - 0.43)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-e13",
+  "topic": "conditional-probability",
+  "subtopic": "Probability formulae",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "The events $A$ and $B$ are independent. $P(A) = x$, $P(B) = x + 0.2$ and $P(A \\cup B) = 0.65$. (a) Show that $x^2 - 1.8x + 0.45 = 0$. (b) Hence find $P(A)$ and $P(B)$. The event $C$ has $P(C) = 0.4$. The events $A$ and $C$ are mutually exclusive, and $P(B \\mid C) = 0.25$. (c) Find $P(B \\cap C)$. (d) Find $P(A \\cup B \\cup C)$. (e) Find $P(B \\mid A \\cup C)$. Give your answer to (e) as your answer, as a fraction or as a decimal to 3 significant figures.",
+  "answer": "$\\dfrac{5}{14}$ ($0.357$ to 3 s.f.). (a) $x + (x + 0.2) - x(x + 0.2) = 0.65$, which rearranges to $x^2 - 1.8x + 0.45 = 0$. (b) $(x - 0.3)(x - 1.5) = 0$ and $x \\leqslant 1$, so $P(A) = 0.3$ and $P(B) = 0.5$. (c) $0.25 \\times 0.4 = 0.1$. (d) $P(A \\cap B) = 0.15$, and $A$ and $C$ do not overlap, so $0.3 + 0.5 + 0.4 - 0.15 - 0.1 = 0.95$. (e) $\\dfrac{0.15 + 0.1}{0.3 + 0.4}$",
+  "accept": {
+   "kind": "number",
+   "value": 0.35714285714285715,
+   "tolerance": 0.0005
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(0.3*0.5 + 0.25*0.4)/(0.3 + 0.4)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "conditional-probability-e14",
+  "topic": "conditional-probability",
+  "subtopic": "Tree diagrams",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "When Hana serves in tennis, her first serve is in with probability 0.65. If her first serve is not in, she takes a second serve, which is in with probability 0.9. If neither serve is in, she loses the point. She wins 75% of the points when her first serve is in, and 50% of the points when her second serve is in. (a) Draw a tree diagram to show this information. (b) Show that the probability that Hana wins a point on her serve is 0.645. (c) Given that she wins a point on her serve, find the probability that her first serve was in. (d) Given that she loses a point on her serve, find the probability that neither serve was in. Give your answer to (d) as your answer, to 3 significant figures.",
+  "answer": "$0.0986$. (a) First serve: in 0.65, out 0.35. After \"in\": wins 0.75, loses 0.25. After \"out\", second serve: in 0.9 (then wins 0.5, loses 0.5), out 0.1 (loses). (b) $0.65 \\times 0.75 + 0.35 \\times 0.9 \\times 0.5 = 0.4875 + 0.1575 = 0.645$. (c) $\\dfrac{0.4875}{0.645} = 0.756$. (d) $\\dfrac{0.35 \\times 0.1}{1 - 0.645} = \\dfrac{0.035}{0.355}$",
+  "accept": {
+   "kind": "number",
+   "value": 0.09859154929577466,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(0.35*0.1)/(0.65*0.25 + 0.35*0.9*0.5 + 0.35*0.1)"
+  },
+  "source": "ai-checked"
+ }
+]

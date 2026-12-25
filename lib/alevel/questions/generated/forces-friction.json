@@ -1,0 +1,963 @@
+[
+ {
+  "id": "forces-friction-w5",
+  "topic": "forces-friction",
+  "subtopic": "Resolving forces",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "A force of $26$ N acts at an angle $\\alpha$ above the horizontal, where $\\sin\\alpha = \\dfrac{5}{13}$. Find the horizontal component of the force, in newtons.",
+  "answer": "$24$ N",
+  "accept": {
+   "kind": "number",
+   "value": 24
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(26^2 - (26*5/13)^2)"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "particle",
+   "forces": [
+    {
+     "label": "26 N",
+     "angle": 22.6
+    }
+   ],
+   "surface": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-friction-w6",
+  "topic": "forces-friction",
+  "subtopic": "Resolving forces",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "A boat is pulled by a rope with a horizontal force of $18$ N acting due north. The boat can only move along a straight channel, on a bearing of $050^\\circ$. Find the component of the force in the direction in which the boat moves, in newtons to 3 significant figures.",
+  "answer": "$11.6$ N",
+  "accept": {
+   "kind": "number",
+   "value": 11.57017697435771,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "18*sin(40*pi/180)"
+  },
+  "diagram": {
+   "type": "vectors",
+   "axes": {
+    "x": "E",
+    "y": "N"
+   },
+   "arrows": [
+    {
+     "to": [
+      0,
+      4
+     ],
+     "label": "18 N",
+     "kind": "force"
+    },
+    {
+     "to": [
+      3.064,
+      2.571
+     ],
+     "label": "050°",
+     "kind": "position"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-friction-w7",
+  "topic": "forces-friction",
+  "subtopic": "Resolving forces",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "A particle of weight $12$ N is attached to one end of a light inextensible string. The other end of the string is fixed. The particle is held in equilibrium by a horizontal force of magnitude $P$ N, with the string at an angle of $30^\\circ$ to the vertical. Find the exact value of $P$.",
+  "answer": "$P = 4\\sqrt{3}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "4sqrt(3)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "12*tan(pi/6)"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "particle",
+   "forces": [
+    {
+     "label": "T, 30° to vertical",
+     "angle": 120
+    },
+    {
+     "label": "P",
+     "angle": 0
+    },
+    {
+     "label": "12 N",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-friction-w8",
+  "topic": "forces-friction",
+  "subtopic": "Inclined planes",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "A particle is released from rest on a smooth plane inclined at $20^\\circ$ to the horizontal. Taking $g = 9.8$ m s$^{-2}$, find the acceleration of the particle down the plane, in m s$^{-2}$ to 3 significant figures.",
+  "answer": "$3.35$ m s$^{-2}$",
+  "accept": {
+   "kind": "number",
+   "value": 3.3517974045915535,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "9.8*cos(70*pi/180)"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "slope": 20,
+   "forces": [
+    {
+     "label": "R",
+     "angle": 110
+    },
+    {
+     "label": "mg",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-friction-w9",
+  "topic": "forces-friction",
+  "subtopic": "Inclined planes",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": true,
+  "question": "A particle of weight $30$ N is held at rest on a smooth plane by a force of $12$ N acting up the plane, along a line of greatest slope. Find the angle between the plane and the horizontal, in degrees to 1 decimal place.",
+  "answer": "$23.6^\\circ$",
+  "accept": {
+   "kind": "number",
+   "value": 23.578178478201835,
+   "dp": 1
+  },
+  "check": {
+   "kind": "value",
+   "expr": "90 - acos(12/30)*180/pi"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "slope": 30,
+   "forces": [
+    {
+     "label": "12 N",
+     "angle": 30
+    },
+    {
+     "label": "R",
+     "angle": 120
+    },
+    {
+     "label": "30 N",
+     "angle": 270
+    }
+   ],
+   "slopeLabel": "θ"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-friction-w10",
+  "topic": "forces-friction",
+  "subtopic": "Friction",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "A box of mass $14$ kg is at rest on rough horizontal ground. A horizontal force is applied to the box and slowly increased. The box is on the point of moving when the force is $42$ N. Taking $g = 9.8$ m s$^{-2}$, find the coefficient of friction between the box and the ground, to 3 significant figures.",
+  "answer": "$\\mu = 0.306$",
+  "accept": {
+   "kind": "number",
+   "value": 0.3061224489795918,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "15/49"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "surface": true,
+   "forces": [
+    {
+     "label": "42 N",
+     "angle": 0
+    },
+    {
+     "label": "F",
+     "angle": 180
+    },
+    {
+     "label": "R",
+     "angle": 90
+    },
+    {
+     "label": "14g",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-friction-p5",
+  "topic": "forces-friction",
+  "subtopic": "Resolving forces",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "Two tugs pull a ship with horizontal ropes. The first rope has a tension of $900$ N and acts at $25^\\circ$ to the north of due east. The second rope has a tension of $T$ N and acts at $40^\\circ$ to the south of due east. The resultant of the two tensions acts due east. Find the magnitude of this resultant, in newtons to 3 significant figures.",
+  "answer": "$1270$ N (with $T = 592$)",
+  "accept": {
+   "kind": "number",
+   "value": 1268.9681568858439,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "900*sin(65*pi/180)/sin(40*pi/180)"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "particle",
+   "forces": [
+    {
+     "label": "900 N",
+     "angle": 25
+    },
+    {
+     "label": "T N",
+     "angle": 320
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-friction-p6",
+  "topic": "forces-friction",
+  "subtopic": "Resolving forces",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "A particle is in equilibrium under the action of three forces in a vertical plane. The unit vectors $\\mathbf{i}$ and $\\mathbf{j}$ act horizontally to the right and vertically upwards. The first force has magnitude $25$ N and acts upwards and to the right, at an angle $\\alpha$ to the horizontal, where $\\tan\\alpha = \\dfrac{3}{4}$. The second force has magnitude $15$ N and acts upwards and to the left, at an angle $\\beta$ to the horizontal, where $\\tan\\beta = \\dfrac{4}{3}$. Find the third force, in newtons, in the form $a\\mathbf{i} + b\\mathbf{j}$.",
+  "answer": "$-11\\mathbf{i} - 27\\mathbf{j}$",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "-11",
+    "-27"
+   ]
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "particle",
+   "forces": [
+    {
+     "label": "25 N, at α",
+     "angle": 36.87
+    },
+    {
+     "label": "15 N, at β",
+     "angle": 126.87
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-friction-p7",
+  "topic": "forces-friction",
+  "subtopic": "Resolving forces",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "Three horizontal forces act on a particle: $30$ N on a bearing of $070^\\circ$, $18$ N on a bearing of $160^\\circ$ and $25$ N on a bearing of $270^\\circ$. By resolving in the directions east and north, find the bearing of the resultant force, to the nearest degree.",
+  "answer": "$125^\\circ$ (the resultant has magnitude $11.5$ N)",
+  "accept": {
+   "kind": "number",
+   "value": 125.44557097726495,
+   "dp": 0
+  },
+  "check": {
+   "kind": "value",
+   "expr": "90 + atan((18*sin(70*pi/180) - 30*sin(20*pi/180))/(30*cos(20*pi/180) + 18*cos(70*pi/180) - 25))*180/pi"
+  },
+  "diagram": {
+   "type": "vectors",
+   "axes": {
+    "x": "E",
+    "y": "N"
+   },
+   "arrows": [
+    {
+     "to": [
+      28.19,
+      10.26
+     ],
+     "label": "30 N"
+    },
+    {
+     "to": [
+      6.156,
+      -16.91
+     ],
+     "label": "18 N"
+    },
+    {
+     "to": [
+      -25,
+      0
+     ],
+     "label": "25 N"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-friction-p8",
+  "topic": "forces-friction",
+  "subtopic": "Inclined planes",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "A smooth straight slide of length $3.5$ m is inclined at an angle $\\theta$ to the horizontal. A parcel is released from rest at the top of the slide and reaches the bottom with a speed of $5.6$ m s$^{-1}$. The parcel is modelled as a particle. Taking $g = 9.8$ m s$^{-2}$, find $\\theta$, in degrees to 1 decimal place.",
+  "answer": "$\\theta = 27.2^\\circ$ (the acceleration is $4.48$ m s$^{-2}$)",
+  "accept": {
+   "kind": "number",
+   "value": 27.202894412214427,
+   "dp": 1
+  },
+  "check": {
+   "kind": "value",
+   "expr": "asin(5.6^2/(2*3.5*9.8))*180/pi"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "slope": 33,
+   "forces": [
+    {
+     "label": "R",
+     "angle": 123
+    },
+    {
+     "label": "mg",
+     "angle": 270
+    }
+   ],
+   "slopeLabel": "θ"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-friction-p9",
+  "topic": "forces-friction",
+  "subtopic": "Inclined planes",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "A crate of mass $25$ kg is pulled up a line of greatest slope of a rough plane by a rope parallel to the plane. The plane is inclined at an angle $\\alpha$ to the horizontal, where $\\tan\\alpha = \\dfrac{7}{24}$. The coefficient of friction between the crate and the plane is $0.3$, and the crate has an acceleration of $0.5$ m s$^{-2}$ up the plane. Modelling the crate as a particle and taking $g = 9.8$ m s$^{-2}$, find the tension in the rope, in newtons to 3 significant figures.",
+  "answer": "$152$ N",
+  "accept": {
+   "kind": "number",
+   "value": 151.66000000000003,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "25*0.5 + 25*9.8*(7 + 0.3*24)/25"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "slope": 16.26,
+   "forces": [
+    {
+     "label": "T",
+     "angle": 16.26
+    },
+    {
+     "label": "R",
+     "angle": 106.26
+    },
+    {
+     "label": "F",
+     "angle": 196.26
+    },
+    {
+     "label": "25g",
+     "angle": 270,
+     "size": 0.8
+    }
+   ],
+   "slopeLabel": "α"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-friction-p10",
+  "topic": "forces-friction",
+  "subtopic": "Inclined planes",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "A particle of mass $3.5$ kg is held at rest on a smooth plane by a horizontal force of magnitude $P$ N, which acts in the vertical plane containing a line of greatest slope. The plane is inclined at an angle $\\alpha$ to the horizontal, where $\\tan\\alpha = \\dfrac{8}{15}$. Taking $g = 9.8$ m s$^{-2}$, find the magnitude of the normal reaction between the particle and the plane, in newtons to 3 significant figures.",
+  "answer": "$38.9$ N (with $P = 18.3$)",
+  "accept": {
+   "kind": "number",
+   "value": 38.873333333333335,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((3.5*9.8)^2 + (3.5*9.8*8/15)^2)"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "slope": 28.07,
+   "forces": [
+    {
+     "label": "P",
+     "angle": 0
+    },
+    {
+     "label": "R",
+     "angle": 118.07
+    },
+    {
+     "label": "3.5g",
+     "angle": 270
+    }
+   ],
+   "slopeLabel": "α"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-friction-p11",
+  "topic": "forces-friction",
+  "subtopic": "Friction",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "A sledge of mass $18$ kg is at rest on rough horizontal ground. A light rope attached to the sledge is pulled at an angle of $20^\\circ$ above the horizontal. The coefficient of friction between the sledge and the ground is $0.45$. The sledge is modelled as a particle. Taking $g = 9.8$ m s$^{-2}$, find the tension in the rope when the sledge is on the point of moving, in newtons to 3 significant figures.",
+  "answer": "$72.6$ N",
+  "accept": {
+   "kind": "number",
+   "value": 72.58584278744729,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "18*9.8*sin(atan(0.45))/cos(pi/9 - atan(0.45))"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "surface": true,
+   "forces": [
+    {
+     "label": "T",
+     "angle": 20
+    },
+    {
+     "label": "F",
+     "angle": 180
+    },
+    {
+     "label": "R",
+     "angle": 90
+    },
+    {
+     "label": "18g",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-friction-p12",
+  "topic": "forces-friction",
+  "subtopic": "Friction",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "A block of mass $5$ kg rests in equilibrium on a rough plane inclined at $15^\\circ$ to the horizontal. The coefficient of friction between the block and the plane is $0.45$. Take $g = 9.8$ m s$^{-2}$. (a) Show that the frictional force on the block is less than its greatest possible value. (b) A force of magnitude $X$ N is now applied to the block, acting down the plane along a line of greatest slope. The block is on the point of moving. Find the value of $X$. Give your answer to (b), to 3 significant figures, as your answer.",
+  "answer": "$X = 8.62$ (in (a), the frictional force is $12.7$ N and its greatest possible value is $21.3$ N)",
+  "accept": {
+   "kind": "number",
+   "value": 8.61653125965044,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "49*sin(atan(0.45) - pi/12)/cos(atan(0.45))"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "slope": 15,
+   "forces": [
+    {
+     "label": "F",
+     "angle": 15
+    },
+    {
+     "label": "R",
+     "angle": 105
+    },
+    {
+     "label": "X",
+     "angle": 195
+    },
+    {
+     "label": "5g",
+     "angle": 270,
+     "size": 0.75
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-friction-e5",
+  "topic": "forces-friction",
+  "subtopic": "Resolving forces",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "A small smooth ring $R$ of mass $0.9$ kg is threaded on a light inextensible string. The ends of the string are fixed at two points $A$ and $B$, with $A$ vertically above $B$. The ring is held in equilibrium by a horizontal force of magnitude $P$ N, acting away from the line $AB$ in the vertical plane containing the string. The part $RB$ of the string is horizontal, and the part $RA$ makes an angle $\\alpha$ with the horizontal, where $\\tan\\alpha = \\dfrac{3}{4}$. Take $g = 9.8$ m s$^{-2}$. (a) Explain why the tension is the same in both parts of the string. (b) Find the tension in the string. (c) Find the value of $P$. Give your answer to (c), to 3 significant figures, as your answer.",
+  "answer": "$P = 26.5$ (the ring is smooth, so the tensions are equal; the tension is $14.7$ N)",
+  "accept": {
+   "kind": "number",
+   "value": 26.46,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.9*9.8/(3/5)*(1 + 4/5)"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "particle",
+   "forces": [
+    {
+     "label": "P",
+     "angle": 0
+    },
+    {
+     "label": "T",
+     "angle": 180
+    },
+    {
+     "label": "T, at α",
+     "angle": 143.13
+    },
+    {
+     "label": "0.9g",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-friction-e6",
+  "topic": "forces-friction",
+  "subtopic": "Resolving forces",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "A particle of weight $W$ N hangs in equilibrium from two light inextensible strings, $AP$ and $BP$, which are attached to it at $P$ and to a horizontal ceiling at $A$ and $B$. The string $AP$ makes an angle of $30^\\circ$ with the horizontal and the string $BP$ makes an angle of $60^\\circ$ with the horizontal. (a) By resolving horizontally, show that the tension in $BP$ is $\\sqrt{3}$ times the tension in $AP$. (b) Find each tension in terms of $W$. (c) The string $AP$ breaks if its tension is more than $50$ N, and the string $BP$ breaks if its tension is more than $80$ N. Taking $g = 9.8$ m s$^{-2}$, find the greatest mass, in kilograms, that the particle can have without either string breaking. Give your answer to (c), to 3 significant figures, as your answer.",
+  "answer": "$9.43$ kg (the tensions are $\\dfrac{W}{2}$ in $AP$ and $\\dfrac{\\sqrt{3}}{2}W$ in $BP$, and $BP$ breaks first)",
+  "accept": {
+   "kind": "number",
+   "value": 9.426126843912257,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "80/(cos(pi/6)*9.8)"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "particle",
+   "forces": [
+    {
+     "label": "T_A, at 30°",
+     "angle": 150
+    },
+    {
+     "label": "T_B, at 60°",
+     "angle": 60
+    },
+    {
+     "label": "W",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-friction-e7",
+  "topic": "forces-friction",
+  "subtopic": "Resolving forces",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A particle of weight $60$ N is attached to one end of a light inextensible string, and the other end of the string is fixed. The particle is held in equilibrium, with the string at $25^\\circ$ to the vertical, by a force of magnitude $F$ N. This force acts in the vertical plane containing the string, away from the string, at an angle $\\theta$ above the horizontal, where $0^\\circ \\leqslant \\theta < 90^\\circ$. (a) In the case $\\theta = 0^\\circ$, find the tension in the string. (b) By resolving perpendicular to the string, show that $F = \\dfrac{60\\sin 25^\\circ}{\\cos(\\theta - 25^\\circ)}$. (c) The angle $\\theta$ can vary, but the string stays at $25^\\circ$ to the vertical. Find the least possible value of $F$, and state the value of $\\theta$ for which it occurs. Give the least value of $F$, to 3 significant figures, as your answer.",
+  "answer": "$25.4$ (when $\\theta = 25^\\circ$; the tension in (a) is $66.2$ N)",
+  "accept": {
+   "kind": "number",
+   "value": 25.357095704441967,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "60*cos(65*pi/180)"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "particle",
+   "forces": [
+    {
+     "label": "T, 25° to vertical",
+     "angle": 115
+    },
+    {
+     "label": "F, at θ",
+     "angle": 45
+    },
+    {
+     "label": "60 N",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "forces-friction-e8",
+  "topic": "forces-friction",
+  "subtopic": "Resolving forces",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "A particle of mass $3$ kg is at rest on a smooth horizontal table. Four horizontal forces act on it: $P$ N in the direction $Ox$, and forces of $12$ N, $Q$ N and $4\\sqrt{3}$ N whose directions make angles of $120^\\circ$, $240^\\circ$ and $270^\\circ$ respectively with $Ox$, all measured anticlockwise. The particle is in equilibrium. (a) Find the value of $Q$. (b) Find the value of $P$. (c) The direction of the $12$ N force is now changed so that it acts in the direction $Ox$. The other three forces do not change. Find the exact speed of the particle, in m s$^{-1}$, $2.5$ seconds after the change. Give your answer to (c) as your answer.",
+  "answer": "$10\\sqrt{3}$ m s$^{-1}$ (with $Q = 4$, $P = 8$ and an acceleration of $4\\sqrt{3}$ m s$^{-2}$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "10sqrt(3)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2.5*sqrt((12 - 12*cos(2*pi/3))^2 + (12*sin(2*pi/3))^2)/3"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "particle",
+   "forces": [
+    {
+     "label": "P N",
+     "angle": 0
+    },
+    {
+     "label": "12 N",
+     "angle": 120
+    },
+    {
+     "label": "Q N",
+     "angle": 240
+    },
+    {
+     "label": "4√3 N",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "forces-friction-e9",
+  "topic": "forces-friction",
+  "subtopic": "Inclined planes",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A block of mass $4$ kg is pulled from rest up a line of greatest slope of a rough plane by a light string parallel to the plane. The plane is inclined at $20^\\circ$ to the horizontal, and the coefficient of friction between the block and the plane is $0.3$. The tension in the string is $32$ N. Take $g = 9.8$ m s$^{-2}$. (a) Find the acceleration of the block. (b) The string breaks $2$ seconds after the block starts to move. Find the deceleration of the block after the string breaks, while it is still moving up the plane. (c) Find the total distance the block moves up the plane, from its starting point to the point where it first comes to rest. Give your answer to (c), in metres to 3 significant figures, as your answer.",
+  "answer": "$4.93$ m (the acceleration is $1.89$ m s$^{-2}$ and the deceleration is $6.11$ m s$^{-2}$)",
+  "accept": {
+   "kind": "number",
+   "value": 4.933867312169608,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*(8 - 9.8*(sin(pi/9) + 0.3*cos(pi/9)))*8/(9.8*(sin(pi/9) + 0.3*cos(pi/9)))"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "slope": 20,
+   "forces": [
+    {
+     "label": "32 N",
+     "angle": 20
+    },
+    {
+     "label": "R",
+     "angle": 110
+    },
+    {
+     "label": "F",
+     "angle": 200
+    },
+    {
+     "label": "4g",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-friction-e10",
+  "topic": "forces-friction",
+  "subtopic": "Inclined planes",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "A particle of mass $2$ kg is held at rest on a smooth plane inclined at $30^\\circ$ to the horizontal by a light string. The string lies in the vertical plane containing a line of greatest slope. It pulls up and away from the plane, at an angle $\\theta$ to the plane. The tension in the string is $13$ N. Take $g = 9.8$ m s$^{-2}$. (a) Show that $\\cos\\theta = \\dfrac{49}{65}$. (b) Find the normal reaction between the particle and the plane. (c) The string is cut. State, with a reason, whether the normal reaction increases or decreases. Give your answer to (b), in newtons to 3 significant figures, as your answer.",
+  "answer": "$8.43$ N (when the string is cut the normal reaction increases, to $17.0$ N, because the string no longer pulls the particle away from the plane)",
+  "accept": {
+   "kind": "number",
+   "value": 8.43243531254995,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*9.8*cos(pi/6) - 13*sin(acos(49/65))"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "slope": 30,
+   "forces": [
+    {
+     "label": "13 N, at θ to plane",
+     "angle": 62
+    },
+    {
+     "label": "R",
+     "angle": 120
+    },
+    {
+     "label": "2g",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-friction-e11",
+  "topic": "forces-friction",
+  "subtopic": "Inclined planes",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "A block of mass $2$ kg is released from rest on a rough plane inclined at an angle $\\alpha$ to the horizontal, where $\\tan\\alpha = \\dfrac{3}{4}$. It slides $12.25$ m down a line of greatest slope in the first $2.5$ seconds of its motion. The block is modelled as a particle. Take $g = 9.8$ m s$^{-2}$. (a) Find the acceleration of the block. (b) Show that the coefficient of friction between the block and the plane is $\\dfrac{1}{4}$. (c) The block is now pushed up the same plane at constant speed, along a line of greatest slope, by a horizontal force of magnitude $P$ N. Find the value of $P$. Give your answer to (c), to 3 significant figures, as your answer.",
+  "answer": "$P = 24.1$ (the acceleration in (a) is $3.92$ m s$^{-2}$)",
+  "accept": {
+   "kind": "number",
+   "value": 24.123076923076926,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*9.8*tan(atan(3/4) + atan(1/4))"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "slope": 36.87,
+   "forces": [
+    {
+     "label": "R",
+     "angle": 126.87
+    },
+    {
+     "label": "2g",
+     "angle": 270
+    },
+    {
+     "label": "F",
+     "angle": 36.87
+    }
+   ],
+   "slopeLabel": "α"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "forces-friction-e12",
+  "topic": "forces-friction",
+  "subtopic": "Friction",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A particle of mass $8$ kg is held in equilibrium on a rough plane by a force of magnitude $P$ N, acting up the plane along a line of greatest slope. The plane is inclined at an angle $\\alpha$ to the horizontal, where $\\tan\\alpha = \\dfrac{3}{4}$, and the coefficient of friction between the particle and the plane is $0.3$. Take $g = 9.8$ m s$^{-2}$. (a) Find the least possible value of $P$. (b) Find the greatest possible value of $P$. (c) In the case $P = 50$, find the magnitude of the frictional force on the particle, and state its direction. Give the magnitude in (c), in newtons, as your answer.",
+  "answer": "$2.96$ N, acting down the plane (the least value of $P$ is $28.2$ and the greatest is $65.9$)",
+  "accept": {
+   "kind": "number",
+   "value": 2.960000000000001,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "50 - 8*9.8*3/5"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "slope": 36.87,
+   "forces": [
+    {
+     "label": "P",
+     "angle": 36.87
+    },
+    {
+     "label": "R",
+     "angle": 126.87
+    },
+    {
+     "label": "8g",
+     "angle": 270
+    }
+   ],
+   "slopeLabel": "α"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-friction-e13",
+  "topic": "forces-friction",
+  "subtopic": "Friction",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A crate of mass $30$ kg is on rough horizontal ground. (a) The crate is pulled along the ground at constant speed by a rope inclined at $25^\\circ$ above the horizontal. The tension in the rope is $110$ N. Taking $g = 9.8$ m s$^{-2}$, find the coefficient of friction between the crate and the ground. (b) The rope is removed and the crate comes to rest. It is then pushed by a force of magnitude $P$ N, directed at $25^\\circ$ below the horizontal. Find the value of $P$ when the crate is on the point of moving. The crate is modelled as a particle. Give your answer to (b), to 3 significant figures, as your answer.",
+  "answer": "$P = 161$ (the coefficient of friction is $0.403$)",
+  "accept": {
+   "kind": "number",
+   "value": 160.87632734738665,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "110*30*9.8/(30*9.8 - 2*110*sin(25*pi/180))"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "surface": true,
+   "forces": [
+    {
+     "label": "110 N",
+     "angle": 25
+    },
+    {
+     "label": "F",
+     "angle": 180
+    },
+    {
+     "label": "R",
+     "angle": 90
+    },
+    {
+     "label": "30g",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-friction-e14",
+  "topic": "forces-friction",
+  "subtopic": "Friction",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "A parcel of weight $W$ N is on a rough plane inclined at $30^\\circ$ to the horizontal. A force acts on the parcel up the plane, along a line of greatest slope. When the magnitude of this force is $22$ N, the parcel is on the point of slipping down the plane. When the magnitude of the force is $38$ N, the parcel is on the point of moving up the plane. The parcel is modelled as a particle. Take $g = 9.8$ m s$^{-2}$. (a) Find the value of $W$, and show that the greatest possible frictional force on the parcel is $8$ N. (b) Find the coefficient of friction between the parcel and the plane. (c) The force is removed, and the parcel slides down the plane from rest. Find the time it takes to slide $5$ m. Give your answer to (c), in seconds to 3 significant figures, as your answer.",
+  "answer": "$1.67$ s (with $W = 60$, a coefficient of friction of $0.154$ and an acceleration of $3.59$ m s$^{-2}$)",
+  "accept": {
+   "kind": "number",
+   "value": 1.6682120232032636,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(2*5/(9.8*sin(pi/6) - 8/(60/9.8)))"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "slope": 30,
+   "forces": [
+    {
+     "label": "22 N or 38 N",
+     "angle": 30
+    },
+    {
+     "label": "R",
+     "angle": 120
+    },
+    {
+     "label": "W",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ }
+]

@@ -1,0 +1,1099 @@
+[
+ {
+  "id": "applications-forces-w5",
+  "topic": "applications-forces",
+  "subtopic": "Static particles",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Three horizontal forces hold a particle in equilibrium, as the diagram shows. One has magnitude $12$ N, one has magnitude $X$ N and acts at right angles to the $12$ N force, and the third has magnitude $13$ N. Find the value of $X$.",
+  "answer": "$X = 5$",
+  "accept": {
+   "kind": "number",
+   "value": 5,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(13^2 - 12^2)"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "particle",
+   "forces": [
+    {
+     "label": "12 N",
+     "angle": 0
+    },
+    {
+     "label": "X N",
+     "angle": 90
+    },
+    {
+     "label": "13 N",
+     "angle": 205
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-w6",
+  "topic": "applications-forces",
+  "subtopic": "Friction and static particles",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": true,
+  "question": "A book rests on a rough board. The board is slowly tilted, and the book is on the point of sliding when the board makes an angle of $22^\\circ$ with the horizontal. The book is modelled as a particle. Find the coefficient of friction between the book and the board, to 3 significant figures.",
+  "answer": "$\\mu = 0.404$",
+  "accept": {
+   "kind": "number",
+   "value": 0.4040262258351568,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sin(22*pi/180)/cos(22*pi/180)"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "slope": 22,
+   "forces": [
+    {
+     "label": "F",
+     "angle": 22
+    },
+    {
+     "label": "R",
+     "angle": 112
+    },
+    {
+     "label": "mg",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-w7",
+  "topic": "applications-forces",
+  "subtopic": "Static rigid bodies",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "A ladder of mass $18$ kg rests in equilibrium with its foot on rough horizontal ground and its top against a smooth vertical wall. A person of mass $70$ kg stands on the ladder. Taking $g = 9.8$ m s⁻², find the normal reaction of the ground on the ladder, in newtons to 3 significant figures.",
+  "answer": "$862$ N (the wall is smooth, so only the ground's reaction balances the two weights)",
+  "accept": {
+   "kind": "number",
+   "value": 862.4,
+   "sf": 3,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "18*9.8 + 70*9.8"
+  },
+  "diagram": {
+   "type": "ladder",
+   "angle": 65,
+   "angleLabel": "θ",
+   "groundLabel": "rough",
+   "wallLabel": "smooth",
+   "person": {
+    "at": 0.75,
+    "label": "person"
+   },
+   "forces": [
+    {
+     "at": 0,
+     "label": "R",
+     "dir": "up"
+    },
+    {
+     "at": 0,
+     "label": "F",
+     "dir": "right"
+    },
+    {
+     "at": 1,
+     "label": "S",
+     "dir": "left"
+    },
+    {
+     "at": 0.5,
+     "label": "18g",
+     "dir": "down"
+    },
+    {
+     "at": 0.75,
+     "label": "70g",
+     "dir": "down"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-w8",
+  "topic": "applications-forces",
+  "subtopic": "Static rigid bodies",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "A ladder of weight $280$ N rests in equilibrium with its foot $A$ on rough horizontal ground and its top $B$ against a smooth vertical wall. The wall exerts a force of $96$ N on the ladder. Find the magnitude of the total force that the ground exerts on the ladder, in newtons.",
+  "answer": "$296$ N (a normal reaction of $280$ N and friction of $96$ N)",
+  "accept": {
+   "kind": "number",
+   "value": 296,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(280^2 + 96^2)"
+  },
+  "diagram": {
+   "type": "ladder",
+   "angle": 56,
+   "angleLabel": "θ",
+   "groundLabel": "rough",
+   "wallLabel": "smooth",
+   "forces": [
+    {
+     "at": 0,
+     "label": "R",
+     "dir": "up"
+    },
+    {
+     "at": 0,
+     "label": "F",
+     "dir": "right"
+    },
+    {
+     "at": 1,
+     "label": "96 N",
+     "dir": "left"
+    },
+    {
+     "at": 0.5,
+     "label": "280 N",
+     "dir": "down"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-w9",
+  "topic": "applications-forces",
+  "subtopic": "Dynamics and inclined planes",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": true,
+  "question": "A tray slides from rest down a line of greatest slope of a smooth plane inclined at $18^\\circ$ to the horizontal. The tray is modelled as a particle. Taking $g = 9.8$ m s⁻², find the speed of the tray $2.5$ s after it starts to move, in m s⁻¹ to 3 significant figures.",
+  "answer": "$7.57$ m s⁻¹ (the acceleration is $3.03$ m s⁻²)",
+  "accept": {
+   "kind": "number",
+   "value": 7.570916362186211,
+   "sf": 3,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "9.8*cos(72*pi/180)*2.5"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "slope": 18,
+   "forces": [
+    {
+     "label": "R",
+     "angle": 108
+    },
+    {
+     "label": "mg",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-w10",
+  "topic": "applications-forces",
+  "subtopic": "Connected particles",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": true,
+  "question": "A particle $A$ of mass $4$ kg is on a smooth plane inclined at $30^\\circ$ to the horizontal. It is attached to a light inextensible string, which passes up a line of greatest slope and over a small smooth pulley at the top of the plane. A particle $B$ of mass $3$ kg hangs freely from the other end of the string. The diagram shows the forces on $A$. The system is released from rest with the string taut. Taking $g = 9.8$ m s⁻², find the acceleration of $B$, in m s⁻².",
+  "answer": "$1.4$ m s⁻² (downwards)",
+  "accept": {
+   "kind": "number",
+   "value": 1.4,
+   "units": "m s^-2"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "9.8*(3 - 4*sin(pi/6))/(3 + 4)"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "slope": 30,
+   "bodyLabel": "A",
+   "forces": [
+    {
+     "label": "T",
+     "angle": 30
+    },
+    {
+     "label": "R",
+     "angle": 120
+    },
+    {
+     "label": "4g",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-p5",
+  "topic": "applications-forces",
+  "subtopic": "Static particles",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "A particle of weight $W$ N is held in equilibrium by two light strings. One string is horizontal and pulls the particle to the left with a tension of $18$ N. The other string pulls the particle upwards and to the right, at $40^\\circ$ above the horizontal, with a tension of $P$ N. (a) Find the value of $P$, to 3 significant figures. (b) Find the value of $W$, to 3 significant figures. Give your answer to (b) as your answer.",
+  "answer": "$W = 15.1$ ($P = 23.5$)",
+  "accept": {
+   "kind": "number",
+   "value": 15.10379336119104,
+   "sf": 3,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "18*sin(40*pi/180)/cos(40*pi/180)"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "particle",
+   "forces": [
+    {
+     "label": "18 N",
+     "angle": 180
+    },
+    {
+     "label": "P N",
+     "angle": 40
+    },
+    {
+     "label": "W N",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-p6",
+  "topic": "applications-forces",
+  "subtopic": "Modelling with statics",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "A helium balloon is tied to the ground by a rope and is at rest in a steady horizontal wind. The balloon is modelled as a particle and the rope as light and inextensible. The upthrust on the balloon is $2400$ N, its weight is $1800$ N and the wind exerts a horizontal force of $250$ N on it. Find the tension in the rope, in newtons.",
+  "answer": "$650$ N (the rope balances $600$ N vertically and $250$ N horizontally)",
+  "accept": {
+   "kind": "number",
+   "value": 650,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((2400 - 1800)^2 + 250^2)"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "particle",
+   "forces": [
+    {
+     "label": "2400 N",
+     "angle": 90
+    },
+    {
+     "label": "1800 N",
+     "angle": 270
+    },
+    {
+     "label": "250 N",
+     "angle": 0
+    },
+    {
+     "label": "T",
+     "angle": 235
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-p7",
+  "topic": "applications-forces",
+  "subtopic": "Modelling with statics",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "A lantern of mass $12$ kg hangs at rest from the midpoint of a cable. The ends of the cable are fixed to two vertical posts, at the same level and $16$ m apart. The midpoint of the cable is $0.6$ m below the level of its ends. The lantern is modelled as a particle and the cable as a light inextensible string. The diagram shows the forces on the lantern, with the slope of the cable exaggerated. Taking $g = 9.8$ m s⁻², find the tension in the cable, in newtons to 3 significant figures.",
+  "answer": "$786$ N",
+  "accept": {
+   "kind": "number",
+   "value": 786.201907909158,
+   "sf": 3,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "12*9.8/(2*sin(atan(0.6/8)))"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "particle",
+   "forces": [
+    {
+     "label": "T",
+     "angle": 160
+    },
+    {
+     "label": "T",
+     "angle": 20
+    },
+    {
+     "label": "12g",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-p8",
+  "topic": "applications-forces",
+  "subtopic": "Friction and static particles",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "A crate of mass $20$ kg rests on rough horizontal ground. It is pulled by a light rope inclined at $30^\\circ$ above the horizontal. The coefficient of friction between the crate and the ground is $0.45$. The tension in the rope is $P$ N, and the crate is on the point of moving. Modelling the crate as a particle and taking $g = 9.8$ m s⁻², find the value of $P$, to 3 significant figures.",
+  "answer": "$P = 80.8$",
+  "accept": {
+   "kind": "number",
+   "value": 80.84138068101875,
+   "sf": 3,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "20*9.8*sin(atan(0.45))/cos(pi/6 - atan(0.45))"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "surface": true,
+   "forces": [
+    {
+     "label": "P",
+     "angle": 30
+    },
+    {
+     "label": "F",
+     "angle": 180
+    },
+    {
+     "label": "R",
+     "angle": 90
+    },
+    {
+     "label": "20g",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-p9",
+  "topic": "applications-forces",
+  "subtopic": "Static rigid bodies",
+  "set": "practice",
+  "marks": 6,
+  "calculator": true,
+  "question": "A uniform beam $AB$ of length $3$ m and mass $8$ kg is smoothly hinged at $A$ to a vertical wall. It is held at rest in a horizontal position by a light cable. One end of the cable is attached to the beam at $C$, where $AC = 2$ m, and the other end is attached to the wall directly above $A$. The cable makes an angle of $35^\\circ$ with the beam. Take $g = 9.8$ m s⁻². (a) Find the tension in the cable. (b) Find the magnitude of the force that the hinge exerts on the beam, in newtons to 3 significant figures. Give your answer to (b) as your answer.",
+  "answer": "$86.2$ N ((a) $103$ N; the hinge force has components $84.0$ N away from the wall and $19.6$ N upwards)",
+  "accept": {
+   "kind": "number",
+   "value": 86.23211634693916,
+   "sf": 3,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((8*9.8*1.5/2/tan(35*pi/180))^2 + (8*9.8*0.5/2)^2)"
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 3,
+   "marks": [
+    {
+     "at": 2,
+     "label": "C"
+    }
+   ],
+   "supports": [
+    {
+     "at": 0,
+     "kind": "hinge"
+    }
+   ],
+   "tie": {
+    "at": 2,
+    "angle": 35,
+    "label": "T"
+   },
+   "forces": [
+    {
+     "at": 1.5,
+     "label": "8g",
+     "dir": "down"
+    }
+   ],
+   "dims": [
+    {
+     "from": 0,
+     "to": 2,
+     "label": "2 m"
+    },
+    {
+     "from": 0,
+     "to": 3,
+     "label": "3 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-p10",
+  "topic": "applications-forces",
+  "subtopic": "Dynamics and inclined planes",
+  "set": "practice",
+  "marks": 6,
+  "calculator": true,
+  "question": "A small block of mass $m$ kg is projected with speed $7$ m s⁻¹ up a line of greatest slope of a rough plane inclined at $24^\\circ$ to the horizontal. The coefficient of friction between the block and the plane is $0.2$. The block is modelled as a particle. Taking $g = 9.8$ m s⁻², find the distance the block travels up the plane before it first comes to rest, in metres to 3 significant figures.",
+  "answer": "$4.24$ m (the deceleration is $5.78$ m s⁻²)",
+  "accept": {
+   "kind": "number",
+   "value": 4.241272526432285,
+   "sf": 3,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.5*7^2*cos(atan(0.2))/(9.8*sin(24*pi/180 + atan(0.2)))"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "slope": 24,
+   "forces": [
+    {
+     "label": "F",
+     "angle": 204
+    },
+    {
+     "label": "R",
+     "angle": 114
+    },
+    {
+     "label": "mg",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-p11",
+  "topic": "applications-forces",
+  "subtopic": "Connected particles",
+  "set": "practice",
+  "marks": 6,
+  "calculator": true,
+  "question": "A car of mass $1200$ kg tows a trailer of mass $500$ kg up a straight road inclined at an angle $\\alpha$ to the horizontal, where $\\sin\\alpha = \\dfrac{1}{14}$. The towbar is light and parallel to the road. The engine of the car gives a driving force of $3200$ N. The resistances to motion are $400$ N on the car and $250$ N on the trailer. The diagram shows the forces on the trailer, where $T$ N is the tension in the towbar. Take $g = 9.8$ m s⁻². (a) Find the acceleration of the car. (b) Find the value of $T$. Give your answer to (b) as your answer.",
+  "answer": "$T = 1000$ (the acceleration is $0.8$ m s⁻²)",
+  "accept": {
+   "kind": "number",
+   "value": 1000,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "500*(3200 - 400 - 250 - 1700*9.8/14)/1700 + 250 + 500*9.8/14"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "slope": 18,
+   "slopeLabel": "α",
+   "forces": [
+    {
+     "label": "T",
+     "angle": 18
+    },
+    {
+     "label": "250 N",
+     "angle": 198
+    },
+    {
+     "label": "R",
+     "angle": 108
+    },
+    {
+     "label": "500g",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-p12",
+  "topic": "applications-forces",
+  "subtopic": "Connected particles",
+  "set": "practice",
+  "marks": 6,
+  "calculator": true,
+  "question": "A block $B$ of mass $6$ kg is on a rough horizontal table. Two light inextensible strings are attached to opposite sides of $B$. Each string passes over a small smooth pulley at an edge of the table. A particle $A$ of mass $5$ kg hangs freely from the string on the left, and a particle $C$ of mass $2$ kg hangs freely from the string on the right. The coefficient of friction between $B$ and the table is $0.25$. The system is released from rest with both strings taut. The diagram shows the forces on $B$ apart from friction. Take $g = 9.8$ m s⁻². (a) Find the acceleration of the system. (b) Find the tension $T_2$ N in the string attached to $C$, in newtons to 3 significant figures. Give your answer to (b) as your answer.",
+  "answer": "$T_2 = 21.9$ (the acceleration is $1.13$ m s⁻²)",
+  "accept": {
+   "kind": "number",
+   "value": 21.861538461538462,
+   "sf": 3,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*(9.8 + (5*9.8 - 2*9.8 - 0.25*6*9.8)/(5 + 6 + 2))"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "surface": true,
+   "bodyLabel": "B",
+   "forces": [
+    {
+     "label": "T₁",
+     "angle": 180
+    },
+    {
+     "label": "T₂",
+     "angle": 0
+    },
+    {
+     "label": "R",
+     "angle": 90
+    },
+    {
+     "label": "6g",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-e5",
+  "topic": "applications-forces",
+  "subtopic": "Static particles",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A small smooth ring $C$ of mass $0.6$ kg is threaded on a light inextensible string. The ends of the string are fixed to two points $A$ and $B$ on a vertical wall, with $A$ above $B$. The ring is held in equilibrium, away from the wall, by a horizontal force of magnitude $F$ N acting directly away from the wall. $CA$ slopes upwards from $C$ to the wall at $40^\\circ$ to the horizontal, and $CB$ slopes downwards from $C$ to the wall at $20^\\circ$ to the horizontal. Take $g = 9.8$ m s⁻². (a) State why the tension is the same in both parts of the string. (b) Find the tension in the string. (c) Find the value of $F$, to 3 significant figures. Give your answer to (c) as your answer.",
+  "answer": "$F = 33.3$ ((a) the ring is smooth and the string is light; (b) the tension is $19.5$ N)",
+  "accept": {
+   "kind": "number",
+   "value": 33.34713709935214,
+   "sf": 3,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.6*9.8/tan(10*pi/180)"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "particle",
+   "bodyLabel": "C",
+   "forces": [
+    {
+     "label": "T",
+     "angle": 140
+    },
+    {
+     "label": "T",
+     "angle": 200
+    },
+    {
+     "label": "F",
+     "angle": 0
+    },
+    {
+     "label": "0.6g",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-e6",
+  "topic": "applications-forces",
+  "subtopic": "Static particles",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A particle of mass $5$ kg rests in equilibrium on a smooth plane inclined at $25^\\circ$ to the horizontal. At first it is held by a light string, which makes an angle of $15^\\circ$ with the plane and lies in the vertical plane containing a line of greatest slope, as the diagram shows. Take $g = 9.8$ m s⁻². (a) Find the tension in the string. (b) Find the normal reaction between the particle and the plane. (c) The string is removed and the particle is now held in equilibrium by a horizontal force instead. Find the increase in the normal reaction, in newtons to 3 significant figures. Give your answer to (c) as your answer.",
+  "answer": "$15.2$ N ((a) $21.4$ N; (b) $38.9$ N; with the horizontal force the reaction is $54.1$ N)",
+  "accept": {
+   "kind": "number",
+   "value": 15.20520733942945,
+   "sf": 3,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "5*9.8/cos(25*pi/180) - 5*9.8*cos(40*pi/180)/cos(15*pi/180)"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "slope": 25,
+   "forces": [
+    {
+     "label": "T",
+     "angle": 40
+    },
+    {
+     "label": "R",
+     "angle": 115
+    },
+    {
+     "label": "5g",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-e7",
+  "topic": "applications-forces",
+  "subtopic": "Static particles",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A light inextensible string $ABCD$ has its ends $A$ and $D$ fixed. A particle of mass $3$ kg is attached to the string at $B$, and a particle of mass $m$ kg is attached at $C$. The particles hang in equilibrium with $BC$ horizontal. $AB$ makes an angle of $50^\\circ$ with the horizontal and $CD$ makes an angle of $35^\\circ$ with the horizontal, with $A$ and $D$ both higher than $BC$. The diagram shows the forces on the particles at $B$ and $C$. Take $g = 9.8$ m s⁻². (a) Find the tension in $AB$. (b) Find the tension in $BC$. (c) Find the value of $m$, to 3 significant figures. (d) State how you have used the fact that the string is light. Give your answer to (c) as your answer.",
+  "answer": "$m = 1.76$ ((a) $38.4$ N; (b) $24.7$ N; (d) the string's own weight is ignored, so each part of the string is straight and has the same tension all along it)",
+  "accept": {
+   "kind": "number",
+   "value": 1.762631661177956,
+   "sf": 3,
+   "units": "kg"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "3*tan(40*pi/180)/tan(55*pi/180)"
+  },
+  "diagram": {
+   "type": "vectors",
+   "origin": "B",
+   "axes": {
+    "x": "",
+    "y": ""
+   },
+   "points": [
+    {
+     "x": 9,
+     "y": 0,
+     "label": "C"
+    }
+   ],
+   "arrows": [
+    {
+     "to": [
+      -3.2,
+      3.8
+     ],
+     "label": "T₁"
+    },
+    {
+     "to": [
+      3,
+      0
+     ],
+     "label": "T₂"
+    },
+    {
+     "to": [
+      0,
+      -4
+     ],
+     "label": "3g"
+    },
+    {
+     "from": [
+      9,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "T₂"
+    },
+    {
+     "from": [
+      9,
+      0
+     ],
+     "to": [
+      12.7,
+      2.6
+     ],
+     "label": "T₃"
+    },
+    {
+     "from": [
+      9,
+      0
+     ],
+     "to": [
+      9,
+      -4
+     ],
+     "label": "mg"
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "applications-forces-e8",
+  "topic": "applications-forces",
+  "subtopic": "Modelling with statics",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "Two tugs pull a ship through still water in a straight line at a constant velocity. The cable from the first tug makes an angle of $25^\\circ$ with the ship's direction of motion and has a tension of $30$ kN. The cable from the second tug is on the other side of the direction of motion. It makes an angle of $35^\\circ$ with it and has a tension of $T$ kN. The water exerts a resistance of $R$ kN directly opposite to the motion. The ship is modelled as a particle and the cables as light and horizontal. The diagram is a view from above. (a) Find the value of $T$. (b) Find the value of $R$. (c) The tugs move so that each cable makes an angle of $20^\\circ$ with the direction of motion, one on each side, and the tensions in the two cables are equal. The ship keeps the same constant velocity and the resistance does not change. Find the new tension in each cable, in kN to 3 significant figures. Give your answer to (c) as your answer.",
+  "answer": "$24.1$ kN ($T = 22.1$ and $R = 45.3$)",
+  "accept": {
+   "kind": "number",
+   "value": 24.101538871695197,
+   "sf": 3,
+   "units": "kN"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "30*sin(60*pi/180)/sin(35*pi/180)/(2*cos(20*pi/180))"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "particle",
+   "forces": [
+    {
+     "label": "30 kN",
+     "angle": 25
+    },
+    {
+     "label": "T kN",
+     "angle": -35
+    },
+    {
+     "label": "R kN",
+     "angle": 180
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-e9",
+  "topic": "applications-forces",
+  "subtopic": "Modelling with statics",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "A performer of mass $55$ kg stands at rest on a tightrope. The rope to the performer's left makes an angle of $5^\\circ$ with the horizontal and has tension $T_1$ N. The rope to the performer's right makes an angle of $7^\\circ$ with the horizontal and has tension $T_2$ N. Both parts of the rope slope upwards from the performer's feet. The performer is modelled as a particle and the rope as light. The diagram shows the forces, with the angles exaggerated. Take $g = 9.8$ m s⁻². (a) Find the value of $T_1$ and the value of $T_2$. (b) Explain why it would be wrong to model the performer as a smooth ring threaded on the rope. (c) The rope breaks if the tension in either part is more than $4000$ N. The performer now stands at the same place holding a heavy load, and the angles stay the same. Find the greatest possible mass of the load, in kg to 3 significant figures. Give your answer to (c) as your answer.",
+  "answer": "$30.2$ kg ((a) $T_1 = 2570$ and $T_2 = 2580$, to 3 significant figures; (b) the tension in a light rope through a smooth ring is the same on both sides, but here the tensions are different)",
+  "accept": {
+   "kind": "number",
+   "value": 30.186073346957485,
+   "sf": 3,
+   "units": "kg"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "4000*(sin(7*pi/180) + cos(7*pi/180)*tan(5*pi/180))/9.8 - 55"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "particle",
+   "forces": [
+    {
+     "label": "T₁",
+     "angle": 165
+    },
+    {
+     "label": "T₂",
+     "angle": 21
+    },
+    {
+     "label": "55g",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "applications-forces-e10",
+  "topic": "applications-forces",
+  "subtopic": "Friction and static particles",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A block of mass $8$ kg rests on a rough plane inclined at $35^\\circ$ to the horizontal. The coefficient of friction between the block and the plane is $0.25$. The block is held in equilibrium by a horizontal force of magnitude $P$ N, which acts towards the plane in the vertical plane containing a line of greatest slope. The block is modelled as a particle. The diagram shows all the forces on the block except friction. Take $g = 9.8$ m s⁻². (a) Show that the block would slide down the plane if the horizontal force were removed. (b) Find the least possible value of $P$. (c) Find the greatest possible value of $P$, to 3 significant figures. Give your answer to (c) as your answer.",
+  "answer": "$P = 90.3$ ((a) $\\tan 35^\\circ = 0.700$, which is more than $0.25$; (b) the least value is $30.0$)",
+  "accept": {
+   "kind": "number",
+   "value": 90.30418956133207,
+   "sf": 3,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "8*9.8*tan(35*pi/180 + atan(0.25))"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "slope": 35,
+   "forces": [
+    {
+     "label": "P",
+     "angle": 0
+    },
+    {
+     "label": "R",
+     "angle": 125
+    },
+    {
+     "label": "8g",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-e11",
+  "topic": "applications-forces",
+  "subtopic": "Friction and static particles",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "A parcel of weight $45$ N rests on a rough plane inclined at an angle $\\alpha$ to the horizontal. It is held by a light string parallel to a line of greatest slope of the plane. When the tension in the string is $14$ N, the parcel is on the point of sliding down the plane. When the tension is $40$ N, the parcel is on the point of sliding up the plane. The parcel is modelled as a particle. The diagram shows all the forces on the parcel except friction. (a) Show that the greatest possible friction force between the parcel and the plane is $13$ N. (b) Find the exact value of $\\sin\\alpha$. (c) Find the exact value of the coefficient of friction between the parcel and the plane. Give your answer to (c) as your answer.",
+  "answer": "$\\mu = \\dfrac{13}{36}$ ($\\sin\\alpha = \\dfrac{3}{5}$ and the normal reaction is $36$ N)",
+  "accept": {
+   "kind": "exact",
+   "expr": "13/36"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "((40 - 14)/2)/sqrt(45^2 - ((40 + 14)/2)^2)"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "slope": 33,
+   "slopeLabel": "α",
+   "forces": [
+    {
+     "label": "tension",
+     "angle": 33
+    },
+    {
+     "label": "R",
+     "angle": 123
+    },
+    {
+     "label": "45 N",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-e12",
+  "topic": "applications-forces",
+  "subtopic": "Friction and static particles",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "A box of mass $10$ kg is placed on a rough plane inclined at $20^\\circ$ to the horizontal. The coefficient of friction between the box and the plane is $0.5$. The box is modelled as a particle. Take $g = 9.8$ m s⁻². (a) Show that the box stays at rest when no other force acts on it, and find the friction force on it. (b) A force of $Q$ N is now applied to the box, acting down a line of greatest slope of the plane. Find the greatest value of $Q$ for which the box stays at rest. (c) The force $Q$ is removed. A light rope now pulls the box upwards at an angle of $30^\\circ$ to the plane, in the vertical plane containing a line of greatest slope, and the box is on the point of moving up the plane. The diagram shows the forces in this case. Find the tension $P$ N in the rope, to 3 significant figures. Give your answer to (c) as your answer.",
+  "answer": "$P = 71.3$ ((a) the friction force is $33.5$ N up the plane, less than the greatest possible $46.0$ N; (b) $Q = 12.5$)",
+  "accept": {
+   "kind": "number",
+   "value": 71.29130949405584,
+   "sf": 3,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "98*sin(20*pi/180 + atan(0.5))/cos(pi/6 - atan(0.5))"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "slope": 20,
+   "forces": [
+    {
+     "label": "P",
+     "angle": 50
+    },
+    {
+     "label": "F",
+     "angle": 200
+    },
+    {
+     "label": "R",
+     "angle": 110
+    },
+    {
+     "label": "10g",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "applications-forces-e13",
+  "topic": "applications-forces",
+  "subtopic": "Static rigid bodies",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "A uniform ladder $AB$ of length $5$ m and mass $20$ kg has its foot $A$ on rough horizontal ground and its top $B$ against a smooth vertical wall. The ladder makes an angle $\\alpha$ with the ground, where $\\tan\\alpha = 2$. The coefficient of friction between the ladder and the ground is $0.25$. A builder of mass $60$ kg stands on the ladder at the point $D$, where $AD = 4$ m. The ladder is modelled as a rod and the builder as a particle. Take $g = 9.8$ m s⁻². A horizontal force of magnitude $P$ N, directed towards the wall, is applied to the ladder at $A$ so that the ladder stays at rest. The diagram shows all the forces on the ladder except the friction at $A$. (a) Show that the force exerted on the ladder by the wall is $284.2$ N. (b) Show that the ladder would slip if the force $P$ were not applied. (c) Find the least possible value of $P$. (d) Find the greatest possible value of $P$. Give your answer to (d) as your answer, to 3 significant figures or better.",
+  "answer": "$P = 480.2$ ((b) the greatest possible friction is $196$ N, which is less than $284.2$ N; (c) the least value is $88.2$)",
+  "accept": {
+   "kind": "number",
+   "value": 480.2,
+   "sf": 3,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(20*9.8*2.5 + 60*9.8*4)/(5*2) + 0.25*(20 + 60)*9.8"
+  },
+  "diagram": {
+   "type": "ladder",
+   "angle": 63.4,
+   "angleLabel": "α",
+   "lengthLabel": "5 m",
+   "groundLabel": "rough",
+   "wallLabel": "smooth",
+   "person": {
+    "at": 0.8,
+    "label": "D"
+   },
+   "forces": [
+    {
+     "at": 0,
+     "label": "R",
+     "dir": "up"
+    },
+    {
+     "at": 0,
+     "label": "P",
+     "dir": "right"
+    },
+    {
+     "at": 1,
+     "label": "S",
+     "dir": "left"
+    },
+    {
+     "at": 0.5,
+     "label": "20g",
+     "dir": "down"
+    },
+    {
+     "at": 0.8,
+     "label": "60g",
+     "dir": "down"
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "applications-forces-e14",
+  "topic": "applications-forces",
+  "subtopic": "Dynamics and inclined planes",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "A particle is projected with speed $12$ m s⁻¹ from a point $A$ up a line of greatest slope of a rough plane. The plane is inclined at an angle $\\alpha$ to the horizontal, where $\\tan\\alpha = \\dfrac{3}{4}$. The coefficient of friction between the particle and the plane is $\\dfrac{1}{4}$. The particle comes to instantaneous rest at the point $B$. The diagram shows the forces on the particle as it moves up the plane. Take $g = 9.8$ m s⁻². (a) Show that the deceleration of the particle as it moves up the plane is $7.84$ m s⁻². (b) Find the distance $AB$. (c) Show that the particle does not stay at rest at $B$. (d) Find the total time from when the particle leaves $A$ until it returns to $A$, in seconds to 3 significant figures. Give your answer to (d) as your answer.",
+  "answer": "$3.70$ s ((b) $9.18$ m; (c) $\\tan\\alpha$ is greater than the coefficient of friction; the acceleration down the plane is $3.92$ m s⁻²)",
+  "accept": {
+   "kind": "number",
+   "value": 3.695224840366982,
+   "sf": 3,
+   "units": "s"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "12/(9.8*(3/5 + 1/5)) + sqrt(2*(12^2/(2*9.8*(3/5 + 1/5)))/(9.8*(3/5 - 1/5)))"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "slope": 36.87,
+   "slopeLabel": "α",
+   "forces": [
+    {
+     "label": "F",
+     "angle": 216.87
+    },
+    {
+     "label": "R",
+     "angle": 126.87
+    },
+    {
+     "label": "mg",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ }
+]

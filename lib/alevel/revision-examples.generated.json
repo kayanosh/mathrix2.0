@@ -748,16 +748,6 @@
    ]
   },
   {
-   "id": "data-measures-p1",
-   "steps": [
-    "Find the total frequency: $\\sum f = 3+7+5+4+1 = 20$.",
-    "Find the weighted sum: $\\sum fx = 0+7+10+12+4 = 33$.",
-    "Calculate the mean: $\\bar{x} = \\frac{33}{20} = 1.65$.",
-    "Find the weighted sum of squares: $\\sum fx^2 = 0+7+20+36+16 = 79$.",
-    "Calculate the standard deviation: $\\sigma = \\sqrt{\\frac{79}{20} - 1.65^2} = \\sqrt{1.2275} \\approx 1.11$ (3 s.f.)."
-   ]
-  },
-  {
    "id": "data-measures-p2",
    "steps": [
     "Apply the coding rule to the means: $\\bar{y}=\\dfrac{\\bar{x}-50}{5}$.",
@@ -766,26 +756,31 @@
    ]
   },
   {
-   "id": "data-measures-e2",
+   "id": "data-measures-p10",
    "steps": [
-    "(a) The mean of $y$ is $\\bar y=60/20=3$.",
-    "The standard deviation of $y$ is $\\sqrt{500/20-3^2}=4$.",
-    "(b) Since $x=300+10y$, the mean length is $300+10(3)=330$ mm.",
-    "Adding $300$ does not affect spread, so the standard deviation of $x$ is $10(4)=40$ mm.",
-    "(c) The new bolt is exactly at the mean, so the mean and the sum of squared deviations are unchanged.",
-    "The standard deviation decreases because the same sum of squared deviations is divided by $21$ instead of $20$."
+    "(a) Range $= 950 - 180 = 770$ (thousand pounds).",
+    "$Q_1 = 205$ (3rd), $Q_3 = 270$ (9th), so IQR $= 65$.",
+    "(b) The IQR, as the range is distorted by the extreme value 950."
    ]
   },
   {
-   "id": "data-measures-e3",
+   "id": "data-measures-e4",
    "steps": [
-    "The cumulative frequencies are $8, 24, 56, 72, 80$.",
-    "(a) The lower quartile, median and upper quartile are at the $20$th, $40$th and $60$th positions.",
-    "$Q_1 = 10 + \\frac{20-8}{16}\\times 10 = 17.5$ cm.",
-    "$\\text{Median} = 20 + \\frac{40-24}{32}\\times 10 = 25$ cm.",
-    "$Q_3 = 30 + \\frac{60-56}{16}\\times 10 = 32.5$ cm.",
-    "(b) The interquartile range is $32.5 - 17.5 = 15$ cm.",
-    "(c) The distribution is symmetric about $25$ cm: the class frequencies mirror each other and the quartiles are equally far from the median."
+    "(a) The original total is $\\sum x=10\\times12=120$.",
+    "Using $3^2=\\dfrac{\\sum x^2}{10}-12^2$, we get $\\sum x^2=10(9+144)=1530$.",
+    "(b) The new mean is $\\dfrac{120+23}{11}=13$.",
+    "(c) The new sum of squares is $1530+23^2=2059$.",
+    "The new standard deviation is $\\sqrt{\\dfrac{2059}{11}-13^2}=\\sqrt{\\dfrac{200}{11}}=4.26$ (3 s.f.)."
+   ]
+  },
+  {
+   "id": "data-measures-e9",
+   "steps": [
+    "(a) The median is the 6th number, so $b = 18$.",
+    "(b) Total $= 11 \\times 19 = 209$; the known numbers total $171$, so $a + c = 38$.",
+    "(c) $c - a = 16$, so $2c = 54$ and the upper quartile is $c = 27$.",
+    "(d) Median and interquartile range are unchanged.",
+    "The mean rises by $\\dfrac{11}{11} = 1$, to 20."
    ]
   }
  ],
@@ -799,20 +794,21 @@
    ]
   },
   {
-   "id": "data-presentation-p1",
+   "id": "data-presentation-p8",
    "steps": [
-    "From 25 to 30 seconds: $\\frac{30-25}{30-20}\\times 24=12$ people.",
-    "From 30 to 40 seconds: $\\frac{40-30}{50-30}\\times 30=15$ people.",
-    "Add the two estimates: $12+15=27$ people."
+    "$Q_1 = 18$, $Q_3 = 27$, IQR $= 9$.",
+    "Limits: $18 - 13.5 = 4.5$ and $27 + 13.5 = 40.5$.",
+    "$3$ and $45$ are outliers.",
+    "Whiskers end at $15$ and $29$."
    ]
   },
   {
-   "id": "data-presentation-p3",
+   "id": "data-presentation-p10",
    "steps": [
-    "The median is $5.2-4.6=0.6$ cm above the lower quartile.",
-    "The median is $6.8-5.2=1.6$ cm below the upper quartile.",
-    "The right whisker is also longer: $9.0-6.8=2.2$ cm compared with $4.6-3.1=1.5$ cm.",
-    "The greater spread on the right indicates positive skew."
+    "First bar area $3 \\times 4 = 12$ cm² for 30 seedlings: $0.4$ cm² each.",
+    "Width scale: a class width of 15 cm is drawn 3 cm wide, so a class width of 20 cm is 4 cm wide.",
+    "Area $= 48 \\times 0.4 = 19.2$ cm².",
+    "Height $= \\dfrac{19.2}{4} = 4.8$ cm."
    ]
   },
   {
@@ -826,15 +822,13 @@
    ]
   },
   {
-   "id": "data-presentation-e3",
+   "id": "data-presentation-e9",
    "steps": [
-    "(a) Mean: $\\bar{x}=600/12=50$.",
-    "Standard deviation: $\\sqrt{30432/12-50^2}=6$.",
-    "(b) An outlier must be below $50-2(6)=38$ or above $50+2(6)=62$.",
-    "The minimum, $37$, is an outlier; the maximum, $61$, rules out any upper outlier.",
-    "The total squared deviation from the mean is $12(6^2)=432$.",
-    "Another value below $38$ would, together with $37$ and $61$, contribute more than $13^2+12^2+11^2=434$, which is impossible.",
-    "(c) Removing $37$ leaves a mean of $(600-37)/11=51.1818\\ldots$."
+    "(a) $200 - 120 = 80$ students.",
+    "(b) $40\\%$ fail: $0.4 \\times 200 = 80$.",
+    "Cumulative frequency 80 gives a pass mark of $40$.",
+    "(c) Distinctions $= 200 - 180 = 20$; passes $= 120$.",
+    "$\\dfrac{20}{120} \\times 100 = 16.7\\%$."
    ]
   }
  ],
@@ -908,17 +902,6 @@
    ]
   },
   {
-   "id": "probability-y12-e1",
-   "steps": [
-    "(a) Put $5$ in the central region where all three circles overlap.",
-    "In the two-service-only overlaps, put $15-5=10$ for $N$ and $A$, $13-5=8$ for $N$ and $D$, and $11-5=6$ for $A$ and $D$.",
-    "In the single-service regions, put $45-10-8-5=22$ for $N$ only, $35-10-6-5=14$ for $A$ only, and $30-8-6-5=11$ for $D$ only.",
-    "There are $22+14+11+10+8+6+5=76$ people inside the circles, so put $100-76=24$ outside.",
-    "(b) The probability of using none of the services is $24/100=0.24$.",
-    "(c) Add the three single-service regions: the probability is $(22+14+11)/100=0.47$."
-   ]
-  },
-  {
    "id": "probability-y12-e3",
    "steps": [
     "(a) Let $W$ mean a win and $N$ mean no win. First branches: $\\text{Start}\\xrightarrow{0.6}W$, $\\text{Start}\\xrightarrow{0.4}N$.",
@@ -928,6 +911,15 @@
     "(b) Multiply along the all-win path: $P(WWW)=0.6\\times0.7\\times0.7=0.294$.",
     "(c) The paths with exactly two wins are $WWN$, $WNW$ and $NWW$.",
     "Add their probabilities: $(0.6\\times0.7\\times0.3)+(0.6\\times0.3\\times0.4)+(0.4\\times0.4\\times0.7)=0.126+0.072+0.112=0.31$."
+   ]
+  },
+  {
+   "id": "probability-y12-e14",
+   "steps": [
+    "(a) First: red $\\dfrac{4}{9}$, green $\\dfrac{5}{9}$.",
+    "Second after red: red $\\dfrac{4}{8}$, green $\\dfrac{4}{8}$; after green: red $\\dfrac{3}{8}$, green $\\dfrac{5}{8}$.",
+    "(b) $\\dfrac{4}{9} \\times \\dfrac{4}{8} + \\dfrac{5}{9} \\times \\dfrac{3}{8} = \\dfrac{31}{72}$",
+    "(c) $\\dfrac{4}{9} \\times \\dfrac{4}{8} + \\dfrac{5}{9} \\times \\dfrac{5}{8} = \\dfrac{41}{72}$"
    ]
   }
  ],
@@ -1098,26 +1090,22 @@
    ]
   },
   {
-   "id": "constant-acceleration-e1",
+   "id": "constant-acceleration-e5",
    "steps": [
-    "Put time $t$ (s) on the horizontal axis and velocity $v$ (m s$^{-1}$) on the vertical axis.",
-    "The car reaches $24$ m s$^{-1}$ at $t=24/2=12$ s. Draw a straight line from $(0,0)$ to $(12,24)$, then continue horizontally.",
-    "Draw the motorcycle's graph as a horizontal line at $v=20$; it crosses the car's graph at $t=10$ s, when their speeds are equal.",
-    "At $t=12$ s, the area under the car's graph is $\\tfrac12\\times12\\times24=144$ m.",
-    "At $t=12$ s, the motorcycle has travelled $20\\times12=240$ m, so it is $240-144=96$ m ahead.",
-    "The car closes the gap at $24-20=4$ m s$^{-1}$, so $T=12+96/4=36$ s.",
-    "The overtaking distance from $A$ is $20\\times36=720$ m."
+    "(a) Velocity $=\\dfrac{24}{8}=3$ m s$^{-1}$.",
+    "(b) Velocity $=\\dfrac{0-24}{6}=-4$ m s$^{-1}$.",
+    "(c) Total distance $=48$ m and total time $=T+6$.",
+    "$\\dfrac{48}{T+6}=2 \\Rightarrow T=18$."
    ]
   },
   {
-   "id": "constant-acceleration-e2",
+   "id": "constant-acceleration-e6",
    "steps": [
-    "Let $t$ be the time in seconds after $A$ is projected. For $t\\geq 1$, ball $B$ has been in flight for $t-1$ seconds.",
-    "Taking upwards as positive, the height of $A$ is $14.7t-4.9t^2$.",
-    "The height of $B$ is $19.6(t-1)-4.9(t-1)^2=29.4t-24.5-4.9t^2$.",
-    "Equating the heights and cancelling the quadratic terms gives $14.7t=29.4t-24.5$.",
-    "Hence $t=\\frac{24.5}{14.7}=\\frac53$ s.",
-    "Substituting gives $14.7\\left(\\frac53\\right)-4.9\\left(\\frac53\\right)^2=10.888\\ldots$ m, so the height is $10.9$ m to 3 significant figures."
+    "(a) Priya: $\\dfrac{2400}{40\\times60}=1$ m s$^{-1}$.",
+    "Owen: $\\dfrac{2400}{(35-19)\\times60}=2.5$ m s$^{-1}$.",
+    "(b) In metres per minute: $60t=2400-150(t-19)$.",
+    "$210t=5250 \\Rightarrow t=25$.",
+    "(c) Distance from $A=60\\times25=1500$ m."
    ]
   }
  ],
@@ -1200,19 +1188,6 @@
    ]
   },
   {
-   "id": "variable-acceleration-e1",
-   "steps": [
-    "(a) At rest, $v=0$, so $2t^2-14t+20=2(t-2)(t-5)=0$.",
-    "Hence $t=2$ or $t=5$.",
-    "(b) Differentiate the velocity: $a=\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}=4t-14$.",
-    "At $t=4$, $a=16-14=2\\,\\mathrm{m\\,s^{-2}}$.",
-    "(c) The velocity is positive on $[0,2)$, negative on $(2,5)$ and positive on $(5,6]$.",
-    "An antiderivative of $v$ is $F(t)=\\dfrac{2}{3}t^3-7t^2+20t$.",
-    "$F(0)=0$, $F(2)=\\dfrac{52}{3}$, $F(5)=\\dfrac{25}{3}$ and $F(6)=12$.",
-    "Adding the magnitudes of the three displacements gives $\\dfrac{52}{3}+\\left(\\dfrac{52}{3}-\\dfrac{25}{3}\\right)+\\left(12-\\dfrac{25}{3}\\right)=30\\,\\mathrm{m}$."
-   ]
-  },
-  {
    "id": "variable-acceleration-e2",
    "steps": [
     "(a) Differentiate displacement to find velocity: $v=\\frac{\\mathrm{d}s}{\\mathrm{d}t}=3t^2-18t+24$.",
@@ -1222,6 +1197,16 @@
     "The distance between the two points is $|20-16|=4$ m.",
     "(c) Complete the square: $v=3(t-3)^2-3$.",
     "Since $t=3$ is in the given interval, the minimum velocity is $-3\\,\\mathrm{m\\,s^{-1}}$."
+   ]
+  },
+  {
+   "id": "variable-acceleration-e10",
+   "steps": [
+    "(a) $v = \\dfrac{12t^2 - t^3}{16}$, $\\dfrac{dv}{dt} = \\dfrac{24t - 3t^2}{16} = 0 \\Rightarrow t = 8$",
+    "Greatest speed $v(8) = 16$ m s⁻¹",
+    "(b) $a = \\dfrac{24t - 3t^2}{16}$",
+    "(c) $\\dfrac{da}{dt} = \\dfrac{24 - 6t}{16} = 0 \\Rightarrow t = 4$",
+    "$a = \\dfrac{96 - 48}{16} = 3$ m s⁻² (a maximum, since $\\dfrac{d^2a}{dt^2} < 0$)"
    ]
   }
  ],
@@ -1319,12 +1304,11 @@
    ]
   },
   {
-   "id": "functions-p2",
+   "id": "functions-p5",
    "steps": [
-    "Both sides are non-negative, so squaring gives $(2x+1)^2 < (x-3)^2$.",
-    "Rearrange and factor the difference of two squares: $(2x+1)^2-(x-3)^2 = (x+4)(3x-2) < 0$.",
-    "The factors are zero at $x=-4$ and $x=\\frac{2}{3}$.",
-    "The factors have opposite signs only between these roots. The inequality is strict, so neither endpoint is included."
+    "$2x + 5 = 3x - 1 \\Rightarrow x = 6$",
+    "$-(2x + 5) = 3x - 1 \\Rightarrow x = -\\dfrac{4}{5}$",
+    "Reject $-\\dfrac{4}{5}$ since $3x - 1 < 0$, so $x = 6$."
    ]
   },
   {
@@ -1441,14 +1425,13 @@
    ]
   },
   {
-   "id": "binomial-y13-e2",
+   "id": "binomial-y13-e13",
    "steps": [
-    "(a) Factor out $8$: $(8+3x)^{1/3}=2(1+\\frac{3x}{8})^{1/3}$.",
-    "Apply the binomial expansion through $x^2$: $2\\left[1+\\frac13\\left(\\frac{3x}{8}\\right)+\\frac{(1/3)(-2/3)}{2}\\left(\\frac{3x}{8}\\right)^2\\right]$.",
-    "Simplify to obtain $2+\\frac{x}{4}-\\frac{x^2}{32}$ through the $x^2$ term.",
-    "(b) Set $8+3x=8.3$, so $x=\\frac{1}{10}$.",
-    "Substitute: $\\sqrt[3]{8.3}\\approx 2+\\frac{1}{40}-\\frac{1}{3200}=2.0246875$.",
-    "Round to 6 significant figures: $2.02469$."
+    "$2x^2-3x+7 = A(1-x)(1+2x) + B(1+2x) + C(1-x)^2$.",
+    "(a) $x=1$: $B = 2$; $x = -\\dfrac{1}{2}$: $C = 4$; $x=0$: $A = 1$.",
+    "(b) $(1+x+x^2) + 2(1+2x+3x^2) + 4(1-2x+4x^2)$.",
+    "$= 7 - 3x + 23x^2$.",
+    "(c) Valid for $|x| < \\dfrac{1}{2}$."
    ]
   }
  ],
@@ -1479,16 +1462,6 @@
    ]
   },
   {
-   "id": "radians-e1",
-   "steps": [
-    "Use the sector area formula: $40 = \\tfrac12 \\times 10^2 \\times \\theta$.",
-    "Solve for the angle: $\\theta = \\frac{40}{50} = 0.8$ radians.",
-    "Find the area of triangle $OAB$: $\\tfrac12 \\times 10 \\times 10 \\times \\sin(0.8) = 50\\sin(0.8)$.",
-    "Subtract the triangle area from the sector area: $40 - 50\\sin(0.8) = 4.132\\ldots\\ \\text{cm}^2$.",
-    "Round the segment area to 3 significant figures: $4.13\\ \\text{cm}^2$."
-   ]
-  },
-  {
    "id": "radians-e3",
    "steps": [
     "For small $x$ in radians, $\\cos 2x \\approx 1-\\frac{(2x)^2}{2}=1-2x^2$.",
@@ -1496,6 +1469,15 @@
     "Hence, to second order, $5\\cos 2x+4\\sin x\\tan 3x\\approx 5-10x^2+12x^2=5+2x^2$.",
     "Set $5+2x^2=5.02$ to obtain $x^2=0.01$.",
     "Take the positive root to get $x\\approx 0.1$ radians."
+   ]
+  },
+  {
+   "id": "radians-e13",
+   "steps": [
+    "(a) $\\cos 2x \\approx 1 - 2x^2$ and $\\sin 3x \\approx 3x$.",
+    "So $f(x) \\approx \\dfrac{1-2x^2}{1+3x}$.",
+    "(b) $(1+3x)^{-1} \\approx 1 - 3x + 9x^2$.",
+    "$(1-2x^2)(1 - 3x + 9x^2) \\approx 1 - 3x + 7x^2$."
    ]
   }
  ],
@@ -1528,10 +1510,6 @@
    ]
   },
   {
-   "id": "trig-functions-e1",
-   "steps": null
-  },
-  {
    "id": "trig-functions-e3",
    "steps": [
     "Let $\\theta=\\arcsin x$, so $\\sin\\theta=x$ and $-\\frac{\\pi}{2}\\le\\theta\\le\\frac{\\pi}{2}$.",
@@ -1539,6 +1517,16 @@
     "Therefore $\\arccos x=\\frac{\\pi}{2}-\\theta=\\frac{\\pi}{2}-\\arcsin x$.",
     "Substitute into (b): $2\\arcsin x=\\frac{\\pi}{2}-\\arcsin x$, so $\\arcsin x=\\frac{\\pi}{6}$.",
     "Hence $x=\\sin(\\frac{\\pi}{6})=\\frac12$."
+   ]
+  },
+  {
+   "id": "trig-functions-e8",
+   "steps": [
+    "(a) U-shaped branches of $\\sec x$ reflected, stretched by 2 and translated up 5",
+    "Asymptotes $x=-\\dfrac\\pi2$, $x=\\dfrac\\pi2$, $x=\\dfrac{3\\pi}2$",
+    "Left branch: maximum at $(0,3)$; right branch: minimum at $(\\pi,7)$",
+    "(b) $f(x)\\leqslant3$ or $f(x)\\geqslant7$",
+    "No solutions when $3<k<7$"
    ]
   }
  ],
@@ -1719,15 +1707,13 @@
    ]
   },
   {
-   "id": "numerical-methods-e4",
+   "id": "numerical-methods-e5",
    "steps": [
-    "(a) On the $x$-axis, $x\\ln x=0$. Since $x>0$, $\\ln x=0$, so $x=1$.",
-    "(b) The strip width is $h=\\frac{3-1}{4}=0.5$.",
-    "At $x=1,1.5,2,2.5,3$, the ordinates are $0,0.608198,1.386294,2.290727,3.295837$ (rounded).",
-    "The trapezium rule gives $A\\approx\\frac{0.5}{2}[0+2(0.608198+1.386294+2.290727)+3.295837]=2.966569\\ldots$.",
-    "To 4 significant figures, the estimated area is $2.967$.",
-    "(c) Since $y'=\\ln x+1$ and $y''=1/x>0$ on $[1,3]$, the curve is concave upwards.",
-    "The straight top edges of the trapezia lie above the curve, so the estimate is an overestimate."
+    "(a) $\\dfrac{1}{2}(5^2)(\\theta - \\sin\\theta) = \\dfrac{1}{5}(25\\pi)$.",
+    "$\\theta - \\sin\\theta = \\dfrac{2\\pi}{5}$, so $\\theta = \\dfrac{2\\pi}{5} + \\sin\\theta$.",
+    "(b) $\\theta_1 = 2.1659$, $\\theta_2 = 2.0847$.",
+    "(c) Continuing, $\\theta = 2.113$.",
+    "(d) Length $= 2 \\times 5\\sin\\dfrac{\\theta}{2} = 8.71$."
    ]
   }
  ],
@@ -1920,16 +1906,12 @@
    ]
   },
   {
-   "id": "conditional-probability-e2",
+   "id": "conditional-probability-e14",
    "steps": [
-    "From the diagram, $P(A)=0.3+p$ and $P(B)=0.15+p$.",
-    "By independence, $p=(0.3+p)(0.15+p)$, so $p^2-0.55p+0.045=0$.",
-    "Factorising gives $(p-0.1)(p-0.45)=0$, so $p=0.1$ or $p=0.45$.",
-    "If $p=0.45$, then $P(A\\cup B\\cup C)=0.2+0.45+0.15+0.3=1.1>1$, so only $p=0.1$ is possible.",
-    "Since $P(C)=0.3$, $q=0.3-0.1=0.2$.",
-    "The regions sum to 1, so $r=1-(0.2+0.1+0.15+0.3)=0.25$.",
-    "Since $B$ and $C$ are mutually exclusive, $P(B\\cup C)=0.25+0.3=0.55$ and $P(A\\cap(B\\cup C))=0.1+0.1=0.2$.",
-    "Therefore $P(A\\mid B\\cup C)=\\dfrac{0.2}{0.55}=0.3636$ to 4 decimal places."
+    "(a) Tree: first serve in $0.65$ (win $0.75$); not in $0.35$, then second in $0.9$ (win $0.5$) or out $0.1$ (lose)",
+    "(b) $0.65\\times0.75+0.35\\times0.9\\times0.5=0.645$",
+    "(c) $\\dfrac{0.4875}{0.645}=\\dfrac{65}{86}=0.756$",
+    "(d) $\\dfrac{0.35\\times0.1}{1-0.645}=\\dfrac{0.035}{0.355}=0.0986$"
    ]
   }
  ],
@@ -2024,14 +2006,13 @@
    ]
   },
   {
-   "id": "moments-e2",
+   "id": "moments-e8",
    "steps": [
-    "Measure from $A$: $C$ is at $\\frac12$ m and $D$ is at $4-1=3$ m.",
-    "Let the tensions at $C$ and $D$ be $T$ and $3T$. Vertical equilibrium gives $4T=8g$, so $3T=6g$.",
-    "Let the centre of mass be $x$ m from $A$. Taking moments about $C$ gives $6g(3-\\frac12)=8g(x-\\frac12)$.",
-    "Solving gives $x=\\frac12+\\frac{15}{8}=\\frac{19}{8}$ m.",
-    "With the string at $C$ on the point of going slack, its tension is zero. Taking moments about $D$ gives $mg(4-3)=8g(3-\\frac{19}{8})$.",
-    "Cancelling $g$ gives $m=8\\times\\frac58=5$."
+    "(a) $42g(2.5)-30g(2.5)=294$ N m, clockwise",
+    "(b) $20g\\,d=294 \\Rightarrow d=1.5$ m",
+    "(c) Cal alone balances Ben: $42g\\,b=20g(1.5)$",
+    "$b=\\dfrac{5}{7}$ m from $M$",
+    "Ben moves $2.5-\\dfrac{5}{7}=1.79$ m"
    ]
   }
  ],
@@ -2116,17 +2097,6 @@
    ]
   },
   {
-   "id": "projectiles-e1",
-   "steps": [
-    "Let $t$ be the time to reach the ground. Taking downwards as positive, $40=\\frac12(9.8)t^2$.",
-    "Taking the positive root gives $t=\\sqrt{80/9.8}=\\frac{20}{7}\\,\\mathrm{s}$.",
-    "The horizontal velocity is constant, so $30=Ut$ and $U=10.5\\,\\mathrm{m\\,s^{-1}}$.",
-    "The vertical velocity on impact is $v_y=9.8t=28\\,\\mathrm{m\\,s^{-1}}$ downwards.",
-    "The impact speed is $\\sqrt{10.5^2+28^2}=29.9\\,\\mathrm{m\\,s^{-1}}$ to 3 significant figures.",
-    "The angle below the horizontal is $\\theta=\\tan^{-1}(28/10.5)\\approx69.4^\\circ$."
-   ]
-  },
-  {
    "id": "projectiles-e3",
    "steps": [
     "(a) Resolving horizontally gives $x = u\\cos\\alpha\\,t$, so $t = \\dfrac{x}{u\\cos\\alpha}$.",
@@ -2136,6 +2106,16 @@
     "(b) Let $T = \\tan\\alpha$. Substituting $x=10$, $y=5$, $u=14$ and $g=9.8$ gives $5 = 10T - 2.5(1 + T^2)$.",
     "Rearranging and factorising gives $T^2 - 4T + 3 = 0$, so $(T-1)(T-3)=0$.",
     "Taking inverse tangents gives $\\alpha = \\tan^{-1}(1) = 45^\\circ$ or $\\alpha = \\tan^{-1}(3) = 71.6^\\circ$ to 1 decimal place."
+   ]
+  },
+  {
+   "id": "projectiles-e13",
+   "steps": [
+    "(a) $y = x\\tan\\alpha - \\dfrac{gx^2}{2u^2\\cos^2\\alpha}$; $y = 0$ at $x = D$ gives $\\dfrac{g}{2u^2\\cos^2\\alpha} = \\dfrac{\\tan\\alpha}{D}$",
+    "So $y = x\\tan\\alpha\\left(1 - \\dfrac{x}{D}\\right)$",
+    "(b) $4 = 6\\tan\\alpha\\left(1 - \\dfrac{6}{36}\\right) \\Rightarrow \\tan\\alpha = 0.8$",
+    "(c) $u^2 = \\dfrac{gD(1 + \\tan^2\\alpha)}{2\\tan\\alpha} = \\dfrac{9.8 \\times 36 \\times 1.64}{1.6} = 361.6$",
+    "$u = 19.0$"
    ]
   }
  ],

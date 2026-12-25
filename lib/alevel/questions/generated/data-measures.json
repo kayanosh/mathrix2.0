@@ -1,0 +1,757 @@
+[
+ {
+  "id": "data-measures-w5",
+  "topic": "data-measures",
+  "subtopic": "Measures of central tendency",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The table shows the number of brothers and sisters that each of 30 students has. Find the median number of brothers and sisters.",
+  "answer": "$2$: the 15th and 16th values are both 2",
+  "accept": {
+   "kind": "number",
+   "value": 2
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Number of brothers and sisters",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "rows": [
+    [
+     "Frequency",
+     "5",
+     "9",
+     "8",
+     "6",
+     "2"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-measures-w6",
+  "topic": "data-measures",
+  "subtopic": "Other measures of location",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The table shows the number of goals scored by a football team in each of its 39 matches. Find the upper quartile of the number of goals.",
+  "answer": "$3$: the upper quartile is the 30th value, and 26 of the values are 2 or less while 33 are 3 or less",
+  "accept": {
+   "kind": "number",
+   "value": 3
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Number of goals",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "rows": [
+    [
+     "Number of matches",
+     "6",
+     "8",
+     "12",
+     "7",
+     "4",
+     "2"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-measures-w7",
+  "topic": "data-measures",
+  "subtopic": "Measures of spread",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Six temperatures, in °C, are −5, 3, −1, 8, $t$ and 2. The range of the temperatures is 17 °C, and $t$ is the highest temperature. Find the value of $t$.",
+  "answer": "$12$, from $t - (-5) = 17$",
+  "accept": {
+   "kind": "number",
+   "value": 12,
+   "units": "°C"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "17 + (-5)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-measures-w8",
+  "topic": "data-measures",
+  "subtopic": "Variance and standard deviation",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "Find the standard deviation, $\\sigma$, of these four values: 3, 7, 7, 19.",
+  "answer": "$6$: the mean is $9$ and $\\sigma^2 = \\dfrac{36 + 4 + 4 + 100}{4} = 36$",
+  "accept": {
+   "kind": "number",
+   "value": 6
+  },
+  "check": {
+   "kind": "stat",
+   "measure": "sd",
+   "data": [
+    3,
+    7,
+    7,
+    19
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-measures-w9",
+  "topic": "data-measures",
+  "subtopic": "Coding",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The heights, $x$ cm, of some plants are coded using $y = \\dfrac{x - 200}{4}$. The standard deviation of the coded values $y$ is 1.5. Find the standard deviation of the heights, in cm.",
+  "answer": "$6$ cm, from $4 \\times 1.5$",
+  "accept": {
+   "kind": "number",
+   "value": 6,
+   "units": "cm"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "4*1.5"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-measures-w10",
+  "topic": "data-measures",
+  "subtopic": "Coding",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The daily temperatures in a town one month, $c$ in °C, have mean 15 °C. The temperatures are changed to °F using the formula $f = 1.8c + 32$. Find the mean of the temperatures in °F.",
+  "answer": "$59$ °F, from $1.8 \\times 15 + 32$",
+  "accept": {
+   "kind": "number",
+   "value": 59
+  },
+  "check": {
+   "kind": "value",
+   "expr": "1.8*15 + 32"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-measures-p5",
+  "topic": "data-measures",
+  "subtopic": "Measures of central tendency",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "The table shows the scores of the players in a quiz. The number of players who scored 3 is not known, and is shown as $k$. The mean score is 2.8. Find the value of $k$.",
+  "answer": "$12$, from $\\dfrac{48 + 3k}{18 + k} = 2.8$",
+  "accept": {
+   "kind": "number",
+   "value": 12
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(2.8*18 - (1*4 + 2*7 + 4*5 + 5*2))/(3 - 2.8)"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Score",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "rows": [
+    [
+     "Number of players",
+     "4",
+     "7",
+     "$k$",
+     "5",
+     "2"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-measures-p6",
+  "topic": "data-measures",
+  "subtopic": "Measures of central tendency",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "A teacher types 25 test marks into a spreadsheet, and the spreadsheet gives a mean mark of 62. The teacher then finds two mistakes. One student's mark was typed as 47 instead of 74, and another student's mark of 41 was typed in twice. There are really only 24 students. Find the correct mean mark.",
+  "answer": "$64$: the correct total is $25 \\times 62 + (74 - 47) - 41 = 1536$, and $1536 \\div 24 = 64$",
+  "accept": {
+   "kind": "number",
+   "value": 64
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(25*62 - 47 + 74 - 41)/24"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-measures-p7",
+  "topic": "data-measures",
+  "subtopic": "Other measures of location",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "The table shows the masses, $m$ kg, of 120 pumpkins. The heaviest 15% of the pumpkins are entered for a competition. Use linear interpolation to estimate the smallest mass, in kg, of a pumpkin entered for the competition.",
+  "answer": "$6.5$ kg: this is the 85th percentile, the 102nd value, so $5 + \\dfrac{102 - 78}{32} \\times 2$",
+  "accept": {
+   "kind": "number",
+   "value": 6.5,
+   "units": "kg"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "5 + (0.85*120 - 78)/32*2"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Mass, $m$ (kg)",
+    "Frequency"
+   ],
+   "rows": [
+    [
+     "$2 \\leqslant m < 3$",
+     "12"
+    ],
+    [
+     "$3 \\leqslant m < 4$",
+     "30"
+    ],
+    [
+     "$4 \\leqslant m < 5$",
+     "36"
+    ],
+    [
+     "$5 \\leqslant m < 7$",
+     "32"
+    ],
+    [
+     "$7 \\leqslant m < 10$",
+     "10"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-measures-p8",
+  "topic": "data-measures",
+  "subtopic": "Other measures of location",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "The table shows the distances, $d$ km, that some cyclists rode one weekend. The frequency of one class is not known, and is shown as $f$. The median distance, estimated by linear interpolation, is 23 km. The median is taken as the $\\dfrac{n}{2}$th value, where $n$ is the total number of cyclists. Find the value of $f$.",
+  "answer": "$25$: $20 + \\dfrac{\\frac{1}{2}(30 + f) - 20}{f} \\times 10 = 23$ gives $\\frac{1}{2}f - 5 = 0.3f$",
+  "accept": {
+   "kind": "number",
+   "value": 25
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(20 - 30/2)/(1/2 - (23 - 20)/10)"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Distance, $d$ (km)",
+    "Frequency"
+   ],
+   "rows": [
+    [
+     "$0 \\leqslant d < 10$",
+     "8"
+    ],
+    [
+     "$10 \\leqslant d < 20$",
+     "12"
+    ],
+    [
+     "$20 \\leqslant d < 30$",
+     "$f$"
+    ],
+    [
+     "$30 \\leqslant d < 40$",
+     "10"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-measures-p9",
+  "topic": "data-measures",
+  "subtopic": "Measures of spread",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "The table shows the number of letters delivered to each of 43 houses one day. Find the interquartile range of the number of letters.",
+  "answer": "$2$: the lower quartile is the 11th value, 2, and the upper quartile is the 33rd value, 4",
+  "accept": {
+   "kind": "number",
+   "value": 2
+  },
+  "check": {
+   "kind": "value",
+   "expr": "4 - 2"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Number of letters",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "rows": [
+    [
+     "Number of houses",
+     "3",
+     "7",
+     "11",
+     "9",
+     "6",
+     "4",
+     "3"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-measures-p10",
+  "topic": "data-measures",
+  "subtopic": "Measures of spread",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "The prices of the 11 houses sold in a village last year, in thousands of pounds, were 180, 195, 205, 210, 220, 235, 240, 255, 270, 290 and 950. (a) Find the range and the interquartile range of the prices. (b) State, with a reason, which of these two measures better describes the spread of the house prices in the village. Give your answer to (b) as your answer.",
+  "answer": "The interquartile range, because the range is affected by the one extreme price, 950. (a) The range is $950 - 180 = 770$ and the interquartile range is $270 - 205 = 65$ (thousand pounds).",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "interquartile"
+    ],
+    [
+     "inter quartile"
+    ],
+    [
+     "iqr"
+    ],
+    [
+     "i q r"
+    ]
+   ],
+   "not": [
+    "the range is better",
+    "the range because",
+    "the range as",
+    "the range since",
+    "the range describes",
+    "range is better than the interquartile",
+    "range is better than the iqr",
+    "range is better than iqr",
+    "iqr is not",
+    "interquartile range is not",
+    "iqr is worse",
+    "interquartile range is worse",
+    "iqr ignores",
+    "interquartile range ignores",
+    "not the interquartile",
+    "not the iqr",
+    "not iqr"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-measures-p11",
+  "topic": "data-measures",
+  "subtopic": "Variance and standard deviation",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "A set of 8 values has mean 5 and standard deviation 2. Another set of 12 values has mean 10 and standard deviation 3. The two sets are put together to make one set of 20 values. Find the variance, $\\sigma^2$, of the 20 values.",
+  "answer": "$13$: $\\sum x = 40 + 120 = 160$, $\\sum x^2 = 8(2^2 + 5^2) + 12(3^2 + 10^2) = 232 + 1308 = 1540$, and $\\dfrac{1540}{20} - 8^2 = 13$",
+  "accept": {
+   "kind": "number",
+   "value": 13
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(8*(2^2 + 5^2) + 12*(3^2 + 10^2))/20 - ((8*5 + 12*10)/20)^2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-measures-p12",
+  "topic": "data-measures",
+  "subtopic": "Coding",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "For a set of 25 values of $x$, $\\sum (x - 40) = 75$ and $\\sum (x - 40)^2 = 850$. Find the mean and the standard deviation of $x$. Give the standard deviation as your answer.",
+  "answer": "$5$: with $y = x - 40$, $\\sigma = \\sqrt{\\dfrac{850}{25} - 3^2} = \\sqrt{25}$, and subtracting 40 does not change the spread. The mean of $x$ is $40 + 3 = 43$.",
+  "accept": {
+   "kind": "number",
+   "value": 5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(850/25 - (75/25)^2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-measures-e5",
+  "topic": "data-measures",
+  "subtopic": "Measures of central tendency",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "The table shows the times, $t$ minutes, that 50 customers spent in a shop. Two of the frequencies, $a$ and $b$, are missing. Using the midpoints of the classes, the estimate of the mean time is 20.6 minutes. (a) Show that $3a + 8b = 130$. (b) Write down a second equation connecting $a$ and $b$, and hence find the value of $a$ and the value of $b$. (c) Explain why 20.6 minutes is only an estimate of the mean. Give the value of $a$ as your answer.",
+  "answer": "$22$, with $b = 8$. (a) $5 \\times 6 + 15a + 25 \\times 14 + 40b = 50 \\times 20.6 = 1030$, so $15a + 40b = 650$, and dividing by 5 gives $3a + 8b = 130$. (b) $6 + a + 14 + b = 50$, so $a + b = 30$. Then $3(30 - b) + 8b = 130$ gives $5b = 40$, so $b = 8$ and $a = 22$. (c) The exact times are not known, so each time is replaced by the midpoint of its class.",
+  "accept": {
+   "kind": "number",
+   "value": 22
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(8*30 - 130)/(8 - 3)"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Time, $t$ (minutes)",
+    "Frequency"
+   ],
+   "rows": [
+    [
+     "$0 \\leqslant t < 10$",
+     "6"
+    ],
+    [
+     "$10 \\leqslant t < 20$",
+     "$a$"
+    ],
+    [
+     "$20 \\leqslant t < 30$",
+     "14"
+    ],
+    [
+     "$30 \\leqslant t < 50$",
+     "$b$"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-measures-e6",
+  "topic": "data-measures",
+  "subtopic": "Measures of central tendency",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "The salaries of the nine people who work for a small firm, in thousands of pounds, are 21, 22, 22, 24, 25, 27, 29, 31 and 78. (a) Find the mean and the median of these salaries. (b) State, with a reason, which of the mean and the median better represents a typical salary at the firm. (c) A tenth person joins the firm, and the mean salary becomes 30.5 thousand pounds. Find the new median salary, in thousands of pounds. Give your answer to (c) as your answer.",
+  "answer": "$25.5$ thousand pounds: the tenth salary is $10 \\times 30.5 - 279 = 26$, so the 5th and 6th values are now 25 and 26. (a) The mean is $\\dfrac{279}{9} = 31$ and the median is $25$ (thousand pounds). (b) The median, because the mean is pulled up by the one very large salary of 78.",
+  "accept": {
+   "kind": "number",
+   "value": 25.5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(25 + (10*30.5 - (21 + 22 + 22 + 24 + 25 + 27 + 29 + 31 + 78)))/2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-measures-e7",
+  "topic": "data-measures",
+  "subtopic": "Measures of central tendency",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "Two classes take the same test. Class P has 18 students, with a mean mark of 65. Class Q has $n$ students, with a mean mark of 57. The mean mark of all the students in the two classes is 60.6. (a) Show that $n = 22$. (b) Priya is a student in class Q. When she moves to class P, the mean mark of class P does not change. State Priya's mark, giving a reason. (c) Find the mean mark of the students left in class Q, to 3 significant figures. (d) Explain, without any more calculation, why the mean mark of class Q goes down when Priya leaves. Give your answer to (c) as your answer.",
+  "answer": "$56.6$ (3 s.f.), from $\\dfrac{22 \\times 57 - 65}{21} = \\dfrac{1189}{21}$. (a) $18 \\times 65 + 57n = 60.6(18 + n)$ gives $79.2 = 3.6n$, so $n = 22$. (b) 65: adding a value equal to the mean leaves the mean unchanged. (d) Priya's mark is above the mean of class Q, so removing it lowers the mean.",
+  "accept": {
+   "kind": "number",
+   "value": 56.61904761904762,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(22*57 - 65)/21"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "data-measures-e8",
+  "topic": "data-measures",
+  "subtopic": "Other measures of location",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "The table shows the speeds, $v$ km/h, of 200 cars on a road. (a) Use linear interpolation to estimate the 10th percentile and the 90th percentile of the speeds. (b) Hence find the 10th to 90th interpercentile range, in km/h. (c) Give one advantage of using this range instead of the full range of the speeds. Give your answer to (b) as your answer.",
+  "answer": "$23$ km/h. (a) The 10th percentile is the 20th value, $30 + \\dfrac{20 - 16}{40} \\times 10 = 31$ km/h. The 90th percentile is the 180th value, $50 + \\dfrac{180 - 170}{25} \\times 10 = 54$ km/h. (b) $54 - 31 = 23$. (c) It is not affected by a few extreme speeds.",
+  "accept": {
+   "kind": "number",
+   "value": 23,
+   "units": "km/h"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(50 + (180 - 170)/25*10) - (30 + (20 - 16)/40*10)"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Speed, $v$ (km/h)",
+    "Frequency"
+   ],
+   "rows": [
+    [
+     "$20 \\leqslant v < 30$",
+     "16"
+    ],
+    [
+     "$30 \\leqslant v < 40$",
+     "40"
+    ],
+    [
+     "$40 \\leqslant v < 45$",
+     "64"
+    ],
+    [
+     "$45 \\leqslant v < 50$",
+     "50"
+    ],
+    [
+     "$50 \\leqslant v < 60$",
+     "25"
+    ],
+    [
+     "$60 \\leqslant v < 80$",
+     "5"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-measures-e9",
+  "topic": "data-measures",
+  "subtopic": "Other measures of location",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "Eleven whole numbers are written in order of size: 3, 7, $a$, 12, 15, $b$, 21, 24, $c$, 30, 41. The median is 18, the mean is 19 and the interquartile range is 16. The lower quartile is the 3rd number and the upper quartile is the 9th number. (a) Write down the value of $b$. (b) Show that $a + c = 38$. (c) Find the upper quartile. (d) The largest number, 41, is replaced by 52. State the effect on the median, on the interquartile range and on the mean. Give your answer to (c) as your answer.",
+  "answer": "$27$: $c - a = 16$ and $a + c = 38$ give $c = 27$ and $a = 11$. (a) $b = 18$. (b) The total is $11 \\times 19 = 209$, and the numbers other than $a$ and $c$ add up to $171$, so $a + c = 209 - 171 = 38$. (d) The median and the interquartile range do not change; the mean goes up by $1$, to $20$.",
+  "accept": {
+   "kind": "number",
+   "value": 27
+  },
+  "check": {
+   "kind": "value",
+   "expr": "((11*19 - (3 + 7 + 12 + 15 + 18 + 21 + 24 + 30 + 41)) + 16)/2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-measures-e10",
+  "topic": "data-measures",
+  "subtopic": "Other measures of location",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "The table shows the lengths, $x$ cm, of 80 fish caught in a lake. Use linear interpolation throughout this question. (a) Estimate the median length. (b) Estimate the lower quartile and the upper quartile. (c) Use the quartiles to describe the skewness of the lengths, giving a reason. (d) A fish of length 33 cm is at the $k$th percentile of these lengths. Estimate the value of $k$. Give your answer to (d) as your answer.",
+  "answer": "$85$: about $52 + \\dfrac{33 - 25}{10} \\times 20 = 68$ fish are shorter than 33 cm, and $\\dfrac{68}{80} \\times 100 = 85$. (a) $20 + \\dfrac{40 - 28}{24} \\times 5 = 22.5$ cm. (b) $Q_1 = 15 + \\dfrac{20 - 8}{20} \\times 5 = 18$ cm and $Q_3 = 25 + \\dfrac{60 - 52}{20} \\times 10 = 29$ cm. (c) Positive skew, because $Q_3 - Q_2 = 6.5$ is greater than $Q_2 - Q_1 = 4.5$.",
+  "accept": {
+   "kind": "number",
+   "value": 85
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(8 + 20 + 24 + (33 - 25)/10*20)/80*100"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Length, $x$ (cm)",
+    "Frequency"
+   ],
+   "rows": [
+    [
+     "$10 \\leqslant x < 15$",
+     "8"
+    ],
+    [
+     "$15 \\leqslant x < 20$",
+     "20"
+    ],
+    [
+     "$20 \\leqslant x < 25$",
+     "24"
+    ],
+    [
+     "$25 \\leqslant x < 35$",
+     "20"
+    ],
+    [
+     "$35 \\leqslant x < 50$",
+     "8"
+    ]
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "data-measures-e11",
+  "topic": "data-measures",
+  "subtopic": "Measures of spread",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "The weekly wages, in pounds, of the 11 people in an office are 380, 395, 410, 420, 440, 460, 475, 500, 530, 560 and 640. (a) Find the interquartile range of the wages. (b) Under plan A, every wage goes up by £25. Under plan B, every wage goes up by 5%. Find the interquartile range of the wages under each plan. (c) Under plan C, every wage goes up by the same percentage, and the interquartile range becomes £135. Find the median wage under plan C, in pounds. Give your answer to (c) as your answer.",
+  "answer": "£$517.50$: $135 \\div 120 = 1.125$, so every wage is multiplied by $1.125$, and $460 \\times 1.125 = 517.5$. (a) $530 - 410 = 120$, so £120. (b) Plan A: £120, since every wage moves by the same amount. Plan B: $120 \\times 1.05 = 126$, so £126.",
+  "accept": {
+   "kind": "number",
+   "value": 517.5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "460*135/(530 - 410)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-measures-e12",
+  "topic": "data-measures",
+  "subtopic": "Measures of spread",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "The table shows the lifetimes, $t$ hours, of 100 batteries of brand A. (a) Use linear interpolation to estimate the lower quartile and the upper quartile. (b) Hence estimate the interquartile range, in hours. (c) The longest lifetime was recorded as 58 hours, but it should have been 53 hours. State, with a reason, whether your answer to (b) would change. (d) For brand B, the median lifetime is the same as for brand A, and the interquartile range is 7.5 hours. State, with a reason, which brand you would choose if you wanted a battery with a predictable lifetime. Give your answer to (b) as your answer.",
+  "answer": "$11.25$ hours. (a) $Q_1 = 30 + \\dfrac{25 - 10}{20} \\times 5 = 33.75$ hours and $Q_3 = 40 + \\dfrac{75 - 62}{26} \\times 10 = 45$ hours. (b) $45 - 33.75 = 11.25$. (c) It would not change: 53 is in the same class as 58, and the quartiles do not depend on the largest value. (d) Brand B, because its interquartile range is smaller, so its lifetimes are more consistent.",
+  "accept": {
+   "kind": "number",
+   "value": 11.25,
+   "tolerance": 0.05,
+   "units": "hours"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(40 + (75 - 62)/26*10) - (30 + (25 - 10)/20*5)"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Lifetime, $t$ (hours)",
+    "Frequency"
+   ],
+   "rows": [
+    [
+     "$20 \\leqslant t < 30$",
+     "10"
+    ],
+    [
+     "$30 \\leqslant t < 35$",
+     "20"
+    ],
+    [
+     "$35 \\leqslant t < 40$",
+     "32"
+    ],
+    [
+     "$40 \\leqslant t < 50$",
+     "26"
+    ],
+    [
+     "$50 \\leqslant t < 60$",
+     "12"
+    ]
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "data-measures-e13",
+  "topic": "data-measures",
+  "subtopic": "Variance and standard deviation",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "The times, $x$ minutes, that 20 people took to finish a puzzle are summarised by $\\sum x = 480$ and $\\sum x^2 = 12000$. (a) Find the mean time. (b) Find the standard deviation of the times. (c) Two of the times had been recorded wrongly. They were recorded as 36 minutes and 14 minutes, but should have been 28 minutes and 22 minutes. Explain why the mean does not change. (d) Without any calculation, explain why the standard deviation goes down. (e) Find the correct standard deviation, in minutes, to 3 significant figures. Give your answer to (e) as your answer.",
+  "answer": "$3.58$ minutes (3 s.f.): $\\sum x^2 = 12000 - 36^2 - 14^2 + 28^2 + 22^2 = 11776$, so $\\sigma = \\sqrt{\\dfrac{11776}{20} - 24^2}$. (a) $24$ minutes. (b) $\\sqrt{\\dfrac{12000}{20} - 24^2} = \\sqrt{24} = 4.90$ minutes. (c) $36 + 14 = 28 + 22 = 50$, so the total does not change. (d) The correct times are both closer to the mean of 24.",
+  "accept": {
+   "kind": "number",
+   "value": 3.577708763999657,
+   "sf": 3,
+   "units": "minutes"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((12000 - 36^2 - 14^2 + 28^2 + 22^2)/20 - 24^2)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "data-measures-e14",
+  "topic": "data-measures",
+  "subtopic": "Coding",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "The marks, $x$, in an exam have mean 62 and standard deviation 8. The marks are scaled using $y = a + bx$, where $a$ and $b$ are constants and $b > 0$. The scaled marks, $y$, have mean 55 and standard deviation 10. (a) Find the value of $b$ and the value of $a$. (b) Find the scaled mark of a student whose exam mark was 70. (c) One student's scaled mark is the same as their exam mark. Find this mark. Give your answer to (c) as your answer.",
+  "answer": "$90$, from $x = -22.5 + 1.25x$. (a) $b = \\dfrac{10}{8} = 1.25$ and $a = 55 - 1.25 \\times 62 = -22.5$. (b) $-22.5 + 1.25 \\times 70 = 65$.",
+  "accept": {
+   "kind": "number",
+   "value": 90
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(10/8*62 - 55)/(10/8 - 1)"
+  },
+  "source": "ai-checked"
+ }
+]

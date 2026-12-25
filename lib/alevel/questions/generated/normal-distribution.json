@@ -1,0 +1,528 @@
+[
+ {
+  "id": "normal-distribution-w5",
+  "topic": "normal-distribution",
+  "subtopic": "The normal distribution",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "For any normal distribution, about 95% of the values lie within 2 standard deviations of the mean. The masses of the loaves made by a bakery are normally distributed. About 95% of the loaves have masses between 412 g and 488 g, and these two masses are the same distance from the mean. Use this to estimate the standard deviation of the masses, in grams.",
+  "answer": "$19$ g. From 412 to 488 is 4 standard deviations, so $\\sigma = \\dfrac{488 - 412}{4}$",
+  "accept": {
+   "kind": "number",
+   "value": 19
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(488 - 412)/4"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-w6",
+  "topic": "normal-distribution",
+  "subtopic": "The standard normal distribution",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "For the standard normal distribution $Z \\sim \\mathrm{N}(0, 1)$, $P(Z < 1.35) = 0.9115$. Use this value to find $P(-1.35 < Z < 1.35)$.",
+  "answer": "$0.823$. $P(Z > 1.35) = 1 - 0.9115 = 0.0885$, and by symmetry $P(Z < -1.35)$ is the same, so the probability is $1 - 2 \\times 0.0885$",
+  "accept": {
+   "kind": "number",
+   "value": 0.823,
+   "tolerance": 0.0003
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*0.9115 - 1"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-w7",
+  "topic": "normal-distribution",
+  "subtopic": "Finding μ and σ",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": true,
+  "question": "The random variable $X \\sim \\mathrm{N}(60, \\sigma^2)$ has $P(X > 75) = 0.1$. Find the value of $\\sigma$, giving your answer to 3 significant figures.",
+  "answer": "$\\sigma = 11.7$. $\\dfrac{75 - 60}{\\sigma} = 1.2816$, so $\\sigma = \\dfrac{15}{1.2816}$",
+  "accept": {
+   "kind": "number",
+   "value": 11.7045696,
+   "tolerance": 0.05
+  },
+  "check": {
+   "kind": "value",
+   "expr": "15/1.2815515655"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-w8",
+  "topic": "normal-distribution",
+  "subtopic": "Approximating a binomial distribution",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "The random variable $X \\sim \\mathrm{B}(120, 0.45)$ is approximated by the normal random variable $Y \\sim \\mathrm{N}(\\mu, \\sigma^2)$. (a) Find the values of $\\mu$ and $\\sigma^2$. (b) Using a continuity correction, $P(X \\geqslant 62)$ is estimated by $P(Y > k)$. Write down the value of $k$. Give your answer to (b) as your answer.",
+  "answer": "$k = 61.5$, so that 62 is included but 61 is not. (a) $\\mu = 120 \\times 0.45 = 54$ and $\\sigma^2 = 54 \\times 0.55 = 29.7$",
+  "accept": {
+   "kind": "number",
+   "value": 61.5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "62 - 0.5"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-w9",
+  "topic": "normal-distribution",
+  "subtopic": "Hypothesis testing with the normal distribution",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The random variable $X$ is normally distributed with standard deviation 9. A random sample of 36 observations of $X$ is taken, and $\\bar{X}$ is the sample mean. Find the standard deviation of $\\bar{X}$.",
+  "answer": "$1.5$, from $\\dfrac{\\sigma}{\\sqrt{n}} = \\dfrac{9}{\\sqrt{36}}$",
+  "accept": {
+   "kind": "number",
+   "value": 1.5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "9/sqrt(36)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-w10",
+  "topic": "normal-distribution",
+  "subtopic": "Hypothesis testing with the normal distribution",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": true,
+  "question": "The random variable $X$ is normally distributed with standard deviation 20. A random sample of 25 observations of $X$ is used to test $H_0: \\mu = 500$ against $H_1: \\mu > 500$. The sample mean is 507. Find the $p$-value for this test, which is the probability, assuming that $H_0$ is true, that the sample mean is 507 or more. Give your answer to 4 decimal places.",
+  "answer": "$0.0401$. Under $H_0$, $\\bar{X} \\sim \\mathrm{N}\\left(500, \\dfrac{20^2}{25}\\right) = \\mathrm{N}(500, 4^2)$, so $P(\\bar{X} \\geqslant 507) = P(Z \\geqslant 1.75)$",
+  "accept": {
+   "kind": "number",
+   "value": 0.0400592,
+   "dp": 4
+  },
+  "check": {
+   "kind": "normal",
+   "mu": 500,
+   "sigma": 4,
+   "from": 507
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-p5",
+  "topic": "normal-distribution",
+  "subtopic": "The normal distribution",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "The diagram shows the curve of the distribution $X \\sim \\mathrm{N}(\\mu, \\sigma^2)$. The curve has points of inflection at $A$ and $B$, where $x = 31$ and $x = 47$. (a) Write down the values of $\\mu$ and $\\sigma$. (b) Find $P(X < 27)$. Give your answer to (b) as your answer, to 4 decimal places.",
+  "answer": "$0.0668$. (a) The points of inflection are at $\\mu - \\sigma$ and $\\mu + \\sigma$, so $\\mu = 39$ and $\\sigma = 8$. (b) $P(X < 27) = P(Z < -1.5)$",
+  "accept": {
+   "kind": "number",
+   "value": 0.0668072,
+   "dp": 4
+  },
+  "check": {
+   "kind": "normal",
+   "mu": 39,
+   "sigma": 8,
+   "to": 27
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    7,
+    71
+   ],
+   "yRange": [
+    0,
+    0.06
+   ],
+   "curves": [
+    {
+     "expr": "exp(-(x-39)^2/(2*64))/(8*sqrt(2pi))"
+    }
+   ],
+   "points": [
+    {
+     "x": 31,
+     "y": 0.0302463,
+     "label": "A"
+    },
+    {
+     "x": 47,
+     "y": 0.0302463,
+     "label": "B"
+    }
+   ],
+   "axes": {
+    "x": "x",
+    "y": ""
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-p6",
+  "topic": "normal-distribution",
+  "subtopic": "The normal distribution",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "The time that a caller waits before a helpline answers has mean 3.2 minutes and standard deviation 2.5 minutes. A manager suggests modelling the waiting time, $T$ minutes, by $T \\sim \\mathrm{N}(3.2, 2.5^2)$. (a) Find $P(T < 0)$ for this model. (b) Use your answer to explain whether the model is suitable. Give your answer to (a) as your answer, to 4 decimal places.",
+  "answer": "$0.1003$. (a) $P(T < 0) = P(Z < -1.28)$. (b) Not suitable: a waiting time can't be negative, but the model says about 10% of the waiting times are.",
+  "accept": {
+   "kind": "number",
+   "value": 0.1002726,
+   "dp": 4
+  },
+  "check": {
+   "kind": "normal",
+   "mu": 3.2,
+   "sigma": 2.5,
+   "to": 0
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-p7",
+  "topic": "normal-distribution",
+  "subtopic": "Finding probabilities for normal distributions",
+  "set": "practice",
+  "marks": 3,
+  "calculator": true,
+  "question": "The random variable $X \\sim \\mathrm{N}(85, 64)$. Find $P(79 < X < 95)$. Give your answer to 3 significant figures.",
+  "answer": "$0.668$. The variance is 64, so the standard deviation is 8 and the probability is $P(-0.75 < Z < 1.25) = 0.8944 - 0.2266$",
+  "accept": {
+   "kind": "number",
+   "value": 0.6677229,
+   "tolerance": 0.0005
+  },
+  "check": {
+   "kind": "normal",
+   "mu": 85,
+   "sigma": 8,
+   "from": 79,
+   "to": 95
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-p8",
+  "topic": "normal-distribution",
+  "subtopic": "Finding probabilities for normal distributions",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "The speeds of the cars passing a village school are normally distributed with mean 27 mph and standard deviation 5 mph. The speed limit is 30 mph, but drivers are only sent a warning letter if their speed is more than 34 mph. (a) Find the probability that a car chosen at random is going faster than 30 mph but its driver is not sent a letter. (b) One day, 400 cars pass the school. How many of the drivers should expect to be sent a letter? Give your answer to (a) as your answer, to 3 significant figures.",
+  "answer": "$0.193$. (a) $P(30 < S < 34) = P(0.6 < Z < 1.4) = 0.9192 - 0.7257$. (b) $400 \\times P(Z > 1.4) = 400 \\times 0.0808 = 32.3$, so about 32 drivers.",
+  "accept": {
+   "kind": "number",
+   "value": 0.1934959,
+   "tolerance": 0.0006
+  },
+  "check": {
+   "kind": "normal",
+   "mu": 27,
+   "sigma": 5,
+   "from": 30,
+   "to": 34
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-p9",
+  "topic": "normal-distribution",
+  "subtopic": "The inverse normal distribution function",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "The random variable $X \\sim \\mathrm{N}(54, 9^2)$. Find the interquartile range of $X$, giving your answer to 3 significant figures.",
+  "answer": "$12.1$. The upper quartile has $P(X < Q_3) = 0.75$, so $Q_3 = 54 + 0.6745 \\times 9 = 60.07$. By symmetry $Q_1 = 47.93$, and $60.07 - 47.93 = 12.14$",
+  "accept": {
+   "kind": "number",
+   "value": 12.1408155,
+   "tolerance": 0.05
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*9*0.6744897502"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-p10",
+  "topic": "normal-distribution",
+  "subtopic": "The standard normal distribution",
+  "set": "practice",
+  "marks": 3,
+  "calculator": true,
+  "question": "The random variable $X \\sim \\mathrm{N}(\\mu, \\sigma^2)$. By writing the probability in terms of $Z \\sim \\mathrm{N}(0, 1)$, find $P(\\mu - 0.5\\sigma < X < \\mu + 1.5\\sigma)$. Give your answer to 4 decimal places.",
+  "answer": "$0.6247$. The probability is $P(-0.5 < Z < 1.5) = 0.9332 - 0.3085$",
+  "accept": {
+   "kind": "number",
+   "value": 0.6246553,
+   "dp": 4
+  },
+  "check": {
+   "kind": "normal",
+   "mu": 0,
+   "sigma": 1,
+   "from": -0.5,
+   "to": 1.5
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-p11",
+  "topic": "normal-distribution",
+  "subtopic": "The standard normal distribution",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "The marks in a chemistry test are normally distributed with mean 58 and standard deviation 8. The marks in a physics test are normally distributed with mean 45 and standard deviation 12. Ella scored 70 in the chemistry test. Find the mark in the physics test that is the same number of standard deviations above the mean as Ella's chemistry mark.",
+  "answer": "$63$. Ella's standardised score is $z = \\dfrac{70 - 58}{8} = 1.5$, and $45 + 1.5 \\times 12 = 63$",
+  "accept": {
+   "kind": "number",
+   "value": 63
+  },
+  "check": {
+   "kind": "value",
+   "expr": "45 + 12*(70 - 58)/8"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-p12",
+  "topic": "normal-distribution",
+  "subtopic": "Finding μ and σ",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "The random variable $X \\sim \\mathrm{N}(\\mu, \\sigma^2)$ has $P(X < 34) = 0.12$ and $P(X > 58) = 0.12$. (a) Write down the value of $\\mu$, giving a reason. (b) Find the value of $\\sigma$. Give your answer to (b) as your answer, to 3 significant figures.",
+  "answer": "$\\sigma = 10.2$. (a) $\\mu = 46$: the two probabilities are equal, so by symmetry the mean is halfway between 34 and 58. (b) $P(X < 58) = 0.88$, so $\\dfrac{58 - 46}{\\sigma} = 1.175$ and $\\sigma = \\dfrac{12}{1.175}$",
+  "accept": {
+   "kind": "number",
+   "value": 10.2128735,
+   "tolerance": 0.05
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(58 - 34)/(2*1.1749867921)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-e5",
+  "topic": "normal-distribution",
+  "subtopic": "The normal distribution",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "The masses of the apples grown in an orchard are modelled by a normal distribution with mean 150 g and standard deviation 12 g. (a) Find the percentage of the apples with masses between 138 g and 162 g. (b) An apple is called large if its mass is more than 168 g. In a crop of 500 apples, how many would you expect to be large? (c) Two apples are chosen at random from a very large crop. Find the probability that exactly one of them is large. (d) The orchard sells its apples after removing all those with masses under 140 g. Explain why a normal distribution would not be a good model for the masses of the apples it sells. Give your answer to (c) as your answer, to 3 significant figures.",
+  "answer": "$0.125$. (a) $P(-1 < Z < 1) = 0.683$, so 68.3%. (b) $P(Z > 1.5) = 0.0668$, and $500 \\times 0.0668 = 33.4$, so about 33 apples. (c) $2 \\times 0.0668 \\times 0.9332 = 0.125$. (d) The lower tail has been cut off, so the distribution is no longer symmetrical.",
+  "accept": {
+   "kind": "number",
+   "value": 0.1246879,
+   "tolerance": 0.0004
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*0.0668072*(1 - 0.0668072)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-e6",
+  "topic": "normal-distribution",
+  "subtopic": "The normal distribution",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "The lengths of the metal pins made by a machine are normally distributed with mean 50 mm and standard deviation 0.5 mm. A pin is rejected if its length is less than 49.2 mm or more than 50.9 mm. (a) Find the probability that a pin chosen at random is rejected. (b) Before any pins are checked, they are packed at random in boxes of 12. Find the probability that a box contains at most one pin that will be rejected. (c) The machine is adjusted so that the mean changes but the standard deviation stays the same. State the value of the mean that would make the proportion of rejected pins as small as possible, giving a reason. Give your answer to (b) as your answer, to 3 significant figures.",
+  "answer": "$0.702$. (a) $P(Z < -1.6) + P(Z > 1.8) = 0.0548 + 0.0359 = 0.0907$. (b) The number of these pins in a box is $Y \\sim \\mathrm{B}(12, 0.0907)$, so $P(Y \\leqslant 1) = 0.9093^{12} + 12 \\times 0.0907 \\times 0.9093^{11} = 0.702$. (c) 50.05 mm, halfway between the two limits: the curve is symmetrical and highest at its mean, so this puts as much of it as possible between the limits.",
+  "accept": {
+   "kind": "number",
+   "value": 0.70197,
+   "tolerance": 0.001
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(1 - 0.0907286)^12 + 12*0.0907286*(1 - 0.0907286)^11"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "normal-distribution-e7",
+  "topic": "normal-distribution",
+  "subtopic": "Finding probabilities for normal distributions",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "Ravi can drive to work by two routes. The time in minutes by route $A$ is modelled by $\\mathrm{N}(35, 4^2)$, and the time by route $B$ is modelled by $\\mathrm{N}(31, 8^2)$. He always leaves home 41 minutes before work starts. (a) Find the probability that he is late if he takes route $A$, and the probability that he is late if he takes route $B$. (b) Each day he chooses route $A$ with probability 0.6, and route $B$ otherwise. Find the probability that he is late on a day chosen at random. (c) Given that he is late, find the probability that he took route $B$. Give your answer to (c) as your answer, to 3 significant figures.",
+  "answer": "$0.513$. (a) Route $A$: $P(Z > 1.5) = 0.0668$. Route $B$: $P(Z > 1.25) = 0.1056$. (b) $0.6 \\times 0.0668 + 0.4 \\times 0.1056 = 0.0823$. (c) $\\dfrac{0.4 \\times 0.1056}{0.0823} = 0.513$",
+  "accept": {
+   "kind": "number",
+   "value": 0.5132045,
+   "tolerance": 0.001
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.4*0.1056498/(0.6*0.0668072 + 0.4*0.1056498)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-e8",
+  "topic": "normal-distribution",
+  "subtopic": "Finding probabilities for normal distributions",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "The masses of the eggs laid by a flock of hens are normally distributed with mean 60 g and standard deviation 5 g. An egg is graded small if its mass is less than 53 g, medium if it is from 53 g to 63 g, large if it is from 63 g to 73 g, and extra large if it is more than 73 g. (a) Find the probability that an egg chosen at random is large. (b) Small eggs are not sold. Show that the probability that an egg that is sold is large is 0.293, to 3 significant figures. (c) A box contains 6 eggs, chosen at random from those that are sold. Find the probability that exactly 2 of the eggs are large. Give your answer to (c) as your answer, to 3 significant figures.",
+  "answer": "$0.322$. (a) $P(63 < M < 73) = P(0.6 < Z < 2.6) = 0.9953 - 0.7257 = 0.2696$. (b) $P(M > 53) = P(Z > -1.4) = 0.9192$, and $\\dfrac{0.2696}{0.9192} = 0.293$. (c) The number of large eggs is $Y \\sim \\mathrm{B}(6, 0.293)$, so $P(Y = 2) = 15 \\times 0.293^2 \\times 0.707^4 = 0.322$",
+  "accept": {
+   "kind": "number",
+   "value": 0.3218407,
+   "tolerance": 0.0006
+  },
+  "check": {
+   "kind": "value",
+   "expr": "15*(0.2695921/0.9192433)^2*(1 - 0.2695921/0.9192433)^4"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "normal-distribution-e9",
+  "topic": "normal-distribution",
+  "subtopic": "The inverse normal distribution function",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "The heights of the players in a basketball league are normally distributed with mean 190 cm and standard deviation 8 cm. (a) Find the upper quartile of the heights, to 1 decimal place. (b) Show that the interquartile range is 10.8 cm, to 1 decimal place. (c) A height is called an outlier if it is more than $1.5 \\times$ the interquartile range above the upper quartile, or more than $1.5 \\times$ the interquartile range below the lower quartile. Find the greatest height that is not an outlier. Give your answer to (c) as your answer, in cm to 1 decimal place.",
+  "answer": "$211.6$ cm. (a) $Q_3 = 190 + 0.6745 \\times 8 = 195.4$. (b) By symmetry, the interquartile range is $2 \\times 0.6745 \\times 8 = 10.8$. (c) $195.396 + 1.5 \\times 10.792 = 211.58$",
+  "accept": {
+   "kind": "number",
+   "value": 211.583672,
+   "tolerance": 0.06
+  },
+  "check": {
+   "kind": "value",
+   "expr": "190 + 0.6744897502*8 + 1.5*(2*0.6744897502*8)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-e10",
+  "topic": "normal-distribution",
+  "subtopic": "The inverse normal distribution function",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "The times taken by the runners in a 10 km race are normally distributed with mean 52 minutes and standard deviation 6 minutes. The fastest 15% of the runners win a medal. (a) Find the slowest time that wins a medal. (b) Of the runners who do not win a medal, the fastest 20% win a certificate. Show that 32% of all the runners win a medal or a certificate. (c) Find the slowest time that wins a certificate. Give your answer to (c) as your answer, in minutes to 3 significant figures.",
+  "answer": "$49.2$ minutes. (a) $P(T < t) = 0.15$ gives $t = 52 - 1.0364 \\times 6 = 45.8$. (b) $0.15 + 0.2 \\times 0.85 = 0.32$. (c) $P(T < t) = 0.32$ gives $t = 52 - 0.4677 \\times 6 = 49.2$",
+  "accept": {
+   "kind": "number",
+   "value": 49.193807,
+   "tolerance": 0.05
+  },
+  "check": {
+   "kind": "invnormal",
+   "mu": 52,
+   "sigma": 6,
+   "p": 0.32
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-e11",
+  "topic": "normal-distribution",
+  "subtopic": "The inverse normal distribution function",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "The number of loaves that customers want to buy from a bakery each day is modelled by a normal distribution with mean 240 and standard deviation 32. The bakery bakes the same number of loaves every day. (a) Find the probability that customers want more than 280 loaves on a day chosen at random. (b) Find the smallest whole number of loaves that the bakery should bake each day so that the probability that customers want more than this number is less than 2%. (c) The bakery bakes the number of loaves found in (b). Given that customers want more than 280 loaves on one day, find the probability that they want more than the bakery has baked. Do not use a continuity correction. Give your answer to (b) as your answer.",
+  "answer": "$306$. (a) $P(Z > 1.25) = 0.1056$. (b) $P(D > d) = 0.02$ gives $d = 240 + 2.0537 \\times 32 = 305.7$, so the bakery should bake 306 loaves. (c) $P(D > 306) = P(Z > 2.0625) = 0.0196$, so the probability is $\\dfrac{0.0196}{0.1056} = 0.185$",
+  "accept": {
+   "kind": "number",
+   "value": 306
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "normal-distribution-e12",
+  "topic": "normal-distribution",
+  "subtopic": "The standard normal distribution",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "The random variable $Z$ has the standard normal distribution $\\mathrm{N}(0, 1)$. (a) Find $P(Z < -0.5)$. (b) Given that $P(-0.5 < Z < k) = 0.55$, find the value of $k$. (c) The random variable $X \\sim \\mathrm{N}(40, 6^2)$. Hence find the value of $m$ for which $P(37 < X < m) = 0.55$. Give your answer to (c) as your answer, to 3 significant figures.",
+  "answer": "$m = 46.4$. (a) $0.3085$. (b) $P(Z < k) = 0.55 + 0.3085 = 0.8585$, so $k = 1.074$. (c) $37$ is $0.5$ standard deviations below the mean, so $m$ is $k$ standard deviations above it: $m = 40 + 1.074 \\times 6 = 46.4$",
+  "accept": {
+   "kind": "number",
+   "value": 46.442,
+   "tolerance": 0.05
+  },
+  "check": {
+   "kind": "invnormal",
+   "mu": 40,
+   "sigma": 6,
+   "p": 0.8585375
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-e13",
+  "topic": "normal-distribution",
+  "subtopic": "The standard normal distribution",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "The random variable $X \\sim \\mathrm{N}(\\mu, \\sigma^2)$, where $\\mu > 0$, and $4\\mu = 5\\sigma$. The random variable $Z \\sim \\mathrm{N}(0, 1)$. (a) Show that $P(X > 0) = P(Z < 1.25)$, and find this probability. (b) Find $P(X > 2\\mu)$. (c) Find $P(X > 2\\mu \\mid X > 0)$. (d) Given also that $P(X > 20) = 0.2266$, find the value of $\\sigma$. Give your answer to (d) as your answer, to 2 significant figures.",
+  "answer": "$\\sigma = 10$. (a) $\\mu = 1.25\\sigma$, so $P(X > 0) = P\\left(Z > \\dfrac{0 - 1.25\\sigma}{\\sigma}\\right) = P(Z > -1.25) = P(Z < 1.25) = 0.8944$. (b) By symmetry with (a), $P(X > 2\\mu) = P(Z > 1.25) = 0.1056$. (c) $\\dfrac{0.1056}{0.8944} = 0.118$. (d) $\\dfrac{20 - 1.25\\sigma}{\\sigma} = 0.75$, so $20 = 2\\sigma$",
+  "accept": {
+   "kind": "number",
+   "value": 10,
+   "tolerance": 0.02
+  },
+  "check": {
+   "kind": "value",
+   "expr": "20/(1.25 + 0.75)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "normal-distribution-e14",
+  "topic": "normal-distribution",
+  "subtopic": "Approximating a binomial distribution",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A seed company claims that 85% of its sunflower seeds germinate. A nursery plants 240 of the seeds, and $X$ is the number that germinate. Assume that the claim is correct and that seeds germinate independently of each other. (a) Write down the distribution of $X$, and explain why a normal distribution is a suitable approximation. (b) Use a normal approximation, with a continuity correction, to estimate the probability that fewer than 195 of the seeds germinate. (c) The nursery repeats this with 10 separate batches of 240 seeds. Estimate the probability that fewer than 195 seeds germinate in at least one of the batches. Give your answer to (c) as your answer, to 3 significant figures.",
+  "answer": "$0.355$. (a) $X \\sim \\mathrm{B}(240, 0.85)$. $n$ is large, and $np = 204$ and $n(1 - p) = 36$ are both much greater than 5. (b) $X \\approx Y \\sim \\mathrm{N}(204, 30.6)$, so $P(X < 195) \\approx P(Y < 194.5) = P(Z < -1.717) = 0.0430$. (c) $1 - (1 - 0.0430)^{10} = 0.355$",
+  "accept": {
+   "kind": "number",
+   "value": 0.35537,
+   "tolerance": 0.003
+  },
+  "check": {
+   "kind": "value",
+   "expr": "1 - (1 - 0.0429565)^10"
+  },
+  "source": "ai-checked"
+ }
+]

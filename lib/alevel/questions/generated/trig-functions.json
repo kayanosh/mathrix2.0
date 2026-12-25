@@ -1,0 +1,661 @@
+[
+ {
+  "id": "trig-functions-w5",
+  "topic": "trig-functions",
+  "subtopic": "Secant, cosecant and cotangent",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Find the exact value of $\\cot \\dfrac{5\\pi}{6}$, where the angle is in radians.",
+  "answer": "$-\\sqrt{3}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "-sqrt(3)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "cot(5pi/6)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-functions-w6",
+  "topic": "trig-functions",
+  "subtopic": "Graphs of sec, cosec and cot",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Find the set of values that $y$ can take on the curve $y = 4\\sec x$. Give your answer as inequalities in $y$.",
+  "answer": "$y \\leqslant -4 \\text{ or } y \\geqslant 4$",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     null,
+     -4,
+     false,
+     true
+    ],
+    [
+     4,
+     null,
+     true,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-functions-w7",
+  "topic": "trig-functions",
+  "subtopic": "Using sec, cosec and cot",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Write $\\dfrac{\\cot x}{\\operatorname{cosec} x}$ as a single trigonometric function of $x$.",
+  "answer": "$\\cos x$",
+  "accept": {
+   "kind": "expression",
+   "expr": "cos(x)",
+   "form": "simplified"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-functions-w8",
+  "topic": "trig-functions",
+  "subtopic": "Using sec, cosec and cot",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Solve $\\tan x = 3\\cot x$ for $0^\\circ < x < 180^\\circ$, $x \\neq 90^\\circ$.",
+  "answer": "$x = 60°$, $x = 120°$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "60",
+    "120"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "tan(x) - 3cot(x)",
+   "range": [
+    1,
+    179
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-functions-w9",
+  "topic": "trig-functions",
+  "subtopic": "Trigonometric identities",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Simplify $\\dfrac{\\sec^2 x - 1}{\\sec^2 x}$, giving your answer in terms of $\\sin x$.",
+  "answer": "$\\sin^2 x$",
+  "accept": {
+   "kind": "expression",
+   "expr": "(sin(x))^2",
+   "form": "simplified"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-functions-w10",
+  "topic": "trig-functions",
+  "subtopic": "Inverse trigonometric functions",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Find the exact value of $\\arctan(-1) + \\arccos\\left(-\\dfrac{1}{2}\\right)$, in radians.",
+  "answer": "$\\dfrac{5\\pi}{12}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "5pi/12"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "arctan(-1) + arccos(-1/2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-functions-p5",
+  "topic": "trig-functions",
+  "subtopic": "Secant, cosecant and cotangent",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The angle $\\theta$ is obtuse and $\\sin\\theta = \\dfrac{2}{7}$. Find the exact value of $\\sec\\theta$, giving your answer with a rational denominator.",
+  "answer": "$-\\dfrac{7\\sqrt{5}}{15}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "-7sqrt(5)/15"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sec(pi - arcsin(2/7))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-functions-p6",
+  "topic": "trig-functions",
+  "subtopic": "Secant, cosecant and cotangent",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "Solve $\\sec(x - 20^\\circ) = -2$ for $0^\\circ \\leqslant x < 360^\\circ$.",
+  "answer": "$x = 140°$, $x = 260°$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "140",
+    "260"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "sec(x - 20) + 2",
+   "range": [
+    0,
+    359.9
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-functions-p7",
+  "topic": "trig-functions",
+  "subtopic": "Secant, cosecant and cotangent",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "In triangle $ABC$, angle $B$ is a right angle and angle $BAC = \\theta$. Given that $\\cot\\theta = \\dfrac{7}{24}$ and that the hypotenuse $AC$ is $75$ cm long, find the perimeter of the triangle, in cm.",
+  "answer": "$168$ cm (the other sides are $21$ cm and $72$ cm)",
+  "accept": {
+   "kind": "number",
+   "value": 168,
+   "units": "cm"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "75 + 75cos(arctan(24/7)) + 75sin(arctan(24/7))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-functions-p8",
+  "topic": "trig-functions",
+  "subtopic": "Graphs of sec, cosec and cot",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The diagram shows the curve $y = \\cot\\left(x + \\dfrac{\\pi}{6}\\right)$ for $-\\dfrac{\\pi}{6} < x < \\dfrac{5\\pi}{6}$, where $x$ is in radians. Find the exact coordinates of the points where the curve crosses the coordinate axes.",
+  "answer": "$(0, \\sqrt{3})$, $\\left(\\dfrac{\\pi}{3}, 0\\right)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "0",
+     "sqrt(3)"
+    ],
+    [
+     "pi/3",
+     "0"
+    ]
+   ]
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -1,
+    3
+   ],
+   "yRange": [
+    -6,
+    6
+   ],
+   "curves": [
+    {
+     "expr": "cot(x + pi/6)",
+     "domain": [
+      -0.5,
+      2.6
+     ]
+    }
+   ],
+   "asymptotes": {
+    "x": [
+     -0.5235987755982988,
+     2.6179938779914944
+    ]
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-functions-p9",
+  "topic": "trig-functions",
+  "subtopic": "Graphs of sec, cosec and cot",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The diagram shows the curve $y = a + b\\sec x$ for $-\\dfrac{\\pi}{2} < x < \\dfrac{3\\pi}{2}$, $x \\neq \\dfrac{\\pi}{2}$, where $a$ and $b$ are constants and $x$ is in radians. The curve has a minimum point at $(0, 5)$ and a maximum point at $(\\pi, -1)$. Find the exact $y$-coordinate of the point on the curve where $x = \\dfrac{\\pi}{4}$.",
+  "answer": "$2 + 3\\sqrt{2}$ (since $a = 2$ and $b = 3$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "2 + 3sqrt(2)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(5 - 1)/2 + (5 + 1)/2*sec(pi/4)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -2,
+    5.2
+   ],
+   "yRange": [
+    -14,
+    18
+   ],
+   "curves": [
+    {
+     "expr": "2 + 3sec(x)",
+     "domain": [
+      -1.57,
+      4.712
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 5,
+     "label": "(0, 5)"
+    },
+    {
+     "x": 3.141592653589793,
+     "y": -1,
+     "label": "(π, −1)"
+    }
+   ],
+   "asymptotes": {
+    "x": [
+     -1.5707963267948966,
+     1.5707963267948966,
+     4.71238898038469
+    ]
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-functions-p10",
+  "topic": "trig-functions",
+  "subtopic": "Using sec, cosec and cot",
+  "set": "practice",
+  "marks": 6,
+  "calculator": false,
+  "question": "Solve $\\cot x = \\sqrt{2}\\sin x$ for $-\\pi < x < \\pi$, $x \\neq 0$. Give your answers in radians, as exact multiples of $\\pi$.",
+  "answer": "$x = -\\dfrac{\\pi}{4}$, $x = \\dfrac{\\pi}{4}$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "-pi/4",
+    "pi/4"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "cot(x) - sqrt(2)sin(x)",
+   "range": [
+    -3.14,
+    3.14
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-functions-p11",
+  "topic": "trig-functions",
+  "subtopic": "Trigonometric identities",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "Given that $\\operatorname{cosec} x - \\cot x = \\dfrac{1}{4}$, (a) use an identity to find the value of $\\operatorname{cosec} x + \\cot x$; (b) hence find the exact value of $\\sin x$. Give your answer to (b) as your answer.",
+  "answer": "$\\dfrac{8}{17}$ (since $\\operatorname{cosec} x + \\cot x = 4$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "8/17"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sin(2arctan(1/4))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-functions-p12",
+  "topic": "trig-functions",
+  "subtopic": "Inverse trigonometric functions",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "The diagram shows the graph of $y = f(x)$, where $f(x) = 2\\arccos(x - 1)$ for $0 \\leqslant x \\leqslant 2$, and angles are in radians. (a) Write down the range of $f$. (b) Find the exact solution of the equation $f(x) = \\dfrac{5\\pi}{3}$. Give your answer to (b) as your answer.",
+  "answer": "$1 - \\dfrac{\\sqrt{3}}{2}$ (the range is $0 \\leqslant f(x) \\leqslant 2\\pi$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "1 - sqrt(3)/2"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "1 + cos(5pi/6)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -0.5,
+    2.5
+   ],
+   "yRange": [
+    -1,
+    7
+   ],
+   "curves": [
+    {
+     "expr": "2arccos(x - 1)",
+     "label": "y = f(x)",
+     "domain": [
+      0,
+      2
+     ]
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-functions-e5",
+  "topic": "trig-functions",
+  "subtopic": "Secant, cosecant and cotangent",
+  "set": "exam",
+  "marks": 5,
+  "calculator": false,
+  "question": "A vertical mast $BT$ of height $h$ metres has its base $B$ on horizontal ground. The points $P$ and $Q$ are on the ground, on the same side of the mast, so that $PQB$ is a straight line with $Q$ between $P$ and $B$. The angles of elevation of the top $T$ from $P$ and $Q$ are $\\alpha$ and $\\beta$. (a) Show that $PQ = h(\\cot\\alpha - \\cot\\beta)$. (b) Given that $PQ = 24$ m, $\\alpha = 30^\\circ$ and $\\beta = 45^\\circ$, find the exact value of $h$ in the form $a\\sqrt{3} + b$, where $a$ and $b$ are integers. Give your answer to (b) as your answer.",
+  "answer": "$12\\sqrt{3} + 12$",
+  "accept": {
+   "kind": "exact",
+   "expr": "12sqrt(3) + 12"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "24/(cot(pi/6) - cot(pi/4))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-functions-e6",
+  "topic": "trig-functions",
+  "subtopic": "Secant, cosecant and cotangent",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "(a) Show that the equation $6\\sin x + \\operatorname{cosec} x = 5$ can be written as $6\\sin^2 x - 5\\sin x + 1 = 0$. (b) Hence solve the equation $6\\sin 2y + \\operatorname{cosec} 2y = 5$ for $0^\\circ < y < 180^\\circ$, $y \\neq 90^\\circ$. Give answers that are not exact to 1 decimal place. Give your answer to (b) as your answer.",
+  "answer": "$y = 9.7°$, $y = 15°$, $y = 75°$, $y = 80.3°$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "9.7356",
+    "15",
+    "75",
+    "80.2644"
+   ],
+   "tolerance": 0.05
+  },
+  "check": {
+   "kind": "roots",
+   "f": "6sin(2x) + cosec(2x) - 5",
+   "range": [
+    0.1,
+    179.9
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-functions-e7",
+  "topic": "trig-functions",
+  "subtopic": "Secant, cosecant and cotangent",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "A circle has centre $O$ and radius $6$ cm. The point $P$ lies on the circle. The tangent to the circle at $P$ meets two perpendicular lines through $O$ at the points $A$ and $B$, with $P$ between $A$ and $B$. Angle $AOP = \\theta$ radians, where $0 < \\theta < \\dfrac{\\pi}{2}$. (a) Show that $OA = 6\\sec\\theta$ cm and that $OB = 6\\operatorname{cosec}\\theta$ cm. (b) Show that $AB = 6(\\tan\\theta + \\cot\\theta)$ cm. (c) Given that $AB = 15$ cm and that $\\theta < \\dfrac{\\pi}{4}$, find the exact length of $OA$, in cm. Give your answer to (c) as your answer.",
+  "answer": "$3\\sqrt{5}$ cm (since $\\tan\\theta = \\dfrac{1}{2}$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "3sqrt(5)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "6sec(arctan(1/2))"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "trig-functions-e8",
+  "topic": "trig-functions",
+  "subtopic": "Graphs of sec, cosec and cot",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "$f(x) = 5 - 2\\sec x$ for $-\\dfrac{\\pi}{2} < x < \\dfrac{3\\pi}{2}$, $x \\neq \\dfrac{\\pi}{2}$, where $x$ is in radians. (a) Sketch the graph of $y = f(x)$, showing the coordinates of its turning points and the equations of its vertical asymptotes. (b) Hence find the set of values of $k$ for which the equation $f(x) = k$ has no solutions. Give your answer to (b) as your answer.",
+  "answer": "$3 < k < 7$ (the graph has a maximum at $(0, 3)$, a minimum at $(\\pi, 7)$ and asymptotes $x = -\\dfrac{\\pi}{2}$, $x = \\dfrac{\\pi}{2}$ and $x = \\dfrac{3\\pi}{2}$)",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     3,
+     7,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-functions-e9",
+  "topic": "trig-functions",
+  "subtopic": "Graphs of sec, cosec and cot",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The curve $y = \\sec x$, where $x$ is in radians, is stretched by scale factor $\\dfrac{1}{2}$ parallel to the $x$-axis. It is then stretched by scale factor $3$ parallel to the $y$-axis, and finally translated $6$ units in the negative $y$-direction. The new curve is $C$. (a) Find an equation for $C$. (b) Write down the equations of the vertical asymptotes of $C$ for $0 \\leqslant x \\leqslant \\pi$. (c) Find the exact $x$-coordinates of the points where $C$ crosses the $x$-axis for $0 \\leqslant x \\leqslant \\pi$. Give your answer to (c) as your answer.",
+  "answer": "$x = \\dfrac{\\pi}{6}$, $x = \\dfrac{5\\pi}{6}$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "pi/6",
+    "5pi/6"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "3sec(2x) - 6",
+   "range": [
+    0,
+    3.141592653589793
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-functions-e10",
+  "topic": "trig-functions",
+  "subtopic": "Graphs of sec, cosec and cot",
+  "set": "exam",
+  "marks": 10,
+  "calculator": false,
+  "question": "The diagram shows the curves $y = \\cot x$ and $y = 2\\cos x$ for $0 < x < 2\\pi$, $x \\neq \\pi$, where $x$ is in radians. (a) Write down the equation of the vertical asymptote of $y = \\cot x$ that lies between $x = 0$ and $x = 2\\pi$. (b) Find the exact coordinates of all the points where the two curves meet. (c) Hence solve the inequality $\\cot x > 2\\cos x$ for $0 < x < \\pi$. Give your answer to (c) as your answer.",
+  "answer": "$0 < x < \\dfrac{\\pi}{6} \\text{ or } \\dfrac{\\pi}{2} < x < \\dfrac{5\\pi}{6}$",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     0,
+     0.5235987755982988,
+     false,
+     false
+    ],
+    [
+     1.5707963267948966,
+     2.6179938779914944,
+     false,
+     false
+    ]
+   ]
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    6.6
+   ],
+   "yRange": [
+    -5,
+    5
+   ],
+   "curves": [
+    {
+     "expr": "cot(x)",
+     "label": "y = cot x"
+    },
+    {
+     "expr": "2cos(x)",
+     "label": "y = 2cos x",
+     "domain": [
+      0,
+      6.283185307179586
+     ]
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "trig-functions-e11",
+  "topic": "trig-functions",
+  "subtopic": "Using sec, cosec and cot",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "(a) Show that $\\dfrac{1}{\\sec x - 1} + \\dfrac{1}{\\sec x + 1} \\equiv 2\\cot x \\operatorname{cosec} x$, for all values of $x$ where both sides are defined. (b) Hence solve the equation $\\dfrac{1}{\\sec 2y - 1} + \\dfrac{1}{\\sec 2y + 1} = \\dfrac{3}{4}$ for $0 < y < \\pi$, where $y$ is in radians. Give your answers to 2 decimal places. Give your answer to (b) as your answer.",
+  "answer": "$y = 0.62$, $y = 2.53$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "arccos(1/3)/2",
+    "pi - arccos(1/3)/2"
+   ],
+   "tolerance": 0.005
+  },
+  "check": {
+   "kind": "roots",
+   "f": "1/(sec(2x) - 1) + 1/(sec(2x) + 1) - 3/4",
+   "range": [
+    0.01,
+    3.13
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "trig-functions-e12",
+  "topic": "trig-functions",
+  "subtopic": "Trigonometric identities",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "(a) Prove that $\\sec^4 x - \\tan^4 x \\equiv 1 + 2\\tan^2 x$. (b) Hence solve the equation $\\sec^4 x - \\tan^4 x = 3 + 3\\tan x$ for $0^\\circ \\leqslant x < 360^\\circ$, giving your answers to 1 decimal place. Give your answer to (b) as your answer.",
+  "answer": "$x = 63.4°$, $x = 153.4°$, $x = 243.4°$, $x = 333.4°$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "63.4349",
+    "153.4349",
+    "243.4349",
+    "333.4349"
+   ],
+   "tolerance": 0.05
+  },
+  "check": {
+   "kind": "roots",
+   "f": "(sec(x))^4 - (tan(x))^4 - 3 - 3tan(x)",
+   "range": [
+    0,
+    359.9
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-functions-e13",
+  "topic": "trig-functions",
+  "subtopic": "Trigonometric identities",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "(a) Prove that $(\\operatorname{cosec} x + \\cot x)^2 \\equiv \\dfrac{1 + \\cos x}{1 - \\cos x}$, where $x$ is not a multiple of $\\pi$. (b) Hence solve the equation $2(\\operatorname{cosec} x + \\cot x)^2 = 3\\sec x$ for $0 < x < 2\\pi$, $x \\neq \\pi$. Give your answers in radians, as exact multiples of $\\pi$. Give your answer to (b) as your answer.",
+  "answer": "$x = \\dfrac{\\pi}{3}$, $x = \\dfrac{5\\pi}{3}$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "pi/3",
+    "5pi/3"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "2(cosec(x) + cot(x))^2 - 3sec(x)",
+   "range": [
+    0.05,
+    6.23
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "trig-functions-e14",
+  "topic": "trig-functions",
+  "subtopic": "Inverse trigonometric functions",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "(a) Given that $y = \\arctan x$, show that $\\cos y = \\dfrac{1}{\\sqrt{1 + x^2}}$, explaining why the positive square root is used. (b) Hence find the exact solution of the equation $\\arctan x = \\arccos\\left(\\dfrac{x}{\\sqrt{6}}\\right)$, explaining why there is only one solution. Give your answer to (b) as your answer.",
+  "answer": "$\\sqrt{2}$ (from $x^4 + x^2 - 6 = 0$; $x = -\\sqrt{2}$ is not a solution, because $\\arctan x$ would be negative but $\\arccos$ is never negative)",
+  "accept": {
+   "kind": "exact",
+   "expr": "sqrt(2)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((-1 + sqrt(1 + 4*6))/2)"
+  },
+  "source": "ai-checked"
+ }
+]

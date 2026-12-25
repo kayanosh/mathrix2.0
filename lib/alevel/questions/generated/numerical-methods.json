@@ -1,0 +1,571 @@
+[
+ {
+  "id": "numerical-methods-w5",
+  "topic": "numerical-methods",
+  "subtopic": "Applications to modelling",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "A river is 10 metres wide. Its depth is measured every 2 metres from one bank to the other. In order, the depths in metres are 0, 1.2, 1.9, 2.1, 1.4 and 0. Use the trapezium rule with all of these measurements to estimate the area of the cross-section of the river, in m².",
+  "answer": "$13.2$ m²",
+  "accept": {
+   "kind": "number",
+   "value": 13.2,
+   "units": "m²"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*(1.2 + 1.9 + 2.1 + 1.4)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-w6",
+  "topic": "numerical-methods",
+  "subtopic": "Applications to modelling",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": true,
+  "question": "Two villages have populations $P$ and $Q$, in hundreds, $t$ years after a survey. They are modelled by $P = 40e^{0.1t}$ and $Q = 60 + 5t$ for $t \\geqslant 0$. The populations are equal at exactly one time $t = T$. By considering the sign of $P - Q$ at whole-number values of $t$, find the integer $N$ such that $N < T < N + 1$.",
+  "answer": "$10$ ($P - Q = -1.27$ when $t = 10$ and $P - Q = 5.17$ when $t = 11$)",
+  "accept": {
+   "kind": "number",
+   "value": 10
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-w7",
+  "topic": "numerical-methods",
+  "subtopic": "Locating roots",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The function $f$ is continuous for all real values of $x$. Some of its values are $f(0) = 4.1$, $f(1) = 1.2$, $f(2) = -0.8$, $f(3) = -1.5$, $f(4) = 0.6$, $f(5) = 2.4$ and $f(6) = -0.9$. From these values, what is the smallest number of roots that the equation $f(x) = 0$ can have between $x = 0$ and $x = 6$?",
+  "answer": "$3$ (one in each of the intervals $1 < x < 2$, $3 < x < 4$ and $5 < x < 6$)",
+  "accept": {
+   "kind": "number",
+   "value": 3
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-w8",
+  "topic": "numerical-methods",
+  "subtopic": "Iteration",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "A sequence is given by $x_{n+1} = \\ln(x_n + 4)$, with $x_0 = 1.5$. Find the value of $x_3$, giving your answer to 4 decimal places.",
+  "answer": "$1.7477$ (from $x_1 = 1.7047$ and $x_2 = 1.7413$)",
+  "accept": {
+   "kind": "number",
+   "value": 1.7476854611682748,
+   "dp": 4
+  },
+  "check": {
+   "kind": "value",
+   "expr": "ln(4 + ln(4 + ln(5.5)))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-w9",
+  "topic": "numerical-methods",
+  "subtopic": "The Newton-Raphson method",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The equation $f(x) = 0$ has a root near $x = 4$. It is given that $f(4) = -1.2$ and $f'(4) = 8$. Taking $x_0 = 4$, use the Newton-Raphson method once to find $x_1$.",
+  "answer": "$4.15$",
+  "accept": {
+   "kind": "number",
+   "value": 4.15
+  },
+  "check": {
+   "kind": "value",
+   "expr": "4 + 1.2/8"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-w10",
+  "topic": "numerical-methods",
+  "subtopic": "The trapezium rule",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Without using a calculator, use the trapezium rule with 3 strips of equal width to estimate $\\displaystyle\\int_1^4 \\dfrac{1}{x}\\,dx$. Give your answer as a fraction in its simplest form.",
+  "answer": "$\\dfrac{35}{24}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "35/24"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.5*(1 + 1/4 + 2*(1/2 + 1/3))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-p5",
+  "topic": "numerical-methods",
+  "subtopic": "Applications to modelling",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "Water is poured into a hemispherical bowl of radius 10 cm. When the depth of the water is $h$ cm, the volume of water is $\\dfrac{1}{3}\\pi h^2(30 - h)$ cm³. The bowl contains $300\\pi$ cm³ of water. (a) Show that $h^3 - 30h^2 + 900 = 0$. (b) Taking $h_0 = 6$ as a first approximation to the depth, apply the Newton-Raphson method once to find a second approximation, giving your answer to 3 significant figures. Give your answer to (b) as your answer.",
+  "answer": "$6.14$ cm",
+  "accept": {
+   "kind": "number",
+   "value": 6.142857142857143,
+   "sf": 3,
+   "units": "cm"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "6 - (6^3 - 30*6^2 + 900)/(3*6^2 - 60*6)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-p6",
+  "topic": "numerical-methods",
+  "subtopic": "Applications to modelling",
+  "set": "practice",
+  "marks": 6,
+  "calculator": true,
+  "question": "The concentration of a drug in a patient's blood, $t$ hours after it is given, is modelled as $12te^{-0.4t}$ mg per litre. The concentration rises to a maximum and then falls. It falls to 3 mg per litre when $t = T$. (a) Show that $T = 2.5\\ln(4T)$. (b) Using the iteration formula $t_{n+1} = 2.5\\ln(4t_n)$ with $t_0 = 8$, find $t_1$, $t_2$ and $t_3$ to 2 decimal places. (c) Continue the iteration to find $T$ correct to 2 decimal places. Give your answer to (c) as your answer.",
+  "answer": "$8.94$ (the first iterates are $8.66$, $8.86$ and $8.92$)",
+  "accept": {
+   "kind": "number",
+   "value": 8.94288015989324,
+   "dp": 2
+  },
+  "check": {
+   "kind": "roots",
+   "f": "12x*exp(-0.4x) - 3",
+   "range": [
+    2.5,
+    20
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-p7",
+  "topic": "numerical-methods",
+  "subtopic": "Locating roots",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "The equation $\\cos x = x^2$, where $x$ is in radians, has exactly one positive root, $\\alpha$. (a) Show that $\\alpha$ lies between $0.5$ and $1$. (b) By considering changes of sign, find $\\alpha$ correct to 1 decimal place. Give your answer to (b) as your answer.",
+  "answer": "$0.8$ (with $f(x) = \\cos x - x^2$, $f(0.75) = 0.169$ and $f(0.85) = -0.063$)",
+  "accept": {
+   "kind": "number",
+   "value": 0.8241323123025224,
+   "dp": 1
+  },
+  "check": {
+   "kind": "roots",
+   "f": "cos(x) - x^2",
+   "range": [
+    0,
+    5
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-p8",
+  "topic": "numerical-methods",
+  "subtopic": "Locating roots",
+  "set": "practice",
+  "marks": 6,
+  "calculator": false,
+  "question": "The function $f$ is given by $f(x) = x^3 - 5x^2 + 3x + 9$. Priya works out $f(2)$ and $f(4)$. She says, \"Both values are positive, so the equation $f(x) = 0$ has no root between $x = 2$ and $x = 4$.\" (a) Show that $f(2)$ and $f(4)$ are both positive. (b) Show that $(x + 1)$ is a factor of $f(x)$, and write $f(x)$ as a product of linear factors. (c) Hence show that Priya is wrong, and explain why there is no change of sign. Give the root of $f(x) = 0$ that is between $x = 2$ and $x = 4$ as your answer.",
+  "answer": "$3$ ($f(x) = (x + 1)(x - 3)^2$, so the curve touches the $x$-axis at this repeated root and does not cross it)",
+  "accept": {
+   "kind": "number",
+   "value": 3
+  },
+  "check": {
+   "kind": "roots",
+   "f": "x^3 - 5x^2 + 3x + 9",
+   "range": [
+    2,
+    4
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-p9",
+  "topic": "numerical-methods",
+  "subtopic": "Iteration",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "The iteration formula $x_{n+1} = \\sqrt{4 + \\dfrac{3}{x_n}}$, with $x_0 = 2$, gives a sequence that converges to a positive number $\\alpha$. (a) Show that $\\alpha^3 - 4\\alpha - 3 = 0$. (b) Given that $(x + 1)$ is a factor of $x^3 - 4x - 3$, find the exact value of $\\alpha$. Give your answer to (b) as your answer.",
+  "answer": "$\\dfrac{1 + \\sqrt{13}}{2}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "(1 + sqrt(13))/2"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.5 + sqrt(3 + 0.25)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-p10",
+  "topic": "numerical-methods",
+  "subtopic": "Iteration",
+  "set": "practice",
+  "marks": 6,
+  "calculator": true,
+  "question": "The equation $x^3 - 5x - 3 = 0$ has one positive root, $\\alpha$. Two iteration formulae for finding $\\alpha$ are $x_{n+1} = \\dfrac{x_n^3 - 3}{5}$ (formula A) and $x_{n+1} = \\sqrt[3]{5x_n + 3}$ (formula B). (a) Taking $x_0 = 3$, use formula A to find $x_1$ and $x_2$, and say what happens to the sequence. (b) Show that $x^3 - 5x - 3 = 0$ can be rearranged to give formula B. (c) Taking $x_0 = 3$, use formula B to find $\\alpha$ correct to 3 decimal places. Give your answer to (c) as your answer.",
+  "answer": "$2.491$ (formula A gives $4.8$, $21.5$ and then larger and larger values, so it diverges)",
+  "accept": {
+   "kind": "number",
+   "value": 2.490863615361032,
+   "dp": 3
+  },
+  "check": {
+   "kind": "roots",
+   "f": "x^3 - 5x - 3",
+   "range": [
+    0,
+    10
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-p11",
+  "topic": "numerical-methods",
+  "subtopic": "The Newton-Raphson method",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "The equation $x^2 = 3\\sin x$, where $x$ is in radians, has a root near $x = 2$. Taking $x_0 = 2$ as a first approximation, apply the Newton-Raphson method twice to $f(x) = x^2 - 3\\sin x$ to find $x_2$, giving your answer to 4 decimal places.",
+  "answer": "$1.7229$ (from $x_1 = 1.7576$)",
+  "accept": {
+   "kind": "number",
+   "value": 1.7228915033700218,
+   "dp": 4
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(1.7576218^2 + 3sin(1.7576218) - 3*1.7576218*cos(1.7576218))/(2*1.7576218 - 3cos(1.7576218))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-p12",
+  "topic": "numerical-methods",
+  "subtopic": "The trapezium rule",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The curve $y = f(x)$ passes through the points $(0, 2)$, $(0.5, 2.6)$, $(1, k)$ and $(1.5, 5.2)$, where $k$ is a constant. Using the trapezium rule with all four of these points, the estimate for $\\displaystyle\\int_0^{1.5} f(x)\\,dx$ is $4.9$. Find the value of $k$.",
+  "answer": "$3.6$",
+  "accept": {
+   "kind": "number",
+   "value": 3.6
+  },
+  "check": {
+   "kind": "roots",
+   "f": "0.25*(2 + 5.2 + 2*(2.6 + x)) - 4.9",
+   "range": [
+    -20,
+    20
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-e5",
+  "topic": "numerical-methods",
+  "subtopic": "Applications to modelling",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "The surface of a pond is a circle of radius 5 m. A straight rope is stretched across the pond, from one point on its edge to another. The rope and the two radii to its ends form a triangle, in which the angle at the centre of the circle is $\\theta$ radians, $0 < \\theta < \\pi$. The smaller of the two regions into which the rope divides the surface is $\\dfrac{1}{5}$ of the whole surface. (a) Show that $\\theta = \\dfrac{2\\pi}{5} + \\sin\\theta$. (b) Using the iteration formula $\\theta_{n+1} = \\dfrac{2\\pi}{5} + \\sin\\theta_n$ with $\\theta_0 = 2$, find $\\theta_1$ and $\\theta_2$ to 4 decimal places. (c) Continue the iteration to find $\\theta$ correct to 3 decimal places. (d) Find the length of the rope across the pond, in metres to 3 significant figures. Give your answer to (d) as your answer.",
+  "answer": "$8.71$ m ($\\theta_1 = 2.1659$, $\\theta_2 = 2.0847$ and $\\theta = 2.113$)",
+  "accept": {
+   "kind": "number",
+   "value": 8.70673266771367,
+   "sf": 3,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(50 - 50cos(2.1131389589))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-e6",
+  "topic": "numerical-methods",
+  "subtopic": "Locating roots",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "(a) On the same axes, sketch the graphs of $y = \\ln x$ and $y = 4 - x^2$ for $x > 0$. Use your sketch to explain why the equation $\\ln x = 4 - x^2$ has exactly one root, $\\alpha$. (b) Show that $\\alpha$ lies between $1.5$ and $2$. (c) Find $\\alpha$ correct to 2 decimal places, using a change of sign to justify your answer. Give your answer to (c) as your answer.",
+  "answer": "$1.84$ (with $f(x) = \\ln x + x^2 - 4$, $f(1.835) = -0.026$ and $f(1.845) = 0.017$)",
+  "accept": {
+   "kind": "number",
+   "value": 1.8410970584500788,
+   "dp": 2
+  },
+  "check": {
+   "kind": "roots",
+   "f": "ln(x) - 4 + x^2",
+   "range": [
+    0.01,
+    10
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-e7",
+  "topic": "numerical-methods",
+  "subtopic": "Locating roots",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "The curve $C$ has equation $y = x\\sin x$, $0 < x < \\pi$, where $x$ is in radians. $C$ has exactly one stationary point, at $x = \\alpha$. (a) Find $\\dfrac{dy}{dx}$, and show that $\\tan\\alpha = -\\alpha$. (b) By considering the sign of $\\dfrac{dy}{dx}$, show that $\\alpha$ lies between $2$ and $2.1$. (c) Let $g(x) = \\tan x + x$. Explain why $g(1) > 0$ and $g(2) < 0$ does not mean that $\\alpha$ lies between $1$ and $2$. (d) Find $\\alpha$ correct to 2 decimal places, using a change of sign to justify your answer. Give your answer to (d) as your answer.",
+  "answer": "$2.03$ ($\\dfrac{dy}{dx} = \\sin x + x\\cos x$ is $0.010$ at $x = 2.025$ and $-0.017$ at $x = 2.035$; $\\tan x$ is not continuous at $x = \\dfrac{\\pi}{2}$)",
+  "accept": {
+   "kind": "number",
+   "value": 2.028757838110434,
+   "dp": 2
+  },
+  "check": {
+   "kind": "roots",
+   "f": "sin(x) + x*cos(x)",
+   "range": [
+    0.1,
+    3.14
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-e8",
+  "topic": "numerical-methods",
+  "subtopic": "Locating roots",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "The function $f$ is given by $f(x) = x^3 - 12x + k$, where $k$ is a constant. (a) Use calculus to show that $f$ is an increasing function for $x > 2$. (b) The equation $f(x) = 0$ has a root in the interval $3 < x < 4$. Find the set of possible values of $k$. (c) Given that $k = 5$, explain why the equation $f(x) = 0$ has exactly one root, $\\alpha$, that is greater than $2$. (d) Given that $k = 5$, find $\\alpha$ correct to 2 decimal places, using a change of sign to justify your answer. Give your answer to (d) as your answer.",
+  "answer": "$3.23$ (in (b), $-16 < k < 9$; in (d), $f(3.225) = -0.158$ and $f(3.235) = 0.035$)",
+  "accept": {
+   "kind": "number",
+   "value": 3.2331936934894325,
+   "dp": 2
+  },
+  "check": {
+   "kind": "roots",
+   "f": "x^3 - 12x + 5",
+   "range": [
+    2,
+    20
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "numerical-methods-e9",
+  "topic": "numerical-methods",
+  "subtopic": "Iteration",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "(a) On the same axes, sketch the graphs of $y = e^{\\frac{1}{2}x}$ and $y = 7 - x$. Explain how your sketch shows that the equation $e^{\\frac{1}{2}x} = 7 - x$ has exactly one root, $\\alpha$. (b) Show that the equation can be written as $x = 2\\ln(7 - x)$. (c) Using the iteration formula $x_{n+1} = 2\\ln(7 - x_n)$ with $x_0 = 2$, find $x_1$, $x_2$ and $x_3$ to 3 decimal places. (d) The iterations are shown on a diagram with the graphs of $y = x$ and $y = 2\\ln(7 - x)$. State, with a reason, whether the diagram is a staircase or a cobweb. (e) Find $\\alpha$ correct to 2 decimal places, using a change of sign to justify your answer. Give your answer to (e) as your answer.",
+  "answer": "$2.85$ (the iterates are $3.219$, $2.660$ and $2.936$, on alternate sides of $\\alpha$, so the diagram is a cobweb; $f(x) = e^{\\frac{1}{2}x} + x - 7$ changes sign between $2.845$ and $2.855$)",
+  "accept": {
+   "kind": "number",
+   "value": 2.8474467648799924,
+   "dp": 2
+  },
+  "check": {
+   "kind": "roots",
+   "f": "exp(x/2) + x - 7",
+   "range": [
+    -10,
+    10
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-e10",
+  "topic": "numerical-methods",
+  "subtopic": "Iteration",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "The curve $C$ has equation $y = x^3 - 5\\ln(x + 2)$, $x > -2$. $C$ has exactly one stationary point, at $x = \\alpha$. (a) Find $\\dfrac{dy}{dx}$. (b) Show that $\\alpha$ is a root of the equation $x = \\sqrt{\\dfrac{5}{3(x + 2)}}$. (c) Using the iteration formula $x_{n+1} = \\sqrt{\\dfrac{5}{3(x_n + 2)}}$ with $x_0 = 0.8$, find $x_1$, $x_2$ and $x_3$ to 4 decimal places. (d) Find $\\alpha$ correct to 3 decimal places, using a change of sign to justify your answer. (e) Determine whether the stationary point is a maximum or a minimum. Give your answer to (d) as your answer.",
+  "answer": "$0.775$ ($\\dfrac{dy}{dx} = 3x^2 - \\dfrac{5}{x + 2}$; the iterates are $0.7715$, $0.7755$ and $0.7749$; $\\dfrac{dy}{dx}$ goes from negative at $0.7745$ to positive at $0.7755$, so it is a minimum)",
+  "accept": {
+   "kind": "number",
+   "value": 0.7749861870899348,
+   "dp": 3
+  },
+  "check": {
+   "kind": "roots",
+   "f": "3x^2 - 5/(x + 2)",
+   "range": [
+    -1.99,
+    10
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "numerical-methods-e11",
+  "topic": "numerical-methods",
+  "subtopic": "The Newton-Raphson method",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "The function $f$ is given by $f(x) = x^3 + kx - 5$, where $k$ is a positive constant. The equation $f(x) = 0$ has one real root, $\\alpha$. The Newton-Raphson method is used with first approximation $x_0 = 1$. (a) Show that the second approximation is $x_1 = \\dfrac{7}{k + 3}$. (b) Given that $x_1 = 1.4$, find the value of $k$. (c) Explain why the Newton-Raphson method can never fail here because of a stationary point. (d) Use the Newton-Raphson method to find $\\alpha$ correct to 4 decimal places. Give your answer to (d) as your answer.",
+  "answer": "$1.3283$ ($k = 2$, and $f'(x) = 3x^2 + 2$ is never $0$; the next iterates are $1.3310$ and $1.3283$)",
+  "accept": {
+   "kind": "number",
+   "value": 1.3282688556686082,
+   "dp": 4
+  },
+  "check": {
+   "kind": "roots",
+   "f": "x^3 + 2x - 5",
+   "range": [
+    -10,
+    10
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-e12",
+  "topic": "numerical-methods",
+  "subtopic": "The Newton-Raphson method",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "The function $f$ is given by $f(x) = 12\\sqrt{x} - x^2 - 5$, $x > 0$. The equation $f(x) = 0$ has a root $\\alpha$ between $x = 0$ and $x = 1$, and a root $\\beta$ between $x = 4$ and $x = 5$. (a) Find $f'(x)$. (b) Show that the curve $y = f(x)$ has a stationary point where $x = 3^{\\frac{2}{3}}$. Explain why $3^{\\frac{2}{3}}$ cannot be used as a first approximation in the Newton-Raphson method. (c) Taking $x_0 = 4$, use the Newton-Raphson method to find $x_1$ and $x_2$, giving $x_2$ to 4 decimal places. (d) Find $\\beta$ correct to 3 decimal places, using a change of sign to justify your answer. Give your answer to (d) as your answer.",
+  "answer": "$4.533$ ($f'(x) = \\dfrac{6}{\\sqrt{x}} - 2x$, $x_1 = 4.6$ and $x_2 = 4.5340$; $f(4.5325) > 0$ and $f(4.5335) < 0$)",
+  "accept": {
+   "kind": "number",
+   "value": 4.533147681505466,
+   "dp": 3
+  },
+  "check": {
+   "kind": "roots",
+   "f": "12sqrt(x) - x^2 - 5",
+   "range": [
+    1,
+    20
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "numerical-methods-e13",
+  "topic": "numerical-methods",
+  "subtopic": "The trapezium rule",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "The region $R$ is bounded by the curve $y = xe^{-x}$, the $x$-axis and the line $x = 2$, as shaded in the diagram. (a) Use the trapezium rule with 4 strips of equal width to estimate the area of $R$, giving your answer to 4 decimal places. (b) Use integration by parts to find the exact area of $R$. (c) Find the percentage error in the estimate in (a), giving your answer to 2 significant figures. Give your answer to (c) as your answer.",
+  "answer": "$3.9$% (the estimate is $0.5706$ and the exact area is $1 - 3e^{-2}$)",
+  "accept": {
+   "kind": "number",
+   "value": 3.9405275346936808,
+   "sf": 2
+  },
+  "check": {
+   "kind": "value",
+   "expr": "100 - 25*(2exp(-2) + exp(-0.5) + 2exp(-1) + 3exp(-1.5))/(1 - 3exp(-2))"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -0.5,
+    3
+   ],
+   "yRange": [
+    -0.15,
+    0.5
+   ],
+   "curves": [
+    {
+     "expr": "x*exp(-x)",
+     "domain": [
+      -0.1,
+      3
+     ]
+    }
+   ],
+   "shade": {
+    "curve": 0,
+    "from": 0,
+    "toX": 2
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-e14",
+  "topic": "numerical-methods",
+  "subtopic": "The trapezium rule",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "The diagram shows part of the curve $y = \\sqrt{1 + x^3}$. The shaded region is bounded by the curve, the coordinate axes and the line $x = 2$. (a) Use the trapezium rule with 4 strips of equal width to estimate the area of the shaded region, giving your answer to 4 significant figures. (b) Given that $\\dfrac{d^2y}{dx^2} = \\dfrac{3x(x^3 + 4)}{4(1 + x^3)^{\\frac{3}{2}}}$, explain whether your estimate is an overestimate or an underestimate. (c) State one way to use the trapezium rule to get a more accurate estimate. (d) Use your answer to (a) to estimate $\\displaystyle\\int_0^2 \\left(3 + 2\\sqrt{1 + x^3}\\right)dx$, giving your answer to 3 significant figures. Give your answer to (d) as your answer.",
+  "answer": "$12.6$ (the estimate in (a) is $3.283$, an overestimate because $\\dfrac{d^2y}{dx^2} > 0$ for $0 < x \\leqslant 2$, so the curve is convex; more strips would be more accurate)",
+  "accept": {
+   "kind": "number",
+   "value": 12.566523800488106,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.25*(5 + 9 + 2*(9 + 2sqrt(1.125) + 2sqrt(2) + 2sqrt(4.375)))"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -0.5,
+    2.7
+   ],
+   "yRange": [
+    -0.6,
+    4.4
+   ],
+   "curves": [
+    {
+     "expr": "sqrt(1 + x^3)",
+     "domain": [
+      -0.5,
+      2.6
+     ]
+    }
+   ],
+   "shade": {
+    "curve": 0,
+    "from": 0,
+    "toX": 2
+   }
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ }
+]

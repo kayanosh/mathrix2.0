@@ -36,4 +36,15 @@ export const integral = (f) => ({ check: { kind: "integral", f } });
 export const gradient = (f, at) => ({ check: { kind: "gradient", f, at } });
 export const roots = (f, range, degrees) => ({ check: { kind: "roots", f, range, ...(degrees ? { degrees: true } : {}) } });
 
+/** P(from ≤ X ≤ to) for X ~ B(n, p). */
+export const binomial = (n, p, from, to) => ({ check: { kind: "binomial", n, p, from, to } });
+/** P(from < X < to) for X ~ N(mu, sigma²); undefined for no bound. */
+export const normal = (mu, sigma, from, to) => ({ check: { kind: "normal", mu, sigma, ...(from === undefined ? {} : { from }), ...(to === undefined ? {} : { to }) } });
+/** The x with P(X < x) = p. */
+export const invnormal = (mu, sigma, p) => ({ check: { kind: "invnormal", mu, sigma, p } });
+/** measure: "mean", "sd", "variance" or "pmcc"; more: { freq, y, sample }. */
+export const stat = (measure, data, more = {}) => ({ check: { kind: "stat", measure, data, ...more } });
+
+/** Any picture, from its data: pic({ type: "forces", … }). */
+export const pic = (diagram) => ({ diagram });
 export const graph = (xRange, yRange, curves, more = {}) => ({ diagram: { type: "graph", xRange, yRange, curves, ...more } });

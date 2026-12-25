@@ -1,0 +1,518 @@
+[
+ {
+  "id": "radians-w5",
+  "topic": "radians",
+  "subtopic": "Radian measure",
+  "set": "warm-up",
+  "marks": 1,
+  "calculator": true,
+  "question": "Convert $2.4$ radians to degrees. Give your answer to 1 decimal place.",
+  "answer": "$137.5^\\circ$",
+  "accept": {
+   "kind": "number",
+   "value": 137.50987083139756,
+   "dp": 1,
+   "units": "°"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2.4*180/pi"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "radians-w6",
+  "topic": "radians",
+  "subtopic": "Radian measure",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Find the exact value of $\\cos\\dfrac{5\\pi}{6} \\times \\tan\\dfrac{\\pi}{3}$.",
+  "answer": "$-\\dfrac{3}{2}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "-3/2"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "cos(5pi/6)*tan(pi/3)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "radians-w7",
+  "topic": "radians",
+  "subtopic": "Arc length",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "An arc of a circle is $14$ cm long. It subtends an angle of $1.75$ radians at the centre of the circle. Find the radius of the circle, in cm.",
+  "answer": "$8$ cm",
+  "accept": {
+   "kind": "number",
+   "value": 8,
+   "units": "cm"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "14/1.75"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "radians-w8",
+  "topic": "radians",
+  "subtopic": "Areas of sectors and segments",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "A sector of a circle has radius $8$ cm and area $48$ cm². Find the angle of the sector, in radians.",
+  "answer": "$1.5$ radians",
+  "accept": {
+   "kind": "number",
+   "value": 1.5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*48/8^2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "radians-w9",
+  "topic": "radians",
+  "subtopic": "Small angle approximations",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Given that $x$ is small and measured in radians, use small angle approximations to find an approximation for $\\tan 3x + 2\\sin 5x$. Give your answer in the form $kx$, where $k$ is a constant.",
+  "answer": "$13x$",
+  "accept": {
+   "kind": "expression",
+   "expr": "13x",
+   "form": "simplified"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "radians-w10",
+  "topic": "radians",
+  "subtopic": "Small angle approximations",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Given that $x$ is small and measured in radians, use a small angle approximation to find an approximation for $8\\cos\\left(\\dfrac{x}{2}\\right) - 3$. Give your answer in the form $a + bx^2$, where $a$ and $b$ are constants.",
+  "answer": "$5 - x^2$",
+  "accept": {
+   "kind": "expression",
+   "expr": "5 - x^2",
+   "form": "expanded"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "radians-p5",
+  "topic": "radians",
+  "subtopic": "Radian measure",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The angles of a triangle, in radians, are $x$, $2x + \\dfrac{\\pi}{12}$ and $3x - \\dfrac{\\pi}{4}$. Find the size of the largest angle of the triangle, in radians. Give your answer as an exact multiple of $\\pi$.",
+  "answer": "$\\dfrac{17\\pi}{36}$ (with $x = \\dfrac{7\\pi}{36}$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "17pi/36"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*(pi + pi/4 - pi/12)/6 + pi/12"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "radians-p6",
+  "topic": "radians",
+  "subtopic": "Radian measure",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Solve the equation $\\sin\\left(x + \\dfrac{\\pi}{4}\\right) = \\dfrac{1}{2}$ for $0 \\leqslant x < 2\\pi$, where $x$ is in radians. Give your answers as exact multiples of $\\pi$.",
+  "answer": "$x = \\dfrac{7\\pi}{12}$, $x = \\dfrac{23\\pi}{12}$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "7pi/12",
+    "23pi/12"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "sin(x + pi/4) - 1/2",
+   "range": [
+    0,
+    6.28
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "radians-p7",
+  "topic": "radians",
+  "subtopic": "Arc length",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "The points $A$ and $B$ lie on a circle with centre $O$ and radius $9$ cm. Angle $AOB$ is $1.4$ radians. Find the perimeter of the minor segment bounded by the chord $AB$ and the minor arc $AB$, in cm. Give your answer to 3 significant figures.",
+  "answer": "$24.2$ cm",
+  "accept": {
+   "kind": "number",
+   "value": 24.19591837,
+   "sf": 3,
+   "units": "cm"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "9*1.4 + sqrt(2*81 - 2*81*cos(1.4))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "radians-p8",
+  "topic": "radians",
+  "subtopic": "Arc length",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The arc of a sector of a circle is $3$ cm longer than the radius of the circle. The perimeter of the sector is $27$ cm. Find the angle of the sector, in radians.",
+  "answer": "$1.375$ radians (the radius is $8$ cm and the arc is $11$ cm)",
+  "accept": {
+   "kind": "number",
+   "value": 1.375
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(27 - 2*8)/((27 - 3)/3)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "radians-p9",
+  "topic": "radians",
+  "subtopic": "Areas of sectors and segments",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "The chord $AB$ of a circle with centre $O$ and radius $6$ cm divides the circle into two segments. The angle $AOB$ of triangle $AOB$ is $1.9$ radians. Find the area of the major (larger) segment, in cm². Give your answer to 3 significant figures.",
+  "answer": "$95.9$ cm²",
+  "accept": {
+   "kind": "number",
+   "value": 95.9307,
+   "sf": 3,
+   "units": "cm^2"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "18(2pi - 1.9) + 18sin(1.9)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "radians-p10",
+  "topic": "radians",
+  "subtopic": "Areas of sectors and segments",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "A sector of a circle has a perimeter of $26$ cm and an area of $40$ cm². Find the two possible values of the radius of the circle, in cm.",
+  "answer": "$5$ cm, $8$ cm",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "5",
+    "8"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "x*(26 - 2x)/2 - 40",
+   "range": [
+    0.1,
+    13
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "radians-p11",
+  "topic": "radians",
+  "subtopic": "Small angle approximations",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "The equation $\\cos x = 5x$, where $x$ is in radians, has one small positive solution. Use a small angle approximation to form a quadratic equation in $x$, and solve it to estimate this solution. Give your answer to 3 significant figures.",
+  "answer": "$0.196$, from $x^2 + 10x - 2 = 0$",
+  "accept": {
+   "kind": "number",
+   "value": 0.19615242270663202,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(-10 + sqrt(100 + 8))/2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "radians-p12",
+  "topic": "radians",
+  "subtopic": "Small angle approximations",
+  "set": "practice",
+  "marks": 3,
+  "calculator": true,
+  "question": "Find the percentage error when the small angle approximation for $\\tan x$ is used to estimate $\\tan 0.2$, where the angle is in radians. Give your answer to 3 significant figures.",
+  "answer": "$1.34$%",
+  "accept": {
+   "kind": "number",
+   "value": 1.33690249,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "100*(1 - 0.2/tan(0.2))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "radians-e5",
+  "topic": "radians",
+  "subtopic": "Radian measure",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "Here is a student's answer to the question \"Solve $2\\sin x\\cos x = \\sqrt{3}\\cos x$ for $-\\pi \\leqslant x \\leqslant \\pi$, where $x$ is in radians\": \"Divide both sides by $\\cos x$ to get $\\sin x = \\dfrac{\\sqrt{3}}{2}$, and then solve this equation.\" (a) Explain why this method does not find every solution. (b) Find all the solutions of the equation in the given range, as exact multiples of $\\pi$. Give your answer to (b) as your answer.",
+  "answer": "$x = -\\dfrac{\\pi}{2}$, $x = \\dfrac{\\pi}{3}$, $x = \\dfrac{\\pi}{2}$, $x = \\dfrac{2\\pi}{3}$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "-pi/2",
+    "pi/3",
+    "pi/2",
+    "2pi/3"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "2sin(x)cos(x) - sqrt(3)cos(x)",
+   "range": [
+    -3.14159,
+    3.1414
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "radians-e6",
+  "topic": "radians",
+  "subtopic": "Radian measure",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The depth of water in a harbour, $h$ metres, is modelled by $h = 6 + 2.4\\sin\\left(\\dfrac{\\pi t}{6}\\right)$ for $0 \\leqslant t < 24$, where $t$ is the time in hours after midnight and the angle is in radians. The diagram shows the graph of $h$ against $t$. (a) Find the greatest depth of the water. (b) Find all the values of $t$ for which $h = 7.2$. (c) A ship can enter the harbour only when the depth is at least $7.2$ metres. Find the total number of hours in the day during which the ship can enter the harbour. Give your answer to (c) as your answer.",
+  "answer": "$8$ hours (from $t = 1$ to $t = 5$, and from $t = 13$ to $t = 17$; the greatest depth is $8.4$ m)",
+  "accept": {
+   "kind": "number",
+   "value": 8,
+   "units": "hours"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*(6 - 2*6/pi*asin((7.2 - 6)/2.4))"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    24
+   ],
+   "yRange": [
+    0,
+    10
+   ],
+   "curves": [
+    {
+     "expr": "6 + 2.4sin(pi*x/6)"
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "h"
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "radians-e7",
+  "topic": "radians",
+  "subtopic": "Radian measure",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "(a) Show that the equation $3\\tan\\theta = 2\\cos\\theta$ can be written as $2\\sin^2\\theta + 3\\sin\\theta - 2 = 0$. (b) Hence solve the equation $3\\tan 2x = 2\\cos 2x$ for $0 \\leqslant x < 2\\pi$, where $x$ is in radians, giving the solutions as exact multiples of $\\pi$. Give your answer to (b) as your answer.",
+  "answer": "$x = \\dfrac{\\pi}{12}$, $x = \\dfrac{5\\pi}{12}$, $x = \\dfrac{13\\pi}{12}$, $x = \\dfrac{17\\pi}{12}$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "pi/12",
+    "5pi/12",
+    "13pi/12",
+    "17pi/12"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "2sin(2x)^2 + 3sin(2x) - 2",
+   "range": [
+    0,
+    6.28
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "radians-e8",
+  "topic": "radians",
+  "subtopic": "Arc length",
+  "set": "exam",
+  "marks": 6,
+  "calculator": true,
+  "question": "$OAB$ is a sector of a circle with centre $O$ and radius $12$ cm. Angle $AOB$ is $1.1$ radians. The point $C$ lies on the straight line $OB$, and $OC = 5$ cm. (a) Find the length of $AC$. (b) Find the perimeter of the region bounded by the arc $AB$ and the straight lines $BC$ and $CA$, in cm, to 3 significant figures. Give your answer to (b) as your answer.",
+  "answer": "$30.9$ cm (with $AC = 10.7$ cm to 3 significant figures)",
+  "accept": {
+   "kind": "number",
+   "value": 30.90367,
+   "sf": 3,
+   "units": "cm"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "12*1.1 + (12 - 5) + sqrt((12cos(1.1) - 5)^2 + (12sin(1.1))^2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "radians-e9",
+  "topic": "radians",
+  "subtopic": "Arc length",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "$OAB$ is a sector of a circle with centre $O$, radius $r$ cm and angle $\\theta$ radians. The line $OA$ is extended to $C$ and the line $OB$ is extended to $D$ so that $AC = BD = 6$ cm. The arc $CD$ is part of a second circle with centre $O$, so $OCD$ is a sector that also has angle $\\theta$. The region bounded by the arc $AB$, the line $BD$, the arc $DC$ and the line $CA$ has a perimeter of $40$ cm. (a) Show that $\\theta = \\dfrac{14}{r + 3}$. (b) Given that the arc $AB$ is $8$ cm long, find the value of $\\theta$. Give your answer to (b) as your answer.",
+  "answer": "$2$ radians (with $r = 4$)",
+  "accept": {
+   "kind": "number",
+   "value": 2
+  },
+  "check": {
+   "kind": "value",
+   "expr": "((40 - 12 - 8) - 8)/6"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "radians-e10",
+  "topic": "radians",
+  "subtopic": "Arc length",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "Two wheels lie in the same plane. One has centre $P$ and radius $7$ cm. The other has centre $Q$ and radius $2$ cm. The distance $PQ$ is $10$ cm. A belt is stretched tightly around the outside of both wheels and does not cross itself. One straight section of the belt touches the large wheel at $A$ and the small wheel at $B$. (a) Show that angle $APQ = \\dfrac{\\pi}{3}$ radians. (b) Find the exact length of $AB$. (c) Find the exact total length of the belt, in cm. Give your answer to (c) as your answer.",
+  "answer": "$\\dfrac{32\\pi}{3} + 10\\sqrt{3}$ cm (with $AB = 5\\sqrt{3}$ cm)",
+  "accept": {
+   "kind": "exact",
+   "expr": "32pi/3 + 10sqrt(3)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*sqrt(10^2 - 5^2) + 7*(2pi - 2pi/3) + 2*(2pi/3)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "radians-e11",
+  "topic": "radians",
+  "subtopic": "Areas of sectors and segments",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "Two circles have centres $P$ and $Q$ and both have radius $6$ cm. Each circle passes through the centre of the other. The circles cross at the points $A$ and $B$. (a) Show that angle $APB = \\dfrac{2\\pi}{3}$ radians. (b) Find the exact area of the region that is inside both circles, in cm². Give your answer to (b) as your answer.",
+  "answer": "$24\\pi - 18\\sqrt{3}$ cm²",
+  "accept": {
+   "kind": "exact",
+   "expr": "24pi - 18sqrt(3)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*0.5*36*(2pi/3 - sin(2pi/3))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "radians-e12",
+  "topic": "radians",
+  "subtopic": "Areas of sectors and segments",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "$OAB$ is a sector of a circle with centre $O$ and radius $12$ cm. Angle $AOB$ is $\\dfrac{\\pi}{3}$ radians. A smaller circle with centre $C$ lies inside the sector. It touches the line $OA$ at $P$, the line $OB$ at $Q$ and the arc $AB$. (a) Show that the radius of the smaller circle is $4$ cm. (b) Find the exact length of $OP$. (c) Find the exact area of the region bounded by the lines $OP$ and $OQ$ and the minor arc $PQ$ of the smaller circle, in cm². Give your answer to (c) as your answer.",
+  "answer": "$16\\sqrt{3} - \\dfrac{16\\pi}{3}$ cm² (with $OP = 4\\sqrt{3}$ cm)",
+  "accept": {
+   "kind": "exact",
+   "expr": "16sqrt(3) - 16pi/3"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "4*4/tan(pi/6) - 0.5*4^2*(pi - pi/3)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "radians-e13",
+  "topic": "radians",
+  "subtopic": "Small angle approximations",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "$f(x) = \\dfrac{\\cos 2x}{1 + \\sin 3x}$, where $x$ is small and measured in radians. (a) Use small angle approximations to show that $f(x) \\approx \\dfrac{1 - 2x^2}{1 + 3x}$. (b) Hence use a binomial expansion to find an approximation for $f(x)$ in the form $a + bx + cx^2$, where $a$, $b$ and $c$ are constants. Give your answer to (b) as your answer.",
+  "answer": "$1 - 3x + 7x^2$, from $(1 - 2x^2)(1 - 3x + 9x^2 - \\cdots)$",
+  "accept": {
+   "kind": "expression",
+   "expr": "1 - 3x + 7x^2",
+   "form": "expanded"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "radians-e14",
+  "topic": "radians",
+  "subtopic": "Small angle approximations",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "$f(x) = \\dfrac{4\\sin x + 1 - \\cos 4x}{\\tan 2x}$, where $x$ is measured in radians and $x \\neq 0$. (a) Use small angle approximations to show that, when $x$ is small, $f(x) \\approx 2 + 4x$. (b) Write down the value that $f(x)$ approaches as $x$ approaches $0$. (c) The approximation in part (a) is used to estimate $f(0.05)$. Find the percentage error in this estimate, to 3 significant figures. Give your answer to (c) as your answer.",
+  "answer": "$0.403$% (the estimate is $2.2$ and the true value is $2.1912$ to 4 decimal places)",
+  "accept": {
+   "kind": "number",
+   "value": 0.40308344,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "100*(2.2*tan(0.1)/(4sin(0.05) + 1 - cos(0.2)) - 1)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ }
+]

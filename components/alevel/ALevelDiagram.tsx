@@ -2,7 +2,8 @@
 
 import QuestionDiagram from "@/components/QuestionDiagram";
 import MechanicsDiagram from "@/components/alevel/MechanicsDiagram";
-import { curvePoints, isALevelPicture, isMechanicsPicture, type ALevelForces, type ALevelGraph, type AnyPicture } from "@/lib/alevel/diagram";
+import SvgLabel from "@/components/alevel/SvgLabel";
+import { axisNumber, curvePoints, isALevelPicture, isMechanicsPicture, type ALevelForces, type ALevelGraph, type AnyPicture } from "@/lib/alevel/diagram";
 import { evaluate, parseMath } from "@/lib/alevel/expr";
 
 const W = 360;
@@ -76,13 +77,13 @@ function Graph({ d }: { d: ALevelGraph }) {
       {(d.asymptotes?.x ?? []).map((x) => (
         <g key={`ax${x}`}>
           <line x1={sx(x)} y1={PAD - 6} x2={sx(x)} y2={H - PAD + 6} stroke="#9ca3af" strokeDasharray="5 4" />
-          <text x={sx(x) + 3} y={PAD + 4} fontSize={10} fill="#6b7280">x = {x}</text>
+          <text x={sx(x) + (sx(x) > W - 60 ? -3 : 3)} y={PAD + 4} fontSize={10} fill="#6b7280" textAnchor={sx(x) > W - 60 ? "end" : "start"}>x = {axisNumber(x)}</text>
         </g>
       ))}
       {(d.asymptotes?.y ?? []).map((y) => (
         <g key={`ay${y}`}>
           <line x1={PAD - 6} y1={sy(y)} x2={W - PAD + 6} y2={sy(y)} stroke="#9ca3af" strokeDasharray="5 4" />
-          <text x={W - PAD - 30} y={sy(y) - 4} fontSize={10} fill="#6b7280">y = {y}</text>
+          <text x={W - PAD - 30} y={sy(y) - 4} fontSize={10} fill="#6b7280">y = {axisNumber(y)}</text>
         </g>
       ))}
       {/* Curves */}
@@ -146,18 +147,23 @@ function Graph({ d }: { d: ALevelGraph }) {
   );
 }
 
+/** To a tenth of a pixel: sin and cos differ in their last digits between the server and the browser. */
+const q = (v: number) => Math.round(v * 10) / 10;
+
 /** An arrow from (x, y) at an angle (degrees, anticlockwise from east), with its label at the tip. */
 function Arrow({ x, y, angle, size = 1, label }: { x: number; y: number; angle: number; size?: number; label: string }) {
   const len = 62 * size;
   const r = (angle * Math.PI) / 180;
-  const tx = x + len * Math.cos(r);
-  const ty = y - len * Math.sin(r);
-  const lx = x + (len + 16) * Math.cos(r);
-  const ly = y - (len + 16) * Math.sin(r);
+  const tx = q(x + len * Math.cos(r));
+  const ty = q(y - len * Math.sin(r));
+  // Beside a sideways arrow the label starts at the tip, so "250 N" doesn't sit on the arrowhead.
+  const side = Math.cos(r) > 0.7 ? 1 : Math.cos(r) < -0.7 ? -1 : 0;
+  const lx = q(x + (len + (side ? 6 : 16)) * Math.cos(r));
+  const ly = q(y - (len + 16) * Math.sin(r) + 4);
   return (
     <g>
       <line x1={x} y1={y} x2={tx} y2={ty} stroke="#dc2626" strokeWidth={2} markerEnd="url(#alevel-force-arrow)" />
-      <text x={lx} y={ly + 4} fontSize={12} fill="#991b1b" textAnchor="middle">{label}</text>
+      <text x={lx} y={ly} fontSize={12} fill="#991b1b" textAnchor={side > 0 ? "start" : side < 0 ? "end" : "middle"}><SvgLabel text={label} /></text>
     </g>
   );
 }
@@ -198,12 +204,12 @@ function Forces({ d }: { d: ALevelForces }) {
   // On flat ground, room underneath for the weight's arrow.
   const baseY = !slope && d.surface ? H - 84 : H - 30;
   // The body sits on the slope (or the flat), half-way along.
-  const surfaceY = (x: number) => baseY - (x - baseLeft) * Math.tan(r);
+  const surfaceY = (x: number) => q(baseY - (x - baseLeft) * Math.tan(r));
   const bodyX = cx;
   const bodyY = slope ? surfaceY(bodyX) : d.surface ? baseY : cy;
   const half = 16;
-  const centreX = bodyX - (d.body === "block" ? half * Math.sin(r) : 0);
-  const centreY = bodyY - (d.body === "block" ? half * Math.cos(r) : 0);
+  const centreX = q(bodyX - (d.body === "block" ? half * Math.sin(r) : 0));
+  const centreY = q(bodyY - (d.body === "block" ? half * Math.cos(r) : 0));
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`Force diagram: ${(d.forces ?? []).map((f) => f.label).join(", ")}`}>
@@ -211,11 +217,11 @@ function Forces({ d }: { d: ALevelForces }) {
       {slope > 0 && (
         <g>
           <polygon
-            points={`${baseLeft},${baseY} ${baseLeft + baseLen},${baseY} ${baseLeft + baseLen},${baseY - baseLen * Math.tan(r)}`}
+            points={`${baseLeft},${baseY} ${baseLeft + baseLen},${baseY} ${baseLeft + baseLen},${surfaceY(baseLeft + baseLen)}`}
             fill="#f3f4f6"
             stroke="#374151"
           />
-          <path d={`M ${baseLeft + 34},${baseY} A 34 34 0 0 0 ${baseLeft + 34 * Math.cos(r)},${baseY - 34 * Math.sin(r)}`} fill="none" stroke="#374151" />
+          <path d={`M ${baseLeft + 34},${baseY} A 34 34 0 0 0 ${q(baseLeft + 34 * Math.cos(r))},${q(baseY - 34 * Math.sin(r))}`} fill="none" stroke="#374151" />
           <text x={baseLeft + 44} y={baseY - 6} fontSize={11} fill="#374151">{d.slopeLabel ?? `${slope}°`}</text>
         </g>
       )}

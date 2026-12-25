@@ -1,0 +1,1050 @@
+[
+ {
+  "id": "further-kinematics-w5",
+  "topic": "further-kinematics",
+  "subtopic": "Vectors in kinematics",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The unit vectors $\\mathbf{i}$ and $\\mathbf{j}$ are due east and due north. At noon a ship is at the point with position vector $(-3\\mathbf{i} + 8\\mathbf{j})$ km relative to a lighthouse $O$. It moves with constant velocity $(4\\mathbf{i} - \\mathbf{j})$ km h⁻¹. Find the position vector of the ship, in km, at 2:30 pm.",
+  "answer": "$7\\mathbf{i} + 5.5\\mathbf{j}$ km",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "7",
+    "5.5"
+   ]
+  },
+  "diagram": {
+   "type": "vectors",
+   "axes": {
+    "x": "i (east)",
+    "y": "j (north)"
+   },
+   "points": [
+    {
+     "x": -3,
+     "y": 8,
+     "label": "noon"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -3,
+      8
+     ],
+     "to": [
+      1,
+      7
+     ],
+     "label": "4i − j",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-w6",
+  "topic": "further-kinematics",
+  "subtopic": "Vector methods with projectiles",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "A particle is projected with velocity $(9\\mathbf{i} + 16\\mathbf{j})$ m s⁻¹, where $\\mathbf{i}$ is horizontal and $\\mathbf{j}$ is vertically upwards. It moves freely under gravity. Taking $g = 9.8$ m s⁻², find the velocity of the particle $2$ seconds later, in the form $(a\\mathbf{i} + b\\mathbf{j})$ m s⁻¹.",
+  "answer": "$9\\mathbf{i} - 3.6\\mathbf{j}$ m s⁻¹",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "9",
+    "-3.6"
+   ]
+  },
+  "diagram": {
+   "type": "vectors",
+   "axes": {
+    "x": "i",
+    "y": "j (up)"
+   },
+   "arrows": [
+    {
+     "to": [
+      9,
+      16
+     ],
+     "label": "9i + 16j",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-w7",
+  "topic": "further-kinematics",
+  "subtopic": "Vector methods with projectiles",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": true,
+  "question": "A ball is thrown from the point with position vector $2\\mathbf{j}$ m relative to a point $O$ on the ground, where $\\mathbf{i}$ is horizontal and $\\mathbf{j}$ is vertically upwards. Its initial velocity is $(8\\mathbf{i} + 10\\mathbf{j})$ m s⁻¹. The ball is modelled as a particle moving freely under gravity. Taking $g = 9.8$ m s⁻², find the position vector of the ball relative to $O$, in metres, $1.5$ seconds after it is thrown.",
+  "answer": "$12\\mathbf{i} + 5.975\\mathbf{j}$ m",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "12",
+    "5.975"
+   ],
+   "tolerance": 0.006
+  },
+  "diagram": {
+   "type": "vectors",
+   "axes": {
+    "x": "i",
+    "y": "j (up)"
+   },
+   "arrows": [
+    {
+     "from": [
+      0,
+      2
+     ],
+     "to": [
+      8,
+      12
+     ],
+     "label": "8i + 10j",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-w8",
+  "topic": "further-kinematics",
+  "subtopic": "Variable acceleration in one dimension",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "A particle moves along a straight line. At time $t$ seconds its displacement from a fixed point $O$ on the line is $x$ metres, where $x = 4\\sin 3t$. Find the velocity of the particle when $t = \\dfrac{\\pi}{9}$, in m s⁻¹.",
+  "answer": "$6$ m s⁻¹",
+  "accept": {
+   "kind": "number",
+   "value": 6,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "gradient",
+   "f": "4sin(3x)",
+   "at": "pi/9"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "O"
+    }
+   ],
+   "bodyAt": 2,
+   "gaps": [
+    {
+     "from": 0,
+     "to": 2,
+     "label": "x = 4 sin 3t"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-w9",
+  "topic": "further-kinematics",
+  "subtopic": "Differentiating vectors",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "A particle moves in a plane. At time $t$ seconds, $t \\geqslant 0$, its position vector relative to a fixed origin $O$ is $\\mathbf{r} = (2t^3 - t^2)\\mathbf{i} + (5t - t^4)\\mathbf{j}$ metres. Find the acceleration of the particle when $t = 2$, in m s⁻², in the form $a\\mathbf{i} + b\\mathbf{j}$.",
+  "answer": "$22\\mathbf{i} - 48\\mathbf{j}$ m s⁻²",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "22",
+    "-48"
+   ]
+  },
+  "diagram": {
+   "type": "vectors",
+   "path": {
+    "x": "2t^3 - t^2",
+    "y": "5t - t^4",
+    "t": [
+     0,
+     2.05
+    ],
+    "label": "path"
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-w10",
+  "topic": "further-kinematics",
+  "subtopic": "Integrating vectors",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "A particle moves in a plane with acceleration $\\left((4 - 2t)\\mathbf{i} + 6t^2\\mathbf{j}\\right)$ m s⁻² at time $t$ seconds. When $t = 0$ its velocity is $(-\\mathbf{i} + 2\\mathbf{j})$ m s⁻¹. Find the velocity of the particle when $t = 3$, in m s⁻¹, in the form $a\\mathbf{i} + b\\mathbf{j}$.",
+  "answer": "$2\\mathbf{i} + 56\\mathbf{j}$ m s⁻¹",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "2",
+    "56"
+   ]
+  },
+  "diagram": {
+   "type": "vectors",
+   "arrows": [
+    {
+     "to": [
+      -1,
+      2
+     ],
+     "label": "velocity at t = 0",
+     "kind": "velocity"
+    },
+    {
+     "to": [
+      4,
+      0
+     ],
+     "label": "acceleration at t = 0",
+     "kind": "acceleration"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-p5",
+  "topic": "further-kinematics",
+  "subtopic": "Vectors in kinematics",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "A particle moves in a plane with constant acceleration. It passes through the point $A$ with velocity $(-2\\mathbf{i} + 7\\mathbf{j})$ m s⁻¹. Four seconds later it passes through the point $B$ with velocity $(10\\mathbf{i} - \\mathbf{j})$ m s⁻¹. (a) Find the acceleration of the particle. (b) Find the distance $AB$, in metres. Give your answer to (b) as your answer.",
+  "answer": "$20$ m (the acceleration is $(3\\mathbf{i} - 2\\mathbf{j})$ m s⁻² and $\\overrightarrow{AB} = (16\\mathbf{i} + 12\\mathbf{j})$ m)",
+  "accept": {
+   "kind": "number",
+   "value": 20,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((-2*4 + 0.5*3*4^2)^2 + (7*4 - 0.5*2*4^2)^2)"
+  },
+  "diagram": {
+   "type": "vectors",
+   "origin": "",
+   "arrows": [
+    {
+     "to": [
+      -2,
+      7
+     ],
+     "label": "velocity at A",
+     "kind": "velocity"
+    },
+    {
+     "to": [
+      10,
+      -1
+     ],
+     "label": "velocity at B",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-p6",
+  "topic": "further-kinematics",
+  "subtopic": "Vectors in kinematics",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "A particle moves in a plane with constant acceleration $(-\\mathbf{i} + 2\\mathbf{j})$ m s⁻². At time $t = 0$ it is at the point $A$ with position vector $(5\\mathbf{i} - 2\\mathbf{j})$ m, relative to a fixed origin $O$. At time $t = 4$ seconds it is at the point $B$ with position vector $(9\\mathbf{i} + 22\\mathbf{j})$ m. Find the exact speed of the particle when $t = 0$, in m s⁻¹.",
+  "answer": "$\\sqrt{13}$ m s⁻¹ (its velocity is $(3\\mathbf{i} + 2\\mathbf{j})$ m s⁻¹)",
+  "accept": {
+   "kind": "exact",
+   "expr": "sqrt(13)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(((9 - 5)/4 + 1*4/2)^2 + ((22 + 2)/4 - 2*4/2)^2)"
+  },
+  "diagram": {
+   "type": "vectors",
+   "points": [
+    {
+     "x": 5,
+     "y": -2,
+     "label": "A"
+    },
+    {
+     "x": 9,
+     "y": 22,
+     "label": "B"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      5,
+      -2
+     ],
+     "to": [
+      2,
+      4
+     ],
+     "label": "−i + 2j",
+     "kind": "acceleration"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-p7",
+  "topic": "further-kinematics",
+  "subtopic": "Vector methods with projectiles",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "A particle is projected from a point $O$ and moves freely under gravity. Two seconds later it passes through the point with position vector $(24\\mathbf{i} + 10.4\\mathbf{j})$ m relative to $O$, where $\\mathbf{i}$ is horizontal and $\\mathbf{j}$ is vertically upwards. Taking $g = 9.8$ m s⁻², find (a) the velocity with which the particle is projected, in terms of $\\mathbf{i}$ and $\\mathbf{j}$, (b) the speed with which it is projected, in m s⁻¹ to 3 significant figures. Give your answer to (b) as your answer.",
+  "answer": "$19.2$ m s⁻¹ (the velocity is $(12\\mathbf{i} + 15\\mathbf{j})$ m s⁻¹)",
+  "accept": {
+   "kind": "number",
+   "value": 19.209372712298546,
+   "sf": 3,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((24/2)^2 + ((10.4 + 4.9*2^2)/2)^2)"
+  },
+  "diagram": {
+   "type": "vectors",
+   "axes": {
+    "x": "i",
+    "y": "j (up)"
+   },
+   "points": [
+    {
+     "x": 24,
+     "y": 10.4,
+     "label": "t = 2"
+    }
+   ],
+   "arrows": [
+    {
+     "to": [
+      24,
+      10.4
+     ],
+     "label": "24i + 10.4j",
+     "kind": "position"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-p8",
+  "topic": "further-kinematics",
+  "subtopic": "Vector methods with projectiles",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "A particle is projected from a point on horizontal ground with velocity $(6\\mathbf{i} + 12\\mathbf{j})$ m s⁻¹, where $\\mathbf{i}$ is horizontal and $\\mathbf{j}$ is vertically upwards. It moves freely under gravity. Taking $g = 9.8$ m s⁻², find the time after projection at which the particle is moving at right angles to its initial direction of motion, in seconds to 3 significant figures.",
+  "answer": "$1.53$ s (its velocity is then $(6\\mathbf{i} - 3\\mathbf{j})$ m s⁻¹)",
+  "accept": {
+   "kind": "number",
+   "value": 1.530612244897959,
+   "sf": 3,
+   "units": "s"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(6^2 + 12^2)/(9.8*12)"
+  },
+  "diagram": {
+   "type": "vectors",
+   "axes": {
+    "x": "i",
+    "y": "j (up)"
+   },
+   "arrows": [
+    {
+     "to": [
+      6,
+      12
+     ],
+     "label": "6i + 12j",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-p9",
+  "topic": "further-kinematics",
+  "subtopic": "Variable acceleration in one dimension",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "A particle starts from rest at time $t = 0$ and moves along a straight line. At time $t$ seconds, $t \\geqslant 0$, its acceleration is $\\dfrac{12}{(2t + 1)^2}$ m s⁻². (a) Find the velocity of the particle at time $t$. (b) Find the velocity of the particle when $t = 2.5$, in m s⁻¹. Give your answer to (b) as your answer.",
+  "answer": "$5$ m s⁻¹ (the velocity at time $t$ is $6 - \\dfrac{6}{2t + 1}$)",
+  "accept": {
+   "kind": "number",
+   "value": 5,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "12/(2x + 1)^2",
+   "a": "0",
+   "b": "2.5"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "start, at rest"
+    }
+   ],
+   "bodyAt": 1,
+   "arrows": [
+    {
+     "at": 1,
+     "label": "v",
+     "dir": 1
+    },
+    {
+     "at": 1,
+     "label": "a = 12/(2t + 1)²",
+     "dir": 1,
+     "kind": "acceleration"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-p10",
+  "topic": "further-kinematics",
+  "subtopic": "Variable acceleration in one dimension",
+  "set": "practice",
+  "marks": 6,
+  "calculator": false,
+  "question": "A particle moves along a straight line. At time $t$ seconds, $t \\geqslant 0$, its displacement from a fixed point $O$ on the line is $x$ metres, where $x = 2te^{-0.5t}$. (a) Find the velocity of the particle at time $t$. (b) Find the time at which the particle is instantaneously at rest. (c) Find the exact greatest distance of the particle from $O$, in metres. Give your answer to (c) as your answer.",
+  "answer": "$\\dfrac{4}{e}$ m ((a) $(2 - t)e^{-0.5t}$ m s⁻¹; (b) $t = 2$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "4e^(-1)"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "(2 - x)e^(-0.5x)",
+   "a": "0",
+   "b": "2"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "O"
+    }
+   ],
+   "bodyAt": 2,
+   "gaps": [
+    {
+     "from": 0,
+     "to": 2,
+     "label": "x"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-p11",
+  "topic": "further-kinematics",
+  "subtopic": "Differentiating vectors",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "A particle moves in a plane. At time $t$ seconds, $t \\geqslant 0$, its position vector relative to a fixed origin $O$ is $\\mathbf{r} = 5\\cos 2t\\,\\mathbf{i} + 3\\sin 2t\\,\\mathbf{j}$ metres. The diagram shows its path. (a) Find the velocity of the particle at time $t$. (b) Show that its speed $v$ m s⁻¹ satisfies $v^2 = 36 + 64\\sin^2 2t$. (c) Find the greatest speed of the particle, in m s⁻¹. Give your answer to (c) as your answer.",
+  "answer": "$10$ m s⁻¹ (the velocity is $(-10\\sin 2t\\,\\mathbf{i} + 6\\cos 2t\\,\\mathbf{j})$ m s⁻¹)",
+  "accept": {
+   "kind": "number",
+   "value": 10,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((-10*sin(pi/2))^2 + (6*cos(pi/2))^2)"
+  },
+  "diagram": {
+   "type": "vectors",
+   "path": {
+    "x": "5cos(2t)",
+    "y": "3sin(2t)",
+    "t": [
+     0,
+     3.1416
+    ]
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-p12",
+  "topic": "further-kinematics",
+  "subtopic": "Integrating vectors",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "A particle moves in a plane. At time $t$ seconds, $t \\geqslant 0$, its velocity is $\\left(6\\sqrt{t}\\,\\mathbf{i} + (2t - 5)\\mathbf{j}\\right)$ m s⁻¹. When $t = 1$ its position vector relative to a fixed origin $O$ is $(\\mathbf{i} + 3\\mathbf{j})$ m. Find the position vector of the particle when $t = 4$, in metres, in the form $a\\mathbf{i} + b\\mathbf{j}$.",
+  "answer": "$29\\mathbf{i} + 3\\mathbf{j}$ m",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "29",
+    "3"
+   ]
+  },
+  "diagram": {
+   "type": "vectors",
+   "points": [
+    {
+     "x": 1,
+     "y": 3,
+     "label": "t = 1"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      1,
+      3
+     ],
+     "to": [
+      7,
+      0
+     ],
+     "label": "velocity at t = 1",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-e5",
+  "topic": "further-kinematics",
+  "subtopic": "Vectors in kinematics",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "The unit vectors $\\mathbf{i}$ and $\\mathbf{j}$ are due east and due north. At noon, ship $A$ is at the point with position vector $(-4\\mathbf{i} + \\mathbf{j})$ km and ship $B$ is at the point with position vector $(6\\mathbf{i} + 6\\mathbf{j})$ km, relative to a harbour $O$. Ship $A$ moves with constant velocity $(8\\mathbf{i} + 3\\mathbf{j})$ km h⁻¹ and ship $B$ moves with constant velocity $(2\\mathbf{i} + 5\\mathbf{j})$ km h⁻¹. (a) Find $\\overrightarrow{AB}$ in terms of $t$, where $t$ is the time in hours after noon. (b) Show that the distance $d$ km between the ships satisfies $d^2 = 40t^2 - 100t + 125$. (c) Find the time at which the ships are closest together. (d) Find the least distance between the ships, in km to 3 significant figures. Give your answer to (d) as your answer.",
+  "answer": "$7.91$ km ((a) $(10 - 6t)\\mathbf{i} + (5 + 2t)\\mathbf{j}$; (c) $t = 1.25$, which is 1:15 pm)",
+  "accept": {
+   "kind": "number",
+   "value": 7.905694150420948,
+   "sf": 3,
+   "units": "km"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "abs(10*2 + 5*6)/sqrt(6^2 + 2^2)"
+  },
+  "diagram": {
+   "type": "vectors",
+   "axes": {
+    "x": "i (east)",
+    "y": "j (north)"
+   },
+   "points": [
+    {
+     "x": -4,
+     "y": 1,
+     "label": "A"
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "label": "B"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -4,
+      1
+     ],
+     "to": [
+      4,
+      4
+     ],
+     "label": "8i + 3j",
+     "kind": "velocity"
+    },
+    {
+     "from": [
+      6,
+      6
+     ],
+     "to": [
+      8,
+      11
+     ],
+     "label": "2i + 5j",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-e6",
+  "topic": "further-kinematics",
+  "subtopic": "Vectors in kinematics",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "The unit vectors $\\mathbf{i}$ and $\\mathbf{j}$ are due east and due north. A remote-controlled boat moves on a lake with constant acceleration $(2\\mathbf{i} - \\mathbf{j})$ m s⁻². At time $t = 0$ its position vector relative to a buoy $O$ is $(-12\\mathbf{i} - 4\\mathbf{j})$ m and its velocity is $(\\mathbf{i} + 5\\mathbf{j})$ m s⁻¹. (a) Find the position vector of the boat at time $t$ seconds. (b) Show that when the boat is due north-east of $O$, $3t^2 - 8t - 16 = 0$. (c) Find the time at which the boat is due north-east of $O$. (d) Find the speed of the boat at this time, in m s⁻¹ to 3 significant figures. Give your answer to (d) as your answer.",
+  "answer": "$9.06$ m s⁻¹ ((a) $(t^2 + t - 12)\\mathbf{i} + (5t - 0.5t^2 - 4)\\mathbf{j}$; (c) $t = 4$)",
+  "accept": {
+   "kind": "number",
+   "value": 9.055385138137417,
+   "sf": 3,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((1 + 2*(8 + sqrt(64 + 192))/6)^2 + (5 - (8 + sqrt(64 + 192))/6)^2)"
+  },
+  "diagram": {
+   "type": "vectors",
+   "axes": {
+    "x": "i (east)",
+    "y": "j (north)"
+   },
+   "points": [
+    {
+     "x": -12,
+     "y": -4,
+     "label": "t = 0"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -12,
+      -4
+     ],
+     "to": [
+      -11,
+      1
+     ],
+     "label": "i + 5j",
+     "kind": "velocity"
+    },
+    {
+     "from": [
+      -7,
+      -7
+     ],
+     "to": [
+      -5,
+      -8
+     ],
+     "label": "2i − j",
+     "kind": "acceleration"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-e7",
+  "topic": "further-kinematics",
+  "subtopic": "Vectors in kinematics",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "The unit vectors $\\mathbf{i}$ and $\\mathbf{j}$ are due east and due north. At noon a yacht is at the point with position vector $(10\\mathbf{i} + 4\\mathbf{j})$ km relative to a coastguard station $O$. The yacht moves with constant velocity $(-4\\mathbf{i} + 8\\mathbf{j})$ km h⁻¹. (a) Find the bearing on which the yacht is moving, to the nearest degree. (b) Find the time at which the yacht is due north of $O$. (c) A lifeboat leaves $O$ at 12:30 pm and moves with constant velocity. It meets the yacht at 2 pm. Find the velocity of the lifeboat, in the form $(a\\mathbf{i} + b\\mathbf{j})$ km h⁻¹. (d) Find the speed of the lifeboat, in km h⁻¹ to 3 significant figures. Give your answer to (d) as your answer.",
+  "answer": "$13.4$ km h⁻¹ ((a) $333^\\circ$; (b) 2:30 pm; (c) $\\left(\\dfrac{4}{3}\\mathbf{i} + \\dfrac{40}{3}\\mathbf{j}\\right)$ km h⁻¹)",
+  "accept": {
+   "kind": "number",
+   "value": 13.39983416149452,
+   "sf": 3,
+   "units": "km h^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((10 - 4*2)^2 + (4 + 8*2)^2)/1.5"
+  },
+  "diagram": {
+   "type": "vectors",
+   "axes": {
+    "x": "i (east)",
+    "y": "j (north)"
+   },
+   "points": [
+    {
+     "x": 10,
+     "y": 4,
+     "label": "yacht at noon"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      10,
+      4
+     ],
+     "to": [
+      6,
+      12
+     ],
+     "label": "−4i + 8j",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "further-kinematics-e8",
+  "topic": "further-kinematics",
+  "subtopic": "Vector methods with projectiles",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A particle is projected from a point $O$ on horizontal ground with velocity $(u\\mathbf{i} + v\\mathbf{j})$ m s⁻¹, where $\\mathbf{i}$ is horizontal, $\\mathbf{j}$ is vertically upwards, and $u$ and $v$ are positive constants. It moves freely under gravity, with $g = 9.8$ m s⁻². The highest point of its path has position vector $(24\\mathbf{i} + 10\\mathbf{j})$ m relative to $O$. (a) Show that $v = 14$ and find the value of $u$. (b) The particle is $7.5$ m above the ground at two points of its path. Find its velocity at each of these points. (c) Find the angle between the directions in which the particle is moving at these two points, in degrees to 3 significant figures. Give your answer to (c) as your answer.",
+  "answer": "$45.2^\\circ$ ($u = 16.8$ and the velocities are $(16.8\\mathbf{i} + 7\\mathbf{j})$ m s⁻¹ and $(16.8\\mathbf{i} - 7\\mathbf{j})$ m s⁻¹)",
+  "accept": {
+   "kind": "number",
+   "value": 45.23972989608085,
+   "sf": 3,
+   "units": "°"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*atan(sqrt(2*9.8*(10 - 7.5))/(24*9.8/14))*180/pi"
+  },
+  "diagram": {
+   "type": "vectors",
+   "axes": {
+    "x": "i",
+    "y": "j (up)"
+   },
+   "points": [
+    {
+     "x": 24,
+     "y": 10,
+     "label": "highest point"
+    }
+   ],
+   "path": {
+    "x": "48t",
+    "y": "40t - 40t^2",
+    "t": [
+     0,
+     1
+    ]
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-e9",
+  "topic": "further-kinematics",
+  "subtopic": "Vector methods with projectiles",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "A particle is projected from a point $O$ with velocity $(k\\mathbf{i} + 2k\\mathbf{j})$ m s⁻¹, where $\\mathbf{i}$ is horizontal, $\\mathbf{j}$ is vertically upwards and $k$ is a positive constant. It moves freely under gravity, with $g = 9.8$ m s⁻², and passes through the point $A$ with position vector $(35\\mathbf{i} + 39.375\\mathbf{j})$ m relative to $O$. (a) Show that the particle reaches $A$ after $2.5$ s, and that $k = 14$. (b) Find the angle that the particle's direction of motion makes with $\\mathbf{i}$ when it is at $A$. (c) On its way down, the particle lands on a horizontal platform which is $17.5$ m higher than $O$. Find the time between the particle leaving $O$ and landing on the platform. (d) Find the speed of the particle as it lands on the platform, in m s⁻¹ to 3 significant figures. Give your answer to (d) as your answer.",
+  "answer": "$25.2$ m s⁻¹ ((b) $14.0^\\circ$; (c) $5$ s)",
+  "accept": {
+   "kind": "number",
+   "value": 25.238858928247925,
+   "sf": 3,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(14^2 + 28^2 - 2*9.8*17.5)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    90
+   ],
+   "yRange": [
+    0,
+    46
+   ],
+   "curves": [
+    {
+     "expr": "2x - x^2/40",
+     "domain": [
+      0,
+      70
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": 35,
+     "y": 39.375,
+     "label": "A"
+    }
+   ],
+   "lines": [
+    {
+     "from": [
+      60,
+      17.5
+     ],
+     "to": [
+      84,
+      17.5
+     ],
+     "label": "platform"
+    }
+   ],
+   "axes": {
+    "x": "i",
+    "y": "j"
+   }
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "further-kinematics-e10",
+  "topic": "further-kinematics",
+  "subtopic": "Variable acceleration in one dimension",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A particle moves along a straight line. At time $t$ seconds, where $0 \\leqslant t \\leqslant \\pi$, its velocity is $v$ m s⁻¹, where $v = 2 - 4\\sin t$. The diagram shows the velocity-time graph. (a) Find the acceleration of the particle when $t = \\pi$. (b) Find the exact times at which the particle is instantaneously at rest. (c) Find the exact total distance travelled by the particle from $t = 0$ to $t = \\pi$, in metres. Give your answer to (c) as your answer.",
+  "answer": "$8\\sqrt{3} - 8 - \\dfrac{2\\pi}{3}$ m ((a) $4$ m s⁻²; (b) $t = \\dfrac{\\pi}{6}$ and $t = \\dfrac{5\\pi}{6}$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "8sqrt(3) - 8 - 2pi/3"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*(2*pi/6 + 4*cos(pi/6) - 4) - (2*(5*pi/6 - pi/6) + 4*cos(5*pi/6) - 4*cos(pi/6))"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    3.5
+   ],
+   "yRange": [
+    -2.5,
+    2.5
+   ],
+   "curves": [
+    {
+     "expr": "2 - 4sin(x)",
+     "domain": [
+      0,
+      3.14159
+     ]
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "v"
+   },
+   "points": [
+    {
+     "x": 3.14159,
+     "y": 0,
+     "label": "π"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-e11",
+  "topic": "further-kinematics",
+  "subtopic": "Variable acceleration in one dimension",
+  "set": "exam",
+  "marks": 10,
+  "calculator": false,
+  "question": "A particle moves along a straight line. It passes through a fixed point $O$ at time $t = 0$. At time $t$ seconds, $t \\geqslant 0$, its velocity is $v$ m s⁻¹, where $v = \\dfrac{9t}{t^2 + 3}$. (a) Show that the acceleration of the particle at time $t$ is $\\dfrac{9(3 - t^2)}{(t^2 + 3)^2}$ m s⁻². (b) Find the exact greatest speed of the particle. (c) Find the exact distance of the particle from $O$ when $t = 3$, in metres, in the form $a\\ln 2$ where $a$ is an integer. Give your answer to (c) as your answer.",
+  "answer": "$9\\ln 2$ m ((b) $\\dfrac{3\\sqrt{3}}{2}$ m s⁻¹, when $t = \\sqrt{3}$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "9ln(2)"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "9x/(x^2 + 3)",
+   "a": "0",
+   "b": "3"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "O"
+    }
+   ],
+   "bodyAt": 2,
+   "arrows": [
+    {
+     "at": 2,
+     "label": "v = 9t/(t² + 3)",
+     "dir": 1
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "further-kinematics-e12",
+  "topic": "further-kinematics",
+  "subtopic": "Differentiating vectors",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "A particle $P$ of mass $0.5$ kg moves in a plane under the action of a single force $\\mathbf{F}$ N. At time $t$ seconds, $t \\geqslant 0$, its position vector relative to a fixed origin $O$ is $\\mathbf{r} = (t^3 - 9t^2 + 24t)\\mathbf{i} + (t^2 - 4t + 9)\\mathbf{j}$ metres. (a) Find the velocity of $P$ at time $t$. (b) Show that $P$ is instantaneously at rest at one time only, and state this time. (c) Find the distance of $P$ from $O$ when it is at rest. (d) Find the exact magnitude of $\\mathbf{F}$ when $P$ is at rest, in newtons. Give your answer to (d) as your answer.",
+  "answer": "$\\sqrt{10}$ N ((a) $(3t^2 - 18t + 24)\\mathbf{i} + (2t - 4)\\mathbf{j}$ m s⁻¹; (b) $t = 2$; (c) $5\\sqrt{17}$ m, which is $20.6$ m to 3 significant figures)",
+  "accept": {
+   "kind": "exact",
+   "expr": "sqrt(10)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.5*sqrt((6*2 - 18)^2 + 2^2)"
+  },
+  "diagram": {
+   "type": "vectors",
+   "arrows": [
+    {
+     "from": [
+      0,
+      9
+     ],
+     "to": [
+      7.2,
+      7.8
+     ],
+     "label": "velocity at t = 0",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-e13",
+  "topic": "further-kinematics",
+  "subtopic": "Differentiating vectors",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "A particle $P$ moves in a plane. At time $t$ seconds, $t \\geqslant 0$, its position vector relative to a fixed origin $O$ is $\\mathbf{r} = (e^{2t} - 8e^t)\\mathbf{i} + 6e^t\\mathbf{j}$ metres. (a) Find the velocity of $P$ at time $t$. (b) Find the exact speed of $P$ when $t = 0$. (c) Find the exact time at which $P$ is moving parallel to $\\mathbf{j}$. (d) Find the magnitude of the acceleration of $P$ at this time, in m s⁻². Give your answer to (d) as your answer.",
+  "answer": "$40$ m s⁻² ((a) $(2e^{2t} - 8e^t)\\mathbf{i} + 6e^t\\mathbf{j}$ m s⁻¹; (b) $6\\sqrt{2}$ m s⁻¹; (c) $t = \\ln 4$)",
+  "accept": {
+   "kind": "number",
+   "value": 40,
+   "units": "m s^-2"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((4*e^(2*ln(4)) - 8*e^(ln(4)))^2 + (6*e^(ln(4)))^2)"
+  },
+  "diagram": {
+   "type": "vectors",
+   "points": [
+    {
+     "x": -7,
+     "y": 6,
+     "label": "P at t = 0"
+    }
+   ],
+   "path": {
+    "x": "e^(2t) - 8e^t",
+    "y": "6e^t",
+    "t": [
+     0,
+     1.75
+    ],
+    "label": "path"
+   }
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "further-kinematics-e14",
+  "topic": "further-kinematics",
+  "subtopic": "Integrating vectors",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "A particle $P$ of mass $4$ kg moves in a plane under the action of a single force. At time $t$ seconds the force is $\\left(24t\\mathbf{i} + (16 - 48t^2)\\mathbf{j}\\right)$ N. When $t = 0$, $P$ is at the origin $O$ and has velocity $-12\\mathbf{i}$ m s⁻¹. (a) Find the velocity of $P$ at time $t$. (b) Find the value of $t$, where $t > 0$, at which $P$ is moving parallel to $\\mathbf{i}$. (c) $P$ crosses the line through $O$ parallel to $\\mathbf{i}$ at the point $A$, at a time $t > 0$. Find the exact distance $OA$, in metres. Give your answer to (c) as your answer.",
+  "answer": "$OA = 10\\sqrt{2}$ m ((a) $(3t^2 - 12)\\mathbf{i} + (4t - 4t^3)\\mathbf{j}$ m s⁻¹; (b) $t = 1$; $P$ is at $A$ when $t = \\sqrt{2}$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "10sqrt(2)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "12*sqrt(2) - sqrt(2)^3"
+  },
+  "diagram": {
+   "type": "vectors",
+   "arrows": [
+    {
+     "to": [
+      -12,
+      0
+     ],
+     "label": "−12i",
+     "kind": "velocity"
+    },
+    {
+     "to": [
+      0,
+      4
+     ],
+     "label": "acceleration at t = 0",
+     "kind": "acceleration"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ }
+]

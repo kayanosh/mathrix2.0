@@ -1,0 +1,480 @@
+[
+ {
+  "id": "vectors-3d-w5",
+  "topic": "vectors-3d",
+  "subtopic": "3D coordinates",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The points $A$ and $B$ have coordinates $(3, -4, 7)$ and $(-5, 2, 1)$. Find the coordinates of the midpoint of $AB$.",
+  "answer": "$(-1, -1, 4)$",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "-1",
+    "-1",
+    "4"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-w6",
+  "topic": "vectors-3d",
+  "subtopic": "3D coordinates",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The point $P$ has coordinates $(5, -6, 8)$. Find the shortest distance from $P$ to the $x$-axis.",
+  "answer": "$10$ (the nearest point on the axis is $(5, 0, 0)$)",
+  "accept": {
+   "kind": "number",
+   "value": 10
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(6^2 + 8^2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-w7",
+  "topic": "vectors-3d",
+  "subtopic": "Solving geometric problems",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "$ABCD$ is a parallelogram with $\\overrightarrow{AB} = 3\\mathbf{i} - \\mathbf{j} + 4\\mathbf{k}$ and $\\overrightarrow{AD} = \\mathbf{i} + 5\\mathbf{j} - 2\\mathbf{k}$. Find the vector $\\overrightarrow{BD}$.",
+  "answer": "$-2\\mathbf{i} + 6\\mathbf{j} - 6\\mathbf{k}$",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "-2",
+    "6",
+    "-6"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-w8",
+  "topic": "vectors-3d",
+  "subtopic": "Solving geometric problems",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "In triangle $ABC$, $\\overrightarrow{AB} = 2\\mathbf{i} - \\mathbf{j} + 2\\mathbf{k}$ and $\\overrightarrow{BC} = 4\\mathbf{i} + 4\\mathbf{j} - 4\\mathbf{k}$. Find the exact perimeter of the triangle.",
+  "answer": "$10 + 4\\sqrt{3}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "10 + 4sqrt(3)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(4 + 1 + 4) + sqrt(16 + 16 + 16) + sqrt(36 + 9 + 4)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-w9",
+  "topic": "vectors-3d",
+  "subtopic": "Application to mechanics",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Three forces act on a particle, which is in equilibrium. Two of the forces are $(3\\mathbf{i} - 2\\mathbf{j} + 5\\mathbf{k})$ N and $(-4\\mathbf{i} + 6\\mathbf{j} + \\mathbf{k})$ N. Find the third force, in newtons, in terms of $\\mathbf{i}$, $\\mathbf{j}$ and $\\mathbf{k}$.",
+  "answer": "$\\mathbf{i} - 4\\mathbf{j} - 6\\mathbf{k}$ (in newtons)",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "1",
+    "-4",
+    "-6"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-w10",
+  "topic": "vectors-3d",
+  "subtopic": "Application to mechanics",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "A submarine moves with constant velocity $(\\mathbf{i} + 4\\mathbf{j} - 2\\mathbf{k})$ m s$^{-1}$. At time $t = 0$ its position vector is $(2\\mathbf{i} - \\mathbf{j} + 3\\mathbf{k})$ m relative to a fixed buoy. Find its position vector, in metres, when $t = 3$ seconds.",
+  "answer": "$5\\mathbf{i} + 11\\mathbf{j} - 3\\mathbf{k}$ (in metres)",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "5",
+    "11",
+    "-3"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-p5",
+  "topic": "vectors-3d",
+  "subtopic": "3D coordinates",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The points $A$ and $B$ have coordinates $(2, 1, -3)$ and $(4, -1, 5)$. The point $P$ lies on the $y$-axis, and $PA = PB$. Find the coordinates of $P$.",
+  "answer": "$(0, -7, 0)$",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "0",
+    "-7",
+    "0"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-p6",
+  "topic": "vectors-3d",
+  "subtopic": "3D coordinates",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The points $P(2, -1, 3)$ and $Q(4, 4, 8)$ are opposite vertices of a cube, so that $PQ$ is a diagonal through the centre of the cube. Find the exact volume of the cube, giving your answer as a surd in its simplest form.",
+  "answer": "$54\\sqrt{2}$ cubic units (each edge has length $3\\sqrt{2}$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "54sqrt(2)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "((2^2 + 5^2 + 5^2)/3)^(3/2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-p7",
+  "topic": "vectors-3d",
+  "subtopic": "Vectors in 3D",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "Find the vector of magnitude $21$ that is in the opposite direction to $6\\mathbf{i} - 2\\mathbf{j} + 3\\mathbf{k}$.",
+  "answer": "$-18\\mathbf{i} + 6\\mathbf{j} - 9\\mathbf{k}$",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "-18",
+    "6",
+    "-9"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-p8",
+  "topic": "vectors-3d",
+  "subtopic": "Vectors in 3D",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The vectors $\\mathbf{a}$ and $\\mathbf{b}$ are given by $\\mathbf{a} = \\mathbf{i} - 2\\mathbf{j} + 3\\mathbf{k}$ and $\\mathbf{b} = 2\\mathbf{i} + 5\\mathbf{j} - \\mathbf{k}$. The vector $\\mathbf{a} + \\lambda\\mathbf{b}$, where $\\lambda$ is a constant, is parallel to $5\\mathbf{i} + 8\\mathbf{j} + \\mathbf{k}$. Find the value of $\\lambda$.",
+  "answer": "$2$",
+  "accept": {
+   "kind": "number",
+   "value": 2
+  },
+  "check": {
+   "kind": "roots",
+   "f": "8*(1 + 2x) - 5*(-2 + 5x)",
+   "range": [
+    -50,
+    50
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-p9",
+  "topic": "vectors-3d",
+  "subtopic": "Vectors in 3D",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The vector $\\mathbf{v} = t\\mathbf{i} + (t + 2)\\mathbf{j} + (t + 4)\\mathbf{k}$ has magnitude $2\\sqrt{14}$. Find the two possible values of $t$.",
+  "answer": "$-6, 2$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "-6",
+    "2"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "x^2 + (x + 2)^2 + (x + 4)^2 - 56",
+   "range": [
+    -50,
+    50
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-p10",
+  "topic": "vectors-3d",
+  "subtopic": "Solving geometric problems",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "$ABCD$ is a rhombus. The points $A$, $B$ and $D$ have coordinates $(3, -1, 2)$, $(5, 0, 4)$ and $(5, 1, 3)$. (a) Find the coordinates of $C$. (b) By finding the lengths of the two diagonals, find the exact area of the rhombus. Give your answer to (b) as your answer.",
+  "answer": "$\\sqrt{17}$ square units ($C$ is $(7, 2, 5)$, $AC = \\sqrt{34}$ and $BD = \\sqrt{2}$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "sqrt(17)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.5*sqrt(4^2 + 3^2 + 3^2)*sqrt(0 + 1 + 1)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-p11",
+  "topic": "vectors-3d",
+  "subtopic": "Application to mechanics",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "A drone flies in a straight line, at a constant speed of 4.5 m s$^{-1}$, from the point with coordinates $(5, 40, 10)$ to the point with coordinates $(65, 10, 70)$. The coordinates are in metres. Find the velocity of the drone, in m s$^{-1}$, in terms of $\\mathbf{i}$, $\\mathbf{j}$ and $\\mathbf{k}$.",
+  "answer": "$3\\mathbf{i} - 1.5\\mathbf{j} + 3\\mathbf{k}$ (in m s$^{-1}$; the flight takes $20$ seconds)",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "3",
+    "-1.5",
+    "3"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-p12",
+  "topic": "vectors-3d",
+  "subtopic": "Application to mechanics",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "A particle of mass 2 kg is acted on by exactly two forces, $(4\\mathbf{i} - \\mathbf{j} + 2\\mathbf{k})$ N and $(p\\mathbf{i} + 3\\mathbf{j} + 4\\mathbf{k})$ N, where $p$ is a constant. The magnitude of the acceleration of the particle is 3.5 m s$^{-2}$. Find the two possible values of $p$.",
+  "answer": "$-7, -1$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "-7",
+    "-1"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "(4 + x)^2 + 2^2 + 6^2 - 49",
+   "range": [
+    -50,
+    50
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-e5",
+  "topic": "vectors-3d",
+  "subtopic": "3D coordinates",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The points $A$, $B$ and $C$ have coordinates $(1, 0, 2)$, $(p, 6, -1)$ and $(5, 4, 4)$, where $p$ is a constant. $M$ is the midpoint of $AC$. Given that $BA = BC$, (a) find the value of $p$, (b) find the coordinates of $M$ and the length of $BM$, (c) find the area of triangle $ABC$. Give your answer to (c) as your answer.",
+  "answer": "$18$ square units ($p = 1$, $M$ is $(3, 2, 3)$ and $BM = 6$)",
+  "accept": {
+   "kind": "number",
+   "value": 18
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.5*sqrt(4^2 + 4^2 + 2^2)*sqrt(45 - 36/4)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-e6",
+  "topic": "vectors-3d",
+  "subtopic": "3D coordinates",
+  "set": "exam",
+  "marks": 10,
+  "calculator": false,
+  "question": "The points $A$ and $B$ have coordinates $(-3, 5, 4)$ and $(9, 11, -8)$. (a) Find the distance $AB$. (b) The point $P$ lies on the line segment $AB$, with $PB = 2AP$. Find the coordinates of $P$. (c) The point $Q$ has coordinates $(k, 2k, 2)$, where $k$ is a constant. Show that $PQ^2 = 5k^2 - 30k + 54$. (d) Hence find the least possible distance between $P$ and $Q$ as $k$ varies. Give your answer to (d) as your answer.",
+  "answer": "$3$ ($AB = 18$ and $P$ is $(1, 7, 0)$; $PQ^2 = 5(k - 3)^2 + 9$)",
+  "accept": {
+   "kind": "number",
+   "value": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(54 - 30^2/20)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "vectors-3d-e7",
+  "topic": "vectors-3d",
+  "subtopic": "Vectors in 3D",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "The vectors $\\mathbf{a}$, $\\mathbf{b}$ and $\\mathbf{c}$ are given by $\\mathbf{a} = \\mathbf{i} + 2\\mathbf{j} - \\mathbf{k}$, $\\mathbf{b} = 3\\mathbf{i} - \\mathbf{j} + 2\\mathbf{k}$ and $\\mathbf{c} = -3\\mathbf{i} + 8\\mathbf{j} - 7\\mathbf{k}$. (a) Find the constants $p$ and $q$ such that $\\mathbf{c} = p\\mathbf{a} + q\\mathbf{b}$, and check that they give all three components of $\\mathbf{c}$. (b) For these values of $p$ and $q$, find the exact magnitude of $q\\mathbf{a} + p\\mathbf{b}$, giving your answer as a surd in its simplest form. Give your answer to (b) as your answer.",
+  "answer": "$9\\sqrt{2}$ ($p = 3$ and $q = -2$, so $q\\mathbf{a} + p\\mathbf{b} = 7\\mathbf{i} - 7\\mathbf{j} + 8\\mathbf{k}$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "9sqrt(2)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((3*3 - 2)^2 + (-3 - 4)^2 + (6 + 2)^2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-e8",
+  "topic": "vectors-3d",
+  "subtopic": "Vectors in 3D",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "(a) The vector $\\mathbf{r} = x\\mathbf{i} + y\\mathbf{j} + z\\mathbf{k}$ makes angles $\\alpha$, $\\beta$ and $\\gamma$ with the positive $x$-, $y$- and $z$-axes. Show that $\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$. (b) The vector $\\mathbf{r}$ has magnitude $10$. It makes an angle of $60^\\circ$ with the positive $x$-axis, an angle of $45^\\circ$ with the positive $y$-axis and an acute angle $\\gamma$ with the positive $z$-axis. Find the size of $\\gamma$. (c) Find $\\mathbf{r}$ in terms of $\\mathbf{i}$, $\\mathbf{j}$ and $\\mathbf{k}$, giving exact values. Give your answer to (c) as your answer.",
+  "answer": "$5\\mathbf{i} + 5\\sqrt{2}\\mathbf{j} + 5\\mathbf{k}$ (with $\\gamma = 60^\\circ$)",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "5",
+    "5sqrt(2)",
+    "5"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-e9",
+  "topic": "vectors-3d",
+  "subtopic": "Vectors in 3D",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "Relative to a fixed origin $O$, the points $A$ and $B$ have position vectors $2\\mathbf{i} - \\mathbf{j} + 5\\mathbf{k}$ and $p\\mathbf{i} + 3\\mathbf{j} + \\mathbf{k}$, where $p$ is a positive constant. Given that $|\\overrightarrow{AB}| = 9$, (a) find the value of $p$, (b) find the unit vector in the direction of $\\overrightarrow{AB}$. The line $AB$ is extended beyond $B$ to the point $C$, so that $BC = 18$. (c) Find the position vector of $C$. Give your answer to (c) as your answer.",
+  "answer": "$23\\mathbf{i} + 11\\mathbf{j} - 7\\mathbf{k}$ ($p = 9$ and the unit vector is $\\dfrac{1}{9}(7\\mathbf{i} + 4\\mathbf{j} - 4\\mathbf{k})$)",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "23",
+    "11",
+    "-7"
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "vectors-3d-e10",
+  "topic": "vectors-3d",
+  "subtopic": "Solving geometric problems",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "Relative to a fixed origin $O$, the points $A$ and $B$ have position vectors $\\mathbf{a} = 8\\mathbf{i} - 4\\mathbf{j} + 12\\mathbf{k}$ and $\\mathbf{b} = 6\\mathbf{i} + 12\\mathbf{j} - 18\\mathbf{k}$. $M$ is the midpoint of $OA$, and $N$ is the point on $OB$ such that $ON : NB = 2 : 1$. The lines $AN$ and $BM$ meet at the point $X$, where $\\overrightarrow{AX} = \\lambda\\overrightarrow{AN}$ and $\\overrightarrow{BX} = \\mu\\overrightarrow{BM}$. (a) Write $\\overrightarrow{OX}$ in terms of $\\mathbf{a}$, $\\mathbf{b}$ and $\\lambda$, and also in terms of $\\mathbf{a}$, $\\mathbf{b}$ and $\\mu$. (b) Hence find the values of $\\lambda$ and $\\mu$. (c) Find the position vector of $X$ in terms of $\\mathbf{i}$, $\\mathbf{j}$ and $\\mathbf{k}$. Give your answer to (c) as your answer.",
+  "answer": "$5\\mathbf{i} + 5\\mathbf{j} - 6\\mathbf{k}$ ($\\lambda = \\dfrac{3}{4}$ and $\\mu = \\dfrac{1}{2}$, so $\\overrightarrow{OX} = \\dfrac{1}{4}\\mathbf{a} + \\dfrac{1}{2}\\mathbf{b}$)",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "5",
+    "5",
+    "-6"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-e11",
+  "topic": "vectors-3d",
+  "subtopic": "Solving geometric problems",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "The points $A$, $B$ and $C$ have coordinates $(1, -2, 3)$, $(3, 0, 4)$ and $(7, -4, 6)$. (a) Find the lengths of the three sides of triangle $ABC$. (b) Use the cosine rule to show that $\\cos BAC = \\dfrac{11}{21}$. (c) Find the exact area of triangle $ABC$. (d) Hence find the exact shortest distance from $C$ to the line through $A$ and $B$. Give your answer to (d) as your answer.",
+  "answer": "$\\dfrac{8\\sqrt{5}}{3}$ ($AB = 3$, $BC = 6$, $AC = 7$ and the area is $4\\sqrt{5}$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "8sqrt(5)/3"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(7^2 - (7*11/21)^2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-e12",
+  "topic": "vectors-3d",
+  "subtopic": "Solving geometric problems",
+  "set": "exam",
+  "marks": 10,
+  "calculator": false,
+  "question": "The quadrilateral $ABCD$ has vertices $A(1, 2, 0)$, $B(7, -1, 6)$, $C(9, 4, 2)$ and $D(7, 5, 0)$. (a) Show that $AB$ is parallel to $DC$, and find the ratio $AB : DC$. (b) Show that $AD = BC$. (c) State, with a reason, the type of quadrilateral that $ABCD$ is. (d) Find the area of $ABCD$. Give your answer to (d) as your answer.",
+  "answer": "$36$ square units ($\\overrightarrow{AB} = 3\\overrightarrow{DC}$ and $AD = BC = 3\\sqrt{5}$, so $ABCD$ is an isosceles trapezium; the parallel sides are $9$ and $3$ and the height is $6$)",
+  "accept": {
+   "kind": "number",
+   "value": 36
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.5*(9 + 3)*sqrt(45 - ((9 - 3)/2)^2)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "vectors-3d-e13",
+  "topic": "vectors-3d",
+  "subtopic": "Application to mechanics",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "Two drones, $A$ and $B$, fly with constant velocities. At time $t = 0$, $A$ is at the point with position vector $(2\\mathbf{j} + \\mathbf{k})$ m and $B$ is at the point with position vector $(9\\mathbf{i} + 2\\mathbf{j} + 10\\mathbf{k})$ m. The velocity of $A$ is $(3\\mathbf{i} + \\mathbf{j} + 4\\mathbf{k})$ m s$^{-1}$ and the velocity of $B$ is $(\\mathbf{i} + 2\\mathbf{j} + 2\\mathbf{k})$ m s$^{-1}$. (a) Find $\\overrightarrow{AB}$ in terms of $t$, where $t$ is in seconds and $t \\geqslant 0$. (b) Show that $AB^2 = 9t^2 - 72t + 162$. (c) Hence find the exact shortest distance between the drones, in metres, as a surd in its simplest form. Give your answer to (c) as your answer.",
+  "answer": "$3\\sqrt{2}$ m (when $t = 4$; $\\overrightarrow{AB} = (9 - 2t)\\mathbf{i} + t\\mathbf{j} + (9 - 2t)\\mathbf{k}$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "3sqrt(2)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((9 - 8)^2 + 4^2 + (9 - 8)^2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-e14",
+  "topic": "vectors-3d",
+  "subtopic": "Application to mechanics",
+  "set": "exam",
+  "marks": 10,
+  "calculator": false,
+  "question": "A particle of mass 3 kg moves under the action of two constant forces, $(5\\mathbf{i} + 2\\mathbf{j} - 4\\mathbf{k})$ N and $(\\mathbf{i} - 8\\mathbf{j} + 10\\mathbf{k})$ N. At time $t = 0$ the particle is at the point $A$ and has velocity $(-\\mathbf{i} + 3\\mathbf{j})$ m s$^{-1}$. When $t = 3$ seconds the particle is at the point $B$. (a) Find the acceleration of the particle. (b) Find the exact speed of the particle at $B$. (c) Find the exact distance $AB$, in metres, as a surd in its simplest form. Give your answer to (c) as your answer.",
+  "answer": "$3\\sqrt{13}$ m (the acceleration is $(2\\mathbf{i} - 2\\mathbf{j} + 2\\mathbf{k})$ m s$^{-2}$ and the speed at $B$ is $\\sqrt{70}$ m s$^{-1}$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "3sqrt(13)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((3*(5 - 1)/2)^2 + (3*(3 - 3)/2)^2 + (3*6/2)^2)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ }
+]

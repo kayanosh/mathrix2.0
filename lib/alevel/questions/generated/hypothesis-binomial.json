@@ -1,0 +1,1252 @@
+[
+ {
+  "id": "hypothesis-binomial-w5",
+  "topic": "hypothesis-binomial",
+  "subtopic": "Hypothesis testing",
+  "set": "warm-up",
+  "marks": 1,
+  "calculator": false,
+  "question": "A council says that 35% of its residents recycle glass. Leila believes that the true proportion, $p$, is higher than this. She plans to carry out a hypothesis test. Write down the alternative hypothesis for her test, as a single inequality for $p$.",
+  "answer": "$p > 0.35$",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     0.35,
+     null,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "hypothesis-binomial-w6",
+  "topic": "hypothesis-binomial",
+  "subtopic": "Hypothesis testing",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The $p$-value for the result of a one-tailed test is $0.027$. The null hypothesis is rejected if the $p$-value is less than the significance level. The significance level is $a$%, where $a$ is a whole number. Find the smallest value of $a$ for which the null hypothesis would be rejected.",
+  "answer": "$a = 3$, since the result is significant at any level above 2.7%",
+  "accept": {
+   "kind": "number",
+   "value": 3
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "hypothesis-binomial-w7",
+  "topic": "hypothesis-binomial",
+  "subtopic": "Finding critical values",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "A test of $\\text{H}_0: p = 0.45$ against $\\text{H}_1: p > 0.45$ uses a random sample of size 24, at the 5% significance level. The table gives some cumulative probabilities for $X \\sim \\mathrm{B}(24, 0.45)$. Find the critical value: the smallest value of $X$ for which $\\text{H}_0$ is rejected.",
+  "answer": "$16$, since $P(X \\geqslant 16) = 1 - 0.9731 = 0.0269 < 0.05$ but $P(X \\geqslant 15) = 1 - 0.9352 = 0.0648 > 0.05$",
+  "accept": {
+   "kind": "number",
+   "value": 16
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "x",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17"
+   ],
+   "rows": [
+    [
+     "P(X ≤ x)",
+     "0.8659",
+     "0.9352",
+     "0.9731",
+     "0.9905",
+     "0.9972"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "hypothesis-binomial-w8",
+  "topic": "hypothesis-binomial",
+  "subtopic": "One-tailed tests",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "A one-tailed test of $\\text{H}_0: p = 0.6$ against $\\text{H}_1: p < 0.6$ uses a random sample of size 15. There are 5 successes in the sample. Find the $p$-value for this result. Give your answer to 4 decimal places.",
+  "answer": "$0.0338$, which is $P(X \\leqslant 5)$ for $X \\sim \\mathrm{B}(15, 0.6)$",
+  "accept": {
+   "kind": "number",
+   "value": 0.0338333028843,
+   "dp": 4
+  },
+  "check": {
+   "kind": "binomial",
+   "n": 15,
+   "p": 0.6,
+   "from": 0,
+   "to": 5
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "hypothesis-binomial-w9",
+  "topic": "hypothesis-binomial",
+  "subtopic": "Two-tailed tests",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "A two-tailed test of $\\text{H}_0: p = 0.5$ against $\\text{H}_1: p \\neq 0.5$ uses a random sample of size 15. The critical region is $X \\leqslant 3$ or $X \\geqslant 12$. Find the actual significance level of the test, as a decimal. Give your answer to 4 decimal places.",
+  "answer": "$0.0352$. For $X \\sim \\mathrm{B}(15, 0.5)$, $P(X \\leqslant 3) = P(X \\geqslant 12) = 0.01758$, and the actual significance level is the total of the two",
+  "accept": {
+   "kind": "number",
+   "value": 0.03515625,
+   "dp": 4
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*(1 + 15 + 105 + 455)/2^15"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "hypothesis-binomial-w10",
+  "topic": "hypothesis-binomial",
+  "subtopic": "Two-tailed tests",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "A test of $\\text{H}_0: p = 0.45$ against $\\text{H}_1: p \\neq 0.45$ is carried out at the 10% significance level, with 5% in each tail. The random sample has size 40, and 12 successes are observed. For $X \\sim \\mathrm{B}(40, 0.45)$, $P(X \\leqslant 12) = 0.0386$. State, in terms of $\\text{H}_0$, the conclusion of the test.",
+  "answer": "Reject $\\text{H}_0$, since $0.0386 < 0.05$: there is evidence that $p$ is not $0.45$.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "reject"
+    ],
+    [
+     "sufficient evidence"
+    ],
+    [
+     "enough evidence"
+    ],
+    [
+     "significant evidence"
+    ],
+    [
+     "is significant"
+    ],
+    [
+     "evidence that"
+    ],
+    [
+     "evidence to suggest"
+    ],
+    [
+     "evidence to support"
+    ],
+    [
+     "accept h1"
+    ],
+    [
+     "accept h 1"
+    ],
+    [
+     "accept the alternative"
+    ]
+   ],
+   "not": [
+    "not reject",
+    "not rejected",
+    "t reject",
+    "t rejected",
+    "not be rejected",
+    "t be rejected",
+    "cannot reject",
+    "cannot be rejected",
+    "not to reject",
+    "never reject",
+    "fail to reject",
+    "fails to reject",
+    "failed to reject",
+    "failing to reject",
+    "no reason to reject",
+    "unable to reject",
+    "insufficient",
+    "insignificant",
+    "not enough",
+    "t enough",
+    "not sufficient",
+    "t sufficient",
+    "not significant",
+    "t significant",
+    "not evidence",
+    "t evidence",
+    "no evidence",
+    "no significant",
+    "no sufficient",
+    "no strong",
+    "no real",
+    "little evidence",
+    "not have",
+    "t have",
+    "not provide",
+    "t provide",
+    "not support",
+    "t support",
+    "not show",
+    "t show",
+    "not suggest",
+    "t suggest",
+    "accept h0",
+    "accept h 0",
+    "accept h₀",
+    "accept the null",
+    "accept null",
+    "accept text h 0",
+    "accept mathrm h 0",
+    "accepted h0",
+    "h0 is accepted",
+    "h 0 is accepted",
+    "null hypothesis is accepted",
+    "h0 is true",
+    "h 0 is true",
+    "null hypothesis is true",
+    "has not",
+    "hasn t",
+    "have not",
+    "haven t",
+    "reject h1",
+    "reject h 1",
+    "reject text h 1",
+    "reject the alternative",
+    "reject alternative",
+    "h1 is rejected",
+    "h 1 is rejected",
+    "reject the claim",
+    "reject the belief",
+    "reject her",
+    "reject his",
+    "reject their"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "hypothesis-binomial-p5",
+  "topic": "hypothesis-binomial",
+  "subtopic": "Hypothesis testing",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "Finlay tests $\\text{H}_0: p = 0.4$ against $\\text{H}_1: p > 0.4$ at the 5% significance level. In a random sample of size 25 he observes 14 successes. He writes: \"$X \\sim \\mathrm{B}(25, 0.4)$ and $P(X = 14) = 0.0434$. This is less than 0.05, so I reject $\\text{H}_0$.\" (a) Explain the mistake in Finlay's working. (b) Find the probability that he should have compared with 0.05, and state the correct conclusion. Give the probability in (b) as your answer, to 4 decimal places.",
+  "answer": "$0.0778$. (a) He found the probability of exactly 14 successes. He needs the probability of a result at least as extreme as 14. (b) $P(X \\geqslant 14) = 1 - P(X \\leqslant 13) = 0.0778 > 0.05$, so he should not reject $\\text{H}_0$",
+  "accept": {
+   "kind": "number",
+   "value": 0.07780106386707293,
+   "dp": 4
+  },
+  "check": {
+   "kind": "binomial",
+   "n": 25,
+   "p": 0.4,
+   "from": 14,
+   "to": 25
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "hypothesis-binomial-p6",
+  "topic": "hypothesis-binomial",
+  "subtopic": "Hypothesis testing",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "It is known that 15% of the adults in a country are vegetarian. Zara believes that the proportion in her own city is lower. She takes a random sample of 40 adults from the city, to carry out a hypothesis test. She writes: \"$\\text{H}_0: p < 0.15$, $\\text{H}_1: p = 0.15$, where $p$ is the proportion of the 40 adults in my sample who are vegetarian.\" Explain two mistakes that Zara has made, and write out her hypotheses correctly.",
+  "answer": "Mistake 1: the hypotheses are the wrong way round. The null hypothesis must give $p$ one exact value, and Zara's belief that $p$ is lower is the alternative hypothesis. Mistake 2: $p$ must be the proportion of the whole population (all the adults in the city), not of the sample. Correct version: $\\text{H}_0: p = 0.15$, $\\text{H}_1: p < 0.15$, where $p$ is the proportion of all the adults in the city who are vegetarian.",
+  "accept": {
+   "kind": "self"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "hypothesis-binomial-p7",
+  "topic": "hypothesis-binomial",
+  "subtopic": "Hypothesis testing",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "A delivery company claims that 90% of its parcels arrive on time. A customer suspects that the true percentage is lower. In a random sample of 30 parcels, 23 arrive on time. Find the $p$-value for a test of the customer's suspicion: the probability, if the claim is true, of a result at least as extreme as this one. Give your answer to 4 decimal places.",
+  "answer": "$0.0258$. If $Y$ is the number of late parcels, 7 are late and $Y \\sim \\mathrm{B}(30, 0.1)$, so the $p$-value is $P(Y \\geqslant 7) = 1 - P(Y \\leqslant 6)$. (This is the same as $P(X \\leqslant 23)$ for $X \\sim \\mathrm{B}(30, 0.9)$.)",
+  "accept": {
+   "kind": "number",
+   "value": 0.0258267886619,
+   "dp": 4
+  },
+  "check": {
+   "kind": "binomial",
+   "n": 30,
+   "p": 0.1,
+   "from": 7,
+   "to": 30
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "hypothesis-binomial-p8",
+  "topic": "hypothesis-binomial",
+  "subtopic": "Finding critical values",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "A company says that 30% of its customers are students. A manager believes that the true percentage is lower than this. She plans to ask a random sample of 50 customers whether they are students, and to carry out a one-tailed test at the 1% significance level. The random variable $X$ is the number of students in the sample. Find the critical region for the test, as a single inequality for $X$.",
+  "answer": "$X \\leqslant 7$. For $X \\sim \\mathrm{B}(50, 0.3)$, $P(X \\leqslant 7) = 0.0073 < 0.01$ but $P(X \\leqslant 8) = 0.0183 > 0.01$",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     null,
+     7,
+     false,
+     true
+    ]
+   ],
+   "discrete": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "hypothesis-binomial-p9",
+  "topic": "hypothesis-binomial",
+  "subtopic": "Finding critical values",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "A two-tailed test of $\\text{H}_0: p = 0.45$ against $\\text{H}_1: p \\neq 0.45$ is carried out at the 5% significance level, using $X \\sim \\mathrm{B}(40, p)$. The probability in each tail must be no more than 2.5%. The critical region is $X \\leqslant a$ or $X \\geqslant b$, and is as large as possible. Find the value of $b$.",
+  "answer": "$b = 25$, since $P(X \\geqslant 25) = 0.0196 < 0.025$ but $P(X \\geqslant 24) = 0.0405 > 0.025$",
+  "accept": {
+   "kind": "number",
+   "value": 25
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "hypothesis-binomial-p10",
+  "topic": "hypothesis-binomial",
+  "subtopic": "One-tailed tests",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "Last year, 35% of the staff in a large office cycled to work. Since then a cycle path has closed. This year, in a random sample of 18 of the staff, 3 cycle to work. Carry out a one-tailed test, at the 10% significance level, of whether the proportion of staff who cycle to work has decreased. State your hypotheses clearly, and give your conclusion in terms of $\\text{H}_0$.",
+  "answer": "Reject $\\text{H}_0$. $\\text{H}_0: p = 0.35$, $\\text{H}_1: p < 0.35$, where $p$ is the proportion of all the staff who cycle to work. With $X \\sim \\mathrm{B}(18, 0.35)$, $P(X \\leqslant 3) = 0.0783 < 0.1$, so there is evidence that the proportion has decreased.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "reject"
+    ],
+    [
+     "sufficient evidence"
+    ],
+    [
+     "enough evidence"
+    ],
+    [
+     "significant evidence"
+    ],
+    [
+     "is significant"
+    ],
+    [
+     "evidence that"
+    ],
+    [
+     "evidence to suggest"
+    ],
+    [
+     "evidence to support"
+    ],
+    [
+     "accept h1"
+    ],
+    [
+     "accept h 1"
+    ],
+    [
+     "accept the alternative"
+    ],
+    [
+     "evidence",
+     "decrease"
+    ],
+    [
+     "evidence",
+     "fallen"
+    ]
+   ],
+   "not": [
+    "not reject",
+    "not rejected",
+    "t reject",
+    "t rejected",
+    "not be rejected",
+    "t be rejected",
+    "cannot reject",
+    "cannot be rejected",
+    "not to reject",
+    "never reject",
+    "fail to reject",
+    "fails to reject",
+    "failed to reject",
+    "failing to reject",
+    "no reason to reject",
+    "unable to reject",
+    "insufficient",
+    "insignificant",
+    "not enough",
+    "t enough",
+    "not sufficient",
+    "t sufficient",
+    "not significant",
+    "t significant",
+    "not evidence",
+    "t evidence",
+    "no evidence",
+    "no significant",
+    "no sufficient",
+    "no strong",
+    "no real",
+    "little evidence",
+    "not have",
+    "t have",
+    "not provide",
+    "t provide",
+    "not support",
+    "t support",
+    "not show",
+    "t show",
+    "not suggest",
+    "t suggest",
+    "accept h0",
+    "accept h 0",
+    "accept h₀",
+    "accept the null",
+    "accept null",
+    "accept text h 0",
+    "accept mathrm h 0",
+    "accepted h0",
+    "h0 is accepted",
+    "h 0 is accepted",
+    "null hypothesis is accepted",
+    "h0 is true",
+    "h 0 is true",
+    "null hypothesis is true",
+    "has not",
+    "hasn t",
+    "have not",
+    "haven t",
+    "reject h1",
+    "reject h 1",
+    "reject text h 1",
+    "reject the alternative",
+    "reject alternative",
+    "h1 is rejected",
+    "h 1 is rejected",
+    "reject the claim",
+    "reject the belief",
+    "reject her",
+    "reject his",
+    "reject their"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "hypothesis-binomial-p11",
+  "topic": "hypothesis-binomial",
+  "subtopic": "Two-tailed tests",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "A seed company says that 45% of the flowers from its seed mix are yellow. Callum wants to test whether this percentage is correct. He grows a random sample of 24 flowers from the mix, and 6 of them are yellow. Carry out a two-tailed test at the 5% significance level, with 2.5% in each tail. State your hypotheses clearly, and give your conclusion in terms of $\\text{H}_0$.",
+  "answer": "Do not reject $\\text{H}_0$. $\\text{H}_0: p = 0.45$, $\\text{H}_1: p \\neq 0.45$, where $p$ is the proportion of all the flowers from the mix that are yellow. With $X \\sim \\mathrm{B}(24, 0.45)$, $P(X \\leqslant 6) = 0.0364 > 0.025$, so there is insufficient evidence that the percentage is wrong.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "not reject"
+    ],
+    [
+     "don t reject"
+    ],
+    [
+     "can t reject"
+    ],
+    [
+     "shouldn t reject"
+    ],
+    [
+     "won t reject"
+    ],
+    [
+     "doesn t reject"
+    ],
+    [
+     "not be rejected"
+    ],
+    [
+     "isn t rejected"
+    ],
+    [
+     "shouldn t be rejected"
+    ],
+    [
+     "can t be rejected"
+    ],
+    [
+     "fail to reject"
+    ],
+    [
+     "fails to reject"
+    ],
+    [
+     "failed to reject"
+    ],
+    [
+     "no reason to reject"
+    ],
+    [
+     "unable to reject"
+    ],
+    [
+     "insufficient"
+    ],
+    [
+     "not enough evidence"
+    ],
+    [
+     "t enough evidence"
+    ],
+    [
+     "not sufficient evidence"
+    ],
+    [
+     "t sufficient evidence"
+    ],
+    [
+     "not have enough evidence"
+    ],
+    [
+     "not have sufficient evidence"
+    ],
+    [
+     "no evidence"
+    ],
+    [
+     "no significant evidence"
+    ],
+    [
+     "no sufficient evidence"
+    ],
+    [
+     "not significant"
+    ],
+    [
+     "t significant"
+    ],
+    [
+     "insignificant"
+    ],
+    [
+     "accept h0"
+    ],
+    [
+     "accept h 0"
+    ],
+    [
+     "accept h₀"
+    ],
+    [
+     "accept the null"
+    ],
+    [
+     "accept null"
+    ],
+    [
+     "accept text h 0"
+    ],
+    [
+     "accept mathrm h 0"
+    ],
+    [
+     "h0 is accepted"
+    ],
+    [
+     "h 0 is accepted"
+    ],
+    [
+     "null hypothesis is accepted"
+    ]
+   ],
+   "not": [
+    "not reject h1",
+    "not reject h 1",
+    "t reject h1",
+    "t reject h 1",
+    "not reject the alternative",
+    "to reject h1",
+    "to reject h 1",
+    "to reject the alternative",
+    "so reject",
+    "therefore reject",
+    "hence reject",
+    "thus reject",
+    "we reject",
+    "i reject",
+    "must reject",
+    "should reject",
+    "can reject",
+    "is rejected",
+    "should be rejected",
+    "can be rejected",
+    "must be rejected",
+    "h0 rejected",
+    "not accept h0",
+    "not accept h 0",
+    "t accept h0",
+    "t accept h 0",
+    "not accept the null",
+    "t accept the null",
+    "not insignificant"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "hypothesis-binomial-p12",
+  "topic": "hypothesis-binomial",
+  "subtopic": "Two-tailed tests",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "In the past, 25% of the entries to a photography competition were in black and white. Kofi tests, at the 5% significance level, whether this proportion has changed. In a random sample of 28 of this year's entries, 12 are in black and white. He writes: \"$P(X \\geqslant 12) = 0.0294$, which is less than 0.05, so I reject $\\text{H}_0$.\" (a) Explain the mistake Kofi has made. (b) The $p$-value of a two-tailed test is twice the probability in the tail that contains the observed value. Find the $p$-value for Kofi's test, and state the correct conclusion. Give the $p$-value in (b) as your answer, to 3 significant figures.",
+  "answer": "$0.0588$. (a) He is testing for a change in either direction, so the test is two-tailed. He should have compared $0.0294$ with 0.025, not 0.05. (b) With $X \\sim \\mathrm{B}(28, 0.25)$, the $p$-value is $2 \\times P(X \\geqslant 12) = 2 \\times 0.02941 = 0.0588 > 0.05$, so he should not reject $\\text{H}_0$: there is insufficient evidence that the proportion has changed",
+  "accept": {
+   "kind": "number",
+   "value": 0.05882205,
+   "sf": 3
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "hypothesis-binomial-e5",
+  "topic": "hypothesis-binomial",
+  "subtopic": "Hypothesis testing",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "In a taste test, each person is given three cups of cola. Two cups contain the same brand and the third contains a different brand. The person has to say which cup is different. A researcher believes that people do better than they would by guessing. Of a random sample of 24 people, 13 choose the correct cup. (a) Write down suitable null and alternative hypotheses, defining any parameter you use. (b) Find the $p$-value for this result, to 3 significant figures. (c) State, with reasons, the conclusion of the test at the 5% significance level, and whether it would be different at the 1% level. Give your answer to (b) as your answer.",
+  "answer": "$0.0284$. (a) $\\text{H}_0: p = \\frac{1}{3}$, $\\text{H}_1: p > \\frac{1}{3}$, where $p$ is the probability that a person chooses the correct cup. (b) With $X \\sim \\mathrm{B}(24, \\frac{1}{3})$, $P(X \\geqslant 13) = 1 - P(X \\leqslant 12)$. (c) $0.0284 < 0.05$, so reject $\\text{H}_0$ at the 5% level: there is evidence that people do better than by guessing. $0.0284 > 0.01$, so $\\text{H}_0$ would not be rejected at the 1% level",
+  "accept": {
+   "kind": "number",
+   "value": 0.028441128095,
+   "sf": 3
+  },
+  "check": {
+   "kind": "binomial",
+   "n": 24,
+   "p": 0.3333333333333333,
+   "from": 13,
+   "to": 24
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "hypothesis-binomial-e6",
+  "topic": "hypothesis-binomial",
+  "subtopic": "Hypothesis testing",
+  "set": "exam",
+  "marks": 6,
+  "calculator": true,
+  "question": "A gardening website says that 30% of the seeds of a certain plant germinate. Hamid believes that the proportion is lower. He tests $\\text{H}_0: p = 0.3$ against $\\text{H}_1: p < 0.3$ at the 5% significance level, by planting a random sample of $n$ seeds. (a) Show that, if $n = 6$, he cannot reject $\\text{H}_0$ whatever the result. (b) Find the smallest value of $n$ for which it is possible for the test to reject $\\text{H}_0$. Give your answer to (b) as your answer.",
+  "answer": "$n = 9$. (a) The most extreme result is that no seeds germinate, with probability $0.7^6 = 0.118 > 0.05$. (b) He needs $0.7^n < 0.05$: $0.7^8 = 0.0576$ but $0.7^9 = 0.0404$",
+  "accept": {
+   "kind": "number",
+   "value": 9
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "hypothesis-binomial-e7",
+  "topic": "hypothesis-binomial",
+  "subtopic": "Hypothesis testing",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "In the past, 45% of the customers of a phone company renewed their contracts. After a new offer, a random sample of 30 customers is taken, and 19 of them renew. (a) Explain what is meant by a 5% significance level. (b) Grace tests, at the 5% significance level, whether the proportion of customers who renew has increased. Carry out her test, stating your hypotheses clearly. (c) Theo uses the same sample to test, at the 5% significance level, whether the proportion has changed. His test is two-tailed, with 2.5% in each tail. State, in terms of $\\text{H}_0$, the conclusion of Theo's test, with a reason. Give the conclusion of Theo's test in (c) as your answer.",
+  "answer": "Do not reject $\\text{H}_0$. (a) If $\\text{H}_0$ is true, the probability of rejecting it by mistake is at most 5%. (b) $\\text{H}_0: p = 0.45$, $\\text{H}_1: p > 0.45$, where $p$ is the proportion of all customers who renew. With $X \\sim \\mathrm{B}(30, 0.45)$, $P(X \\geqslant 19) = 0.0334 < 0.05$, so Grace rejects $\\text{H}_0$: there is evidence that the proportion has increased. (c) $0.0334 > 0.025$, so in Theo's test there is insufficient evidence that the proportion has changed.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "not reject"
+    ],
+    [
+     "don t reject"
+    ],
+    [
+     "can t reject"
+    ],
+    [
+     "shouldn t reject"
+    ],
+    [
+     "won t reject"
+    ],
+    [
+     "doesn t reject"
+    ],
+    [
+     "not be rejected"
+    ],
+    [
+     "isn t rejected"
+    ],
+    [
+     "shouldn t be rejected"
+    ],
+    [
+     "can t be rejected"
+    ],
+    [
+     "fail to reject"
+    ],
+    [
+     "fails to reject"
+    ],
+    [
+     "failed to reject"
+    ],
+    [
+     "no reason to reject"
+    ],
+    [
+     "unable to reject"
+    ],
+    [
+     "insufficient"
+    ],
+    [
+     "not enough evidence"
+    ],
+    [
+     "t enough evidence"
+    ],
+    [
+     "not sufficient evidence"
+    ],
+    [
+     "t sufficient evidence"
+    ],
+    [
+     "not have enough evidence"
+    ],
+    [
+     "not have sufficient evidence"
+    ],
+    [
+     "no evidence"
+    ],
+    [
+     "no significant evidence"
+    ],
+    [
+     "no sufficient evidence"
+    ],
+    [
+     "not significant"
+    ],
+    [
+     "t significant"
+    ],
+    [
+     "insignificant"
+    ],
+    [
+     "accept h0"
+    ],
+    [
+     "accept h 0"
+    ],
+    [
+     "accept h₀"
+    ],
+    [
+     "accept the null"
+    ],
+    [
+     "accept null"
+    ],
+    [
+     "accept text h 0"
+    ],
+    [
+     "accept mathrm h 0"
+    ],
+    [
+     "h0 is accepted"
+    ],
+    [
+     "h 0 is accepted"
+    ],
+    [
+     "null hypothesis is accepted"
+    ]
+   ],
+   "not": [
+    "not reject h1",
+    "not reject h 1",
+    "t reject h1",
+    "t reject h 1",
+    "not reject the alternative",
+    "to reject h1",
+    "to reject h 1",
+    "to reject the alternative",
+    "so reject",
+    "therefore reject",
+    "hence reject",
+    "thus reject",
+    "we reject",
+    "i reject",
+    "must reject",
+    "should reject",
+    "can reject",
+    "is rejected",
+    "should be rejected",
+    "can be rejected",
+    "must be rejected",
+    "h0 rejected",
+    "not accept h0",
+    "not accept h 0",
+    "t accept h0",
+    "t accept h 0",
+    "not accept the null",
+    "t accept the null",
+    "not insignificant"
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "hypothesis-binomial-e8",
+  "topic": "hypothesis-binomial",
+  "subtopic": "Finding critical values",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A test of $\\text{H}_0: p = 0.4$ against $\\text{H}_1: p \\neq 0.4$ uses a random sample of size 35, and $X$ is the number of successes in the sample. The significance level is 5%, and the probability in each tail should be as close as possible to 2.5%. It may be more or less than 2.5%. (a) Find the critical region for $X$. (b) Find the actual significance level of the test. (c) Explain why someone who wanted a significance level of no more than 5% would not use this critical region. Give your answer to (a) as your answer, as two inequalities joined by \"or\".",
+  "answer": "$X \\leqslant 8 \\text{ or } X \\geqslant 20$. (a) For $X \\sim \\mathrm{B}(35, 0.4)$: $P(X \\leqslant 8) = 0.0260$ is closer to 0.025 than $P(X \\leqslant 7) = 0.0102$, and $P(X \\geqslant 20) = 0.0300$ is closer than $P(X \\geqslant 21) = 0.0133$. (b) $0.0260 + 0.0300 = 0.0560$, or 5.6%. (c) The probability of rejecting $\\text{H}_0$ when it is true is 5.6%, which is more than 5%",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     null,
+     8,
+     false,
+     true
+    ],
+    [
+     20,
+     null,
+     true,
+     false
+    ]
+   ],
+   "discrete": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "hypothesis-binomial-e9",
+  "topic": "hypothesis-binomial",
+  "subtopic": "Finding critical values",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "A machine makes sweets, and 30% of them are meant to be red. An inspector suspects that the proportion of red sweets, $p$, is lower. She will take a random sample of $n$ sweets and will reject $\\text{H}_0: p = 0.3$ if 2 or fewer of the sweets are red. (a) Write down the alternative hypothesis. (b) For $n = 15$, find the actual significance level of the test. (c) Find the smallest value of $n$ for which the actual significance level is less than 5%. Give your answer to (c) as your answer.",
+  "answer": "$n = 19$. (a) $\\text{H}_1: p < 0.3$. (b) $P(X \\leqslant 2) = 0.127$ for $X \\sim \\mathrm{B}(15, 0.3)$. (c) $P(X \\leqslant 2) = 0.0600$ for $n = 18$ and $0.0462$ for $n = 19$",
+  "accept": {
+   "kind": "number",
+   "value": 19
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "hypothesis-binomial-e10",
+  "topic": "hypothesis-binomial",
+  "subtopic": "Finding critical values",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "In the past, 15% of the patients at a dental surgery missed their appointments. The surgery stops sending reminders, and the receptionist believes that the proportion has gone up. She takes a random sample of 50 appointments, and $X$ is the number that were missed. (a) Write down suitable hypotheses, defining any parameter you use. (b) Find the critical region for a test at the 5% significance level, as a single inequality for $X$. (c) Find the actual significance level of the test. (d) In the sample, 14 appointments were missed. State, with a reason and in context, the conclusion of the test. Give your answer to (b) as your answer.",
+  "answer": "$X \\geqslant 13$. (a) $\\text{H}_0: p = 0.15$, $\\text{H}_1: p > 0.15$, where $p$ is the proportion of all appointments that are missed. (b) For $X \\sim \\mathrm{B}(50, 0.15)$, $P(X \\geqslant 13) = 0.0301 < 0.05$ but $P(X \\geqslant 12) = 0.0628 > 0.05$. (c) $0.0301$, or 3.01%. (d) 14 is in the critical region, so reject $\\text{H}_0$: there is evidence that the proportion of missed appointments has gone up",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     13,
+     null,
+     true,
+     false
+    ]
+   ],
+   "discrete": true
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "hypothesis-binomial-e11",
+  "topic": "hypothesis-binomial",
+  "subtopic": "One-tailed tests",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A museum finds that 20% of its visitors pay for an audio guide. It puts up new posters to advertise the guide. In a random sample of 60 visitors after this, 17 pay for a guide. (a) Write down suitable hypotheses for a test of whether the proportion of visitors who pay for a guide has increased, defining any parameter you use. (b) Carry out the test at the 5% significance level. (c) Find the smallest number of visitors in the sample paying for a guide that would have led to the opposite conclusion. Give your conclusion to (b), in terms of $\\text{H}_0$, as your answer.",
+  "answer": "Do not reject $\\text{H}_0$. (a) $\\text{H}_0: p = 0.2$, $\\text{H}_1: p > 0.2$, where $p$ is the proportion of all visitors who pay for a guide. (b) With $X \\sim \\mathrm{B}(60, 0.2)$, $P(X \\geqslant 17) = 0.0772 > 0.05$, so there is insufficient evidence that the proportion has increased. (c) 18, since $P(X \\geqslant 18) = 0.0427 < 0.05$.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "not reject"
+    ],
+    [
+     "don t reject"
+    ],
+    [
+     "can t reject"
+    ],
+    [
+     "shouldn t reject"
+    ],
+    [
+     "won t reject"
+    ],
+    [
+     "doesn t reject"
+    ],
+    [
+     "not be rejected"
+    ],
+    [
+     "isn t rejected"
+    ],
+    [
+     "shouldn t be rejected"
+    ],
+    [
+     "can t be rejected"
+    ],
+    [
+     "fail to reject"
+    ],
+    [
+     "fails to reject"
+    ],
+    [
+     "failed to reject"
+    ],
+    [
+     "no reason to reject"
+    ],
+    [
+     "unable to reject"
+    ],
+    [
+     "insufficient"
+    ],
+    [
+     "not enough evidence"
+    ],
+    [
+     "t enough evidence"
+    ],
+    [
+     "not sufficient evidence"
+    ],
+    [
+     "t sufficient evidence"
+    ],
+    [
+     "not have enough evidence"
+    ],
+    [
+     "not have sufficient evidence"
+    ],
+    [
+     "no evidence"
+    ],
+    [
+     "no significant evidence"
+    ],
+    [
+     "no sufficient evidence"
+    ],
+    [
+     "not significant"
+    ],
+    [
+     "t significant"
+    ],
+    [
+     "insignificant"
+    ],
+    [
+     "accept h0"
+    ],
+    [
+     "accept h 0"
+    ],
+    [
+     "accept h₀"
+    ],
+    [
+     "accept the null"
+    ],
+    [
+     "accept null"
+    ],
+    [
+     "accept text h 0"
+    ],
+    [
+     "accept mathrm h 0"
+    ],
+    [
+     "h0 is accepted"
+    ],
+    [
+     "h 0 is accepted"
+    ],
+    [
+     "null hypothesis is accepted"
+    ]
+   ],
+   "not": [
+    "not reject h1",
+    "not reject h 1",
+    "t reject h1",
+    "t reject h 1",
+    "not reject the alternative",
+    "to reject h1",
+    "to reject h 1",
+    "to reject the alternative",
+    "so reject",
+    "therefore reject",
+    "hence reject",
+    "thus reject",
+    "we reject",
+    "i reject",
+    "must reject",
+    "should reject",
+    "can reject",
+    "is rejected",
+    "should be rejected",
+    "can be rejected",
+    "must be rejected",
+    "h0 rejected",
+    "not accept h0",
+    "not accept h 0",
+    "t accept h0",
+    "t accept h 0",
+    "not accept the null",
+    "t accept the null",
+    "not insignificant"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "hypothesis-binomial-e12",
+  "topic": "hypothesis-binomial",
+  "subtopic": "One-tailed tests",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A game app says that 25% of its mystery boxes contain a gold coin. Nadia believes that the true proportion, $p$, is higher. She tests $\\text{H}_0: p = 0.25$ against $\\text{H}_1: p > 0.25$ at the 5% significance level. (a) She opens a random sample of 20 boxes, and 8 contain a gold coin. Carry out the test. (b) She then opens another random sample of 20 boxes, and 8 of these also contain a gold coin. She does the test again, using all 40 boxes as one sample. Find the $p$-value for this test, and state the conclusion. (c) The proportion with a gold coin was the same in both samples. Explain why the two tests can still have different conclusions. Give the $p$-value in (b) as your answer, to 4 decimal places.",
+  "answer": "$0.0262$. (a) With $X \\sim \\mathrm{B}(20, 0.25)$, $P(X \\geqslant 8) = 0.1018 > 0.05$: do not reject $\\text{H}_0$. (b) With $Y \\sim \\mathrm{B}(40, 0.25)$, $P(Y \\geqslant 16) = 0.0262 < 0.05$: reject $\\text{H}_0$, as there is evidence that the proportion is higher than 25%. (c) In a larger sample, a proportion as far from 25% as this is less likely to happen by chance, so it is stronger evidence",
+  "accept": {
+   "kind": "number",
+   "value": 0.02624488,
+   "dp": 4
+  },
+  "check": {
+   "kind": "binomial",
+   "n": 40,
+   "p": 0.25,
+   "from": 16,
+   "to": 40
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "hypothesis-binomial-e13",
+  "topic": "hypothesis-binomial",
+  "subtopic": "One-tailed tests",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A bus company states that 70% of its passengers are satisfied with the service. A local newspaper believes that the true proportion is lower. It asks a random sample of 30 passengers, and 15 of them say that they are satisfied. (a) State one assumption needed to model the number of satisfied passengers in the sample by a binomial distribution. (b) Test the newspaper's belief at the 5% significance level. State your hypotheses clearly, and give your conclusion in terms of $\\text{H}_0$ and in context. (c) State, with a reason, whether your conclusion would be the same at the 1% significance level. Give your conclusion to (b) as your answer.",
+  "answer": "Reject $\\text{H}_0$. (a) For example, each passenger's answer is independent of the others. (b) $\\text{H}_0: p = 0.7$, $\\text{H}_1: p < 0.7$, where $p$ is the proportion of all passengers who are satisfied. With $X \\sim \\mathrm{B}(30, 0.7)$, $P(X \\leqslant 15) = 0.0169 < 0.05$, so there is evidence that fewer than 70% of passengers are satisfied. (c) No: $0.0169 > 0.01$, so at the 1% level $\\text{H}_0$ would not be rejected.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "reject"
+    ],
+    [
+     "sufficient evidence"
+    ],
+    [
+     "enough evidence"
+    ],
+    [
+     "significant evidence"
+    ],
+    [
+     "is significant"
+    ],
+    [
+     "evidence that"
+    ],
+    [
+     "evidence to suggest"
+    ],
+    [
+     "evidence to support"
+    ],
+    [
+     "accept h1"
+    ],
+    [
+     "accept h 1"
+    ],
+    [
+     "accept the alternative"
+    ],
+    [
+     "evidence",
+     "lower"
+    ],
+    [
+     "evidence",
+     "fewer"
+    ],
+    [
+     "evidence",
+     "less than"
+    ]
+   ],
+   "not": [
+    "not reject",
+    "not rejected",
+    "t reject",
+    "t rejected",
+    "not be rejected",
+    "t be rejected",
+    "cannot reject",
+    "cannot be rejected",
+    "not to reject",
+    "never reject",
+    "fail to reject",
+    "fails to reject",
+    "failed to reject",
+    "failing to reject",
+    "no reason to reject",
+    "unable to reject",
+    "insufficient",
+    "insignificant",
+    "not enough",
+    "t enough",
+    "not sufficient",
+    "t sufficient",
+    "not significant",
+    "t significant",
+    "not evidence",
+    "t evidence",
+    "no evidence",
+    "no significant",
+    "no sufficient",
+    "no strong",
+    "no real",
+    "little evidence",
+    "not have",
+    "t have",
+    "not provide",
+    "t provide",
+    "not support",
+    "t support",
+    "not show",
+    "t show",
+    "not suggest",
+    "t suggest",
+    "accept h0",
+    "accept h 0",
+    "accept h₀",
+    "accept the null",
+    "accept null",
+    "accept text h 0",
+    "accept mathrm h 0",
+    "accepted h0",
+    "h0 is accepted",
+    "h 0 is accepted",
+    "null hypothesis is accepted",
+    "h0 is true",
+    "h 0 is true",
+    "null hypothesis is true",
+    "has not",
+    "hasn t",
+    "have not",
+    "haven t",
+    "reject h1",
+    "reject h 1",
+    "reject text h 1",
+    "reject the alternative",
+    "reject alternative",
+    "h1 is rejected",
+    "h 1 is rejected",
+    "reject the claim",
+    "reject the belief",
+    "reject her",
+    "reject his",
+    "reject their"
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "hypothesis-binomial-e14",
+  "topic": "hypothesis-binomial",
+  "subtopic": "Two-tailed tests",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A report says that 30% of the teenagers in a region play a musical instrument. Ingrid wants to test whether this is true for the teenagers in her town. She will ask a random sample of 45 teenagers, and $X$ is the number who play an instrument. (a) Write down suitable hypotheses for a two-tailed test, defining any parameter you use. (b) Find the critical region for a test at the 5% significance level. The probability in each tail should be as large as possible, but no more than 2.5%. (c) Find the actual significance level of the test. (d) In the sample, 8 teenagers play an instrument. State, with a reason and in context, the conclusion of the test. Give your answer to (c) as your answer, as a decimal to 3 significant figures.",
+  "answer": "$0.0344$. (a) $\\text{H}_0: p = 0.3$, $\\text{H}_1: p \\neq 0.3$, where $p$ is the proportion of all the teenagers in the town who play an instrument. (b) $X \\leqslant 7$ or $X \\geqslant 21$: for $X \\sim \\mathrm{B}(45, 0.3)$, $P(X \\leqslant 7) = 0.02087$ but $P(X \\leqslant 8) = 0.0471$; $P(X \\geqslant 21) = 0.01352$ but $P(X \\geqslant 20) = 0.0283$. (c) $0.02087 + 0.01352 = 0.0344$. (d) 8 is not in the critical region, so do not reject $\\text{H}_0$: there is insufficient evidence that the proportion in the town is different from 30%",
+  "accept": {
+   "kind": "number",
+   "value": 0.03438804,
+   "sf": 3
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ }
+]

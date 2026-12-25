@@ -1,0 +1,1913 @@
+[
+ {
+  "id": "correlation-w7",
+  "topic": "correlation",
+  "subtopic": "Correlation",
+  "set": "warm-up",
+  "marks": 1,
+  "calculator": false,
+  "question": "The scatter diagram shows the distance, $d$ km, that each of 10 students lives from school and their score, $s$ marks, in a spelling test. Describe the correlation between $d$ and $s$.",
+  "answer": "No correlation: the points show no pattern, so a student's score does not seem to be linked to how far away they live",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "no correlation"
+    ],
+    [
+     "no linear correlation"
+    ],
+    [
+     "no apparent correlation"
+    ],
+    [
+     "no clear correlation"
+    ],
+    [
+     "no obvious correlation"
+    ],
+    [
+     "no real correlation"
+    ],
+    [
+     "no significant correlation"
+    ],
+    [
+     "no visible correlation"
+    ],
+    [
+     "little or no correlation"
+    ],
+    [
+     "zero correlation"
+    ],
+    [
+     "no positive or negative correlation"
+    ],
+    [
+     "not correlated"
+    ],
+    [
+     "uncorrelated"
+    ],
+    [
+     "isn t any correlation"
+    ],
+    [
+     "is not any correlation"
+    ],
+    [
+     "not any correlation"
+    ],
+    [
+     "no relationship"
+    ],
+    [
+     "no link"
+    ],
+    [
+     "no pattern"
+    ],
+    [
+     "random"
+    ],
+    [
+     "no association"
+    ],
+    [
+     "none"
+    ]
+   ]
+  },
+  "diagram": {
+   "type": "coordinate_graph",
+   "xRange": [
+    0,
+    11
+   ],
+   "yRange": [
+    0,
+    80
+   ],
+   "plots": [],
+   "points": [
+    {
+     "point": {
+      "x": 1,
+      "y": 45
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 2,
+      "y": 72
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 3,
+      "y": 30
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 4,
+      "y": 60
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 5,
+      "y": 38
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 6,
+      "y": 75
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 7,
+      "y": 50
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 8,
+      "y": 28
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 9,
+      "y": 66
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 10,
+      "y": 48
+     },
+     "label": ""
+    }
+   ],
+   "grid": true,
+   "xLabel": "Distance, d (km)",
+   "yLabel": "Score, s (marks)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "correlation-w8",
+  "topic": "correlation",
+  "subtopic": "Correlation",
+  "set": "warm-up",
+  "marks": 1,
+  "calculator": false,
+  "question": "Here are four pairs of variables. Pair 1: the height of a tomato plant and the number of weeks since it was planted. Pair 2: a person's height and their house number. Pair 3: the average speed of a cyclist on a fixed 10 km route and the time they take. Pair 4: the area of a wall and the amount of paint needed to cover it. Which one of the pairs would you expect to show negative correlation? Give the number of the pair as your answer.",
+  "answer": "Pair $3$: over a fixed distance, a higher average speed goes with a shorter time",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     " 3 "
+    ],
+    [
+     "three"
+    ],
+    [
+     "third"
+    ],
+    [
+     "speed",
+     "time"
+    ]
+   ],
+   "not": [
+    "1",
+    "2",
+    "4",
+    "one",
+    "two",
+    "four"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "correlation-w9",
+  "topic": "correlation",
+  "subtopic": "Correlation",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Ten people are learning to type. The scatter diagram shows the number of hours, $h$, that each person has practised and the number of mistakes, $m$, they make in a typing test. One of the points does not fit the pattern of the others. Write down the coordinates of this point.",
+  "answer": "$(8, 16)$: this person made many more mistakes than the others with about 8 hours of practice",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "8",
+     "16"
+    ]
+   ]
+  },
+  "diagram": {
+   "type": "coordinate_graph",
+   "xRange": [
+    0,
+    12
+   ],
+   "yRange": [
+    0,
+    20
+   ],
+   "plots": [],
+   "points": [
+    {
+     "point": {
+      "x": 1,
+      "y": 19
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 2,
+      "y": 18
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 3,
+      "y": 15
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 4,
+      "y": 14
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 5,
+      "y": 12
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 6,
+      "y": 10
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 7,
+      "y": 9
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 8,
+      "y": 16
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 9,
+      "y": 5
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 10,
+      "y": 4
+     },
+     "label": ""
+    }
+   ],
+   "grid": true,
+   "xLabel": "Practice, h (hours)",
+   "yLabel": "Mistakes, m"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "correlation-w10",
+  "topic": "correlation",
+  "subtopic": "Linear regression",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "A candle is lit and its height, $h$ cm, is measured at different times, $t$ hours, after it is lit. The regression line of $h$ on $t$ is $h = 22 - 1.8t$. According to this line, by how many centimetres does the height of the candle fall every 30 minutes?",
+  "answer": "$0.9$ cm: the height falls by 1.8 cm each hour, so by half of this in 30 minutes",
+  "accept": {
+   "kind": "number",
+   "value": 0.9,
+   "units": "cm"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "1.8 * 30/60"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "correlation-w11",
+  "topic": "correlation",
+  "subtopic": "Interpolation and extrapolation",
+  "set": "warm-up",
+  "marks": 1,
+  "calculator": false,
+  "question": "The scatter diagram shows eight pairs of values of $x$ and $y$. The regression line of $y$ on $x$ is used to estimate the value of $y$ when $x = 9.5$. State whether this is interpolation or extrapolation.",
+  "answer": "Extrapolation: the greatest value of $x$ in the data is 8, so 9.5 is outside the range of the data",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "extrapolat"
+    ]
+   ],
+   "not": [
+    "not extrapolation",
+    "not an extrapolation",
+    "is interpolation",
+    "s interpolation",
+    "an interpolation",
+    "interpolation because",
+    "interpolation as",
+    "interpolation since",
+    "interpolation not"
+   ]
+  },
+  "diagram": {
+   "type": "coordinate_graph",
+   "xRange": [
+    0,
+    12
+   ],
+   "yRange": [
+    0,
+    14
+   ],
+   "plots": [],
+   "points": [
+    {
+     "point": {
+      "x": 2,
+      "y": 3
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 3,
+      "y": 5
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 4,
+      "y": 5
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 5,
+      "y": 7
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 6,
+      "y": 9
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 7,
+      "y": 9
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 7.5,
+      "y": 11
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 8,
+      "y": 12
+     },
+     "label": ""
+    }
+   ],
+   "grid": true,
+   "xLabel": "x",
+   "yLabel": "y"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "correlation-w12",
+  "topic": "correlation",
+  "subtopic": "Interpolation and extrapolation",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The table shows the values of two variables, $t$ and $v$, from an experiment. The regression line of $v$ on $t$ is to be used to estimate values of $v$. Write down, as an inequality, the full range of values of $t$ for which this would be interpolation. Include the end values.",
+  "answer": "$2.5 \\leqslant t \\leqslant 11$: from the smallest to the greatest value of $t$ in the data",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     2.5,
+     11,
+     true,
+     true
+    ]
+   ]
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "$t$",
+    "6.5",
+    "3",
+    "11",
+    "8",
+    "2.5",
+    "9.5",
+    "5"
+   ],
+   "rows": [
+    [
+     "$v$",
+     "30",
+     "44",
+     "12",
+     "25",
+     "47",
+     "16",
+     "37"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "correlation-p7",
+  "topic": "correlation",
+  "subtopic": "Correlation",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "The table shows the temperature of the water, $w$ °C, at eight different depths, $d$ m, in a lake. (a) Describe the type and strength of the correlation between $d$ and $w$. (b) Interpret this correlation in the context of the question. Give your answer to (b) as your answer.",
+  "answer": "As the depth increases, the temperature of the water decreases: deeper water tends to be colder. (a) Strong negative correlation.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "deep",
+     "cold"
+    ],
+    [
+     "deep",
+     "cool"
+    ],
+    [
+     "deep",
+     "temp",
+     "decreas"
+    ],
+    [
+     "deep",
+     "temp",
+     "fall"
+    ],
+    [
+     "deep",
+     "temp",
+     "drop"
+    ],
+    [
+     "deep",
+     "temp",
+     "lower"
+    ],
+    [
+     "deep",
+     "temp",
+     "goes down"
+    ],
+    [
+     "deep",
+     "temp",
+     "go down"
+    ],
+    [
+     "deep",
+     "temp",
+     "reduc"
+    ],
+    [
+     "deep",
+     "temp",
+     "declin"
+    ],
+    [
+     "deep",
+     "temp",
+     "less"
+    ],
+    [
+     "deep",
+     "temp",
+     "smaller"
+    ],
+    [
+     "depth",
+     "cold"
+    ],
+    [
+     "depth",
+     "cool"
+    ],
+    [
+     "depth",
+     "temp",
+     "decreas"
+    ],
+    [
+     "depth",
+     "temp",
+     "fall"
+    ],
+    [
+     "depth",
+     "temp",
+     "drop"
+    ],
+    [
+     "depth",
+     "temp",
+     "lower"
+    ],
+    [
+     "depth",
+     "temp",
+     "goes down"
+    ],
+    [
+     "depth",
+     "temp",
+     "go down"
+    ],
+    [
+     "depth",
+     "temp",
+     "reduc"
+    ],
+    [
+     "depth",
+     "temp",
+     "declin"
+    ],
+    [
+     "depth",
+     "temp",
+     "less"
+    ],
+    [
+     "depth",
+     "temp",
+     "smaller"
+    ],
+    [
+     "down",
+     "cold"
+    ],
+    [
+     "down",
+     "cool"
+    ],
+    [
+     "down",
+     "temp",
+     "decreas"
+    ],
+    [
+     "down",
+     "temp",
+     "fall"
+    ],
+    [
+     "down",
+     "temp",
+     "drop"
+    ],
+    [
+     "down",
+     "temp",
+     "lower"
+    ],
+    [
+     "down",
+     "temp",
+     "goes down"
+    ],
+    [
+     "down",
+     "temp",
+     "go down"
+    ],
+    [
+     "down",
+     "temp",
+     "reduc"
+    ],
+    [
+     "down",
+     "temp",
+     "declin"
+    ],
+    [
+     "down",
+     "temp",
+     "less"
+    ],
+    [
+     "down",
+     "temp",
+     "smaller"
+    ],
+    [
+     "lower",
+     "cold"
+    ],
+    [
+     "shallow",
+     "warm"
+    ]
+   ],
+   "not": [
+    "positive",
+    "no correlation",
+    "deeper the warmer",
+    "deeper the water the warmer",
+    "decreases so does",
+    "depth increases temperature increases",
+    "temperature increases as depth increases",
+    "temperature increases as the depth increases",
+    "depth increases the temperature increases",
+    "the temperature increases as depth increases",
+    "the temperature increases as the depth increases",
+    "depth increases the temperature of the water increases",
+    "the temperature of the water increases as depth increases",
+    "the temperature of the water increases as the depth increases",
+    "depth increases the water temperature increases",
+    "the water temperature increases as depth increases",
+    "the water temperature increases as the depth increases",
+    "depth increases so does the temperature increases",
+    "so does the temperature increases as depth increases",
+    "so does the temperature increases as the depth increases",
+    "depth increases temp increases",
+    "temp increases as depth increases",
+    "temp increases as the depth increases",
+    "depth increases the temp increases",
+    "the temp increases as depth increases",
+    "the temp increases as the depth increases",
+    "depth increases temperature rises",
+    "temperature rises as depth increases",
+    "temperature rises as the depth increases",
+    "depth increases the temperature rises",
+    "the temperature rises as depth increases",
+    "the temperature rises as the depth increases",
+    "depth increases the temperature of the water rises",
+    "the temperature of the water rises as depth increases",
+    "the temperature of the water rises as the depth increases",
+    "depth increases the water temperature rises",
+    "the water temperature rises as depth increases",
+    "the water temperature rises as the depth increases",
+    "depth increases so does the temperature rises",
+    "so does the temperature rises as depth increases",
+    "so does the temperature rises as the depth increases",
+    "depth increases temp rises",
+    "temp rises as depth increases",
+    "temp rises as the depth increases",
+    "depth increases the temp rises",
+    "the temp rises as depth increases",
+    "the temp rises as the depth increases",
+    "depth increases temperature goes up",
+    "temperature goes up as depth increases",
+    "temperature goes up as the depth increases",
+    "depth increases the temperature goes up",
+    "the temperature goes up as depth increases",
+    "the temperature goes up as the depth increases",
+    "depth increases the temperature of the water goes up",
+    "the temperature of the water goes up as depth increases",
+    "the temperature of the water goes up as the depth increases",
+    "depth increases the water temperature goes up",
+    "the water temperature goes up as depth increases",
+    "the water temperature goes up as the depth increases",
+    "depth increases so does the temperature goes up",
+    "so does the temperature goes up as depth increases",
+    "so does the temperature goes up as the depth increases",
+    "depth increases temp goes up",
+    "temp goes up as depth increases",
+    "temp goes up as the depth increases",
+    "depth increases the temp goes up",
+    "the temp goes up as depth increases",
+    "the temp goes up as the depth increases",
+    "depth increases temperature gets higher",
+    "temperature gets higher as depth increases",
+    "temperature gets higher as the depth increases",
+    "depth increases the temperature gets higher",
+    "the temperature gets higher as depth increases",
+    "the temperature gets higher as the depth increases",
+    "depth increases the temperature of the water gets higher",
+    "the temperature of the water gets higher as depth increases",
+    "the temperature of the water gets higher as the depth increases",
+    "depth increases the water temperature gets higher",
+    "the water temperature gets higher as depth increases",
+    "the water temperature gets higher as the depth increases",
+    "depth increases so does the temperature gets higher",
+    "so does the temperature gets higher as depth increases",
+    "so does the temperature gets higher as the depth increases",
+    "depth increases temp gets higher",
+    "temp gets higher as depth increases",
+    "temp gets higher as the depth increases",
+    "depth increases the temp gets higher",
+    "the temp gets higher as depth increases",
+    "the temp gets higher as the depth increases",
+    "depth decreases temperature decreases",
+    "temperature decreases as depth decreases",
+    "temperature decreases as the depth decreases",
+    "depth decreases the temperature decreases",
+    "the temperature decreases as depth decreases",
+    "the temperature decreases as the depth decreases",
+    "depth decreases the temperature of the water decreases",
+    "the temperature of the water decreases as depth decreases",
+    "the temperature of the water decreases as the depth decreases",
+    "depth decreases the water temperature decreases",
+    "the water temperature decreases as depth decreases",
+    "the water temperature decreases as the depth decreases",
+    "depth decreases temp decreases",
+    "temp decreases as depth decreases",
+    "temp decreases as the depth decreases",
+    "depth decreases the temp decreases",
+    "the temp decreases as depth decreases",
+    "the temp decreases as the depth decreases",
+    "depth decreases temperature falls",
+    "temperature falls as depth decreases",
+    "temperature falls as the depth decreases",
+    "depth decreases the temperature falls",
+    "the temperature falls as depth decreases",
+    "the temperature falls as the depth decreases",
+    "depth decreases the temperature of the water falls",
+    "the temperature of the water falls as depth decreases",
+    "the temperature of the water falls as the depth decreases",
+    "depth decreases the water temperature falls",
+    "the water temperature falls as depth decreases",
+    "the water temperature falls as the depth decreases",
+    "depth decreases temp falls",
+    "temp falls as depth decreases",
+    "temp falls as the depth decreases",
+    "depth decreases the temp falls",
+    "the temp falls as depth decreases",
+    "the temp falls as the depth decreases",
+    "depth decreases temperature drops",
+    "temperature drops as depth decreases",
+    "temperature drops as the depth decreases",
+    "depth decreases the temperature drops",
+    "the temperature drops as depth decreases",
+    "the temperature drops as the depth decreases",
+    "depth decreases the temperature of the water drops",
+    "the temperature of the water drops as depth decreases",
+    "the temperature of the water drops as the depth decreases",
+    "depth decreases the water temperature drops",
+    "the water temperature drops as depth decreases",
+    "the water temperature drops as the depth decreases",
+    "depth decreases temp drops",
+    "temp drops as depth decreases",
+    "temp drops as the depth decreases",
+    "depth decreases the temp drops",
+    "the temp drops as depth decreases",
+    "the temp drops as the depth decreases",
+    "depth decreases temperature goes down",
+    "temperature goes down as depth decreases",
+    "temperature goes down as the depth decreases",
+    "depth decreases the temperature goes down",
+    "the temperature goes down as depth decreases",
+    "the temperature goes down as the depth decreases",
+    "depth decreases the temperature of the water goes down",
+    "the temperature of the water goes down as depth decreases",
+    "the temperature of the water goes down as the depth decreases",
+    "depth decreases the water temperature goes down",
+    "the water temperature goes down as depth decreases",
+    "the water temperature goes down as the depth decreases",
+    "depth decreases temp goes down",
+    "temp goes down as depth decreases",
+    "temp goes down as the depth decreases",
+    "depth decreases the temp goes down",
+    "the temp goes down as depth decreases",
+    "the temp goes down as the depth decreases",
+    "depth decreases temperature gets lower",
+    "temperature gets lower as depth decreases",
+    "temperature gets lower as the depth decreases",
+    "depth decreases the temperature gets lower",
+    "the temperature gets lower as depth decreases",
+    "the temperature gets lower as the depth decreases",
+    "depth decreases the temperature of the water gets lower",
+    "the temperature of the water gets lower as depth decreases",
+    "the temperature of the water gets lower as the depth decreases",
+    "depth decreases the water temperature gets lower",
+    "the water temperature gets lower as depth decreases",
+    "the water temperature gets lower as the depth decreases",
+    "depth decreases temp gets lower",
+    "temp gets lower as depth decreases",
+    "temp gets lower as the depth decreases",
+    "depth decreases the temp gets lower",
+    "the temp gets lower as depth decreases",
+    "the temp gets lower as the depth decreases"
+   ]
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Depth, $d$ (m)",
+    "5",
+    "10",
+    "15",
+    "20",
+    "25",
+    "30",
+    "35",
+    "40"
+   ],
+   "rows": [
+    [
+     "Temperature, $w$ (°C)",
+     "18.2",
+     "17.1",
+     "15.3",
+     "13.9",
+     "11.8",
+     "10.4",
+     "8.7",
+     "7.5"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "correlation-p8",
+  "topic": "correlation",
+  "subtopic": "Correlation",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "A council looks at records of 50 house fires. It finds a strong positive correlation between the number of firefighters sent to a fire and the cost of the damage. A councillor says, \"If we send fewer firefighters, there will be less damage.\" (a) Explain why the data do not support the councillor's claim. (b) Name a third variable that is likely to affect both the number of firefighters sent and the cost of the damage. Give your answer to (b) as your answer.",
+  "answer": "The size (or seriousness) of the fire: a bigger fire needs more firefighters and also does more damage. (a) Correlation does not imply causation: the two variables rise together, but this does not show that sending firefighters causes the damage.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "size"
+    ],
+    [
+     "sever"
+    ],
+    [
+     "serious"
+    ],
+    [
+     "intens"
+    ],
+    [
+     "scale"
+    ],
+    [
+     "magnitude"
+    ],
+    [
+     "big the fire"
+    ],
+    [
+     "large the fire"
+    ],
+    [
+     "bigger fire"
+    ],
+    [
+     "larger fire"
+    ],
+    [
+     "big fire"
+    ],
+    [
+     "large fire"
+    ],
+    [
+     "strength of"
+    ],
+    [
+     "bad the fire"
+    ],
+    [
+     "extent of the fire"
+    ],
+    [
+     "spread"
+    ],
+    [
+     "big a fire"
+    ],
+    [
+     "large a fire"
+    ],
+    [
+     "big it"
+    ],
+    [
+     "how long"
+    ],
+    [
+     "duration"
+    ],
+    [
+     "length of time"
+    ],
+    [
+     "time",
+     "burning"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "correlation-p9",
+  "topic": "correlation",
+  "subtopic": "Correlation",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The scatter diagram shows the number of hours, $h$, that ten runners train each week and the time, $t$ minutes, that each takes to run 10 km. Here are four statements. Statement 1: Training for longer causes a runner's time to increase. Statement 2: Any runner who trains for longer than another runner has a shorter time. Statement 3: Runners who train for longer tend to have shorter times. Statement 4: There is no link between training and running time. (a) Decide which one of the statements is supported by the diagram. (b) For each of the other statements, explain why it is not supported. Give the number of the statement in (a) as your answer.",
+  "answer": "Statement $3$: there is negative correlation. (b) Statement 1: the times go down, not up, as $h$ increases, and correlation does not show cause. Statement 2: this is only a trend; for example, the runner who trains for 3 hours is slower than the one who trains for 2 hours. Statement 4: the points lie close to a straight line, so there is a clear link.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     " 3 "
+    ],
+    [
+     "three"
+    ],
+    [
+     "tend to have shorter"
+    ]
+   ],
+   "not": [
+    "1",
+    "2",
+    "4",
+    "one",
+    "two",
+    "four"
+   ]
+  },
+  "diagram": {
+   "type": "coordinate_graph",
+   "xRange": [
+    0,
+    14
+   ],
+   "yRange": [
+    0,
+    70
+   ],
+   "plots": [],
+   "points": [
+    {
+     "point": {
+      "x": 2,
+      "y": 61
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 3,
+      "y": 62
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 4,
+      "y": 57
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 5,
+      "y": 58
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 6,
+      "y": 54
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 7,
+      "y": 51
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 8,
+      "y": 53
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 9,
+      "y": 48
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 10,
+      "y": 49
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 12,
+      "y": 45
+     },
+     "label": ""
+    }
+   ],
+   "grid": true,
+   "xLabel": "Training, h (hours per week)",
+   "yLabel": "Time, t (minutes)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "correlation-p10",
+  "topic": "correlation",
+  "subtopic": "Linear regression",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Two types of sunflower, Gold and Ruby, are grown from young plants. Their heights, in cm, are measured $d$ days after they are planted outside, for values of $d$ from 5 to 30. The regression line for Gold is $h = 12 + 3.1d$ and the regression line for Ruby is $h = 20 + 2.6d$. (a) State, with a reason, which type grows faster. (b) Find the number of days after planting at which the two lines give the same height. Give your answer to (b) as your answer.",
+  "answer": "$16$ days. (a) Gold, as it grows by about 3.1 cm a day and Ruby by only about 2.6 cm a day. (b) $12 + 3.1d = 20 + 2.6d$, so $0.5d = 8$.",
+  "accept": {
+   "kind": "number",
+   "value": 16,
+   "units": "days"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(20 - 12)/(3.1 - 2.6)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "correlation-p11",
+  "topic": "correlation",
+  "subtopic": "Linear regression",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "The scatter diagram shows the distance from the city centre, $d$ km, and the monthly rent, £$r$, of nine flats. One of these four equations is the equation of the regression line of $r$ on $d$. Line 1: $r = 1240 + 63d$. Line 2: $r = 640 - 63d$. Line 3: $r = 1240 - 6.3d$. Line 4: $r = 1240 - 63d$. State which line it is, giving reasons. Give the number of the line as your answer.",
+  "answer": "Line $4$. The correlation is negative, so the gradient is negative (not Line 1). The points head back to a rent of about £1200 when $d = 0$ (not Line 2). The rent falls by about £500 over 8 km, which is about £63 for each km (not Line 3).",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     " 4 "
+    ],
+    [
+     "four"
+    ]
+   ],
+   "not": [
+    "1",
+    "2",
+    "3",
+    "one",
+    "two",
+    "three"
+   ]
+  },
+  "diagram": {
+   "type": "coordinate_graph",
+   "xRange": [
+    0,
+    10
+   ],
+   "yRange": [
+    0,
+    1400
+   ],
+   "plots": [],
+   "points": [
+    {
+     "point": {
+      "x": 1,
+      "y": 1190
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 2,
+      "y": 1100
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 3,
+      "y": 1070
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 4,
+      "y": 980
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 5,
+      "y": 940
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 6,
+      "y": 870
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 7,
+      "y": 790
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 8,
+      "y": 760
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 9,
+      "y": 670
+     },
+     "label": ""
+    }
+   ],
+   "grid": true,
+   "xLabel": "Distance, d (km)",
+   "yLabel": "Monthly rent, r (£)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "correlation-p12",
+  "topic": "correlation",
+  "subtopic": "Interpolation and extrapolation",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "A biologist records the length, $x$ cm, and the mass, $y$ g, of 40 trout from a river. The lengths are between 20 cm and 45 cm, and the correlation is strong. She finds the regression line of $y$ on $x$ and uses it to make four estimates. Estimate 1: the mass of a trout from the river of length 12 cm. Estimate 2: the length of a trout from the river of mass 500 g. Estimate 3: the mass of a pike from the river of length 30 cm. Estimate 4: the mass of a trout from the river of length 38 cm. Only one of the estimates is likely to be reliable. State which one, and give a reason why each of the others is not. Give the number of the reliable estimate as your answer.",
+  "answer": "Estimate $4$: 38 cm is within the range of the data (interpolation). Estimate 1 is extrapolation, as 12 cm is less than 20 cm. Estimate 2 uses the line of $y$ on $x$ to estimate $x$ from $y$. Estimate 3 is for a different type of fish.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     " 4 "
+    ],
+    [
+     "four"
+    ],
+    [
+     " 38 "
+    ]
+   ],
+   "not": [
+    "1",
+    "2",
+    "3",
+    "one",
+    "two",
+    "three"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "correlation-p13",
+  "topic": "correlation",
+  "subtopic": "Interpolation and extrapolation",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The charge left in a tablet's battery, $C\\%$, is recorded at different times, $t$ hours, after it is unplugged, for values of $t$ from 2 to 20. The regression line of $C$ on $t$ is $C = 96 - 3.2t$. (a) Interpret the value 3.2 in context. (b) Find the value of $t$ at which the line gives no charge left. (c) Comment on how reliable your answer to (b) is as the time when the battery runs out. Give your answer to (b) as your answer.",
+  "answer": "$t = 30$. (a) The battery loses about 3.2% of its full charge each hour. (b) $96 - 3.2t = 0$. (c) Not reliable: 30 hours is outside the range of the data (2 to 20 hours), so this is extrapolation and the battery may not keep losing charge at the same rate.",
+  "accept": {
+   "kind": "number",
+   "value": 30,
+   "units": "hours"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "96/3.2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "correlation-p14",
+  "topic": "correlation",
+  "subtopic": "Interpolation and extrapolation",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "The regression line of $y$ on $x$ for some data is $y = 84.6 - 1.4x$. The values of $x$ in the data go from 12 to 45. Find the greatest estimate of $y$ that can be found from the line without extrapolating.",
+  "answer": "$67.8$: the gradient is negative, so the greatest estimate is at the smallest value of $x$, $84.6 - 1.4 \\times 12$",
+  "accept": {
+   "kind": "number",
+   "value": 67.8
+  },
+  "check": {
+   "kind": "value",
+   "expr": "84.6 - 1.4*12"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "correlation-e7",
+  "topic": "correlation",
+  "subtopic": "Correlation",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "Nadia measures the height, $h$ cm, of a bean plant on nine days, where $t$ is the number of days since it was planted. The table shows the values she wrote down. (a) Draw a scatter diagram of the data. (b) Describe the correlation between $t$ and $h$ for the values in the table. (c) For one of the heights, Nadia wrote the two digits in the wrong order. Find the correct value of this height, in cm. (d) State how correcting the mistake changes the strength of the correlation. Give your answer to (c) as your answer.",
+  "answer": "$36$ cm: the point $(16, 63)$ is well above the pattern of the others, and $36$ fits between $29$ and $42$. (b) Positive correlation. (d) The correlation becomes stronger, as all the points now lie close to a straight line.",
+  "accept": {
+   "kind": "number",
+   "value": 36,
+   "units": "cm"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Days, $t$",
+    "4",
+    "7",
+    "10",
+    "13",
+    "16",
+    "19",
+    "22",
+    "25",
+    "28"
+   ],
+   "rows": [
+    [
+     "Height, $h$ (cm)",
+     "13",
+     "19",
+     "24",
+     "29",
+     "63",
+     "42",
+     "47",
+     "54",
+     "59"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "correlation-e8",
+  "topic": "correlation",
+  "subtopic": "Correlation",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "A company owns 12 coffee shops: six in railway stations, S, and six in villages, V. The scatter diagram shows the price, £$p$, of a coffee and the number of coffees sold, $n$, at each shop on one day. (a) Describe the type of correlation shown by all 12 points taken together. (b) Describe the type of correlation shown by the six station shops on their own. (c) The owner says, \"The diagram shows that if a shop raises its price, it will sell more coffee.\" Use your answer to (b) to comment on this claim, and explain how the correlation in (a) arises. Give your answer to (b) as your answer.",
+  "answer": "(Strong) negative correlation: among the station shops, those with higher prices sold fewer coffees. (a) Positive correlation. (c) The claim is not supported: within each group, shops with higher prices sold fewer coffees, and correlation does not show cause. The correlation in (a) arises because the station shops both charge more and sell more (they have more customers) than the village shops.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "negative"
+    ]
+   ],
+   "not": [
+    "positive",
+    "no correlation",
+    "weak"
+   ]
+  },
+  "diagram": {
+   "type": "coordinate_graph",
+   "xRange": [
+    0,
+    4
+   ],
+   "yRange": [
+    0,
+    260
+   ],
+   "plots": [],
+   "points": [
+    {
+     "point": {
+      "x": 2.8,
+      "y": 240
+     },
+     "label": "S"
+    },
+    {
+     "point": {
+      "x": 2.9,
+      "y": 232
+     },
+     "label": "S"
+    },
+    {
+     "point": {
+      "x": 3,
+      "y": 214
+     },
+     "label": "S"
+    },
+    {
+     "point": {
+      "x": 3.2,
+      "y": 205
+     },
+     "label": "S"
+    },
+    {
+     "point": {
+      "x": 3.3,
+      "y": 188
+     },
+     "label": "S"
+    },
+    {
+     "point": {
+      "x": 3.5,
+      "y": 176
+     },
+     "label": "S"
+    },
+    {
+     "point": {
+      "x": 1.6,
+      "y": 118
+     },
+     "label": "V"
+    },
+    {
+     "point": {
+      "x": 1.8,
+      "y": 110
+     },
+     "label": "V"
+    },
+    {
+     "point": {
+      "x": 1.9,
+      "y": 97
+     },
+     "label": "V"
+    },
+    {
+     "point": {
+      "x": 2.1,
+      "y": 90
+     },
+     "label": "V"
+    },
+    {
+     "point": {
+      "x": 2.2,
+      "y": 74
+     },
+     "label": "V"
+    },
+    {
+     "point": {
+      "x": 2.4,
+      "y": 65
+     },
+     "label": "V"
+    }
+   ],
+   "grid": true,
+   "xLabel": "Price, p (£)",
+   "yLabel": "Coffees sold, n"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "correlation-e9",
+  "topic": "correlation",
+  "subtopic": "Correlation",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "The scatter diagram shows the number of hours, $h$, that 11 students spent revising and their scores, $s$, in an exam. The point P represents a student who said that they revised for 34 hours. The lower quartile of the 11 values of $h$ is $6$ and the upper quartile is $15$. An outlier is a value more than $1.5$ times the interquartile range above the upper quartile or below the lower quartile. (a) Show that 34 is an outlier. (b) Give one reason for leaving P out of the analysis and one reason for keeping it in. (c) P is left out. Describe the type and strength of the correlation shown by the other 10 points, and interpret it in context. (d) A teacher says that the data prove that revising for longer causes a higher score. Comment on this statement. Give your answer to (c) as your answer.",
+  "answer": "Strong positive correlation: students who revised for longer tended to get higher scores. (a) The interquartile range is $15 - 6 = 9$ and $15 + 1.5 \\times 9 = 28.5$. Since $34 > 28.5$, it is an outlier. (b) Leave it out: the value may be a mistake or not truthful. Keep it in: it may be a real value, so it is part of the data. (d) Correlation does not imply causation, so this is not proof: another factor, such as interest in the subject, could affect both.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "strong",
+     "positive"
+    ],
+    [
+     "high",
+     "positive correlation"
+    ],
+    [
+     "perfect",
+     "positive"
+    ]
+   ],
+   "not": [
+    "weak",
+    "negative",
+    "no correlation",
+    "moderate"
+   ]
+  },
+  "diagram": {
+   "type": "coordinate_graph",
+   "xRange": [
+    0,
+    40
+   ],
+   "yRange": [
+    0,
+    80
+   ],
+   "plots": [],
+   "points": [
+    {
+     "point": {
+      "x": 3,
+      "y": 38
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 5,
+      "y": 43
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 6,
+      "y": 41
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 8,
+      "y": 50
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 9,
+      "y": 54
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 10,
+      "y": 52
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 12,
+      "y": 61
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 13,
+      "y": 63
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 15,
+      "y": 70
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 16,
+      "y": 69
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 34,
+      "y": 44
+     },
+     "label": "P"
+    }
+   ],
+   "grid": true,
+   "xLabel": "Revision, h (hours)",
+   "yLabel": "Score, s"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "correlation-e10",
+  "topic": "correlation",
+  "subtopic": "Linear regression",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "A gym records the amount it spends on advertising, $a$, in hundreds of pounds, and the number of new members, $n$, in each of eight months. The table shows the data. The regression line of $n$ on $a$ is $n = 6.6 + 3.7a$. (a) Describe the correlation between $a$ and $n$. (b) Interpret the value 3.7 in context. (c) In another month the gym spends £700 on advertising and gains 36 new members. Find how many more new members this is than the number given by the regression line. Give your answer to (c) as your answer.",
+  "answer": "$3.5$ more. (a) Strong positive correlation. (b) For each extra £100 spent on advertising, the gym gains about 3.7 more new members. (c) £700 means $a = 7$, so the line gives $6.6 + 3.7 \\times 7 = 32.5$, and $36 - 32.5 = 3.5$.",
+  "accept": {
+   "kind": "number",
+   "value": 3.5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "36 - (6.6 + 3.7*7)"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Advertising, $a$ (£100s)",
+    "2",
+    "3",
+    "5",
+    "6",
+    "8",
+    "9",
+    "11",
+    "12"
+   ],
+   "rows": [
+    [
+     "New members, $n$",
+     "14",
+     "19",
+     "23",
+     "30",
+     "34",
+     "41",
+     "45",
+     "53"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "correlation-e11",
+  "topic": "correlation",
+  "subtopic": "Linear regression",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "A baker sells the same type of pie at different prices on 20 market days. The price, £$p$, is between £1.50 and £4. The number of pies sold in a day is $n$, and the regression line of $n$ on $p$ is $n = 340 - 45p$. (a) State the explanatory variable. (b) Interpret the value 45 in context. (c) Each pie costs the baker 80p to make. Use the regression line to estimate the total profit, in pounds, on a day when the price is £2.60. (d) Explain why the value 340 should not be used to say how many pies the baker could give away for free. Give your answer to (c) as your answer.",
+  "answer": "$401.4$ (£401.40). (a) The price, $p$. (b) For each extra £1 on the price, about 45 fewer pies are sold in a day. (c) $n = 340 - 45 \\times 2.6 = 223$, and the profit is $223 \\times (2.60 - 0.80)$. (d) A price of £0 is outside the range of the data (£1.50 to £4), so this would be extrapolation.",
+  "accept": {
+   "kind": "number",
+   "value": 401.4
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(340 - 45*2.6)*(2.6 - 0.8)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "correlation-e12",
+  "topic": "correlation",
+  "subtopic": "Linear regression",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "The scatter diagram shows the age, $t$ years, and the distance around the trunk, $c$ cm, of 10 oak trees in a park. The regression line of $c$ on $t$, $c = 14.8 + 2.3t$, is also shown. (a) Describe the correlation between $t$ and $c$. (b) Interpret the value 2.3 in context. (c) Assuming that the trunk of a tree is a cylinder, estimate the diameter of the trunk of an oak tree in the park that is 28 years old. Give your answer in cm to 3 significant figures. (d) A park ranger measures a tree with $c = 70$. Give a reason why the line should not be used to estimate the age of this tree. Give your answer to (c) as your answer.",
+  "answer": "$25.2$ cm. (a) Strong positive correlation. (b) The distance around the trunk increases by about 2.3 cm each year. (c) $c = 14.8 + 2.3 \\times 28 = 79.2$, and the diameter is $\\dfrac{79.2}{\\pi}$. (d) It is the regression line of $c$ on $t$, so it should only be used to estimate $c$ from $t$.",
+  "accept": {
+   "kind": "number",
+   "value": 25.210142985756224,
+   "sf": 3,
+   "units": "cm"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(14.8 + 2.3*28)/pi"
+  },
+  "diagram": {
+   "type": "coordinate_graph",
+   "xRange": [
+    0,
+    45
+   ],
+   "yRange": [
+    0,
+    120
+   ],
+   "plots": [
+    {
+     "equation": "c = 14.8 + 2.3t",
+     "fn": "14.8 + 2.3*x"
+    }
+   ],
+   "points": [
+    {
+     "point": {
+      "x": 8,
+      "y": 34
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 12,
+      "y": 40
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 15,
+      "y": 51
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 18,
+      "y": 54
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 22,
+      "y": 67
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 26,
+      "y": 72
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 30,
+      "y": 86
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 33,
+      "y": 88
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 36,
+      "y": 99
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 40,
+      "y": 105
+     },
+     "label": ""
+    }
+   ],
+   "grid": true,
+   "xLabel": "Age, t (years)",
+   "yLabel": "Distance around trunk, c (cm)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "correlation-e13",
+  "topic": "correlation",
+  "subtopic": "Interpolation and extrapolation",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "The population of a village was recorded each year from 2010 to 2022. The regression line of $P$ on $t$ is $P = 412 + 6.5t$, where $P$ is the population and $t$ is the number of years after 2010. (a) Interpret the value 6.5 in context. (b) Use the line to estimate the population of the village in 2018. (c) A planner uses the line to estimate the population in 2050. Give two reasons why this estimate may not be reliable. Give your answer to (b) as your answer.",
+  "answer": "$464$ people. (a) The population grows by about 6.5 people each year (13 people every two years). (b) $t = 8$, so $P = 412 + 6.5 \\times 8$. (c) 2050 is $t = 40$, far outside the range of the data ($0 \\leqslant t \\leqslant 12$), so it is extrapolation; the population may not keep growing at the same rate, for example if there is no more land for new houses.",
+  "accept": {
+   "kind": "number",
+   "value": 464
+  },
+  "check": {
+   "kind": "value",
+   "expr": "412 + 6.5*(2018 - 2010)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "correlation-e14",
+  "topic": "correlation",
+  "subtopic": "Interpolation and extrapolation",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "A farmer tests how the mass of fertiliser, $x$ grams per square metre, affects the yield of a crop, $y$ kg per square metre. The values of $x$ in the tests go from 10 to 50, and the regression line of $y$ on $x$ is $y = 2.1 + 0.06x$. (a) Estimate the yield when 35 grams per square metre is used. (b) The farmer uses the line to estimate the yield when 120 grams per square metre is used. The actual yield is then 3.9 kg per square metre. The estimate is $k\\%$ greater than the actual yield. Find the value of $k$, to 3 significant figures. (c) Explain, in context, why the estimate in (b) was so poor. Give your answer to (b) as your answer.",
+  "answer": "$k = 138$ (3 s.f.). (a) $2.1 + 0.06 \\times 35 = 4.2$ kg per square metre. (b) The estimate is $2.1 + 0.06 \\times 120 = 9.3$, and $\\dfrac{9.3 - 3.9}{3.9} \\times 100 = 138.46...$ (c) 120 is far outside the range of the data (10 to 50), so this was extrapolation: the yield does not keep rising in a straight line, as too much fertiliser may harm the crop.",
+  "accept": {
+   "kind": "number",
+   "value": 138.46153846153848,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(2.1 + 0.06*120 - 3.9)/3.9*100"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "correlation-e15",
+  "topic": "correlation",
+  "subtopic": "Interpolation and extrapolation",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "Three students each measure the noise level, $y$ decibels, at different distances, $x$ metres, from the same road. The table gives the smallest and greatest distances each student used, the strength of the correlation, and the regression line of $y$ on $x$ for their data. The noise level 25 metres from the road is to be estimated. (a) State, with reasons, whose regression line should give the most reliable estimate. (b) Use this line to estimate the noise level 25 metres from the road, in decibels. Give your answer to (b) as your answer.",
+  "answer": "$61$ decibels. (a) Ben's: 25 m is within the range of his data and his correlation is strong. For Amira's line, 25 m is outside the range of the data (extrapolation), and Chloe's data have only weak correlation, so points can be far from her line. (b) $71.5 - 0.42 \\times 25$",
+  "accept": {
+   "kind": "number",
+   "value": 61
+  },
+  "check": {
+   "kind": "value",
+   "expr": "71.5 - 0.42*25"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Student",
+    "Distances (m)",
+    "Correlation",
+    "Regression line"
+   ],
+   "rows": [
+    [
+     "Amira",
+     "2 to 18",
+     "strong, negative",
+     "$y = 76.2 - 0.8x$"
+    ],
+    [
+     "Ben",
+     "5 to 60",
+     "strong, negative",
+     "$y = 71.5 - 0.42x$"
+    ],
+    [
+     "Chloe",
+     "5 to 60",
+     "weak, negative",
+     "$y = 66.4 - 0.3x$"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "correlation-e16",
+  "topic": "correlation",
+  "subtopic": "Interpolation and extrapolation",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "The table shows the height above sea level, $h$ m, and the midday temperature, $T$ °C, at eight weather stations on the same day. The regression line of $T$ on $h$ is $T = 15.8 - 0.0063h$. (a) Describe the correlation between $h$ and $T$. (b) Interpret the value 15.8 in context. (c) On this day a walker climbs from a height of 450 m to a height of 1250 m. Use the regression line to estimate the difference between the midday temperatures at these two heights, in °C. (d) A mountain near the weather stations is 4200 m high. The line gives a temperature of about $-10.7$ °C at the top. Comment on the reliability of this estimate. Give your answer to (c) as your answer.",
+  "answer": "$5.04$ °C. (a) Strong negative correlation. (b) The line gives a midday temperature of 15.8 °C at sea level. (c) $0.0063 \\times (1250 - 450)$; both heights are within the range of the data. (d) Not reliable: 4200 m is far above the greatest height in the data (1600 m), so this is extrapolation, and the temperature may not keep falling at the same rate.",
+  "accept": {
+   "kind": "number",
+   "value": 5.04,
+   "units": "°C"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(15.8 - 0.0063*450) - (15.8 - 0.0063*1250)"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Height, $h$ (m)",
+    "200",
+    "350",
+    "520",
+    "700",
+    "900",
+    "1100",
+    "1350",
+    "1600"
+   ],
+   "rows": [
+    [
+     "Temperature, $T$ (°C)",
+     "14.7",
+     "13.4",
+     "12.8",
+     "11.2",
+     "10.3",
+     "8.7",
+     "7.4",
+     "5.8"
+    ]
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ }
+]

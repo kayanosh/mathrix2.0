@@ -1,0 +1,705 @@
+[
+ {
+  "id": "binomial-distribution-w5",
+  "topic": "binomial-distribution",
+  "subtopic": "Probability distributions",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "A fair spinner has 8 equal sections, numbered 1 to 8. The random variable $X$ is the number it lands on. Find $P(2 \\leqslant X < 7)$.",
+  "answer": "$\\dfrac{5}{8}$, since $X$ can be 2, 3, 4, 5 or 6, each with probability $\\frac{1}{8}$",
+  "accept": {
+   "kind": "number",
+   "value": 0.625
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(7 - 2)/8"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-distribution-w6",
+  "topic": "binomial-distribution",
+  "subtopic": "Probability distributions",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "A discrete random variable $X$ can take only the values 1, 2, 3, 4 and 5. The table shows the cumulative probabilities $P(X \\leqslant x)$. Find $P(X = 4)$.",
+  "answer": "$0.27$, from $P(X \\leqslant 4) - P(X \\leqslant 3) = 0.85 - 0.58$",
+  "accept": {
+   "kind": "number",
+   "value": 0.27
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.85 - 0.58"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "x",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "rows": [
+    [
+     "P(X ≤ x)",
+     "0.12",
+     "0.31",
+     "0.58",
+     "0.85",
+     "1"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-distribution-w7",
+  "topic": "binomial-distribution",
+  "subtopic": "The binomial distribution",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "A bag contains 5 red counters and 7 blue counters. Four counters are taken from the bag at random, one after another, without replacement. The random variable $R$ is the number of red counters taken. Give one reason why a binomial distribution is not a suitable model for $R$.",
+  "answer": "The probability of taking a red counter changes from one counter to the next, because the counters are not replaced (so the trials are not independent).",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "not independent"
+    ],
+    [
+     "t independent"
+    ],
+    [
+     "not be independent"
+    ],
+    [
+     "probabilit",
+     "chang"
+    ],
+    [
+     "chance",
+     "chang"
+    ],
+    [
+     "p changes"
+    ],
+    [
+     "probabilit",
+     "not constant"
+    ],
+    [
+     "probabilit",
+     "t constant"
+    ],
+    [
+     "chance",
+     "not constant"
+    ],
+    [
+     "p is not constant"
+    ],
+    [
+     "p isn t constant"
+    ],
+    [
+     "no constant probability"
+    ],
+    [
+     "probabilit",
+     "not the same"
+    ],
+    [
+     "probabilit",
+     "t the same"
+    ],
+    [
+     "chance",
+     "not the same"
+    ],
+    [
+     "probabilit",
+     "not fixed"
+    ],
+    [
+     "probabilit",
+     "t fixed"
+    ],
+    [
+     "p is not fixed"
+    ],
+    [
+     "probabilit",
+     "not stay"
+    ],
+    [
+     "probabilit",
+     "t stay"
+    ],
+    [
+     "probabilit",
+     "different each"
+    ],
+    [
+     "probabilit",
+     "different for each"
+    ],
+    [
+     "probabilit",
+     "different every"
+    ],
+    [
+     "probabilit",
+     "different on each"
+    ],
+    [
+     "probabilit",
+     "different after"
+    ],
+    [
+     "probabilit",
+     "differs"
+    ],
+    [
+     "probabilit",
+     "varies"
+    ],
+    [
+     "probabilit",
+     "vary"
+    ],
+    [
+     "probabilit",
+     "depends"
+    ],
+    [
+     "probabilit",
+     "depend on"
+    ],
+    [
+     "probabilit",
+     "affect"
+    ],
+    [
+     "trials are dependent"
+    ],
+    [
+     "events are dependent"
+    ],
+    [
+     "depends on"
+    ],
+    [
+     "affects the next"
+    ],
+    [
+     "no fixed probability"
+    ],
+    [
+     "lack of independence"
+    ],
+    [
+     "no independence"
+    ],
+    [
+     "independence",
+     "not"
+    ],
+    [
+     "independence",
+     "fail"
+    ],
+    [
+     "independence",
+     "broken"
+    ],
+    [
+     "independence",
+     "violat"
+    ],
+    [
+     "independence",
+     "isn t"
+    ],
+    [
+     "independent",
+     "are not"
+    ],
+    [
+     "independent",
+     "aren t"
+    ]
+   ],
+   "not": [
+    "not change",
+    "t change",
+    "never changes",
+    "not affect",
+    "t affect",
+    "not affected",
+    "t affected",
+    "not depend",
+    "t depend",
+    "red and blue are",
+    "of red and blue",
+    "not different",
+    "more than two outcomes",
+    "not vary",
+    "t vary"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-distribution-w8",
+  "topic": "binomial-distribution",
+  "subtopic": "The binomial distribution",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "A biased coin lands on heads with probability 0.7. It is thrown 6 times. Find the probability that it lands on tails exactly once. Give your answer to 4 decimal places.",
+  "answer": "$0.3025$, from $\\binom{6}{1}(0.3)(0.7)^5$",
+  "accept": {
+   "kind": "number",
+   "value": 0.302526,
+   "dp": 4
+  },
+  "check": {
+   "kind": "binomial",
+   "n": 6,
+   "p": 0.3,
+   "from": 1,
+   "to": 1
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-distribution-w9",
+  "topic": "binomial-distribution",
+  "subtopic": "Cumulative probabilities",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "Given that $X \\sim \\mathrm{B}(16, 0.45)$, find $P(X > 8)$. Give your answer to 4 decimal places.",
+  "answer": "$0.2559$, from $1 - P(X \\leqslant 8)$",
+  "accept": {
+   "kind": "number",
+   "value": 0.25589148945,
+   "dp": 4
+  },
+  "check": {
+   "kind": "binomial",
+   "n": 16,
+   "p": 0.45,
+   "from": 9,
+   "to": 16
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-distribution-w10",
+  "topic": "binomial-distribution",
+  "subtopic": "Cumulative probabilities",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "Given that $X \\sim \\mathrm{B}(15, 0.5)$, find the largest whole number $c$ for which $P(X \\leqslant c) < 0.1$.",
+  "answer": "$c = 4$, since $P(X \\leqslant 4) = 0.0592$ but $P(X \\leqslant 5) = 0.1509$",
+  "accept": {
+   "kind": "number",
+   "value": 4
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-distribution-p5",
+  "topic": "binomial-distribution",
+  "subtopic": "Probability distributions",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "Orla throws a ball at a target until she hits it, but she stops after 4 throws even if she has not hit it. Each throw hits the target with probability 0.4, independently of the other throws. The random variable $T$ is the number of throws she makes. Find $P(T = 4)$.",
+  "answer": "$0.216$. She makes a 4th throw whenever the first 3 all miss, whether or not the 4th hits: $0.6^3$",
+  "accept": {
+   "kind": "number",
+   "value": 0.216
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.6^3"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-distribution-p6",
+  "topic": "binomial-distribution",
+  "subtopic": "Probability distributions",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "Two fair four-sided dice, each numbered 1 to 4, are rolled. The random variable $D$ is the difference between the two scores, taken as larger minus smaller, so that $D = 0$ when the scores are equal. Find $P(D \\geqslant 2)$.",
+  "answer": "$\\dfrac{3}{8}$. Of the 16 equally likely outcomes, 4 give $D = 2$ and 2 give $D = 3$",
+  "accept": {
+   "kind": "number",
+   "value": 0.375
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(4 + 2)/16"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-distribution-p7",
+  "topic": "binomial-distribution",
+  "subtopic": "Probability distributions",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The table shows the probability distribution of the discrete random variable $X$, where $k$ is a constant. Find the value of $k$.",
+  "answer": "$k = 0.4$. The probabilities add to 1, so $k^2 + k - 0.56 = 0$, which gives $(k - 0.4)(k + 1.4) = 0$. A probability can't be negative, so $k \\neq -1.4$",
+  "accept": {
+   "kind": "number",
+   "value": 0.4
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(-1 + sqrt(1 + 4*(1 - 0.24 - 0.2)))/2"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "x",
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "rows": [
+    [
+     "P(X = x)",
+     "0.24",
+     "k",
+     "k²",
+     "0.2"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-distribution-p8",
+  "topic": "binomial-distribution",
+  "subtopic": "Probability distributions",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The discrete random variable $Y$ has $P(Y = y) = ky^2$ for $y = 1, 2, 3$ and $P(Y = y) = k(7 - y)$ for $y = 4, 5, 6$, where $k$ is a constant. No other values of $Y$ are possible. Find the probability that $Y$ is even.",
+  "answer": "$0.4$. The total is $k(1 + 4 + 9 + 3 + 2 + 1) = 20k = 1$, so $k = 0.05$, and $P(Y = 2) + P(Y = 4) + P(Y = 6) = (4 + 3 + 1)k$",
+  "accept": {
+   "kind": "number",
+   "value": 0.4
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(2^2 + 3 + 1)/(1^2 + 2^2 + 3^2 + 3 + 2 + 1)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-distribution-p9",
+  "topic": "binomial-distribution",
+  "subtopic": "The binomial distribution",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The random variable $X$ has the distribution $\\mathrm{B}(8, p)$, where $0 < p < 1$. Given that $P(X = 2) = P(X = 3)$, find the exact value of $p$.",
+  "answer": "$p = \\dfrac{1}{3}$. $28p^2(1 - p)^6 = 56p^3(1 - p)^5$, so $1 - p = 2p$",
+  "accept": {
+   "kind": "exact",
+   "expr": "1/3"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "28/(28 + 56)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-distribution-p10",
+  "topic": "binomial-distribution",
+  "subtopic": "The binomial distribution",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "Each time an archer shoots, the arrow lands in the gold with probability 0.35, independently of the other shots. Find the probability that the 8th shot is the one that gives her the 3rd gold of the day. Give your answer to 4 decimal places.",
+  "answer": "$0.1045$. She needs exactly 2 golds in the first 7 shots, then a gold: $\\binom{7}{2}(0.35)^2(0.65)^5 \\times 0.35$",
+  "accept": {
+   "kind": "number",
+   "value": 0.10446966714843749,
+   "dp": 4
+  },
+  "check": {
+   "kind": "value",
+   "expr": "21*0.35^3*0.65^5"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-distribution-p11",
+  "topic": "binomial-distribution",
+  "subtopic": "Cumulative probabilities",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "A small theatre has 30 seats. For one show it sells 32 tickets, because each person with a ticket fails to turn up with probability 0.06, independently of the others. Find the probability that there is a seat for everyone who turns up. Give your answer to 4 decimal places.",
+  "answer": "$0.5799$. The number who fail to turn up is $Y \\sim \\mathrm{B}(32, 0.06)$, and everyone has a seat when $Y \\geqslant 2$: $1 - P(Y \\leqslant 1)$",
+  "accept": {
+   "kind": "number",
+   "value": 0.57992242838,
+   "dp": 4
+  },
+  "check": {
+   "kind": "binomial",
+   "n": 32,
+   "p": 0.06,
+   "from": 2,
+   "to": 32
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-distribution-p12",
+  "topic": "binomial-distribution",
+  "subtopic": "Cumulative probabilities",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "In a large town, 30% of households own a dog. A random sample of 40 households is taken. Find the probability that the percentage of households in the sample that own a dog is either less than 20% or more than 45%. Give your answer to 3 significant figures.",
+  "answer": "$0.0701$. With $X \\sim \\mathrm{B}(40, 0.3)$, 20% of 40 is 8 and 45% of 40 is 18, so the probability is $P(X \\leqslant 7) + P(X \\geqslant 19) = 0.0553 + 0.0148$",
+  "accept": {
+   "kind": "number",
+   "value": 0.07005993480462538,
+   "sf": 3
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-distribution-e5",
+  "topic": "binomial-distribution",
+  "subtopic": "Probability distributions",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The table shows the probability distribution of the discrete random variable $X$, where $a$ and $b$ are constants. The value 1 is three times as likely as the value 2. (a) Find the values of $a$ and $b$. Two independent observations of $X$ are made. (b) Find the probability that the two observations are equal. (c) Hence find the probability that the first observation is greater than the second. Give your answer to (c) as your answer.",
+  "answer": "$0.3375$. (a) $a + b = 0.6$ and $a = 3b$, so $a = 0.45$ and $b = 0.15$. (b) $0.45^2 + 0.15^2 + 0.3^2 + 0.1^2 = 0.325$. (c) If they are not equal, each is equally likely to be the greater: $\\frac{1}{2}(1 - 0.325)$",
+  "accept": {
+   "kind": "number",
+   "value": 0.3375,
+   "tolerance": 0.0005
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.15*0.45 + 0.3*(0.45 + 0.15) + 0.1*(0.45 + 0.15 + 0.3)"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "x",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "rows": [
+    [
+     "P(X = x)",
+     "a",
+     "b",
+     "0.3",
+     "0.1"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-distribution-e6",
+  "topic": "binomial-distribution",
+  "subtopic": "Probability distributions",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "The discrete random variable $X$ has $P(X = x) = \\log_{10}\\left(\\dfrac{x + 1}{x}\\right)$ for $x = 1, 2, 3, \\ldots, 9$. (a) Use the laws of logarithms to show that $P(X \\leqslant 3) = \\log_{10} 4$. (b) Show that the probabilities of all the possible values of $X$ add up to 1. (c) Find $P(3 \\leqslant X \\leqslant 7)$, to 3 significant figures. Give your answer to (c) as your answer.",
+  "answer": "$0.426$. (a) $\\log_{10} 2 + \\log_{10}\\frac{3}{2} + \\log_{10}\\frac{4}{3} = \\log_{10}\\left(2 \\times \\frac{3}{2} \\times \\frac{4}{3}\\right) = \\log_{10} 4$. (b) In the same way, the total is $\\log_{10} 10 = 1$. (c) $\\log_{10} 8 - \\log_{10} 3 = \\log_{10}\\frac{8}{3}$",
+  "accept": {
+   "kind": "number",
+   "value": 0.42596873227228116,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "log(4/3) + log(5/4) + log(6/5) + log(7/6) + log(8/7)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-distribution-e7",
+  "topic": "binomial-distribution",
+  "subtopic": "Probability distributions",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A box contains 10 raffle tickets, of which 4 are winning tickets. Mo takes tickets from the box at random, one at a time and without replacement. He stops as soon as he takes a winning ticket, or when he has taken 3 tickets. The random variable $X$ is the number of tickets he takes. (a) Show that $P(X = 2) = \\dfrac{4}{15}$. (b) Find the probability distribution of $X$. (c) The next day Mo plays the same game again, with the box refilled as before. Find the probability that he takes exactly 4 tickets in total over the two days. Give your answer to (c) as your answer, to 3 significant figures.",
+  "answer": "$0.338$. (a) $\\frac{6}{10} \\times \\frac{4}{9} = \\frac{4}{15}$. (b) $P(X = 1) = \\frac{2}{5}$, $P(X = 2) = \\frac{4}{15}$, $P(X = 3) = \\frac{6}{10} \\times \\frac{5}{9} = \\frac{1}{3}$. (c) $2 \\times \\frac{2}{5} \\times \\frac{1}{3} + \\left(\\frac{4}{15}\\right)^2 = \\frac{76}{225}$",
+  "accept": {
+   "kind": "number",
+   "value": 0.3377777777777778,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*(4/10)*(6/10)*(5/9) + ((6/10)*(4/9))^2"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "binomial-distribution-e8",
+  "topic": "binomial-distribution",
+  "subtopic": "Probability distributions",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "The discrete random variable $X$ has $P(X = x) = a + bx$ for $x = 1, 2, 3, 4$, where $a$ and $b$ are constants. Given that $P(X \\leqslant 2) = 0.4$, (a) show that $b = 0.05$ and find the value of $a$; (b) find $P(X \\leqslant 3)$. Two independent observations of $X$ are made. (c) Find the probability that the larger of the two observations is 3. (If they are equal, the larger is that same value.) Give your answer to (c) as your answer, to 3 significant figures.",
+  "answer": "$0.296$. (a) $4a + 10b = 1$ and $2a + 3b = 0.4$ give $b = 0.05$, $a = 0.125$. (b) $1 - 0.325 = 0.675$. (c) Both are at most 3, but not both at most 2: $0.675^2 - 0.4^2 = 0.295625$",
+  "accept": {
+   "kind": "number",
+   "value": 0.295625,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.275^2 + 2*0.275*(0.175 + 0.225)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "binomial-distribution-e9",
+  "topic": "binomial-distribution",
+  "subtopic": "The binomial distribution",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A spinner shows the number $x$ with probability $k(x + 1)$ for $x = 0, 1, 2, 3$, where $k$ is a constant. (a) Show that $k = 0.1$. The spinner is spun 12 times, and the spins are independent. (b) Find the probability that it shows the number 3 exactly 5 times. (c) Find the probability that it shows the number 0 at least twice. Give your answer to (c) as your answer, to 3 significant figures.",
+  "answer": "$0.341$. (a) $k(1 + 2 + 3 + 4) = 10k = 1$. (b) The number of 3s is $\\mathrm{B}(12, 0.4)$: probability $0.227$. (c) The number of 0s is $\\mathrm{B}(12, 0.1)$: $1 - 0.9^{12} - 12(0.1)(0.9)^{11}$",
+  "accept": {
+   "kind": "number",
+   "value": 0.3409977482,
+   "sf": 3
+  },
+  "check": {
+   "kind": "binomial",
+   "n": 12,
+   "p": 0.1,
+   "from": 2,
+   "to": 12
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-distribution-e10",
+  "topic": "binomial-distribution",
+  "subtopic": "The binomial distribution",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "In a penalty competition, Asha and Ben each take 3 penalties. Asha scores each penalty with probability 0.8 and Ben scores each penalty with probability 0.7. Their results are independent of each other. The number of penalties Asha scores is modelled by a binomial distribution. (a) State two assumptions needed for this model. (b) Show that the probability that Asha scores exactly 2 penalties is 0.384. (c) Find the probability that both players score exactly 2 penalties. (d) Find the probability that the two players score the same number of penalties. Give your answer to (d) as your answer, to 3 significant figures.",
+  "answer": "$0.363$. (a) Her penalties are independent of each other, and the probability that she scores stays at 0.8. (b) $3 \\times 0.8^2 \\times 0.2 = 0.384$. (c) $0.384 \\times 0.441 = 0.169$. (d) For 0, 1, 2 and 3 penalties each: $0.008 \\times 0.027 + 0.096 \\times 0.189 + 0.384 \\times 0.441 + 0.512 \\times 0.343 = 0.36332$",
+  "accept": {
+   "kind": "number",
+   "value": 0.36332,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(0.2*0.3)^3 + 9*(0.8*0.7)*(0.2*0.3)^2 + 9*(0.8*0.7)^2*(0.2*0.3) + (0.8*0.7)^3"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "binomial-distribution-e11",
+  "topic": "binomial-distribution",
+  "subtopic": "Cumulative probabilities",
+  "set": "exam",
+  "marks": 6,
+  "calculator": true,
+  "question": "A rescue team needs at least 5 working radios. Each radio works with probability 0.8, independently of the others. The team packs $n$ radios. (a) Find the probability that at least 5 radios work when $n = 7$. (b) Find the smallest value of $n$ for which the probability that at least 5 radios work is greater than 0.95. Give your answer to (b) as your answer.",
+  "answer": "$n = 9$. (a) $0.852$. (b) With $X \\sim \\mathrm{B}(n, 0.8)$, $P(X \\geqslant 5) = 0.9437$ for $n = 8$ and $0.9804$ for $n = 9$",
+  "accept": {
+   "kind": "number",
+   "value": 9
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-distribution-e12",
+  "topic": "binomial-distribution",
+  "subtopic": "Cumulative probabilities",
+  "set": "exam",
+  "marks": 6,
+  "calculator": true,
+  "question": "At a cloakroom, each of 25 guests asks to borrow an umbrella with probability 0.3, independently of the others. The random variable $X$ is the number of guests who ask. (a) Find $P(X = 8)$. (b) The cloakroom has 10 umbrellas. Find the probability that there are not enough. (c) Find the smallest number of umbrellas the cloakroom should have, so that the probability that there are not enough is less than 0.05. Give your answer to (c) as your answer.",
+  "answer": "$11$ umbrellas. (a) $0.165$. (b) $P(X > 10) = 1 - P(X \\leqslant 10) = 0.0978$. (c) $P(X > 11) = 1 - 0.9558 = 0.0442 < 0.05$, but 10 umbrellas are too few by part (b)",
+  "accept": {
+   "kind": "number",
+   "value": 11
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-distribution-e13",
+  "topic": "binomial-distribution",
+  "subtopic": "Cumulative probabilities",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "A shop receives a very large delivery of light bulbs, and 8% of them are faulty. The shop tests a random sample of 10 bulbs. If at most 1 is faulty, the delivery is accepted. If 3 or more are faulty, it is rejected. If exactly 2 are faulty, a second random sample of 10 bulbs is tested, and the delivery is accepted only if none of these is faulty. (a) Find the probability that the delivery is accepted after the first sample. (b) Find the probability that a second sample is needed. (c) Find the probability that the delivery is accepted. Give your answer to (c) as your answer, to 3 significant figures.",
+  "answer": "$0.876$. With $X \\sim \\mathrm{B}(10, 0.08)$: (a) $P(X \\leqslant 1) = 0.8121$. (b) $P(X = 2) = 0.1478$. (c) $0.8121 + 0.1478 \\times 0.92^{10} = 0.8763$",
+  "accept": {
+   "kind": "number",
+   "value": 0.8763232145,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.92^10 + 10*0.08*0.92^9 + 45*0.08^2*0.92^8*0.92^10"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-distribution-e14",
+  "topic": "binomial-distribution",
+  "subtopic": "Cumulative probabilities",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "On any day, 35% of the visitors to a library borrow a book. Each day, a random sample of 20 visitors is taken. The random variable $X$ is the number of visitors in one day's sample who borrow a book. (a) Write down a suitable distribution for $X$. (b) Find $P(X = 7)$. (c) Find $P(5 \\leqslant X < 10)$. (d) Samples are taken on 5 days, and the days are independent. Find the probability that, on at least one of these days, half or more of the visitors in the sample borrow a book. Give your answer to (d) as your answer, to 3 significant figures.",
+  "answer": "$0.478$. (a) $X \\sim \\mathrm{B}(20, 0.35)$. (b) $0.184$. (c) $P(X \\leqslant 9) - P(X \\leqslant 4) = 0.760$. (d) $P(X \\geqslant 10) = 1 - P(X \\leqslant 9) = 0.12178$, so the probability is $1 - (1 - 0.12178)^5$",
+  "accept": {
+   "kind": "number",
+   "value": 0.47758556782929495,
+   "sf": 3
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ }
+]

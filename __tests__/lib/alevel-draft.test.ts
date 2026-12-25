@@ -65,6 +65,9 @@ describe("the gates a drafted question must pass", () => {
 });
 
 describe("what a topic still needs from the drafter", () => {
+  // The bank before any drafts, when every topic was still short.
+  const HAND_WRITTEN = ALEVEL_QUESTIONS.filter((q) => q.source !== "ai-checked");
+
   it("fills every set to its target, every subtopic to 3, and adds the exam-only questions", () => {
     for (const topic of ALEVEL_TOPICS) {
       const have = ALEVEL_QUESTIONS.filter((q) => q.topic === topic.id);
@@ -81,7 +84,7 @@ describe("what a topic still needs from the drafter", () => {
 
   it("spreads each set over the subtopics, rather than piling one set on one subtopic", () => {
     const topic = alevelTopicById("binomial-distribution")!;
-    const requests = draftRequests(topic, ALEVEL_QUESTIONS);
+    const requests = draftRequests(topic, HAND_WRITTEN);
     const warmUps = new Set(requests.filter((r) => r.set === "warm-up").map((r) => r.subtopic));
     expect(warmUps.size).toBeGreaterThan(1);
   });
@@ -93,7 +96,8 @@ describe("what a topic still needs from the drafter", () => {
     for (const set of ["warm-up", "practice", "exam"] as const) for (let i = 0; i < 14; i++) full.push(base({ id: `moments-x${n++}`, topic: "moments", set, subtopic: topic.subtopics[i % topic.subtopics.length] }));
     for (let i = 0; i < EXAM_ONLY; i++) full.push(base({ id: `moments-y${i}`, topic: "moments", set: "exam", examOnly: true, subtopic: "Moments" }));
     expect(draftRequests(topic, full)).toEqual([]);
-    const b = batches(draftRequests(topic, ALEVEL_QUESTIONS));
+    const b = batches(draftRequests(topic, HAND_WRITTEN));
+    expect(b.length).toBeGreaterThan(1);
     expect(b.every((batch) => batch.reduce((m, r) => m + r.count, 0) <= 8)).toBe(true);
   });
 });

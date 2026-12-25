@@ -1,0 +1,460 @@
+[
+ {
+  "id": "sequences-series-w5",
+  "topic": "sequences-series",
+  "subtopic": "Arithmetic sequences and series",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "An arithmetic sequence starts $11, 17, 23, \\ldots$ and its last term is $299$. Find the number of terms in the sequence.",
+  "answer": "$49$",
+  "accept": {
+   "kind": "number",
+   "value": 49
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(299 - 11)/6 + 1"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-w6",
+  "topic": "sequences-series",
+  "subtopic": "Geometric sequences and series",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The first three terms of a geometric sequence are $54$, $36$ and $24$. Find the $6$th term of the sequence. Give your answer as a fraction.",
+  "answer": "$\\dfrac{64}{9}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "64/9"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "54*(36/54)^5"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-w7",
+  "topic": "sequences-series",
+  "subtopic": "Sigma notation",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Evaluate $\\displaystyle\\sum_{r=2}^{5} (r^2 - 3r)$.",
+  "answer": "$12$",
+  "accept": {
+   "kind": "number",
+   "value": 12
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(4 - 6) + (9 - 9) + (16 - 12) + (25 - 15)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-w8",
+  "topic": "sequences-series",
+  "subtopic": "Sigma notation",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Evaluate $\\displaystyle\\sum_{r=1}^{\\infty} 6\\left(\\dfrac{2}{5}\\right)^r$.",
+  "answer": "$4$",
+  "accept": {
+   "kind": "number",
+   "value": 4
+  },
+  "check": {
+   "kind": "value",
+   "expr": "6*(2/5)/(1 - 2/5)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-w9",
+  "topic": "sequences-series",
+  "subtopic": "Recurrence relations",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "A sequence is defined by $u_1 = 4$ and $u_{n+1} = 1 + \\dfrac{6}{u_n}$ for $n \\geqslant 1$. Find the value of $u_4$. Give your answer as a fraction.",
+  "answer": "$\\dfrac{47}{17}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "47/17"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "1 + 6/(1 + 6/(1 + 6/4))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-w10",
+  "topic": "sequences-series",
+  "subtopic": "Modelling with series",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "The first row of a theatre has $18$ seats. Each row after that has $3$ more seats than the row in front of it. The theatre has $25$ rows. Find the total number of seats.",
+  "answer": "$1350$ seats",
+  "accept": {
+   "kind": "number",
+   "value": 1350
+  },
+  "check": {
+   "kind": "value",
+   "expr": "25/2*(18 + (18 + 24*3))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-p5",
+  "topic": "sequences-series",
+  "subtopic": "Arithmetic sequences and series",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "An arithmetic series has first term $90$ and common difference $-4$. The sum of the first $n$ terms of the series is $1040$. Find the two possible values of $n$.",
+  "answer": "$n = 20$, $n = 26$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "20",
+    "26"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "x/2*(180 - 4(x - 1)) - 1040",
+   "range": [
+    1,
+    100.3
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-p6",
+  "topic": "sequences-series",
+  "subtopic": "Geometric sequences and series",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The first three terms of a geometric sequence are $k + 12$, $k$ and $k - 8$, where $k$ is a non-zero constant. Find the value of $k$.",
+  "answer": "$24$ (the terms are $36$, $24$, $16$)",
+  "accept": {
+   "kind": "number",
+   "value": 24
+  },
+  "check": {
+   "kind": "roots",
+   "f": "x^2 - (x + 12)(x - 8)",
+   "range": [
+    1,
+    100.3
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-p7",
+  "topic": "sequences-series",
+  "subtopic": "Geometric sequences and series",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "A geometric series has first term $5$ and common ratio $1.2$. Find the smallest number of terms of the series that need to be added for the sum to be greater than $2000$.",
+  "answer": "$25$ terms, since $1.2^n > 81$ gives $n > 24.1\\ldots$",
+  "accept": {
+   "kind": "number",
+   "value": 25
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-p8",
+  "topic": "sequences-series",
+  "subtopic": "Sum to infinity",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "All the terms of a convergent geometric series are positive. The sum to infinity of the series is $4$ times the sum of its first two terms. Find the exact value of the common ratio.",
+  "answer": "$\\dfrac{\\sqrt{3}}{2}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "sqrt(3)/2"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(1 - 1/4)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-p9",
+  "topic": "sequences-series",
+  "subtopic": "Sigma notation",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Given that $\\displaystyle\\sum_{r=1}^{n} (4r - 1) = 1275$, find the value of $n$.",
+  "answer": "$n = 25$",
+  "accept": {
+   "kind": "number",
+   "value": 25
+  },
+  "check": {
+   "kind": "roots",
+   "f": "2x(x + 1) - x - 1275",
+   "range": [
+    1,
+    100.3
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-p10",
+  "topic": "sequences-series",
+  "subtopic": "Recurrence relations",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "A sequence is defined by $u_1 = 3$ and $u_{n+1} = \\dfrac{1}{1 - u_n}$ for $n \\geqslant 1$. (a) Show that the sequence is periodic, and state its order. (b) Find the exact value of $\\displaystyle\\sum_{r=1}^{50} u_r$. Give your answer to (b) as your answer.",
+  "answer": "$\\dfrac{319}{6}$ (the sequence has order $3$ and repeats $3, -\\dfrac{1}{2}, \\dfrac{2}{3}$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "319/6"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "17*(3 - 1/2) + 16*2/3"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-p11",
+  "topic": "sequences-series",
+  "subtopic": "Modelling with series",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "A patient takes an $80$ mg dose of a medicine at 9 am each day. A model says that, just before each new dose, $35$% of the medicine that was in the body straight after the last dose is still there. There is none in the body before the first dose. Find the mass of the medicine in the body, in mg, straight after the $4$th dose. Give your answer to 3 significant figures.",
+  "answer": "$121$ mg",
+  "accept": {
+   "kind": "number",
+   "value": 121.23,
+   "sf": 3,
+   "units": "mg"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "80*(1 - 0.35^4)/(1 - 0.35)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-p12",
+  "topic": "sequences-series",
+  "subtopic": "Modelling with series",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Priya plants a tree that is $90$ cm tall. The tree grows $48$ cm in the first year after planting. A model says that in each later year the tree grows $\\dfrac{5}{6}$ of the amount it grew in the year before. Find the limit, in cm, that the model predicts for the height of the tree in the long term.",
+  "answer": "$378$ cm",
+  "accept": {
+   "kind": "number",
+   "value": 378,
+   "units": "cm"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "90 + 48/(1 - 5/6)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-e5",
+  "topic": "sequences-series",
+  "subtopic": "Arithmetic sequences and series",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The first three terms of an arithmetic sequence are $p + 5$, $4p - 1$ and $6p + 2$, where $p$ is a constant. (a) Find the value of $p$. (b) Find the sum of all the terms of the sequence that are less than $1000$. Give your answer to (b) as your answer.",
+  "answer": "$23359$ (with $p = 9$, the terms are $14, 35, 56, \\ldots$ and the $47$th term is $980$)",
+  "accept": {
+   "kind": "number",
+   "value": 23359
+  },
+  "check": {
+   "kind": "value",
+   "expr": "47/2*(2*14 + 46*21)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-e6",
+  "topic": "sequences-series",
+  "subtopic": "Arithmetic sequences and series",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "An arithmetic series has first term $117$ and common difference $d$. The sum of the first $n$ terms of the series is $S_n$. Given that $S_{10} = S_{17}$, (a) show that the $14$th term of the series is $0$, (b) find the value of $d$, (c) find the greatest possible value of $S_n$. Give your answer to (c) as your answer.",
+  "answer": "$819$ (with $d = -9$, reached when $n = 13$ and when $n = 14$)",
+  "accept": {
+   "kind": "number",
+   "value": 819
+  },
+  "check": {
+   "kind": "value",
+   "expr": "13/2*(2*117 + 12*(-117/13))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-e7",
+  "topic": "sequences-series",
+  "subtopic": "Arithmetic sequences and series",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "An arithmetic series has first term $a$ and common difference $d$. (a) Prove that the sum of the first $n$ terms of the series is $\\dfrac{n}{2}\\left(2a + (n - 1)d\\right)$. The sum of the first $20$ terms of the series is $670$. The sum of the next $20$ terms of the series is $1870$. (b) Find the value of $d$ and the value of $a$. (c) Find the $50$th term of the series. Give your answer to (c) as your answer.",
+  "answer": "$152$ (with $d = 3$ and $a = 5$)",
+  "accept": {
+   "kind": "number",
+   "value": 152
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(670/10 - 19*(1870 - 670)/400)/2 + 49*(1870 - 670)/400"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "sequences-series-e8",
+  "topic": "sequences-series",
+  "subtopic": "Geometric sequences and series",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A geometric series has first term $a$ and common ratio $r$, where $r \\neq 1$. The sum of the first $3$ terms is $38$ and the sum of the first $6$ terms is $166.25$. (a) Show that $1 + r^3 = \\dfrac{35}{8}$. (b) Hence find the value of $r$ and the value of $a$. (c) Find the smallest value of $n$ for which the $n$th term of the series is greater than one million. Give your answer to (c) as your answer.",
+  "answer": "$n = 30$ (with $r = \\dfrac{3}{2}$ and $a = 8$)",
+  "accept": {
+   "kind": "number",
+   "value": 30
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "sequences-series-e9",
+  "topic": "sequences-series",
+  "subtopic": "Sum to infinity",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The geometric series $6 + 6(2x - 5) + 6(2x - 5)^2 + 6(2x - 5)^3 + \\cdots$ is convergent, where $x$ is a constant. (a) Find the set of possible values of $x$. (b) Show that the sum to infinity of the series is $\\dfrac{3}{3 - x}$. (c) Given that the sum to infinity is equal to $4x - 5$, find the value of $x$. Give your answer to (c) as your answer.",
+  "answer": "$x = \\dfrac{9}{4}$ (the other root of $4x^2 - 17x + 18 = 0$ is $x = 2$, which is not in the range $2 < x < 3$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "9/4"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(17 + sqrt(17^2 - 4*4*18))/8"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-e10",
+  "topic": "sequences-series",
+  "subtopic": "Sum to infinity",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "A convergent geometric series has first term $a$ and common ratio $r$, and its sum to infinity is $12$. A second series is made by squaring every term of the first series. (a) Show that the second series is a geometric series with common ratio $r^2$. (b) Given that the sum to infinity of the second series is $48$, find the value of $r$. (c) Find the $5$th term of the first series. Give your answer to (c) as your answer.",
+  "answer": "$\\dfrac{3}{8}$ (with $r = \\dfrac{1}{2}$ and $a = 6$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "3/8"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "12*(1 - 1/2)*(1/2)^4"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-e11",
+  "topic": "sequences-series",
+  "subtopic": "Sum to infinity",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "The third term of a convergent geometric series is $8$ and its sum to infinity is $54$. The common ratio of the series is $r$. (a) Show that $27r^3 - 27r^2 + 4 = 0$. (b) Show that $r = \\dfrac{2}{3}$ is one solution of this equation, and find the other solution. (c) It is given that some terms of the series are negative. The sum of the first $n$ terms is $S_n$. Find the smallest value of $n$ for which $S_n$ differs from $54$ by less than $0.001$. Give your answer to (c) as your answer.",
+  "answer": "$n = 10$ (with $r = -\\dfrac{1}{3}$ and first term $72$, the difference is $\\dfrac{54}{3^n}$)",
+  "accept": {
+   "kind": "number",
+   "value": 10
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "sequences-series-e12",
+  "topic": "sequences-series",
+  "subtopic": "Sigma notation",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "(a) Show that $\\displaystyle\\sum_{r=1}^{n} (6r - 5) = n(3n - 2)$. (b) Hence evaluate $\\displaystyle\\sum_{r=1}^{12} (2^r + 6r - 5)$. Give your answer to (b) as your answer.",
+  "answer": "$8598$, from $8190 + 408$",
+  "accept": {
+   "kind": "number",
+   "value": 8598
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2(2^12 - 1)/(2 - 1) + 12/2*(1 + 67)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-e13",
+  "topic": "sequences-series",
+  "subtopic": "Sigma notation",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "(a) Show that $\\log_2(8 \\times 4^r) = 2r + 3$. (b) Hence show that $\\displaystyle\\sum_{r=1}^{n} \\log_2(8 \\times 4^r) = n(n + 4)$. (c) Evaluate $\\displaystyle\\sum_{r=11}^{25} \\log_2(8 \\times 4^r)$. (d) Find the smallest value of $n$ for which $\\displaystyle\\sum_{r=1}^{n} \\log_2(8 \\times 4^r) > 2000$. Give your answer to (d) as your answer.",
+  "answer": "$n = 43$ (the answer to (c) is $585$)",
+  "accept": {
+   "kind": "number",
+   "value": 43
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "sequences-series-e14",
+  "topic": "sequences-series",
+  "subtopic": "Recurrence relations",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A sequence is defined by $u_{n+1} = pu_n + q$ for $n \\geqslant 1$, where $p$ and $q$ are constants. The first three terms are $u_1 = 20$, $u_2 = 16$ and $u_3 = 13$. (a) Find the value of $p$ and the value of $q$. (b) As $n$ tends to infinity, $u_n$ tends to a limit $L$. Find the value of $L$. (c) The sequence $v_n$ is defined by $v_n = u_n - L$. Show that $v_n$ is a geometric sequence. (d) Hence find the smallest value of $n$ for which $u_n - L < 0.01$. Give your answer to (d) as your answer.",
+  "answer": "$n = 27$ (with $p = \\dfrac{3}{4}$, $q = 1$, $L = 4$ and $v_n = 16 \\times 0.75^{n-1}$)",
+  "accept": {
+   "kind": "number",
+   "value": 27
+  },
+  "source": "ai-checked"
+ }
+]

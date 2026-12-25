@@ -1,0 +1,979 @@
+[
+ {
+  "id": "data-presentation-w5",
+  "topic": "data-presentation",
+  "subtopic": "Outliers",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "A set of data has mean 45 and standard deviation 6. A value is an outlier if it is more than 2 standard deviations from the mean. Find the value below which a data value is an outlier.",
+  "answer": "$33$, from $45 - 2 \\times 6$",
+  "accept": {
+   "kind": "number",
+   "value": 33
+  },
+  "check": {
+   "kind": "value",
+   "expr": "45 - 2*6"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-w6",
+  "topic": "data-presentation",
+  "subtopic": "Box plots",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The box plot shows the marks of a group of students in a test. Find the interquartile range of the marks.",
+  "answer": "$14$, from $34 - 20$",
+  "accept": {
+   "kind": "number",
+   "value": 14
+  },
+  "check": {
+   "kind": "value",
+   "expr": "34 - 20"
+  },
+  "diagram": {
+   "type": "chart",
+   "chartType": "box_plot",
+   "boxPlot": {
+    "min": 12,
+    "q1": 20,
+    "median": 26,
+    "q3": 34,
+    "max": 48
+   },
+   "xLabel": "Mark"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-w7",
+  "topic": "data-presentation",
+  "subtopic": "Box plots",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The box plot shows the times, in minutes, that 80 runners took to finish a race. Estimate the number of runners who took longer than 44 minutes.",
+  "answer": "$60$ runners: 44 minutes is the lower quartile, so about three quarters of the runners took longer",
+  "accept": {
+   "kind": "number",
+   "value": 60
+  },
+  "check": {
+   "kind": "value",
+   "expr": "80*3/4"
+  },
+  "diagram": {
+   "type": "chart",
+   "chartType": "box_plot",
+   "boxPlot": {
+    "min": 38,
+    "q1": 44,
+    "median": 50,
+    "q3": 54,
+    "max": 66
+   },
+   "xLabel": "Time (minutes)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-w8",
+  "topic": "data-presentation",
+  "subtopic": "Cumulative frequency",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The cumulative frequency graph shows the heights of 80 plants. Use the graph to estimate the number of plants that are taller than 40 cm.",
+  "answer": "$34$ plants, from $80 - 46$",
+  "accept": {
+   "kind": "number",
+   "value": 34,
+   "tolerance": 1
+  },
+  "check": {
+   "kind": "value",
+   "expr": "80 - 46"
+  },
+  "diagram": {
+   "type": "chart",
+   "chartType": "cumulative_frequency",
+   "cumulativePoints": [
+    {
+     "upperBound": 10,
+     "cumulativeFrequency": 0
+    },
+    {
+     "upperBound": 20,
+     "cumulativeFrequency": 6
+    },
+    {
+     "upperBound": 30,
+     "cumulativeFrequency": 20
+    },
+    {
+     "upperBound": 40,
+     "cumulativeFrequency": 46
+    },
+    {
+     "upperBound": 50,
+     "cumulativeFrequency": 70
+    },
+    {
+     "upperBound": 60,
+     "cumulativeFrequency": 80
+    }
+   ],
+   "xLabel": "Height (cm)",
+   "yLabel": "Cumulative frequency"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-w9",
+  "topic": "data-presentation",
+  "subtopic": "Histograms",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The histogram shows the lengths of the phone calls that an office received one day. Find the number of calls that lasted between 10 and 20 minutes.",
+  "answer": "$30$ calls, from $10 \\times 3$",
+  "accept": {
+   "kind": "number",
+   "value": 30
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(20 - 10)*3"
+  },
+  "diagram": {
+   "type": "chart",
+   "chartType": "histogram",
+   "classIntervals": [
+    {
+     "from": 0,
+     "to": 5,
+     "frequency": 10
+    },
+    {
+     "from": 5,
+     "to": 10,
+     "frequency": 20
+    },
+    {
+     "from": 10,
+     "to": 20,
+     "frequency": 30
+    },
+    {
+     "from": 20,
+     "to": 40,
+     "frequency": 20
+    }
+   ],
+   "xLabel": "Length of call (minutes)",
+   "yLabel": "Frequency density"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-w10",
+  "topic": "data-presentation",
+  "subtopic": "Comparing data",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Marek times his walk to work on many days by two routes. For the canal route, the times have median 34 minutes and interquartile range 12 minutes. For the park route, the times have median 29 minutes and interquartile range 5 minutes. State, with a reason, which route is quicker on average.",
+  "answer": "The park route, because its median time is lower (29 minutes, compared with 34)",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "park"
+    ]
+   ],
+   "not": [
+    "canal route is quicker",
+    "canal is quicker",
+    "canal route is faster",
+    "canal is faster",
+    "canal route because",
+    "canal because",
+    "canal as",
+    "canal route as",
+    "canal route since",
+    "canal since",
+    "canal has a lower",
+    "canal route has a lower",
+    "canal has the lower",
+    "canal route has the lower",
+    "park route is slower",
+    "park is slower"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-p5",
+  "topic": "data-presentation",
+  "subtopic": "Outliers",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "The ages, in years, of the 15 members of a chess club, in order, are 8, 31, 33, 34, 35, 37, 38, 40, 41, 43, 44, 46, 49, 52 and 67. An outlier is a value more than 1.5 times the interquartile range below the lower quartile or above the upper quartile. Find all the outliers.",
+  "answer": "$8$, $67$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "8",
+    "67"
+   ]
+  },
+  "answerInQuestion": true,
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-p6",
+  "topic": "data-presentation",
+  "subtopic": "Outliers",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The daily rainfall at a farm over one year has mean 4.2 mm and standard deviation 3.5 mm. An outlier is a value more than 3 standard deviations from the mean. On one day the rainfall was 18.6 mm. (a) Show that this value is an outlier. (b) The farm's records confirm that there was a heavy storm on that day, and that the rain gauge was working properly. State, with a reason, whether the value 18.6 should be removed from the data. Give your answer to (b) as your answer.",
+  "answer": "No, it should be kept: it is a genuine reading from a day with a heavy storm, not a mistake. (a) $4.2 + 3 \\times 3.5 = 14.7$ and $18.6 > 14.7$, so it is an outlier.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "keep"
+    ],
+    [
+     "kept"
+    ],
+    [
+     " no "
+    ],
+    [
+     "should not"
+    ],
+    [
+     "shouldn t"
+    ],
+    [
+     "shouldnt"
+    ],
+    [
+     "should n t"
+    ],
+    [
+     "not be removed"
+    ],
+    [
+     "not remove"
+    ],
+    [
+     "don t remove"
+    ],
+    [
+     "dont remove"
+    ],
+    [
+     "be included"
+    ],
+    [
+     "retain"
+    ],
+    [
+     "leave it in"
+    ],
+    [
+     "left in"
+    ],
+    [
+     "remain"
+    ],
+    [
+     "stay"
+    ],
+    [
+     "genuine"
+    ],
+    [
+     "valid"
+    ],
+    [
+     "not be excluded"
+    ],
+    [
+     "real value"
+    ],
+    [
+     "real reading"
+    ],
+    [
+     "true value"
+    ]
+   ],
+   "not": [
+    "yes",
+    "should be removed",
+    "should be excluded",
+    "should be taken out",
+    "should be left out",
+    "should remove",
+    "must be removed",
+    "not valid",
+    "not genuine",
+    "not be kept",
+    "should not be included",
+    "shouldn t be included",
+    "not be included"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-p7",
+  "topic": "data-presentation",
+  "subtopic": "Box plots",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "The box plot shows the lengths of some worms. An outlier is a value more than 1.5 times the interquartile range above the upper quartile, or more than 1.5 times the interquartile range below the lower quartile. Another worm is then found. Using the quartiles from the box plot, find the length, in cm, above which this worm would be an outlier.",
+  "answer": "$34$ cm, from $22 + 1.5 \\times (22 - 14)$",
+  "accept": {
+   "kind": "number",
+   "value": 34,
+   "units": "cm"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "22 + 1.5*(22 - 14)"
+  },
+  "diagram": {
+   "type": "chart",
+   "chartType": "box_plot",
+   "boxPlot": {
+    "min": 4,
+    "q1": 14,
+    "median": 18,
+    "q3": 22,
+    "max": 30
+   },
+   "xLabel": "Length (cm)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-p8",
+  "topic": "data-presentation",
+  "subtopic": "Box plots",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "The numbers of emails received by 11 workers one morning, in order, are 3, 15, 18, 20, 21, 23, 24, 26, 27, 29 and 45. An outlier is a value more than 1.5 times the interquartile range below the lower quartile or above the upper quartile. A box plot is drawn for the data, with each outlier marked by a cross. Each whisker ends at the most extreme value that is not an outlier. Find the two values at which the whiskers end.",
+  "answer": "$15$, $29$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "15",
+    "29"
+   ]
+  },
+  "answerInQuestion": true,
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-p9",
+  "topic": "data-presentation",
+  "subtopic": "Cumulative frequency",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "The cumulative frequency graph shows the times that 120 callers waited for a helpline to answer. Use the graph to estimate the interquartile range of the waiting times, in minutes.",
+  "answer": "$10$ minutes: the lower quartile is $10$ (from a cumulative frequency of 30) and the upper quartile is $20$ (from 90)",
+  "accept": {
+   "kind": "number",
+   "value": 10,
+   "tolerance": 0.5,
+   "units": "minutes"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "20 - 10"
+  },
+  "diagram": {
+   "type": "chart",
+   "chartType": "cumulative_frequency",
+   "cumulativePoints": [
+    {
+     "upperBound": 0,
+     "cumulativeFrequency": 0
+    },
+    {
+     "upperBound": 5,
+     "cumulativeFrequency": 10
+    },
+    {
+     "upperBound": 10,
+     "cumulativeFrequency": 30
+    },
+    {
+     "upperBound": 15,
+     "cumulativeFrequency": 65
+    },
+    {
+     "upperBound": 20,
+     "cumulativeFrequency": 90
+    },
+    {
+     "upperBound": 25,
+     "cumulativeFrequency": 110
+    },
+    {
+     "upperBound": 30,
+     "cumulativeFrequency": 120
+    }
+   ],
+   "xLabel": "Waiting time (minutes)",
+   "yLabel": "Cumulative frequency"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-p10",
+  "topic": "data-presentation",
+  "subtopic": "Histograms",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "A histogram is drawn on paper to show the heights, $h$ cm, of some seedlings. The class $10 \\leqslant h < 25$ has frequency 30, and its bar is 3 cm wide and 4 cm high. The class $25 \\leqslant h < 45$ has frequency 48. Find the height of the bar for this class, in cm.",
+  "answer": "$4.8$ cm: 1 cm of width stands for 5 cm of seedling height, so the bar is $4$ cm wide. An area of $3 \\times 4 = 12$ cm² stands for 30 seedlings, so 48 seedlings need $19.2$ cm², and $19.2 \\div 4 = 4.8$.",
+  "accept": {
+   "kind": "number",
+   "value": 4.8,
+   "units": "cm"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(48/20)/(30/15)*4"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-p11",
+  "topic": "data-presentation",
+  "subtopic": "Comparing data",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "In one year group, the maths marks have mean 60 and standard deviation 10, and the physics marks have mean 52 and standard deviation 8. Leila scored 68 in maths and 64 in physics. (a) State, with a reason, in which subject Leila did better compared with the rest of the year group. (b) Find the maths mark that is the same number of standard deviations above the mean as Leila's physics mark. Give your answer to (b) as your answer.",
+  "answer": "$75$: her physics mark is $\\dfrac{64 - 52}{8} = 1.5$ standard deviations above the mean, and $60 + 1.5 \\times 10 = 75$. (a) Physics: her maths mark is only $\\dfrac{68 - 60}{10} = 0.8$ standard deviations above the mean.",
+  "accept": {
+   "kind": "number",
+   "value": 75
+  },
+  "check": {
+   "kind": "value",
+   "expr": "60 + (64 - 52)/8*10"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-p12",
+  "topic": "data-presentation",
+  "subtopic": "Comparing data",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Some boys and some girls each solve the same puzzle. The box plot shows the times for the boys. For the girls, the shortest time is 5 minutes, the lower quartile is 8 minutes, the median is 15 minutes, the upper quartile is 19 minutes and the longest time is 31 minutes. Here are five statements. Statement 1: On average, the girls were quicker than the boys. Statement 2: The interquartile range of the girls' times was smaller than that of the boys' times. Statement 3: At least three quarters of the girls took less time than the boys' median. Statement 4: The range of the boys' times was greater than the range of the girls' times. Statement 5: About half of the boys took longer than 24 minutes. Three of the statements are true. Give their numbers as your answer.",
+  "answer": "$1$, $3$, $4$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "1",
+    "3",
+    "4"
+   ]
+  },
+  "diagram": {
+   "type": "chart",
+   "chartType": "box_plot",
+   "boxPlot": {
+    "min": 6,
+    "q1": 14,
+    "median": 20,
+    "q3": 24,
+    "max": 38
+   },
+   "xLabel": "Boys' times (minutes)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-e5",
+  "topic": "data-presentation",
+  "subtopic": "Outliers",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "The times, in seconds, that 15 people can balance on one leg, in order, are 22, 24, 25, 27, 28, 29, 30, 31, 33, 34, 35, 36, 38, 40 and 47. For these times, $\\sum x = 479$ and $\\sum x^2 = 15919$. (a) Rule 1: an outlier is more than 1.5 times the interquartile range beyond the nearer quartile. Show that rule 1 gives no outliers. (b) Rule 2: an outlier is more than 2 standard deviations from the mean. Find the value above which a time is an outlier under rule 2, in seconds, to 3 significant figures. (c) Hence show that rule 2 gives exactly one outlier. Give your answer to (b) as your answer.",
+  "answer": "$44.8$ seconds (3 s.f.): the mean is $\\dfrac{479}{15} = 31.93$, $\\sigma = \\sqrt{\\dfrac{15919}{15} - \\left(\\dfrac{479}{15}\\right)^2} = 6.445$, and $31.93 + 2 \\times 6.445 = 44.8$. (a) $Q_1 = 27$ and $Q_3 = 36$, so the limits are $27 - 13.5 = 13.5$ and $36 + 13.5 = 49.5$, and every time is between them. (c) $47 > 44.8$, but no other time is. The lower limit is $31.93 - 12.89 = 19.0$, and no time is below it. So 47 is the only outlier.",
+  "accept": {
+   "kind": "number",
+   "value": 44.82191570516755,
+   "sf": 3,
+   "units": "seconds"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "479/15 + 2*sqrt(15919/15 - (479/15)^2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-e6",
+  "topic": "data-presentation",
+  "subtopic": "Outliers",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "The journey times to work, $x$ minutes, of 40 employees are summarised by $\\sum x = 1080$ and $\\sum x^2 = 37000$. The lower quartile is 18 minutes and the upper quartile is 34 minutes. The three shortest times are 6, 8 and 9 minutes. The five longest times are 52, 55, 57, 59 and 71 minutes. An outlier is a value more than 1.5 times the interquartile range below the lower quartile or above the upper quartile. (a) Explain why there cannot be any outliers at the lower end of the data. (b) Show that exactly two of the times are outliers. (c) The two outliers are removed. Show that the mean of the other 38 times is 25 minutes. (d) Find the standard deviation of the other 38 times, in minutes, to 3 significant figures. Give your answer to (d) as your answer.",
+  "answer": "$11.2$ minutes (3 s.f.): $\\sum x^2 = 37000 - 59^2 - 71^2 = 28478$, so $\\sigma = \\sqrt{\\dfrac{28478}{38} - 25^2}$. (a) The lower limit is $18 - 1.5 \\times 16 = -6$, and a time cannot be negative. (b) The upper limit is $34 + 1.5 \\times 16 = 58$. Only 59 and 71 are greater than 58. (c) $\\dfrac{1080 - 59 - 71}{38} = \\dfrac{950}{38} = 25$.",
+  "accept": {
+   "kind": "number",
+   "value": 11.154418525032085,
+   "sf": 3,
+   "units": "minutes"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((37000 - 59^2 - 71^2)/38 - 25^2)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "data-presentation-e7",
+  "topic": "data-presentation",
+  "subtopic": "Box plots",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "The box plot shows the journey times of 120 commuters. (a) Describe the skewness of the journey times, giving a reason. (b) An outlier is a value more than 1.5 times the interquartile range beyond the nearer quartile. Show that there are no outliers. (c) Write down the number of commuters you would expect to have a journey time between the lower quartile and the median. (d) Assume that the times between the lower quartile and the median are evenly spread. Estimate the number of commuters with a journey time between 22 minutes and 40 minutes. Give your answer to (d) as your answer.",
+  "answer": "$48$ commuters: $\\dfrac{25 - 22}{25 - 20} \\times 30 = 18$ between 22 and 25 minutes, and $30$ between the median, 25, and the upper quartile, 40. (a) Positive skew, because $Q_3 - Q_2 = 15$ is greater than $Q_2 - Q_1 = 5$. (b) The interquartile range is $20$, so the limits are $20 - 30 = -10$ and $40 + 30 = 70$. The times go from 5 to 65 minutes, so none is an outlier. (c) $\\dfrac{1}{4} \\times 120 = 30$.",
+  "accept": {
+   "kind": "number",
+   "value": 48
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(25 - 22)/(25 - 20)*120/4 + 120/4"
+  },
+  "diagram": {
+   "type": "chart",
+   "chartType": "box_plot",
+   "boxPlot": {
+    "min": 5,
+    "q1": 20,
+    "median": 25,
+    "q3": 40,
+    "max": 65
+   },
+   "xLabel": "Journey time (minutes)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-e8",
+  "topic": "data-presentation",
+  "subtopic": "Box plots",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "The box plot shows the waiting times, in minutes, of patients at clinic A one day. The waiting times, in minutes, of 15 patients at clinic B, in order, are 5, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 and 36. (a) Find the median and the quartiles of the times at clinic B. (b) An outlier is a value more than 1.5 times the interquartile range below the lower quartile or above the upper quartile. Find the time above which a waiting time at clinic B is an outlier, and show that clinic B has exactly one outlier. (c) Describe the box plot you would draw for clinic B, marking the outlier with a cross. (d) Compare the waiting times at the two clinics, using a measure of location and a measure of spread. Give the time you found in (b), in minutes, as your answer.",
+  "answer": "$31$ minutes, from $19 + 1.5 \\times 8$. (a) $Q_1 = 11$, median $= 15$ and $Q_3 = 19$. (b) The interquartile range is $8$. Only 36 is greater than $31$, and no time is below $11 - 12 = -1$, so there is exactly one outlier. (c) A box from 11 to 19 with a line at 15, whiskers from 5 to 11 and from 19 to 21, and a cross at 36. (d) Clinic B has the longer waits on average (its median is 15 minutes, compared with 9). Its waiting times are less spread out (its interquartile range is 8 minutes, compared with 10).",
+  "accept": {
+   "kind": "number",
+   "value": 31,
+   "units": "minutes"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "19 + 1.5*(19 - 11)"
+  },
+  "diagram": {
+   "type": "chart",
+   "chartType": "box_plot",
+   "boxPlot": {
+    "min": 2,
+    "q1": 6,
+    "median": 9,
+    "q3": 16,
+    "max": 26
+   },
+   "xLabel": "Waiting time at clinic A (minutes)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "data-presentation-e9",
+  "topic": "data-presentation",
+  "subtopic": "Cumulative frequency",
+  "set": "exam",
+  "marks": 6,
+  "calculator": true,
+  "question": "The cumulative frequency graph shows the marks of 200 students in an exam. (a) Estimate the number of students who scored more than 50 marks. (b) The pass mark is set so that 60% of the students pass. Use the graph to estimate the pass mark. (c) A student who scores more than 70 marks gets a distinction. Estimate the percentage of the students who pass that also get a distinction. Give your answer to (b) as your answer.",
+  "answer": "$40$ marks: 40% of the students, which is 80 students, do not pass, and a cumulative frequency of 80 is at 40 marks. (a) $200 - 120 = 80$ students. (c) $200 - 180 = 20$ students get a distinction, and $\\dfrac{20}{120} \\times 100 = 16.7$, so about 16.7%.",
+  "accept": {
+   "kind": "number",
+   "value": 40,
+   "tolerance": 1
+  },
+  "diagram": {
+   "type": "chart",
+   "chartType": "cumulative_frequency",
+   "cumulativePoints": [
+    {
+     "upperBound": 0,
+     "cumulativeFrequency": 0
+    },
+    {
+     "upperBound": 20,
+     "cumulativeFrequency": 10
+    },
+    {
+     "upperBound": 30,
+     "cumulativeFrequency": 40
+    },
+    {
+     "upperBound": 40,
+     "cumulativeFrequency": 80
+    },
+    {
+     "upperBound": 50,
+     "cumulativeFrequency": 120
+    },
+    {
+     "upperBound": 60,
+     "cumulativeFrequency": 160
+    },
+    {
+     "upperBound": 70,
+     "cumulativeFrequency": 180
+    },
+    {
+     "upperBound": 90,
+     "cumulativeFrequency": 200
+    }
+   ],
+   "xLabel": "Mark",
+   "yLabel": "Cumulative frequency"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-e10",
+  "topic": "data-presentation",
+  "subtopic": "Cumulative frequency",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "The cumulative frequency table shows the lengths, $t$ minutes, of 80 phone calls. (a) Find the number of calls with $20 \\leqslant t < 30$. (b) Make a frequency table for the lengths of the calls. (c) Use the midpoints of the classes to estimate the mean length of a call, in minutes. (d) Without drawing the graph, state between which two of the values of $t$ in the table the cumulative frequency graph is steepest, and what this tells you. Give your answer to (c) as your answer.",
+  "answer": "$24.375$ minutes (about $24.4$), from $\\dfrac{5 \\times 8 + 15 \\times 20 + 25 \\times 30 + 35 \\times 16 + 50 \\times 6}{80} = \\dfrac{1950}{80}$. (a) $58 - 28 = 30$. (b) The frequencies are $8$, $20$, $30$, $16$ and $6$ for $0 \\leqslant t < 10$, $10 \\leqslant t < 20$, $20 \\leqslant t < 30$, $30 \\leqslant t < 40$ and $40 \\leqslant t < 60$. (d) Between 20 and 30: more of the calls have lengths in this class than in any other class of the same width.",
+  "accept": {
+   "kind": "number",
+   "value": 24.375,
+   "tolerance": 0.05,
+   "units": "minutes"
+  },
+  "check": {
+   "kind": "stat",
+   "measure": "mean",
+   "data": [
+    5,
+    15,
+    25,
+    35,
+    50
+   ],
+   "freq": [
+    8,
+    20,
+    30,
+    16,
+    6
+   ]
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Length, $t$ (minutes)",
+    "Cumulative frequency"
+   ],
+   "rows": [
+    [
+     "$0 \\leqslant t < 10$",
+     "8"
+    ],
+    [
+     "$0 \\leqslant t < 20$",
+     "28"
+    ],
+    [
+     "$0 \\leqslant t < 30$",
+     "58"
+    ],
+    [
+     "$0 \\leqslant t < 40$",
+     "74"
+    ],
+    [
+     "$0 \\leqslant t < 60$",
+     "80"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-e11",
+  "topic": "data-presentation",
+  "subtopic": "Cumulative frequency",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "The cumulative frequency graph shows the lifetimes of a random sample of 160 light bulbs. (a) Use the graph to estimate the median and the interquartile range of the lifetimes. (b) An outlier is a value more than 1.5 times the interquartile range beyond the nearer quartile. Show that there are no outliers. (c) Describe the skewness of the lifetimes, giving a reason. (d) The makers claim that at least 90% of their bulbs last longer than 600 hours. Show that the sample supports this claim. (e) A hotel buys 640 of these bulbs. Estimate the number of them that will last longer than 1400 hours. Give your answer to (e) as your answer.",
+  "answer": "$60$ bulbs, from $\\dfrac{160 - 145}{160} \\times 640$. (a) The median is $950$ hours. $Q_1 = 800$ and $Q_3 = 1200$, so the interquartile range is $400$ hours. (b) The limits are $800 - 600 = 200$ and $1200 + 600 = 1800$ hours. All the lifetimes are between 400 and 1600 hours. (c) Positive skew, because $Q_3 - Q_2 = 250$ is greater than $Q_2 - Q_1 = 150$. (d) $\\dfrac{160 - 10}{160} \\times 100 = 93.75$, so about 94% last longer than 600 hours, which is more than 90%.",
+  "accept": {
+   "kind": "number",
+   "value": 60,
+   "tolerance": 4
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(160 - 145)/160*640"
+  },
+  "diagram": {
+   "type": "chart",
+   "chartType": "cumulative_frequency",
+   "cumulativePoints": [
+    {
+     "upperBound": 400,
+     "cumulativeFrequency": 0
+    },
+    {
+     "upperBound": 600,
+     "cumulativeFrequency": 10
+    },
+    {
+     "upperBound": 800,
+     "cumulativeFrequency": 40
+    },
+    {
+     "upperBound": 950,
+     "cumulativeFrequency": 80
+    },
+    {
+     "upperBound": 1200,
+     "cumulativeFrequency": 120
+    },
+    {
+     "upperBound": 1400,
+     "cumulativeFrequency": 145
+    },
+    {
+     "upperBound": 1600,
+     "cumulativeFrequency": 160
+    }
+   ],
+   "xLabel": "Lifetime (hours)",
+   "yLabel": "Cumulative frequency"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "data-presentation-e12",
+  "topic": "data-presentation",
+  "subtopic": "Histograms",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "The histogram shows the masses, in kg, of the dogs seen by a vet one month. (a) Show that the vet saw 120 dogs. (b) Estimate the number of dogs with a mass of more than 30 kg. (c) Estimate the median mass, in kg. (d) State an assumption you made in part (b). Give your answer to (c) as your answer.",
+  "answer": "$23$ kg: the median is the 60th value, and $45$ dogs have a mass below 20 kg, so it is $20 + \\dfrac{60 - 45}{25} \\times 5$. (a) The frequencies are $15$, $30$, $25$, $30$ and $20$, which add up to $120$. (b) $5 \\times 3 + 20 = 35$ dogs. (d) The masses are evenly spread within the class from 25 kg to 35 kg.",
+  "accept": {
+   "kind": "number",
+   "value": 23,
+   "tolerance": 0.1,
+   "units": "kg"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "20 + (60 - 45)/25*5"
+  },
+  "diagram": {
+   "type": "chart",
+   "chartType": "histogram",
+   "classIntervals": [
+    {
+     "from": 0,
+     "to": 10,
+     "frequency": 15
+    },
+    {
+     "from": 10,
+     "to": 20,
+     "frequency": 30
+    },
+    {
+     "from": 20,
+     "to": 25,
+     "frequency": 25
+    },
+    {
+     "from": 25,
+     "to": 35,
+     "frequency": 30
+    },
+    {
+     "from": 35,
+     "to": 55,
+     "frequency": 20
+    }
+   ],
+   "xLabel": "Mass (kg)",
+   "yLabel": "Frequency density"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-e13",
+  "topic": "data-presentation",
+  "subtopic": "Histograms",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "The histogram shows the speeds, in km/h, of the vehicles that passed a school one morning. (a) Find the frequency of each class, and the total number of vehicles. (b) Estimate the mean speed. (c) Estimate the standard deviation of the speeds, in km/h, to 3 significant figures. (d) Explain why your answers to (b) and (c) are only estimates. (e) Estimate the number of vehicles that were travelling faster than 55 km/h. Give your answer to (c) as your answer.",
+  "answer": "$9.33$ km/h (3 s.f.): using midpoints, $\\sum fx^2 = 288375$, so $\\sigma = \\sqrt{\\dfrac{288375}{120} - 48.125^2}$. (a) The frequencies are $20$, $25$, $35$, $30$ and $10$, and the total is $120$. (b) $\\dfrac{20 \\times 35 + 25 \\times 42.5 + 35 \\times 47.5 + 30 \\times 55 + 10 \\times 70}{120} = \\dfrac{5775}{120} = 48.125$ km/h. (d) The exact speeds are not known, so the midpoint of each class is used. (e) $5 \\times 3 + 10 = 25$ vehicles.",
+  "accept": {
+   "kind": "number",
+   "value": 9.333240326917549,
+   "sf": 3,
+   "units": "km/h"
+  },
+  "check": {
+   "kind": "stat",
+   "measure": "sd",
+   "data": [
+    35,
+    42.5,
+    47.5,
+    55,
+    70
+   ],
+   "freq": [
+    20,
+    25,
+    35,
+    30,
+    10
+   ]
+  },
+  "diagram": {
+   "type": "chart",
+   "chartType": "histogram",
+   "classIntervals": [
+    {
+     "from": 30,
+     "to": 40,
+     "frequency": 20
+    },
+    {
+     "from": 40,
+     "to": 45,
+     "frequency": 25
+    },
+    {
+     "from": 45,
+     "to": 50,
+     "frequency": 35
+    },
+    {
+     "from": 50,
+     "to": 60,
+     "frequency": 30
+    },
+    {
+     "from": 60,
+     "to": 80,
+     "frequency": 10
+    }
+   ],
+   "xLabel": "Speed (km/h)",
+   "yLabel": "Frequency density"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "data-presentation-e14",
+  "topic": "data-presentation",
+  "subtopic": "Comparing data",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "The cumulative frequency graph shows the waiting times of 80 patients at surgery A. At surgery B, the waiting times have median 32 minutes and interquartile range 12 minutes. (a) Use the graph to estimate the median and the interquartile range of the waiting times at surgery A. (b) Compare the waiting times at the two surgeries, using these medians and interquartile ranges. (c) Surgery A will see 400 patients next week. Use the graph to estimate how many of them will wait longer than 50 minutes. Give your answer to (c) as your answer.",
+  "answer": "$30$ patients, from $\\dfrac{80 - 74}{80} \\times 400$. (a) The median is $25$ minutes. $Q_1 = 20$ and $Q_3 = 40$, so the interquartile range is $20$ minutes. (b) Patients waited less time on average at surgery A, because its median is lower. The waiting times at surgery B were more consistent, because its interquartile range is smaller.",
+  "accept": {
+   "kind": "number",
+   "value": 30,
+   "tolerance": 5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(80 - 74)/80*400"
+  },
+  "diagram": {
+   "type": "chart",
+   "chartType": "cumulative_frequency",
+   "cumulativePoints": [
+    {
+     "upperBound": 0,
+     "cumulativeFrequency": 0
+    },
+    {
+     "upperBound": 10,
+     "cumulativeFrequency": 10
+    },
+    {
+     "upperBound": 20,
+     "cumulativeFrequency": 20
+    },
+    {
+     "upperBound": 25,
+     "cumulativeFrequency": 40
+    },
+    {
+     "upperBound": 40,
+     "cumulativeFrequency": 60
+    },
+    {
+     "upperBound": 50,
+     "cumulativeFrequency": 74
+    },
+    {
+     "upperBound": 60,
+     "cumulativeFrequency": 80
+    }
+   ],
+   "xLabel": "Waiting time (minutes)",
+   "yLabel": "Cumulative frequency"
+  },
+  "source": "ai-checked"
+ }
+]

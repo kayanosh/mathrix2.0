@@ -1468,14 +1468,13 @@
     ]
    },
    {
-    "id": "sampling-e3",
+    "id": "sampling-e5",
     "steps": [
-     "(a) A sample takes less time to survey than a census.",
-     "(b) The sampling frame is the town’s electoral register.",
-     "(b) The sampling unit is one adult on the register.",
-     "(c) The sampling interval is $24000 \\div 120 = 200$.",
-     "(c) Number the entries from $1$ to $24000$ and randomly choose a starting number from $1$ to $200$ inclusive.",
-     "(c) Select the adult at that starting number, then every $200$th adult after that until $120$ adults have been selected."
+     "(a) A census would mean opening all 800 boxes, which takes too long.",
+     "(b) At least 2 broken: $10 + 6 + 2 = 18$ boxes, so $\\dfrac{18}{80} \\times 800 = 180$.",
+     "(c) Broken tiles in sample: $22 + 20 + 18 + 8 = 68$.",
+     "Estimate for all boxes: $68 \\times 10 = 680$.",
+     "(d) Take a larger random sample of boxes."
     ]
    }
   ],
@@ -1489,14 +1488,13 @@
     ]
    },
    {
-    "id": "sampling-e1",
+    "id": "sampling-e8",
     "steps": [
-     "(a) There are $160 + 140 = 300$ students in total.",
-     "Year 12 makes up $\\frac{160}{300} = \\frac{8}{15}$ of the sixth form.",
-     "The number of Year 12 students in the sample is $45 \\times \\frac{8}{15} = 24$.",
-     "(b) Label the Year 12 students from $1$ to $160$.",
-     "Use a random number generator to select $24$ distinct labels and choose the corresponding students.",
-     "(c) Stratification guarantees that both year groups are represented in the correct proportions, which a simple random sample does not."
+     "(a) Total members $= 126 + 294 + 84 = 504$.",
+     "Sampling fraction $= \\dfrac{15}{126} = \\dfrac{5}{42}$, so sample size $= \\dfrac{5}{42} \\times 504 = 60$.",
+     "(b) Adults $= \\dfrac{5}{42} \\times 294 = 35$.",
+     "(c) Number the juniors 1 to 126 and generate random numbers in this range, ignoring repeats, until there are 15; choose those juniors.",
+     "(d) Each age group is represented in proportion to its size."
     ]
    }
   ],
@@ -1524,46 +1522,54 @@
     ]
    },
    {
-    "id": "sampling-e4",
-    "steps": null
+    "id": "sampling-e13",
+    "steps": [
+     "(a) Type of membership: qualitative; number of visits: discrete; length of visit: continuous.",
+     "(b) The number of visits is a whole number, so no value can fall between 4 and 5.",
+     "(c) 30 and 60 are in two classes: use $0 \\leqslant t < 30$, $30 \\leqslant t < 60$, $60 \\leqslant t < 90$.",
+     "(d) Midpoints $2, 7, 12, 19.5$.",
+     "$\\sum fx = 28 + 98 + 96 + 78 = 300$.",
+     "Mean $\\approx \\dfrac{300}{40} = 7.5$ visits."
+    ]
    }
   ]
  },
  "data-measures": {
   "Measures of central tendency": [
    {
-    "id": "data-measures-w1",
+    "id": "data-measures-w5",
     "steps": [
-     "Add the values: $4+7+9+12+13+15=60$.",
-     "Divide the total by the number of values: $\\text{mean}=60\\div 6$.",
-     "Simplify to get $\\text{mean}=10$."
+     "Cumulative frequencies: $5, 14, 22, 28, 30$.",
+     "The 15th and 16th values are both 2, so the median is 2."
     ]
    },
    {
-    "id": "data-measures-p4",
+    "id": "data-measures-e5",
     "steps": [
-     "Total marks for the first 12 students: $12 \\times 15 = 180$.",
-     "Total marks for the other 8 students: $8 \\times 20 = 160$.",
-     "Divide the combined total by 20: $\\frac{180 + 160}{20} = \\frac{340}{20} = 17$."
+     "(a) $\\sum fx = 30 + 15a + 350 + 40b = 20.6 \\times 50 = 1030$.",
+     "$15a + 40b = 650 \\Rightarrow 3a + 8b = 130$.",
+     "(b) $6 + a + 14 + b = 50 \\Rightarrow a + b = 30$.",
+     "$3a + 8(30 - a) = 130 \\Rightarrow a = 22$, $b = 8$.",
+     "(c) Exact times are unknown; midpoints are used to represent each class."
     ]
    }
   ],
   "Other measures of location": [
    {
-    "id": "data-measures-w2",
+    "id": "data-measures-w6",
     "steps": [
-     "The $11$ values are already in order, so the median is the $6$th value.",
-     "Excluding the median, the upper half is $13, 14, 17, 19, 22$.",
-     "The middle value of the upper half is $17$, so $Q_3 = 17$."
+     "Upper quartile position: $\\dfrac{3}{4} \\times 39 = 29.25$, so the 30th value.",
+     "Cumulative frequencies $6, 14, 26, 33$, so the 30th value is 3."
     ]
    },
    {
-    "id": "data-measures-p3",
+    "id": "data-measures-e8",
     "steps": [
-     "The cumulative frequencies are $8, 22, 42, 48, 50$.",
-     "The median is at position $50/2 = 25$, so it lies in the class $20 \\le t < 30$.",
-     "The 25th value is $25 - 22 = 3$ positions into a class of frequency $20$ and width $10$.",
-     "Linear interpolation gives $20 + \\frac{3}{20} \\times 10 = 21.5$ minutes."
+     "(a) Cumulative frequencies: $16, 56, 120, 170, 195, 200$.",
+     "$P_{10}$ (20th value) $= 30 + \\dfrac{4}{40} \\times 10 = 31$.",
+     "$P_{90}$ (180th value) $= 50 + \\dfrac{10}{25} \\times 10 = 54$.",
+     "(b) Range $= 54 - 31 = 23$ km/h.",
+     "(c) It is not affected by extreme speeds."
     ]
    }
   ],
@@ -1613,11 +1619,10 @@
   ],
   "Coding": [
    {
-    "id": "data-measures-p2",
+    "id": "data-measures-w9",
     "steps": [
-     "Apply the coding rule to the means: $\\bar{y}=\\dfrac{\\bar{x}-50}{5}$.",
-     "Substitute $\\bar{y}=3.2$ and multiply by 5: $\\bar{x}-50=16$.",
-     "Add 50 to both sides: $\\bar{x}=66$."
+     "$x = 4y + 200$, and adding 200 does not change the spread.",
+     "$\\sigma_x = 4 \\times 1.5 = 6$ cm."
     ]
    },
    {
@@ -1658,12 +1663,9 @@
   ],
   "Box plots": [
    {
-    "id": "data-presentation-p3",
+    "id": "data-presentation-w6",
     "steps": [
-     "The median is $5.2-4.6=0.6$ cm above the lower quartile.",
-     "The median is $6.8-5.2=1.6$ cm below the upper quartile.",
-     "The right whisker is also longer: $9.0-6.8=2.2$ cm compared with $4.6-3.1=1.5$ cm.",
-     "The greater spread on the right indicates positive skew."
+     "IQR $= 34 - 20 = 14$."
     ]
    },
    {
@@ -1690,22 +1692,21 @@
     ]
    },
    {
-    "id": "data-presentation-p4",
+    "id": "data-presentation-e9",
     "steps": [
-     "The 90th percentile is at cumulative frequency $0.9\\times 200=180$.",
-     "Since $172<180<192$, the percentile lies in the $50\\le t<60$ class.",
-     "The fraction of the way through the class is $\\frac{180-172}{192-172}=\\frac{8}{20}=\\frac25$.",
-     "Using linear interpolation gives $50+\\frac25\\times 10=54$ minutes."
+     "(a) $200 - 120 = 80$ students.",
+     "(b) $40\\%$ fail: $0.4 \\times 200 = 80$.",
+     "Cumulative frequency 80 gives a pass mark of $40$.",
+     "(c) Distinctions $= 200 - 180 = 20$; passes $= 120$.",
+     "$\\dfrac{20}{120} \\times 100 = 16.7\\%$."
     ]
    }
   ],
   "Histograms": [
    {
-    "id": "data-presentation-w2",
+    "id": "data-presentation-w9",
     "steps": [
-     "Class width $= 25 - 10 = 15$.",
-     "Frequency density $= \\dfrac{\\text{frequency}}{\\text{class width}}$.",
-     "Substitute to get $\\dfrac{30}{15} = 2$."
+     "Frequency $=$ frequency density $\\times$ width $= 3 \\times 10 = 30$."
     ]
    },
    {
@@ -1731,13 +1732,13 @@
     ]
    },
    {
-    "id": "data-presentation-e2",
+    "id": "data-presentation-e14",
     "steps": [
-     "Hillford's mean is $\\bar{x}=453/30=15.1\\,^{\\circ}\\mathrm{C}$.",
-     "Hillford's variance is $7475.1/30-(15.1)^2=21.16$.",
-     "Hillford's standard deviation is $\\sqrt{21.16}=4.6\\,^{\\circ}\\mathrm{C}$.",
-     "Seaview has a higher mean daily maximum ($18.4$ °C compared with $15.1$ °C).",
-     "Hillford's daily maxima are more variable because its standard deviation is higher ($4.6$ °C compared with $2.1$ °C)."
+     "(a) Median (40th) $= 25$ minutes.",
+     "$Q_1 = 20$, $Q_3 = 40$, so IQR $= 20$ minutes.",
+     "(b) Waits at B are longer on average ($32 > 25$) but less spread out ($12 < 20$).",
+     "(c) Over 50 minutes at A: $80 - 74 = 6$ out of 80.",
+     "$\\dfrac{6}{80} \\times 400 = 30$ patients."
     ]
    }
   ]
@@ -1773,32 +1774,29 @@
     ]
    },
    {
-    "id": "correlation-e6",
+    "id": "correlation-e10",
     "steps": [
-     "(a) The response variable is $c$, the number of bags of compost sold.",
-     "(b) For each $1\\,{}^\\circ\\mathrm{C}$ increase in maximum temperature, predicted sales increase by 6 bags.",
-     "(c) Substitute $t=15$: $c=6(15)-20=70$ bags.",
-     "(d) At $t=2$, the line gives $c=6(2)-20=-8$.",
-     "(d) Since $2<8$, this is extrapolation below the observed temperature range, where the line need not give realistic predictions."
+     "(a) Strong positive correlation.",
+     "(b) For each extra £100 spent on advertising, there are about $3.7$ more new members per month.",
+     "(c) £700 gives $a = 7$: $n = 6.6 + 3.7 \\times 7 = 32.5$",
+     "$36 - 32.5 = 3.5$"
     ]
    }
   ],
   "Interpolation and extrapolation": [
    {
-    "id": "correlation-w4",
+    "id": "correlation-w11",
     "steps": [
-     "$10 < 35 < 50$, so the estimate at $x = 35$ is an interpolation.",
-     "$70 > 50$, so the estimate at $x = 70$ is an extrapolation.",
-     "The trend in the data may not continue beyond $x = 50$."
+     "The values of $x$ go from $2$ to $8$.",
+     "$9.5$ is outside this range, so it is extrapolation."
     ]
    },
    {
-    "id": "correlation-e2",
+    "id": "correlation-e15",
     "steps": [
-     "(a) The intercept $15.3$ is the predicted cost of £15.30 for a delivery of $0$ km.",
-     "(a) The gradient $0.82$ means the predicted cost increases by £0.82 for each extra kilometre.",
-     "(b) Substitute $d=25$: $c=15.3+0.82\\times25=15.3+20.5=35.80$.",
-     "(c) Since $60$ km is outside the observed range of $5$ to $40$ km, this is extrapolation and the linear relationship may not hold there."
+     "(a) Ben's: $25$ m is within $5$ to $60$ m, and the correlation is strong.",
+     "Amira's would be extrapolation and Chloe's correlation is weak.",
+     "(b) $y = 71.5 - 0.42 \\times 25 = 61$ decibels"
     ]
    }
   ]
@@ -1806,11 +1804,10 @@
  "probability-y12": {
   "Calculating probabilities": [
    {
-    "id": "probability-y12-w1",
+    "id": "probability-y12-w7",
     "steps": [
-     "There are $6 \\times 4 = 24$ equally likely outcomes.",
-     "The pairs that total $7$ are $(3,4), (4,3), (5,2), (6,1)$, with the six-sided die's score first.",
-     "So $P(\\text{total } 7) = \\frac{4}{24} = \\frac{1}{6}$."
+     "$0.12 + k + 0.3 + 2k + 0.1 = 1 \\Rightarrow k = 0.16$",
+     "$P(\\text{score} > 3) = 2k + 0.1 = 0.42$"
     ]
    },
    {
@@ -1826,22 +1823,19 @@
   ],
   "Venn diagrams": [
    {
-    "id": "probability-y12-w5",
+    "id": "probability-y12-w9",
     "steps": [
-     "Use $P(A\\text{ or }B)=P(A)+P(B)-P(A\\text{ and }B)$ to avoid counting both events twice.",
-     "Substitute the given probabilities: $0.45+0.30-0.12$.",
-     "Evaluate to get $0.63$."
+     "Total children $= 14 + 9 + 11 + 6 = 40$",
+     "$P(\\text{tennis}) = \\dfrac{14 + 9}{40} = \\dfrac{23}{40}$"
     ]
    },
    {
-    "id": "probability-y12-e1",
+    "id": "probability-y12-e8",
     "steps": [
-     "(a) Put $5$ in the central region where all three circles overlap.",
-     "In the two-service-only overlaps, put $15-5=10$ for $N$ and $A$, $13-5=8$ for $N$ and $D$, and $11-5=6$ for $A$ and $D$.",
-     "In the single-service regions, put $45-10-8-5=22$ for $N$ only, $35-10-6-5=14$ for $A$ only, and $30-8-6-5=11$ for $D$ only.",
-     "There are $22+14+11+10+8+6+5=76$ people inside the circles, so put $100-76=24$ outside.",
-     "(b) The probability of using none of the services is $24/100=0.24$.",
-     "(c) Add the three single-service regions: the probability is $(22+14+11)/100=0.47$."
+     "(a) $12 + 9 + 2x + 7 + x + 5 + 4 + 10 = 80$",
+     "$47 + 3x = 80 \\Rightarrow x = 11$",
+     "(b) At least two types: $7 + 11 + 5 + 4 = 27$",
+     "Probability $= \\dfrac{27}{80}$"
     ]
    }
   ],
@@ -1867,12 +1861,10 @@
   ],
   "Tree diagrams": [
    {
-    "id": "probability-y12-w4",
+    "id": "probability-y12-w11",
     "steps": [
-     "There are $8$ counters at first and $7$ after the first draw.",
-     "Both red: $\\frac{5}{8}\\times\\frac{4}{7}=\\frac{20}{56}$.",
-     "Both blue: $\\frac{3}{8}\\times\\frac{2}{7}=\\frac{6}{56}$.",
-     "Add the two probabilities: $\\frac{20}{56}+\\frac{6}{56}=\\frac{13}{28}$."
+     "$0.25x = 0.18$",
+     "$x = 0.72$"
     ]
    },
    {
@@ -1900,13 +1892,13 @@
     ]
    },
    {
-    "id": "binomial-distribution-e4",
+    "id": "binomial-distribution-e5",
     "steps": [
-     "(a) The probabilities sum to 1: $k(1+\\frac12+\\frac13+\\frac16)=1$.",
-     "Hence $2k=1$, so $k=\\frac12$.",
-     "(b) The ordered pairs that sum to 4 are $(1,3)$, $(2,2)$ and $(3,1)$.",
-     "By independence, multiply the probabilities for each pair and add: $P(X_1+X_2=4)=2(\\frac12)(\\frac16)+(\\frac14)^2$.",
-     "This gives $\\frac16+\\frac1{16}=\\frac{11}{48}$."
+     "(a) $a + b = 1 - 0.3 - 0.1 = 0.6$ and $a = 3b$.",
+     "$4b = 0.6$, so $b = 0.15$ and $a = 0.45$.",
+     "(b) $P(\\text{equal}) = 0.45^2 + 0.15^2 + 0.3^2 + 0.1^2 = 0.325$",
+     "(c) By symmetry, first greater and second greater are equally likely.",
+     "$P(\\text{first greater}) = \\dfrac{1 - 0.325}{2} = 0.3375$"
     ]
    }
   ],
@@ -1958,16 +1950,23 @@
    {
     "id": "hypothesis-binomial-w1",
     "steps": null
+   },
+   {
+    "id": "hypothesis-binomial-e5",
+    "steps": [
+     "(a) $\\mathrm{H}_0: p = \\dfrac{1}{3}$, $\\mathrm{H}_1: p > \\dfrac{1}{3}$, where $p$ is the probability that a person chooses the correct cup.",
+     "(b) $X \\sim \\mathrm{B}\\left(24, \\dfrac{1}{3}\\right)$; $P(X \\geqslant 13) = 0.0284$",
+     "(c) $0.0284 < 0.05$: reject $\\mathrm{H}_0$; there is evidence that people do better than guessing.",
+     "$0.0284 > 0.01$: at the 1% level do not reject $\\mathrm{H}_0$, so the conclusion would be different."
+    ]
    }
   ],
   "Finding critical values": [
    {
-    "id": "hypothesis-binomial-w2",
+    "id": "hypothesis-binomial-w7",
     "steps": [
-     "Under $H_0$, $X\\sim\\mathrm{B}(20,0.4)$.",
-     "Since $H_1:p<0.4$, use the lower tail.",
-     "$P(X\\le 3)\\approx 0.01596<0.05$.",
-     "$P(X\\le 4)\\approx 0.05095>0.05$, so $3$ is the largest allowable cutoff."
+     "$P(X \\geqslant 15) = 1 - 0.9352 = 0.0648 > 0.05$",
+     "$P(X \\geqslant 16) = 1 - 0.9731 = 0.0269 < 0.05$, so the critical value is 16."
     ]
    },
    {
@@ -2027,11 +2026,10 @@
  "modelling-units": {
   "Constructing a model": [
    {
-    "id": "modelling-units-p4",
+    "id": "modelling-units-w5",
     "steps": [
-     "Substitute $g=9.8$ and $t=2.5$ into the model: $h=\\tfrac12\\times9.8\\times(2.5)^2$.",
-     "Calculate $h=30.625\\text{ m}$.",
-     "The model ignores air resistance, which slows the stone so it falls a shorter distance in $2.5\\text{ s}$."
+     "Use $v=5$, $R=8$: $8=25k \\Rightarrow k=0.32$.",
+     "At $v=7.5$: $R=0.32\\times 7.5^2=18$ N."
     ]
    },
    {
@@ -2066,11 +2064,12 @@
     ]
    },
    {
-    "id": "modelling-units-p1",
+    "id": "modelling-units-e9",
     "steps": [
-     "Convert the final speed: $90\\times\\frac{1000}{3600}=25\\ \\mathrm{m\\,s^{-1}}$.",
-     "The car starts from rest, so $u=0\\ \\mathrm{m\\,s^{-1}}$, and $t=10\\ \\mathrm{s}$.",
-     "Use $a=\\frac{v-u}{t}=\\frac{25-0}{10}=2.5\\ \\mathrm{m\\,s^{-2}}$."
+     "(a) $m=\\dfrac{24.5}{9.8}=2.5$ kg.",
+     "(b) $g=\\dfrac{9.5}{2.5}=3.8$ m s$^{-2}$.",
+     "(c) $750$ g $=0.75$ kg, so $W=0.75\\times 3.8=2.85$ N.",
+     "(d) Mass is the scalar quantity."
     ]
    }
   ],
@@ -2107,24 +2106,21 @@
     ]
    },
    {
-    "id": "constant-acceleration-p4",
+    "id": "constant-acceleration-e5",
     "steps": [
-     "The last stage goes from $(30,60)$ to $(50,-20)$.",
-     "(a) Velocity is the gradient: $\\dfrac{-20-60}{50-30}=-4\\ \\mathrm{m\\,s^{-1}}$.",
-     "(b) Total distance is $60+0+(60+20)=140\\ \\mathrm{m}$.",
-     "Average speed is $\\dfrac{140}{50}=2.8\\ \\mathrm{m\\,s^{-1}}$."
+     "(a) Velocity $=\\dfrac{24}{8}=3$ m s$^{-1}$.",
+     "(b) Velocity $=\\dfrac{0-24}{6}=-4$ m s$^{-1}$.",
+     "(c) Total distance $=48$ m and total time $=T+6$.",
+     "$\\dfrac{48}{T+6}=2 \\Rightarrow T=18$."
     ]
    }
   ],
   "Velocity-time graphs": [
    {
-    "id": "constant-acceleration-p1",
+    "id": "constant-acceleration-w7",
     "steps": [
-     "Convert the total distance: $2.4\\text{ km}=2400\\text{ m}$.",
-     "The distance travelled is the area under the velocity–time graph.",
-     "The two triangular areas total $\\frac12(20)(15)+\\frac12(30)(15)=375\\text{ m}$.",
-     "The rectangular area is $15T$, so $15T+375=2400$.",
-     "Hence $T=\\frac{2400-375}{15}=135$."
+     "Distance is the area under the graph (a trapezium).",
+     "$\\tfrac12(6+14)(5)=50$ m."
     ]
    },
    {
@@ -2192,6 +2188,17 @@
      "The book is at rest, so the vertical forces balance: $R-3g=0$.",
      "Substitute $g=9.8$: $R=3\\times9.8=29.4\\,\\mathrm{N}$."
     ]
+   },
+   {
+    "id": "forces-motion-e5",
+    "steps": [
+     "(a) Resolve vertically: $784 + 637 = (60 + 75 + m) \\times 9.8$",
+     "$1421 = 9.8(135 + m) \\Rightarrow m = 10$",
+     "(b) Total mass is now $135$ kg: $2T = 135 \\times 9.8 = 1323$",
+     "$T = 661.5$ N in each cable",
+     "(c) $T_A + T_B = 1323$ and $T_A - T_B = 98$",
+     "$2T_A = 1421 \\Rightarrow T_A = 710.5$ N"
+    ]
    }
   ],
   "Forces as vectors": [
@@ -2204,11 +2211,13 @@
     ]
    },
    {
-    "id": "forces-motion-p1",
+    "id": "forces-motion-e8",
     "steps": [
-     "Add the forces: $\\mathbf{F}_1+\\mathbf{F}_2=6\\mathbf{i}+8\\mathbf{j}$.",
-     "Find the resultant magnitude: $\\sqrt{6^2+8^2}=10\\,\\mathrm{N}$.",
-     "By Newton’s second law, the acceleration magnitude is $10/2=5\\,\\mathrm{m\\,s^{-2}}$."
+     "(a) Resultant is $(k + 5)\\mathbf{i} + 6\\mathbf{j}$",
+     "$(k + 5)^2 + 6^2 = 10^2 \\Rightarrow (k + 5)^2 = 64$",
+     "(b) $k + 5 = \\pm 8$, so $k = 3$ or $k = -13$",
+     "(c) $k = -13$: resultant is $-8\\mathbf{i} + 6\\mathbf{j}$",
+     "Angle with $\\mathbf{i}$ is $180^\\circ - \\tan^{-1}\\dfrac{6}{8} = 143.1^\\circ$"
     ]
    }
   ],
@@ -2235,11 +2244,10 @@
   ],
   "Motion in two dimensions": [
    {
-    "id": "forces-motion-p2",
+    "id": "forces-motion-w6",
     "steps": [
-     "By Newton's second law, $\\mathbf{a}=\\mathbf{F}/m=(2\\mathbf{i}-1.5\\mathbf{j})/0.5=4\\mathbf{i}-3\\mathbf{j}$.",
-     "Use $\\mathbf{v}=\\mathbf{u}+t\\mathbf{a}$ since the acceleration is constant.",
-     "At $t=6$, $\\mathbf{v}=(\\mathbf{i}+2\\mathbf{j})+6(4\\mathbf{i}-3\\mathbf{j})=25\\mathbf{i}-16\\mathbf{j}$ m s$^{-1}$."
+     "$\\mathbf{F} = m\\mathbf{a}$: $2\\mathbf{i} - 3\\mathbf{j} = 0.4\\mathbf{a}$",
+     "$\\mathbf{a} = 5\\mathbf{i} - 7.5\\mathbf{j}$"
     ]
    },
    {
@@ -2256,13 +2264,10 @@
   ],
   "Connected particles": [
    {
-    "id": "forces-motion-p3",
+    "id": "forces-motion-w8",
     "steps": [
-     "The light, inextensible towbar means the car and trailer have the same acceleration $a$.",
-     "For the car and trailer together, Newton's second law gives $2600-300-200=(1000+400)a$.",
-     "So $a=\\frac{2100}{1400}=1.5\\,\\mathrm{m\\,s^{-2}}$.",
-     "For the trailer alone, $T-200=400(1.5)$.",
-     "Hence $T=600+200=800\\,\\mathrm{N}$."
+     "Carriage: $T = 0.4 \\times 1.5$",
+     "$T = 0.6$ N"
     ]
    },
    {
@@ -2279,13 +2284,11 @@
   ],
   "Pulleys": [
    {
-    "id": "forces-motion-p4",
+    "id": "forces-motion-w10",
     "steps": [
-     "$B$ accelerates downwards and $A$ upwards with the same magnitude $a$, since the string is inextensible.",
-     "For $B$, Newton’s second law gives $4g - T = 4a$.",
-     "For $A$, Newton’s second law gives $T - 3g = 3a$.",
-     "Adding gives $g = 7a$, so $a = 1.4\\,\\text{m s}^{-2}$.",
-     "Substituting into the equation for $A$ gives $T = 3(9.8 + 1.4) = 33.6\\,\\text{N}$."
+     "For $Q$, upwards: $T - 2 \\times 9.8 = 2 \\times 4.2$",
+     "$T = 19.6 + 8.4$",
+     "$T = 28$ N"
     ]
    },
    {
@@ -2347,12 +2350,11 @@
   ],
   "Maxima and minima problems": [
    {
-    "id": "variable-acceleration-p3",
+    "id": "variable-acceleration-w7",
     "steps": [
-     "Differentiate: $\\dfrac{dv}{dt}=8-4t$.",
-     "Set $8-4t=0$ to find the stationary point at $t=2$.",
-     "$\\dfrac{dv}{dt}$ is positive for $0\\leq t<2$ and negative for $2<t\\leq 5$, so the maximum occurs at $t=2$.",
-     "Substitute $t=2$: $v=1+8(2)-2(2)^2=9$."
+     "$v = 12 - 3t^2 = 0 \\Rightarrow t = 2$",
+     "$s = 24 - 8 = 16$ m",
+     "$\\dfrac{d^2s}{dt^2} = -6t < 0$, so this is a maximum"
     ]
    },
    {
@@ -2430,6 +2432,13 @@
  },
  "partial-fractions": {
   "Simplifying algebraic fractions": [
+   {
+    "id": "partial-fractions-w5",
+    "steps": [
+     "$\\dfrac{x(x - 5)}{(x - 5)(x + 5)}$",
+     "$= \\dfrac{x}{x + 5}$"
+    ]
+   },
    {
     "id": "partial-fractions-e5",
     "steps": [
@@ -2554,6 +2563,15 @@
      "Since $(x-3)^2 \\ge 0$, the minimum is $5$, attained at $x=3$.",
      "The square takes every value in $[0,\\infty)$, so $f$ takes every value in $[5,\\infty)$."
     ]
+   },
+   {
+    "id": "functions-e6",
+    "steps": [
+     "(a) $f(x) = \\dfrac{3(x + 2) + 5}{x + 2} = 3 + \\dfrac{5}{x + 2}$",
+     "(b) As $x$ increases, $x + 2$ increases, so $\\dfrac{5}{x + 2}$ decreases.",
+     "(c) $f(0) = \\dfrac{11}{2}$ and $f(x) \\to 3$",
+     "Range: $\\left(3, \\dfrac{11}{2}\\right]$"
+    ]
    }
   ],
   "Composite functions": [
@@ -2566,12 +2584,12 @@
     ]
    },
    {
-    "id": "functions-p3",
+    "id": "functions-e8",
     "steps": [
-     "Compose the functions: $fg(x)=f(g(x))=(2x+1)^2-3$.",
-     "Set this equal to $22$: $(2x+1)^2=25$.",
-     "Take both square roots: $2x+1=5$ or $2x+1=-5$.",
-     "Solve each linear equation: $x=2$ or $x=-3$."
+     "(a) $fg(x) = e^{2\\ln(3x - 1)} = (3x - 1)^2$",
+     "(b) Domain $x > \\dfrac{1}{3}$; range $fg(x) > 0$.",
+     "(c) $(3x - 1)^2 = 49$ with $3x - 1 > 0$",
+     "$3x - 1 = 7 \\Rightarrow x = \\dfrac{8}{3}$"
     ]
    }
   ],
@@ -2599,13 +2617,10 @@
   ],
   "y = |f(x)| and y = f(|x|)": [
    {
-    "id": "functions-p4",
+    "id": "functions-w9",
     "steps": [
-     "Split the modulus equation into $x^2-4x=3$ or $x^2-4x=-3$.",
-     "Complete the square for $x^2-4x=3$ to get $(x-2)^2=7$.",
-     "Take both square roots: $x=2\\pm\\sqrt{7}$.",
-     "Rearrange and factorise $x^2-4x=-3$ to get $(x-1)(x-3)=0$.",
-     "Set each factor equal to zero to get $x=1$ or $x=3$."
+     "$f(x) = (x - 1)^2 - 9$, minimum $(1, -9)$",
+     "Reflecting in the $x$-axis gives a local maximum at $(1, 9)$."
     ]
    },
    {
@@ -2621,6 +2636,13 @@
    }
   ],
   "Combining transformations": [
+   {
+    "id": "functions-w10",
+    "steps": [
+     "$x$-coordinate divided by $3$: $2$",
+     "$y$-coordinate plus $1$: $-3$, giving $(2, -3)$"
+    ]
+   },
    {
     "id": "functions-e3",
     "steps": [
@@ -2644,13 +2666,13 @@
     ]
    },
    {
-    "id": "sequences-series-p2",
+    "id": "sequences-series-e5",
     "steps": [
-     "Let $a$ be the first term and $d$ the common difference. Then $a+4d=23$ and $a+11d=58$.",
-     "Subtract the equations: $7d=58-23=35$, so $d=5$.",
-     "Substitute into the first equation: $a=23-4(5)=3$.",
-     "The 20th term is $a+19d=3+19(5)=98$.",
-     "Use the sum formula: $S_{20}=\\frac{20}{2}(3+98)=1010$."
+     "Equal differences: $3p - 6 = 2p + 3$.",
+     "(a) $p = 9$, so the terms are $14, 35, 56$ and $d = 21$.",
+     "(b) $14 + 21(n-1) < 1000 \\Rightarrow n < 47.95\\ldots$, so $n = 47$.",
+     "The last such term is $14 + 46 \\times 21 = 980$.",
+     "$S_{47} = \\dfrac{47}{2}(14 + 980) = 23359$."
     ]
    }
   ],
@@ -2686,23 +2708,22 @@
     ]
    },
    {
-    "id": "sequences-series-p3",
+    "id": "sequences-series-e9",
     "steps": [
-     "Let $a$ be the first term. The second term gives $ar=12$.",
-     "Since the sum to infinity exists, $|r|<1$ and $\\frac{a}{1-r}=64$.",
-     "Substitute $a=64(1-r)$ into $ar=12$ to get $16r(1-r)=3$.",
-     "Rearrange and factorise: $16r^2-16r+3=(4r-1)(4r-3)=0$.",
-     "Thus $r=\\frac14$ or $r=\\frac34$, and both satisfy $|r|<1$."
+     "(a) Convergent when $|2x-5| < 1$, so $2 < x < 3$.",
+     "(b) $S_\\infty = \\dfrac{6}{1 - (2x-5)} = \\dfrac{6}{6-2x} = \\dfrac{3}{3-x}$.",
+     "(c) $3 = (4x-5)(3-x)$.",
+     "$4x^2 - 17x + 18 = 0 \\Rightarrow (4x-9)(x-2) = 0$.",
+     "$x = 2$ is outside $2<x<3$, so $x = \\dfrac{9}{4}$."
     ]
    }
   ],
   "Sigma notation": [
    {
-    "id": "sequences-series-p1",
+    "id": "sequences-series-w7",
     "steps": [
-     "Split the sum: $\\displaystyle\\sum_{r=1}^{30}(3r+2)=3\\sum_{r=1}^{30}r+2\\times30$.",
-     "Use the sum of the first 30 integers: $\\displaystyle\\sum_{r=1}^{30}r=\\frac{30\\times31}{2}=465$.",
-     "Substitute to get $3\\times465+60=1395+60=1455$."
+     "Terms for $r = 2,3,4,5$: $-2, 0, 4, 10$.",
+     "Sum $= 12$."
     ]
    },
    {
@@ -2727,17 +2748,25 @@
     ]
    },
    {
-    "id": "sequences-series-p4",
+    "id": "sequences-series-e14",
     "steps": [
-     "Use the recurrence to find $u_2 = 2k + 3$.",
-     "Apply it again: $u_3 = k(2k + 3) + 3 = 12$.",
-     "Expand and rearrange to get $2k^2 + 3k - 9 = 0$.",
-     "Factorise: $(2k - 3)(k + 3) = 0$.",
-     "Set each factor equal to zero to get $k = \\frac{3}{2}$ or $k = -3$."
+     "(a) $16 = 20p+q$ and $13 = 16p+q$, so $p = \\dfrac{3}{4}$, $q = 1$.",
+     "(b) $L = \\dfrac{3}{4}L + 1 \\Rightarrow L = 4$.",
+     "(c) $v_{n+1} = \\dfrac{3}{4}u_n + 1 - 4 = \\dfrac{3}{4}v_n$, so geometric with $v_1 = 16$.",
+     "(d) $16 \\times 0.75^{n-1} < 0.01$.",
+     "$n - 1 > \\dfrac{\\log 0.000625}{\\log 0.75} = 25.6\\ldots$",
+     "Smallest $n = 27$."
     ]
    }
   ],
   "Modelling with series": [
+   {
+    "id": "sequences-series-w10",
+    "steps": [
+     "Arithmetic series with $a = 18$, $d = 3$, $n = 25$.",
+     "$S_{25} = \\dfrac{25}{2}(36 + 72) = 1350$."
+    ]
+   },
    {
     "id": "sequences-series-e1",
     "steps": [
@@ -2747,17 +2776,6 @@
      "(b) In year $n$, sales exceed $4000$ when $2000(1.05)^{n-1}>4000$.",
      "Taking logarithms gives $n-1>\\dfrac{\\log 2}{\\log 1.05}=14.206\\ldots$.",
      "The smallest integer satisfying this inequality is $n=16$, so sales first exceed $4000$ in year 16."
-    ]
-   },
-   {
-    "id": "sequences-series-e3",
-    "steps": [
-     "The monthly savings form an arithmetic sequence with first term $50$ and common difference $d$.",
-     "Using the sum formula, $2580=\\frac{24}{2}(100+23d)$.",
-     "So $215=100+23d$, giving $d=5$.",
-     "After $n$ months, the total is $S_n=\\frac{n}{2}[100+5(n-1)]=\\frac{5n(n+19)}{2}$.",
-     "Now $S_{36}=4950$ and $S_{37}=5180$.",
-     "The total increases each month, so it first exceeds £5000 in month $37$."
     ]
    }
   ]
@@ -2829,13 +2847,10 @@
   ],
   "Using partial fractions": [
    {
-    "id": "binomial-y13-p4",
+    "id": "binomial-y13-w8",
     "steps": [
-     "Write $f(x)=\\frac{A}{1+x}+\\frac{B}{1-2x}$, so $3=A(1-2x)+B(1+x)$.",
-     "Set $x=-1$: $3=3A$, so $A=1$.",
-     "Set $x=\\frac12$: $3=\\frac32B$, so $B=2$.",
-     "Using $(1-u)^{-1}=1+u+u^2+u^3+\\cdots$, the $x^3$ terms from $\\frac{1}{1+x}$ and $\\frac{2}{1-2x}$ are $(-x)^3$ and $2(2x)^3$.",
-     "Add the coefficients: $-1+2\\cdot 8=15$."
+     "$x^2$ terms: $2x^2$ and $3(-2x)^2 = 12x^2$.",
+     "Coefficient $= 14$."
     ]
    },
    {
@@ -2863,11 +2878,13 @@
     ]
    },
    {
-    "id": "radians-p1",
+    "id": "radians-e6",
     "steps": [
-     "Divide by $2$ to get $\\cos x = \\frac{\\sqrt{3}}{2}$.",
-     "The reference angle is $\\frac{\\pi}{6}$ since $\\cos\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{2}$.",
-     "Cosine is positive in quadrants I and IV, so $x = \\frac{\\pi}{6}$ or $x = 2\\pi - \\frac{\\pi}{6} = \\frac{11\\pi}{6}$."
+     "(a) Greatest depth $= 6 + 2.4 = 8.4$ m.",
+     "(b) $\\sin\\dfrac{\\pi t}{6} = \\dfrac{1}{2}$.",
+     "$\\dfrac{\\pi t}{6} = \\dfrac{\\pi}{6}, \\dfrac{5\\pi}{6}, \\dfrac{13\\pi}{6}, \\dfrac{17\\pi}{6}$, so $t = 1, 5, 13, 17$.",
+     "(c) Depth is at least $7.2$ for $1 \\leqslant t \\leqslant 5$ and $13 \\leqslant t \\leqslant 17$.",
+     "Total $= 8$ hours."
     ]
    }
   ],
@@ -2941,6 +2958,15 @@
      "$\\sin\\frac{4\\pi}{3}=-\\sin\\frac{\\pi}{3}=-\\frac{\\sqrt{3}}{2}$.",
      "Take the reciprocal and rationalise: $\\operatorname{cosec}\\frac{4\\pi}{3}=-\\frac{2}{\\sqrt{3}}=-\\frac{2\\sqrt{3}}{3}$."
     ]
+   },
+   {
+    "id": "trig-functions-e5",
+    "steps": [
+     "$PB=h\\cot\\alpha$ and $QB=h\\cot\\beta$",
+     "$PQ=PB-QB=h(\\cot\\alpha-\\cot\\beta)$",
+     "$24=h(\\sqrt3-1)$",
+     "$h=\\dfrac{24(\\sqrt3+1)}{2}=12\\sqrt3+12$"
+    ]
    }
   ],
   "Graphs of sec, cosec and cot": [
@@ -2953,24 +2979,22 @@
     ]
    },
    {
-    "id": "trig-functions-p4",
+    "id": "trig-functions-e8",
     "steps": [
-     "Since $y=\\dfrac{3}{\\sin x}-1$, draw vertical asymptotes at $x=0,\\pi,2\\pi$.",
-     "On $0<x<\\pi$, $\\sin x$ reaches its maximum of $1$ at $x=\\frac{\\pi}{2}$, so $y$ has a minimum of $3(1)-1=2$ there.",
-     "Sketch the left branch as a U-shape: $y$ falls from $+\\infty$ to $2$ and rises back to $+\\infty$.",
-     "On $\\pi<x<2\\pi$, $\\sin x$ reaches its minimum of $-1$ at $x=\\frac{3\\pi}{2}$, so $y$ has a maximum of $3(-1)-1=-4$ there.",
-     "Sketch the right branch as an upside-down U: $y$ rises from $-\\infty$ to $-4$ and falls back to $-\\infty$."
+     "(a) U-shaped branches of $\\sec x$ reflected, stretched by 2 and translated up 5",
+     "Asymptotes $x=-\\dfrac\\pi2$, $x=\\dfrac\\pi2$, $x=\\dfrac{3\\pi}2$",
+     "Left branch: maximum at $(0,3)$; right branch: minimum at $(\\pi,7)$",
+     "(b) $f(x)\\leqslant3$ or $f(x)\\geqslant7$",
+     "No solutions when $3<k<7$"
     ]
    }
   ],
   "Using sec, cosec and cot": [
    {
-    "id": "trig-functions-p1",
+    "id": "trig-functions-w7",
     "steps": [
-     "Take reciprocals: $\\sin x = \\frac{1}{3}$.",
-     "In degree mode, $\\sin^{-1}(\\frac{1}{3}) = 19.471\\ldots^\\circ$.",
-     "Sine is positive in quadrants I and II, so the second solution is $180^\\circ - 19.471\\ldots^\\circ = 160.528\\ldots^\\circ$.",
-     "Round both solutions to 1 decimal place."
+     "$\\dfrac{\\cos x}{\\sin x}\\times\\sin x$",
+     "$=\\cos x$"
     ]
    },
    {
@@ -3031,13 +3055,13 @@
     ]
    },
    {
-    "id": "trig-further-p4",
+    "id": "trig-further-e5",
     "steps": [
-     "Use the sine addition formula: $\\sin x\\cos 30^\\circ + \\cos x\\sin 30^\\circ = 2\\cos x$.",
-     "Substitute the exact values and simplify: $\\sqrt{3}\\sin x = 3\\cos x$.",
-     "If $\\cos x=0$, then $\\sin x=\\pm1$, so there are no solutions with $\\cos x=0$.",
-     "Divide by $\\sqrt{3}\\cos x$ to get $\\tan x=\\sqrt{3}$.",
-     "Since $\\tan 60^\\circ=\\sqrt{3}$ and tangent has period $180^\\circ$, the solutions in the interval are $60^\\circ$ and $240^\\circ$."
+     "(a) $\\tan(x+45^\\circ)=\\dfrac{\\tan x+\\tan45^\\circ}{1-\\tan x\\tan45^\\circ}=\\dfrac{1+\\tan x}{1-\\tan x}$",
+     "(b) $1+\\tan x=6\\tan x(1-\\tan x)$",
+     "$6\\tan^2x-5\\tan x+1=0$",
+     "$\\tan x=\\dfrac12$ or $\\dfrac13$",
+     "$x=18.4^\\circ,\\ 26.6^\\circ$"
     ]
    }
   ],
@@ -3051,24 +3075,23 @@
     ]
    },
    {
-    "id": "trig-further-p3",
+    "id": "trig-further-e7",
     "steps": [
-     "Use $\\cos 2x=1-2\\sin^2 x$ to get $1-2\\sin^2 x=3\\sin x-1$.",
-     "Rearrange to get $2\\sin^2 x+3\\sin x-2=0$.",
-     "Factorise: $(2\\sin x-1)(\\sin x+2)=0$.",
-     "So $\\sin x=\\tfrac12$ or $\\sin x=-2$; reject $-2$ since $|\\sin x|\\le 1$.",
-     "The reference angle is $30^\\circ$. Sine is positive in quadrants I and II, giving $x=30^\\circ$ or $150^\\circ$."
+     "(a) $\\sin3x=\\sin2x\\cos x+\\cos2x\\sin x$",
+     "$=2\\sin x(1-\\sin^2x)+(1-2\\sin^2x)\\sin x=3\\sin x-4\\sin^3x$",
+     "(b) $8\\sin^3x-6\\sin x=-2\\sin3x$, so $\\sin3x=\\dfrac12$",
+     "$0^\\circ\\leqslant3x\\leqslant270^\\circ$: $3x=30^\\circ,150^\\circ$",
+     "$x=10^\\circ,\\ 50^\\circ$"
     ]
    }
   ],
   "Solving trigonometric equations": [
    {
-    "id": "trig-further-p1",
+    "id": "trig-further-w6",
     "steps": [
-     "Use the double-angle identity: $2\\sin x\\cos x=\\sin x$.",
-     "Rearrange and factorise: $\\sin x(2\\cos x-1)=0$.",
-     "If $\\sin x=0$, then $x=0^\\circ,180^\\circ$ in the given interval.",
-     "If $\\cos x=\\frac12$, the reference angle is $60^\\circ$, so $x=60^\\circ,300^\\circ$."
+     "$2\\sin2x=1\\Rightarrow\\sin2x=\\dfrac12$",
+     "$2x=30^\\circ,150^\\circ$",
+     "$x=15^\\circ,\\ 75^\\circ$"
     ]
    },
    {
@@ -3106,11 +3129,25 @@
   ],
   "Proving trigonometric identities": [
    {
+    "id": "trig-further-w9",
+    "steps": [
+     "(a) $\\sin^2x+\\cos^2x+2\\sin x\\cos x=1+\\sin2x$",
+     "(b) $1+\\sin30^\\circ=\\dfrac32$"
+    ]
+   },
+   {
     "id": "trig-further-e2",
     "steps": null
    }
   ],
   "Modelling with trigonometric functions": [
+   {
+    "id": "trig-further-w10",
+    "steps": [
+     "Greatest depth when $\\sin\\dfrac{\\pi t}{6}=1$",
+     "$\\dfrac{\\pi t}6=\\dfrac\\pi2\\Rightarrow t=3$"
+    ]
+   },
    {
     "id": "trig-further-e3",
     "steps": [
@@ -3135,21 +3172,22 @@
     ]
    },
    {
-    "id": "parametric-w2",
+    "id": "parametric-e5",
     "steps": [
-     "Substitute $x=10$: $10=t^2+1$, so $t^2=9$.",
-     "Since $t>0$, take $t=3$.",
-     "Substitute into the equation for $y$: $k=3(3)-2=7$."
+     "(a) $x + 2y = 4t$ and $x - 2y = \\dfrac{4}{t}$.",
+     "Multiplying: $(x + 2y)(x - 2y) = 16$, so $x^2 - 4y^2 = 16$.",
+     "(b) $x = 5$: $4y^2 = 9$, $y = \\pm\\dfrac{3}{2}$.",
+     "$A\\left(5, \\dfrac{3}{2}\\right)$, $B\\left(5, -\\dfrac{3}{2}\\right)$.",
+     "(c) Area $= \\dfrac{1}{2} \\times 3 \\times 5 = \\dfrac{15}{2}$."
     ]
    }
   ],
   "Using trigonometric identities": [
    {
-    "id": "parametric-p1",
+    "id": "parametric-w8",
     "steps": [
-     "Rearrange $x = 2\\sin t$ to give $\\sin t = \\frac{x}{2}$.",
-     "Use the double-angle identity: $y = \\cos 2t = 1 - 2\\sin^2 t = 1 - \\frac{x^2}{2}$.",
-     "Since $\\sin t$ takes every value in $[-1,1]$ for $0 \\le t < 2\\pi$, the domain is $-2 \\le x \\le 2$."
+     "$\\cos t = \\dfrac{x}{5}$, $\\sin t = \\dfrac{y}{2}$.",
+     "$\\cos^2 t + \\sin^2 t = 1 \\Rightarrow \\dfrac{x^2}{25} + \\dfrac{y^2}{4} = 1$."
     ]
    },
    {
@@ -3174,12 +3212,13 @@
     ]
    },
    {
-    "id": "parametric-p3",
+    "id": "parametric-e8",
     "steps": [
-     "Rearrange $x=\\ln t$ to give $t=e^x$.",
-     "Substitute into $y=t^2-4$ to obtain $y=e^{2x}-4$.",
-     "On the $x$-axis, $y=0$, so $t^2=4$. Since $t>0$, $t=2$ and $x=\\ln 2$.",
-     "On the $y$-axis, $x=0$, so $t=e^0=1$ and $y=1^2-4=-3$."
+     "(a) $e^t = \\dfrac{x + 6}{2}$, so $y = \\dfrac{24}{x + 6} - 1$.",
+     "(b) $e^t > 0$ so $x > -6$; $e^{-t} > 0$ so $y > -1$.",
+     "(c) $y = 0$: $A(18, 0)$. $x = 0$: $B(0, 3)$.",
+     "Sketch: a decreasing curve through $B$ and $A$, with asymptotes $x = -6$ and $y = -1$.",
+     "(d) Area $= \\dfrac{1}{2} \\times 18 \\times 3 = 27$."
     ]
    }
   ],
@@ -3206,6 +3245,13 @@
   ],
   "Modelling with parametric equations": [
    {
+    "id": "parametric-w5",
+    "steps": [
+     "Set $4t = 30$, so $t = 7.5$.",
+     "Height $y = 3(7.5) + 1.5 = 24$ m."
+    ]
+   },
+   {
     "id": "parametric-e2",
     "steps": [
      "(a) Rearrange $x=20t$ to give $t=\\dfrac{x}{20}$.",
@@ -3214,17 +3260,6 @@
      "(b) At ground level, $y=0$, so $t(15-4.9t)=0$.",
      "The root $t=0$ is the launch time, so the ball lands at $t=\\dfrac{15}{4.9}$.",
      "The horizontal distance is $x=20\\left(\\dfrac{15}{4.9}\\right)=61.224\\ldots\\text{ m}=61.2\\text{ m}$ to 3 significant figures."
-    ]
-   },
-   {
-    "id": "parametric-e4",
-    "steps": [
-     "(a) Let $\\theta=\\frac{\\pi t}{15}$. Then $\\sin\\theta=\\frac{x}{60}$ and $\\cos\\theta=\\frac{65-y}{60}$.",
-     "Using $\\sin^2\\theta+\\cos^2\\theta=1$ gives $x^2+(y-65)^2=3600$.",
-     "As $t$ goes from $0$ to $30$, $\\theta$ goes from $0$ to $2\\pi$, so the path is a full circle with centre $(0,65)$ and radius $60$ m.",
-     "(b) The greatest height occurs when $\\cos\\theta=-1$, giving $y=65+60=125$ m.",
-     "(c) Setting $y=95$ gives $65-60\\cos\\theta=95$, so $\\cos\\theta=-\\frac12$.",
-     "The first positive solution is $\\theta=\\frac{2\\pi}{3}$, so $t=\\frac{15}{\\pi}\\times\\frac{2\\pi}{3}=10$ minutes."
     ]
    }
   ]
@@ -3446,13 +3481,12 @@
     "steps": null
    },
    {
-    "id": "numerical-methods-p1",
+    "id": "numerical-methods-e6",
     "steps": [
-     "(a) $f(1)=\\dfrac{3}{1-2}+1=-2<0$.",
-     "$f(3)=\\dfrac{3}{3-2}+1=4>0$, so the signs are opposite.",
-     "(b) $f$ is undefined at $x=2$, so it is not continuous on $[1,3]$ and the sign change does not guarantee a root.",
-     "(c) $\\dfrac{3}{x-2}+1=0$ gives $\\dfrac{3}{x-2}=-1$.",
-     "Since $x\\ne 2$, multiplying by $x-2$ gives $3=-(x-2)$, so $x=-1$."
+     "(a) $y = \\ln x$ increases and $y = 4 - x^2$ decreases for $x > 0$; they cross once, so there is one root.",
+     "(b) $f(x) = \\ln x - 4 + x^2$: $f(1.5) = -1.34$, $f(2) = 0.693$; continuous with a sign change.",
+     "(c) $f(1.835) = -0.026 < 0$, $f(1.845) = 0.017 > 0$.",
+     "So $\\alpha = 1.84$ (2 d.p.)."
     ]
    }
   ],
@@ -3522,6 +3556,13 @@
    }
   ],
   "Applications to modelling": [
+   {
+    "id": "numerical-methods-w5",
+    "steps": [
+     "Area $\\approx \\dfrac{2}{2}\\left[0 + 0 + 2(1.2 + 1.9 + 2.1 + 1.4)\\right]$.",
+     "$= 13.2$."
+    ]
+   },
    {
     "id": "numerical-methods-e3",
     "steps": [
@@ -3828,11 +3869,10 @@
   ],
   "Solving geometric problems": [
    {
-    "id": "vectors-3d-p2",
+    "id": "vectors-3d-w7",
     "steps": [
-     "Opposite sides of the parallelogram give $\\overrightarrow{AD}=\\overrightarrow{BC}$.",
-     "Subtract coordinates: $\\overrightarrow{BC}=(6-4,-1-0,2-5)=(2,-1,-3)$.",
-     "Hence $\\overrightarrow{OD}=\\overrightarrow{OA}+\\overrightarrow{AD}=(1,2,3)+(2,-1,-3)=(3,1,0)$."
+     "$\\overrightarrow{BD} = \\overrightarrow{AD} - \\overrightarrow{AB}$.",
+     "$= -2\\mathbf{i} + 6\\mathbf{j} - 6\\mathbf{k}$."
     ]
    },
    {
@@ -3916,13 +3956,12 @@
     "steps": null
    },
    {
-    "id": "regression-y13-e3",
+    "id": "regression-y13-e13",
     "steps": [
-     "Let $\\rho$ be the population correlation coefficient between driver age and reaction time.",
-     "Use $H_0:\\rho=0$ and $H_1:\\rho\\ne0$; the test is two-tailed because either direction of correlation is of interest.",
-     "At the $5\\%$ level, reject $H_0$ if $|r|>0.4438$.",
-     "Since $|r|=0.42<0.4438$, do not reject $H_0$.",
-     "There is insufficient evidence of a linear correlation between driver age and reaction time."
+     "(a) Calculator: $r=-0.820$",
+     "(b) $H_0:\\rho=0$, $H_1:\\rho\\neq0$",
+     "(c) $-0.820<-0.6664$, so reject $H_0$: there is evidence of correlation between age and sleep",
+     "(d) Correlation does not imply causation; another factor could explain the link"
     ]
    }
   ]
@@ -3938,11 +3977,12 @@
     ]
    },
    {
-    "id": "conditional-probability-p4",
+    "id": "conditional-probability-e5",
     "steps": [
-     "$P(A\\cap B)=P(A\\mid B)P(B)=0.6\\times0.4=0.24$ by the conditional probability formula.",
-     "$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)=0.5+0.4-0.24=0.66$ by the addition rule.",
-     "$P(A'\\cap B')=1-P(A\\cup B)=1-0.66=0.34$, since neither event occurs."
+     "(b) $P(C')=0.15+0.07+0.12+y=0.55$, so $y=0.21$",
+     "(a) All regions sum to $1$: $x=1-0.68-0.21=0.11$",
+     "(c) $P(B)=0.07+0.12+0.05+0.11=0.35$",
+     "$A'\\cap C'$ adds only the outside region: $0.35+0.21=0.56$"
     ]
    }
   ],
@@ -3968,11 +4008,10 @@
   ],
   "Conditional probabilities in Venn diagrams": [
    {
-    "id": "conditional-probability-p1",
+    "id": "conditional-probability-w6",
     "steps": [
-     "Exactly one drink means tea only or coffee only, giving $18 + 14 = 32$ workers.",
-     "Of these, $14$ drink coffee.",
-     "The conditional probability is $\\frac{14}{32} = \\frac{7}{16}$."
+     "$P(A)=0.32+0.18=0.5$",
+     "$P(B\\mid A)=\\dfrac{0.18}{0.5}=0.36$"
     ]
    },
    {
@@ -4011,13 +4050,10 @@
   ],
   "Tree diagrams": [
    {
-    "id": "conditional-probability-p3",
+    "id": "conditional-probability-w9",
     "steps": [
-     "Let $C$ be the event that the person has the condition and $+$ be a positive result.",
-     "Multiply along the first positive branch: $P(C\\cap +)=0.02\\times0.95=0.019$.",
-     "Multiply along the other positive branch: $P(C^{\\mathrm{c}}\\cap +)=0.98\\times0.04=0.0392$.",
-     "Add both branches to get $P(+)=0.019+0.0392=0.0582$.",
-     "Calculate the conditional probability: $P(C\\mid +)=\\frac{0.019}{0.0582}=0.326460\\ldots$."
+     "$0.3\\times0.4+0.7\\times0.1$",
+     "$=0.19$"
     ]
    },
    {
@@ -4041,6 +4077,15 @@
      "Standardise 27 cm: $z=\\frac{27-24}{3}=1$.",
      "Use the upper tail: $P(H>27)=P(Z>1)=1-P(Z\\leq 1)$.",
      "Using a calculator, $1-0.8413447\\ldots=0.1587$ to 4 decimal places."
+    ]
+   },
+   {
+    "id": "normal-distribution-e5",
+    "steps": [
+     "(a) $P(138<X<162)=P(-1<Z<1)=68.3\\%$",
+     "(b) $p=P(X>168)=P(Z>1.5)=0.0668$; $500p=33.4$, about $33$",
+     "(c) $2p(1-p)=0.125$",
+     "(d) Removing light apples cuts off the lower tail, so the distribution is no longer symmetrical"
     ]
    }
   ],
@@ -4074,12 +4119,11 @@
     ]
    },
    {
-    "id": "normal-distribution-p3",
+    "id": "normal-distribution-e9",
     "steps": [
-     "Let $t$ be the cutoff time. The slowest 15% take longer than $t$, so $P(X>t)=0.15$.",
-     "Thus $P(X\\le t)=0.85$.",
-     "The 85th percentile of the standard normal distribution is $z=1.03643\\ldots$.",
-     "Convert back to minutes: $t=42+6(1.03643\\ldots)=48.2186\\ldots$, which rounds to $48.2$."
+     "(a) $Q_3=190+0.6745\\times8=195.4$ cm",
+     "(b) $Q_1=184.6$, IQR $=10.8$ cm",
+     "(c) $Q_3+1.5\\times\\text{IQR}=211.6$ cm"
     ]
    }
   ],
@@ -4091,16 +4135,23 @@
      "Subtract the lower tail: $P(-1.2<Z<0.8)=\\Phi(0.8)-\\Phi(-1.2)$.",
      "Using a calculator gives $0.6730749\\ldots$, which rounds to $0.6731$."
     ]
+   },
+   {
+    "id": "normal-distribution-e12",
+    "steps": [
+     "(a) $P(Z<-0.5)=0.3085$",
+     "(b) $P(Z<k)=0.8585 \\Rightarrow k=1.074$",
+     "(c) $37$ standardises to $-0.5$, so $\\dfrac{m-40}{6}=k$",
+     "$m=46.4$"
+    ]
    }
   ],
   "Finding μ and σ": [
    {
-    "id": "normal-distribution-p1",
+    "id": "normal-distribution-w7",
     "steps": [
-     "$P(X\\le 40)=1-0.2=0.8$, so $40$ is the 80th percentile.",
-     "Standardise to get $P\\!\\left(Z\\le\\frac{40-\\mu}{5}\\right)=0.8$, where $Z\\sim\\mathrm{N}(0,1)$.",
-     "Using the inverse normal function, $\\frac{40-\\mu}{5}=0.841621\\ldots$.",
-     "Rearrange to obtain $\\mu=40-5(0.841621\\ldots)=35.7919\\ldots$."
+     "$\\dfrac{75-60}{\\sigma}=1.2816$",
+     "$\\sigma=11.7$"
     ]
    },
    {
@@ -4118,12 +4169,10 @@
   ],
   "Approximating a binomial distribution": [
    {
-    "id": "normal-distribution-p2",
+    "id": "normal-distribution-w8",
     "steps": [
-     "$np=32$ and $n(1-p)=48$ are both large enough for a normal approximation.",
-     "Use $Y\\sim\\mathrm{N}(32,19.2)$, since $\\mu=80(0.4)=32$ and $\\sigma^2=80(0.4)(0.6)=19.2$.",
-     "Apply the continuity correction: $P(X\\leqslant 28)\\approx P(Y\\leqslant 28.5)$.",
-     "Standardise: $P(Y\\leqslant 28.5)=\\Phi\\!\\left(\\frac{28.5-32}{\\sqrt{19.2}}\\right)=0.2122$ to 4 decimal places."
+     "(a) $\\mu=120\\times0.45=54$, $\\sigma^2=54\\times0.55=29.7$",
+     "(b) $P(X\\geqslant62)\\approx P(Y>61.5)$, so $k=61.5$"
     ]
    },
    {
@@ -4139,13 +4188,10 @@
   ],
   "Hypothesis testing with the normal distribution": [
    {
-    "id": "normal-distribution-p4",
+    "id": "normal-distribution-w9",
     "steps": [
-     "Let $\\mu$ be the true mean mass in grams. Set $H_0:\\mu=250$ and $H_1:\\mu<250$.",
-     "Under $H_0$, $\\bar X\\sim N(250,1^2)$ since the standard error is $4/\\sqrt{16}=1$ g.",
-     "The observed test statistic is $z=(248.1-250)/1=-1.90$.",
-     "The one-tailed $p$-value is $P(Z\\le -1.90)=0.0287$.",
-     "Since $0.0287>0.01$, do not reject $H_0$."
+     "$\\dfrac{\\sigma}{\\sqrt n}=\\dfrac{9}{\\sqrt{36}}$",
+     "$=1.5$"
     ]
    },
    {
@@ -4170,6 +4216,16 @@
      "Moment magnitude = force $\\times$ perpendicular distance.",
      "$12\\times\\frac{3}{4}=9\\,\\text{N m}$."
     ]
+   },
+   {
+    "id": "moments-e5",
+    "steps": [
+     "$\\tan\\alpha=\\dfrac{3}{4}\\Rightarrow\\sin\\alpha=0.6$",
+     "(a) Moments about $A$: $T(0.6)(1.8)=20g(1.2)$",
+     "$T=\\dfrac{235.2}{1.08}=218$ N",
+     "(b) With $T=490$: $490(0.6)(1.8)=20g(1.2)+Mg(2.4)$",
+     "$529.2=235.2+23.52M \\Rightarrow M=12.5$"
+    ]
    }
   ],
   "Resultant moments": [
@@ -4183,12 +4239,13 @@
     ]
    },
    {
-    "id": "moments-p4",
+    "id": "moments-e8",
     "steps": [
-     "The downward component of the force at $B$ is $10\\sin 40^\\circ$ N; the horizontal component has zero moment about $A$.",
-     "The force at $B$ gives a clockwise moment of $4\\times 10\\sin 40^\\circ = 25.7115\\ldots$ N m.",
-     "The upward force at the midpoint gives an anticlockwise moment of $8\\times 2 = 16$ N m.",
-     "Taking clockwise as positive, the resultant moment is $25.7115\\ldots - 16 = 9.7115\\ldots$ N m."
+     "(a) $42g(2.5)-30g(2.5)=294$ N m, clockwise",
+     "(b) $20g\\,d=294 \\Rightarrow d=1.5$ m",
+     "(c) Cal alone balances Ben: $42g\\,b=20g(1.5)$",
+     "$b=\\dfrac{5}{7}$ m from $M$",
+     "Ben moves $2.5-\\dfrac{5}{7}=1.79$ m"
     ]
    }
   ],
@@ -4237,13 +4294,11 @@
   ],
   "Tilting": [
    {
-    "id": "moments-p3",
+    "id": "moments-w9",
     "steps": [
-     "The plank’s weight acts at its midpoint, $4$ m from $A$, so it acts $2$ m to the left of $D$.",
-     "As the plank is about to tilt, the reaction at $C$ is zero and the plank pivots about $D$.",
-     "Let $x$ m be the man’s distance from $B$, so he is $(2-x)$ m to the right of $D$.",
-     "Equating clockwise and anticlockwise moments about $D$: $70g(2-x)=20g\\times 2$.",
-     "Solving gives $x=2-\\frac{40}{70}=\\frac{10}{7}=1.43$ to 3 significant figures."
+     "Tilting about $C$: reaction at $A$ is zero",
+     "Moments about $C$: $18g(0.5)=mg(2)$",
+     "$m=4.5$"
     ]
    },
    {
@@ -4356,25 +4411,22 @@
     ]
    },
    {
-    "id": "projectiles-p3",
+    "id": "projectiles-e7",
     "steps": [
-     "The horizontal and vertical components of the initial velocity are $30\\cos 40^\\circ$ and $30\\sin 40^\\circ$ respectively.",
-     "Horizontal velocity is constant, so $30 = (30\\cos 40^\\circ)t$ and hence $t = 1/\\cos 40^\\circ$ s.",
-     "Using vertical acceleration $-9.8\\,\\mathrm{m\\,s^{-2}}$, the height above $O$ is $h = (30\\sin 40^\\circ)t - 4.9t^2$.",
-     "Substitute the unrounded time to get $h = 30\\tan 40^\\circ - 4.9/(\\cos 40^\\circ)^2 = 16.8229\\ldots$ m."
+     "(a) $14.7 = 17.15t - 4.9t^2$",
+     "Divide by $2.45$: $2t^2 - 7t + 6 = 0$",
+     "(b) $(2t - 3)(t - 2) = 0 \\Rightarrow t = 1.5, 2$",
+     "At $A$: $v_y = 17.15 - 9.8(1.5) = 2.45$; angle $= \\tan^{-1}\\dfrac{2.45}{12} = 11.5^\\circ$",
+     "(c) Same height, so $AB = 12(2 - 1.5) = 6$ m"
     ]
    }
   ],
   "Projection at any angle": [
    {
-    "id": "projectiles-p2",
+    "id": "projectiles-w7",
     "steps": [
-     "From $\\tan\\alpha=\\frac{3}{4}$, a $3$–$4$–$5$ triangle gives $\\sin\\alpha=\\frac{3}{5}$ and $\\cos\\alpha=\\frac{4}{5}$.",
-     "The initial vertical and horizontal speeds are $25\\times\\frac{3}{5}=15$ and $25\\times\\frac{4}{5}=20$ m s$^{-1}$ respectively.",
-     "At the greatest height $h$, the vertical velocity is zero, so $0=15^2-2(9.8)h$.",
-     "Hence $h=\\frac{225}{19.6}=11.5$ m to 3 significant figures.",
-     "The vertical displacement on landing is zero, so $0=15t-4.9t^2$, giving the non-zero flight time $t=\\frac{15}{4.9}$ s.",
-     "The horizontal distance is $20t=20\\times\\frac{15}{4.9}=61.2$ m to 3 significant figures."
+     "$0 = (18\\sin 50^\\circ)^2 - 2(9.8)H$",
+     "$H = 9.70$ m"
     ]
    },
    {
@@ -4423,13 +4475,12 @@
     ]
    },
    {
-    "id": "applications-forces-p1",
+    "id": "applications-forces-e5",
     "steps": [
-     "The weight of the particle is $3g = 29.4\\,\\mathrm{N}$.",
-     "Resolve horizontally: $T_1\\cos 30^\\circ = T_2\\cos 45^\\circ$.",
-     "Resolve vertically: $T_1\\sin 30^\\circ + T_2\\sin 45^\\circ = 29.4$.",
-     "Substitute $T_2 = T_1\\cos 30^\\circ/\\cos 45^\\circ$ and use $\\tan 45^\\circ = 1$ to get $T_1(\\sin 30^\\circ + \\cos 30^\\circ) = 29.4$.",
-     "Hence $T_1 = 21.522\\ldots\\,\\mathrm{N}$ and $T_2 = T_1\\cos 30^\\circ/\\cos 45^\\circ = 26.359\\ldots\\,\\mathrm{N}$."
+     "(a) The ring is smooth (and the string light), so the tension is unchanged",
+     "(b) Vertically: $T\\sin 40^\\circ - T\\sin 20^\\circ = 0.6 \\times 9.8$",
+     "$T = 19.5$ N",
+     "(c) Horizontally: $F = T(\\cos 40^\\circ + \\cos 20^\\circ) = 33.3$ N"
     ]
    }
   ],
@@ -4443,8 +4494,13 @@
     ]
    },
    {
-    "id": "applications-forces-w4",
-    "steps": null
+    "id": "applications-forces-e8",
+    "steps": [
+     "(a) Perpendicular to motion: $30\\sin 25^\\circ = T\\sin 35^\\circ \\Rightarrow T = 22.1$",
+     "(b) $R = 30\\cos 25^\\circ + T\\cos 35^\\circ = 45.3$",
+     "(c) $2T'\\cos 20^\\circ = R$",
+     "$T' = 24.1$ kN"
+    ]
    }
   ],
   "Friction and static particles": [
@@ -4457,24 +4513,22 @@
     ]
    },
    {
-    "id": "applications-forces-p2",
+    "id": "applications-forces-e10",
     "steps": [
-     "Resolve perpendicular to the plane: $R = 4(9.8)\\cos 20^\\circ$.",
-     "At the greatest value of $P$, the particle is on the point of moving up the plane, so limiting friction acts down the plane with magnitude $0.3R$.",
-     "Resolve along the plane: $P_{\\max} = 4(9.8)\\sin 20^\\circ + 0.3R$.",
-     "Substitute for $R$: $P_{\\max} = 39.2(\\sin 20^\\circ + 0.3\\cos 20^\\circ) = 24.45797\\ldots\\,\\mathrm{N}$."
+     "(a) Down-plane component $78.4\\sin 35^\\circ = 45.0$; max friction $0.25 \\times 78.4\\cos 35^\\circ = 16.1 < 45.0$, so slides",
+     "Perpendicular: $R = 78.4\\cos 35^\\circ + P\\sin 35^\\circ$",
+     "(b) Friction up: $P\\cos 35^\\circ + 0.25R = 78.4\\sin 35^\\circ \\Rightarrow P_{\\min} = 30.0$",
+     "(c) Friction down: $P\\cos 35^\\circ = 78.4\\sin 35^\\circ + 0.25R$",
+     "$P_{\\max} = \\dfrac{78.4(\\sin 35^\\circ + 0.25\\cos 35^\\circ)}{\\cos 35^\\circ - 0.25\\sin 35^\\circ} = 90.3$"
     ]
    }
   ],
   "Static rigid bodies": [
    {
-    "id": "applications-forces-p4",
+    "id": "applications-forces-w7",
     "steps": [
-     "The ladder's weight is $15g$ and acts at its midpoint, $3$ m from the foot.",
-     "Vertical equilibrium gives the ground reaction $R=15g$.",
-     "Horizontal equilibrium gives $F=S$, where $F$ is the friction at the foot and $S$ is the horizontal reaction at the smooth wall.",
-     "Taking moments about the foot gives $S(6\\sin 60^\\circ)=15g(3\\cos 60^\\circ)$.",
-     "The ladder is on the point of slipping, so $F=\\mu R$ and hence $\\mu=\\dfrac{S}{15g}=\\dfrac{3\\cos 60^\\circ}{6\\sin 60^\\circ}=0.288675\\ldots$."
+     "Wall is smooth, so vertically only $R$ and the weights act",
+     "$R = (18 + 70) \\times 9.8 = 862$ N"
     ]
    },
    {
@@ -4491,13 +4545,10 @@
   ],
   "Dynamics and inclined planes": [
    {
-    "id": "applications-forces-p3",
+    "id": "applications-forces-w9",
     "steps": [
-     "Perpendicular to the plane, the normal reaction is $R=2(9.8)\\cos35^\\circ$.",
-     "Friction acts up the plane with magnitude $0.4R$.",
-     "Taking down the plane as positive, Newton’s second law gives $2a=2(9.8)\\sin35^\\circ-0.4R$.",
-     "Substituting for $R$ gives $a=9.8(\\sin35^\\circ-0.4\\cos35^\\circ)$.",
-     "Using $v^2=u^2+2as$ with $u=0$ and $s=3$, we get $v=\\sqrt{6a}=3.80\\,\\mathrm{m\\,s^{-1}}$ to 3 significant figures."
+     "$a = 9.8\\sin 18^\\circ$",
+     "$v = 2.5a = 7.57$ m s$^{-1}$"
     ]
    },
    {
@@ -4513,6 +4564,13 @@
   ],
   "Connected particles": [
    {
+    "id": "applications-forces-w10",
+    "steps": [
+     "$B$: $3g - T = 3a$; $A$: $T - 4g\\sin 30^\\circ = 4a$",
+     "$9.8 = 7a \\Rightarrow a = 1.4$ m s$^{-2}$"
+    ]
+   },
+   {
     "id": "applications-forces-e1",
     "steps": [
      "The friction on $A$ is $0.2(3\\times 9.8)=5.88\\,\\mathrm{N}$.",
@@ -4521,19 +4579,6 @@
      "Just before $B$ hits the floor, $A$ has moved $0.8\\,\\mathrm{m}$ from rest, so its speed satisfies $v^2=2(2.744)(0.8)=4.3904$.",
      "The string goes slack when $B$ hits the floor, so friction alone decelerates $A$ at $5.88/3=1.96\\,\\mathrm{m\\,s^{-2}}$.",
      "For the further distance $s$, use $0=4.3904-2(1.96)s$, giving $s=1.12\\,\\mathrm{m}$."
-    ]
-   },
-   {
-    "id": "applications-forces-e4",
-    "steps": [
-     "The normal reaction on $A$ is $R=4g\\cos30^\\circ$.",
-     "Since $6g>4g\\sin30^\\circ+0.3R$, $B$ moves down and friction on $A$ acts down the plane.",
-     "For $A$, resolving up the plane gives $T-4g\\sin30^\\circ-0.3R=4a$.",
-     "For $B$, resolving downwards gives $6g-T=6a$.",
-     "Adding gives $10a=6g-4g\\sin30^\\circ-0.3R$, so $a=2.90155\\ldots\\,\\mathrm{m\\,s^{-2}}$ downwards.",
-     "Substituting into the equation for $B$ gives $T=6g-6a=41.3907\\ldots\\,\\mathrm{N}$.",
-     "The two tensions on the pulley act down the plane and vertically downwards, with an angle of $60^\\circ$ between them.",
-     "The resultant has magnitude $\\sqrt{2T^2+2T^2\\cos60^\\circ}=\\sqrt{3}T=71.7\\,\\mathrm{N}$ to 3 significant figures."
     ]
    }
   ]
@@ -4549,24 +4594,20 @@
     ]
    },
    {
-    "id": "further-kinematics-p1",
+    "id": "further-kinematics-e5",
     "steps": [
-     "Using $\\mathbf{v}=\\mathbf{u}+t\\mathbf{a}$, $\\mathbf{v}=(-4+2t)\\mathbf{i}+(6-1.5t)\\mathbf{j}$.",
-     "For motion parallel to $\\mathbf{i}$, set $6-1.5t=0$, giving $t=4$.",
-     "At $t=4$, $\\mathbf{v}=4\\mathbf{i}$, so the particle is moving parallel to $\\mathbf{i}$.",
-     "Using $\\mathbf{s}=t\\mathbf{u}+\\tfrac12t^2\\mathbf{a}$, the displacement at $t=4$ is $(-16+16)\\mathbf{i}+(24-12)\\mathbf{j}=12\\mathbf{j}$.",
-     "The distance from $A$ is the magnitude of the displacement, $12\\text{ m}$."
+     "(a) $\\overrightarrow{AB} = (10 - 6t)\\mathbf{i} + (5 + 2t)\\mathbf{j}$",
+     "(b) $d^2 = (10 - 6t)^2 + (5 + 2t)^2 = 40t^2 - 100t + 125$",
+     "(c) $\\dfrac{d(d^2)}{dt} = 80t - 100 = 0 \\Rightarrow t = 1.25$, i.e. 1:15 pm",
+     "(d) $d^2 = 62.5 \\Rightarrow d = 7.91$ km"
     ]
    }
   ],
   "Vector methods with projectiles": [
    {
-    "id": "further-kinematics-p2",
+    "id": "further-kinematics-w6",
     "steps": [
-     "(a) Use $\\mathbf{r}=\\mathbf{u}t+\\tfrac12\\mathbf{a}t^2$, since the particle starts at $O$.",
-     "At $t=2$, $\\mathbf{r}=2(7\\mathbf{i}+14\\mathbf{j})-\\tfrac12(9.8)(2^2)\\mathbf{j}=14\\mathbf{i}+8.4\\mathbf{j}$ m.",
-     "(b) The velocity at $t=2$ is $\\mathbf{v}=\\mathbf{u}+\\mathbf{a}t=7\\mathbf{i}+(14-9.8\\times2)\\mathbf{j}=7\\mathbf{i}-5.6\\mathbf{j}$ m s$^{-1}$.",
-     "Take the magnitude: $|\\mathbf{v}|=\\sqrt{7^2+(-5.6)^2}=8.96$ m s$^{-1}$ (3 s.f.)."
+     "$\\mathbf{v} = 9\\mathbf{i} + (16 - 9.8 \\times 2)\\mathbf{j} = (9\\mathbf{i} - 3.6\\mathbf{j})$"
     ]
    },
    {

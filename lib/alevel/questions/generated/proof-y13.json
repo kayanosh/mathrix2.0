@@ -1,0 +1,392 @@
+[
+ {
+  "id": "proof-y13-w5",
+  "topic": "proof-y13",
+  "subtopic": "Infinitely many primes",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The numbers in the list $3, 5, 11$ are all prime. Let $N = 3 \\times 5 \\times 11 + 1$. Find the greatest prime factor of $N$, and check that it is not in the list.",
+  "answer": "$83$, since $N = 166 = 2 \\times 83$. Neither $2$ nor $83$ is in the list.",
+  "accept": {
+   "kind": "number",
+   "value": 83
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(3*5*11 + 1)/2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "proof-y13-w6",
+  "topic": "proof-y13",
+  "subtopic": "Infinitely many primes",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "In a proof by contradiction that there are infinitely many primes, Tara supposes that the only primes are those in the list $2, 3, 5, 7$. She should add $1$ to their product, but by mistake she uses $N = 2 \\times 3 \\times 5 \\times 7 + 3$. Find the prime in her list that is a factor of $N$, and so explain why her $N$ does not lead to a contradiction.",
+  "answer": "$3$, since $N = 213 = 3 \\times 71$. The proof needs an $N$ that no prime in the list divides, but $3$ divides this one.",
+  "accept": {
+   "kind": "number",
+   "value": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "213/71"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "proof-y13-w7",
+  "topic": "proof-y13",
+  "subtopic": "Irrationality proofs",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "To prove by contradiction that $\\sqrt[3]{5}$ is irrational, Sam assumes that $\\sqrt[3]{5} = \\dfrac{a}{b}$, where $a$ and $b$ are integers with no common factor. He shows that $a$ is a multiple of $5$ and writes $a = 5k$, where $k$ is an integer. He then deduces that $b^3 = ck^3$. Find the value of the constant $c$.",
+  "answer": "$25$, since $a^3 = 5b^3$ gives $125k^3 = 5b^3$",
+  "accept": {
+   "kind": "number",
+   "value": 25
+  },
+  "check": {
+   "kind": "value",
+   "expr": "5^3/5"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "proof-y13-w8",
+  "topic": "proof-y13",
+  "subtopic": "Irrationality proofs",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Priya claims: 'If $p$ and $q$ are different positive integers, and $\\sqrt{p}$ and $\\sqrt{q}$ are both irrational, then $\\sqrt{p} \\times \\sqrt{q}$ is irrational.' Taking $p = 3$, find the smallest value of $q$ that shows her claim is false.",
+  "answer": "$12$, since $\\sqrt{3}$ and $\\sqrt{12}$ are irrational but $\\sqrt{3} \\times \\sqrt{12} = \\sqrt{36} = 6$",
+  "accept": {
+   "kind": "number",
+   "value": 12
+  },
+  "check": {
+   "kind": "value",
+   "expr": "6^2/3"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "proof-y13-w9",
+  "topic": "proof-y13",
+  "subtopic": "Proof by contradiction",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Mina wants to prove by contradiction that there are no integers $a$ and $b$ such that $15a + 21b = 100$. She assumes that such integers do exist, and divides both sides of the equation by the highest common factor of $15$ and $21$ to get $5a + 7b = c$. Find the exact value of $c$, and explain why this gives a contradiction.",
+  "answer": "$\\dfrac{100}{3}$. Since $a$ and $b$ are integers, $5a + 7b$ is an integer, but $\\dfrac{100}{3}$ is not.",
+  "accept": {
+   "kind": "exact",
+   "expr": "100/3"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "100/3"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "proof-y13-w10",
+  "topic": "proof-y13",
+  "subtopic": "Proof by contradiction",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Prove by contradiction that there is no smallest positive rational number.",
+  "answer": "Assume there is a smallest positive rational number, $r$. Then $r = \\dfrac{a}{b}$ for some positive integers $a$ and $b$. Consider $\\dfrac{r}{2} = \\dfrac{a}{2b}$. This is rational, because $a$ and $2b$ are integers and $2b \\neq 0$, and it is positive. But $\\dfrac{r}{2} < r$, which contradicts $r$ being the smallest positive rational number. So there is no smallest positive rational number.",
+  "accept": {
+   "kind": "self"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "proof-y13-p5",
+  "topic": "proof-y13",
+  "subtopic": "Infinitely many primes",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "Jonah claims that $n! + 1$ is prime for every positive integer $n$. Find the smallest value of $n$ for which his claim is false.",
+  "answer": "$4$, since $4! + 1 = 25 = 5 \\times 5$, while $1! + 1 = 2$, $2! + 1 = 3$ and $3! + 1 = 7$ are all prime",
+  "accept": {
+   "kind": "number",
+   "value": 4
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "proof-y13-p6",
+  "topic": "proof-y13",
+  "subtopic": "Infinitely many primes",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "A list of primes starts with just the number $2$. At each step, all the primes in the list so far are multiplied together and $1$ is added. The smallest prime factor of the result is then put on the end of the list. (a) Explain why the new prime is never already in the list. (b) Find the fifth prime in the list. Give your answer to (b) as your answer.",
+  "answer": "$13$. The list is $2, 3, 7, 43, 13$, because $2 \\times 3 \\times 7 \\times 43 + 1 = 1807 = 13 \\times 139$. In (a), dividing the result by any prime already in the list leaves remainder $1$, so no prime in the list is a factor of it.",
+  "accept": {
+   "kind": "number",
+   "value": 13
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(2*3*7*43 + 1)/139"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "proof-y13-p7",
+  "topic": "proof-y13",
+  "subtopic": "Infinitely many primes",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "Leila supposes that $5$, $11$ and $17$ are the only primes that are one less than a multiple of $6$. She lets $N = 6 \\times 5 \\times 11 \\times 17 - 1$. (a) Explain why none of $2$, $3$, $5$, $11$ and $17$ is a factor of $N$. (b) Given that $79$ is a factor of $N$, find a prime factor of $N$ that shows Leila is wrong. Give your answer to (b) as your answer.",
+  "answer": "$71$, since $N = 5609 = 71 \\times 79$ and $71 = 6 \\times 12 - 1$ is not one of Leila's primes. In (a), $N$ is one less than a multiple of each of the five primes, so none of them divides it.",
+  "accept": {
+   "kind": "number",
+   "value": 71
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(6*5*11*17 - 1)/79"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "proof-y13-p8",
+  "topic": "proof-y13",
+  "subtopic": "Irrationality proofs",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Prove by contradiction that if $r$ is a rational number and $x$ is an irrational number, then $r + x$ is irrational.",
+  "answer": "Assume that $r$ is rational, $x$ is irrational and $r + x$ is rational. Then $r = \\dfrac{a}{b}$ and $r + x = \\dfrac{c}{d}$ for some integers $a$, $b$, $c$ and $d$ with $b \\neq 0$ and $d \\neq 0$. So $x = \\dfrac{c}{d} - \\dfrac{a}{b} = \\dfrac{bc - ad}{bd}$. Here $bc - ad$ and $bd$ are integers and $bd \\neq 0$, so $x$ is rational. This contradicts the fact that $x$ is irrational. So the assumption is false, and $r + x$ is irrational.",
+  "accept": {
+   "kind": "self"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "proof-y13-p9",
+  "topic": "proof-y13",
+  "subtopic": "Irrationality proofs",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "Dev writes this 'proof' that $\\sqrt{9}$ is irrational. Line 1: Assume $\\sqrt{9} = \\dfrac{a}{b}$, where $a$ and $b$ are integers with no common factor greater than $1$ and $b \\neq 0$. Line 2: Then $a^2 = 9b^2$. Line 3: So $a^2$ is a multiple of $9$. Line 4: So $a$ is a multiple of $9$. Line 5: Let $a = 9k$, so $b^2 = 9k^2$. Line 6: So $b$ is also a multiple of $9$, which is a contradiction. Write down the number of the first line that does not follow from the lines before it, and give a counter-example to show why it does not follow. Give the line number as your answer.",
+  "answer": "$4$. For example, $3^2 = 9$ is a multiple of $9$ but $3$ is not, so $a^2$ being a multiple of $9$ does not mean that $a$ is.",
+  "accept": {
+   "kind": "number",
+   "value": 4
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "proof-y13-p10",
+  "topic": "proof-y13",
+  "subtopic": "Irrationality proofs",
+  "set": "practice",
+  "marks": 6,
+  "calculator": false,
+  "question": "You may use without proof the fact that $\\sqrt{3}$ is irrational. (a) Prove by contradiction that if $p$ and $q$ are rational numbers and $p + q\\sqrt{3} = 0$, then $q = 0$. (b) The rational numbers $x$ and $y$ satisfy $x(2 + \\sqrt{3}) + y(5 - \\sqrt{3}) = 1 + 4\\sqrt{3}$. Use (a) to find the value of $x$ and the value of $y$. Give the value of $x$ as your answer.",
+  "answer": "$3$ (and $y = -1$). In (b), $(2x + 5y - 1) + (x - y - 4)\\sqrt{3} = 0$, so by (a) $x - y - 4 = 0$, and then $2x + 5y - 1 = 0$. In (a), assume $p + q\\sqrt{3} = 0$ and $q \\neq 0$. Then $\\sqrt{3} = -\\dfrac{p}{q}$, which is rational because $p$ and $q$ are rational. This contradicts the fact that $\\sqrt{3}$ is irrational, so $q = 0$.",
+  "accept": {
+   "kind": "number",
+   "value": 3
+  },
+  "check": {
+   "kind": "roots",
+   "f": "2x + 5*(x - 4) - 1",
+   "range": [
+    -10,
+    10
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "proof-y13-p11",
+  "topic": "proof-y13",
+  "subtopic": "Proof by contradiction",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Prove by contradiction that, for any real number $x$, if $x^3 + x < 10$ then $x < 2$.",
+  "answer": "Assume that there is a real number $x$ with $x^3 + x < 10$ and $x \\geqslant 2$. Since $x \\geqslant 2$, $x^3 \\geqslant 2^3 = 8$ (cubing keeps the order of real numbers). Adding, $x^3 + x \\geqslant 8 + 2 = 10$. This contradicts $x^3 + x < 10$. So the assumption is false: if $x^3 + x < 10$ then $x < 2$.",
+  "accept": {
+   "kind": "self"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "proof-y13-p12",
+  "topic": "proof-y13",
+  "subtopic": "Proof by contradiction",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "A teacher shares $100$ counters between $12$ students, so that each student gets a whole number of counters. The teacher wants to prove by contradiction that at least one student gets $n$ or more counters. (a) Show that assuming the opposite leads to a contradiction whenever $12(n - 1) < 100$. (b) Hence find the greatest integer $n$ for which the teacher's statement must be true, however the counters are shared. Give your answer to (b) as your answer.",
+  "answer": "$9$. In (a), assume every student gets fewer than $n$ counters, so at most $n - 1$ each. Then the total is at most $12(n - 1)$, which is less than $100$, a contradiction. In (b), $n - 1 < \\dfrac{100}{12} = 8.33\\ldots$, so $n$ is at most $9$. The statement can fail for $n = 10$: give four students $9$ counters and eight students $8$ counters.",
+  "accept": {
+   "kind": "number",
+   "value": 9
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "proof-y13-e5",
+  "topic": "proof-y13",
+  "subtopic": "Infinitely many primes",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "(a) Prove by contradiction that if an integer $N > 1$ is not prime, then it has a prime factor that is less than or equal to $\\sqrt{N}$. (b) Let $N = 2 \\times 3 \\times 5 \\times 7 \\times 11 + 1$. Explain why none of the primes from $2$ to $11$ is a factor of $N$. (c) Using (a) and (b), find how many primes still need to be tested as possible factors of $N$ in order to prove that $N$ is prime. Give your answer to (c) as your answer.",
+  "answer": "$10$. In (c), $N = 2311$ and $\\sqrt{2311} \\approx 48.07$, so the primes to test are $13, 17, 19, 23, 29, 31, 37, 41, 43, 47$. In (b), $N$ leaves remainder $1$ when divided by each of the primes from $2$ to $11$. In (a), assume $N$ is not prime and all its prime factors are greater than $\\sqrt{N}$. Then $N$ is a product of at least two primes, each greater than $\\sqrt{N}$, so $N > \\sqrt{N} \\times \\sqrt{N} = N$, a contradiction.",
+  "accept": {
+   "kind": "number",
+   "value": 10
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "proof-y13-e6",
+  "topic": "proof-y13",
+  "subtopic": "Infinitely many primes",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "Prove by contradiction that there is no greatest prime number. You should assume that $P$ is the greatest prime number and consider the number $N = P! + 1$, where $P! = 1 \\times 2 \\times 3 \\times \\cdots \\times P$.",
+  "answer": "Assume there is a greatest prime number, $P$. Let $N = P! + 1$. Since $P \\geqslant 2$, $N > 1$, so $N$ has at least one prime factor; call it $q$. Since $P$ is the greatest prime, $q \\leqslant P$. So $q$ is one of the integers $2, 3, \\ldots, P$, and therefore $q$ is a factor of $P!$. Then $q$ is a factor of both $N$ and $P!$, so $q$ is a factor of $N - P! = 1$. This is impossible, because $q \\geqslant 2$. This is a contradiction, so the assumption is false: there is no greatest prime number.",
+  "accept": {
+   "kind": "self"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "proof-y13-e7",
+  "topic": "proof-y13",
+  "subtopic": "Infinitely many primes",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "Every odd prime is of the form $4k + 1$ or $4k + 3$, where $k$ is an integer. (a) Prove that the product of two integers of the form $4k + 1$ is also of the form $4k + 1$. (b) Hence prove by contradiction that there are infinitely many primes of the form $4k + 3$. You should assume that $p_1, p_2, \\ldots, p_n$ are the only primes of this form, and consider $N = 4p_1p_2 \\cdots p_n - 1$.",
+  "answer": "(a) Let the integers be $4a + 1$ and $4b + 1$, where $a$ and $b$ are integers. Then $(4a + 1)(4b + 1) = 16ab + 4a + 4b + 1 = 4(4ab + a + b) + 1$, which is of the form $4k + 1$ because $4ab + a + b$ is an integer. (b) Assume there are finitely many primes of the form $4k + 3$, and that $p_1, p_2, \\ldots, p_n$ are all of them. Let $N = 4p_1p_2 \\cdots p_n - 1$. Then $N = 4(p_1p_2 \\cdots p_n - 1) + 3$, so $N$ is odd and of the form $4k + 3$. Also $N > 1$, so $N$ is a product of primes, and they are all odd. If every prime factor of $N$ were of the form $4k + 1$, then using (a) repeatedly $N$ would be of the form $4k + 1$, which it is not. So $N$ has at least one prime factor of the form $4k + 3$. By the assumption, this factor is $p_i$ for some $i$. Then $p_i$ divides both $N$ and $4p_1p_2 \\cdots p_n$, so it divides their difference, $1$. This is impossible because $p_i > 1$. This is a contradiction, so there are infinitely many primes of the form $4k + 3$.",
+  "accept": {
+   "kind": "self"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "proof-y13-e8",
+  "topic": "proof-y13",
+  "subtopic": "Infinitely many primes",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "(a) Prove by contradiction that, for any positive integer $m$, no prime number is a factor of both $m$ and $m + 1$. (b) Hence prove by contradiction that there are infinitely many prime numbers.",
+  "answer": "(a) Assume there is a prime $p$ that is a factor of both $m$ and $m + 1$. Then $m = pa$ and $m + 1 = pb$ for some integers $a$ and $b$. Subtracting, $1 = pb - pa = p(b - a)$, so $p$ is a factor of $1$. This is impossible because $p \\geqslant 2$. This is a contradiction, so no prime is a factor of both $m$ and $m + 1$. (b) Assume there are only finitely many primes, $p_1, p_2, \\ldots, p_n$. Let $m = p_1p_2 \\cdots p_n$, so every prime is a factor of $m$. Since $m + 1 > 1$, $m + 1$ has at least one prime factor, $p$. But every prime is a factor of $m$, so $p$ is a factor of both $m$ and $m + 1$. This contradicts (a). So the assumption is false, and there are infinitely many prime numbers.",
+  "accept": {
+   "kind": "self"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "proof-y13-e9",
+  "topic": "proof-y13",
+  "subtopic": "Irrationality proofs",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "(a) Prove by contradiction that $\\sqrt{6}$ is irrational. You may use without proof the fact that, for any integer $n$, if $n^2$ is a multiple of $6$ then $n$ is a multiple of $6$. (b) Hence prove by contradiction that $\\sqrt{2} + \\sqrt{3}$ is irrational.",
+  "answer": "(a) Assume $\\sqrt{6}$ is rational. Then $\\sqrt{6} = \\dfrac{a}{b}$, where $a$ and $b$ are integers with no common factor greater than $1$ and $b \\neq 0$. Squaring, $a^2 = 6b^2$, so $a^2$ is a multiple of $6$ and therefore $a$ is a multiple of $6$. Let $a = 6k$, where $k$ is an integer. Then $36k^2 = 6b^2$, so $b^2 = 6k^2$. So $b^2$ is a multiple of $6$ and therefore $b$ is a multiple of $6$. Then $a$ and $b$ have a common factor of $6$, which contradicts them having no common factor greater than $1$. So $\\sqrt{6}$ is irrational. (b) Assume $\\sqrt{2} + \\sqrt{3}$ is rational, so $\\sqrt{2} + \\sqrt{3} = r$, where $r$ is rational. Squaring, $2 + 2\\sqrt{6} + 3 = r^2$, so $\\sqrt{6} = \\dfrac{r^2 - 5}{2}$. Since $r$ is rational, $\\dfrac{r^2 - 5}{2}$ is rational, so $\\sqrt{6}$ is rational. This contradicts (a). So $\\sqrt{2} + \\sqrt{3}$ is irrational.",
+  "accept": {
+   "kind": "self"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "proof-y13-e10",
+  "topic": "proof-y13",
+  "subtopic": "Irrationality proofs",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "(a) Prove by contradiction that, for any integer $n$, if $n^2$ is a multiple of $7$ then $n$ is a multiple of $7$. (b) Hence prove by contradiction that $\\sqrt{7}$ is irrational.",
+  "answer": "(a) Assume that $n^2$ is a multiple of $7$ but $n$ is not a multiple of $7$. Then $n = 7k + r$, where $k$ is an integer and $r$ is $1$, $2$, $3$, $4$, $5$ or $6$. So $n^2 = 49k^2 + 14kr + r^2 = 7(7k^2 + 2kr) + r^2$. Since $n^2$ and $7(7k^2 + 2kr)$ are multiples of $7$, $r^2$ must be a multiple of $7$. But the possible values of $r^2$ are $1$, $4$, $9$, $16$, $25$ and $36$, and none of these is a multiple of $7$. This is a contradiction, so $n$ is a multiple of $7$. (b) Assume $\\sqrt{7}$ is rational. Then $\\sqrt{7} = \\dfrac{a}{b}$, where $a$ and $b$ are integers with no common factor greater than $1$ and $b \\neq 0$. Squaring, $a^2 = 7b^2$, so $a^2$ is a multiple of $7$ and, by (a), $a$ is a multiple of $7$. Let $a = 7m$, where $m$ is an integer. Then $49m^2 = 7b^2$, so $b^2 = 7m^2$. So $b^2$ is a multiple of $7$ and, by (a), $b$ is a multiple of $7$. Then $7$ is a common factor of $a$ and $b$, which contradicts them having no common factor greater than $1$. So $\\sqrt{7}$ is irrational.",
+  "accept": {
+   "kind": "self"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "proof-y13-e11",
+  "topic": "proof-y13",
+  "subtopic": "Proof by contradiction",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "Prove by contradiction that the equation $x^3 + 3x + 5 = 0$ has no rational solutions. You should start by assuming that $x = \\dfrac{p}{q}$ is a solution, where $p$ and $q$ are integers with no common factor greater than $1$, and then consider whether $p$ and $q$ are odd or even.",
+  "answer": "Assume the equation has a rational solution $x = \\dfrac{p}{q}$, where $p$ and $q$ are integers with no common factor greater than $1$ and $q \\neq 0$. Substituting, $\\dfrac{p^3}{q^3} + \\dfrac{3p}{q} + 5 = 0$. Multiplying by $q^3$, $p^3 + 3pq^2 + 5q^3 = 0$. Since $p$ and $q$ have no common factor greater than $1$, they are not both even, so there are three cases. Case 1: $p$ and $q$ are both odd. Then $p^3$, $3pq^2$ and $5q^3$ are all odd, and the sum of three odd numbers is odd. Case 2: $p$ is odd and $q$ is even. Then $p^3$ is odd, and $3pq^2$ and $5q^3$ are even, so the sum is odd. Case 3: $p$ is even and $q$ is odd. Then $p^3$ and $3pq^2$ are even, and $5q^3$ is odd, so the sum is odd. In every case $p^3 + 3pq^2 + 5q^3$ is odd, but it equals $0$, which is even. This is a contradiction, so the equation has no rational solutions.",
+  "accept": {
+   "kind": "self"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "proof-y13-e12",
+  "topic": "proof-y13",
+  "subtopic": "Proof by contradiction",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "(a) Prove that the square of any integer is either a multiple of $4$ or one more than a multiple of $4$. (b) Hence prove by contradiction that a number of the form $4c + 3$, where $c$ is an integer, cannot be written as $a^2 + b^2$, where $a$ and $b$ are integers. (c) Omar claims: 'If a positive integer cannot be written as $a^2 + b^2$, where $a$ and $b$ are integers, then it must be of the form $4c + 3$.' Find the smallest positive integer that shows his claim is false. ($a$ and $b$ may be $0$.) Give your answer to (c) as your answer.",
+  "answer": "$6$. In (c), $1 = 1^2 + 0^2$, $2 = 1^2 + 1^2$, $4 = 2^2 + 0^2$ and $5 = 2^2 + 1^2$, and $3$ is of the form $4c + 3$, but $6$ is not of that form and is not a sum of two squares. In (a), $(2k)^2 = 4k^2$ and $(2k + 1)^2 = 4(k^2 + k) + 1$. In (b), assume $a^2 + b^2 = 4c + 3$. By (a), $a^2 + b^2$ leaves remainder $0 + 0$, $0 + 1$ or $1 + 1$ when divided by $4$, so the remainder is $0$, $1$ or $2$. But $4c + 3$ leaves remainder $3$, a contradiction.",
+  "accept": {
+   "kind": "number",
+   "value": 6
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "proof-y13-e13",
+  "topic": "proof-y13",
+  "subtopic": "Proof by contradiction",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The integers $a$, $b$ and $c$ satisfy $a^2 + b^2 = c^2$. (a) Prove by contradiction that at least one of $a$ and $b$ is even. You may use without proof the fact that, for any integer $n$, if $n^2$ is even then $n$ is even. (b) Hence show that $a + b + c$ is even.",
+  "answer": "(a) Assume that $a$ and $b$ are both odd. Then $a = 2m + 1$ and $b = 2n + 1$ for some integers $m$ and $n$. So $c^2 = a^2 + b^2 = 4m^2 + 4m + 1 + 4n^2 + 4n + 1 = 4(m^2 + m + n^2 + n) + 2$. This is even, so $c^2$ is even and therefore $c$ is even. Let $c = 2k$, where $k$ is an integer. Then $c^2 = 4k^2$, which is a multiple of $4$. But $4(m^2 + m + n^2 + n) + 2$ is two more than a multiple of $4$, so it is not a multiple of $4$. This is a contradiction, so at least one of $a$ and $b$ is even. (b) An integer and its square are both odd or both even. If $a$ and $b$ are both even, then $a^2 + b^2 = c^2$ is even, so $c$ is even and $a + b + c$ is a sum of three even numbers, which is even. By (a), the only other case is that one of $a$ and $b$ is even and the other is odd. Then $c^2 = a^2 + b^2$ is odd, so $c$ is odd, and $a + b + c$ is the sum of one even number and two odd numbers, which is even. So $a + b + c$ is always even.",
+  "accept": {
+   "kind": "self"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "proof-y13-e14",
+  "topic": "proof-y13",
+  "subtopic": "Proof by contradiction",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "In a convex polygon every interior angle is less than $180^\\circ$, and the exterior angles, one at each vertex, add up to $360^\\circ$. (a) Prove by contradiction that a convex polygon cannot have more than three acute interior angles. (b) Use a similar argument to find the greatest possible number of interior angles less than $140^\\circ$ that a convex polygon can have, and show that this number is possible. Give your answer to (b) as your answer.",
+  "answer": "$8$. In (b), an interior angle less than $140^\\circ$ has an exterior angle greater than $40^\\circ$. Nine or more of these would add up to more than $9 \\times 40^\\circ = 360^\\circ$, a contradiction, so there are at most $8$. A regular octagon has eight interior angles of $135^\\circ$, so $8$ is possible. In (a), assume a convex polygon has at least four acute interior angles. Each of these has an exterior angle greater than $90^\\circ$, so these four exterior angles add up to more than $360^\\circ$. All the other exterior angles are positive, so the total is more than $360^\\circ$, a contradiction.",
+  "accept": {
+   "kind": "number",
+   "value": 8
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ }
+]

@@ -1,0 +1,1253 @@
+[
+ {
+  "id": "regression-y13-w5",
+  "topic": "regression-y13",
+  "subtopic": "Exponential models",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "The variables $x$ and $y$ are related by the model $y = 4x^{2.5}$. The graph of $\\log_{10} y$ against $\\log_{10} x$ is a straight line. Find the value of $\\log_{10} y$ where this line crosses the vertical axis. Give your answer to 3 significant figures.",
+  "answer": "$0.602$, since $\\log_{10} y = \\log_{10} 4 + 2.5\\log_{10} x$, so the intercept is $\\log_{10} 4$",
+  "accept": {
+   "kind": "number",
+   "value": 0.6020599913279624,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "log(4)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-w6",
+  "topic": "regression-y13",
+  "subtopic": "Exponential models",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "A model of the form $y = ab^x$ is fitted to some data. The regression line of $\\log_{10} y$ on $x$ is $\\log_{10} y = 3.1 - 0.2x$. Find the value of $b$, giving your answer to 3 significant figures.",
+  "answer": "$b = 0.631$, since $\\log_{10} b = -0.2$, so $b = 10^{-0.2}$",
+  "accept": {
+   "kind": "number",
+   "value": 0.6309573444801932,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "10^(-0.2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-w7",
+  "topic": "regression-y13",
+  "subtopic": "Exponential models",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "The mass, $M$ grams, of a melting block of ice is recorded $t$ minutes after it is taken out of a freezer. The regression line of $\\ln M$ on $t$ is $\\ln M = 5.3 - 0.08t$. Use this line to estimate the mass of the block when $t = 15$. Give your answer in grams, to 3 significant figures.",
+  "answer": "$60.3$ grams. When $t = 15$, $\\ln M = 5.3 - 1.2 = 4.1$, so $M = e^{4.1}$",
+  "accept": {
+   "kind": "number",
+   "value": 60.34028759736195,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "e^(5.3 - 0.08*15)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-w8",
+  "topic": "regression-y13",
+  "subtopic": "Measuring correlation",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "For a set of paired data, $S_{xx} = 84$, $S_{yy} = 126$ and $S_{xy} = -78$. The product moment correlation coefficient is $r = \\dfrac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}$. Find the value of $r$, giving your answer to 3 significant figures.",
+  "answer": "$r = -0.758$, from $\\dfrac{-78}{\\sqrt{84 \\times 126}}$",
+  "accept": {
+   "kind": "number",
+   "value": -0.7581753965757456,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "-78/sqrt(84*126)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-w9",
+  "topic": "regression-y13",
+  "subtopic": "Measuring correlation",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The product moment correlation coefficient between $x$ and $y$ is 0.83. The data are coded using $u = 3x - 5$ and $v = 10 - 2y$. State the product moment correlation coefficient between $u$ and $v$.",
+  "answer": "$-0.83$. Linear coding does not change the size of the correlation coefficient, but $v$ decreases as $y$ increases, so its sign changes",
+  "accept": {
+   "kind": "number",
+   "value": -0.83
+  },
+  "check": {
+   "kind": "value",
+   "expr": "3*(-2)/(3*2)*0.83"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-w10",
+  "topic": "regression-y13",
+  "subtopic": "Hypothesis testing for zero correlation",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "For samples of size 25, the critical values for a test of $H_0: \\rho = 0$ against $H_1: \\rho \\neq 0$ at the 5% significance level are $\\pm 0.3961$. Four different samples of size 25 have product moment correlation coefficients $-0.41$, $-0.38$, $0.35$ and $0.39$. Only one of these leads to $H_0$ being rejected. Write down its value.",
+  "answer": "$-0.41$, since $-0.41 < -0.3961$. The other three lie between $-0.3961$ and $0.3961$",
+  "accept": {
+   "kind": "number",
+   "value": -0.41
+  },
+  "answerInQuestion": true,
+  "check": {
+   "kind": "value",
+   "expr": "-0.41"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-p5",
+  "topic": "regression-y13",
+  "subtopic": "Exponential models",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "The value of a printing machine, $V$ thousand pounds, $t$ years after it was bought, is modelled by $V = kb^t$, where $k$ and $b$ are constants. The graph of $\\ln V$ against $t$ is a straight line through the points $(2, 3.2)$ and $(7, 2.3)$, as shown. (a) Find the value of $b$, to 3 significant figures. (b) Find the value of $k$, to 3 significant figures, and say what it represents. Give the value of $k$ as your answer.",
+  "answer": "$k = 35.2$. (a) The gradient is $\\dfrac{2.3 - 3.2}{7 - 2} = -0.18$, so $b = e^{-0.18} = 0.835$. (b) $\\ln k = 3.2 + 2 \\times 0.18 = 3.56$, so $k = e^{3.56} = 35.2$. The machine was worth about 35.2 thousand pounds when it was bought.",
+  "accept": {
+   "kind": "number",
+   "value": 35.163197145106615,
+   "tolerance": 0.06
+  },
+  "check": {
+   "kind": "value",
+   "expr": "e^(3.2 + 2*(3.2 - 2.3)/(7 - 2))"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    10
+   ],
+   "yRange": [
+    0,
+    4
+   ],
+   "curves": [],
+   "lines": [
+    {
+     "from": [
+      1,
+      3.38
+     ],
+     "to": [
+      9,
+      1.94
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": 2,
+     "y": 3.2,
+     "label": "(2, 3.2)"
+    },
+    {
+     "x": 7,
+     "y": 2.3,
+     "label": "(7, 2.3)"
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "ln V"
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-p6",
+  "topic": "regression-y13",
+  "subtopic": "Exponential models",
+  "set": "practice",
+  "marks": 6,
+  "calculator": true,
+  "question": "A zoologist models the energy, $E$ megajoules, that a mammal of mass $m$ kg uses in a day by $E = am^n$, where $a$ and $n$ are constants. When $\\log_{10} E$ is plotted against $\\log_{10} m$, the line of best fit passes exactly through the points for a mammal of mass 2 kg that uses 0.9 megajoules and a mammal of mass 50 kg that uses 11.25 megajoules. (a) Show that $n = 0.785$, to 3 significant figures. (b) Find the value of $a$. (c) Use the model to estimate the energy used in a day by a mammal of mass 20 kg. Give your answer to (c) as your answer, in megajoules to 3 significant figures.",
+  "answer": "$5.48$ megajoules. (a) $n = \\dfrac{\\log_{10} 11.25 - \\log_{10} 0.9}{\\log_{10} 50 - \\log_{10} 2} = \\dfrac{\\log_{10} 12.5}{\\log_{10} 25} = 0.785$. (b) $a = \\dfrac{0.9}{2^{0.785}} = 0.522$. (c) $E = 0.522 \\times 20^{0.785} = 5.48$",
+  "accept": {
+   "kind": "number",
+   "value": 5.481560735043324,
+   "tolerance": 0.015
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.9*(20/2)^(ln(11.25/0.9)/ln(50/2))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-p7",
+  "topic": "regression-y13",
+  "subtopic": "Measuring correlation",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "On 10 days, the mean outside temperature, $x$ °C, and the amount of gas used to heat a house, $y$ kWh, were recorded. The results are summarised by $\\sum x = 75$, $\\sum y = 204$, $\\sum x^2 = 645$, $\\sum y^2 = 4402$ and $\\sum xy = 1421$. Find the product moment correlation coefficient between $x$ and $y$, giving your answer to 3 significant figures.",
+  "answer": "$r = -0.774$. $S_{xx} = 645 - \\dfrac{75^2}{10} = 82.5$, $S_{yy} = 4402 - \\dfrac{204^2}{10} = 240.4$ and $S_{xy} = 1421 - \\dfrac{75 \\times 204}{10} = -109$, so $r = \\dfrac{-109}{\\sqrt{82.5 \\times 240.4}}$",
+  "accept": {
+   "kind": "number",
+   "value": -0.7739845508206156,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(10*1421 - 75*204)/sqrt((10*645 - 75^2)*(10*4402 - 204^2))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-p8",
+  "topic": "regression-y13",
+  "subtopic": "Measuring correlation",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "The table shows the age, $x$ months, and the battery life, $y$ hours, of seven laptops of the same model. (a) One laptop has a faulty battery. Identify which laptop this is likely to be. (b) Remove this laptop from the data, and find the product moment correlation coefficient for the other six laptops. Give your answer to (b) as your answer, to 3 significant figures.",
+  "answer": "$-0.997$. (a) Laptop D: 3.2 hours is far below the pattern of the other values. (b) For laptops A, B, C, E, F and G, a calculator gives $r = -0.997$",
+  "accept": {
+   "kind": "number",
+   "value": -0.9965751908171974,
+   "sf": 3
+  },
+  "check": {
+   "kind": "stat",
+   "measure": "pmcc",
+   "data": [
+    18,
+    24,
+    31,
+    42,
+    50,
+    56
+   ],
+   "y": [
+    9.1,
+    8.4,
+    7.9,
+    6.6,
+    5.8,
+    5.5
+   ]
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Laptop",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "rows": [
+    [
+     "Age, x (months)",
+     "18",
+     "24",
+     "31",
+     "35",
+     "42",
+     "50",
+     "56"
+    ],
+    [
+     "Battery life, y (hours)",
+     "9.1",
+     "8.4",
+     "7.9",
+     "3.2",
+     "6.6",
+     "5.8",
+     "5.5"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-p9",
+  "topic": "regression-y13",
+  "subtopic": "Measuring correlation",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "For 20 pairs of values of $x$ and $y$, the product moment correlation coefficient is 0.85, $S_{xx} = 50$ and $S_{xy} = 68$. (a) Find the value of $S_{yy}$. (b) One more pair is added to the data, in which $x$ is equal to the mean of the 20 values of $x$ and $y$ is equal to the mean of the 20 values of $y$. State, with a reason, the effect on the product moment correlation coefficient. Give your answer to (a) as your answer.",
+  "answer": "$128$. (a) $0.85 = \\dfrac{68}{\\sqrt{50S_{yy}}}$, so $\\sqrt{50S_{yy}} = 80$ and $S_{yy} = \\dfrac{6400}{50}$. (b) No change: the means stay the same and the new pair adds 0 to each of $S_{xx}$, $S_{yy}$ and $S_{xy}$.",
+  "accept": {
+   "kind": "number",
+   "value": 128
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(68/0.85)^2/50"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-p10",
+  "topic": "regression-y13",
+  "subtopic": "Hypothesis testing for zero correlation",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "A coach believes that there is positive correlation between the number of hours that swimmers sleep and the distance they can swim in 10 minutes. For a random sample of 12 swimmers, the product moment correlation coefficient is 0.72. The critical value for a one-tailed test at the 1% significance level is 0.6581. Stating your hypotheses clearly, test the coach's belief at the 1% significance level. State, with a reason, whether or not the null hypothesis is rejected.",
+  "answer": "Reject $H_0$. $H_0: \\rho = 0$, $H_1: \\rho > 0$. Since $0.72 > 0.6581$, the result is significant: there is evidence at the 1% level of positive correlation between hours of sleep and distance swum.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "reject"
+    ],
+    [
+     "sufficient evidence"
+    ],
+    [
+     "enough evidence"
+    ],
+    [
+     "significant evidence"
+    ],
+    [
+     "is significant"
+    ],
+    [
+     "evidence of"
+    ],
+    [
+     "evidence that"
+    ],
+    [
+     "evidence to suggest"
+    ],
+    [
+     "evidence to support"
+    ],
+    [
+     "evidence for"
+    ],
+    [
+     "evidence supports"
+    ],
+    [
+     "accept h1"
+    ],
+    [
+     "accept h 1"
+    ],
+    [
+     "h1 is accepted"
+    ],
+    [
+     "accept h₁"
+    ],
+    [
+     "accept the alternative"
+    ],
+    [
+     "there is positive correlation"
+    ],
+    [
+     "is a positive correlation"
+    ]
+   ],
+   "not": [
+    "not reject",
+    "not rejected",
+    "dont reject",
+    "wont reject",
+    "cant reject",
+    "t reject",
+    "t rejected",
+    "not be rejected",
+    "t be rejected",
+    "cannot reject",
+    "cannot be rejected",
+    "not to reject",
+    "never reject",
+    "fail to reject",
+    "fails to reject",
+    "failed to reject",
+    "failing to reject",
+    "reason to reject",
+    "unable to reject",
+    "insufficient",
+    "insignificant",
+    "not enough",
+    "t enough",
+    "not sufficient",
+    "t sufficient",
+    "not significant",
+    "t significant",
+    "not evidence",
+    "t evidence",
+    "not any",
+    "t any",
+    "no evidence",
+    "no significant",
+    "no sufficient",
+    "no strong",
+    "no real",
+    "little evidence",
+    "not have",
+    "t have",
+    "not provide",
+    "t provide",
+    "not support",
+    "t support",
+    "not show",
+    "t show",
+    "not suggest",
+    "t suggest",
+    "accept h0",
+    "accept h 0",
+    "accept h₀",
+    "accept the null",
+    "accept null",
+    "accept text h 0",
+    "accept mathrm h 0",
+    "accepted h0",
+    "h0 is accepted",
+    "h 0 is accepted",
+    "null hypothesis is accepted",
+    "h0 is true",
+    "h 0 is true",
+    "null hypothesis is true",
+    "has not",
+    "hasn t",
+    "have not",
+    "haven t",
+    "no correlation",
+    "of no",
+    "that no",
+    "reject h1",
+    "reject h 1",
+    "reject h₁",
+    "reject text h 1",
+    "reject the alternative",
+    "reject alternative",
+    "h1 is rejected",
+    "h 1 is rejected",
+    "reject the claim",
+    "reject the belief",
+    "reject the coach",
+    "reject the researcher",
+    "reject her",
+    "reject his",
+    "reject their",
+    "negative"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-p11",
+  "topic": "regression-y13",
+  "subtopic": "Hypothesis testing for zero correlation",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The table shows the critical values of the product moment correlation coefficient for a one-tailed test at the 5% significance level, for different sample sizes $n$. A geographer finds that the product moment correlation coefficient between the height above sea level and the annual rainfall of a random sample of $n$ places is 0.47. She tests $H_0: \\rho = 0$ against $H_1: \\rho > 0$ at the 5% significance level. Find the smallest value of $n$ in the table for which she would reject $H_0$.",
+  "answer": "$n = 14$. She rejects $H_0$ when 0.47 is greater than the critical value: $0.47 < 0.4762$ for $n = 13$, but $0.47 > 0.4575$ for $n = 14$",
+  "accept": {
+   "kind": "number",
+   "value": 14
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Sample size, n",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16"
+   ],
+   "rows": [
+    [
+     "Critical value",
+     "0.5214",
+     "0.4973",
+     "0.4762",
+     "0.4575",
+     "0.4409",
+     "0.4259"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-p12",
+  "topic": "regression-y13",
+  "subtopic": "Hypothesis testing for zero correlation",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "A psychologist measures the memory score and the reaction score of 21 randomly chosen people, and finds a product moment correlation coefficient of 0.41. A computer reports that the $p$-value for a two-tailed test of $H_0: \\rho = 0$ is 0.065. Before collecting the data, the psychologist had decided to test only for positive correlation. (a) Find the $p$-value for the psychologist's one-tailed test. (b) State the conclusion of the one-tailed test at the 5% significance level. Give your answer to (a) as your answer.",
+  "answer": "$0.0325$. (a) The sample correlation is positive, so the one-tailed $p$-value is half of 0.065. (b) $0.0325 < 0.05$, so reject $H_0$: there is evidence of positive correlation between memory score and reaction score.",
+  "accept": {
+   "kind": "number",
+   "value": 0.0325
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.065/2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-e5",
+  "topic": "regression-y13",
+  "subtopic": "Exponential models",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "In an experiment, the time $T$ seconds for one swing of a pendulum is measured for several lengths $L$ metres, with $0.2 \\leqslant L \\leqslant 1.2$. The regression line of $\\log_{10} T$ on $\\log_{10} L$ is $\\log_{10} T = 0.302 + 0.498\\log_{10} L$. (a) Show that this is consistent with a model of the form $T = aL^n$. (b) Find the value of $a$, to 3 significant figures, and state the value of $n$. (c) According to the model, find the length of a pendulum that takes 1.5 seconds for one swing. (d) Explain why the model may not be reliable for a pendulum that is 8 metres long. Give your answer to (c) as your answer, in metres to 3 significant figures.",
+  "answer": "$0.559$ metres. (a) If $T = aL^n$ then $\\log_{10} T = \\log_{10} a + n\\log_{10} L$, a linear relationship between $\\log_{10} T$ and $\\log_{10} L$. (b) $a = 10^{0.302} = 2.00$ and $n = 0.498$. (c) $\\log_{10} L = \\dfrac{\\log_{10} 1.5 - 0.302}{0.498} = -0.2528$, so $L = 0.559$. (d) 8 metres is far outside the range of lengths used, so this would be extrapolation.",
+  "accept": {
+   "kind": "number",
+   "value": 0.5586903922796406,
+   "tolerance": 0.003
+  },
+  "check": {
+   "kind": "value",
+   "expr": "10^((log(1.5) - 0.302)/0.498)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-e6",
+  "topic": "regression-y13",
+  "subtopic": "Exponential models",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "The concentration of a drug in a patient's blood, $C$ mg per litre, is measured at hourly intervals from $t = 1$ to $t = 8$, where $t$ hours is the time since the drug was given. The regression line of $\\ln C$ on $t$ is $\\ln C = 2.48 - 0.217t$. (a) Write this relationship in the form $C = kb^t$, giving $k$ and $b$ to 3 significant figures. (b) Interpret the value of $b$ in this context. (c) According to the model, find the time taken for the concentration to fall to one quarter of its value at $t = 0$. (d) Comment on using the model to estimate $C$ when $t = 24$. Give your answer to (c) as your answer, in hours to 3 significant figures.",
+  "answer": "$6.39$ hours. (a) $k = e^{2.48} = 11.9$ and $b = e^{-0.217} = 0.805$, so $C = 11.9 \\times 0.805^t$. (b) Each hour the concentration is multiplied by about 0.805, a fall of about 19.5%. (c) $e^{-0.217t} = \\frac{1}{4}$, so $t = \\dfrac{\\ln 4}{0.217} = 6.39$. (d) It is unreliable: $t = 24$ is well outside the times measured (extrapolation).",
+  "accept": {
+   "kind": "number",
+   "value": 6.388453277050187,
+   "tolerance": 0.015
+  },
+  "check": {
+   "kind": "value",
+   "expr": "ln(4)/0.217"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-e7",
+  "topic": "regression-y13",
+  "subtopic": "Exponential models",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A website had $N$ thousand users $t$ months after it was launched. The number of users was recorded for each month from $t = 1$ to $t = 10$. The product moment correlation coefficient between $t$ and $\\log_{10} N$ is 0.998, and the regression line of $\\log_{10} N$ on $t$ is $\\log_{10} N = 0.85 + 0.064t$. (a) Explain how the correlation coefficient supports a model of the form $N = ab^t$. (b) Find the values of $a$ and $b$, to 3 significant figures. (c) Interpret the value of $b$ in context. (d) According to the model, find the value of $t$ when the website has 40 thousand users. (e) Give one reason why the answer to (d) should be treated with caution. Give your answer to (d) as your answer, to 3 significant figures.",
+  "answer": "$11.8$. (a) 0.998 is very close to 1, so $\\log_{10} N$ and $t$ have a strong linear relationship, and $N = ab^t$ gives $\\log_{10} N = \\log_{10} a + t\\log_{10} b$, which is linear in $t$. (b) $a = 10^{0.85} = 7.08$, $b = 10^{0.064} = 1.16$. (c) The number of users grows by about 16% each month. (d) $t = \\dfrac{\\log_{10} 40 - 0.85}{0.064} = 11.75$, which is 11.8 to 3 s.f. (e) It is beyond $t = 10$, so it is extrapolation: the growth may not continue at the same rate.",
+  "accept": {
+   "kind": "number",
+   "value": 11.750937364499414,
+   "tolerance": 0.1
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(log(40) - 0.85)/0.064"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "regression-y13-e8",
+  "topic": "regression-y13",
+  "subtopic": "Exponential models",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "For several species of bird, a biologist records the mean mass, $m$ grams, and the mean wingspan, $s$ cm. She calculates $x = \\log_{10} m$ and $y = \\log_{10} s$ for each species. The regression line of $y$ on $x$ has gradient 0.36 and passes through the mean point $(1.8, 1.25)$. (a) Find the equation of the regression line in the form $y = p + qx$. (b) Show that $s = am^n$, where $a = 4.00$ to 3 significant figures, and state the value of $n$. (c) Estimate the wingspan of a species with mean mass 90 grams. (d) The mean mass of species $P$ is 8 times the mean mass of species $Q$. According to the model, find the value of $k$ for which the wingspan of $P$ is $k$ times the wingspan of $Q$. Give your answer to (d) as your answer, to 3 significant figures.",
+  "answer": "$k = 2.11$. (a) $1.25 - 0.36 \\times 1.8 = 0.602$, so $y = 0.602 + 0.36x$. (b) $\\log_{10} s = 0.602 + 0.36\\log_{10} m$, so $s = 10^{0.602} \\times m^{0.36}$, with $a = 10^{0.602} = 4.00$ and $n = 0.36$. (c) $4.00 \\times 90^{0.36} = 20.2$ cm. (d) $k = \\dfrac{a(8m)^{0.36}}{am^{0.36}} = 8^{0.36} = 2.11$",
+  "accept": {
+   "kind": "number",
+   "value": 2.1140360811227605,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "e^(0.36*ln(8))"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "regression-y13-e9",
+  "topic": "regression-y13",
+  "subtopic": "Measuring correlation",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "The table shows the distance, $x$ metres, of six patches of clover from a beehive, and the mean number of bee visits per hour, $y$, to each patch. (a) The product moment correlation coefficient between $x$ and $y$ is $-0.679$. Describe what this shows. (b) Find the product moment correlation coefficient between $\\log_{10} x$ and $\\log_{10} y$, giving your answer to 3 significant figures. (c) Explain what your answer to (b) suggests about a model of the form $y = ax^n$. (d) State, with a reason, whether your answer to (b) would change if natural logarithms were used instead. Give your answer to (b) as your answer.",
+  "answer": "$-0.989$. (a) Moderate negative correlation: patches further from the hive tend to get fewer visits. (b) From a calculator, $r = -0.989$. (c) $y = ax^n$ gives $\\log_{10} y = \\log_{10} a + n\\log_{10} x$. The coefficient is very close to $-1$, so the logs are close to a straight line and the model is suitable. (d) No: $\\ln x$ is $\\log_{10} x$ multiplied by a positive constant, which does not change the correlation coefficient.",
+  "accept": {
+   "kind": "number",
+   "value": -0.9887856644244855,
+   "sf": 3
+  },
+  "check": {
+   "kind": "stat",
+   "measure": "pmcc",
+   "data": [
+    0.3010299956639812,
+    0.6989700043360189,
+    1,
+    1.3010299956639813,
+    1.6989700043360187,
+    2
+   ],
+   "y": [
+    1.716003343634799,
+    1.380211241711606,
+    1.3222192947339193,
+    1.0606978403536118,
+    0.9444826721501687,
+    0.7075701760979364
+   ]
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Distance, x (m)",
+    "2",
+    "5",
+    "10",
+    "20",
+    "50",
+    "100"
+   ],
+   "rows": [
+    [
+     "Visits per hour, y",
+     "52",
+     "24",
+     "21",
+     "11.5",
+     "8.8",
+     "5.1"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-e10",
+  "topic": "regression-y13",
+  "subtopic": "Measuring correlation",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "On 8 days, a café owner records the highest temperature, $x$ °C, and the number of iced drinks sold, $y$. The results are summarised by $\\sum x = 156$, $\\sum y = 316$, $\\sum x^2 = 3220$, $\\sum y^2 = 13166$ and $\\sum xy = 6251$. (a) Show that the product moment correlation coefficient for these results is 0.255, to 3 significant figures. The owner then finds a mistake: on the day when the temperature was 27 °C, 62 iced drinks were sold, but this was recorded as 26. (b) Find the correct values of $\\sum y$, $\\sum y^2$ and $\\sum xy$. (c) Find the correct product moment correlation coefficient, to 3 significant figures. (d) Interpret your answer to (c) in context. Give your answer to (c) as your answer.",
+  "answer": "$0.925$. (a) $S_{xx} = 178$, $S_{yy} = 684$, $S_{xy} = 89$, so $r = \\dfrac{89}{\\sqrt{178 \\times 684}} = 0.255$. (b) $\\sum y = 316 - 26 + 62 = 352$, $\\sum y^2 = 13166 - 26^2 + 62^2 = 16334$, $\\sum xy = 6251 + 27 \\times 36 = 7223$. (c) $S_{yy} = 846$ and $S_{xy} = 359$, so $r = \\dfrac{359}{\\sqrt{178 \\times 846}} = 0.925$. (d) Strong positive correlation: more iced drinks tend to be sold on hotter days.",
+  "accept": {
+   "kind": "number",
+   "value": 0.9251225475002351,
+   "sf": 3
+  },
+  "check": {
+   "kind": "stat",
+   "measure": "pmcc",
+   "data": [
+    12,
+    15,
+    17,
+    18,
+    20,
+    22,
+    25,
+    27
+   ],
+   "y": [
+    30,
+    36,
+    33,
+    45,
+    42,
+    54,
+    50,
+    62
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "regression-y13-e11",
+  "topic": "regression-y13",
+  "subtopic": "Hypothesis testing for zero correlation",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A farmer believes that hens that lay more eggs tend to lay lighter eggs. For a random sample of 16 hens, $x$ is the number of eggs laid in a month and $y$ grams is the mean mass of the eggs. For these data, $S_{xx} = 128$, $S_{yy} = 450$ and $S_{xy} = -94.8$, and the product moment correlation coefficient is $r = \\dfrac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}$. (a) Find the value of $r$. (b) State suitable hypotheses for a test of the farmer's belief. (c) Carry out the test at the 5% significance level, given that the critical value for a one-tailed test is 0.4259. State, with a reason, whether or not the null hypothesis is rejected. (d) Give the conclusion in context. Give your answer to (c) as your answer.",
+  "answer": "Do not reject $H_0$. (a) $r = \\dfrac{-94.8}{\\sqrt{128 \\times 450}} = -0.395$. (b) $H_0: \\rho = 0$, $H_1: \\rho < 0$. (c) $-0.395 > -0.4259$, so $r$ is not in the critical region and $H_0$ is not rejected. (d) There is insufficient evidence that hens that lay more eggs tend to lay lighter eggs.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "not reject"
+    ],
+    [
+     "don t reject"
+    ],
+    [
+     "dont reject"
+    ],
+    [
+     "can t reject"
+    ],
+    [
+     "cannot reject"
+    ],
+    [
+     "shouldn t reject"
+    ],
+    [
+     "won t reject"
+    ],
+    [
+     "doesn t reject"
+    ],
+    [
+     "not be rejected"
+    ],
+    [
+     "cannot be rejected"
+    ],
+    [
+     "isn t rejected"
+    ],
+    [
+     "shouldn t be rejected"
+    ],
+    [
+     "can t be rejected"
+    ],
+    [
+     "fail to reject"
+    ],
+    [
+     "fails to reject"
+    ],
+    [
+     "failed to reject"
+    ],
+    [
+     "no reason to reject"
+    ],
+    [
+     "unable to reject"
+    ],
+    [
+     "insufficient"
+    ],
+    [
+     "not enough evidence"
+    ],
+    [
+     "t enough evidence"
+    ],
+    [
+     "not sufficient evidence"
+    ],
+    [
+     "t sufficient evidence"
+    ],
+    [
+     "not have enough evidence"
+    ],
+    [
+     "not have sufficient evidence"
+    ],
+    [
+     "no evidence"
+    ],
+    [
+     "no significant evidence"
+    ],
+    [
+     "no sufficient evidence"
+    ],
+    [
+     "not significant"
+    ],
+    [
+     "t significant"
+    ],
+    [
+     "insignificant"
+    ],
+    [
+     "accept h0"
+    ],
+    [
+     "accept h 0"
+    ],
+    [
+     "accept h₀"
+    ],
+    [
+     "accept the null"
+    ],
+    [
+     "accept null"
+    ],
+    [
+     "accept text h 0"
+    ],
+    [
+     "accept mathrm h 0"
+    ],
+    [
+     "h0 is accepted"
+    ],
+    [
+     "h 0 is accepted"
+    ],
+    [
+     "null hypothesis is accepted"
+    ]
+   ],
+   "not": [
+    "not reject h1",
+    "not reject h 1",
+    "t reject h1",
+    "t reject h 1",
+    "not reject the alternative",
+    "to reject h1",
+    "to reject h 1",
+    "to reject the alternative",
+    "so reject",
+    "therefore reject",
+    "hence reject",
+    "thus reject",
+    "we reject",
+    "i reject",
+    "must reject",
+    "should reject",
+    "can reject",
+    "is rejected",
+    "be rejected so",
+    "h0 rejected",
+    "not accept h0",
+    "not accept h 0",
+    "t accept h0",
+    "t accept h 0",
+    "not accept the null",
+    "t accept the null",
+    "not insignificant"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-e12",
+  "topic": "regression-y13",
+  "subtopic": "Hypothesis testing for zero correlation",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "A gardener tests whether there is positive correlation between the number of daylight hours, $x$, and the growth, $y$ mm, of a plant. She records $x$ and $y$ on 12 randomly chosen days, and will carry out a one-tailed test at the 5% significance level. The critical value is 0.4973, and the product moment correlation coefficient is $r = \\dfrac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}$. (a) State suitable hypotheses for the test. (b) For her data, $S_{xx} = 45$ and $S_{yy} = 320$. Show that the null hypothesis is rejected if $S_{xy} > 59.7$, to 3 significant figures. (c) For her data, $S_{xy}$ is a whole number. Write down the smallest value of $S_{xy}$ for which the null hypothesis is rejected, and find $r$ in this case. Give the smallest value of $S_{xy}$ as your answer.",
+  "answer": "$60$. (a) $H_0: \\rho = 0$, $H_1: \\rho > 0$. (b) $\\sqrt{45 \\times 320} = 120$, so $H_0$ is rejected if $\\dfrac{S_{xy}}{120} > 0.4973$, which is $S_{xy} > 59.676$. (c) The smallest whole number is 60, which gives $r = \\dfrac{60}{120} = 0.5$.",
+  "accept": {
+   "kind": "number",
+   "value": 60
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.5*sqrt(45*320)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-e13",
+  "topic": "regression-y13",
+  "subtopic": "Hypothesis testing for zero correlation",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "The table shows the age, $x$ years, and the mean number of hours of sleep a night, $y$, of nine randomly chosen adults. A researcher tests whether there is any correlation between age and hours of sleep. (a) Find the product moment correlation coefficient, to 3 significant figures. (b) State suitable hypotheses. (c) Carry out the test at the 5% significance level, given that the critical values are $\\pm 0.6664$. State, with a reason, whether or not the null hypothesis is rejected. (d) A newspaper reports: \"Getting older makes adults sleep less.\" Explain why the test does not show this. Give your answer to (c) as your answer.",
+  "answer": "Reject $H_0$. (a) $r = -0.820$. (b) $H_0: \\rho = 0$, $H_1: \\rho \\neq 0$. (c) $-0.820 < -0.6664$, so $r$ is in the critical region: there is evidence of correlation between age and hours of sleep. (d) Correlation does not show that one thing causes the other: another factor, such as health or work, could affect both.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "reject"
+    ],
+    [
+     "sufficient evidence"
+    ],
+    [
+     "enough evidence"
+    ],
+    [
+     "significant evidence"
+    ],
+    [
+     "is significant"
+    ],
+    [
+     "evidence of"
+    ],
+    [
+     "evidence that"
+    ],
+    [
+     "evidence to suggest"
+    ],
+    [
+     "evidence to support"
+    ],
+    [
+     "evidence for"
+    ],
+    [
+     "evidence supports"
+    ],
+    [
+     "accept h1"
+    ],
+    [
+     "accept h 1"
+    ],
+    [
+     "h1 is accepted"
+    ],
+    [
+     "accept h₁"
+    ],
+    [
+     "accept the alternative"
+    ],
+    [
+     "there is correlation"
+    ],
+    [
+     "is a correlation"
+    ],
+    [
+     "there is negative correlation"
+    ],
+    [
+     "is a negative correlation"
+    ]
+   ],
+   "not": [
+    "not reject",
+    "not rejected",
+    "dont reject",
+    "wont reject",
+    "cant reject",
+    "t reject",
+    "t rejected",
+    "not be rejected",
+    "t be rejected",
+    "cannot reject",
+    "cannot be rejected",
+    "not to reject",
+    "never reject",
+    "fail to reject",
+    "fails to reject",
+    "failed to reject",
+    "failing to reject",
+    "reason to reject",
+    "unable to reject",
+    "insufficient",
+    "insignificant",
+    "not enough",
+    "t enough",
+    "not sufficient",
+    "t sufficient",
+    "not significant",
+    "t significant",
+    "not evidence",
+    "t evidence",
+    "not any",
+    "t any",
+    "no evidence",
+    "no significant",
+    "no sufficient",
+    "no strong",
+    "no real",
+    "little evidence",
+    "not have",
+    "t have",
+    "not provide",
+    "t provide",
+    "not support",
+    "t support",
+    "not show",
+    "t show",
+    "not suggest",
+    "t suggest",
+    "accept h0",
+    "accept h 0",
+    "accept h₀",
+    "accept the null",
+    "accept null",
+    "accept text h 0",
+    "accept mathrm h 0",
+    "accepted h0",
+    "h0 is accepted",
+    "h 0 is accepted",
+    "null hypothesis is accepted",
+    "h0 is true",
+    "h 0 is true",
+    "null hypothesis is true",
+    "has not",
+    "hasn t",
+    "have not",
+    "haven t",
+    "no correlation",
+    "of no",
+    "that no",
+    "reject h1",
+    "reject h 1",
+    "reject h₁",
+    "reject text h 1",
+    "reject the alternative",
+    "reject alternative",
+    "h1 is rejected",
+    "h 1 is rejected",
+    "reject the claim",
+    "reject the belief",
+    "reject the coach",
+    "reject the researcher",
+    "reject her",
+    "reject his",
+    "reject their",
+    "positive"
+   ]
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Age, x (years)",
+    "21",
+    "25",
+    "28",
+    "33",
+    "38",
+    "41",
+    "47",
+    "52",
+    "60"
+   ],
+   "rows": [
+    [
+     "Sleep, y (hours)",
+     "8.6",
+     "7.4",
+     "8.1",
+     "7.9",
+     "6.5",
+     "7.2",
+     "6.9",
+     "6.0",
+     "6.6"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-e14",
+  "topic": "regression-y13",
+  "subtopic": "Hypothesis testing for zero correlation",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A music teacher believes that pupils who practise for longer each week get higher marks in their exam. For a random sample of 14 pupils, $x$ hours is the time spent practising each week and $y$ is the exam mark. The results are summarised by $\\sum x = 98$, $\\sum y = 280$, $\\sum x^2 = 750$, $\\sum y^2 = 5825$ and $\\sum xy = 2029$. (a) Show that the product moment correlation coefficient is 0.575. (b) State suitable hypotheses for a test of the teacher's belief. (c) Carry out the test at the 1% significance level, given that the critical value for a one-tailed test is 0.6120. State, with a reason, whether or not the null hypothesis is rejected. (d) Give the conclusion in context. (e) Explain why the pupils in the sample should be chosen at random, rather than by asking for volunteers. Give your answer to (c) as your answer.",
+  "answer": "Do not reject $H_0$. (a) $S_{xx} = 750 - \\frac{98^2}{14} = 64$, $S_{yy} = 5825 - \\frac{280^2}{14} = 225$ and $S_{xy} = 2029 - \\frac{98 \\times 280}{14} = 69$, so $r = \\dfrac{69}{\\sqrt{64 \\times 225}} = 0.575$. (b) $H_0: \\rho = 0$, $H_1: \\rho > 0$. (c) $0.575 < 0.6120$, so $r$ is not in the critical region and $H_0$ is not rejected. (d) There is insufficient evidence, at the 1% level, that pupils who practise for longer get higher marks. (e) The test assumes a random sample. Volunteers may be keener than other pupils, so they may not represent all the pupils.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "not reject"
+    ],
+    [
+     "don t reject"
+    ],
+    [
+     "dont reject"
+    ],
+    [
+     "can t reject"
+    ],
+    [
+     "cannot reject"
+    ],
+    [
+     "shouldn t reject"
+    ],
+    [
+     "won t reject"
+    ],
+    [
+     "doesn t reject"
+    ],
+    [
+     "not be rejected"
+    ],
+    [
+     "cannot be rejected"
+    ],
+    [
+     "isn t rejected"
+    ],
+    [
+     "shouldn t be rejected"
+    ],
+    [
+     "can t be rejected"
+    ],
+    [
+     "fail to reject"
+    ],
+    [
+     "fails to reject"
+    ],
+    [
+     "failed to reject"
+    ],
+    [
+     "no reason to reject"
+    ],
+    [
+     "unable to reject"
+    ],
+    [
+     "insufficient"
+    ],
+    [
+     "not enough evidence"
+    ],
+    [
+     "t enough evidence"
+    ],
+    [
+     "not sufficient evidence"
+    ],
+    [
+     "t sufficient evidence"
+    ],
+    [
+     "not have enough evidence"
+    ],
+    [
+     "not have sufficient evidence"
+    ],
+    [
+     "no evidence"
+    ],
+    [
+     "no significant evidence"
+    ],
+    [
+     "no sufficient evidence"
+    ],
+    [
+     "not significant"
+    ],
+    [
+     "t significant"
+    ],
+    [
+     "insignificant"
+    ],
+    [
+     "accept h0"
+    ],
+    [
+     "accept h 0"
+    ],
+    [
+     "accept h₀"
+    ],
+    [
+     "accept the null"
+    ],
+    [
+     "accept null"
+    ],
+    [
+     "accept text h 0"
+    ],
+    [
+     "accept mathrm h 0"
+    ],
+    [
+     "h0 is accepted"
+    ],
+    [
+     "h 0 is accepted"
+    ],
+    [
+     "null hypothesis is accepted"
+    ]
+   ],
+   "not": [
+    "not reject h1",
+    "not reject h 1",
+    "t reject h1",
+    "t reject h 1",
+    "not reject the alternative",
+    "to reject h1",
+    "to reject h 1",
+    "to reject the alternative",
+    "so reject",
+    "therefore reject",
+    "hence reject",
+    "thus reject",
+    "we reject",
+    "i reject",
+    "must reject",
+    "should reject",
+    "can reject",
+    "is rejected",
+    "be rejected so",
+    "h0 rejected",
+    "not accept h0",
+    "not accept h 0",
+    "t accept h0",
+    "t accept h 0",
+    "not accept the null",
+    "t accept the null",
+    "not insignificant"
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ }
+]

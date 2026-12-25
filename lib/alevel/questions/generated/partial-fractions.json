@@ -1,0 +1,383 @@
+[
+ {
+  "id": "partial-fractions-w5",
+  "topic": "partial-fractions",
+  "subtopic": "Simplifying algebraic fractions",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Simplify fully $\\dfrac{x^2 - 5x}{x^2 - 25}$.",
+  "answer": "$\\dfrac{x}{x + 5}$",
+  "accept": {
+   "kind": "expression",
+   "expr": "x/(x + 5)",
+   "form": "simplified"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "partial-fractions-w6",
+  "topic": "partial-fractions",
+  "subtopic": "Simplifying algebraic fractions",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Simplify fully $\\dfrac{16 - x^2}{x^2 - 4x}$.",
+  "answer": "$-\\dfrac{x + 4}{x}$",
+  "accept": {
+   "kind": "expression",
+   "expr": "-(x + 4)/x",
+   "form": "simplified"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "partial-fractions-w7",
+  "topic": "partial-fractions",
+  "subtopic": "Adding and subtracting algebraic fractions",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Write $\\dfrac{5}{2x} + \\dfrac{1}{3x^2}$ as a single fraction in its simplest form.",
+  "answer": "$\\dfrac{15x + 2}{6x^2}$",
+  "accept": {
+   "kind": "expression",
+   "expr": "(15x + 2)/(6x^2)",
+   "form": "single-fraction"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "partial-fractions-w8",
+  "topic": "partial-fractions",
+  "subtopic": "Partial fractions",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Express $\\dfrac{x - 9}{x(x - 3)}$ in partial fractions.",
+  "answer": "$\\dfrac{3}{x} - \\dfrac{2}{x - 3}$",
+  "accept": {
+   "kind": "expression",
+   "expr": "3/x - 2/(x - 3)",
+   "form": "partial-fractions"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "partial-fractions-w9",
+  "topic": "partial-fractions",
+  "subtopic": "Repeated factors",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Express $\\dfrac{2x + 7}{(x + 2)^2}$ in partial fractions.",
+  "answer": "$\\dfrac{2}{x + 2} + \\dfrac{3}{(x + 2)^2}$",
+  "accept": {
+   "kind": "expression",
+   "expr": "2/(x + 2) + 3/(x + 2)^2",
+   "form": "partial-fractions"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "partial-fractions-w10",
+  "topic": "partial-fractions",
+  "subtopic": "Algebraic division",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Write $\\dfrac{x^2 + 5x + 9}{x + 2}$ in the form $x + a + \\dfrac{b}{x + 2}$, where $a$ and $b$ are integers.",
+  "answer": "$x + 3 + \\dfrac{3}{x + 2}$",
+  "accept": {
+   "kind": "expression",
+   "expr": "x + 3 + 3/(x + 2)",
+   "form": "partial-fractions"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "partial-fractions-p6",
+  "topic": "partial-fractions",
+  "subtopic": "Simplifying algebraic fractions",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Simplify fully $\\dfrac{x^2 - 4}{x^2 + 5x} \\times \\dfrac{x^2 + 6x + 5}{x^2 + 3x + 2}$.",
+  "answer": "$\\dfrac{x - 2}{x}$",
+  "accept": {
+   "kind": "expression",
+   "expr": "(x - 2)/x",
+   "form": "simplified"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "partial-fractions-p7",
+  "topic": "partial-fractions",
+  "subtopic": "Simplifying algebraic fractions",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Simplify fully $\\dfrac{2x^3 + 3x^2 - 2x}{4x^2 - 1}$.",
+  "answer": "$\\dfrac{x(x + 2)}{2x + 1}$",
+  "accept": {
+   "kind": "expression",
+   "expr": "x(x + 2)/(2x + 1)",
+   "form": "simplified"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "partial-fractions-p8",
+  "topic": "partial-fractions",
+  "subtopic": "Simplifying algebraic fractions",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Simplify fully $\\dfrac{x - \\dfrac{9}{x}}{x + 1 - \\dfrac{6}{x}}$.",
+  "answer": "$\\dfrac{x - 3}{x - 2}$",
+  "accept": {
+   "kind": "expression",
+   "expr": "(x - 3)/(x - 2)",
+   "form": "simplified"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "partial-fractions-p9",
+  "topic": "partial-fractions",
+  "subtopic": "Adding and subtracting algebraic fractions",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "Express $\\dfrac{x + 4}{x^2 - x - 2} - \\dfrac{8}{x^2 - 4}$ as a single fraction in its simplest form.",
+  "answer": "$\\dfrac{x}{(x + 1)(x + 2)}$",
+  "accept": {
+   "kind": "expression",
+   "expr": "x/((x + 1)(x + 2))",
+   "form": "single-fraction"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "partial-fractions-p10",
+  "topic": "partial-fractions",
+  "subtopic": "Partial fractions",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Express $\\dfrac{11 - x}{2x^2 + 5x - 3}$ in partial fractions.",
+  "answer": "$\\dfrac{3}{2x - 1} - \\dfrac{2}{x + 3}$",
+  "accept": {
+   "kind": "expression",
+   "expr": "3/(2x - 1) - 2/(x + 3)",
+   "form": "partial-fractions"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "partial-fractions-p11",
+  "topic": "partial-fractions",
+  "subtopic": "Repeated factors",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "Express $\\dfrac{7 - 4x}{(2x + 1)(x - 1)^2}$ in partial fractions.",
+  "answer": "$\\dfrac{4}{2x + 1} - \\dfrac{2}{x - 1} + \\dfrac{1}{(x - 1)^2}$",
+  "accept": {
+   "kind": "expression",
+   "expr": "4/(2x + 1) - 2/(x - 1) + 1/(x - 1)^2",
+   "form": "partial-fractions"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "partial-fractions-p12",
+  "topic": "partial-fractions",
+  "subtopic": "Algebraic division",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Given that $\\dfrac{2x^3 - 3x^2 + 4x + 1}{x^2 + 1} \\equiv Ax + B + \\dfrac{Cx + D}{x^2 + 1}$, find the values of the constants $A$, $B$, $C$ and $D$. Give the value of $D$ as your answer.",
+  "answer": "$4$, with $A = 2$, $B = -3$ and $C = 2$",
+  "accept": {
+   "kind": "number",
+   "value": 4
+  },
+  "check": {
+   "kind": "value",
+   "expr": "1 - (-3)*1"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "partial-fractions-e7",
+  "topic": "partial-fractions",
+  "subtopic": "Simplifying algebraic fractions",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "$f(x) = \\dfrac{2x^3 - x^2 - 8x + 4}{2x^2 + 9x - 5}$, where $x \\neq \\dfrac{1}{2}$ and $x \\neq -5$. (a) Use the factor theorem to show that $(2x - 1)$ is a factor of $2x^3 - x^2 - 8x + 4$. (b) Hence show that $f(x) = \\dfrac{x^2 - a}{x + b}$, where $a$ and $b$ are integers to be found. (c) Solve the equation $f(x) = 12$. Give your answer to (c) as your answer.",
+  "answer": "$-4$, $16$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "-4",
+    "16"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "(2x^3 - x^2 - 8x + 4)/(2x^2 + 9x - 5) - 12",
+   "range": [
+    -4.9,
+    30
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "partial-fractions-e8",
+  "topic": "partial-fractions",
+  "subtopic": "Simplifying algebraic fractions",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "$f(x) = \\dfrac{3x^2 - 10x - 8}{x^2 - 16} \\div \\dfrac{9x^2 - 4}{x^2 + 4x}$, $x > 4$. (a) Show that $f(x) = \\dfrac{x}{3x - 2}$. (b) Find $f^{-1}(x)$. (c) Find the domain of $f^{-1}$. Give your answer to (c) as your answer.",
+  "answer": "$\\dfrac{1}{3} < x < \\dfrac{2}{5}$ (with $f^{-1}(x) = \\dfrac{2x}{3x - 1}$)",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     0.3333333333333333,
+     0.4,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "partial-fractions-e9",
+  "topic": "partial-fractions",
+  "subtopic": "Adding and subtracting algebraic fractions",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "A river flows at a steady $2$ km/h. Zofia can paddle her kayak at $x$ km/h in still water, where $x > 2$. She paddles $12$ km upstream and then $12$ km back downstream, without stopping. The whole trip takes $T$ hours. (a) Show that $T = \\dfrac{24x}{x^2 - 4}$. (b) Given that the whole trip takes $2.5$ hours, find the value of $x$. (c) Show that, for every value of $x > 2$, her average speed for the whole trip is less than $x$ km/h. Give your answer to (b) as your answer.",
+  "answer": "$10$. In (b), $5x^2 - 48x - 20 = 0$, so $(5x + 2)(x - 10) = 0$, and $x > 2$. In (c), the average speed is $\\dfrac{24}{T} = \\dfrac{x^2 - 4}{x} = x - \\dfrac{4}{x}$, which is less than $x$ because $\\dfrac{4}{x} > 0$.",
+  "accept": {
+   "kind": "number",
+   "value": 10
+  },
+  "check": {
+   "kind": "roots",
+   "f": "12/(x - 2) + 12/(x + 2) - 2.5",
+   "range": [
+    2.5,
+    40
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "partial-fractions-e10",
+  "topic": "partial-fractions",
+  "subtopic": "Partial fractions",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "$f(x) = \\dfrac{4 + 5x}{(1 - x)(2 + x)}$, $|x| < 1$. (a) Express $f(x)$ in partial fractions. (b) Hence find the series expansion of $f(x)$, in ascending powers of $x$, up to and including the term in $x^2$. Give each coefficient as a fraction or an integer. Give your answer to (b) as your answer.",
+  "answer": "$2 + \\dfrac{7}{2}x + \\dfrac{11}{4}x^2$, using $f(x) = \\dfrac{3}{1 - x} - \\dfrac{2}{2 + x}$",
+  "accept": {
+   "kind": "expression",
+   "expr": "2 + 7x/2 + 11x^2/4",
+   "form": "expanded"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "partial-fractions-e11",
+  "topic": "partial-fractions",
+  "subtopic": "Partial fractions",
+  "set": "exam",
+  "marks": 10,
+  "calculator": false,
+  "question": "(a) Express $\\dfrac{1}{P(4 - P)}$ in partial fractions. (b) The number of fish in a lake is $P$ thousand, where $0 < P < 4$. After $t$ years, $P$ satisfies the differential equation $\\dfrac{dP}{dt} = \\dfrac{P(4 - P)}{8}$. When $t = 0$, $P = 1$. Find the exact time, in years, at which there are $3000$ fish in the lake. Give your answer to (b) in the form $a \\ln b$, where $a$ is an integer and $b$ is a prime number, as your answer.",
+  "answer": "$4 \\ln 3$ years, using $\\dfrac{1}{P(4 - P)} = \\dfrac{1}{4P} + \\dfrac{1}{4(4 - P)}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "4ln(3)"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "8/(x*(4 - x))",
+   "a": "1",
+   "b": "3"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "partial-fractions-e12",
+  "topic": "partial-fractions",
+  "subtopic": "Repeated factors",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "$f(x) = \\dfrac{16}{(x - 1)(x + 3)^2}$, where $x \\neq 1$ and $x \\neq -3$. (a) Express $f(x)$ in partial fractions. (b) Hence find $f'(x)$. (c) Find an equation of the tangent to the curve $y = f(x)$ at the point where $x = -1$. Give your answer to (c) as your answer.",
+  "answer": "$y = x - 1$, using $f(x) = \\dfrac{1}{x - 1} - \\dfrac{1}{x + 3} - \\dfrac{4}{(x + 3)^2}$ and $f'(x) = -\\dfrac{1}{(x - 1)^2} + \\dfrac{1}{(x + 3)^2} + \\dfrac{8}{(x + 3)^3}$",
+  "accept": {
+   "kind": "equation",
+   "expr": "y - x + 1"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "partial-fractions-e13",
+  "topic": "partial-fractions",
+  "subtopic": "Repeated factors",
+  "set": "exam",
+  "marks": 11,
+  "calculator": false,
+  "question": "(a) Express $\\dfrac{3x + 1}{x(x + 1)^2}$ in partial fractions. (b) For $x > 0$ and $y > 0$, the curve $C$ satisfies the differential equation $x(x + 1)^2 \\dfrac{dy}{dx} = (3x + 1)y$, and $C$ passes through the point $(1, 1)$. Find the exact value of $y$ on $C$ when $x = 3$. Give your answer to (b) as your answer.",
+  "answer": "$\\dfrac{3\\sqrt{e}}{2}$, using $\\dfrac{3x + 1}{x(x + 1)^2} = \\dfrac{1}{x} - \\dfrac{1}{x + 1} + \\dfrac{2}{(x + 1)^2}$ and $y = \\dfrac{2x}{x + 1}e^{1 - \\frac{2}{x + 1}}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "3sqrt(e)/2",
+   "or": [
+    "3/2*e^(1/2)"
+   ]
+  },
+  "check": {
+   "kind": "value",
+   "expr": "e^(ln(3) - ln(4) - 2/4 - (ln(1) - ln(2) - 2/2))"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "partial-fractions-e14",
+  "topic": "partial-fractions",
+  "subtopic": "Algebraic division",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "$f(x) = \\dfrac{x^3 - 2}{x^2 - x - 2}$, $x > 2$. (a) Express $f(x)$ in the form $Ax + B + \\dfrac{C}{x - 2} + \\dfrac{D}{x + 1}$, where $A$, $B$, $C$ and $D$ are integers. (b) Hence find the exact value of $\\displaystyle\\int_3^5 f(x)\\,dx$, giving your answer in the form $p + \\ln q$, where $p$ and $q$ are rational. Give your answer to (b) as your answer.",
+  "answer": "$10 + \\ln\\dfrac{27}{2}$, using $f(x) = x + 1 + \\dfrac{2}{x - 2} + \\dfrac{1}{x + 1}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "10 + ln(27/2)"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "(x^3 - 2)/(x^2 - x - 2)",
+   "a": "3",
+   "b": "5"
+  },
+  "source": "ai-checked"
+ }
+]

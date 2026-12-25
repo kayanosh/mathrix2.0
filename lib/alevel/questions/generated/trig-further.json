@@ -1,0 +1,571 @@
+[
+ {
+  "id": "trig-further-w5",
+  "topic": "trig-further",
+  "subtopic": "Addition formulae",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Use an addition formula to find the exact value of $\\dfrac{\\tan 80^\\circ - \\tan 20^\\circ}{1 + \\tan 80^\\circ \\tan 20^\\circ}$.",
+  "answer": "$\\sqrt{3}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "sqrt(3)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(tan(4pi/9) - tan(pi/9))/(1 + tan(4pi/9)*tan(pi/9))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-w6",
+  "topic": "trig-further",
+  "subtopic": "Solving trigonometric equations",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Solve $4\\sin x \\cos x = 1$ for $0^\\circ \\leqslant x \\leqslant 180^\\circ$.",
+  "answer": "$x = 15°$, $x = 75°$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "15",
+    "75"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "4sin(x)*cos(x) - 1",
+   "range": [
+    0,
+    180
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-w7",
+  "topic": "trig-further",
+  "subtopic": "Solving trigonometric equations",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": true,
+  "question": "Solve $\\sin x = 4\\cos x$ for $0 \\leqslant x < 2\\pi$. Give your answers in radians, to 2 decimal places.",
+  "answer": "$x = 1.33$, $x = 4.47$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "arctan(4)",
+    "pi + arctan(4)"
+   ],
+   "tolerance": 0.005
+  },
+  "check": {
+   "kind": "roots",
+   "f": "sin(x) - 4cos(x)",
+   "range": [
+    0,
+    6.283
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-w8",
+  "topic": "trig-further",
+  "subtopic": "Simplifying a cos x ± b sin x",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Given that $3\\cos x + \\sqrt{3}\\sin x \\equiv R\\cos(x - \\alpha)$, where $R > 0$ and $0 < \\alpha < \\dfrac{\\pi}{2}$, find the exact value of $\\alpha$ in radians.",
+  "answer": "$\\dfrac{\\pi}{6}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "pi/6"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "arctan(sqrt(3)/3)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-w9",
+  "topic": "trig-further",
+  "subtopic": "Proving trigonometric identities",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "(a) Show that $(\\sin x + \\cos x)^2 \\equiv 1 + \\sin 2x$. (b) Hence find the exact value of $(\\sin 15^\\circ + \\cos 15^\\circ)^2$. Give your answer to (b) as your answer.",
+  "answer": "$\\dfrac{3}{2}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "3/2"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(sin(pi/12) + cos(pi/12))^2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-w10",
+  "topic": "trig-further",
+  "subtopic": "Modelling with trigonometric functions",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The depth of water in a harbour, $D$ metres, is modelled by $D = 6.5 + 2.5\\sin\\left(\\dfrac{\\pi t}{6}\\right)$, where $t$ is the number of hours after midnight and the angle is in radians. Find the value of $t$ when the water is first at its greatest depth after midnight.",
+  "answer": "$t = 3$",
+  "accept": {
+   "kind": "number",
+   "value": 3,
+   "units": "hours"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(pi/2)/(pi/6)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-p5",
+  "topic": "trig-further",
+  "subtopic": "Addition formulae",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The angle $A$ is obtuse with $\\sin A = \\dfrac{4}{5}$. The angle $B$ is acute with $\\cos B = \\dfrac{15}{17}$. Find the exact value of $\\cos(A - B)$.",
+  "answer": "$-\\dfrac{13}{85}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "-13/85"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "cos(pi - arcsin(4/5) - arccos(15/17))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-p6",
+  "topic": "trig-further",
+  "subtopic": "Double-angle formulae",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Given that $\\cos 2x = \\dfrac{1}{8}$ and that $x$ is obtuse, find the exact value of $\\tan x$.",
+  "answer": "$-\\dfrac{\\sqrt{7}}{3}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "-sqrt(7)/3"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "tan(pi - arccos(1/8)/2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-p7",
+  "topic": "trig-further",
+  "subtopic": "Solving trigonometric equations",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "Solve $\\tan 2x = 3\\tan x$ for $0^\\circ \\leqslant x \\leqslant 180^\\circ$.",
+  "answer": "$x = 0°$, $x = 30°$, $x = 150°$, $x = 180°$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "0",
+    "30",
+    "150",
+    "180"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "tan(2x) - 3tan(x)",
+   "range": [
+    0,
+    180
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-p8",
+  "topic": "trig-further",
+  "subtopic": "Simplifying a cos x ± b sin x",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "$f(x) = 7\\cos x - 24\\sin x$, where $x$ is in degrees. (a) Express $f(x)$ in the form $R\\cos(x + \\alpha)$, where $R > 0$ and $0^\\circ < \\alpha < 90^\\circ$. (b) Hence find the smallest positive value of $x$ for which $f(x)$ takes its minimum value. Give your answer in degrees to 1 decimal place. Give your answer to (b) as your answer.",
+  "answer": "$x = 106.3$ degrees (from $f(x) = 25\\cos(x + 73.7^\\circ)$)",
+  "accept": {
+   "kind": "number",
+   "value": 106.26020470831196,
+   "dp": 1,
+   "units": "°"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "180 - arctan(24/7)*180/pi"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-p9",
+  "topic": "trig-further",
+  "subtopic": "Proving trigonometric identities",
+  "set": "practice",
+  "marks": 6,
+  "calculator": false,
+  "question": "(a) Prove that $\\cot x - \\tan x \\equiv 2\\cot 2x$, where $x$ is not a multiple of $\\dfrac{\\pi}{2}$. (b) Hence solve the equation $\\cot x - \\tan x = 2\\sqrt{3}$ for $0 < x < \\pi$, $x \\neq \\dfrac{\\pi}{2}$. Give your answers in radians, as exact multiples of $\\pi$. Give your answer to (b) as your answer.",
+  "answer": "$x = \\dfrac{\\pi}{12}$, $x = \\dfrac{7\\pi}{12}$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "pi/12",
+    "7pi/12"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "cot(x) - tan(x) - 2sqrt(3)",
+   "range": [
+    0.01,
+    3.13
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-p10",
+  "topic": "trig-further",
+  "subtopic": "Proving trigonometric identities",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "(a) Prove that $\\cos(A + B)\\cos(A - B) \\equiv \\cos^2 A - \\sin^2 B$. (b) Hence find the exact value of $\\cos 75^\\circ \\cos 15^\\circ$ without using a calculator. Give your answer to (b) as your answer.",
+  "answer": "$\\dfrac{1}{4}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "1/4"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "cos(5pi/12)*cos(pi/12)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-p11",
+  "topic": "trig-further",
+  "subtopic": "Modelling with trigonometric functions",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "A big wheel turns at a steady speed. The height of one of its cabins above the ground, $H$ metres, is modelled by $H = 32 - 30\\cos(12t)^\\circ$, where $t$ is the time in minutes after the cabin leaves its lowest point. Find how long the cabin is more than $47$ m above the ground during one complete turn of the wheel. Give your answer in minutes.",
+  "answer": "$10$ minutes (from $t = 10$ to $t = 20$)",
+  "accept": {
+   "kind": "number",
+   "value": 10,
+   "units": "minutes"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(360 - 2*arccos((32 - 47)/30)*180/pi)/12"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-p12",
+  "topic": "trig-further",
+  "subtopic": "Modelling with trigonometric functions",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "The number of hours of daylight in a town, $L$, on day $n$ of a year is modelled by $L = 12.2 + 4.1\\sin\\left(\\dfrac{2\\pi(n - 80)}{365}\\right)$, where $n = 1$ is 1 January and the angle is in radians. Use the model to find the value of $n$ for the first day of the year with more than $15$ hours of daylight.",
+  "answer": "$n = 124$ (the model gives $15$ hours when $n = 123.67$, to 2 decimal places)",
+  "accept": {
+   "kind": "number",
+   "value": 124
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-e5",
+  "topic": "trig-further",
+  "subtopic": "Addition formulae",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "(a) Show that $\\tan(x + 45^\\circ) \\equiv \\dfrac{1 + \\tan x}{1 - \\tan x}$. (b) Hence solve the equation $\\tan(x + 45^\\circ) = 6\\tan x$ for $0^\\circ < x < 180^\\circ$, giving your answers to 1 decimal place. Give your answer to (b) as your answer.",
+  "answer": "$x = 18.4°$, $x = 26.6°$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "18.4349",
+    "26.5651"
+   ],
+   "tolerance": 0.05
+  },
+  "check": {
+   "kind": "roots",
+   "f": "tan(x + 45) - 6tan(x)",
+   "range": [
+    0.1,
+    179.9
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-e6",
+  "topic": "trig-further",
+  "subtopic": "Addition formulae",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "In this question $x$ is in radians. (a) Show that $\\sin\\left(x + \\dfrac{\\pi}{3}\\right) - \\cos\\left(x + \\dfrac{\\pi}{6}\\right) \\equiv \\sin x$. (b) Hence show that the equation $\\sin\\left(x + \\dfrac{\\pi}{3}\\right) - \\cos\\left(x + \\dfrac{\\pi}{6}\\right) = 2\\cos\\left(x + \\dfrac{\\pi}{3}\\right)$ can be written as $\\tan x = \\dfrac{\\sqrt{3} - 1}{2}$. (c) Solve the equation in part (b) for $0 \\leqslant x < 2\\pi$, giving your answers to 2 decimal places. Give your answer to (c) as your answer.",
+  "answer": "$x = 0.35$, $x = 3.49$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "arctan((sqrt(3) - 1)/2)",
+    "pi + arctan((sqrt(3) - 1)/2)"
+   ],
+   "tolerance": 0.005
+  },
+  "check": {
+   "kind": "roots",
+   "f": "sin(x + pi/3) - cos(x + pi/6) - 2cos(x + pi/3)",
+   "range": [
+    0,
+    6.283
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "trig-further-e7",
+  "topic": "trig-further",
+  "subtopic": "Double-angle formulae",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "(a) By writing $3x$ as $2x + x$, show that $\\sin 3x \\equiv 3\\sin x - 4\\sin^3 x$. (b) Hence solve the equation $8\\sin^3 x - 6\\sin x + 1 = 0$ for $0^\\circ \\leqslant x \\leqslant 90^\\circ$. Give your answer to (b) as your answer.",
+  "answer": "$x = 10°$, $x = 50°$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "10",
+    "50"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "8(sin(x))^3 - 6sin(x) + 1",
+   "range": [
+    0,
+    90
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-e8",
+  "topic": "trig-further",
+  "subtopic": "Double-angle formulae",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "(a) Show that $\\operatorname{cosec} 2x + \\cot 2x \\equiv \\cot x$, where $x$ is not a multiple of $90^\\circ$. (b) Use part (a) to show that $\\cot 15^\\circ = 2 + \\sqrt{3}$. (c) Solve the equation $\\operatorname{cosec} 2x + \\cot 2x = 4\\cos x$ for $0^\\circ < x < 180^\\circ$, $x \\neq 90^\\circ$, giving your answers to 1 decimal place. Give your answer to (c) as your answer.",
+  "answer": "$x = 14.5°$, $x = 165.5°$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "14.4775",
+    "165.5225"
+   ],
+   "tolerance": 0.05
+  },
+  "check": {
+   "kind": "roots",
+   "f": "cosec(x) - 4",
+   "range": [
+    0.1,
+    179.9
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "trig-further-e9",
+  "topic": "trig-further",
+  "subtopic": "Solving trigonometric equations",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "(a) Show that the equation $5\\sin 2x = 6\\sin^2 x$ can be written as $\\sin x(5\\cos x - 3\\sin x) = 0$. (b) A student divides both sides of this equation by $\\sin x$ before solving it. Explain what is wrong with this. (c) Solve $5\\sin 2x = 6\\sin^2 x$ for $0^\\circ \\leqslant x < 360^\\circ$. Give answers that are not exact to 1 decimal place. Give your answer to (c) as your answer.",
+  "answer": "$x = 0°$, $x = 59.0°$, $x = 180°$, $x = 239.0°$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "0",
+    "59.0362",
+    "180",
+    "239.0362"
+   ],
+   "tolerance": 0.05
+  },
+  "check": {
+   "kind": "roots",
+   "f": "5sin(2x) - 6(sin(x))^2",
+   "range": [
+    0,
+    359.9
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-e10",
+  "topic": "trig-further",
+  "subtopic": "Solving trigonometric equations",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "(a) Show that the equation $3\\tan x \\sin 2x = 3 - 7\\cos x$ can be written as $6\\cos^2 x - 7\\cos x - 3 = 0$, where $\\cos x \\neq 0$. (b) Hence solve the equation $3\\tan 2y \\sin 4y = 3 - 7\\cos 2y$ for $0 \\leqslant y \\leqslant \\pi$, where $y$ is in radians. Give your answers to 2 decimal places. Give your answer to (b) as your answer.",
+  "answer": "$y = 0.96$, $y = 2.19$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "arccos(-1/3)/2",
+    "pi - arccos(-1/3)/2"
+   ],
+   "tolerance": 0.005
+  },
+  "check": {
+   "kind": "roots",
+   "f": "3tan(2x)*sin(4x) - 3 + 7cos(2x)",
+   "range": [
+    0,
+    3.141592653589793
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "trig-further-e11",
+  "topic": "trig-further",
+  "subtopic": "Simplifying a cos x ± b sin x",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "(a) Express $2\\cos x + \\sin x$ in the form $R\\cos(x - \\alpha)$, where $R > 0$ and $0 < \\alpha < \\dfrac{\\pi}{2}$. Give the exact value of $R$, and give $\\alpha$ in radians to 3 decimal places. The function $g$ is defined for all real $x$ (in radians) by $g(x) = \\dfrac{36}{4 + (2\\cos x + \\sin x)^2}$. (b) Find the smallest positive value of $x$ for which $2\\cos x + \\sin x = 0$, giving your answer to 2 decimal places. (c) Find the range of $g$, giving your answer as an inequality in $y$, where $y = g(x)$. Give your answer to (c) as your answer.",
+  "answer": "$4 \\leqslant y \\leqslant 9$ (with $2\\cos x + \\sin x = \\sqrt{5}\\cos(x - 0.464)$, which is first $0$ at $x = 2.03$)",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     4,
+     9,
+     true,
+     true
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-e12",
+  "topic": "trig-further",
+  "subtopic": "Simplifying a cos x ± b sin x",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "In this question $x$ is in radians. (a) Express $5\\sin 2x - 3\\cos 2x$ in the form $R\\sin(2x - \\alpha)$, where $R > 0$ and $0 < \\alpha < \\dfrac{\\pi}{2}$. Give the exact value of $R$, and give $\\alpha$ to 4 decimal places. (b) Show that the equation $10\\sin x\\cos x + 6\\sin^2 x = 7$ can be written as $5\\sin 2x - 3\\cos 2x = 4$. (c) Hence solve the equation $10\\sin x\\cos x + 6\\sin^2 x = 7$ for $0 \\leqslant x < \\pi$, giving your answers to 2 decimal places. Give your answer to (c) as your answer.",
+  "answer": "$x = 0.65$, $x = 1.46$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "(arcsin(4/sqrt(34)) + arctan(3/5))/2",
+    "(pi - arcsin(4/sqrt(34)) + arctan(3/5))/2"
+   ],
+   "tolerance": 0.005
+  },
+  "check": {
+   "kind": "roots",
+   "f": "10sin(x)*cos(x) + 6(sin(x))^2 - 7",
+   "range": [
+    0,
+    3.1415
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "trig-further-e13",
+  "topic": "trig-further",
+  "subtopic": "Proving trigonometric identities",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "(a) Prove that $\\dfrac{1 - \\cos 2x + \\sin 2x}{1 + \\cos 2x + \\sin 2x} \\equiv \\tan x$, for all values of $x$ where the left-hand side is defined. (b) Hence solve the equation $\\dfrac{1 - \\cos 2x + \\sin 2x}{1 + \\cos 2x + \\sin 2x} = 3\\sin 2x$ for $0^\\circ \\leqslant x < 180^\\circ$. Give answers that are not exact to 1 decimal place. Give your answer to (b) as your answer.",
+  "answer": "$x = 0°$, $x = 65.9°$, $x = 114.1°$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "0",
+    "65.9052",
+    "114.0948"
+   ],
+   "tolerance": 0.05
+  },
+  "check": {
+   "kind": "roots",
+   "f": "(1 - cos(2x) + sin(2x))/(1 + cos(2x) + sin(2x)) - 3sin(2x)",
+   "range": [
+    0,
+    179.9
+   ],
+   "degrees": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-e14",
+  "topic": "trig-further",
+  "subtopic": "Modelling with trigonometric functions",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "The depth of water at the entrance to a marina, $d$ metres, is modelled by $d = 8 + 2.4\\cos(0.5t) + \\sin(0.5t)$, where $t$ is the number of hours after midnight and the angles are in radians. (a) Express $2.4\\cos(0.5t) + \\sin(0.5t)$ in the form $R\\cos(0.5t - \\alpha)$, where $R > 0$ and $0 < \\alpha < \\dfrac{\\pi}{2}$, giving $\\alpha$ to 4 decimal places. (b) Find the greatest depth of water predicted by the model. (c) A yacht can only pass through the entrance when the depth is at least $9.3$ m. The yacht is in the marina at midnight. Find the value of $t$ at the latest time it can leave before the water first becomes too shallow, giving your answer to 2 decimal places. Give your answer to (c) as your answer.",
+  "answer": "$t = 2.88$ (with $R = 2.6$, $\\alpha = 0.3948$ and a greatest depth of $10.6$ m)",
+  "accept": {
+   "kind": "number",
+   "value": 2.8839773417927184,
+   "dp": 2,
+   "units": "hours"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2(arccos(1.3/2.6) + arctan(1/2.4))"
+  },
+  "source": "ai-checked"
+ }
+]

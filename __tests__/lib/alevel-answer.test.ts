@@ -266,4 +266,23 @@ describe("answers typed with symbols", () => {
     right({ kind: "coordinates", points: [["ln(2)/3", "-1"]] }, ["((ln 2)/3, -1)", "P = ((ln 2)/3, -1)"]);
     right({ kind: "expression", expr: "1 + x + 3x^2/2" }, ["1 + x + (3/2)x^2 + ...", "1 + x + 1.5x^2 + …"]);
   });
+  it("reads a line's number, a count with its noun, a percentage and a thousands comma", () => {
+    right({ kind: "number", value: 4 }, ["Line 4", "in line 4"]);
+    right({ kind: "number", value: 23 }, ["23 people", "23 red counters", "23 h", "23 hours"]);
+    right({ kind: "expression", expr: "6 + h" }, ["6 + h", "h + 6"]);
+    right({ kind: "expression", expr: "3 - m" }, ["3 - m"]);
+    right({ kind: "number", value: 1200 }, ["1,200", "£1,200", "1,200 people"]);
+    right({ kind: "number", value: 1.3438, sf: 3 }, ["1.34%", "1.34 %", "1.34 per cent"]);
+    right({ kind: "number", value: 0.134, sf: 3 }, ["13.4%"]);
+    wrong({ kind: "number", value: 4 }, ["Line 3", "4 million", "4 squared", "4 pi", "4 sin", "4 or 5"]);
+    wrong({ kind: "number", value: 1.3438, sf: 3 }, ["1.35%", "0.0134%", "1%"]);
+  });
+  it("reads an interval written from the top down", () => {
+    right({ kind: "interval", intervals: [[2.5, 11, true, false]] }, ["11 > t >= 2.5", "2.5 <= t < 11"]);
+    wrong({ kind: "interval", intervals: [[2.5, 11, true, false]] }, ["11 >= t > 2.5", "2.5 >= t > 11"]);
+  });
+  it("takes a critical region written with the smallest count", () => {
+    right({ kind: "interval", intervals: [[-Infinity, 7, false, true]], discrete: true }, ["X <= 7", "X < 8", "0 <= X <= 7"]);
+    wrong({ kind: "interval", intervals: [[-Infinity, 7, false, true]], discrete: true }, ["X < 7", "1 <= X <= 7", "X >= 7"]);
+  });
 });

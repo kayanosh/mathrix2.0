@@ -1,0 +1,455 @@
+[
+ {
+  "id": "binomial-y13-w5",
+  "topic": "binomial-y13",
+  "subtopic": "Expanding (1 + x)^n",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Find the binomial expansion of $(1 + x)^{-3}$, where $|x| < 1$, in ascending powers of $x$, up to and including the term in $x^3$.",
+  "answer": "$1 - 3x + 6x^2 - 10x^3$",
+  "accept": {
+   "kind": "expression",
+   "expr": "1 - 3x + 6x^2 - 10x^3",
+   "form": "expanded"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-w6",
+  "topic": "binomial-y13",
+  "subtopic": "Expanding (a + bx)^n",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Find the first three terms, in ascending powers of $x$, of the binomial expansion of $\\dfrac{1}{3 - 2x}$, where $|x| < \\dfrac{3}{2}$.",
+  "answer": "$\\dfrac{1}{3} + \\dfrac{2}{9}x + \\dfrac{4}{27}x^2$",
+  "accept": {
+   "kind": "expression",
+   "expr": "1/3 + 2x/9 + 4x^2/27",
+   "form": "expanded"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-w7",
+  "topic": "binomial-y13",
+  "subtopic": "Validity of an expansion",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Find the set of values of $x$ for which the binomial expansion of $(2 + 5x)^{-1}$, in ascending powers of $x$, is valid.",
+  "answer": "$-\\dfrac{2}{5} < x < \\dfrac{2}{5}$",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     -0.4,
+     0.4,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-w8",
+  "topic": "binomial-y13",
+  "subtopic": "Using partial fractions",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "$f(x) = \\dfrac{2}{1 - x} + \\dfrac{3}{1 + 2x}$. Find the coefficient of $x^2$ in the expansion of $f(x)$ in ascending powers of $x$, where $|x| < \\dfrac{1}{2}$.",
+  "answer": "$14$",
+  "accept": {
+   "kind": "number",
+   "value": 14
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2 + 3*(-2)^2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-w9",
+  "topic": "binomial-y13",
+  "subtopic": "Using partial fractions",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "The first step in finding a series for $\\dfrac{x + 7}{(1 - x)(1 + 3x)}$ is to express it in partial fractions. Carry out this first step.",
+  "answer": "$\\dfrac{2}{1 - x} + \\dfrac{5}{1 + 3x}$",
+  "accept": {
+   "kind": "expression",
+   "expr": "2/(1 - x) + 5/(1 + 3x)",
+   "form": "partial-fractions"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-w10",
+  "topic": "binomial-y13",
+  "subtopic": "Using partial fractions",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "It is given that $\\dfrac{5}{(1 - 2x)(2 + x)} = \\dfrac{2}{1 - 2x} + \\dfrac{1}{2 + x}$. Find the set of values of $x$ for which the expansion of $\\dfrac{5}{(1 - 2x)(2 + x)}$, in ascending powers of $x$, is valid.",
+  "answer": "$-\\dfrac{1}{2} < x < \\dfrac{1}{2}$",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     -0.5,
+     0.5,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-p5",
+  "topic": "binomial-y13",
+  "subtopic": "Expanding (1 + x)^n",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Find the binomial expansion of $(1 - 3x)^{\\frac{2}{3}}$, where $|x| < \\dfrac{1}{3}$, in ascending powers of $x$, up to and including the term in $x^3$. Simplify each term.",
+  "answer": "$1 - 2x - x^2 - \\dfrac{4}{3}x^3$",
+  "accept": {
+   "kind": "expression",
+   "expr": "1 - 2x - x^2 - 4x^3/3",
+   "form": "expanded"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-p6",
+  "topic": "binomial-y13",
+  "subtopic": "Expanding (1 + x)^n",
+  "set": "practice",
+  "marks": 6,
+  "calculator": false,
+  "question": "In the binomial expansion of $(1 + ax)^n$, in ascending powers of $x$, the coefficient of $x$ is $-6$ and the coefficient of $x^2$ is $27$. The constants $a$ and $n$ are not zero. Find the values of $a$ and $n$, and hence find the coefficient of $x^3$. Give the coefficient of $x^3$ as your answer.",
+  "answer": "$-108$ (with $a = 3$ and $n = -2$)",
+  "accept": {
+   "kind": "number",
+   "value": -108
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(-2)*(-3)*(-4)/6*3^3"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-p7",
+  "topic": "binomial-y13",
+  "subtopic": "Expanding (a + bx)^n",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Find the binomial expansion of $\\dfrac{1}{\\sqrt{9 - 2x}}$, where $|x| < \\dfrac{9}{2}$, in ascending powers of $x$, up to and including the term in $x^2$. Simplify each term.",
+  "answer": "$\\dfrac{1}{3} + \\dfrac{1}{27}x + \\dfrac{1}{162}x^2$",
+  "accept": {
+   "kind": "expression",
+   "expr": "1/3 + x/27 + x^2/162",
+   "form": "expanded"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-p8",
+  "topic": "binomial-y13",
+  "subtopic": "Expanding (a + bx)^n",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "In the binomial expansion of $(a + 3x)^{-3}$, in ascending powers of $x$, the coefficient of $x^2$ is $\\dfrac{2}{9}$. The constant $a$ is a real number. Find the value of $a$, and hence find the coefficient of $x$. Give the coefficient of $x$ as your answer.",
+  "answer": "$-\\dfrac{1}{9}$ (with $a = 3$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "-1/9"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "-3*3/3^4"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-p9",
+  "topic": "binomial-y13",
+  "subtopic": "Validity of an expansion",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The binomial expansion of $(a + 6x)^{-2}$, in ascending powers of $x$, is valid only when $|x| < \\dfrac{3}{4}$. The constant $a$ is positive. Find the value of $a$, and hence find the constant term in the expansion. Give the constant term as your answer.",
+  "answer": "$\\dfrac{4}{81}$ (with $a = \\dfrac{9}{2}$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "4/81"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "1/(6*3/4)^2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-p10",
+  "topic": "binomial-y13",
+  "subtopic": "Validity of an expansion",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "$f(x) = \\sqrt{9 + 4x^2} + \\dfrac{1}{(2 - x)^3}$. Each part of $f(x)$ is expanded in ascending powers of $x$ using the binomial expansion, and the two expansions are added together. Find the set of values of $x$ for which the expansion of $f(x)$ is valid.",
+  "answer": "$-\\dfrac{3}{2} < x < \\dfrac{3}{2}$, as this is where $|x| < \\dfrac{3}{2}$ and $|x| < 2$ are both true",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     -1.5,
+     1.5,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-p11",
+  "topic": "binomial-y13",
+  "subtopic": "Using partial fractions",
+  "set": "practice",
+  "marks": 6,
+  "calculator": false,
+  "question": "$f(x) = \\dfrac{1 + 5x}{(1 - 3x)(1 + x)}$, where $|x| < \\dfrac{1}{3}$. (a) Express $f(x)$ in partial fractions. (b) Hence find the expansion of $f(x)$, in ascending powers of $x$, up to and including the term in $x^2$. Give your answer to (b) as your answer.",
+  "answer": "$1 + 7x + 17x^2$, using $f(x) = \\dfrac{2}{1 - 3x} - \\dfrac{1}{1 + x}$",
+  "accept": {
+   "kind": "expression",
+   "expr": "1 + 7x + 17x^2",
+   "form": "expanded"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-p12",
+  "topic": "binomial-y13",
+  "subtopic": "Using partial fractions",
+  "set": "practice",
+  "marks": 6,
+  "calculator": true,
+  "question": "$f(x) = \\dfrac{3}{(1 - x)(1 - 4x)}$, where $|x| < \\dfrac{1}{4}$. (a) Express $f(x)$ in partial fractions. (b) Hence show that the coefficient of $x^n$ in the expansion of $f(x)$ is $4^{n+1} - 1$. (c) Find the smallest value of $n$ for which the coefficient of $x^n$ is greater than one million. Give your answer to (c) as your answer.",
+  "answer": "$n = 9$, using $f(x) = \\dfrac{4}{1 - 4x} - \\dfrac{1}{1 - x}$",
+  "accept": {
+   "kind": "number",
+   "value": 9
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-e5",
+  "topic": "binomial-y13",
+  "subtopic": "Expanding (1 + x)^n",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "(a) Find the binomial expansion of $(1 + 4x)^{-\\frac{1}{2}}$, where $|x| < \\dfrac{1}{4}$, in ascending powers of $x$, up to and including the term in $x^3$. (b) In the expansion of $\\dfrac{3 + kx}{\\sqrt{1 + 4x}}$, in ascending powers of $x$, the coefficient of $x^2$ is zero. Find the value of the constant $k$. (c) Find the coefficient of $x^3$ in the expansion in part (b). Give your answer to (c) as your answer.",
+  "answer": "$-6$ (with $(1 + 4x)^{-\\frac{1}{2}} = 1 - 2x + 6x^2 - 20x^3 + \\cdots$ and $k = 9$)",
+  "accept": {
+   "kind": "number",
+   "value": -6
+  },
+  "check": {
+   "kind": "value",
+   "expr": "3*(-1/2)*(-3/2)*(-5/2)/6*4^3 + 9*(-1/2)*(-3/2)/2*4^2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-e6",
+  "topic": "binomial-y13",
+  "subtopic": "Expanding (1 + x)^n",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "(a) Find the binomial expansion of $(1 + 4x)^{\\frac{1}{3}}$, in ascending powers of $x$, up to and including the term in $x^3$. (b) State the set of values of $x$ for which the expansion is valid. (c) Show that $\\sqrt[3]{1.08} = \\dfrac{3}{5}\\sqrt[3]{5}$. (d) Use your expansion with $x = 0.02$ to find an approximation to $\\sqrt[3]{5}$, to 5 decimal places. Give your answer to (d) as your answer.",
+  "answer": "$1.70998$, from $1 + \\dfrac{4}{3}x - \\dfrac{16}{9}x^2 + \\dfrac{320}{81}x^3$, valid for $|x| < \\dfrac{1}{4}$",
+  "accept": {
+   "kind": "number",
+   "value": 1.70998,
+   "dp": 5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "5/3*(1 + 4*0.02/3 - 16*0.02^2/9 + 320*0.02^3/81)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "binomial-y13-e7",
+  "topic": "binomial-y13",
+  "subtopic": "Expanding (a + bx)^n",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "(a) Find the binomial expansion of $\\sqrt{4 + 9u}$, where $|u| < \\dfrac{4}{9}$, in ascending powers of $u$, up to and including the term in $u^2$. (b) Hence write down the expansion of $\\sqrt{4 + 9x^2}$ up to and including the term in $x^4$. (c) Use your answer to (b) to estimate the value of $\\displaystyle\\int_0^{0.2} \\sqrt{4 + 9x^2} \\, dx$, to 4 decimal places. Give your answer to (c) as your answer.",
+  "answer": "$0.4059$, from $\\sqrt{4 + 9x^2} \\approx 2 + \\dfrac{9}{4}x^2 - \\dfrac{81}{64}x^4$",
+  "accept": {
+   "kind": "number",
+   "value": 0.405919,
+   "dp": 4
+  },
+  "check": {
+   "kind": "definite",
+   "f": "2 + 9x^2/4 - 81x^4/64",
+   "a": "0",
+   "b": "0.2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-e8",
+  "topic": "binomial-y13",
+  "subtopic": "Expanding (a + bx)^n",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "(a) Find the binomial expansion of $(4 + kx)^{\\frac{3}{2}}$, in ascending powers of $x$, up to and including the term in $x^2$. Give each coefficient in terms of the constant $k$. (b) In the expansion of $(1 + x)(4 + kx)^{\\frac{3}{2}}$, the coefficient of $x^2$ is $36$. Given that $k > 0$, find the value of $k$. (c) Find the coefficient of $x$ in the expansion of $(1 + x)(4 + kx)^{\\frac{3}{2}}$. Give your answer to (c) as your answer.",
+  "answer": "$32$ (with $(4 + kx)^{\\frac{3}{2}} = 8 + 3kx + \\dfrac{3k^2}{16}x^2 + \\cdots$ and $k = 8$)",
+  "accept": {
+   "kind": "number",
+   "value": 32
+  },
+  "check": {
+   "kind": "value",
+   "expr": "4^(3/2) + 4^(3/2)*(3/2)*(8/4)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-e9",
+  "topic": "binomial-y13",
+  "subtopic": "Expanding (a + bx)^n",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "$f(x) = \\dfrac{1}{\\sqrt[3]{8 - 3x}}$. (a) Find the binomial expansion of $f(x)$, in ascending powers of $x$, up to and including the term in $x^2$. Simplify each term. (b) State the set of values of $x$ for which the expansion is valid. (c) Show that $f\\left(\\dfrac{1}{16}\\right) = \\dfrac{2}{5}\\sqrt[3]{2}$. (d) Use $x = \\dfrac{1}{16}$ in your expansion to find an approximation to $\\sqrt[3]{2}$, as a single fraction in its lowest terms. Give your answer to (d) as your answer.",
+  "answer": "$\\dfrac{41285}{32768}$, from $f(x) \\approx \\dfrac{1}{2} + \\dfrac{1}{16}x + \\dfrac{1}{64}x^2$, valid for $|x| < \\dfrac{8}{3}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "41285/32768"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "5/2*(1/2 + 1/16^2 + 1/(64*16^2))"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "binomial-y13-e10",
+  "topic": "binomial-y13",
+  "subtopic": "Validity of an expansion",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "(a) Find the binomial expansion of $\\sqrt{1 + 10x}$, in ascending powers of $x$, up to and including the term in $x^2$. (b) Tom substitutes $x = 1$ into the expansion to estimate $\\sqrt{11}$. Explain why this is not a valid method. (c) Show that $\\sqrt{0.99} = \\dfrac{3\\sqrt{11}}{10}$. (d) Use the expansion with a suitable value of $x$ to find an approximation to $\\sqrt{11}$, to 4 decimal places. Give your answer to (d) as your answer.",
+  "answer": "$3.3166$, from $1 + 5x - \\dfrac{25}{2}x^2$ with $x = -0.001$; the expansion is valid only for $|x| < \\dfrac{1}{10}$, so $x = 1$ can't be used",
+  "accept": {
+   "kind": "number",
+   "value": 3.316625,
+   "dp": 4
+  },
+  "check": {
+   "kind": "value",
+   "expr": "10/3*(1 - 5*0.001 - 12.5*0.001^2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-e11",
+  "topic": "binomial-y13",
+  "subtopic": "Validity of an expansion",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "In the binomial expansion of $(1 + ax)^n$, in ascending powers of $x$, the coefficient of $x^2$ is $48$. The constants $a$ and $n$ are integers, with $a > 0$. The expansion is valid only when $|x| < \\dfrac{1}{4}$. (a) Write down the value of $a$. (b) Show that $n^2 - n - 6 = 0$. (c) Find the value of $n$, explaining why the other solution of the equation is not possible. (d) Find the coefficient of $x^3$ in the expansion. Give your answer to (d) as your answer.",
+  "answer": "$-256$ (with $a = 4$ and $n = -2$; if $n$ were $3$ the expansion would be finite and valid for all $x$)",
+  "accept": {
+   "kind": "number",
+   "value": -256
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(-2)*(-3)*(-4)/6*4^3"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-e12",
+  "topic": "binomial-y13",
+  "subtopic": "Validity of an expansion",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "$g(x) = \\dfrac{\\sqrt{1 + 3x}}{2 - 5x}$. (a) Find the binomial expansion of $\\sqrt{1 + 3x}$, in ascending powers of $x$, up to and including the term in $x^2$. (b) Hence find the expansion of $g(x)$, in ascending powers of $x$, up to and including the term in $x^2$. (c) Find the full set of values of $x$ for which the expansion of $g(x)$ is valid. Give your answer to (c) as your answer.",
+  "answer": "$-\\dfrac{1}{3} < x < \\dfrac{1}{3}$, where $|3x| < 1$ and $\\left|\\dfrac{5x}{2}\\right| < 1$ are both true; the expansion is $g(x) = \\dfrac{1}{2} + 2x + \\dfrac{71}{16}x^2 + \\cdots$",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     -0.3333333333333333,
+     0.3333333333333333,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "binomial-y13-e13",
+  "topic": "binomial-y13",
+  "subtopic": "Using partial fractions",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "$f(x) = \\dfrac{2x^2 - 3x + 7}{(1 - x)^2(1 + 2x)}$. (a) Express $f(x)$ in the form $\\dfrac{A}{1 - x} + \\dfrac{B}{(1 - x)^2} + \\dfrac{C}{1 + 2x}$, where $A$, $B$ and $C$ are constants. (b) Hence find the expansion of $f(x)$, in ascending powers of $x$, up to and including the term in $x^2$. (c) State the set of values of $x$ for which the expansion is valid. Give your answer to (b) as your answer.",
+  "answer": "$7 - 3x + 23x^2$, with $A = 1$, $B = 2$, $C = 4$, valid for $|x| < \\dfrac{1}{2}$",
+  "accept": {
+   "kind": "expression",
+   "expr": "7 - 3x + 23x^2",
+   "form": "expanded"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-e14",
+  "topic": "binomial-y13",
+  "subtopic": "Using partial fractions",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "$f(x) = \\dfrac{6 - 11x}{(2 + x)(1 - 3x)}$. (a) Express $f(x)$ in partial fractions. (b) Hence find the expansion of $f(x)$, in ascending powers of $x$, up to and including the term in $x^2$. (c) State the set of values of $x$ for which the expansion is valid. (d) The expansion in part (b) is used to estimate $f(0.1)$. Find the percentage error in this estimate, to 3 significant figures. Give your answer to (d) as your answer.",
+  "answer": "$1.15$%, using $f(x) = \\dfrac{4}{2 + x} + \\dfrac{1}{1 - 3x} = 3 + 2x + \\dfrac{19}{2}x^2 + \\cdots$, valid for $|x| < \\dfrac{1}{3}$; the estimate is $3.295$ and the true value is $\\dfrac{10}{3}$",
+  "accept": {
+   "kind": "number",
+   "value": 1.15,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "100*(1 - (3 + 2*0.1 + 9.5*0.1^2)/((6 - 1.1)/(2.1*0.7)))"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ }
+]

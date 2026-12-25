@@ -1,0 +1,1493 @@
+[
+ {
+  "id": "moments-w5",
+  "topic": "moments",
+  "subtopic": "Moments",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "A gate $AB$ of width $1.2$ m is hinged at $A$ so that it turns about a vertical axis. The diagram shows the gate from above. A child pushes at $B$ with a horizontal force of $15$ N, and the line of action of the force makes an angle of $35^\\circ$ with the gate. Find the magnitude of the moment of the force about $A$, in N m, to 3 significant figures.",
+  "answer": "$10.3$ N m",
+  "accept": {
+   "kind": "number",
+   "value": 10.324375854318829,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "15*sin(35*pi/180)*1.2"
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 1.2,
+   "forces": [
+    {
+     "at": 1.2,
+     "label": "15 N, 35° to BA",
+     "dir": 145
+    }
+   ],
+   "dims": [
+    {
+     "from": 0,
+     "to": 1.2,
+     "label": "1.2 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "moments-w6",
+  "topic": "moments",
+  "subtopic": "Resultant moments",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "A light rod $AB$ is pivoted at the point $P$ of the rod, where $AP = 0.4$ m and $PB = 1.6$ m. The rod is horizontal, with $A$ on the left. A force of $12$ N acts vertically downwards at $A$ and a force of $5$ N acts vertically downwards at $B$. Find the magnitude of the resultant moment of these two forces about $P$, in N m, and state its sense.",
+  "answer": "$3.2$ N m, clockwise",
+  "accept": {
+   "kind": "number",
+   "value": 3.2
+  },
+  "check": {
+   "kind": "value",
+   "expr": "5*1.6 - 12*0.4"
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 2,
+   "marks": [
+    {
+     "at": 0.4,
+     "label": "P"
+    }
+   ],
+   "supports": [
+    {
+     "at": 0.4,
+     "kind": "support"
+    }
+   ],
+   "forces": [
+    {
+     "at": 0,
+     "label": "12 N",
+     "dir": "down"
+    },
+    {
+     "at": 2,
+     "label": "5 N",
+     "dir": "down"
+    }
+   ],
+   "dims": [
+    {
+     "from": 0,
+     "to": 0.4,
+     "label": "0.4 m"
+    },
+    {
+     "from": 0.4,
+     "to": 2,
+     "label": "1.6 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "moments-w7",
+  "topic": "moments",
+  "subtopic": "Equilibrium",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "A light rod $AB$ of length $1.8$ m has a weight of $35$ N attached at $A$ and a weight of $10$ N attached at $B$. The rod rests horizontally in equilibrium on a single support at the point $P$. Find the distance $AP$ in metres.",
+  "answer": "$0.4$ m",
+  "accept": {
+   "kind": "number",
+   "value": 0.4
+  },
+  "check": {
+   "kind": "value",
+   "expr": "10*1.8/(35 + 10)"
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 1.8,
+   "marks": [
+    {
+     "at": 0.62,
+     "label": "P"
+    }
+   ],
+   "supports": [
+    {
+     "at": 0.62,
+     "kind": "support"
+    }
+   ],
+   "forces": [
+    {
+     "at": 0,
+     "label": "35 N",
+     "dir": "down"
+    },
+    {
+     "at": 1.8,
+     "label": "10 N",
+     "dir": "down"
+    },
+    {
+     "at": 0.62,
+     "label": "R",
+     "dir": "up"
+    }
+   ],
+   "dims": [
+    {
+     "from": 0,
+     "to": 0.62,
+     "label": "x m"
+    },
+    {
+     "from": 0,
+     "to": 1.8,
+     "label": "1.8 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "moments-w8",
+  "topic": "moments",
+  "subtopic": "Centres of mass",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "A light rod $AB$ of length $1.5$ m has a particle of mass $2$ kg attached at $A$ and a particle of mass $m$ kg attached at $B$. The centre of mass of the system is at the point $G$, where $AG = 0.9$ m. Find the value of $m$.",
+  "answer": "$m = 3$",
+  "accept": {
+   "kind": "number",
+   "value": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*0.9/(1.5 - 0.9)"
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 1.5,
+   "marks": [
+    {
+     "at": 0.9,
+     "label": "G"
+    }
+   ],
+   "forces": [
+    {
+     "at": 0,
+     "label": "2g",
+     "dir": "down"
+    },
+    {
+     "at": 1.5,
+     "label": "mg",
+     "dir": "down"
+    }
+   ],
+   "dims": [
+    {
+     "from": 0,
+     "to": 0.9,
+     "label": "0.9 m"
+    },
+    {
+     "from": 0,
+     "to": 1.5,
+     "label": "1.5 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "moments-w9",
+  "topic": "moments",
+  "subtopic": "Tilting",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "A uniform plank $AB$ of length $5$ m and mass $18$ kg rests horizontally on two supports, one at $A$ and one at $C$, where $AC = 3$ m. A box of mass $m$ kg is placed on the plank at $B$, and the plank is then on the point of tilting about $C$. Modelling the box as a particle, find the value of $m$.",
+  "answer": "$m = 4.5$",
+  "accept": {
+   "kind": "number",
+   "value": 4.5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "18*(3 - 2.5)/(5 - 3)"
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 5,
+   "marks": [
+    {
+     "at": 3,
+     "label": "C"
+    }
+   ],
+   "supports": [
+    {
+     "at": 0,
+     "kind": "support"
+    },
+    {
+     "at": 3,
+     "kind": "support"
+    }
+   ],
+   "forces": [
+    {
+     "at": 2.5,
+     "label": "18g",
+     "dir": "down"
+    },
+    {
+     "at": 5,
+     "label": "mg",
+     "dir": "down"
+    }
+   ],
+   "dims": [
+    {
+     "from": 0,
+     "to": 3,
+     "label": "3 m"
+    },
+    {
+     "from": 0,
+     "to": 5,
+     "label": "5 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "moments-w10",
+  "topic": "moments",
+  "subtopic": "Tilting",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "A uniform ruler $AB$ of length $30$ cm and mass $40$ g lies on a horizontal table, at right angles to the edge of the table. The end $B$ sticks out beyond the edge. A coin of mass $10$ g is placed on the ruler at $B$, and the ruler is then on the point of tilting about the edge of the table. Modelling the coin as a particle, find the length, in centimetres, of the part of the ruler that sticks out beyond the edge.",
+  "answer": "$12$ cm",
+  "accept": {
+   "kind": "number",
+   "value": 12
+  },
+  "check": {
+   "kind": "value",
+   "expr": "40*15/(40 + 10)"
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 30,
+   "marks": [
+    {
+     "at": 20,
+     "label": "edge"
+    }
+   ],
+   "supports": [
+    {
+     "at": 20,
+     "kind": "support"
+    }
+   ],
+   "forces": [
+    {
+     "at": 15,
+     "label": "ruler's weight",
+     "dir": "down"
+    },
+    {
+     "at": 30,
+     "label": "coin's weight",
+     "dir": "down"
+    }
+   ],
+   "dims": [
+    {
+     "from": 20,
+     "to": 30,
+     "label": "x cm"
+    },
+    {
+     "from": 0,
+     "to": 30,
+     "label": "30 cm"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "moments-p5",
+  "topic": "moments",
+  "subtopic": "Moments",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "A rod $AB$ has length $3.2$ m. A force of magnitude $F$ N acts on the rod, perpendicular to $AB$, at a point $P$ between $A$ and $B$. The moment of the force about $A$ has magnitude $21$ N m, and its moment about $B$ has magnitude $35$ N m. (a) Find the value of $F$. (b) Find the distance $AP$ in metres. Give your answer to (b) as your answer.",
+  "answer": "$1.2$ m (with $F = 17.5$)",
+  "accept": {
+   "kind": "number",
+   "value": 1.2
+  },
+  "check": {
+   "kind": "value",
+   "expr": "21/((21 + 35)/3.2)"
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 3.2,
+   "marks": [
+    {
+     "at": 1.45,
+     "label": "P"
+    }
+   ],
+   "forces": [
+    {
+     "at": 1.45,
+     "label": "F N",
+     "dir": "down"
+    }
+   ],
+   "dims": [
+    {
+     "from": 0,
+     "to": 1.45,
+     "label": "x m"
+    },
+    {
+     "from": 0,
+     "to": 3.2,
+     "label": "3.2 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "moments-p6",
+  "topic": "moments",
+  "subtopic": "Moments",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "The unit of distance on a pair of horizontal axes $Ox$ and $Oy$ is the metre. A force of magnitude $20$ N acts at the point $P$ with coordinates $(5, 2)$. The force lies in the plane of the axes, and its direction makes an angle of $40^\\circ$ with the positive $x$ direction, measured anticlockwise. By resolving the force into components, find the magnitude of its moment about $O$, in N m, to 3 significant figures.",
+  "answer": "$33.6$ N m (anticlockwise)",
+  "accept": {
+   "kind": "number",
+   "value": 33.636983243894804,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "20*sqrt(29)*sin(40*pi/180 - atan(2/5))"
+  },
+  "diagram": {
+   "type": "vectors",
+   "axes": {
+    "x": "x",
+    "y": "y"
+   },
+   "points": [
+    {
+     "x": 5,
+     "y": 2,
+     "label": "P (5, 2)"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      2.702,
+      0.072
+     ],
+     "to": [
+      5,
+      2
+     ],
+     "label": "20 N",
+     "kind": "force"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "moments-p7",
+  "topic": "moments",
+  "subtopic": "Moments",
+  "set": "practice",
+  "marks": 3,
+  "calculator": true,
+  "question": "A mechanic uses a spanner to loosen a nut at $A$. She pulls on the spanner at $B$, where $AB = 0.4$ m, with a force of $30$ N. The nut will only turn if the moment of this force about $A$ is at least $9$ N m. Find the smallest angle, in degrees, that her force can make with the line $AB$ if the nut is to turn. Give your answer to 1 decimal place.",
+  "answer": "$48.6^\\circ$",
+  "accept": {
+   "kind": "number",
+   "value": 48.590377890729144,
+   "dp": 1
+  },
+  "check": {
+   "kind": "value",
+   "expr": "asin(9/(30*0.4))*180/pi"
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 0.4,
+   "forces": [
+    {
+     "at": 0.4,
+     "label": "30 N, θ to BA",
+     "dir": 120
+    }
+   ],
+   "dims": [
+    {
+     "from": 0,
+     "to": 0.4,
+     "label": "0.4 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "moments-p8",
+  "topic": "moments",
+  "subtopic": "Resultant moments",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "A light rod $AB$ of length $5$ m is horizontal, with $A$ on the left. Three vertical forces act on the rod: $P$ N upwards at $A$, $12$ N downwards at the point $C$, where $AC = 2$ m, and $Q$ N upwards at $B$. The resultant moment about $A$ is $6$ N m anticlockwise, and the resultant moment about $B$ is $14$ N m clockwise. Find the magnitude of the resultant of the three forces, in newtons.",
+  "answer": "$4$ N (upwards, with $P = 10$ and $Q = 6$)",
+  "accept": {
+   "kind": "number",
+   "value": 4
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(14 + 6)/5"
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 5,
+   "marks": [
+    {
+     "at": 2,
+     "label": "C"
+    }
+   ],
+   "forces": [
+    {
+     "at": 0,
+     "label": "P N",
+     "dir": "up"
+    },
+    {
+     "at": 2,
+     "label": "12 N",
+     "dir": "down"
+    },
+    {
+     "at": 5,
+     "label": "Q N",
+     "dir": "up"
+    }
+   ],
+   "dims": [
+    {
+     "from": 0,
+     "to": 2,
+     "label": "2 m"
+    },
+    {
+     "from": 0,
+     "to": 5,
+     "label": "5 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "moments-p9",
+  "topic": "moments",
+  "subtopic": "Resultant moments",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "A flat rectangular plate $OABC$ lies on a horizontal table, with $OA = 5$ m and $AB = 2$ m. The diagram shows the plate from above. Three horizontal forces act on the plate: $4$ N at $A$ in the direction $\\overrightarrow{AB}$, $5$ N at $B$ in the direction $\\overrightarrow{BC}$, and $P$ N at $C$ in the direction $\\overrightarrow{CB}$. The resultant moment of the three forces about $O$ is $6$ N m clockwise. Find the value of $P$.",
+  "answer": "$P = 18$",
+  "accept": {
+   "kind": "number",
+   "value": 18
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(6 + 4*5 + 5*2)/2"
+  },
+  "diagram": {
+   "type": "vectors",
+   "axes": {
+    "x": " ",
+    "y": " "
+   },
+   "points": [
+    {
+     "x": 5,
+     "y": 0,
+     "label": "A"
+    },
+    {
+     "x": 5,
+     "y": 2,
+     "label": "B"
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "label": "C"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      5,
+      0
+     ],
+     "to": [
+      5,
+      1.2
+     ],
+     "label": "4 N"
+    },
+    {
+     "from": [
+      5,
+      2
+     ],
+     "to": [
+      3.7,
+      2
+     ],
+     "label": "5 N"
+    },
+    {
+     "from": [
+      0,
+      2
+     ],
+     "to": [
+      1.3,
+      2
+     ],
+     "label": "P N"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "moments-p10",
+  "topic": "moments",
+  "subtopic": "Equilibrium",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "A uniform beam $AB$ of length $5$ m and mass $24$ kg rests horizontally on two supports, at $C$ and $D$, where $AC = 0.5$ m and $DB = 1.5$ m. A load of mass $16$ kg is placed on the beam at a distance of $x$ metres from $A$. The reactions of the two supports on the beam are then equal. Modelling the load as a particle, find the value of $x$.",
+  "answer": "$x = 1.25$",
+  "accept": {
+   "kind": "number",
+   "value": 1.25
+  },
+  "check": {
+   "kind": "value",
+   "expr": "((24 + 16)/2*(0.5 + 3.5) - 24*2.5)/16"
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 5,
+   "marks": [
+    {
+     "at": 0.5,
+     "label": "C"
+    },
+    {
+     "at": 3.5,
+     "label": "D"
+    }
+   ],
+   "supports": [
+    {
+     "at": 0.5,
+     "kind": "support"
+    },
+    {
+     "at": 3.5,
+     "kind": "support"
+    }
+   ],
+   "forces": [
+    {
+     "at": 0.5,
+     "label": "R",
+     "dir": "up"
+    },
+    {
+     "at": 3.5,
+     "label": "R",
+     "dir": "up"
+    },
+    {
+     "at": 1.6,
+     "label": "16g",
+     "dir": "down"
+    },
+    {
+     "at": 2.5,
+     "label": "24g",
+     "dir": "down"
+    }
+   ],
+   "dims": [
+    {
+     "from": 0,
+     "to": 0.5,
+     "label": "0.5 m"
+    },
+    {
+     "from": 3.5,
+     "to": 5,
+     "label": "1.5 m"
+    },
+    {
+     "from": 0,
+     "to": 1.6,
+     "label": "x m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "moments-p11",
+  "topic": "moments",
+  "subtopic": "Centres of mass",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "A uniform rod $AB$ has length $1$ m and mass $2$ kg. A second uniform rod $BC$ has length $1.4$ m and mass $5$ kg. The rods are joined at $B$ so that $ABC$ is a straight line. (a) Find the distance of the centre of mass of the combined rod $ABC$ from $A$. (b) A particle of mass $m$ kg is now attached at $A$, and the centre of mass of the whole system is then at $B$. Find the value of $m$. Give your answer to (b) as your answer.",
+  "answer": "$m = 2.5$ (the distance in (a) is $1.36$ m)",
+  "accept": {
+   "kind": "number",
+   "value": 2.5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(5*0.7 - 2*0.5)/1"
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 2.4,
+   "ends": [
+    "A",
+    "C"
+   ],
+   "marks": [
+    {
+     "at": 1,
+     "label": "B"
+    }
+   ],
+   "forces": [
+    {
+     "at": 0.5,
+     "label": "2g",
+     "dir": "down"
+    },
+    {
+     "at": 1.7,
+     "label": "5g",
+     "dir": "down"
+    }
+   ],
+   "dims": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "1 m"
+    },
+    {
+     "from": 1,
+     "to": 2.4,
+     "label": "1.4 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "moments-p12",
+  "topic": "moments",
+  "subtopic": "Tilting",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "A uniform beam $AB$ of length $7$ m and mass $30$ kg is placed horizontally on two supports, at $C$ and $D$, where $AC = 2$ m and $DB = 2$ m. A load of mass $36$ kg is fixed to the beam at $A$, and a load of mass $m$ kg is fixed to the beam at $B$. The loads are modelled as particles. Find the set of values of $m$ for which the beam rests in equilibrium without tilting.",
+  "answer": "$5.4 \\leqslant m \\leqslant 112.5$",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     5.4,
+     112.5,
+     true,
+     true
+    ]
+   ]
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 7,
+   "marks": [
+    {
+     "at": 2,
+     "label": "C"
+    },
+    {
+     "at": 5,
+     "label": "D"
+    }
+   ],
+   "supports": [
+    {
+     "at": 2,
+     "kind": "support"
+    },
+    {
+     "at": 5,
+     "kind": "support"
+    }
+   ],
+   "forces": [
+    {
+     "at": 0,
+     "label": "36g",
+     "dir": "down"
+    },
+    {
+     "at": 3.5,
+     "label": "30g",
+     "dir": "down"
+    },
+    {
+     "at": 7,
+     "label": "mg",
+     "dir": "down"
+    }
+   ],
+   "dims": [
+    {
+     "from": 0,
+     "to": 2,
+     "label": "2 m"
+    },
+    {
+     "from": 5,
+     "to": 7,
+     "label": "2 m"
+    },
+    {
+     "from": 0,
+     "to": 7,
+     "label": "7 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "moments-e5",
+  "topic": "moments",
+  "subtopic": "Moments",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "A uniform beam $AB$ of mass $20$ kg and length $2.4$ m is freely hinged at $A$ to a vertical wall. The beam is held horizontal by a light inextensible cable. One end of the cable is attached to the beam at the point $C$, where $AC = 1.8$ m, and the other end is attached to the wall vertically above $A$. The cable makes an angle $\\alpha$ with the beam, where $\\tan\\alpha = \\dfrac{3}{4}$. Take $g = 9.8$ m s$^{-2}$. (a) Find the tension in the cable. A load of mass $M$ kg is now hung from $B$. The cable breaks if the tension in it is more than $490$ N. (b) Find the greatest value of $M$ for which the cable does not break. Give your answer to (b) as your answer.",
+  "answer": "$M = 12.5$ (the tension in (a) is $218$ N)",
+  "accept": {
+   "kind": "number",
+   "value": 12.5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(490*0.6*1.8 - 20*9.8*1.2)/(9.8*2.4)"
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 2.4,
+   "marks": [
+    {
+     "at": 1.8,
+     "label": "C"
+    }
+   ],
+   "supports": [
+    {
+     "at": 0,
+     "kind": "hinge"
+    }
+   ],
+   "tie": {
+    "at": 1.8,
+    "angle": 36.87,
+    "label": "T",
+    "angleLabel": "α"
+   },
+   "forces": [
+    {
+     "at": 1.2,
+     "label": "20g",
+     "dir": "down"
+    },
+    {
+     "at": 2.4,
+     "label": "Mg",
+     "dir": "down"
+    }
+   ],
+   "dims": [
+    {
+     "from": 0,
+     "to": 1.8,
+     "label": "1.8 m"
+    },
+    {
+     "from": 0,
+     "to": 2.4,
+     "label": "2.4 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "moments-e6",
+  "topic": "moments",
+  "subtopic": "Moments",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "A uniform beam $AB$ of weight $360$ N and length $6$ m rests horizontally on two supports. One support is at $A$ and the other is at the point $C$, where $CB = x$ metres and $x < 3$. (a) Show that the reaction of the support at $C$ on the beam is $\\dfrac{1080}{6 - x}$ N. (b) Find, in terms of $x$, the reaction of the support at $A$ on the beam. (c) The reaction at $C$ is twice the reaction at $A$. Find the value of $x$. Give your answer to (c) as your answer.",
+  "answer": "$x = 1.5$ (the reaction at $A$ is $360 - \\dfrac{1080}{6 - x}$ N; the reactions are then $120$ N at $A$ and $240$ N at $C$)",
+  "accept": {
+   "kind": "number",
+   "value": 1.5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "6 - 360*3/(360*2/3)"
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 6,
+   "marks": [
+    {
+     "at": 4.1,
+     "label": "C"
+    }
+   ],
+   "supports": [
+    {
+     "at": 0,
+     "kind": "support"
+    },
+    {
+     "at": 4.1,
+     "kind": "support"
+    }
+   ],
+   "forces": [
+    {
+     "at": 0,
+     "label": "R_A",
+     "dir": "up"
+    },
+    {
+     "at": 4.1,
+     "label": "R_C",
+     "dir": "up"
+    },
+    {
+     "at": 3,
+     "label": "360 N",
+     "dir": "down"
+    }
+   ],
+   "dims": [
+    {
+     "from": 4.1,
+     "to": 6,
+     "label": "x m"
+    },
+    {
+     "from": 0,
+     "to": 6,
+     "label": "6 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "moments-e7",
+  "topic": "moments",
+  "subtopic": "Moments",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A uniform rod $AB$ has mass $6$ kg and length $2$ m. The end $A$ rests against a rough vertical wall. The rod is held horizontal, perpendicular to the wall, by a light inextensible string joining $B$ to a point of the wall vertically above $A$. The string makes an angle $\\alpha$ with the rod, where $\\tan\\alpha = \\dfrac{5}{12}$. A particle of mass $4$ kg is attached to the rod at the point $C$, where $AC = 0.5$ m. Take $g = 9.8$ m s$^{-2}$. (a) By taking moments about $A$, find the tension in the string. (b) Find the magnitude of the frictional force exerted by the wall on the rod. (c) The rod is on the point of slipping at $A$. Find the coefficient of friction between the rod and the wall. Give your answer to (c) as your answer.",
+  "answer": "$0.625$ (the tension is $102$ N and the frictional force is $58.8$ N, upwards)",
+  "accept": {
+   "kind": "number",
+   "value": 0.625
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(10 - 4)/(4*12/5)"
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 2,
+   "marks": [
+    {
+     "at": 0.5,
+     "label": "C"
+    }
+   ],
+   "forces": [
+    {
+     "at": 2,
+     "label": "T, at α to BA",
+     "dir": 157.38
+    },
+    {
+     "at": 0.5,
+     "label": "4g",
+     "dir": "down"
+    },
+    {
+     "at": 1,
+     "label": "6g",
+     "dir": "down"
+    }
+   ],
+   "dims": [
+    {
+     "from": 0,
+     "to": 0.5,
+     "label": "0.5 m"
+    },
+    {
+     "from": 0,
+     "to": 2,
+     "label": "2 m"
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "moments-e8",
+  "topic": "moments",
+  "subtopic": "Resultant moments",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "A seesaw is modelled as a uniform rod $AB$ of length $5$ m, pivoted at its midpoint $M$ and held horizontal. Ana, of mass $30$ kg, sits at $A$ and Ben, of mass $42$ kg, sits at $B$. The children are modelled as particles. Take $g = 9.8$ m s$^{-2}$. (a) Find the magnitude of the resultant moment about $M$ of the weights of the two children, and state its sense when $A$ is on the left. (b) Cal, of mass $20$ kg, now sits between $A$ and $M$ so that the resultant moment about $M$ is zero. Find Cal's distance from $M$. (c) Ana now gets off, and Cal does not move. Find how far Ben must move towards $M$ for the resultant moment about $M$ to be zero again. Give your answer to (c), in metres to 3 significant figures, as your answer.",
+  "answer": "$1.79$ m (the answer to (a) is $294$ N m clockwise, and Cal sits $1.5$ m from $M$)",
+  "accept": {
+   "kind": "number",
+   "value": 1.7857142857142858,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2.5 - (42 - 30)*2.5/42"
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 5,
+   "marks": [
+    {
+     "at": 2.5,
+     "label": "M"
+    }
+   ],
+   "supports": [
+    {
+     "at": 2.5,
+     "kind": "support"
+    }
+   ],
+   "forces": [
+    {
+     "at": 0,
+     "label": "30g",
+     "dir": "down"
+    },
+    {
+     "at": 5,
+     "label": "42g",
+     "dir": "down"
+    }
+   ],
+   "dims": [
+    {
+     "from": 0,
+     "to": 5,
+     "label": "5 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "moments-e9",
+  "topic": "moments",
+  "subtopic": "Resultant moments",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "A light rod $AB$ of length $6$ m is horizontal, with $A$ on the left. Forces of $50$ N, $30$ N and $20$ N act vertically downwards on the rod at $A$, $C$ and $B$ respectively, where $AC = 4$ m. The rod is pivoted at the point $P$, where $AP = x$ metres and $0 < x < 4$. (a) Show that the resultant moment of the three forces about $P$ is $(240 - 100x)$ N m clockwise. (b) Find the value of $x$ for which the rod balances. (c) Find the set of values of $x$ for which the magnitude of the resultant moment about $P$ is less than $40$ N m. Give your answer to (c) as your answer.",
+  "answer": "$2 < x < 2.8$ (the rod balances when $x = 2.4$)",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     2,
+     2.8,
+     false,
+     false
+    ]
+   ]
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 6,
+   "marks": [
+    {
+     "at": 1.5,
+     "label": "P"
+    },
+    {
+     "at": 4,
+     "label": "C"
+    }
+   ],
+   "supports": [
+    {
+     "at": 1.5,
+     "kind": "support"
+    }
+   ],
+   "forces": [
+    {
+     "at": 0,
+     "label": "50 N",
+     "dir": "down"
+    },
+    {
+     "at": 4,
+     "label": "30 N",
+     "dir": "down"
+    },
+    {
+     "at": 6,
+     "label": "20 N",
+     "dir": "down"
+    }
+   ],
+   "dims": [
+    {
+     "from": 0,
+     "to": 1.5,
+     "label": "x m"
+    },
+    {
+     "from": 0,
+     "to": 4,
+     "label": "4 m"
+    },
+    {
+     "from": 0,
+     "to": 6,
+     "label": "6 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "moments-e10",
+  "topic": "moments",
+  "subtopic": "Resultant moments",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A flat rectangular plate $OABC$ lies on a horizontal table, with $OA = 4$ m and $AB = 3$ m. The unit vectors $\\mathbf{i}$ and $\\mathbf{j}$ act in the directions $\\overrightarrow{OA}$ and $\\overrightarrow{OC}$ respectively. A force of $10$ N acts on the plate at $C$, in the direction $\\overrightarrow{CO}$. A second force, $(X\\mathbf{i} + Y\\mathbf{j})$ N, acts on the plate at $B$, where $X$ and $Y$ are positive constants. The resultant moment of the two forces about $A$ is $4$ N m anticlockwise, and their resultant moment about $O$ is $16$ N m clockwise. The diagram shows the plate from above. (a) By taking moments about $A$, find the value of $X$. (b) Find the value of $Y$. (c) Find the magnitude of the second force, and the angle its direction makes with $\\mathbf{i}$. Give the angle, in degrees to 1 decimal place, as your answer.",
+  "answer": "$22.6^\\circ$ (with $X = 12$, $Y = 5$ and magnitude $13$ N)",
+  "accept": {
+   "kind": "number",
+   "value": 22.619864948040426,
+   "dp": 1
+  },
+  "check": {
+   "kind": "value",
+   "expr": "atan(((3*(10*4 - 4)/3 - 16)/4)/((10*4 - 4)/3))*180/pi"
+  },
+  "diagram": {
+   "type": "vectors",
+   "points": [
+    {
+     "x": 4,
+     "y": 0,
+     "label": "A"
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "label": "B"
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "label": "C"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      0,
+      1.8
+     ],
+     "label": "10 N"
+    },
+    {
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      6.4,
+      3
+     ],
+     "label": "X N"
+    },
+    {
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      4,
+      4.2
+     ],
+     "label": "Y N"
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "moments-e11",
+  "topic": "moments",
+  "subtopic": "Equilibrium",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A non-uniform rod $AB$ of mass $10$ kg and length $2.5$ m hangs in equilibrium in a horizontal position. It is supported by two light inextensible strings, which join its ends $A$ and $B$ to a fixed hook above the rod. The string at $A$ is inclined at an angle $\\alpha$ to the horizontal, where $\\tan\\alpha = \\dfrac{3}{4}$, and the string at $B$ is inclined at an angle $\\beta$ to the horizontal, where $\\tan\\beta = \\dfrac{4}{3}$. The tensions in the strings at $A$ and $B$ are $S$ N and $T$ N respectively. Take $g = 9.8$ m s$^{-2}$. (a) Show that $4S = 3T$. (b) Find the value of $S$ and the value of $T$. (c) Find the distance of the centre of mass of the rod from $A$, in metres. Give your answer to (c) as your answer.",
+  "answer": "$1.6$ m (with $S = 58.8$ and $T = 78.4$)",
+  "accept": {
+   "kind": "number",
+   "value": 1.6
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2.5*(4/5)*(98*4/5)/98"
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 2.5,
+   "marks": [
+    {
+     "at": 1.35,
+     "label": "G"
+    }
+   ],
+   "forces": [
+    {
+     "at": 0,
+     "label": "S, at α",
+     "dir": 36.87
+    },
+    {
+     "at": 2.5,
+     "label": "T, at β",
+     "dir": 126.87
+    },
+    {
+     "at": 1.35,
+     "label": "10g",
+     "dir": "down"
+    }
+   ],
+   "dims": [
+    {
+     "from": 0,
+     "to": 1.35,
+     "label": "x m"
+    },
+    {
+     "from": 0,
+     "to": 2.5,
+     "label": "2.5 m"
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "moments-e12",
+  "topic": "moments",
+  "subtopic": "Centres of mass",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "A non-uniform log $AB$ of length $6$ m lies on horizontal ground. A vertical force of $245$ N applied at $B$ is just enough to lift $B$ off the ground, with $A$ still on the ground. A vertical force of $343$ N applied at $A$ is just enough to lift $A$ off the ground, with $B$ still on the ground. The log is modelled as a rod. Take $g = 9.8$ m s$^{-2}$. (a) Find the mass of the log. (b) Find the distance of the centre of mass of the log from $A$. (c) The log is now held horizontally, clear of the ground, by two vertical ropes attached at $B$ and at the point $C$, where $AC = 1$ m, as shown. Find the tension in the rope at $C$. Give your answer to (c), in newtons to 3 significant figures, as your answer.",
+  "answer": "$412$ N (the mass is $60$ kg and the centre of mass is $2.5$ m from $A$)",
+  "accept": {
+   "kind": "number",
+   "value": 411.6,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "343*6/(6 - 1)"
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 6,
+   "marks": [
+    {
+     "at": 1,
+     "label": "C"
+    },
+    {
+     "at": 2.9,
+     "label": "G"
+    }
+   ],
+   "supports": [
+    {
+     "at": 1,
+     "kind": "string"
+    },
+    {
+     "at": 6,
+     "kind": "string"
+    }
+   ],
+   "forces": [
+    {
+     "at": 1,
+     "label": "T_C",
+     "dir": "up"
+    },
+    {
+     "at": 6,
+     "label": "T_B",
+     "dir": "up"
+    },
+    {
+     "at": 2.9,
+     "label": "W",
+     "dir": "down"
+    }
+   ],
+   "dims": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "1 m"
+    },
+    {
+     "from": 0,
+     "to": 2.9,
+     "label": "x m"
+    },
+    {
+     "from": 0,
+     "to": 6,
+     "label": "6 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "moments-e13",
+  "topic": "moments",
+  "subtopic": "Centres of mass",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "A non-uniform plank $AB$ of mass $M$ kg and length $8$ m rests horizontally on two supports, at $C$ and $D$, where $AC = 1$ m and $DB = 2$ m. The centre of mass of the plank is $d$ metres from $A$. When Priya, of mass $50$ kg, stands alone on the plank at $A$, the plank is on the point of tilting about $C$. When Tom, of mass $75$ kg, stands alone on the plank at $B$, the plank is on the point of tilting about $D$. Priya and Tom are modelled as particles. Take $g = 9.8$ m s$^{-2}$. (a) Show that $M(d - 1) = 50$ and find a second equation connecting $M$ and $d$. (b) Find the value of $M$ and the value of $d$. (c) Priya now stands alone at the midpoint of the plank. Find the reaction of the support at $D$ on the plank, in newtons. Give your answer to (c) as your answer.",
+  "answer": "$392$ N (the second equation is $M(6 - d) = 150$, so $M = 40$ and $d = 2.25$)",
+  "accept": {
+   "kind": "number",
+   "value": 392
+  },
+  "check": {
+   "kind": "value",
+   "expr": "9.8*(50*1 + 50*3)/5"
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 8,
+   "marks": [
+    {
+     "at": 1,
+     "label": "C"
+    },
+    {
+     "at": 3.1,
+     "label": "G"
+    },
+    {
+     "at": 6,
+     "label": "D"
+    }
+   ],
+   "supports": [
+    {
+     "at": 1,
+     "kind": "support"
+    },
+    {
+     "at": 6,
+     "kind": "support"
+    }
+   ],
+   "forces": [
+    {
+     "at": 3.1,
+     "label": "Mg",
+     "dir": "down"
+    }
+   ],
+   "dims": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "1 m"
+    },
+    {
+     "from": 6,
+     "to": 8,
+     "label": "2 m"
+    },
+    {
+     "from": 0,
+     "to": 3.1,
+     "label": "d m"
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "moments-e14",
+  "topic": "moments",
+  "subtopic": "Tilting",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A uniform plank $AB$ of length $5$ m and mass $24$ kg rests horizontally on two supports, one at $A$ and one at $C$, where $CB = 1$ m. A painter of mass $60$ kg walks along the plank from $A$ towards $B$. The painter is modelled as a particle. Take $g = 9.8$ m s$^{-2}$. (a) Find the reaction of the support at $A$ on the plank when the painter is at the midpoint of the plank. (b) Find how far beyond $C$ the painter can walk before the plank is about to tilt. (c) A bag of sand of mass $M$ kg is now placed on the plank at $A$. Carrying a tin of paint of mass $15$ kg, the painter can then just walk to $B$ without the plank tilting. Find the value of $M$. Give your answer to (c) as your answer.",
+  "answer": "$M = 9.75$ (the reaction in (a) is $309$ N and the distance in (b) is $0.6$ m)",
+  "accept": {
+   "kind": "number",
+   "value": 9.75
+  },
+  "check": {
+   "kind": "value",
+   "expr": "((60 + 15)*1 - 24*1.5)/4"
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 5,
+   "marks": [
+    {
+     "at": 4,
+     "label": "C"
+    }
+   ],
+   "supports": [
+    {
+     "at": 0,
+     "kind": "support"
+    },
+    {
+     "at": 4,
+     "kind": "support"
+    }
+   ],
+   "forces": [
+    {
+     "at": 2.5,
+     "label": "24g",
+     "dir": "down"
+    }
+   ],
+   "dims": [
+    {
+     "from": 4,
+     "to": 5,
+     "label": "1 m"
+    },
+    {
+     "from": 0,
+     "to": 5,
+     "label": "5 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ }
+]

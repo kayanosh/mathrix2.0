@@ -1,0 +1,523 @@
+[
+ {
+  "id": "parametric-w5",
+  "topic": "parametric",
+  "subtopic": "Modelling with parametric equations",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "A drone takes off from a platform. Its horizontal distance from the platform is $x$ metres and its height above the ground is $y$ metres, where $x = 4t$ and $y = 3t + 1.5$, and $t$ is the time in seconds after take-off. Find the height of the drone, in metres, when its horizontal distance from the platform is 30 metres.",
+  "answer": "$24$ m",
+  "accept": {
+   "kind": "number",
+   "value": 24,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.75*30 + 1.5"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "parametric-w6",
+  "topic": "parametric",
+  "subtopic": "Modelling with parametric equations",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "A robot vacuum cleaner moves across a floor. Its position after $t$ seconds is $(x, y)$, in metres, where $x = 3t + 2$ and $y = 4t + 1$ for $0 \\leqslant t \\leqslant 5$. Find the total distance the robot moves, in metres.",
+  "answer": "$25$ m",
+  "accept": {
+   "kind": "number",
+   "value": 25,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(15^2 + 20^2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "parametric-w7",
+  "topic": "parametric",
+  "subtopic": "Curve sketching",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "The curve $C$ has parametric equations $x = 2t - 1$, $y = t^2 - 6t + 5$, where $t$ can be any real number. Find the coordinates of the lowest point of $C$.",
+  "answer": "$(5, -4)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "5",
+     "-4"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "parametric-w8",
+  "topic": "parametric",
+  "subtopic": "Using trigonometric identities",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "A curve has parametric equations $x = 5\\cos t$, $y = 2\\sin t$, $0 \\leqslant t < 2\\pi$. Find a Cartesian equation of the curve.",
+  "answer": "$\\dfrac{x^2}{25} + \\dfrac{y^2}{4} = 1$",
+  "accept": {
+   "kind": "equation",
+   "expr": "x^2/25 + y^2/4 - 1"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "parametric-w9",
+  "topic": "parametric",
+  "subtopic": "Using trigonometric identities",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "A curve has parametric equations $x = \\cot t$, $y = 3\\operatorname{cosec}^2 t$, $0 < t < \\pi$. Find a Cartesian equation of the curve, giving your answer in the form $y = f(x)$.",
+  "answer": "$y = 3 + 3x^2$",
+  "accept": {
+   "kind": "equation",
+   "expr": "y - 3 - 3x^2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "parametric-w10",
+  "topic": "parametric",
+  "subtopic": "Points of intersection",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "The curve $C$ has parametric equations $x = \\dfrac{3}{t}$, $y = 2t$, $t \\neq 0$. Find the coordinates of the points where $C$ meets the line $y = x + 1$.",
+  "answer": "$(2, 3)$ and $(-3, -2)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "2",
+     "3"
+    ],
+    [
+     "-3",
+     "-2"
+    ]
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "x*(x + 1) - 6",
+   "range": [
+    -10,
+    10
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "parametric-p5",
+  "topic": "parametric",
+  "subtopic": "Modelling with parametric equations",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "The diagram shows a model of the cross-section of a tunnel. The $x$-axis is along the road, and the roof of the tunnel is the curve with parametric equations $x = 2t - 6$, $y = 6t - t^2$, $0 \\leqslant t \\leqslant 6$, where $x$ and $y$ are in metres. (a) Find the width of the tunnel at road level. (b) A lorry has a rectangular cross-section 6 metres wide. It drives through the tunnel with the middle of the lorry on the line $x = 0$. Find the greatest height, in metres, that the lorry could have, according to the model. Give your answer to (b) as your answer.",
+  "answer": "$6.75$ m (the tunnel is $12$ m wide, and the lorry's top corners are at $x = \\pm 3$, where $t = 1.5$ and $t = 4.5$)",
+  "accept": {
+   "kind": "number",
+   "value": 6.75,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "6*4.5 - 4.5^2"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -8,
+    8
+   ],
+   "yRange": [
+    -1,
+    11
+   ],
+   "curves": [
+    {
+     "expr": "9 - x^2/4",
+     "domain": [
+      -6,
+      6
+     ]
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "parametric-p6",
+  "topic": "parametric",
+  "subtopic": "Modelling with parametric equations",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "Two model boats, $A$ and $B$, sail on a lake. At time $t$ seconds, $0 \\leqslant t \\leqslant 12$, the position of $A$ is given by $x = 2t$, $y = t + 3$, and the position of $B$ is given by $x = 15 - t$, $y = t$, where distances are in metres. (a) Find the coordinates of the point $P$ where the paths of the two boats cross. (b) Show that the boats do not collide, and find how many seconds after $A$ passes through $P$ the boat $B$ passes through $P$. Give the number of seconds in (b) as your answer.",
+  "answer": "$3$ seconds ($P$ is $(8, 7)$; $A$ is there when $t = 4$ and $B$ when $t = 7$)",
+  "accept": {
+   "kind": "number",
+   "value": 3,
+   "units": "seconds"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "parametric-p7",
+  "topic": "parametric",
+  "subtopic": "Parametric equations",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "A curve has parametric equations $x = \\dfrac{1}{t - 1}$, $y = t^2$, $t > 1$. Find a Cartesian equation of the curve, giving your answer in the form $y = f(x)$.",
+  "answer": "$y = \\left(1 + \\dfrac{1}{x}\\right)^2$, for $x > 0$",
+  "accept": {
+   "kind": "equation",
+   "expr": "y - (1 + 1/x)^2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "parametric-p8",
+  "topic": "parametric",
+  "subtopic": "Parametric equations",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "A curve has parametric equations $x = t^3 + t$, $y = kt^2 - t$, where $k$ is a constant and $t$ can be any real number. The point $(10, 18)$ lies on the curve. Find the value of $k$.",
+  "answer": "$5$ (since $t^3 + t = 10$ only when $t = 2$)",
+  "accept": {
+   "kind": "number",
+   "value": 5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(18 + 2)/4"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "parametric-p9",
+  "topic": "parametric",
+  "subtopic": "Parametric equations",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "A curve has parametric equations $x = \\ln(t + 3)$, $y = \\dfrac{4}{t + 1}$, $t > 1$. (a) Find a Cartesian equation of the curve in the form $y = f(x)$. (b) Find the exact domain of $f$. Give your answer to (b) as your answer.",
+  "answer": "$x > \\ln 4$ (with $f(x) = \\dfrac{4}{e^x - 2}$)",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     1.3862943611198906,
+     null,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "parametric-p10",
+  "topic": "parametric",
+  "subtopic": "Curve sketching",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The curve $C$ has parametric equations $x = 5 - t^2$, $y = 2t + 1$, $-2 \\leqslant t \\leqslant 3$. (a) Sketch $C$, showing the coordinates of its end points and of the point where $x$ is greatest. (b) Find the set of values of $k$ for which the line $x = k$ meets $C$ at two different points. Give your answer to (b) as your answer.",
+  "answer": "$1 \\leqslant k < 5$ (the end points are $(1, -3)$ and $(-4, 7)$, and $x$ is greatest at $(5, 1)$)",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     1,
+     5,
+     true,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "parametric-p11",
+  "topic": "parametric",
+  "subtopic": "Using trigonometric identities",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "A curve has parametric equations $x = 2\\cos t$, $y = 6\\sin\\left(t + \\dfrac{\\pi}{6}\\right)$, $0 \\leqslant t \\leqslant \\pi$. Find a Cartesian equation of the curve in the form $y = ax + b\\sqrt{4 - x^2}$, where $a$ and $b$ are exact constants.",
+  "answer": "$y = \\dfrac{3}{2}x + \\dfrac{3\\sqrt{3}}{2}\\sqrt{4 - x^2}$",
+  "accept": {
+   "kind": "equation",
+   "expr": "y - 3x/2 - (3sqrt(3)/2)*sqrt(4 - x^2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "parametric-p12",
+  "topic": "parametric",
+  "subtopic": "Points of intersection",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The curve $C$ has parametric equations $x = t^2 - 1$, $y = 6t$, where $t$ can be any real number. The line $y = 3x + k$, where $k$ is a constant, meets $C$ at exactly one point. Find the value of $k$.",
+  "answer": "$6$",
+  "accept": {
+   "kind": "number",
+   "value": 6
+  },
+  "check": {
+   "kind": "roots",
+   "f": "6^2 - 4*3*(x - 3)",
+   "range": [
+    -50,
+    50
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "parametric-e5",
+  "topic": "parametric",
+  "subtopic": "Parametric equations",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The curve $C$ has parametric equations $x = 2t + \\dfrac{2}{t}$, $y = t - \\dfrac{1}{t}$, $t > 0$. (a) By first finding $x + 2y$ and $x - 2y$ in terms of $t$, show that $x^2 - 4y^2 = 16$. (b) The line $x = 5$ meets $C$ at the points $A$ and $B$. Find the coordinates of $A$ and $B$. (c) Find the area of triangle $OAB$, where $O$ is the origin. Give your answer to (c) as your answer.",
+  "answer": "$7.5$ square units ($A$ and $B$ are $\\left(5, \\dfrac{3}{2}\\right)$ and $\\left(5, -\\dfrac{3}{2}\\right)$)",
+  "accept": {
+   "kind": "number",
+   "value": 7.5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.5*5*2*sqrt((25 - 16)/4)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "parametric-e6",
+  "topic": "parametric",
+  "subtopic": "Parametric equations",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "A curve has parametric equations $x = \\dfrac{2t}{t + 1}$, $y = \\dfrac{t^2}{t + 1}$, $t \\geqslant 0$. (a) Show that $t = \\dfrac{x}{2 - x}$. (b) Hence find a Cartesian equation of the curve in the form $y = \\dfrac{x^2}{a - bx}$, where $a$ and $b$ are integers. (c) Explain why $x < 2$ at every point of the curve. Give the equation in (b) as your answer.",
+  "answer": "$y = \\dfrac{x^2}{4 - 2x}$ (for (c), $x = 2 - \\dfrac{2}{t + 1}$ and $\\dfrac{2}{t + 1} > 0$)",
+  "accept": {
+   "kind": "equation",
+   "expr": "y - x^2/(4 - 2x)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "parametric-e7",
+  "topic": "parametric",
+  "subtopic": "Parametric equations",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "The curve $C$ has parametric equations $x = \\dfrac{6}{t + 2}$, $y = t^2 - 3$, $t \\geqslant 0$. (a) Show that a Cartesian equation of $C$ is $y = \\dfrac{x^2 - 24x + 36}{x^2}$. (b) $C$ is the graph of $y = f(x)$. State the domain and the range of $f$. (c) $C$ crosses the $x$-axis at the point $P$. Find the exact $x$-coordinate of $P$, giving your answer in the form $a + b\\sqrt{3}$, where $a$ and $b$ are integers. Give your answer to (c) as your answer.",
+  "answer": "$12 - 6\\sqrt{3}$ (the domain is $0 < x \\leqslant 3$ and the range is $y \\geqslant -3$; $t = \\sqrt{3}$ at $P$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "12 - 6sqrt(3)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "6/(sqrt(3) + 2)"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "parametric-e8",
+  "topic": "parametric",
+  "subtopic": "Curve sketching",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "The curve $C$ has parametric equations $x = 2e^t - 6$, $y = 12e^{-t} - 1$, where $t$ can be any real number. (a) Find a Cartesian equation of $C$ in the form $y = \\dfrac{a}{x + b} + c$, where $a$, $b$ and $c$ are integers. (b) Explain why $x > -6$ and $y > -1$ at every point of $C$. (c) $C$ crosses the $x$-axis at $A$ and the $y$-axis at $B$. Sketch $C$, showing the coordinates of $A$ and $B$ and the equations of the asymptotes. (d) Find the area of triangle $OAB$, where $O$ is the origin. Give your answer to (d) as your answer.",
+  "answer": "$27$ square units (the equation is $y = \\dfrac{24}{x + 6} - 1$; $A$ is $(18, 0)$ and $B$ is $(0, 3)$)",
+  "accept": {
+   "kind": "number",
+   "value": 27
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.5*(24 - 6)*(24/6 - 1)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "parametric-e9",
+  "topic": "parametric",
+  "subtopic": "Curve sketching",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "The curve $C$ has parametric equations $x = 2 + 13\\cos\\theta$, $y = 13\\sin\\theta - 5$, $0 \\leqslant \\theta \\leqslant \\pi$. (a) Find a Cartesian equation satisfied by the points of $C$, and describe $C$ fully. (b) Find the coordinates of the two points where $C$ meets the $x$-axis. (c) Find the length of the part of $C$ that lies above the $x$-axis, giving your answer to 3 significant figures. Give your answer to (c) as your answer.",
+  "answer": "$30.6$ units ($C$ is the upper half of the circle $(x - 2)^2 + (y + 5)^2 = 169$, and meets the $x$-axis at $(-10, 0)$ and $(14, 0)$)",
+  "accept": {
+   "kind": "number",
+   "value": 30.57613538447351,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "13*(pi - 2arcsin(5/13))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "parametric-e10",
+  "topic": "parametric",
+  "subtopic": "Curve sketching",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "The diagram shows the curve $C$ with parametric equations $x = 6\\cos t$, $y = 3\\sin 2t$, $0 \\leqslant t < 2\\pi$. (a) Find the coordinates of the three points where $C$ meets the $x$-axis. (b) Show that a Cartesian equation of $C$ is $36y^2 = x^2(36 - x^2)$. (c) There are two points on $C$ at which $y$ takes its greatest value, and two at which $y$ takes its least value. Find the exact coordinates of these four points. (d) The four points in (c) are the vertices of a rectangle. Find the exact area of this rectangle. Give your answer to (d) as your answer.",
+  "answer": "$36\\sqrt{2}$ square units ($C$ meets the $x$-axis at $(-6, 0)$, $(0, 0)$ and $(6, 0)$; the four points are $(\\pm 3\\sqrt{2}, \\pm 3)$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "36sqrt(2)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*6cos(pi/4)*2*3"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -7.5,
+    7.5
+   ],
+   "yRange": [
+    -4.5,
+    4.5
+   ],
+   "curves": [
+    {
+     "expr": "x*sqrt(1 - x^2/36)",
+     "label": "C",
+     "domain": [
+      -6,
+      6
+     ]
+    },
+    {
+     "expr": "-x*sqrt(1 - x^2/36)",
+     "domain": [
+      -6,
+      6
+     ]
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "parametric-e11",
+  "topic": "parametric",
+  "subtopic": "Using trigonometric identities",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "(a) Show that $\\sin 2t = \\dfrac{2\\tan t}{1 + \\tan^2 t}$. The curve $C$ has parametric equations $x = \\tan t$, $y = 5\\sin 2t$, $-\\dfrac{\\pi}{2} < t < \\dfrac{\\pi}{2}$. (b) Find a Cartesian equation of $C$ in the form $y = f(x)$. (c) The line $y = x$ meets $C$ at the origin and at two other points. Find the coordinates of these two other points. Give the coordinates in (c) as your answer.",
+  "answer": "$(3, 3)$ and $(-3, -3)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "3",
+     "3"
+    ],
+    [
+     "-3",
+     "-3"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "parametric-e12",
+  "topic": "parametric",
+  "subtopic": "Using trigonometric identities",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "The curve $C$ has parametric equations $x = 2\\cos^2 t$, $y = 3\\sin 2t$, $0 \\leqslant t < \\pi$. (a) Show that a Cartesian equation of $C$ is $9(x - 1)^2 + y^2 = 9$. (b) Express $\\cos 2t + 3\\sin 2t$ in the form $R\\cos(2t - \\alpha)$, where $R > 0$ and $0 < \\alpha < \\dfrac{\\pi}{2}$. Give the exact value of $R$, and give $\\alpha$ in radians to 3 decimal places. (c) Hence find the exact greatest value of $x + y$ for points $(x, y)$ on $C$. Give your answer to (c) as your answer.",
+  "answer": "$1 + \\sqrt{10}$ (with $R = \\sqrt{10}$ and $\\alpha = 1.249$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "1 + sqrt(10)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2cos(arctan(3)/2)^2 + 3sin(arctan(3))"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "parametric-e13",
+  "topic": "parametric",
+  "subtopic": "Points of intersection",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The curve $C$ has parametric equations $x = 2e^t$, $y = e^{2t} - 3$, where $t$ can be any real number. The line $l$ has equation $y = 4x - 15$. (a) Show that, where $C$ and $l$ meet, $e^{2t} - 8e^t + 12 = 0$. (b) Hence find the coordinates of the two points $A$ and $B$ where $C$ and $l$ meet. (c) Find the exact length of $AB$, giving your answer as a surd in its simplest form. Give your answer to (c) as your answer.",
+  "answer": "$8\\sqrt{17}$ (the points are $(4, 1)$ and $(12, 33)$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "8sqrt(17)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((2*6 - 2*2)^2 + (36 - 4)^2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "parametric-e14",
+  "topic": "parametric",
+  "subtopic": "Points of intersection",
+  "set": "exam",
+  "marks": 10,
+  "calculator": false,
+  "question": "The curve $C$ has parametric equations $x = 3\\cos 2\\theta$, $y = 2\\sin\\theta$, $-\\dfrac{\\pi}{2} \\leqslant \\theta \\leqslant \\dfrac{\\pi}{2}$. (a) Find a Cartesian equation of $C$ in the form $x = a + by^2$. (b) Show that the line $x + 3y = -9$ meets $C$ at exactly one point, and find its coordinates. (c) The line $x + 3y = k$ meets $C$ at two different points. Find the set of possible values of $k$. Give your answer to (c) as your answer.",
+  "answer": "$3 \\leqslant k < \\dfrac{9}{2}$ (the equation is $x = 3 - \\dfrac{3}{2}y^2$ for $-2 \\leqslant y \\leqslant 2$, and the point in (b) is $(-3, -2)$)",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     3,
+     4.5,
+     true,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ }
+]

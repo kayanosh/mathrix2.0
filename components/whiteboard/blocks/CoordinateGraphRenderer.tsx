@@ -72,21 +72,8 @@ export default function CoordinateGraphRenderer({ block, baseDelay }: Props) {
       Number.isFinite(Number(segment?.to?.y)),
   );
 
-  const width = 480;
-  const height = 380;
-  const padding = { top: 35, right: 35, bottom: 50, left: 55 };
-  const innerW = width - padding.left - padding.right;
-  const innerH = height - padding.top - padding.bottom;
-
   const [xMin, xMax] = validRange(xRange) ? xRange : [-5, 5];
   const [yMin, yMax] = validRange(yRange) ? yRange : [-5, 5];
-
-  function xPos(v: number): number {
-    return padding.left + ((v - xMin) / (xMax - xMin)) * innerW;
-  }
-  function yPos(v: number): number {
-    return padding.top + ((yMax - v) / (yMax - yMin)) * innerH;
-  }
 
   // Grid lines, spaced so the graph's corners sit on them where they can.
   const corners = [...safePoints.map((p) => p.point), ...safeSegments.flatMap((s) => [s.from, s.to]).map((p) => ({ x: Number(p.x), y: Number(p.y) }))];
@@ -101,6 +88,21 @@ export default function CoordinateGraphRenderer({ block, baseDelay }: Props) {
   for (let v = Math.ceil(yMin / yStep) * yStep; v <= yMax; v += yStep) {
     yTicks.push(Math.round(v * 100) / 100);
   }
+  const width = 480;
+  const height = 380;
+  // Room for the longest number up the side as well as the axis label, which sat on top of "1000".
+  const longest = Math.max(...yTicks.map((v) => String(v).length), 0);
+  const padding = { top: 35, right: 35, bottom: 50, left: yLabel ? Math.max(55, 37 + 8 * longest) : 55 };
+  const innerW = width - padding.left - padding.right;
+  const innerH = height - padding.top - padding.bottom;
+
+  function xPos(v: number): number {
+    return padding.left + ((v - xMin) / (xMax - xMin)) * innerW;
+  }
+  function yPos(v: number): number {
+    return padding.top + ((yMax - v) / (yMax - yMin)) * innerH;
+  }
+
   // Finer lines on a scatter graph: a fifth of the step (a quarter of a step of
   // 2, 20, …), or a half when that would crowd the graph.
   const finer = (min: number, max: number, step: number): number[] => {

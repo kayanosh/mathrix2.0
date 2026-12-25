@@ -1,0 +1,1486 @@
+[
+ {
+  "id": "constant-acceleration-w5",
+  "topic": "constant-acceleration",
+  "subtopic": "Displacement-time graphs",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The displacement-time graph shows the motion of a tram along a straight track, where $s$ m is its displacement from a tram stop at time $t$ seconds. The tram is $6$ m from the stop when $t = 0$. Find the velocity of the tram in m s⁻¹.",
+  "answer": "$2.5$ m s⁻¹. The velocity is the gradient of the line, $\\dfrac{26 - 6}{8}$.",
+  "accept": {
+   "kind": "number",
+   "value": 2.5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(26 - 6)/8"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    10
+   ],
+   "yRange": [
+    0,
+    30
+   ],
+   "curves": [
+    {
+     "expr": "6 + 2.5x",
+     "domain": [
+      0,
+      8
+     ]
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "s"
+   },
+   "points": [
+    {
+     "x": 0,
+     "y": 6,
+     "label": "(0, 6)"
+    },
+    {
+     "x": 8,
+     "y": 26,
+     "label": "(8, 26)"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "constant-acceleration-w6",
+  "topic": "constant-acceleration",
+  "subtopic": "Displacement-time graphs",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The displacement-time graph shows the motion of a particle along a straight line, where $s$ m is its displacement from a point $O$ at time $t$ seconds. Find the total distance, in metres, that the particle travels in the $10$ seconds shown.",
+  "answer": "$30$ m. It moves $12$ m away from $O$, then turns round and moves $12 + 6 = 18$ m the other way.",
+  "accept": {
+   "kind": "number",
+   "value": 30
+  },
+  "check": {
+   "kind": "value",
+   "expr": "abs(12 - 0) + abs(-6 - 12)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    11.5
+   ],
+   "yRange": [
+    -9,
+    15
+   ],
+   "curves": [
+    {
+     "expr": "3x",
+     "domain": [
+      0,
+      4
+     ]
+    },
+    {
+     "expr": "12 - 3(x - 4)",
+     "domain": [
+      4,
+      10
+     ]
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "s"
+   },
+   "points": [
+    {
+     "x": 4,
+     "y": 12,
+     "label": "(4, 12)"
+    },
+    {
+     "x": 10,
+     "y": -6,
+     "label": "(10, −6)"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "constant-acceleration-w7",
+  "topic": "constant-acceleration",
+  "subtopic": "Velocity-time graphs",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The velocity-time graph shows the motion of a motorbike along a straight road, where $v$ m s⁻¹ is its velocity at time $t$ seconds. When $t = 0$, $v = 6$. Find the distance, in metres, that the motorbike travels in the $5$ seconds shown.",
+  "answer": "$50$ m. The distance is the area under the graph, a trapezium: $\\tfrac{1}{2}(6 + 14) \\times 5$.",
+  "accept": {
+   "kind": "number",
+   "value": 50
+  },
+  "check": {
+   "kind": "definite",
+   "f": "6 + 1.6x",
+   "a": "0",
+   "b": "5"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    6.2
+   ],
+   "yRange": [
+    0,
+    17
+   ],
+   "curves": [
+    {
+     "expr": "6 + 1.6x",
+     "domain": [
+      0,
+      5
+     ]
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "v"
+   },
+   "points": [
+    {
+     "x": 0,
+     "y": 6,
+     "label": "(0, 6)"
+    },
+    {
+     "x": 5,
+     "y": 14,
+     "label": "(5, 14)"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "constant-acceleration-w8",
+  "topic": "constant-acceleration",
+  "subtopic": "Velocity-time graphs",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The velocity-time graph shows the motion of a bus along a straight road, where $v$ m s⁻¹ is its velocity at time $t$ seconds. Find the deceleration of the bus in the final stage of its motion, in m s⁻².",
+  "answer": "$0.75$ m s⁻². The gradient of the last part of the graph is $\\dfrac{0 - 12}{36 - 20} = -0.75$, so the deceleration is $0.75$.",
+  "accept": {
+   "kind": "number",
+   "value": 0.75
+  },
+  "check": {
+   "kind": "value",
+   "expr": "12/(36 - 20)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    41
+   ],
+   "yRange": [
+    0,
+    15
+   ],
+   "curves": [
+    {
+     "expr": "12",
+     "domain": [
+      0,
+      20
+     ]
+    },
+    {
+     "expr": "12 - 0.75(x - 20)",
+     "domain": [
+      20,
+      36
+     ]
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "v"
+   },
+   "points": [
+    {
+     "x": 20,
+     "y": 12,
+     "label": "(20, 12)"
+    },
+    {
+     "x": 36,
+     "y": 0,
+     "label": "(36, 0)"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "constant-acceleration-w9",
+  "topic": "constant-acceleration",
+  "subtopic": "Vertical motion under gravity",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "A ball is thrown vertically upwards with speed $24.5$ m s⁻¹ and moves freely under gravity. Taking $g = 9.8$ m s⁻², find the time, in seconds, that the ball takes to reach its highest point.",
+  "answer": "$2.5$ s. At the highest point the velocity is zero, so $0 = 24.5 - 9.8t$.",
+  "accept": {
+   "kind": "number",
+   "value": 2.5
+  },
+  "check": {
+   "kind": "roots",
+   "f": "24.5 - 9.8x",
+   "range": [
+    0,
+    20
+   ]
+  },
+  "diagram": {
+   "type": "motion",
+   "vertical": true,
+   "points": [
+    {
+     "at": 0,
+     "label": "start"
+    },
+    {
+     "at": 1,
+     "label": "highest point"
+    }
+   ],
+   "body": "ball",
+   "bodyAt": 0,
+   "arrows": [
+    {
+     "at": 0,
+     "label": "24.5 m s⁻¹",
+     "dir": 1
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "constant-acceleration-w10",
+  "topic": "constant-acceleration",
+  "subtopic": "Vertical motion under gravity",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "A coin is dropped from rest and falls freely under gravity. Taking $g = 9.8$ m s⁻², find the distance, in metres, that the coin has fallen when its speed is $8.4$ m s⁻¹.",
+  "answer": "$3.6$ m. Using $v^2 = u^2 + 2as$, $8.4^2 = 2 \\times 9.8s$, so $s = \\dfrac{70.56}{19.6}$.",
+  "accept": {
+   "kind": "number",
+   "value": 3.6
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.5*9.8*(8.4/9.8)^2"
+  },
+  "diagram": {
+   "type": "motion",
+   "vertical": true,
+   "points": [
+    {
+     "at": 1,
+     "label": "dropped from rest"
+    },
+    {
+     "at": 0,
+     "label": "speed 8.4 m s⁻¹"
+    }
+   ],
+   "gaps": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "s"
+    }
+   ],
+   "bodyAt": 1
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "constant-acceleration-p5",
+  "topic": "constant-acceleration",
+  "subtopic": "Displacement-time graphs",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "A particle moves along a straight line. Its displacement from its starting point is $s$ m at time $t$ seconds, and its displacement-time graph is a curve. The curve passes through the point $P$, where $t = 10$ and $s = 30$. The tangent to the curve at $P$ meets the $t$-axis where $t = 5$, as shown. (a) Find the average velocity of the particle in the first $10$ seconds. (b) Find the velocity of the particle when $t = 10$. (c) State how the graph shows that the particle is speeding up. Give your answer to (b), in m s⁻¹, as your answer.",
+  "answer": "$6$ m s⁻¹. (a) $30 \\div 10 = 3$ m s⁻¹. (b) The velocity is the gradient of the tangent at $P$, $\\dfrac{30 - 0}{10 - 5} = 6$. (c) The curve gets steeper: its gradient increases as $t$ increases.",
+  "accept": {
+   "kind": "number",
+   "value": 6
+  },
+  "check": {
+   "kind": "gradient",
+   "f": "0.3x^2",
+   "at": "10"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    13.5
+   ],
+   "yRange": [
+    0,
+    48
+   ],
+   "curves": [
+    {
+     "expr": "0.3x^2",
+     "domain": [
+      0,
+      12
+     ]
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "s"
+   },
+   "lines": [
+    {
+     "from": [
+      5,
+      0
+     ],
+     "to": [
+      12.5,
+      45
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": 10,
+     "y": 30,
+     "label": "P (10, 30)"
+    },
+    {
+     "x": 5,
+     "y": 0,
+     "label": "(5, 0)"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "constant-acceleration-p6",
+  "topic": "constant-acceleration",
+  "subtopic": "Displacement-time graphs",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "The displacement-time graph shows the motion of a toy car along a straight track, where $s$ m is its displacement from a mark $O$ on the track at time $t$ seconds. When $t = 0$, $s = -8$. (a) Find the velocity of the car in each of the two stages of its motion. (b) Find the two times at which the car is at $O$. (c) Find the length of time, in seconds, for which the displacement of the car from $O$ is positive. Give your answer to (c) as your answer.",
+  "answer": "$12$ s. (a) $\\dfrac{16 - (-8)}{6} = 4$ m s⁻¹, then $\\dfrac{-4 - 16}{16 - 6} = -2$ m s⁻¹. (b) $-8 + 4t = 0$ gives $t = 2$, and $16 - 2(t - 6) = 0$ gives $t = 14$. (c) $14 - 2 = 12$.",
+  "accept": {
+   "kind": "number",
+   "value": 12
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(6 + 16/((16 + 4)/(16 - 6))) - 8/((16 + 8)/6)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    18.5
+   ],
+   "yRange": [
+    -11,
+    20
+   ],
+   "curves": [
+    {
+     "expr": "-8 + 4x",
+     "domain": [
+      0,
+      6
+     ]
+    },
+    {
+     "expr": "16 - 2(x - 6)",
+     "domain": [
+      6,
+      16
+     ]
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "s"
+   },
+   "points": [
+    {
+     "x": 0,
+     "y": -8,
+     "label": "(0, −8)"
+    },
+    {
+     "x": 6,
+     "y": 16,
+     "label": "(6, 16)"
+    },
+    {
+     "x": 16,
+     "y": -4,
+     "label": "(16, −4)"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "constant-acceleration-p7",
+  "topic": "constant-acceleration",
+  "subtopic": "Velocity-time graphs",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "A particle moves along a straight line. The velocity-time graph shows its velocity, $v$ m s⁻¹, at time $t$ seconds, for the first $10$ seconds of its motion. (a) Find the acceleration of the particle. (b) Find the time at which the particle changes direction. (c) Find the total distance, in metres, that the particle travels in the $10$ seconds. Give your answer to (c) as your answer.",
+  "answer": "$52$ m. (a) $\\dfrac{-12 - 8}{10} = -2$ m s⁻². (b) $8 - 2t = 0$, so $t = 4$. (c) The two triangles have areas $\\tfrac{1}{2} \\times 4 \\times 8 = 16$ and $\\tfrac{1}{2} \\times 6 \\times 12 = 36$, and both count towards the distance.",
+  "accept": {
+   "kind": "number",
+   "value": 52
+  },
+  "check": {
+   "kind": "value",
+   "expr": "8^2/(2*2) + 12^2/(2*2)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    11.5
+   ],
+   "yRange": [
+    -15,
+    11
+   ],
+   "curves": [
+    {
+     "expr": "8 - 2x",
+     "domain": [
+      0,
+      10
+     ]
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "v"
+   },
+   "points": [
+    {
+     "x": 0,
+     "y": 8,
+     "label": "(0, 8)"
+    },
+    {
+     "x": 10,
+     "y": -12,
+     "label": "(10, −12)"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "constant-acceleration-p8",
+  "topic": "constant-acceleration",
+  "subtopic": "Velocity-time graphs",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "A lift rises from rest at the ground floor to rest at the top floor. It accelerates uniformly for $3$ s to a speed of $V$ m s⁻¹, rises at this speed for $8$ s, then slows down uniformly to rest in $2$ s. The velocity-time graph is sketched. The lift rises $42$ m in all. (a) Find the value of $V$. (b) Find the height of the lift above the ground floor, in metres, $5$ s after it starts to move. Give your answer to (b) as your answer.",
+  "answer": "$14$ m. (a) The area of the trapezium is $\\tfrac{1}{2}(13 + 8)V = 42$, so $V = 4$. (b) $\\tfrac{1}{2} \\times 3 \\times 4 + 2 \\times 4 = 6 + 8$.",
+  "accept": {
+   "kind": "number",
+   "value": 14
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(42/(3/2 + 8 + 2/2))*(3/2 + 2)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    15
+   ],
+   "yRange": [
+    0,
+    5.2
+   ],
+   "curves": [
+    {
+     "expr": "4x/3",
+     "domain": [
+      0,
+      3
+     ]
+    },
+    {
+     "expr": "4",
+     "domain": [
+      3,
+      11
+     ]
+    },
+    {
+     "expr": "4 - 2(x - 11)",
+     "domain": [
+      11,
+      13
+     ]
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "v"
+   },
+   "points": [
+    {
+     "x": 3,
+     "y": 4,
+     "label": "(3, V)"
+    },
+    {
+     "x": 11,
+     "y": 4,
+     "label": "(11, V)"
+    },
+    {
+     "x": 13,
+     "y": 0,
+     "label": "(13, 0)"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "constant-acceleration-p9",
+  "topic": "constant-acceleration",
+  "subtopic": "The constant acceleration formulae",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "A car moves along a straight road with constant acceleration $1.5$ m s⁻². It passes a road sign, and $6$ s later it passes a bridge that is $99$ m beyond the sign. Find the speed of the car, in m s⁻¹, as it passes the bridge.",
+  "answer": "$21$ m s⁻¹. Using $s = vt - \\tfrac{1}{2}at^2$, $99 = 6v - \\tfrac{1}{2} \\times 1.5 \\times 36 = 6v - 27$, so $6v = 126$.",
+  "accept": {
+   "kind": "number",
+   "value": 21
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(99 - 0.5*1.5*6^2)/6 + 1.5*6"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "sign"
+    },
+    {
+     "at": 99,
+     "label": "bridge"
+    }
+   ],
+   "body": "car",
+   "bodyAt": 0,
+   "arrows": [
+    {
+     "at": 0,
+     "label": "1.5 m s⁻²",
+     "dir": 1,
+     "kind": "acceleration"
+    },
+    {
+     "at": 99,
+     "label": "v",
+     "dir": 1
+    }
+   ],
+   "gaps": [
+    {
+     "from": 0,
+     "to": 99,
+     "label": "99 m, 6 s"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "constant-acceleration-p10",
+  "topic": "constant-acceleration",
+  "subtopic": "The constant acceleration formulae",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "A particle moves in a straight line with constant acceleration. It passes the point $A$ with speed $7$ m s⁻¹ and later passes the point $B$ with speed $17$ m s⁻¹, where $AB = 60$ m. The point $M$ is the midpoint of $AB$. (a) Find the acceleration of the particle. (b) Find the speed of the particle, in m s⁻¹, as it passes $M$. Give your answer to (b) as your answer.",
+  "answer": "$13$ m s⁻¹. (a) $17^2 = 7^2 + 2a \\times 60$, so $a = 2$ m s⁻². (b) $v^2 = 7^2 + 2 \\times 2 \\times 30 = 169$. (The speed at the midpoint is not the average of $7$ and $17$, which is the speed at the middle of the time.)",
+  "accept": {
+   "kind": "number",
+   "value": 13
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((7^2 + 17^2)/2)"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "A"
+    },
+    {
+     "at": 30,
+     "label": "M"
+    },
+    {
+     "at": 60,
+     "label": "B"
+    }
+   ],
+   "bodyAt": 0,
+   "arrows": [
+    {
+     "at": 0,
+     "label": "7 m s⁻¹",
+     "dir": 1
+    },
+    {
+     "at": 30,
+     "label": "v",
+     "dir": 1
+    },
+    {
+     "at": 60,
+     "label": "17 m s⁻¹",
+     "dir": 1
+    }
+   ],
+   "gaps": [
+    {
+     "from": 0,
+     "to": 60,
+     "label": "60 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "constant-acceleration-p11",
+  "topic": "constant-acceleration",
+  "subtopic": "Vertical motion under gravity",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "A stone is thrown vertically downwards with speed $5.6$ m s⁻¹ from a bridge. It hits the water $20.9$ m below. The stone moves freely under gravity, with $g = 9.8$ m s⁻². (a) Find the speed of the stone as it hits the water. (b) Find the time that the stone takes to reach the water, in seconds to 3 significant figures. Give your answer to (b) as your answer.",
+  "answer": "$1.57$ s (3 s.f.). (a) $v^2 = 5.6^2 + 2 \\times 9.8 \\times 20.9 = 441$, so $v = 21$ m s⁻¹. (b) $21 = 5.6 + 9.8t$, so $t = \\dfrac{15.4}{9.8} = 1.571\\ldots$",
+  "accept": {
+   "kind": "number",
+   "value": 1.5714285714285714,
+   "sf": 3
+  },
+  "check": {
+   "kind": "roots",
+   "f": "4.9x^2 + 5.6x - 20.9",
+   "range": [
+    0,
+    10
+   ]
+  },
+  "diagram": {
+   "type": "motion",
+   "vertical": true,
+   "ground": "water",
+   "points": [
+    {
+     "at": 1,
+     "label": "bridge"
+    },
+    {
+     "at": 0,
+     "label": "water"
+    }
+   ],
+   "gaps": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "20.9 m"
+    }
+   ],
+   "bodyAt": 1,
+   "arrows": [
+    {
+     "at": 1,
+     "label": "5.6 m s⁻¹",
+     "dir": -1
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "constant-acceleration-p12",
+  "topic": "constant-acceleration",
+  "subtopic": "Vertical motion under gravity",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "A firework is projected vertically upwards from horizontal ground with speed $28$ m s⁻¹. It is modelled as a particle moving freely under gravity, with $g = 9.8$ m s⁻². (a) Find the speed of the firework when it is $30$ m above the ground. (b) Find the length of time, in seconds, for which the firework is more than $30$ m above the ground, giving your answer to 3 significant figures. Give your answer to (b) as your answer.",
+  "answer": "$2.86$ s (3 s.f.). (a) $v^2 = 28^2 - 2 \\times 9.8 \\times 30 = 196$, so the speed is $14$ m s⁻¹. (b) It passes this height going up at $14$ m s⁻¹ and coming down at $14$ m s⁻¹: $-14 = 14 - 9.8t$, so $t = \\dfrac{28}{9.8} = 2.857\\ldots$",
+  "accept": {
+   "kind": "number",
+   "value": 2.8571428571428568,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(28^2 - 4*4.9*30)/4.9"
+  },
+  "diagram": {
+   "type": "motion",
+   "vertical": true,
+   "ground": "ground",
+   "points": [
+    {
+     "at": 0,
+     "label": "ground"
+    },
+    {
+     "at": 30,
+     "label": "30 m up"
+    },
+    {
+     "at": 40,
+     "label": "highest point"
+    }
+   ],
+   "gaps": [
+    {
+     "from": 0,
+     "to": 30,
+     "label": "30 m"
+    }
+   ],
+   "bodyAt": 0,
+   "arrows": [
+    {
+     "at": 0,
+     "label": "28 m s⁻¹",
+     "dir": 1
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "constant-acceleration-e5",
+  "topic": "constant-acceleration",
+  "subtopic": "Displacement-time graphs",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "A dog runs in a straight line from its owner to a ball, rests by the ball, then runs straight back to its owner. The displacement-time graph shows the displacement, $s$ m, of the dog from its owner $t$ seconds after it sets off. The dog leaves the ball when $t = T$, and is back with its owner $6$ seconds later. The owner does not move. (a) Find the velocity of the dog on its way to the ball. (b) Find the velocity of the dog on its way back. (c) The average speed of the dog from when it sets off until it is back with its owner is $2$ m s⁻¹. Find the value of $T$. Give your answer to (c) as your answer.",
+  "answer": "$T = 18$. (a) $24 \\div 8 = 3$ m s⁻¹. (b) $-24 \\div 6 = -4$ m s⁻¹. (c) The dog runs $48$ m in all, so $\\dfrac{48}{T + 6} = 2$, which gives $T + 6 = 24$.",
+  "accept": {
+   "kind": "number",
+   "value": 18
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*24/2 - 6"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    27
+   ],
+   "yRange": [
+    0,
+    30
+   ],
+   "curves": [
+    {
+     "expr": "3x",
+     "domain": [
+      0,
+      8
+     ]
+    },
+    {
+     "expr": "24",
+     "domain": [
+      8,
+      18
+     ]
+    },
+    {
+     "expr": "24 - 4(x - 18)",
+     "domain": [
+      18,
+      24
+     ]
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "s"
+   },
+   "points": [
+    {
+     "x": 8,
+     "y": 24,
+     "label": "(8, 24)"
+    },
+    {
+     "x": 18,
+     "y": 24,
+     "label": "(T, 24)"
+    },
+    {
+     "x": 24,
+     "y": 0,
+     "label": "T + 6"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "constant-acceleration-e6",
+  "topic": "constant-acceleration",
+  "subtopic": "Displacement-time graphs",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "Two villages $A$ and $B$ are $2400$ m apart on a straight road. Priya walks from $A$ to $B$ at a constant speed. Owen cycles from $B$ to $A$ at a constant speed, setting off some time after Priya. The graph shows the displacement, $s$ metres, of each of them from $A$, $t$ minutes after Priya sets off. (a) Find Priya's speed and Owen's speed in m s⁻¹. (b) Find the value of $t$ when they pass each other. (c) Find their distance from $A$, in metres, when they pass each other. Give your answer to (c) as your answer.",
+  "answer": "$1500$ m. (a) Priya: $2400 \\div (40 \\times 60) = 1$ m s⁻¹. Owen: $2400 \\div (16 \\times 60) = 2.5$ m s⁻¹. (b) In metres and minutes, $60t = 2400 - 150(t - 19)$, so $210t = 5250$ and $t = 25$. (c) $60 \\times 25 = 1500$.",
+  "accept": {
+   "kind": "number",
+   "value": 1500
+  },
+  "check": {
+   "kind": "value",
+   "expr": "60*(2400 + 150*19)/(60 + 150)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    58
+   ],
+   "yRange": [
+    0,
+    2800
+   ],
+   "curves": [
+    {
+     "expr": "60x",
+     "domain": [
+      0,
+      40
+     ]
+    },
+    {
+     "expr": "2400 - 150(x - 19)",
+     "domain": [
+      19,
+      35
+     ],
+     "dashed": true
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "s"
+   },
+   "points": [
+    {
+     "x": 40,
+     "y": 2400,
+     "label": "Priya (40, 2400)"
+    },
+    {
+     "x": 19,
+     "y": 2400,
+     "label": "Owen (19, 2400)"
+    },
+    {
+     "x": 35,
+     "y": 0,
+     "label": "(35, 0)"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "constant-acceleration-e7",
+  "topic": "constant-acceleration",
+  "subtopic": "Displacement-time graphs",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "Two robots, $A$ and $B$, move along the same straight line in a warehouse, on separate tracks, so that they can pass each other. The graph shows the displacement, $s$ m, of each robot from a point $O$ at time $t$ seconds. Robot $B$ moves with constant velocity from $t = 0$ until it reaches $O$. (a) Find the velocity of $A$ in each of the three stages of its motion. (b) Find the time at which the robots pass each other. (c) Find the distance between the robots, in metres, at the instant when $B$ reaches $O$. (d) Find the average velocity and the average speed of $A$ for the $38$ seconds shown. Give your answer to (c) as your answer.",
+  "answer": "$16.5$ m. (a) $3$ m s⁻¹, then $0$, then $-30 \\div 20 = -1.5$ m s⁻¹. (b) $B$ has velocity $-54 \\div 27 = -2$ m s⁻¹. It is $30$ m from $O$ when $54 - 2t = 30$, so $t = 12$, and $A$ is at rest there from $t = 10$ to $t = 18$. (c) When $t = 27$, $A$ is $30 - 1.5 \\times 9 = 16.5$ m from $O$. (d) The average velocity is $0$, and the average speed is $60 \\div 38 = 1.58$ m s⁻¹ (3 s.f.).",
+  "accept": {
+   "kind": "number",
+   "value": 16.5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "30*(38 - 27)/(38 - 18)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    42
+   ],
+   "yRange": [
+    0,
+    62
+   ],
+   "curves": [
+    {
+     "expr": "3x",
+     "domain": [
+      0,
+      10
+     ]
+    },
+    {
+     "expr": "30",
+     "domain": [
+      10,
+      18
+     ]
+    },
+    {
+     "expr": "30 - 1.5(x - 18)",
+     "domain": [
+      18,
+      38
+     ]
+    },
+    {
+     "expr": "54 - 2x",
+     "domain": [
+      0,
+      27
+     ],
+     "dashed": true
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "s"
+   },
+   "points": [
+    {
+     "x": 0,
+     "y": 54,
+     "label": "B (0, 54)"
+    },
+    {
+     "x": 10,
+     "y": 30,
+     "label": "(10, 30)"
+    },
+    {
+     "x": 18,
+     "y": 30,
+     "label": "A (18, 30)"
+    },
+    {
+     "x": 27,
+     "y": 0,
+     "label": "(27, 0)"
+    },
+    {
+     "x": 38,
+     "y": 0,
+     "label": "(38, 0)"
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "constant-acceleration-e8",
+  "topic": "constant-acceleration",
+  "subtopic": "Velocity-time graphs",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "Two cars, $A$ and $B$, move in the same direction along a straight road, both at $20$ m s⁻¹. The front of $B$ is $62$ m behind the back of $A$. When $t = 0$, $A$ starts to brake, and slows down uniformly at $4$ m s⁻² until it stops. The driver of $B$ takes $1$ second to react, so $B$ keeps moving at $20$ m s⁻¹ for this time, then slows down uniformly at $2.5$ m s⁻² until it stops. The velocity-time graphs of the two cars are sketched. (a) Find the time that each car takes to stop, measured from $t = 0$. (b) Find the distance that each car travels from $t = 0$ until it stops. (c) Find the distance, in metres, between the front of $B$ and the back of $A$ when both cars have stopped. Give your answer to (c) as your answer.",
+  "answer": "$12$ m. (a) $A$ stops after $20 \\div 4 = 5$ s, and $B$ stops after $1 + 20 \\div 2.5 = 9$ s. (b) $A$ travels $\\tfrac{1}{2} \\times 5 \\times 20 = 50$ m, and $B$ travels $\\tfrac{1}{2}(1 + 9) \\times 20 = 100$ m. (c) $62 + 50 - 100 = 12$.",
+  "accept": {
+   "kind": "number",
+   "value": 12
+  },
+  "check": {
+   "kind": "value",
+   "expr": "62 + 20^2/(2*4) - (20*1 + 20^2/(2*2.5))"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    10.5
+   ],
+   "yRange": [
+    0,
+    25
+   ],
+   "curves": [
+    {
+     "expr": "20 - 4x",
+     "domain": [
+      0,
+      5
+     ],
+     "label": "A"
+    },
+    {
+     "expr": "20",
+     "domain": [
+      0,
+      1
+     ],
+     "dashed": true
+    },
+    {
+     "expr": "20 - 2.5(x - 1)",
+     "domain": [
+      1,
+      9
+     ],
+     "dashed": true,
+     "label": "B"
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "v"
+   },
+   "points": [
+    {
+     "x": 0,
+     "y": 20,
+     "label": "20"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "constant-acceleration-e9",
+  "topic": "constant-acceleration",
+  "subtopic": "Velocity-time graphs",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A particle $P$ moves along a straight line. It starts from rest at a point $O$ when $t = 0$, and accelerates uniformly until $t = 6$, when its velocity is $V$ m s⁻¹. It then moves with a different constant acceleration. Its velocity is zero when $t = 10$, and $P$ is back at $O$ when $t = T$. The velocity-time graph of the motion is sketched, where $t$ is in seconds. The greatest displacement of $P$ from $O$ in the positive direction is $60$ m. (a) Find the value of $V$. (b) Find the acceleration of $P$ for $6 < t < T$. (c) Find the value of $T$, giving your answer to 3 significant figures. (d) Find the speed of $P$ when it returns to $O$. Give your answer to (c) as your answer.",
+  "answer": "$T = 16.3$ (3 s.f.). (a) The displacement is greatest when $t = 10$, so $\\tfrac{1}{2} \\times 10V = 60$ and $V = 12$. (b) $-12 \\div 4 = -3$ m s⁻². (c) From rest at $t = 10$, $P$ moves back $60$ m: $\\tfrac{1}{2} \\times 3(T - 10)^2 = 60$, so $T - 10 = \\sqrt{40}$ and $T = 10 + 2\\sqrt{10} = 16.32\\ldots$ (d) $3\\sqrt{40} = 19.0$ m s⁻¹ (3 s.f.).",
+  "accept": {
+   "kind": "number",
+   "value": 16.32455532033676,
+   "sf": 3
+  },
+  "check": {
+   "kind": "roots",
+   "f": "60 - 1.5(x - 10)^2",
+   "range": [
+    10,
+    30
+   ]
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    18.5
+   ],
+   "yRange": [
+    -22,
+    16
+   ],
+   "curves": [
+    {
+     "expr": "2x",
+     "domain": [
+      0,
+      6
+     ]
+    },
+    {
+     "expr": "12 - 3(x - 6)",
+     "domain": [
+      6,
+      16.3246
+     ]
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "v"
+   },
+   "lines": [
+    {
+     "from": [
+      16.3246,
+      0
+     ],
+     "to": [
+      16.3246,
+      -18.9737
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": 6,
+     "y": 12,
+     "label": "(6, V)"
+    },
+    {
+     "x": 10,
+     "y": 0,
+     "label": "10"
+    },
+    {
+     "x": 16.3246,
+     "y": 0,
+     "label": "T"
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "constant-acceleration-e10",
+  "topic": "constant-acceleration",
+  "subtopic": "The constant acceleration formulae",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "A particle $P$ moves along a straight line with constant acceleration $-4$ m s⁻². When $t = 0$, $P$ passes through a point $O$ on the line with velocity $10$ m s⁻¹, where $t$ is in seconds. (a) Find the two values of $t$ for which $P$ has a displacement of $8$ m from $O$ in the positive direction. (b) Find the greatest displacement of $P$ from $O$ in the positive direction. (c) Find the total distance, in metres, that $P$ travels between $t = 0$ and $t = 4$. Give your answer to (c) as your answer.",
+  "answer": "$17$ m. (a) $10t - 2t^2 = 8$ gives $(t - 1)(t - 4) = 0$, so $t = 1$ or $t = 4$. (b) $0 = 10^2 - 8s$, so $s = 12.5$ m. (c) $P$ moves $12.5$ m out, then turns round and moves back $12.5 - 8 = 4.5$ m.",
+  "accept": {
+   "kind": "number",
+   "value": 17
+  },
+  "check": {
+   "kind": "value",
+   "expr": "10^2/(2*4) + 0.5*4*(4 - 10/4)^2"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "O"
+    },
+    {
+     "at": 8,
+     "label": "8 m from O"
+    }
+   ],
+   "bodyAt": 0,
+   "bodyLabel": "P",
+   "arrows": [
+    {
+     "at": 0,
+     "label": "10 m s⁻¹",
+     "dir": 1
+    },
+    {
+     "at": 0,
+     "label": "4 m s⁻²",
+     "dir": -1,
+     "kind": "acceleration"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "constant-acceleration-e11",
+  "topic": "constant-acceleration",
+  "subtopic": "The constant acceleration formulae",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "Two points $A$ and $B$ are $156$ m apart on a straight line. A particle $P$ leaves $A$ with speed $3$ m s⁻¹ and moves towards $B$ with constant acceleration $2$ m s⁻². Three seconds later, a particle $Q$ leaves $B$ with speed $5$ m s⁻¹ and moves towards $A$ with constant acceleration $1$ m s⁻². The particles meet $t$ seconds after $P$ leaves $A$. (a) Show that $3t^2 + 10t - 333 = 0$. (b) Find the distance from $A$, in metres, of the point where the particles meet. (c) Find the speed of $Q$ when they meet. Give your answer to (b) as your answer.",
+  "answer": "$108$ m. (a) $P$ has moved $3t + t^2$ and $Q$ has moved $5(t - 3) + \\tfrac{1}{2}(t - 3)^2$. These add up to $156$, so $\\tfrac{3}{2}t^2 + 5t - \\tfrac{21}{2} = 156$, which gives $3t^2 + 10t - 333 = 0$. (b) $(t - 9)(3t + 37) = 0$ and $t > 3$, so $t = 9$ and $P$ has moved $27 + 81 = 108$. (c) $5 + 1 \\times 6 = 11$ m s⁻¹.",
+  "accept": {
+   "kind": "number",
+   "value": 108
+  },
+  "check": {
+   "kind": "value",
+   "expr": "156 - (5*6 + 0.5*6^2)"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "A"
+    },
+    {
+     "at": 156,
+     "label": "B"
+    }
+   ],
+   "arrows": [
+    {
+     "at": 0,
+     "label": "P: 3 m s⁻¹",
+     "dir": 1
+    },
+    {
+     "at": 0,
+     "label": "2 m s⁻²",
+     "dir": 1,
+     "kind": "acceleration"
+    },
+    {
+     "at": 156,
+     "label": "Q: 5 m s⁻¹",
+     "dir": -1
+    },
+    {
+     "at": 156,
+     "label": "1 m s⁻²",
+     "dir": -1,
+     "kind": "acceleration"
+    }
+   ],
+   "gaps": [
+    {
+     "from": 0,
+     "to": 156,
+     "label": "156 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "constant-acceleration-e12",
+  "topic": "constant-acceleration",
+  "subtopic": "The constant acceleration formulae",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A train of length $112$ m moves along a straight horizontal track with constant acceleration $a$ m s⁻². The front of the train passes a signal with speed $10$ m s⁻¹, and the back of the train passes the signal $8$ s later. (a) Show that $a = 1$. (b) Find the speed of the train as its back passes the signal. The entrance to a tunnel is $238$ m beyond the signal, and the tunnel is $248$ m long. The train keeps the same acceleration throughout. (c) Find the speed of the train as its front enters the tunnel. (d) Find the length of time, in seconds, from when the front of the train enters the tunnel until the back of the train leaves it. Give your answer to (d) as your answer.",
+  "answer": "$12$ s. (a) The train moves $112$ m in $8$ s: $112 = 10 \\times 8 + \\tfrac{1}{2}a \\times 8^2$, so $32a = 32$. (b) $10 + 8 = 18$ m s⁻¹. (c) $v^2 = 10^2 + 2 \\times 238 = 576$, so $v = 24$ m s⁻¹. (d) The back leaves the tunnel when the train has moved $248 + 112 = 360$ m from when its front went in: $v^2 = 24^2 + 2 \\times 360 = 1296$, so $v = 36$ m s⁻¹ and $36 = 24 + t$.",
+  "accept": {
+   "kind": "number",
+   "value": 12
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(10^2 + 2*(238 + 248 + 112)) - sqrt(10^2 + 2*238)"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "signal"
+    },
+    {
+     "at": 238,
+     "label": "tunnel starts"
+    },
+    {
+     "at": 486,
+     "label": "tunnel ends"
+    }
+   ],
+   "bodyAt": 0,
+   "bodyLabel": "front of train",
+   "arrows": [
+    {
+     "at": 0,
+     "label": "10 m s⁻¹",
+     "dir": 1
+    }
+   ],
+   "gaps": [
+    {
+     "from": 0,
+     "to": 238,
+     "label": "238 m"
+    },
+    {
+     "from": 238,
+     "to": 486,
+     "label": "248 m"
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "constant-acceleration-e13",
+  "topic": "constant-acceleration",
+  "subtopic": "Vertical motion under gravity",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A toy rocket starts from rest on horizontal ground and rises vertically with constant acceleration $5$ m s⁻² for $4$ s. Its fuel then runs out, and it moves freely under gravity until it hits the ground. The rocket is modelled as a particle, with $g = 9.8$ m s⁻². (a) Find the speed and the height of the rocket when its fuel runs out. (b) Find the greatest height of the rocket above the ground, to 3 significant figures. (c) Find the total time, in seconds, from when the rocket starts to rise until it hits the ground, giving your answer to 3 significant figures. Give your answer to (c) as your answer.",
+  "answer": "$9.55$ s (3 s.f.). (a) $5 \\times 4 = 20$ m s⁻¹ and $\\tfrac{1}{2} \\times 5 \\times 4^2 = 40$ m. (b) It rises a further $\\dfrac{20^2}{2 \\times 9.8} = 20.4$ m, so the greatest height is $60.4$ m. (c) After the fuel runs out, $-40 = 20t - 4.9t^2$, so $t = \\dfrac{20 + \\sqrt{1184}}{9.8} = 5.552\\ldots$ The total time is $4 + 5.552\\ldots = 9.55$ s.",
+  "accept": {
+   "kind": "number",
+   "value": 9.551969496752093,
+   "sf": 3
+  },
+  "check": {
+   "kind": "roots",
+   "f": "40 + 20(x - 4) - 4.9(x - 4)^2",
+   "range": [
+    4,
+    30
+   ]
+  },
+  "diagram": {
+   "type": "motion",
+   "vertical": true,
+   "ground": "ground",
+   "points": [
+    {
+     "at": 0,
+     "label": "ground"
+    },
+    {
+     "at": 40,
+     "label": "fuel runs out"
+    },
+    {
+     "at": 60.4,
+     "label": "highest point"
+    }
+   ],
+   "gaps": [
+    {
+     "from": 0,
+     "to": 40,
+     "label": "4 s"
+    }
+   ],
+   "bodyAt": 0,
+   "arrows": [
+    {
+     "at": 0,
+     "label": "5 m s⁻²",
+     "dir": 1,
+     "kind": "acceleration"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "constant-acceleration-e14",
+  "topic": "constant-acceleration",
+  "subtopic": "Vertical motion under gravity",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "A stone is dropped from rest from the top of a vertical tower. On its way down it passes a window that is $1.96$ m high, taking $0.2$ s to fall from the top of the window to the bottom. It hits the horizontal ground $1.4$ s after it passes the bottom of the window. The stone moves freely under gravity, with $g = 9.8$ m s⁻². (a) Show that the speed of the stone at the top of the window is $8.82$ m s⁻¹. (b) Find the time that the stone takes to fall from the top of the tower to the top of the window. (c) Find the height of the tower, to 3 significant figures. A second stone is thrown vertically downwards from the top of the tower, $0.5$ s after the first stone is dropped. The two stones hit the ground at the same instant. (d) Find the speed with which the second stone is thrown, in m s⁻¹ to 3 significant figures. Give your answer to (d) as your answer.",
+  "answer": "$5.51$ m s⁻¹ (3 s.f.). (a) $1.96 = 0.2u + 4.9 \\times 0.2^2$, so $0.2u = 1.764$ and $u = 8.82$. (b) $8.82 \\div 9.8 = 0.9$ s. (c) The first stone falls for $0.9 + 0.2 + 1.4 = 2.5$ s, so the height is $4.9 \\times 2.5^2 = 30.625$, which is $30.6$ m (3 s.f.). (d) The second stone falls for $2$ s: $30.625 = 2u + 4.9 \\times 2^2$, so $u = 5.5125$.",
+  "accept": {
+   "kind": "number",
+   "value": 5.5125,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(4.9*((1.96/0.2 - 4.9*0.2)/9.8 + 0.2 + 1.4)^2 - 4.9*((1.96/0.2 - 4.9*0.2)/9.8 + 0.2 + 1.4 - 0.5)^2)/((1.96/0.2 - 4.9*0.2)/9.8 + 0.2 + 1.4 - 0.5)"
+  },
+  "diagram": {
+   "type": "motion",
+   "vertical": true,
+   "structure": "tower",
+   "ground": "ground",
+   "points": [
+    {
+     "at": 10,
+     "label": "top of tower"
+    },
+    {
+     "at": 7,
+     "label": "top of window"
+    },
+    {
+     "at": 4.5,
+     "label": "bottom of window"
+    },
+    {
+     "at": 0,
+     "label": "ground"
+    }
+   ],
+   "gaps": [
+    {
+     "from": 4.5,
+     "to": 7,
+     "label": "1.96 m"
+    },
+    {
+     "from": 0,
+     "to": 4.5,
+     "label": "1.4 s"
+    }
+   ],
+   "bodyAt": 10,
+   "bodyLabel": "stone, from rest"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ }
+]

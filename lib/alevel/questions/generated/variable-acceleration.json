@@ -1,0 +1,1056 @@
+[
+ {
+  "id": "variable-acceleration-w5",
+  "topic": "variable-acceleration",
+  "subtopic": "Functions of time",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "A particle $P$ moves along a straight line. At time $t$ seconds its displacement from a fixed point $O$ on the line is $s$ metres, where $s = t^3 - 5t^2 + 8$. Find the distance of $P$ from $O$ when $t = 3$.",
+  "answer": "$10$ m (the displacement is $-10$ m)",
+  "accept": {
+   "kind": "number",
+   "value": 10,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "abs(3^3 - 5*3^2 + 8)"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "O"
+    }
+   ],
+   "bodyAt": 1,
+   "bodyLabel": "P",
+   "gaps": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "s = t³ − 5t² + 8"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "variable-acceleration-w6",
+  "topic": "variable-acceleration",
+  "subtopic": "Using differentiation",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "A particle $P$ moves along a straight line. At time $t$ seconds its displacement from a fixed point $O$ on the line is $s$ metres, where $s = t^4 - 3t^3 + 7t$. Find the velocity of $P$ when $t = 2$, in m s⁻¹.",
+  "answer": "$3$ m s⁻¹",
+  "accept": {
+   "kind": "number",
+   "value": 3,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "gradient",
+   "f": "x^4 - 3x^3 + 7x",
+   "at": "2"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "O"
+    }
+   ],
+   "bodyAt": 1,
+   "bodyLabel": "P",
+   "gaps": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "s = t⁴ − 3t³ + 7t"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "variable-acceleration-w7",
+  "topic": "variable-acceleration",
+  "subtopic": "Maxima and minima problems",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "A particle $P$ moves along a straight line. At time $t$ seconds, $t \\geqslant 0$, its displacement from a fixed point $O$ on the line is $s$ metres, where $s = 12t - t^3$. Use calculus to find the greatest displacement of $P$ from $O$ in the positive direction, in metres.",
+  "answer": "$16$ m, when $t = 2$",
+  "accept": {
+   "kind": "number",
+   "value": 16,
+   "units": "m"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "12 - 3x^2",
+   "a": "0",
+   "b": "2"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "O"
+    }
+   ],
+   "bodyAt": 1,
+   "bodyLabel": "P",
+   "gaps": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "s = 12t − t³"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "variable-acceleration-w8",
+  "topic": "variable-acceleration",
+  "subtopic": "Maxima and minima problems",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "A particle $P$ moves along a straight line. Its velocity at time $t$ seconds, $t \\geqslant 0$, is $v$ m s⁻¹, where $v = 2t^3 - 54t + 130$. Use calculus to find the time at which the velocity of $P$ is least, in seconds.",
+  "answer": "$t = 3$",
+  "accept": {
+   "kind": "number",
+   "value": 3,
+   "units": "s"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(54/6)"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "O"
+    }
+   ],
+   "bodyAt": 1,
+   "bodyLabel": "P",
+   "arrows": [
+    {
+     "at": 1,
+     "label": "v = 2t³ − 54t + 130",
+     "dir": 1
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "variable-acceleration-w9",
+  "topic": "variable-acceleration",
+  "subtopic": "Using integration",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "A particle $P$ moves along a straight line. Its acceleration at time $t$ seconds is $a$ m s⁻², where $a = 3t^2 + 4t$. When $t = 0$, $P$ is at the point $O$ and its velocity is $5$ m s⁻¹. Find the velocity of $P$ when $t = 2$, in m s⁻¹.",
+  "answer": "$21$ m s⁻¹",
+  "accept": {
+   "kind": "number",
+   "value": 21,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "3x^2 + 4x + 5/2",
+   "a": "0",
+   "b": "2"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "O"
+    }
+   ],
+   "bodyAt": 0,
+   "bodyLabel": "P",
+   "arrows": [
+    {
+     "at": 0,
+     "label": "5 m s⁻¹ at t = 0",
+     "dir": 1
+    },
+    {
+     "at": 0,
+     "label": "a = 3t² + 4t",
+     "dir": 1,
+     "kind": "acceleration"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "variable-acceleration-w10",
+  "topic": "variable-acceleration",
+  "subtopic": "Using integration",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "A particle $P$ moves along a straight line. Its velocity at time $t$ seconds is $v$ m s⁻¹, where $v = 8t - 3t^2$. When $t = 0$, the displacement of $P$ from a fixed point $O$ on the line is $2$ m. The displacement of $P$ from $O$ at time $t$ seconds is $s$ metres. Find $s$ in terms of $t$.",
+  "answer": "$s = 4t^2 - t^3 + 2$",
+  "accept": {
+   "kind": "expression",
+   "expr": "4t^2 - t^3 + 2"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "O"
+    },
+    {
+     "at": 1,
+     "label": "t = 0"
+    }
+   ],
+   "bodyAt": 1,
+   "bodyLabel": "P",
+   "arrows": [
+    {
+     "at": 1,
+     "label": "v = 8t − 3t²",
+     "dir": 1
+    }
+   ],
+   "gaps": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "2 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "variable-acceleration-p5",
+  "topic": "variable-acceleration",
+  "subtopic": "Functions of time",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "A particle $P$ moves along a straight line. At time $t$ seconds, $t \\geqslant 0$, its displacement from a fixed point $O$ on the line is $s$ metres, where $s = 2t^3 - 15t^2 + 28t$. $P$ is at $O$ when $t = 0$. Find the two later times at which $P$ is at $O$.",
+  "answer": "$t = 3.5$, $t = 4$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "3.5",
+    "4"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "2x^3 - 15x^2 + 28x",
+   "range": [
+    0.5,
+    20
+   ]
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "O"
+    }
+   ],
+   "bodyAt": 1,
+   "bodyLabel": "P",
+   "gaps": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "s = 2t³ − 15t² + 28t"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "variable-acceleration-p6",
+  "topic": "variable-acceleration",
+  "subtopic": "Functions of time",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "A cyclist rides along a straight road. The cyclist's speed is $v$ m s⁻¹ at time $t$ seconds, where $v = \\dfrac{24t - 3t^2}{4}$ for $0 \\leqslant t \\leqslant 8$. The diagram shows the graph of $v$ against $t$ and the line $v = 9$. Find the number of seconds for which the cyclist's speed is greater than $9$ m s⁻¹.",
+  "answer": "$4$ seconds, from $t = 2$ to $t = 6$",
+  "accept": {
+   "kind": "number",
+   "value": 4,
+   "units": "s"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(24^2 - 4*3*36)/3"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    9.5
+   ],
+   "yRange": [
+    0,
+    14
+   ],
+   "curves": [
+    {
+     "expr": "(24x - 3x^2)/4",
+     "domain": [
+      0,
+      8
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "from": [
+      0,
+      9
+     ],
+     "to": [
+      8,
+      9
+     ],
+     "label": "v = 9"
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "v"
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "variable-acceleration-p7",
+  "topic": "variable-acceleration",
+  "subtopic": "Functions of time",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "A trolley $P$ moves along a straight track. At time $t$ seconds its displacement from a fixed point $O$ on the track is $s$ metres, where $s = kt^2 - t^3 + c$ and $k$ and $c$ are constants. When $t = 0$ the displacement is $5$ m, and when $t = 2$ the displacement is $21$ m. Find the displacement of the trolley from $O$ when $t = 4$, in metres.",
+  "answer": "$37$ m ($c = 5$ and $k = 6$)",
+  "accept": {
+   "kind": "number",
+   "value": 37,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "((21 - 5 + 2^3)/2^2)*4^2 - 4^3 + 5"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "O"
+    }
+   ],
+   "bodyAt": 1,
+   "bodyLabel": "P",
+   "gaps": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "s = kt² − t³ + c"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "variable-acceleration-p8",
+  "topic": "variable-acceleration",
+  "subtopic": "Using differentiation",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "A particle $P$ moves along a straight line. At time $t$ seconds its displacement from a fixed point $O$ on the line is $s$ metres, where $s = t^3 - 12t^2 + 50t$. Find the velocity of $P$, in m s⁻¹, at the instant when its acceleration is zero.",
+  "answer": "$2$ m s⁻¹, when $t = 4$",
+  "accept": {
+   "kind": "number",
+   "value": 2,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "3*(24/6)^2 - 24*(24/6) + 50"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "O"
+    }
+   ],
+   "bodyAt": 1,
+   "bodyLabel": "P",
+   "gaps": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "s = t³ − 12t² + 50t"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "variable-acceleration-p9",
+  "topic": "variable-acceleration",
+  "subtopic": "Using differentiation",
+  "set": "practice",
+  "marks": 6,
+  "calculator": false,
+  "question": "A particle $P$ moves along a straight line. At time $t$ seconds, $t \\geqslant 1$, its displacement from a fixed point $O$ on the line is $s$ metres, where $s = 4t + \\dfrac{36}{t}$. (a) Find the time at which $P$ is instantaneously at rest. (b) Find the exact acceleration of $P$ at this time, in m s⁻². Give your answer to (b) as your answer.",
+  "answer": "$\\dfrac{8}{3}$ m s⁻² ($P$ is at rest when $t = 3$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "8/3"
+  },
+  "check": {
+   "kind": "gradient",
+   "f": "4 - 36/x^2",
+   "at": "3"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "O"
+    }
+   ],
+   "bodyAt": 1,
+   "bodyLabel": "P",
+   "gaps": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "s = 4t + 36/t"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "variable-acceleration-p10",
+  "topic": "variable-acceleration",
+  "subtopic": "Maxima and minima problems",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "A drone flies vertically above level ground. Its height above the ground at time $t$ seconds is $h$ metres, where $h = 2 + 9t^2 - 2t^3$ for $0 \\leqslant t \\leqslant 4$. Use calculus to find the greatest height of the drone above the ground, in metres.",
+  "answer": "$29$ m, when $t = 3$",
+  "accept": {
+   "kind": "number",
+   "value": 29,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2 + 9*3^2 - 2*3^3"
+  },
+  "diagram": {
+   "type": "motion",
+   "vertical": true,
+   "ground": "ground",
+   "points": [
+    {
+     "at": 0,
+     "label": "ground"
+    }
+   ],
+   "bodyAt": 1,
+   "gaps": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "h"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "variable-acceleration-p11",
+  "topic": "variable-acceleration",
+  "subtopic": "Maxima and minima problems",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "A particle moves along a straight line. Its velocity at time $t$ seconds is $v$ m s⁻¹, where $v = 2t^2 - 12t + 8$ for $0 \\leqslant t \\leqslant 5$. The diagram shows the velocity-time graph. Use calculus to find the greatest speed of the particle, in m s⁻¹.",
+  "answer": "$10$ m s⁻¹, when $t = 3$ and the velocity is $-10$ m s⁻¹",
+  "accept": {
+   "kind": "number",
+   "value": 10,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "abs(2*3^2 - 12*3 + 8)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    5.5
+   ],
+   "yRange": [
+    -12,
+    10
+   ],
+   "curves": [
+    {
+     "expr": "2x^2 - 12x + 8",
+     "domain": [
+      0,
+      5
+     ]
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "v"
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "variable-acceleration-p12",
+  "topic": "variable-acceleration",
+  "subtopic": "Using integration",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "A particle $P$ moves along a straight line. Its velocity at time $t$ seconds, $t \\geqslant 0$, is $v$ m s⁻¹, where $v = 3\\sqrt{t} + 2t$. (a) Explain why $P$ does not change direction. (b) Find the distance travelled by $P$ between $t = 1$ and $t = 9$, in metres. Give your answer to (b) as your answer.",
+  "answer": "$132$ m ((a) $v$ is positive for all $t > 0$)",
+  "accept": {
+   "kind": "number",
+   "value": 132,
+   "units": "m"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "3sqrt(x) + 2x",
+   "a": "1",
+   "b": "9"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "t = 1"
+    },
+    {
+     "at": 1,
+     "label": "t = 9"
+    }
+   ],
+   "bodyAt": 0,
+   "bodyLabel": "P",
+   "arrows": [
+    {
+     "at": 0,
+     "label": "v = 3√t + 2t",
+     "dir": 1
+    }
+   ],
+   "gaps": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "?"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "variable-acceleration-e5",
+  "topic": "variable-acceleration",
+  "subtopic": "Functions of time",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "A sledge moves in a straight line across a field. At time $t$ seconds its velocity is $v$ m s⁻¹, where $v = 3t$ for $0 \\leqslant t \\leqslant 4$ and $v = \\dfrac{192}{t^2}$ for $t \\geqslant 4$. The diagram shows the velocity-time graph. (a) Show that both formulas give the same velocity when $t = 4$. (b) Find the distance the sledge travels in the first $4$ seconds. (c) Explain why, in this model, the sledge never comes to rest after it starts moving. (d) Find the length of time, in seconds, for which the velocity of the sledge is at least $3$ m s⁻¹. Give your answer to (d) as your answer.",
+  "answer": "$7$ seconds, from $t = 1$ to $t = 8$ ((a) both give $12$ m s⁻¹, (b) $24$ m, (c) $\\dfrac{192}{t^2}$ is never zero)",
+  "accept": {
+   "kind": "number",
+   "value": 7,
+   "units": "s"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(192/3) - 3/3"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    16
+   ],
+   "yRange": [
+    0,
+    14
+   ],
+   "curves": [
+    {
+     "expr": "3x",
+     "domain": [
+      0,
+      4
+     ]
+    },
+    {
+     "expr": "192/x^2",
+     "domain": [
+      4,
+      15
+     ]
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "v"
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "variable-acceleration-e6",
+  "topic": "variable-acceleration",
+  "subtopic": "Functions of time",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "Two particles, $P$ and $Q$, move along the same straight line. At time $t$ seconds, $t \\geqslant 0$, their displacements from a fixed point $O$ on the line are $p$ metres and $q$ metres, where $p = t^3 - 5t^2 + 10t + 2$ and $q = 3t^2 - 7t + 12$. (a) Find the distance between $P$ and $Q$ when $t = 0$. (b) Show that $P$ and $Q$ are at the same point when $t^3 - 8t^2 + 17t - 10 = 0$. (c) Show that $P$ and $Q$ are at the same point when $t = 1$, and find the other two times at which this happens. (d) Find the distance, in metres, between the point where $P$ and $Q$ first meet and the point where they last meet. Give your answer to (d) as your answer.",
+  "answer": "$44$ m ((a) $10$ m, (c) $t = 2$ and $t = 5$; they first meet $8$ m from $O$ and last meet $52$ m from $O$)",
+  "accept": {
+   "kind": "number",
+   "value": 44,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(3*5^2 - 7*5 + 12) - (3*1^2 - 7*1 + 12)"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "O"
+    },
+    {
+     "at": 1,
+     "label": "P"
+    },
+    {
+     "at": 2,
+     "label": "Q"
+    }
+   ],
+   "gaps": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "p"
+    },
+    {
+     "from": 0,
+     "to": 2,
+     "label": "q"
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "variable-acceleration-e7",
+  "topic": "variable-acceleration",
+  "subtopic": "Using differentiation",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "A particle $P$ of mass $0.5$ kg moves along a straight line. At time $t$ seconds, $t \\geqslant 0$, its displacement from a fixed point $O$ on the line is $s$ metres, where $s = t^4 - 8t^3 + 18t^2 + 5$. (a) Show that the velocity of $P$ is $4t(t - 3)^2$ m s⁻¹. (b) Explain why $P$ never moves in the negative direction. (c) Find the times at which the resultant force on $P$ is zero. (d) Find the resultant force on $P$ when $t = 4$, in newtons. Give your answer to (d) as your answer.",
+  "answer": "$18$ N ((b) for $t \\geqslant 0$, both $4t$ and $(t - 3)^2$ are never negative; (c) $t = 1$ and $t = 3$)",
+  "accept": {
+   "kind": "number",
+   "value": 18,
+   "units": "N"
+  },
+  "check": {
+   "kind": "gradient",
+   "f": "0.5*4x*(x - 3)^2",
+   "at": "4"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "O"
+    }
+   ],
+   "bodyAt": 1,
+   "bodyLabel": "P",
+   "gaps": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "s = t⁴ − 8t³ + 18t² + 5"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "variable-acceleration-e8",
+  "topic": "variable-acceleration",
+  "subtopic": "Using differentiation",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A lift moves vertically upwards from rest at the ground floor to rest at its next stop. Its height above the ground floor $t$ seconds after it starts is $h$ metres, where $h = 0.6t^2 - 0.04t^3$ for $0 \\leqslant t \\leqslant T$, and $T$ seconds is the time taken to reach the next stop. (a) Find the value of $T$. (b) Find the height of the next stop above the ground floor. (c) A passenger of mass $65$ kg stands in the lift. Taking $g = 9.8$ m s⁻², find the force that the floor of the lift exerts on the passenger when $t = 2$, in newtons to 3 significant figures. Give your answer to (c) as your answer.",
+  "answer": "$684$ N ((a) $T = 10$, (b) $20$ m; the acceleration when $t = 2$ is $0.72$ m s⁻²)",
+  "accept": {
+   "kind": "number",
+   "value": 683.8,
+   "sf": 3,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "65*(9.8 + 2*0.6 - 6*0.04*2)"
+  },
+  "diagram": {
+   "type": "motion",
+   "vertical": true,
+   "points": [
+    {
+     "at": 0,
+     "label": "ground floor"
+    },
+    {
+     "at": 1,
+     "label": "next stop"
+    }
+   ],
+   "bodyAt": 0.5,
+   "arrows": [
+    {
+     "at": 0.5,
+     "label": "v",
+     "dir": 1
+    }
+   ],
+   "gaps": [
+    {
+     "from": 0,
+     "to": 0.5,
+     "label": "h"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "variable-acceleration-e9",
+  "topic": "variable-acceleration",
+  "subtopic": "Using differentiation",
+  "set": "exam",
+  "marks": 10,
+  "calculator": false,
+  "question": "A particle $P$ moves along a straight line. At time $t$ seconds, $t \\geqslant 0$, its displacement from a fixed point $O$ on the line is $s$ metres, where $s = 2t^3 - 15t^2 + 24t$. (a) Find the times at which $P$ is instantaneously at rest. (b) Find the speed of $P$ at the instant when its acceleration is zero. (c) Find the total distance travelled by $P$ in the first $5$ seconds, in metres. Give your answer to (c) as your answer.",
+  "answer": "$49$ m ((a) $t = 1$ and $t = 4$, (b) $13.5$ m s⁻¹)",
+  "accept": {
+   "kind": "number",
+   "value": 49,
+   "units": "m"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "abs(6x^2 - 30x + 24)",
+   "a": "0",
+   "b": "5"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "O"
+    }
+   ],
+   "bodyAt": 1,
+   "bodyLabel": "P",
+   "gaps": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "s = 2t³ − 15t² + 24t"
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "variable-acceleration-e10",
+  "topic": "variable-acceleration",
+  "subtopic": "Maxima and minima problems",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "A tram travels along a straight track from rest at one stop to rest at the next. Its speed $t$ seconds after it leaves the first stop is $v$ m s⁻¹, where $v = \\dfrac{t^2(12 - t)}{16}$ for $0 \\leqslant t \\leqslant 12$. The diagram shows the velocity-time graph. (a) Find the greatest speed of the tram. (b) Find an expression for the acceleration of the tram at time $t$. (c) Use calculus to find the greatest acceleration of the tram, in m s⁻². Give your answer to (c) as your answer.",
+  "answer": "$3$ m s⁻², when $t = 4$ ((a) $16$ m s⁻¹, (b) $\\dfrac{24t - 3t^2}{16}$ m s⁻²)",
+  "accept": {
+   "kind": "number",
+   "value": 3,
+   "units": "m s^-2"
+  },
+  "check": {
+   "kind": "gradient",
+   "f": "x^2*(12 - x)/16",
+   "at": "4"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    13
+   ],
+   "yRange": [
+    0,
+    18
+   ],
+   "curves": [
+    {
+     "expr": "x^2*(12 - x)/16",
+     "domain": [
+      0,
+      12
+     ]
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "v"
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "variable-acceleration-e11",
+  "topic": "variable-acceleration",
+  "subtopic": "Maxima and minima problems",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "Two particles, $P$ and $Q$, move along the same straight line. At time $t$ seconds, $0 \\leqslant t \\leqslant 6$, their displacements from a fixed point $O$ on the line are $p$ metres and $q$ metres, where $p = 15t^2 + 6t$ and $q = 2t^3 + 30t + 40$. (a) Show that $q - p = 2t^3 - 15t^2 + 24t + 40$. (b) Find the values of $t$ for which $q - p$ has a stationary value. (c) Find the least distance between $P$ and $Q$ for $0 \\leqslant t \\leqslant 6$, in metres, showing that it is the least. Give your answer to (c) as your answer.",
+  "answer": "$24$ m, when $t = 4$ ((b) $t = 1$ and $t = 4$; at the ends, $t = 0$ gives $40$ m and $t = 6$ gives $76$ m)",
+  "accept": {
+   "kind": "number",
+   "value": 24,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(2*4^3 + 30*4 + 40) - (15*4^2 + 6*4)"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "O"
+    },
+    {
+     "at": 1,
+     "label": "P"
+    },
+    {
+     "at": 2,
+     "label": "Q"
+    }
+   ],
+   "gaps": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "p"
+    },
+    {
+     "from": 0,
+     "to": 2,
+     "label": "q"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "variable-acceleration-e12",
+  "topic": "variable-acceleration",
+  "subtopic": "Maxima and minima problems",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "A particle $P$ moves along a straight line. Its velocity at time $t$ seconds is $v$ m s⁻¹, where $v = 2t^3 - 15t^2 + 36t - 10$ for $0 \\leqslant t \\leqslant 4$. (a) Find an expression for the acceleration of $P$ at time $t$. (b) Find the times at which the acceleration of $P$ is zero. (c) Determine whether $v$ has a local maximum or a local minimum at each of these times. (d) Find the greatest speed of $P$ for $0 \\leqslant t \\leqslant 4$, in m s⁻¹, justifying your answer. Give your answer to (d) as your answer.",
+  "answer": "$22$ m s⁻¹, when $t = 4$ ((a) $6t^2 - 30t + 36$ m s⁻², (b) $t = 2$ and $t = 3$, (c) a maximum of $18$ m s⁻¹ at $t = 2$ and a minimum of $17$ m s⁻¹ at $t = 3$; when $t = 0$ the speed is $10$ m s⁻¹)",
+  "accept": {
+   "kind": "number",
+   "value": 22,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*4^3 - 15*4^2 + 36*4 - 10"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "O"
+    }
+   ],
+   "bodyAt": 1,
+   "bodyLabel": "P",
+   "arrows": [
+    {
+     "at": 1,
+     "label": "v",
+     "dir": 1
+    },
+    {
+     "at": 1,
+     "label": "a",
+     "dir": 1,
+     "kind": "acceleration"
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "variable-acceleration-e13",
+  "topic": "variable-acceleration",
+  "subtopic": "Using integration",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "A particle $P$ moves along a straight line. At time $t$ seconds, $t \\geqslant 0$, its acceleration is $(12 - 6t)$ m s⁻². When $t = 0$, $P$ passes through the fixed point $O$ with velocity $15$ m s⁻¹. (a) Find an expression for the velocity of $P$ at time $t$. (b) Find the time at which $P$ is instantaneously at rest. (c) Find the total distance travelled by $P$ in the first $6$ seconds, in metres. Give your answer to (c) as your answer.",
+  "answer": "$110$ m ((a) $15 + 12t - 3t^2$ m s⁻¹, (b) $t = 5$)",
+  "accept": {
+   "kind": "number",
+   "value": 110,
+   "units": "m"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "abs(15 + 12x - 3x^2)",
+   "a": "0",
+   "b": "6"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "O"
+    }
+   ],
+   "bodyAt": 0,
+   "bodyLabel": "P",
+   "arrows": [
+    {
+     "at": 0,
+     "label": "15 m s⁻¹ at t = 0",
+     "dir": 1
+    },
+    {
+     "at": 0,
+     "label": "a = 12 − 6t",
+     "dir": 1,
+     "kind": "acceleration"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "variable-acceleration-e14",
+  "topic": "variable-acceleration",
+  "subtopic": "Using integration",
+  "set": "exam",
+  "marks": 10,
+  "calculator": false,
+  "question": "A particle $P$ moves along a straight line through the points $A$ and $B$. At time $t$ seconds, $t \\geqslant 0$, its acceleration in the direction from $A$ to $B$ is $(k - 3t)$ m s⁻², where $k$ is a constant. $P$ starts from rest at $A$ when $t = 0$ and is next at rest at $B$ when $t = 8$. (a) Show that $k = 12$. (b) Find the distance $AB$. (c) After reaching $B$, $P$ moves back towards $A$. Find the speed of $P$ at the instant when it returns to $A$, in m s⁻¹. Give your answer to (c) as your answer.",
+  "answer": "$72$ m s⁻¹, when $t = 12$ ((b) $AB = 128$ m)",
+  "accept": {
+   "kind": "number",
+   "value": 72,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "abs(12*12 - 1.5*12^2)"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "A"
+    },
+    {
+     "at": 1,
+     "label": "B"
+    }
+   ],
+   "bodyAt": 0,
+   "bodyLabel": "P",
+   "arrows": [
+    {
+     "at": 0,
+     "label": "a = k − 3t",
+     "dir": 1,
+     "kind": "acceleration"
+    }
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ }
+]

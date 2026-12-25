@@ -1,0 +1,1098 @@
+[
+ {
+  "id": "projectiles-w5",
+  "topic": "projectiles",
+  "subtopic": "Horizontal projection",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": true,
+  "question": "A marble rolls off the flat top of a tall wooden block, which has vertical sides and stands on horizontal ground. The marble leaves the edge of the block horizontally with speed $1.5$ m s⁻¹ and lands on the ground $0.6$ m from the foot of the block. The marble is modelled as a particle moving freely under gravity. Taking $g = 9.8$ m s⁻², find the height of the block, in metres.",
+  "answer": "$0.784$ m (the marble falls for $0.4$ s)",
+  "accept": {
+   "kind": "number",
+   "value": 0.784,
+   "sf": 3,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.5*9.8*(0.6/1.5)^2"
+  },
+  "diagram": {
+   "type": "projectile",
+   "u": 1.5,
+   "angle": 0,
+   "height": 0.7,
+   "from": "tower",
+   "uLabel": "1.5 m s⁻¹",
+   "heightLabel": "h",
+   "rangeLabel": "0.6 m"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-w6",
+  "topic": "projectiles",
+  "subtopic": "Horizontal projection",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": true,
+  "question": "A drone is flying horizontally at $14$ m s⁻¹ when it releases a small parcel. The parcel is modelled as a particle moving freely under gravity, and it is still in the air $2.5$ s after it is released. Taking $g = 9.8$ m s⁻², find the speed of the parcel $2.5$ s after it is released, in m s⁻¹ to 3 significant figures.",
+  "answer": "$28.2$ m s⁻¹ (its vertical velocity is $24.5$ m s⁻¹ downwards)",
+  "accept": {
+   "kind": "number",
+   "value": 28.217902119044922,
+   "sf": 3,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(14^2 + (9.8*2.5)^2)"
+  },
+  "diagram": {
+   "type": "projectile",
+   "u": 14,
+   "angle": 0,
+   "height": 45,
+   "uLabel": "14 m s⁻¹",
+   "mark": {
+    "x": 35,
+    "label": "2.5 s"
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-w7",
+  "topic": "projectiles",
+  "subtopic": "Projection at any angle",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": true,
+  "question": "A ball is thrown from a point on horizontal ground with speed $18$ m s⁻¹ at $50^\\circ$ above the horizontal. It is modelled as a particle moving freely under gravity. Taking $g = 9.8$ m s⁻², find the greatest height of the ball above the ground, in metres to 3 significant figures.",
+  "answer": "$9.70$ m",
+  "accept": {
+   "kind": "number",
+   "value": 9.700561468471566,
+   "sf": 3,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(18*sin(50*pi/180))^2/(2*9.8)"
+  },
+  "diagram": {
+   "type": "projectile",
+   "u": 18,
+   "angle": 50,
+   "uLabel": "18 m s⁻¹",
+   "maxHeightLabel": "H"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-w8",
+  "topic": "projectiles",
+  "subtopic": "Projection at any angle",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "A particle is projected from a point on horizontal ground with speed $32$ m s⁻¹ at $60^\\circ$ above the horizontal. It moves freely under gravity until it lands. Find the least speed of the particle during its flight, in m s⁻¹.",
+  "answer": "$16$ m s⁻¹ (at the highest point, where the vertical velocity is zero)",
+  "accept": {
+   "kind": "number",
+   "value": 16,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "32*cos(pi/3)"
+  },
+  "diagram": {
+   "type": "projectile",
+   "u": 32,
+   "angle": 60,
+   "uLabel": "32 m s⁻¹"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-w9",
+  "topic": "projectiles",
+  "subtopic": "Projectile motion formulae",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "A particle projected from horizontal ground with speed $u$ at an angle $\\alpha$ above the horizontal has range $R = \\dfrac{u^2\\sin 2\\alpha}{g}$ on the ground. Taking $g = 9.8$ m s⁻², find the range, in metres, when $u = 28$ m s⁻¹ and $\\alpha = 15^\\circ$.",
+  "answer": "$R = 40$ m",
+  "accept": {
+   "kind": "number",
+   "value": 40,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*28*sin(pi/12)*28*cos(pi/12)/9.8"
+  },
+  "diagram": {
+   "type": "projectile",
+   "u": 28,
+   "angle": 15,
+   "uLabel": "28 m s⁻¹",
+   "rangeLabel": "R"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-w10",
+  "topic": "projectiles",
+  "subtopic": "Projectile motion formulae",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": true,
+  "question": "A ball kicked from horizontal ground with speed $u$ m s⁻¹ at an angle $\\alpha$ above the horizontal first lands a distance $\\dfrac{u^2\\sin 2\\alpha}{g}$ away on the same ground. Taking $g = 9.8$ m s⁻², find the least speed with which the ball can be kicked if it is to land $90$ m away, in m s⁻¹ to 3 significant figures.",
+  "answer": "$29.7$ m s⁻¹ (the least speed is when $\\sin 2\\alpha = 1$)",
+  "accept": {
+   "kind": "number",
+   "value": 29.698484809834994,
+   "sf": 3,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(90*9.8)"
+  },
+  "diagram": {
+   "type": "projectile",
+   "u": 26,
+   "angle": 40,
+   "uLabel": "u",
+   "angleLabel": "α",
+   "rangeLabel": "90 m"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-p5",
+  "topic": "projectiles",
+  "subtopic": "Horizontal projection",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "Two stones, $P$ and $Q$, are thrown horizontally in the same direction from the top of a vertical tower standing on horizontal ground. $P$ is thrown with speed $5$ m s⁻¹ and $Q$ with speed $8.5$ m s⁻¹. The stones land $7.35$ m apart. The stones are modelled as particles moving freely under gravity. Take $g = 9.8$ m s⁻². (a) Explain why the two stones take the same time to reach the ground, and find this time. (b) Find the height of the tower, in metres to 3 significant figures. Give your answer to (b) as your answer.",
+  "answer": "$21.6$ m (both start with no vertical velocity and fall the same height, so both take $2.1$ s)",
+  "accept": {
+   "kind": "number",
+   "value": 21.609,
+   "sf": 3,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "4.9*(7.35/(8.5 - 5))^2"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    9.5
+   ],
+   "yRange": [
+    0,
+    1.2
+   ],
+   "curves": [
+    {
+     "expr": "1 - (x/5)^2",
+     "label": "P",
+     "domain": [
+      0,
+      5
+     ]
+    },
+    {
+     "expr": "1 - (x/8.5)^2",
+     "label": "Q",
+     "domain": [
+      0,
+      8.5
+     ]
+    }
+   ],
+   "axes": {
+    "x": "",
+    "y": "tower"
+   },
+   "lines": [
+    {
+     "from": [
+      5,
+      0.06
+     ],
+     "to": [
+      8.5,
+      0.06
+     ],
+     "label": "7.35 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-p6",
+  "topic": "projectiles",
+  "subtopic": "Horizontal projection",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "A stone is thrown horizontally with speed $10.5$ m s⁻¹ from the top of a vertical cliff. It hits the sea when it is moving at an angle $\\alpha$ below the horizontal, where $\\tan\\alpha = \\dfrac{8}{3}$. The stone is modelled as a particle moving freely under gravity. Taking $g = 9.8$ m s⁻², find the height of the cliff above the sea, in metres.",
+  "answer": "$40$ m (the vertical velocity at the sea is $28$ m s⁻¹)",
+  "accept": {
+   "kind": "number",
+   "value": 40,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(10.5*8/3)^2/(2*9.8)"
+  },
+  "diagram": {
+   "type": "projectile",
+   "u": 10.5,
+   "angle": 0,
+   "height": 34,
+   "from": "cliff",
+   "below": "sea",
+   "uLabel": "10.5 m s⁻¹",
+   "heightLabel": "h"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-p7",
+  "topic": "projectiles",
+  "subtopic": "Horizontal and vertical components",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "A particle is projected from a point on horizontal ground with speed $35$ m s⁻¹ at an angle $\\alpha$ above the horizontal, where $\\sin\\alpha = \\dfrac{4}{5}$. It moves freely under gravity, with $g = 9.8$ m s⁻². (a) Find the horizontal and vertical components of its initial velocity. (b) Find the length of time for which the speed of the particle is less than $29$ m s⁻¹, in seconds to 3 significant figures. Give your answer to (b) as your answer.",
+  "answer": "$4.08$ s (the components are $21$ m s⁻¹ and $28$ m s⁻¹; the vertical velocity is between $20$ and $-20$ m s⁻¹)",
+  "accept": {
+   "kind": "number",
+   "value": 4.081632653061225,
+   "sf": 3,
+   "units": "s"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*sqrt(29^2 - (35*3/5)^2)/9.8"
+  },
+  "diagram": {
+   "type": "projectile",
+   "u": 35,
+   "angle": 53.13,
+   "uLabel": "35 m s⁻¹",
+   "angleLabel": "α"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-p8",
+  "topic": "projectiles",
+  "subtopic": "Horizontal and vertical components",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "A ball is thrown from a point $O$ with speed $u$ m s⁻¹ at an angle $\\theta$ above the horizontal. Two seconds later the ball is still rising. At that instant its velocity has a horizontal component of $15$ m s⁻¹ and a vertical component of $3.4$ m s⁻¹ upwards. The ball is modelled as a particle moving freely under gravity, with $g = 9.8$ m s⁻². (a) Find the vertical component of the velocity with which the ball was thrown. (b) Find $\\theta$, in degrees to 3 significant figures. Give your answer to (b) as your answer.",
+  "answer": "$56.9^\\circ$ (the vertical component is $23$ m s⁻¹)",
+  "accept": {
+   "kind": "number",
+   "value": 56.88865803962798,
+   "sf": 3,
+   "units": "°"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "atan((3.4 + 9.8*2)/15)*180/pi"
+  },
+  "diagram": {
+   "type": "vectors",
+   "axes": {
+    "x": "",
+    "y": "up"
+   },
+   "arrows": [
+    {
+     "to": [
+      15,
+      0
+     ],
+     "label": "15 m s⁻¹",
+     "kind": "velocity"
+    },
+    {
+     "from": [
+      15,
+      0
+     ],
+     "to": [
+      15,
+      3.4
+     ],
+     "label": "3.4 m s⁻¹",
+     "kind": "velocity"
+    },
+    {
+     "to": [
+      15,
+      3.4
+     ],
+     "label": "velocity after 2 s",
+     "kind": "result"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-p9",
+  "topic": "projectiles",
+  "subtopic": "Projection at any angle",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "A particle is projected from a point $O$ on horizontal ground with speed $21$ m s⁻¹ at an acute angle $\\theta$ above the horizontal. It moves freely under gravity, with $g = 9.8$ m s⁻², and its greatest height above the ground is $10$ m. (a) Show that $\\sin\\theta = \\dfrac{2}{3}$. (b) Find the horizontal distance of the particle from $O$ when it is at its greatest height, in metres to 3 significant figures. Give your answer to (b) as your answer.",
+  "answer": "$22.4$ m",
+  "accept": {
+   "kind": "number",
+   "value": 22.360679774997898,
+   "sf": 3,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "21*sqrt(1 - (2/3)^2)*21*(2/3)/9.8"
+  },
+  "diagram": {
+   "type": "projectile",
+   "u": 21,
+   "angle": 41.8,
+   "uLabel": "21 m s⁻¹",
+   "angleLabel": "θ",
+   "start": "O",
+   "maxHeightLabel": "10 m"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-p10",
+  "topic": "projectiles",
+  "subtopic": "Projection at any angle",
+  "set": "practice",
+  "marks": 6,
+  "calculator": true,
+  "question": "A golf ball is hit from a point $O$ with speed $u$ m s⁻¹ at $35^\\circ$ above the horizontal. On its way down it lands at a point $P$ on a raised green. $P$ is a horizontal distance of $90$ m from $O$ and is $5$ m higher than $O$. The ball is modelled as a particle moving freely under gravity. Taking $g = 9.8$ m s⁻², find the value of $u$, to 3 significant figures.",
+  "answer": "$u = 31.9$",
+  "accept": {
+   "kind": "number",
+   "value": 31.929499720936487,
+   "sf": 3,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "90/(cos(35*pi/180)*sqrt((90*tan(35*pi/180) - 5)/4.9))"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    108
+   ],
+   "yRange": [
+    0,
+    19
+   ],
+   "curves": [
+    {
+     "expr": "0.70021x - 0.0071628x^2",
+     "domain": [
+      0,
+      90
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": 90,
+     "y": 5,
+     "label": "P"
+    }
+   ],
+   "lines": [
+    {
+     "from": [
+      80,
+      5
+     ],
+     "to": [
+      104,
+      5
+     ]
+    }
+   ],
+   "axes": {
+    "x": "x",
+    "y": "y"
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-p11",
+  "topic": "projectiles",
+  "subtopic": "Projectile motion formulae",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "A particle is projected from the origin $O$ on horizontal ground with speed $u$ m s⁻¹ at an angle $\\alpha$ above the horizontal. Its path has equation $y = 2x - \\dfrac{x^2}{8}$, where $x$ metres and $y$ metres are its horizontal and vertical distances from $O$. The particle moves freely under gravity, with $g = 9.8$ m s⁻². (a) Write down the value of $\\tan\\alpha$. (b) Find the value of $u$. Give your answer to (b) as your answer.",
+  "answer": "$u = 14$ ($\\tan\\alpha = 2$, and $\\dfrac{g(1 + \\tan^2\\alpha)}{2u^2} = \\dfrac{1}{8}$)",
+  "accept": {
+   "kind": "number",
+   "value": 14,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(8*9.8*(1 + 2^2)/2)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    18
+   ],
+   "yRange": [
+    0,
+    9.5
+   ],
+   "curves": [
+    {
+     "expr": "2x - x^2/8",
+     "label": "path",
+     "domain": [
+      0,
+      16
+     ]
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-p12",
+  "topic": "projectiles",
+  "subtopic": "Projectile motion formulae",
+  "set": "practice",
+  "marks": 6,
+  "calculator": true,
+  "question": "A particle is projected from a point on horizontal ground with speed $u$ at an angle $\\alpha$ above the horizontal, and moves freely under gravity. Its greatest height above the ground is $H$ and its range on the ground is $D$. (a) Find $H$ and $D$ in terms of $u$, $\\alpha$ and $g$. (b) Show that $D\\tan\\alpha = 4H$. (c) Given that $D = 5H$, find $\\alpha$, in degrees to 1 decimal place. Give your answer to (c) as your answer.",
+  "answer": "$38.7^\\circ$ ((a) $H = \\dfrac{u^2\\sin^2\\alpha}{2g}$ and $D = \\dfrac{2u^2\\sin\\alpha\\cos\\alpha}{g}$)",
+  "accept": {
+   "kind": "number",
+   "value": 38.659808254090095,
+   "dp": 1,
+   "units": "°"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "atan(4/5)*180/pi"
+  },
+  "diagram": {
+   "type": "projectile",
+   "u": 20,
+   "angle": 45,
+   "uLabel": "u",
+   "angleLabel": "α",
+   "maxHeightLabel": "H",
+   "rangeLabel": "D"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-e5",
+  "topic": "projectiles",
+  "subtopic": "Horizontal projection",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "An aeroplane flies horizontally at a constant speed of $55$ m s⁻¹, at a height of $122.5$ m above horizontal ground. It releases a crate of supplies. The crate is modelled as a particle moving freely under gravity, with $g = 9.8$ m s⁻². (a) Find the time taken for the crate to reach the ground. (b) Find the horizontal distance the crate travels before it lands. (c) Find the speed of the crate as it reaches the ground, to 3 significant figures. (d) On another run, the aeroplane flies in the same way, but the crate must land on a truck. The truck moves along the ground at a constant $14$ m s⁻¹, in the same direction as the aeroplane and directly below its path. Ignoring the size of the truck, find how far ahead of the aeroplane, horizontally, the truck must be when the crate is released. Give your answer to (d), in metres, as your answer.",
+  "answer": "$205$ m ((a) $5$ s, (b) $275$ m, (c) $73.7$ m s⁻¹)",
+  "accept": {
+   "kind": "number",
+   "value": 205,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(55 - 14)*sqrt(2*122.5/9.8)"
+  },
+  "diagram": {
+   "type": "projectile",
+   "u": 55,
+   "angle": 0,
+   "height": 122.5,
+   "uLabel": "55 m s⁻¹",
+   "rangeLabel": "R"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-e6",
+  "topic": "projectiles",
+  "subtopic": "Horizontal projection",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "A tennis player hits a ball horizontally from the point $A$, which is $2.5$ m above horizontal ground, towards a net. The ball is hit with speed $U$ m s⁻¹, at right angles to the net. The top of the net is $0.9$ m above the ground, and the net is a horizontal distance of $12$ m from $A$. The ball is modelled as a particle moving freely under gravity, with $g = 9.8$ m s⁻². (a) Show that the ball reaches the ground $\\dfrac{5}{7}$ s after it is hit, if it passes over the net. (b) Show that the ball passes over the net only if $U$ is greater than $21$. (c) In the case $U = 24$, find the angle that the ball's path makes with the ground as it lands, to 1 decimal place. (d) The ball must pass over the net and land no more than $6.5$ m beyond it. Find the greatest possible value of $U$. Give your answer to (d) as your answer.",
+  "answer": "$25.9$ ((c) $16.3^\\circ$)",
+  "accept": {
+   "kind": "number",
+   "value": 25.9,
+   "sf": 3,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(12 + 6.5)/sqrt(2.5/4.9)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    19
+   ],
+   "yRange": [
+    0,
+    3.2
+   ],
+   "curves": [
+    {
+     "expr": "2.5 - x^2/115",
+     "domain": [
+      0,
+      16.95
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 2.5,
+     "label": "A"
+    }
+   ],
+   "lines": [
+    {
+     "from": [
+      12,
+      0
+     ],
+     "to": [
+      12,
+      0.9
+     ],
+     "label": "net"
+    }
+   ],
+   "axes": {
+    "x": "x",
+    "y": "y"
+   }
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "projectiles-e7",
+  "topic": "projectiles",
+  "subtopic": "Horizontal and vertical components",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "A ball is kicked from a point $O$ on horizontal ground. Its initial velocity has a horizontal component of $12$ m s⁻¹ and a vertical component of $17.15$ m s⁻¹ upwards. The ball passes through two points, $A$ and then $B$, which are both $14.7$ m above the ground. The ball is modelled as a particle moving freely under gravity, with $g = 9.8$ m s⁻². (a) Show that the times, $t$ seconds, at which the ball is at $A$ and at $B$ satisfy $2t^2 - 7t + 6 = 0$. (b) Find the angle that the ball's path makes with the horizontal at $A$, in degrees to 3 significant figures. (c) Find the distance $AB$, in metres. Give your answer to (c) as your answer.",
+  "answer": "$AB = 6$ m (the times are $1.5$ s and $2$ s; (b) $11.5^\\circ$)",
+  "accept": {
+   "kind": "number",
+   "value": 6,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "12*2*sqrt(17.15^2 - 2*9.8*14.7)/9.8"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    11
+   ],
+   "yRange": [
+    0,
+    3.7
+   ],
+   "curves": [
+    {
+     "expr": "1.2x - 0.12x^2",
+     "domain": [
+      0,
+      10
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": 3.5,
+     "y": 2.73,
+     "label": "A"
+    },
+    {
+     "x": 6.5,
+     "y": 2.73,
+     "label": "B"
+    }
+   ],
+   "axes": {
+    "x": "x",
+    "y": "y"
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-e8",
+  "topic": "projectiles",
+  "subtopic": "Horizontal and vertical components",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A stone is thrown from a point $A$, which is $30$ m above horizontal ground. It is thrown with speed $13$ m s⁻¹ at an angle $\\alpha$ below the horizontal, where $\\tan\\alpha = \\dfrac{5}{12}$. The stone is modelled as a particle moving freely under gravity, with $g = 9.8$ m s⁻². (a) Find the horizontal and vertical components of the velocity with which the stone is thrown. (b) Find the time taken for the stone to reach the ground. (c) Find the horizontal distance the stone travels. (d) Find the angle that the path of the stone makes with the ground as it lands, in degrees to 3 significant figures. Give your answer to (d) as your answer.",
+  "answer": "$64.1^\\circ$ ((a) $12$ m s⁻¹ and $5$ m s⁻¹ downwards, (b) $2.02$ s, (c) $24.2$ m)",
+  "accept": {
+   "kind": "number",
+   "value": 64.14167160344341,
+   "sf": 3,
+   "units": "°"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "atan(sqrt((13*5/13)^2 + 2*9.8*30)/(13*12/13))*180/pi"
+  },
+  "diagram": {
+   "type": "vectors",
+   "axes": {
+    "x": "",
+    "y": ""
+   },
+   "points": [
+    {
+     "x": 0,
+     "y": 30,
+     "label": "A"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      0,
+      30
+     ],
+     "to": [
+      12,
+      25
+     ],
+     "label": "13 m s⁻¹",
+     "kind": "velocity"
+    }
+   ],
+   "path": {
+    "x": "24t",
+    "y": "30 - 10t - 20t^2",
+    "t": [
+     0,
+     1
+    ]
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-e9",
+  "topic": "projectiles",
+  "subtopic": "Horizontal and vertical components",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "The points $A$ and $B$ lie on horizontal ground, $45$ m apart. At the same instant, ball $P$ is thrown from $A$ towards $B$ with speed $20$ m s⁻¹ at $50^\\circ$ above the horizontal, and ball $Q$ is thrown from $B$ towards $A$ with speed $v$ m s⁻¹ at $35^\\circ$ above the horizontal. The balls move in the same vertical plane and collide in the air. They are modelled as particles moving freely under gravity, with $g = 9.8$ m s⁻². (a) Explain why the vertical components of the two initial velocities must be equal, and find the value of $v$. (b) Find the time between the balls being thrown and the collision. (c) Find the height above the ground at which the balls collide, in metres to 3 significant figures. Give your answer to (c) as your answer.",
+  "answer": "$11.6$ m ((a) the balls are always at the same height as each other, and $v = 26.7$; (b) $1.30$ s)",
+  "accept": {
+   "kind": "number",
+   "value": 11.62438103050988,
+   "sf": 3,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "20*sin(50*pi/180)*45/(20*sin(50*pi/180)*(1/tan(50*pi/180) + 1/tan(35*pi/180))) - 4.9*(45/(20*sin(50*pi/180)*(1/tan(50*pi/180) + 1/tan(35*pi/180))))^2"
+  },
+  "diagram": {
+   "type": "vectors",
+   "origin": "A",
+   "axes": {
+    "x": "",
+    "y": "up"
+   },
+   "points": [
+    {
+     "x": 45,
+     "y": 0,
+     "label": "B"
+    }
+   ],
+   "arrows": [
+    {
+     "to": [
+      12.9,
+      15.3
+     ],
+     "label": "20 m s⁻¹, 50°",
+     "kind": "velocity"
+    },
+    {
+     "from": [
+      45,
+      0
+     ],
+     "to": [
+      26.9,
+      12.7
+     ],
+     "label": "v m s⁻¹, 35°",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-e10",
+  "topic": "projectiles",
+  "subtopic": "Horizontal and vertical components",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "A golf ball is hit from a point $O$ on horizontal ground. Its initial velocity has a horizontal component of $U$ m s⁻¹ and a vertical component of $V$ m s⁻¹ upwards. Two seconds later the ball passes through the point $P$, which is a horizontal distance of $30$ m from $O$ and $25.2$ m above the ground. The ball is modelled as a particle moving freely under gravity, with $g = 9.8$ m s⁻². (a) Find the value of $U$ and the value of $V$. (b) Find the greatest height of the ball above the ground. (c) Find the angle between the ball's direction of motion and the horizontal when it is at $P$. (d) The ball later hits a high vertical wall, which is $62$ m from $O$ and at right angles to the plane of the ball's path. Find the speed of the ball as it hits the wall, in m s⁻¹ to 3 significant figures. Give your answer to (d) as your answer.",
+  "answer": "$23.5$ m s⁻¹ ((a) $U = 15$, $V = 22.4$; (b) $25.6$ m; (c) $10.6^\\circ$)",
+  "accept": {
+   "kind": "number",
+   "value": 23.512791790380362,
+   "sf": 3,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((30/2)^2 + ((25.2 + 4.9*4)/2)^2 - 2*9.8*(22.4*62/15 - 4.9*(62/15)^2))"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    70
+   ],
+   "yRange": [
+    0,
+    31
+   ],
+   "curves": [
+    {
+     "expr": "1.49333x - 0.0217778x^2",
+     "domain": [
+      0,
+      62
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": 30,
+     "y": 25.2,
+     "label": "P"
+    }
+   ],
+   "lines": [
+    {
+     "from": [
+      62,
+      0
+     ],
+     "to": [
+      62,
+      29
+     ],
+     "label": "wall"
+    }
+   ],
+   "axes": {
+    "x": "x",
+    "y": "y"
+   }
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "projectiles-e11",
+  "topic": "projectiles",
+  "subtopic": "Projection at any angle",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "In a game of cricket, a ball is hit from a point $O$ on horizontal ground with speed $28$ m s⁻¹ at $40^\\circ$ above the horizontal. A fielder is standing $95$ m from $O$, in the vertical plane in which the ball moves. The fielder starts to run towards $O$ at the instant the ball is hit, and runs at a constant speed. The fielder catches the ball as it comes down, when it is $1.6$ m above the ground. The ball is modelled as a particle moving freely under gravity, with $g = 9.8$ m s⁻². (a) Find the time between the ball being hit and being caught. (b) Find the horizontal distance the ball travels before it is caught. (c) Find the speed at which the fielder runs, in m s⁻¹ to 3 significant figures. (d) State one way in which the model could be made more realistic. Give your answer to (c) as your answer.",
+  "answer": "$5.07$ m s⁻¹ ((a) $3.58$ s; (b) $76.8$ m; (d) for example, include air resistance)",
+  "accept": {
+   "kind": "number",
+   "value": 5.072910574388585,
+   "sf": 3,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "95*9.8/(28*sin(40*pi/180) + sqrt((28*sin(40*pi/180))^2 - 2*9.8*1.6)) - 28*cos(40*pi/180)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    106
+   ],
+   "yRange": [
+    0,
+    20
+   ],
+   "curves": [
+    {
+     "expr": "0.86x - 0.01196x^2",
+     "domain": [
+      0,
+      70
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": 95,
+     "y": 0,
+     "label": "95 m"
+    },
+    {
+     "x": 70,
+     "y": 1.6,
+     "label": "caught"
+    }
+   ],
+   "axes": {
+    "x": "x",
+    "y": "y"
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-e12",
+  "topic": "projectiles",
+  "subtopic": "Projection at any angle",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A particle is projected from a point $O$ on horizontal ground with speed $35$ m s⁻¹ at an angle $\\alpha$ above the horizontal, where $\\cos\\alpha = \\dfrac{3}{5}$. It moves freely under gravity, with $g = 9.8$ m s⁻². When the particle is at the point $A$ it is moving at $45^\\circ$ above the horizontal. When it is at the point $B$ it is moving at $45^\\circ$ below the horizontal. (a) Find the time taken for the particle to travel from $O$ to $A$. (b) Find the height of $A$ above the ground. (c) Find the distance $AB$, in metres. Give your answer to (c) as your answer.",
+  "answer": "$AB = 90$ m ((a) $0.714$ s, (b) $17.5$ m; $B$ is reached after $5$ s, at the same height as $A$)",
+  "accept": {
+   "kind": "number",
+   "value": 90,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "35*(3/5)*2*(35*3/5)/9.8"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    13
+   ],
+   "yRange": [
+    0,
+    5
+   ],
+   "curves": [
+    {
+     "expr": "1.3x - x^2/9",
+     "domain": [
+      0,
+      11.7
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": 2,
+     "y": 2.156,
+     "label": "A"
+    },
+    {
+     "x": 9.7,
+     "y": 2.156,
+     "label": "B"
+    }
+   ],
+   "axes": {
+    "x": "x",
+    "y": "y"
+   }
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "projectiles-e13",
+  "topic": "projectiles",
+  "subtopic": "Projectile motion formulae",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A ball is kicked from a point $O$ on horizontal ground with speed $u$ m s⁻¹ at an angle $\\alpha$ above the horizontal. It moves freely under gravity and lands on the ground a distance $D$ metres from $O$. When the ball is a horizontal distance $x$ metres from $O$, its height is $y$ metres. (a) Show that $y = x\\tan\\alpha\\left(1 - \\dfrac{x}{D}\\right)$. (b) The ball just passes over a wall which is $4$ m high and stands $6$ m from $O$, and it lands $36$ m from $O$. Find the value of $\\tan\\alpha$. (c) Taking $g = 9.8$ m s⁻², find the value of $u$, to 3 significant figures. Give your answer to (c) as your answer.",
+  "answer": "$u = 19.0$ ($\\tan\\alpha = 0.8$)",
+  "accept": {
+   "kind": "number",
+   "value": 19.016308790088573,
+   "sf": 3,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(9.8*36/sin(2*atan(4/(6*(1 - 6/36)))))"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    40
+   ],
+   "yRange": [
+    0,
+    9
+   ],
+   "curves": [
+    {
+     "expr": "x(36 - x)/45",
+     "domain": [
+      0,
+      36
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": 36,
+     "y": 0,
+     "label": "36 m"
+    }
+   ],
+   "lines": [
+    {
+     "from": [
+      6,
+      0
+     ],
+     "to": [
+      6,
+      4
+     ],
+     "label": "wall"
+    }
+   ],
+   "axes": {
+    "x": "x",
+    "y": "y"
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-e14",
+  "topic": "projectiles",
+  "subtopic": "Projectile motion formulae",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "A particle is projected from a point on horizontal ground with speed $u$ at an angle $\\alpha$ above the horizontal, where $0^\\circ < \\alpha < 45^\\circ$. It moves freely under gravity and lands on the ground after a time $T_1$, at a distance $D$ from where it started. (a) Show that $T_1 = \\dfrac{2u\\sin\\alpha}{g}$. (b) A second particle is projected from the same point with the same speed $u$, at an angle $90^\\circ - \\alpha$ above the horizontal. It lands after a time $T_2$. Show that it lands at the same distance $D$ away, and that $D = \\dfrac{1}{2}gT_1T_2$. (c) A ball is thrown twice from the same point on horizontal ground, with the same speed. The two throws land at the same place, after $2$ s and $3.5$ s. Taking $g = 9.8$ m s⁻², find the distance from the point where the ball is thrown to the point where it lands. (d) Find the speed with which the ball is thrown, in m s⁻¹ to 3 significant figures. Give your answer to (d) as your answer.",
+  "answer": "$19.8$ m s⁻¹ ((c) $34.3$ m)",
+  "accept": {
+   "kind": "number",
+   "value": 19.752531483331445,
+   "sf": 3,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((9.8*2/2)^2 + (4.9*2*3.5/2)^2)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    11
+   ],
+   "yRange": [
+    0,
+    5
+   ],
+   "curves": [
+    {
+     "expr": "0.6x(1 - x/10)",
+     "domain": [
+      0,
+      10
+     ]
+    },
+    {
+     "expr": "x(1 - x/10)/0.6",
+     "domain": [
+      0,
+      10
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": 5,
+     "y": 1.5,
+     "label": "thrown at α"
+    },
+    {
+     "x": 5,
+     "y": 4.1667,
+     "label": "thrown at 90° − α"
+    }
+   ],
+   "axes": {
+    "x": "",
+    "y": ""
+   }
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ }
+]

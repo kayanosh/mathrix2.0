@@ -233,6 +233,20 @@ export function vectorPath(path: { x: string; y: string; t: [number, number] }, 
   return out;
 }
 
+/** A number as a label prints it: "5π/6" for a simple multiple of π, otherwise to 3 decimal places at most. */
+export function axisNumber(v: number): string {
+  const short = Math.round(v * 1000) / 1000;
+  if (Math.abs(v - short) < 1e-9) return String(short).replace("-", "−");
+  for (const d of [1, 2, 3, 4, 6, 12]) {
+    const n = Math.round((v * d) / Math.PI);
+    if (n !== 0 && Math.abs(n * Math.PI - v * d) < 1e-6) {
+      const top = `${n < 0 ? "−" : ""}${Math.abs(n) === 1 ? "" : Math.abs(n)}π`;
+      return d === 1 ? top : `${top}/${d}`;
+    }
+  }
+  return String(short).replace("-", "−");
+}
+
 /** A curve's points for drawing, broken where it is undefined or jumps off the page. */
 export function curvePoints(curve: GraphCurve, xRange: [number, number], yRange: [number, number], steps = 400): Array<Array<[number, number]>> {
   const node = parseMath(curve.expr);
@@ -413,7 +427,7 @@ export function describeALevelPicture(d: AnyPicture): string {
     const curves = d.curves.map((c) => `y = ${c.expr}${c.label ? ` (labelled ${c.label})` : ""}${c.domain ? ` for ${c.domain[0]} ≤ x ≤ ${c.domain[1]}` : ""}`);
     const points = (d.points ?? []).map((p) => `${p.label} (${p.x}, ${p.y})`);
     const lines = (d.lines ?? []).map((l) => `a straight line from (${l.from.join(", ")}) to (${l.to.join(", ")})${l.label ? ` labelled ${l.label}` : ""}`);
-    const asymptotes = [...(d.asymptotes?.x ?? []).map((x) => `x = ${x}`), ...(d.asymptotes?.y ?? []).map((y) => `y = ${y}`)];
+    const asymptotes = [...(d.asymptotes?.x ?? []).map((x) => `x = ${axisNumber(x)}`), ...(d.asymptotes?.y ?? []).map((y) => `y = ${axisNumber(y)}`)];
     const shade = d.shade && `The region between ${d.curves[d.shade.curve]?.expr ? `y = ${d.curves[d.shade.curve].expr}` : "the curve"} and ${
       d.shade.to !== undefined && d.curves[d.shade.to] ? `y = ${d.curves[d.shade.to].expr}` : "the x-axis"
     } from x = ${d.shade.from} to x = ${d.shade.toX} is shaded.`;

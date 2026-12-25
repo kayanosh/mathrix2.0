@@ -17,6 +17,7 @@ import {
   type ALevelVectors,
   type MechanicsPicture,
 } from "@/lib/alevel/diagram";
+import SvgLabel from "@/components/alevel/SvgLabel";
 
 const W = 360;
 const H = 260;
@@ -69,7 +70,7 @@ function Vec(props: { x1: number; y1: number; x2: number; y2: number; kind?: Kin
       <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={KIND[kind]} strokeWidth={2} markerEnd={`url(#mech-${kind})`} />
       {label && (
         <text x={lx} y={q(ly + 4 + (anchor === "middle" ? oy * 4 : 0))} fontSize={11.5} fill={KIND[kind]} textAnchor={anchor}>
-          {label}
+          <SvgLabel text={label} />
         </text>
       )}
     </g>
@@ -276,7 +277,7 @@ function Rod({ d }: { d: ALevelRod }) {
         if (f.dir === "up" && strings.some((s) => s.at === f.at))
           return (
             <text key={`f${i}`} x={x + 6} y={(ceiling + y) / 2 + 4} fontSize={11.5} fill={KIND.force}>
-              {f.label}
+              <SvgLabel text={f.label} />
             </text>
           );
         if (f.dir === "up") return <Vec key={`f${i}`} x1={x} y1={y - 5} x2={x} y2={y - 58} label={f.label} />;
@@ -512,7 +513,7 @@ function Tow({ d }: { d: ALevelTow }) {
           <g key={`f${i}`}>
             <Vec x1={x1} y1={y} x2={x2} y2={y} />
             <text x={inner ? (x1 + x2) / 2 : x1 + sign * 3} y={y - 6} fontSize={11} fill={KIND.force} textAnchor={inner ? "middle" : sign > 0 ? "start" : "end"}>
-              {f.label}
+              <SvgLabel text={f.label} />
             </text>
           </g>
         );
