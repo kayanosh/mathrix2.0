@@ -1,0 +1,695 @@
+[
+ {
+  "id": "integration-y13-w5",
+  "topic": "integration-y13",
+  "subtopic": "Using trigonometric identities",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Use the identity $\\cos 2x \\equiv 1 - 2\\sin^2 x$ to find $\\displaystyle\\int \\sin^2 x\\,dx$.",
+  "answer": "$\\dfrac{x}{2} - \\dfrac{1}{4}\\sin 2x + c$",
+  "accept": {
+   "kind": "integral",
+   "expr": "x/2 - sin(2x)/4"
+  },
+  "check": {
+   "kind": "integral",
+   "f": "(sin(x))^2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-w6",
+  "topic": "integration-y13",
+  "subtopic": "Integration by substitution",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Use the substitution $u = x^2 + 1$ to find $\\displaystyle\\int 2x(x^2 + 1)^3\\,dx$.",
+  "answer": "$\\dfrac{1}{4}(x^2 + 1)^4 + c$",
+  "accept": {
+   "kind": "integral",
+   "expr": "(x^2 + 1)^4/4"
+  },
+  "check": {
+   "kind": "integral",
+   "f": "2x*(x^2 + 1)^3"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-w7",
+  "topic": "integration-y13",
+  "subtopic": "Partial fractions",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Given that $\\dfrac{4}{(x - 1)(x + 3)} \\equiv \\dfrac{1}{x - 1} - \\dfrac{1}{x + 3}$, find $\\displaystyle\\int \\dfrac{4}{(x - 1)(x + 3)}\\,dx$, $x > 1$.",
+  "answer": "$\\ln|x - 1| - \\ln|x + 3| + c$",
+  "accept": {
+   "kind": "integral",
+   "expr": "ln(abs(x - 1)) - ln(abs(x + 3))"
+  },
+  "check": {
+   "kind": "integral",
+   "f": "4/((x - 1)(x + 3))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-w8",
+  "topic": "integration-y13",
+  "subtopic": "Solving differential equations",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Given that $\\dfrac{dy}{dx} = 3y$, $y > 0$, and that $y = 2$ when $x = 0$, find $y$ in terms of $x$.",
+  "answer": "$2e^{3x}$",
+  "accept": {
+   "kind": "expression",
+   "expr": "2e^(3x)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-w9",
+  "topic": "integration-y13",
+  "subtopic": "Integration by parts",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Use integration by parts to find $\\displaystyle\\int xe^x\\,dx$.",
+  "answer": "$xe^x - e^x + c$",
+  "accept": {
+   "kind": "integral",
+   "expr": "x*e^x - e^x"
+  },
+  "check": {
+   "kind": "integral",
+   "f": "x*exp(x)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-w10",
+  "topic": "integration-y13",
+  "subtopic": "Finding areas",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Find the exact area of the region bounded by the curve $y = \\dfrac{1}{x}$, the $x$-axis and the lines $x = 1$ and $x = 5$.",
+  "answer": "$\\ln 5$",
+  "accept": {
+   "kind": "exact",
+   "expr": "ln(5)"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "1/x",
+   "a": "1",
+   "b": "5"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-p5",
+  "topic": "integration-y13",
+  "subtopic": "Integrating standard functions",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Find the exact value of $\\displaystyle\\int_0^{\\frac{\\pi}{6}} (2\\cos x + 6\\sin x)\\,dx$.",
+  "answer": "$7 - 3\\sqrt{3}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "7 - 3sqrt(3)"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "2cos(x) + 6sin(x)",
+   "a": "0",
+   "b": "pi/6"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-p6",
+  "topic": "integration-y13",
+  "subtopic": "Reverse chain rule",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Find the exact value of $\\displaystyle\\int_0^2 xe^{x^2}\\,dx$.",
+  "answer": "$\\dfrac{1}{2}(e^4 - 1)$",
+  "accept": {
+   "kind": "exact",
+   "expr": "(e^4 - 1)/2"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "x*exp(x^2)",
+   "a": "0",
+   "b": "2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-p7",
+  "topic": "integration-y13",
+  "subtopic": "Finding areas",
+  "set": "practice",
+  "marks": 6,
+  "calculator": false,
+  "question": "The curve $y = \\dfrac{4}{x}$, $x > 0$, and the line $y = 5 - x$ meet at the points where $x = 1$ and $x = 4$. Find the exact area of the region enclosed between them, shaded in the diagram.",
+  "answer": "$\\dfrac{15}{2} - 8\\ln 2$",
+  "accept": {
+   "kind": "exact",
+   "expr": "15/2 - 8ln(2)"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "5 - x - 4/x",
+   "a": "1",
+   "b": "4"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    6
+   ],
+   "yRange": [
+    -0.5,
+    6
+   ],
+   "curves": [
+    {
+     "expr": "5 - x",
+     "label": "y = 5 − x"
+    },
+    {
+     "expr": "4/x",
+     "label": "y = 4/x",
+     "domain": [
+      0.67,
+      6
+     ]
+    }
+   ],
+   "shade": {
+    "curve": 0,
+    "from": 1,
+    "toX": 4,
+    "to": 1
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-p8",
+  "topic": "integration-y13",
+  "subtopic": "Modelling with differential equations",
+  "set": "practice",
+  "marks": 6,
+  "calculator": true,
+  "question": "The number of birds, $P$, on an island grows at a rate proportional to $P$. There are $500$ birds at the start, and $800$ birds after $4$ years. By forming and solving a differential equation, find the number of birds the model predicts after $10$ years, giving your answer to $3$ significant figures.",
+  "answer": "$1620$",
+  "accept": {
+   "kind": "number",
+   "value": 1619.0861620062105,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "500*1.6^2.5"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-p9",
+  "topic": "integration-y13",
+  "subtopic": "Modelling with differential equations",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "Water leaks from a tank so that its depth, $h$ cm, after $t$ minutes satisfies $\\dfrac{dh}{dt} = -0.2\\sqrt{h}$. The depth is $9$ cm when $t = 0$. Find the time, in minutes, that the tank takes to empty.",
+  "answer": "$30$",
+  "accept": {
+   "kind": "number",
+   "value": 30,
+   "units": "minutes"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-p10",
+  "topic": "integration-y13",
+  "subtopic": "Integrating f(ax + b)",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Find the exact value of $\\displaystyle\\int_0^1 \\dfrac{12}{(2x + 1)^3}\\,dx$.",
+  "answer": "$\\dfrac{8}{3}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "8/3"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "12/(2x + 1)^3",
+   "a": "0",
+   "b": "1"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-p11",
+  "topic": "integration-y13",
+  "subtopic": "Using trigonometric identities",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Find the exact value of $\\displaystyle\\int_0^{\\frac{\\pi}{4}} \\tan^2 x\\,dx$.",
+  "answer": "$1 - \\dfrac{\\pi}{4}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "1 - pi/4"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "(tan(x))^2",
+   "a": "0",
+   "b": "pi/4"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-p12",
+  "topic": "integration-y13",
+  "subtopic": "Solving differential equations",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "Solve the differential equation $\\dfrac{dy}{dx} = y^2\\cos x$, $0 \\leqslant x < \\dfrac{\\pi}{2}$, given that $y = 1$ when $x = 0$. Give your answer in the form $y = f(x)$.",
+  "answer": "$y = \\dfrac{1}{1 - \\sin x}$",
+  "accept": {
+   "kind": "expression",
+   "expr": "1/(1 - sin(x))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-p13",
+  "topic": "integration-y13",
+  "subtopic": "Integration as the limit of a sum",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Find the exact value of $\\displaystyle\\lim_{\\delta x \\to 0}\\sum_{x = 0}^{1} e^{3x}\\,\\delta x$.",
+  "answer": "$\\dfrac{1}{3}(e^3 - 1)$",
+  "accept": {
+   "kind": "exact",
+   "expr": "(e^3 - 1)/3"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "exp(3x)",
+   "a": "0",
+   "b": "1"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-p14",
+  "topic": "integration-y13",
+  "subtopic": "Integration by substitution",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "Use the substitution $u = \\sqrt{x}$ to find the exact value of $\\displaystyle\\int_1^4 \\dfrac{1}{x + \\sqrt{x}}\\,dx$.",
+  "answer": "$2\\ln\\dfrac{3}{2}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "2ln(3/2)"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "1/(x + sqrt(x))",
+   "a": "1",
+   "b": "4"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-p15",
+  "topic": "integration-y13",
+  "subtopic": "Partial fractions",
+  "set": "practice",
+  "marks": 6,
+  "calculator": false,
+  "question": "(a) Express $\\dfrac{x + 7}{(x + 1)(x - 2)}$ in the form $\\dfrac{A}{x + 1} + \\dfrac{B}{x - 2}$. (b) Hence find the exact value of $\\displaystyle\\int_3^5 \\dfrac{x + 7}{(x + 1)(x - 2)}\\,dx$, in the form $\\ln k$, where $k$ is an integer. Give your answer to (b) as your answer.",
+  "answer": "$\\ln 12$",
+  "accept": {
+   "kind": "exact",
+   "expr": "ln(12)"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "(x + 7)/((x + 1)(x - 2))",
+   "a": "3",
+   "b": "5"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-p16",
+  "topic": "integration-y13",
+  "subtopic": "The trapezium rule",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "A car sets off from rest at some traffic lights. Its speeds at $0$, $5$, $10$, $15$ and $20$ seconds are $0$, $8$, $14$, $18$ and $20$ m s⁻¹. Use the trapezium rule with all five speeds to estimate the distance, in metres, that the car travels in these $20$ seconds.",
+  "answer": "$250$ m",
+  "accept": {
+   "kind": "number",
+   "value": 250,
+   "units": "m"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-p17",
+  "topic": "integration-y13",
+  "subtopic": "Integration by parts",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Find $\\displaystyle\\int x^2\\ln x\\,dx$, $x > 0$.",
+  "answer": "$\\dfrac{1}{3}x^3\\ln x - \\dfrac{1}{9}x^3 + c$",
+  "accept": {
+   "kind": "integral",
+   "expr": "x^3*ln(x)/3 - x^3/9"
+  },
+  "check": {
+   "kind": "integral",
+   "f": "x^2*ln(x)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-p18",
+  "topic": "integration-y13",
+  "subtopic": "Integration by parts",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Find the exact value of $\\displaystyle\\int_0^{\\pi} x\\sin x\\,dx$.",
+  "answer": "$\\pi$",
+  "accept": {
+   "kind": "exact",
+   "expr": "pi"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "x*sin(x)",
+   "a": "0",
+   "b": "pi"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-p19",
+  "topic": "integration-y13",
+  "subtopic": "Integration by substitution",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "Use the substitution $u = x - 1$ to find the exact value of $\\displaystyle\\int_2^5 \\dfrac{x}{\\sqrt{x - 1}}\\,dx$.",
+  "answer": "$\\dfrac{20}{3}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "20/3"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "x/sqrt(x - 1)",
+   "a": "2",
+   "b": "5"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-p20",
+  "topic": "integration-y13",
+  "subtopic": "Integration by substitution",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "Use the substitution $x = 2\\sin\\theta$ to find the exact value of $\\displaystyle\\int_0^1 \\dfrac{1}{\\sqrt{4 - x^2}}\\,dx$.",
+  "answer": "$\\dfrac{\\pi}{6}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "pi/6"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "1/sqrt(4 - x^2)",
+   "a": "0",
+   "b": "1"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-p21",
+  "topic": "integration-y13",
+  "subtopic": "Partial fractions",
+  "set": "practice",
+  "marks": 6,
+  "calculator": false,
+  "question": "(a) Express $\\dfrac{3x + 5}{(x + 1)^2}$ in the form $\\dfrac{A}{x + 1} + \\dfrac{B}{(x + 1)^2}$. (b) Hence find the exact value of $\\displaystyle\\int_0^1 \\dfrac{3x + 5}{(x + 1)^2}\\,dx$. Give your answer to (b) as your answer.",
+  "answer": "$3\\ln 2 + 1$",
+  "accept": {
+   "kind": "exact",
+   "expr": "3ln(2) + 1"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "(3x + 5)/(x + 1)^2",
+   "a": "0",
+   "b": "1"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-p22",
+  "topic": "integration-y13",
+  "subtopic": "Solving differential equations",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Solve the differential equation $\\dfrac{dy}{dx} = \\dfrac{x}{y}$, $y > 0$, given that $y = 3$ when $x = 0$. Give your answer in the form $y = f(x)$.",
+  "answer": "$y = \\sqrt{x^2 + 9}$",
+  "accept": {
+   "kind": "expression",
+   "expr": "sqrt(x^2 + 9)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-e5",
+  "topic": "integration-y13",
+  "subtopic": "Integrating f(ax + b)",
+  "set": "exam",
+  "marks": 5,
+  "calculator": false,
+  "question": "(a) Find $\\displaystyle\\int \\dfrac{6}{3x + 1}\\,dx$. (b) Given that $\\displaystyle\\int_0^k \\dfrac{6}{3x + 1}\\,dx = \\ln 49$, where $k > 0$, find the value of $k$. Give your answer to (b) as your answer.",
+  "answer": "$2$",
+  "accept": {
+   "kind": "number",
+   "value": 2
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-e6",
+  "topic": "integration-y13",
+  "subtopic": "Integration by parts",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "(a) Use integration by parts to find $\\displaystyle\\int xe^{2x}\\,dx$. (b) Hence find the exact value of $\\displaystyle\\int_0^1 x^2e^{2x}\\,dx$. Give your answer to (b) as your answer.",
+  "answer": "$\\dfrac{1}{4}(e^2 - 1)$",
+  "accept": {
+   "kind": "exact",
+   "expr": "(e^2 - 1)/4"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "x^2*exp(2x)",
+   "a": "0",
+   "b": "1"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-e7",
+  "topic": "integration-y13",
+  "subtopic": "The trapezium rule",
+  "set": "exam",
+  "marks": 6,
+  "calculator": true,
+  "question": "(a) Use the trapezium rule with $4$ strips of equal width to estimate $\\displaystyle\\int_0^1 e^{-x^2}\\,dx$, giving your answer to $3$ decimal places. (b) Hence estimate $\\displaystyle\\int_0^1 \\left(3 + 2e^{-x^2}\\right)dx$, giving your answer to $3$ significant figures. (c) State how the estimate in (a) could be improved. Give your answer to (b) as your answer.",
+  "answer": "$4.49$",
+  "accept": {
+   "kind": "number",
+   "value": 4.485968195600762,
+   "sf": 3
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-e8",
+  "topic": "integration-y13",
+  "subtopic": "Integration as the limit of a sum",
+  "set": "exam",
+  "marks": 5,
+  "calculator": false,
+  "question": "(a) Write $\\displaystyle\\lim_{\\delta x \\to 0}\\sum_{x = 2}^{6} \\dfrac{12}{2x - 3}\\,\\delta x$ as a definite integral. (b) Hence find its exact value, in the form $a\\ln 3$, where $a$ is an integer. Give your answer to (b) as your answer.",
+  "answer": "$12\\ln 3$",
+  "accept": {
+   "kind": "exact",
+   "expr": "12ln(3)"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "12/(2x - 3)",
+   "a": "2",
+   "b": "6"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-e9",
+  "topic": "integration-y13",
+  "subtopic": "Integrating standard functions",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "(a) Show that $\\dfrac{(2e^x - 1)^2}{e^x} = 4e^x - 4 + e^{-x}$. (b) Hence find the exact value of $\\displaystyle\\int_0^{\\ln 2} \\dfrac{(2e^x - 1)^2}{e^x}\\,dx$. Give your answer to (b) as your answer.",
+  "answer": "$\\dfrac{9}{2} - 4\\ln 2$",
+  "accept": {
+   "kind": "exact",
+   "expr": "9/2 - 4ln(2)"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "4exp(x) - 4 + exp(-x)",
+   "a": "0",
+   "b": "ln(2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-e10",
+  "topic": "integration-y13",
+  "subtopic": "Reverse chain rule",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "(a) Show that $\\displaystyle\\int \\tan x\\,dx = \\ln|\\sec x| + c$. (b) Hence find the exact value of $\\displaystyle\\int_0^{\\frac{\\pi}{3}} \\left(\\tan x + \\sin x\\cos^3 x\\right)dx$. Give your answer to (b) as your answer.",
+  "answer": "$\\ln 2 + \\dfrac{15}{64}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "ln(2) + 15/64"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "tan(x) + sin(x)*(cos(x))^3",
+   "a": "0",
+   "b": "pi/3"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-e11",
+  "topic": "integration-y13",
+  "subtopic": "Integrating standard functions",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "(a) Show that $\\dfrac{d}{dx}(\\tan x - \\cot x) = \\sec^2 x + \\operatorname{cosec}^2 x$. (b) Hence find the exact value of $\\displaystyle\\int_{\\frac{\\pi}{4}}^{\\frac{\\pi}{3}} \\left(\\sec^2 x + \\operatorname{cosec}^2 x\\right)dx$. Give your answer to (b) as your answer.",
+  "answer": "$\\dfrac{2\\sqrt{3}}{3}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "2sqrt(3)/3"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "1/(cos(x))^2 + 1/(sin(x))^2",
+   "a": "pi/4",
+   "b": "pi/3"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "integration-y13-e12",
+  "topic": "integration-y13",
+  "subtopic": "Integrating f(ax + b)",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "The region $R$ is bounded by the curve $y = \\dfrac{10}{\\sqrt{4x + 1}}$, the $x$-axis, the $y$-axis and the line $x = k$, where $k > 0$. The area of $R$ is $20$. Find the value of $k$.",
+  "answer": "$6$",
+  "accept": {
+   "kind": "number",
+   "value": 6
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "integration-y13-e13",
+  "topic": "integration-y13",
+  "subtopic": "Using trigonometric identities",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "(a) Show that $(\\sin x + \\cos x)^2 \\equiv 1 + \\sin 2x$. (b) Hence find the exact value of $\\displaystyle\\int_0^{\\frac{\\pi}{3}} (\\sin x + \\cos x)^2\\,dx$. Give your answer to (b) as your answer.",
+  "answer": "$\\dfrac{\\pi}{3} + \\dfrac{3}{4}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "pi/3 + 3/4"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "1 + sin(2x)",
+   "a": "0",
+   "b": "pi/3"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "integration-y13-e14",
+  "topic": "integration-y13",
+  "subtopic": "Reverse chain rule",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "(a) Differentiate $\\ln(1 + 2\\sin x)$, $0 \\leqslant x \\leqslant \\dfrac{\\pi}{2}$, with respect to $x$. (b) Hence find the exact value of $\\displaystyle\\int_0^{\\frac{\\pi}{2}} \\dfrac{6\\cos x}{1 + 2\\sin x}\\,dx$. Give your answer to (b) as your answer.",
+  "answer": "$3\\ln 3$",
+  "accept": {
+   "kind": "exact",
+   "expr": "3ln(3)"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "6cos(x)/(1 + 2sin(x))",
+   "a": "0",
+   "b": "pi/2"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ }
+]

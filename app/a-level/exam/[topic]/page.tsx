@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ topic: st
   return { title: topic ? `${topic.name} exam · A-level Maths · Mathrix` : "A-level Maths · Mathrix" };
 }
 
-/** A topic's end-of-topic exam: its practice and exam-style questions as one timed paper. */
+/** A topic's end-of-topic exam to print: the same paper as online, so it can be photographed and marked there. */
 export default async function ALevelTopicExamPage({ params }: { params: Promise<{ topic: string }> }) {
   const topic = alevelTopicById((await params).topic);
   if (!topic) notFound();

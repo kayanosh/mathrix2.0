@@ -5,11 +5,11 @@ import { BOARD_SLUGS, MOCK_VERSIONS, mockPaper, paperMinutes, topicExam, year12M
 const ids = (p: { sections: { questions: { id: string }[] }[] }) => p.sections.flatMap((s) => s.questions.map((q) => q.id));
 
 describe("A-level end-of-topic exams", () => {
-  it("is the topic's practice and exam-style questions, timed", () => {
+  it("is the topic's exam-style and practice questions, never a warm-up, timed", () => {
     const topic = alevelTopicById("differentiation-y12")!;
     const exam = topicExam(topic, questionsForTopic(topic.id))!;
-    expect(ids(exam)).toHaveLength(8);
-    expect(ids(exam).every((id) => /-(p|e)\d$/.test(id))).toBe(true);
+    expect(ids(exam).length).toBeGreaterThanOrEqual(6);
+    expect(ids(exam).every((id) => /-(p|e)\d+$/.test(id))).toBe(true);
     expect(exam.minutes).toBe(paperMinutes(exam.totalMarks));
   });
 });

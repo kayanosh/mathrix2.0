@@ -3,7 +3,7 @@ import ALevelHeader from "@/components/alevel/ALevelHeader";
 import OnlineExam from "@/components/alevel/OnlineExam";
 import { ALEVEL_TOPICS, alevelTopicById } from "@/lib/alevel/syllabus";
 import { questionsForTopic } from "@/lib/alevel/questions";
-import { onlineTopicExam } from "@/lib/alevel/exams";
+import { topicExam } from "@/lib/alevel/exams";
 
 export async function generateMetadata({ params }: { params: Promise<{ topic: string }> }) {
   const topic = alevelTopicById((await params).topic);
@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ topic: st
 export default async function ALevelOnlineTopicExamPage({ params }: { params: Promise<{ topic: string }> }) {
   const topic = alevelTopicById((await params).topic);
   if (!topic) notFound();
-  const paper = onlineTopicExam(topic, questionsForTopic(topic.id));
+  const paper = topicExam(topic, questionsForTopic(topic.id));
   if (!paper) notFound();
   return (
     <div className="min-h-screen bg-gray-50/60 text-gray-900">

@@ -1,0 +1,548 @@
+[
+ {
+  "id": "integration-y12-w5",
+  "topic": "integration-y12",
+  "subtopic": "Areas between curves and lines",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Find the exact area of the finite region enclosed by the curve $y = x^2$ and the line $y = 4$.",
+  "answer": "$\\dfrac{32}{3}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "32/3"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "4 - x^2",
+   "a": "-2",
+   "b": "2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y12-w6",
+  "topic": "integration-y12",
+  "subtopic": "Areas between curves and lines",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "The line $y = x$ and the curve $y = x^2$ meet at $(0, 0)$ and $(1, 1)$. Find the exact area of the region enclosed between them.",
+  "answer": "$\\dfrac{1}{6}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "1/6"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "x - x^2",
+   "a": "0",
+   "b": "1"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y12-w7",
+  "topic": "integration-y12",
+  "subtopic": "Areas under curves",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Find the area of the region bounded by the curve $y = x^2 + 2$, the $x$-axis, the $y$-axis and the line $x = 3$.",
+  "answer": "$15$",
+  "accept": {
+   "kind": "number",
+   "value": 15
+  },
+  "check": {
+   "kind": "definite",
+   "f": "x^2 + 2",
+   "a": "0",
+   "b": "3"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y12-w8",
+  "topic": "integration-y12",
+  "subtopic": "Areas under curves",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "Find the area of the region bounded by the curve $y = 4x^3$, the $x$-axis and the lines $x = 1$ and $x = 3$.",
+  "answer": "$80$",
+  "accept": {
+   "kind": "number",
+   "value": 80
+  },
+  "check": {
+   "kind": "definite",
+   "f": "4x^3",
+   "a": "1",
+   "b": "3"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y12-w9",
+  "topic": "integration-y12",
+  "subtopic": "Finding the equation of a curve",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "A curve has gradient $\\dfrac{dy}{dx} = 6x^2$ and passes through the point $(1, 7)$. Find the equation of the curve, in the form $y = f(x)$.",
+  "answer": "$y = 2x^3 + 5$",
+  "accept": {
+   "kind": "equation",
+   "expr": "y - (2x^3 + 5)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y12-w10",
+  "topic": "integration-y12",
+  "subtopic": "Definite integrals",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Evaluate $\\displaystyle\\int_{-1}^{2} (3x^2 - 2x)\\,dx$.",
+  "answer": "$6$",
+  "accept": {
+   "kind": "number",
+   "value": 6
+  },
+  "check": {
+   "kind": "definite",
+   "f": "3x^2 - 2x",
+   "a": "-1",
+   "b": "2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y12-p5",
+  "topic": "integration-y12",
+  "subtopic": "Areas between curves and lines",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "The curve $C$ has equation $y = 10 - x^2$ and the line $l$ has equation $y = 2x + 2$. Find the area of the finite region bounded by $C$ and $l$, shaded in the diagram.",
+  "answer": "$36$",
+  "accept": {
+   "kind": "number",
+   "value": 36
+  },
+  "check": {
+   "kind": "definite",
+   "f": "10 - x^2 - 2x - 2",
+   "a": "-4",
+   "b": "2"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -5,
+    4
+   ],
+   "yRange": [
+    -8,
+    11
+   ],
+   "curves": [
+    {
+     "expr": "10 - x^2",
+     "label": "C"
+    },
+    {
+     "expr": "2x + 2",
+     "label": "l"
+    }
+   ],
+   "shade": {
+    "curve": 0,
+    "from": -4,
+    "toX": 2,
+    "to": 1
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y12-p6",
+  "topic": "integration-y12",
+  "subtopic": "Areas between curves and lines",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "The curve $y = 6\\sqrt{x}$, $x \\geqslant 0$, and the line $y = 2x$ meet at the origin and at the point $A$. (a) Find the $x$-coordinate of $A$. (b) Find the area of the region enclosed between the curve and the line. Give your answer to (b) as your answer.",
+  "answer": "$27$",
+  "accept": {
+   "kind": "number",
+   "value": 27
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y12-p7",
+  "topic": "integration-y12",
+  "subtopic": "Finding the equation of a curve",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "A curve passes through the point $(2, -5)$ and has gradient $\\dfrac{dy}{dx} = (x - 2)(3x + 4)$. Find the equation of the curve, in the form $y = f(x)$.",
+  "answer": "$y = x^3 - x^2 - 8x + 7$",
+  "accept": {
+   "kind": "equation",
+   "expr": "y - (x^3 - x^2 - 8x + 7)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y12-p8",
+  "topic": "integration-y12",
+  "subtopic": "Finding the equation of a curve",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "A curve has gradient $\\dfrac{dy}{dx} = 6\\sqrt{x} - 2x$, $x > 0$, and passes through the point $(4, 10)$. Find the value of $y$ at the point on the curve where $x = 9$.",
+  "answer": "$21$",
+  "accept": {
+   "kind": "number",
+   "value": 21
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y12-p9",
+  "topic": "integration-y12",
+  "subtopic": "Definite integrals",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "Find the exact value of $\\displaystyle\\int_1^9 \\dfrac{x + 3}{\\sqrt{x}}\\,dx$.",
+  "answer": "$\\dfrac{88}{3}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "88/3"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "(x + 3)/sqrt(x)",
+   "a": "1",
+   "b": "9"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y12-p10",
+  "topic": "integration-y12",
+  "subtopic": "Integrating powers of x",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "Find $\\displaystyle\\int (x^2 - 1)^2\\,dx$.",
+  "answer": "$\\dfrac{1}{5}x^5 - \\dfrac{2}{3}x^3 + x + c$",
+  "accept": {
+   "kind": "integral",
+   "expr": "x^5/5 - (2/3)x^3 + x"
+  },
+  "check": {
+   "kind": "integral",
+   "f": "(x^2 - 1)^2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y12-p11",
+  "topic": "integration-y12",
+  "subtopic": "Integrating powers of x",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Find $\\displaystyle\\int \\dfrac{5x^3 - 2}{x^2}\\,dx$, $x > 0$, simplifying each term.",
+  "answer": "$\\dfrac{5}{2}x^2 + \\dfrac{2}{x} + c$",
+  "accept": {
+   "kind": "integral",
+   "expr": "(5/2)x^2 + 2/x"
+  },
+  "check": {
+   "kind": "integral",
+   "f": "(5x^3 - 2)/x^2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y12-p12",
+  "topic": "integration-y12",
+  "subtopic": "Areas under curves",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The curve $y = x^2 - 3x$ crosses the $x$-axis at $x = 0$ and $x = 3$. (a) Evaluate $\\displaystyle\\int_0^3 (x^2 - 3x)\\,dx$, and explain why its value is negative. (b) Write down the exact area of the finite region bounded by the curve and the $x$-axis. Give your answer to (b) as your answer.",
+  "answer": "$\\dfrac{9}{2}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "9/2"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "3x - x^2",
+   "a": "0",
+   "b": "3"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y12-e5",
+  "topic": "integration-y12",
+  "subtopic": "Integrating powers of x",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "(a) Show that $\\dfrac{(2x^2 - 3)^2}{x^2} = 4x^2 - 12 + 9x^{-2}$, $x \\neq 0$. (b) Hence find $\\displaystyle\\int \\dfrac{(2x^2 - 3)^2}{x^2}\\,dx$, $x > 0$. Give your answer to (b) as your answer.",
+  "answer": "$\\dfrac{4}{3}x^3 - 12x - \\dfrac{9}{x} + c$",
+  "accept": {
+   "kind": "integral",
+   "expr": "(4/3)x^3 - 12x - 9/x"
+  },
+  "check": {
+   "kind": "integral",
+   "f": "(2x^2 - 3)^2/x^2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y12-e6",
+  "topic": "integration-y12",
+  "subtopic": "Integrating powers of x",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "Given that $y = 6x^2 - \\dfrac{4}{\\sqrt{x}}$, $x > 0$, find, simplifying each term, (a) $\\dfrac{dy}{dx}$, (b) $\\displaystyle\\int y\\,dx$. Give your answer to (b) as your answer.",
+  "answer": "$2x^3 - 8\\sqrt{x} + c$",
+  "accept": {
+   "kind": "integral",
+   "expr": "2x^3 - 8sqrt(x)"
+  },
+  "check": {
+   "kind": "integral",
+   "f": "6x^2 - 4/sqrt(x)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y12-e7",
+  "topic": "integration-y12",
+  "subtopic": "Definite integrals",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "Given that $\\displaystyle\\int_1^a (4x - 6)\\,dx = 24$, where $a$ is a constant and $a > 1$, (a) show that $a^2 - 3a - 10 = 0$; (b) find the value of $a$. Give your answer to (b) as your answer.",
+  "answer": "$5$",
+  "accept": {
+   "kind": "number",
+   "value": 5
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y12-e8",
+  "topic": "integration-y12",
+  "subtopic": "Areas under curves",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The curve $C$ has equation $y = 9 - \\dfrac{16}{x^2}$, $x > 0$, and crosses the $x$-axis at the point $A$. (a) Find the $x$-coordinate of $A$. (b) The region $R$, shaded in the diagram, is bounded by $C$, the $x$-axis and the line $x = 4$. Find the area of $R$. Give your answer to (b) as your answer.",
+  "answer": "$16$",
+  "accept": {
+   "kind": "number",
+   "value": 16
+  },
+  "check": {
+   "kind": "definite",
+   "f": "9 - 16/x^2",
+   "a": "4/3",
+   "b": "4"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    5
+   ],
+   "yRange": [
+    -6,
+    10
+   ],
+   "curves": [
+    {
+     "expr": "9 - 16/x^2",
+     "label": "C",
+     "domain": [
+      1.04,
+      5
+     ]
+    }
+   ],
+   "shade": {
+    "curve": 0,
+    "from": 1.3333333,
+    "toX": 4
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y12-e9",
+  "topic": "integration-y12",
+  "subtopic": "Finding the equation of a curve",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "The curve $C$ has equation $y = f(x)$, where $f''(x) = 12x - 10$. The point $(2, 1)$ is a stationary point of $C$. (a) Find $f'(x)$. (b) Find the equation of $C$, in the form $y = f(x)$. Give your answer to (b) as your answer.",
+  "answer": "$y = 2x^3 - 5x^2 - 4x + 13$",
+  "accept": {
+   "kind": "equation",
+   "expr": "y - (2x^3 - 5x^2 - 4x + 13)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y12-e10",
+  "topic": "integration-y12",
+  "subtopic": "Areas between curves and lines",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "The tangent to the curve $y = x^2$ at the point $P(3, 9)$ meets the $x$-axis at the point $A$. (a) Find the equation of the tangent. (b) Find the $x$-coordinate of $A$. (c) Find the exact area of the finite region bounded by the curve, the tangent and the $x$-axis. Give your answer to (c) as your answer.",
+  "answer": "$\\dfrac{9}{4}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "9/4"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -1,
+    4
+   ],
+   "yRange": [
+    -3,
+    12
+   ],
+   "curves": [
+    {
+     "expr": "x^2",
+     "label": "y = x²"
+    },
+    {
+     "expr": "6x - 9",
+     "label": "tangent"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y12-e11",
+  "topic": "integration-y12",
+  "subtopic": "Integrating powers of x",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "(a) Show that $\\dfrac{\\left(3x - 2\\sqrt{x}\\right)^2}{x} = 9x - 12\\sqrt{x} + 4$, $x > 0$. (b) Hence find $\\displaystyle\\int \\dfrac{\\left(3x - 2\\sqrt{x}\\right)^2}{x}\\,dx$. Give your answer to (b) as your answer.",
+  "answer": "$\\dfrac{9}{2}x^2 - 8x^{\\frac{3}{2}} + 4x + c$",
+  "accept": {
+   "kind": "integral",
+   "expr": "(9/2)x^2 - 8x^(3/2) + 4x"
+  },
+  "check": {
+   "kind": "integral",
+   "f": "9x - 12sqrt(x) + 4"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "integration-y12-e12",
+  "topic": "integration-y12",
+  "subtopic": "Finding the equation of a curve",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The curve $C$ passes through the point $(4, 12)$ and has gradient $\\dfrac{dy}{dx} = 3\\sqrt{x} - \\dfrac{12}{x^2}$, $x > 0$. (a) Find $y$ in terms of $x$. (b) Find the value of $y$ at the point on $C$ where $x = 1$. Give your answer to (b) as your answer.",
+  "answer": "$7$",
+  "accept": {
+   "kind": "number",
+   "value": 7
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "integration-y12-e13",
+  "topic": "integration-y12",
+  "subtopic": "Definite integrals",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "Given that $\\displaystyle\\int_0^2 (3x^2 + kx)\\,dx = 20$, where $k$ is a constant, (a) show that $k = 6$; (b) evaluate $\\displaystyle\\int_1^3 (3x^2 + kx)\\,dx$. Give your answer to (b) as your answer.",
+  "answer": "$50$",
+  "accept": {
+   "kind": "number",
+   "value": 50
+  },
+  "check": {
+   "kind": "definite",
+   "f": "3x^2 + 6x",
+   "a": "1",
+   "b": "3"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "integration-y12-e14",
+  "topic": "integration-y12",
+  "subtopic": "Areas under curves",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The curve $C$ has equation $y = x(x - 3)^2$, and touches the $x$-axis at the point $(3, 0)$. (a) Expand $x(x - 3)^2$. (b) Find the exact area of the finite region bounded by $C$ and the $x$-axis, shaded in the diagram. Give your answer to (b) as your answer.",
+  "answer": "$\\dfrac{27}{4}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "27/4"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "x*(x - 3)^2",
+   "a": "0",
+   "b": "3"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -0.5,
+    4.5
+   ],
+   "yRange": [
+    -2,
+    6
+   ],
+   "curves": [
+    {
+     "expr": "x*(x - 3)^2",
+     "label": "C"
+    }
+   ],
+   "shade": {
+    "curve": 0,
+    "from": 0,
+    "toX": 3
+   }
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ }
+]

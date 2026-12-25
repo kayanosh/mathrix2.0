@@ -24,12 +24,9 @@
  * Supabase keys, from .env.local.
  */
 import fs from "node:fs";
-import path from "node:path";
+import { loadEnv, loadKept, nextId as freeId, saveKept, writeIndex } from "./alevel-generated";
 
-for (const line of fs.existsSync(".env.local") ? fs.readFileSync(".env.local", "utf8").split("\n") : []) {
-  const i = line.indexOf("=");
-  if (i > 0 && !line.startsWith("#")) process.env[line.slice(0, i).trim()] ??= line.slice(i + 1).trim().replace(/^"|"$/g, "");
-}
+loadEnv();
 
 const arg = (name: string) => {
   const at = process.argv.indexOf(`--${name}`);
@@ -38,7 +35,6 @@ const arg = (name: string) => {
 const DRY_RUN = process.argv.includes("--dry-run");
 const MAX_CALLS = Number(arg("max-calls") ?? 12);
 const MODEL = "claude-opus-5-5";
-const GENERATED_DIR = "lib/alevel/questions/generated";
 
 /** The Pearson Edexcel Pure Year 1/AS sections each Year 12 Pure topic covers: the textbook the course follows. */
 const BOOK_SECTIONS: Record<string, string[]> = {
@@ -131,8 +127,7 @@ async function main() {
     process.exit(1);
   }
 
-  const file = path.join(GENERATED_DIR, `${topic.id}.json`);
-  const kept: Q[] = fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, "utf8")) as Q[]) : [];
+  const kept: Q[] = loadKept(topic.id);
   // The bank as this run sees it: the hand-written questions, and the drafts kept so far (from the file, not the import, which may be stale).
   const bank = () => [...ALEVEL_QUESTIONS.filter((q) => q.topic === topic.id && q.source !== "ai-checked"), ...kept];
 
@@ -163,14 +158,7 @@ async function main() {
   let calls = 0;
   let tokensIn = 0;
   let tokensOut = 0;
-  const nextId = (set: Q["set"]) => {
-    const letter = set === "warm-up" ? "w" : set === "practice" ? "p" : "e";
-    const used = [...ALEVEL_QUESTIONS, ...kept].filter((q) => q.topic === topic.id).map((q) => q.id.match(new RegExp(`^${topic.id}-${letter}(\\d+)$`))?.[1]).filter(Boolean).map(Number);
-    const taken = new Set([...used, ...log.map((d) => Number(d.id.match(new RegExp(`^${topic.id}-${letter}(\\d+)$`))?.[1] ?? 0))]);
-    let n = Math.max(0, ...taken) + 1;
-    while (taken.has(n)) n++;
-    return `${topic.id}-${letter}${n}`;
-  };
+  const nextId = (set: Q["set"]) => freeId(topic.id, set, [...ALEVEL_QUESTIONS, ...kept, ...log].map((x) => x.id));
 
   // Rounds: draft what is still needed, until the plan is met or the calls run out.
   for (let round = 0; round < 3 && calls < MAX_CALLS; round++) {
@@ -274,7 +262,7 @@ async function main() {
           entry.problems = [r.why];
         }
       }
-      save(file, kept);
+      saveKept(topic.id, kept);
       const k = results.filter((r) => r.ok).length;
       console.log(`  call ${calls}: ${drafts.length} drafted, ${passed.length} passed the gates, ${k} agreed and kept.`);
     }
@@ -306,33 +294,6 @@ async function pool<T, R>(items: T[], size: number, work: (item: T) => Promise<R
     }),
   );
   return out;
-}
-
-/** A topic's kept drafts, in set order. */
-function save(file: string, questions: Array<{ set: string; id: string }>) {
-  const order = ["warm-up", "practice", "exam"];
-  const sorted = [...questions].sort((a, b) => order.indexOf(a.set) - order.indexOf(b.set) || a.id.localeCompare(b.id, undefined, { numeric: true }));
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, JSON.stringify(sorted, null, 1) + "\n");
-}
-
-/** generated/index.ts: every topic's JSON file, imported. */
-function writeIndex() {
-  const files = fs.readdirSync(GENERATED_DIR).filter((f) => f.endsWith(".json")).sort();
-  const name = (f: string) => f.replace(/\.json$/, "").replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase());
-  const body = [
-    "/**",
-    " * The questions drafted by scripts/draft-alevel-questions.ts, one JSON file a",
-    " * topic, each kept only after it passed every gate and an independent solve.",
-    " * This file is written by that script: edit the JSON, not the list here.",
-    " */",
-    'import type { ALevelQuestion } from "@/lib/alevel/question";',
-    ...files.map((f) => `import ${name(f)} from "./${f}";`),
-    "",
-    `export const GENERATED: ALevelQuestion[] = [${files.map((f) => `...(${name(f)} as ALevelQuestion[])`).join(", ")}];`,
-    "",
-  ].join("\n");
-  fs.writeFileSync(path.join(GENERATED_DIR, "index.ts"), body);
 }
 
 main().catch((e) => {

@@ -75,7 +75,7 @@ describe("what a topic still needs from the drafter", () => {
         const n = have.filter((q) => q.subtopic === sub && !q.examOnly).length + requests.filter((r) => r.subtopic === sub && !r.examOnly).reduce((m, r) => m + r.count, 0);
         expect([topic.id, sub, n >= PER_SUBTOPIC]).toEqual([topic.id, sub, true]);
       }
-      expect(requests.filter((r) => r.examOnly).reduce((n, r) => n + r.count, 0)).toBe(EXAM_ONLY);
+      expect([topic.id, after("exam", true)]).toEqual([topic.id, EXAM_ONLY]);
     }
   });
 

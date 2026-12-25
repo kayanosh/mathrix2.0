@@ -1,9 +1,9 @@
 /**
- * A-level papers built from the hand-written question bank: no new writing,
+ * A-level papers built from the question bank: no new writing,
  * so they open at once, and every question has already passed the content
  * checks (__tests__/lib/alevel-content.test.ts).
  *
- *   End-of-topic exam – a topic's practice and exam-style questions, as a timed paper.
+ *   End-of-topic exam – a topic's questions kept for exams, then its exam-style ones, as a timed paper.
  *   Mock paper        – one of a board's A-level papers: questions from the strands
  *                       that paper examines, to its marks, in a few versions.
  *   Year 12 mock      – AS content only: a Pure paper and a Statistics and Mechanics paper.
@@ -34,42 +34,31 @@ export function paperMinutes(marks: number): number {
 
 const total = (qs: ALevelQuestion[]) => qs.reduce((n, q) => n + q.marks, 0);
 
-/** A topic's end-of-topic exam: its practice then its exam-style questions. */
-export function topicExam(topic: ALevelTopic, questions: ALevelQuestion[]): ALevelPaper | null {
-  const qs = [...questions.filter((q) => q.set === "practice"), ...questions.filter((q) => q.set === "exam")];
-  if (qs.length === 0) return null;
-  const marks = total(qs);
-  return {
-    title: `${topic.name}: end-of-topic exam`,
-    kicker: `A-level Maths · Year ${topic.year} · ${topic.strand}`,
-    sections: [{ questions: qs }],
-    totalMarks: marks,
-    minutes: paperMinutes(marks),
-    calculator: qs.some((q) => q.calculator),
-  };
-}
-
-/** About how long an online end-of-topic exam is, in marks: under an hour. */
-export const ONLINE_TOPIC_MARKS = 45;
+/** About how long an end-of-topic exam is, in marks: under an hour. */
+export const TOPIC_EXAM_MARKS = 45;
 
 /**
- * A topic's end-of-topic exam to sit online: the questions kept for exams first
- * (a student hasn't seen them in practice), then exam-style and practice ones,
- * to about ONLINE_TOPIC_MARKS, easiest first.
+ * A topic's end-of-topic exam, the same on screen and in print (so one done on
+ * paper can be marked online): the questions kept for exams first, as a student
+ * hasn't seen them in practice, then exam-style and practice ones, to about
+ * TOPIC_EXAM_MARKS. Each group is taken from the subtopics least covered so far,
+ * so a big topic's exam isn't all on its first few. Easiest first.
  */
-export function onlineTopicExam(topic: ALevelTopic, questions: ALevelQuestion[]): ALevelPaper | null {
+export function topicExam(topic: ALevelTopic, questions: ALevelQuestion[]): ALevelPaper | null {
   const mine = questions.filter((q) => q.topic === topic.id);
-  const ordered = [
-    ...mine.filter((q) => q.examOnly),
-    ...mine.filter((q) => !q.examOnly && q.set === "exam"),
-    ...mine.filter((q) => !q.examOnly && q.set === "practice"),
-  ];
+  const groups = [mine.filter((q) => q.examOnly), mine.filter((q) => !q.examOnly && q.set === "exam"), mine.filter((q) => !q.examOnly && q.set === "practice")];
   const picked: ALevelQuestion[] = [];
+  const covered = (q: ALevelQuestion) => picked.filter((p) => p.subtopic === q.subtopic).length;
   let marks = 0;
-  for (const q of ordered) {
-    if (marks + q.marks > ONLINE_TOPIC_MARKS && picked.length >= 4) continue;
-    picked.push(q);
-    marks += q.marks;
+  for (const group of groups) {
+    const left = [...group];
+    while (left.length) {
+      const q = left.reduce((best, x) => (covered(x) < covered(best) ? x : best));
+      left.splice(left.indexOf(q), 1);
+      if (marks + q.marks > TOPIC_EXAM_MARKS && picked.length >= 4) continue;
+      picked.push(q);
+      marks += q.marks;
+    }
   }
   if (picked.length === 0) return null;
   picked.sort((a, b) => a.marks - b.marks);

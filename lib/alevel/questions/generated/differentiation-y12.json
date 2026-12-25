@@ -1,0 +1,436 @@
+[
+ {
+  "id": "differentiation-y12-w5",
+  "topic": "differentiation-y12",
+  "subtopic": "Differentiating from first principles",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The points $A(3, 9)$ and $B(3 + h, (3 + h)^2)$ lie on the curve $y = x^2$. Find the gradient of the chord $AB$ in terms of $h$, in its simplest form.",
+  "answer": "$6 + h$",
+  "accept": {
+   "kind": "expression",
+   "expr": "6 + h"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-w6",
+  "topic": "differentiation-y12",
+  "subtopic": "Differentiating from first principles",
+  "set": "warm-up",
+  "marks": 1,
+  "calculator": false,
+  "question": "For a curve $y = f(x)$, the gradient of the chord from the point where $x = 2$ to the point where $x = 2 + h$ is $12 + 6h + h^2$. Write down the gradient of the curve at the point where $x = 2$.",
+  "answer": "$12$",
+  "accept": {
+   "kind": "number",
+   "value": 12
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-w7",
+  "topic": "differentiation-y12",
+  "subtopic": "Increasing and decreasing functions",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Find the set of values of $x$ for which $f(x) = x^2 - 10x + 3$ is increasing.",
+  "answer": "$x > 5$",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     5,
+     null,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-w8",
+  "topic": "differentiation-y12",
+  "subtopic": "Increasing and decreasing functions",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Find the set of values of $x$ for which $f(x) = 7 + 4x - 2x^2$ is decreasing.",
+  "answer": "$x > 1$",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     1,
+     null,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-w9",
+  "topic": "differentiation-y12",
+  "subtopic": "Optimisation problems",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "A stall selling $x$ hundred badges makes a profit of $P$ hundred pounds, where $P = 20x - 2x^2 - 13$. Use differentiation to find the value of $x$ that gives the greatest profit.",
+  "answer": "$5$",
+  "accept": {
+   "kind": "number",
+   "value": 5
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-w10",
+  "topic": "differentiation-y12",
+  "subtopic": "Stationary points and the second derivative",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Use differentiation to find the $x$-coordinate of the stationary point of the curve $y = 3x^2 - 18x + 4$.",
+  "answer": "$3$",
+  "accept": {
+   "kind": "number",
+   "value": 3
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-p5",
+  "topic": "differentiation-y12",
+  "subtopic": "Optimisation problems",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "A farmer has $120$ m of fencing to make three sides of a rectangular pen. A long straight wall makes the fourth side. The two sides at right angles to the wall are each $x$ m long. (a) Show that the area of the pen is $A = 120x - 2x^2$ m². (b) Use differentiation to find the greatest possible area of the pen, in m². Give your answer to (b) as your answer.",
+  "answer": "$1800$ m²",
+  "accept": {
+   "kind": "number",
+   "value": 1800,
+   "units": "m²"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-p6",
+  "topic": "differentiation-y12",
+  "subtopic": "Optimisation problems",
+  "set": "practice",
+  "marks": 6,
+  "calculator": false,
+  "question": "A rectangular sheet of card measures $30$ cm by $14$ cm. A square of side $x$ cm is cut from each corner, and the sides are folded up to make an open tray of depth $x$ cm. (a) Show that the volume of the tray is $V = 4x^3 - 88x^2 + 420x$ cm³. (b) Find the greatest possible volume of the tray, in cm³. Give your answer to (b) as your answer.",
+  "answer": "$576$ cm³ (when $x = 3$)",
+  "accept": {
+   "kind": "number",
+   "value": 576,
+   "units": "cm³"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-p7",
+  "topic": "differentiation-y12",
+  "subtopic": "Differentiating from first principles",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Given that $f(x) = 4x^2 - 3x$, (a) show that $\\dfrac{f(x + h) - f(x)}{h} = 8x + 4h - 3$, where $h \\neq 0$; (b) explain how this shows that $f'(x) = 8x - 3$.",
+  "answer": "(a) $f(x + h) - f(x) = 4(x + h)^2 - 3(x + h) - 4x^2 + 3x = 8xh + 4h^2 - 3h$. Dividing by $h$ gives $8x + 4h - 3$. (b) $\\dfrac{f(x + h) - f(x)}{h}$ is the gradient of the chord joining the points at $x$ and $x + h$. As $h \\to 0$ the chord approaches the tangent at $x$, and $4h \\to 0$, so $f'(x) = \\displaystyle\\lim_{h \\to 0}(8x + 4h - 3) = 8x - 3$.",
+  "accept": {
+   "kind": "self"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-p8",
+  "topic": "differentiation-y12",
+  "subtopic": "Differentiating from first principles",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Prove, from first principles, that the derivative of $x^3$ is $3x^2$.",
+  "answer": "Let $f(x) = x^3$. Then $f(x + h) - f(x) = x^3 + 3x^2h + 3xh^2 + h^3 - x^3 = 3x^2h + 3xh^2 + h^3$. So $\\dfrac{f(x + h) - f(x)}{h} = 3x^2 + 3xh + h^2$. As $h \\to 0$, $3xh \\to 0$ and $h^2 \\to 0$, so $f'(x) = \\displaystyle\\lim_{h \\to 0}(3x^2 + 3xh + h^2) = 3x^2$.",
+  "accept": {
+   "kind": "self"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-p9",
+  "topic": "differentiation-y12",
+  "subtopic": "Stationary points and the second derivative",
+  "set": "practice",
+  "marks": 6,
+  "calculator": false,
+  "question": "The curve $y = x^3 + ax^2 + 5$, where $a$ is a constant, has a stationary point where $x = 4$. (a) Find the value of $a$. (b) Find the coordinates of this stationary point, and use the second derivative to show that it is a minimum. Give the coordinates as your answer.",
+  "answer": "$(4, -27)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "4",
+     "-27"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-p10",
+  "topic": "differentiation-y12",
+  "subtopic": "Stationary points and the second derivative",
+  "set": "practice",
+  "marks": 6,
+  "calculator": false,
+  "question": "Find the coordinates of the three stationary points of the curve $y = x^4 - 8x^2 + 3$, and determine the nature of each. Give the coordinates as your answer.",
+  "answer": "$(0, 3)$, $(2, -13)$, $(-2, -13)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "0",
+     "3"
+    ],
+    [
+     "2",
+     "-13"
+    ],
+    [
+     "-2",
+     "-13"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-p11",
+  "topic": "differentiation-y12",
+  "subtopic": "Differentiating powers of x",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Given that $y = x^2\\left(3\\sqrt{x} - 4\\right)$, $x > 0$, find $\\dfrac{dy}{dx}$.",
+  "answer": "$\\dfrac{15}{2}x^{\\frac{3}{2}} - 8x$",
+  "accept": {
+   "kind": "expression",
+   "expr": "(15/2)x^(3/2) - 8x"
+  },
+  "check": {
+   "kind": "derivative",
+   "f": "x^2*(3sqrt(x) - 4)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-p12",
+  "topic": "differentiation-y12",
+  "subtopic": "Increasing and decreasing functions",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Find the set of values of $x$ for which $f(x) = 2x^3 - 3x^2 - 36x + 1$ is increasing.",
+  "answer": "$x < -2 \\text{ or } x > 3$",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     null,
+     -2,
+     false,
+     false
+    ],
+    [
+     3,
+     null,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-e5",
+  "topic": "differentiation-y12",
+  "subtopic": "Increasing and decreasing functions",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "$f(x) = x^3 - 6x^2 + 15x - 8$. (a) Find $f'(x)$. (b) Write $f'(x)$ in the form $a(x + p)^2 + q$, where $a$, $p$ and $q$ are integers. (c) Hence prove that $f(x)$ is an increasing function for all real values of $x$. Give your answer to (b) as your answer.",
+  "answer": "$3(x - 2)^2 + 3$, which is at least $3$ for all real $x$, so $f'(x) > 0$ and $f(x)$ is increasing",
+  "accept": {
+   "kind": "expression",
+   "expr": "3(x - 2)^2 + 3",
+   "form": "completed-square"
+  },
+  "check": {
+   "kind": "derivative",
+   "f": "x^3 - 6x^2 + 15x - 8"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-e6",
+  "topic": "differentiation-y12",
+  "subtopic": "Differentiating powers of x",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "$f(x) = \\dfrac{\\left(\\sqrt{x} + 2\\right)^2}{x}$, $x > 0$. (a) Show that $f(x) = 1 + 4x^{-\\frac{1}{2}} + 4x^{-1}$. (b) Find $f'(x)$. (c) Find the gradient of the curve $y = f(x)$ at the point where $x = 4$. Give your answer to (c) as your answer.",
+  "answer": "$-\\dfrac{1}{2}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "-1/2"
+  },
+  "check": {
+   "kind": "gradient",
+   "f": "(sqrt(x) + 2)^2/x",
+   "at": "4"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-e7",
+  "topic": "differentiation-y12",
+  "subtopic": "Differentiating powers of x",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "The curve $C$ has equation $y = 2x^3 + px - \\dfrac{4}{x}$, $x > 0$, where $p$ is a constant. The gradient of $C$ at the point where $x = 2$ is $30$. (a) Show that $p = 5$. (b) Find the value of $\\dfrac{d^2y}{dx^2}$ at the point where $x = 2$. Give your answer to (b) as your answer.",
+  "answer": "$23$",
+  "accept": {
+   "kind": "number",
+   "value": 23
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-e8",
+  "topic": "differentiation-y12",
+  "subtopic": "Differentiating from first principles",
+  "set": "exam",
+  "marks": 5,
+  "calculator": false,
+  "question": "Prove, from first principles, that the derivative of $5 - 2x^2$ is $-4x$, and hence find the gradient of the curve $y = 5 - 2x^2$ at the point where $x = -3$.",
+  "answer": "Let $f(x) = 5 - 2x^2$. Then $f(x + h) - f(x) = 5 - 2(x + h)^2 - 5 + 2x^2 = -4xh - 2h^2$, so $\\dfrac{f(x + h) - f(x)}{h} = -4x - 2h$. As $h \\to 0$, $-2h \\to 0$, so $f'(x) = \\displaystyle\\lim_{h \\to 0}(-4x - 2h) = -4x$. At $x = -3$ the gradient is $-4 \\times (-3) = 12$.",
+  "accept": {
+   "kind": "self"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-e9",
+  "topic": "differentiation-y12",
+  "subtopic": "Optimisation problems",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "A solid cuboid has a square base of side $x$ cm and a total surface area of $150$ cm². (a) Show that its volume is $V = \\dfrac{75x - x^3}{2}$ cm³. (b) Find the greatest possible volume of the cuboid, in cm³. (c) Use the second derivative to justify that this is a maximum. Give your answer to (b) as your answer.",
+  "answer": "$125$ cm³ (when $x = 5$)",
+  "accept": {
+   "kind": "number",
+   "value": 125,
+   "units": "cm³"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-e10",
+  "topic": "differentiation-y12",
+  "subtopic": "Tangents and normals",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "The curve $C$ has equation $y = x^3 - 3x^2 + 4$, and the point $P(3, 4)$ lies on $C$. (a) Find the equation of the tangent to $C$ at $P$. (b) This tangent meets $C$ again at the point $Q$. Find the coordinates of $Q$. Give your answer to (b) as your answer.",
+  "answer": "$(-3, -50)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "-3",
+     "-50"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-e11",
+  "topic": "differentiation-y12",
+  "subtopic": "Differentiating from first principles",
+  "set": "exam",
+  "marks": 5,
+  "calculator": false,
+  "question": "Given that $f(x) = ax^2 + bx$, where $a$ and $b$ are constants, prove from first principles that $f'(x) = 2ax + b$.",
+  "answer": "$f(x + h) - f(x) = a(x + h)^2 + b(x + h) - ax^2 - bx = 2axh + ah^2 + bh$. So $\\dfrac{f(x + h) - f(x)}{h} = 2ax + ah + b$. As $h \\to 0$, $ah \\to 0$, so $f'(x) = \\displaystyle\\lim_{h \\to 0}(2ax + ah + b) = 2ax + b$.",
+  "accept": {
+   "kind": "self"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "differentiation-y12-e12",
+  "topic": "differentiation-y12",
+  "subtopic": "Differentiating powers of x",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "A curve has equation $y = kx\\sqrt{x} - 12x$, $x > 0$, where $k$ is a constant. The gradient of the curve is $6$ at the point where $x = 4$. (a) Find the value of $k$. (b) Find the value of $x$ at the point where the gradient of the curve is $15$. Give your answer to (b) as your answer.",
+  "answer": "$9$",
+  "accept": {
+   "kind": "number",
+   "value": 9
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "differentiation-y12-e13",
+  "topic": "differentiation-y12",
+  "subtopic": "Tangents and normals",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "The curve $C$ has equation $y = x^2 - 5x + \\dfrac{8}{x}$, $x > 0$, and the point $P(2, -2)$ lies on $C$. (a) Find the equation of the normal to $C$ at $P$. (b) The normal meets the $x$-axis at $A$ and the $y$-axis at $B$. Find the exact area of triangle $OAB$, where $O$ is the origin. Give your answer to (b) as your answer.",
+  "answer": "$\\dfrac{32}{3}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "32/3"
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ },
+ {
+  "id": "differentiation-y12-e14",
+  "topic": "differentiation-y12",
+  "subtopic": "Increasing and decreasing functions",
+  "set": "exam",
+  "marks": 5,
+  "calculator": false,
+  "question": "$f(x) = 4x + \\dfrac{9}{x}$, $x > 0$. Find the set of values of $x$ for which $f(x)$ is decreasing.",
+  "answer": "$0 < x < \\dfrac{3}{2}$",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     0,
+     1.5,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked",
+  "examOnly": true
+ }
+]

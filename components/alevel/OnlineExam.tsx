@@ -57,6 +57,8 @@ interface Saved {
   finishedAt: number | null;
   current: number;
   recorded: boolean;
+  /** The questions it was sat with, by id: a topic's exam can change as its question bank grows. */
+  ids?: string[];
 }
 
 const fresh = (): Saved => ({ phase: "intro", answers: {}, startedAt: null, finishedAt: null, current: 0, recorded: false });
@@ -76,8 +78,11 @@ const PAGE_CHARS = 250_000;
 const AT_ONCE = 3;
 
 /** A paper finished before Mr Mathrix marked them holds the student's own marks: shown as they were. */
-function readSaved(raw: string): Saved {
+function readSaved(raw: string, ids: string[]): Saved {
   const saved = { ...fresh(), ...(JSON.parse(raw) as Saved) };
+  // Finished with other questions: this paper would score it wrongly. The result itself is kept with the student's others.
+  const same = saved.ids ? saved.ids.join() === ids.join() : Object.keys(saved.answers).every((id) => ids.includes(id));
+  if (saved.phase === "results" && !same) return fresh();
   if (!saved.recorded) return saved;
   const answers = Object.fromEntries(
     Object.entries(saved.answers as Record<string, ExamAnswer & { selfMarks?: number }>).map(([id, a]) => [
@@ -130,7 +135,7 @@ export default function OnlineExam({
     const first = setTimeout(() => {
       try {
         const raw = localStorage.getItem(storeKey);
-        if (raw) setState(readSaved(raw));
+        if (raw) setState(readSaved(raw, questions.map((x) => x.id)));
       } catch {
         /* nothing saved */
       }
@@ -146,7 +151,7 @@ export default function OnlineExam({
       mounted.current = false;
       clearTimeout(first);
     };
-  }, [storeKey]);
+  }, [storeKey, questions]);
   useEffect(() => {
     if (!loaded.current) return;
     try {
@@ -209,7 +214,7 @@ export default function OnlineExam({
         questionRef: r.question.id,
       })),
     );
-    set({ phase: "results", recorded: true });
+    set({ phase: "results", recorded: true, ids: questions.map((x) => x.id) });
   };
 
   /** Have everything still waiting marked, then show the result, unless a photo couldn't be read or marking failed. */

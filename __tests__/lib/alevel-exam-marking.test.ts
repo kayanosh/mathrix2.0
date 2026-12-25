@@ -1,7 +1,7 @@
 import { estimateGrade, boundaryShares, BOUNDARIES } from "@/lib/alevel/boundaries";
 import { BATCH_CHARS, BATCH_QUESTIONS, PAGES, markingBatches, markPaper, markQuestion, shorten, type ExaminerMark } from "@/lib/alevel/exam-marking";
 import { cleanAttempt, mergeAttempts } from "@/lib/alevel/exam-attempts";
-import { onlineTopicExam, buildMock, ONLINE_TOPIC_MARKS } from "@/lib/alevel/exams";
+import { topicExam, buildMock, TOPIC_EXAM_MARKS } from "@/lib/alevel/exams";
 import { ALEVEL_QUESTIONS, alevelQuestionById } from "@/lib/alevel/questions";
 import { ALEVEL_TOPICS, alevelTopicById } from "@/lib/alevel/syllabus";
 import type { ALevelPaper } from "@/lib/alevel/exams";
@@ -85,19 +85,28 @@ describe("a question shortened for a list", () => {
 describe("online papers", () => {
   it("builds every topic's online exam, near its length, from the topic's own questions", () => {
     for (const t of ALEVEL_TOPICS) {
-      const paper = onlineTopicExam(t, ALEVEL_QUESTIONS)!;
+      const paper = topicExam(t, ALEVEL_QUESTIONS)!;
       const qs = paper.sections.flatMap((s) => s.questions);
       expect(qs.every((x) => x.topic === t.id)).toBe(true);
       expect(paper.totalMarks).toBe(qs.reduce((n, x) => n + x.marks, 0));
-      expect([t.id, paper.totalMarks <= ONLINE_TOPIC_MARKS + 12]).toEqual([t.id, true]);
+      expect([t.id, paper.totalMarks <= TOPIC_EXAM_MARKS + 12]).toEqual([t.id, true]);
     }
   });
 
   it("puts the questions kept for exams first", () => {
     const t = alevelTopicById("moments")!;
     const kept = { ...q("moments-e1"), id: "moments-e99", examOnly: true, marks: 3 };
-    const qs = onlineTopicExam(t, [...ALEVEL_QUESTIONS, kept])!.sections[0].questions;
+    const qs = topicExam(t, [...ALEVEL_QUESTIONS, kept])!.sections[0].questions;
     expect(qs.map((x) => x.id)).toContain("moments-e99");
+  });
+
+  it("spreads a big topic's exam over its subtopics, with every question kept for exams", () => {
+    for (const id of ["differentiation-y12", "integration-y12", "differentiation-y13", "integration-y13"]) {
+      const qs = topicExam(alevelTopicById(id)!, ALEVEL_QUESTIONS)!.sections[0].questions;
+      expect([id, qs.filter((x) => x.examOnly).length]).toEqual([id, 4]);
+      const subs = new Set(qs.map((x) => x.subtopic)).size;
+      expect([id, subs >= Math.min(qs.length, alevelTopicById(id)!.subtopics.length) - 1]).toEqual([id, true]);
+    }
   });
 
   it("finds a mock from its address, and refuses one that isn't", () => {

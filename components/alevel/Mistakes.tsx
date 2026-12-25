@@ -13,6 +13,7 @@ import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
 import ProgressRing from "@/components/alevel/ProgressRing";
 import QuestionCard, { whiteboardRequest } from "@/components/alevel/QuestionCard";
 import type { ALevelQuestion } from "@/lib/alevel/question";
+import { fromJson } from "@/lib/alevel/questions/generated/from-json";
 import { loadALevelProgress, recordALevelAnswer } from "@/lib/alevel/progress";
 import { alevelTopicById, type ALevelTopic } from "@/lib/alevel/syllabus";
 import { recordAnswerForRecord } from "@/lib/learning-client";
@@ -46,7 +47,8 @@ export default function Mistakes() {
         });
         if (!res.ok) throw new Error(String(res.status));
         const data = (await res.json()) as { signedIn: boolean; mistakes: Item[] };
-        const items = data.mistakes.filter((m) => m.question);
+        // Sent as JSON, which has no infinity ("x > 5"): put it back.
+        const items = data.mistakes.filter((m) => m.question).map((m) => ({ ...m, question: fromJson([m.question])[0] }));
         if (!cancelled) setLoad({ kind: "ready", items, signedIn: data.signedIn, answered: data.signedIn || local.tried.length > 0 });
       } catch {
         if (!cancelled) setLoad({ kind: "failed" });

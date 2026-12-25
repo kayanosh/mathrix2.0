@@ -36,7 +36,7 @@ export default function ALevelHub() {
   ];
 
   const questionIds: Record<string, string[]> = {};
-  for (const q of ALEVEL_QUESTIONS) (questionIds[q.topic] ??= []).push(q.id);
+  for (const q of ALEVEL_QUESTIONS) if (!q.examOnly) (questionIds[q.topic] ??= []).push(q.id);
 
   return (
     <div className="min-h-screen bg-gray-50/70 text-gray-900">
