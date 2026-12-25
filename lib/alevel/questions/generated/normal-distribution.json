@@ -119,6 +119,49 @@
   "source": "ai-checked"
  },
  {
+  "id": "normal-distribution-w11",
+  "topic": "normal-distribution",
+  "subtopic": "Choosing a distribution",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": true,
+  "question": "A machine makes metal bolts. Each bolt is faulty with probability 0.04, independently of the other bolts. A random sample of 30 bolts is taken. (a) For each of these variables, state whether a binomial or a normal distribution is likely to be the better model, giving a reason: the number of faulty bolts in the sample; the length, in mm, of a bolt made by the machine. (b) Find the probability that at most one bolt in the sample is faulty. Give your answer to (b) as your answer, to 3 significant figures.",
+  "answer": "$0.661$. (a) The number of faulty bolts is binomial, $X \\sim \\mathrm{B}(30, 0.04)$: it counts successes in a fixed number of independent trials with a constant probability. The length is normal: it is continuous, and the lengths are likely to cluster symmetrically about a mean. (b) $P(X \\leqslant 1) = 0.96^{30} + 30 \\times 0.04 \\times 0.96^{29} = 0.661$",
+  "accept": {
+   "kind": "number",
+   "value": 0.6611796972690873,
+   "sf": 3
+  },
+  "check": {
+   "kind": "binomial",
+   "n": 30,
+   "p": 0.04,
+   "from": 0,
+   "to": 1
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-w12",
+  "topic": "normal-distribution",
+  "subtopic": "Choosing a distribution",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": true,
+  "question": "A bag contains 8 red counters and 12 blue counters. Three counters are taken from the bag at random, without replacement, and $X$ is the number of red counters taken. Ben models $X$ by the distribution $\\mathrm{B}(3, 0.4)$. (a) Explain why Ben's model is not suitable. (b) Find the correct value of $P(X = 3)$. Give your answer to (b) as your answer, as a fraction or as a decimal to 3 significant figures.",
+  "answer": "$\\dfrac{14}{285}$, which is $0.0491$ to 3 significant figures. (a) The counters are not replaced, so the probability of taking a red counter changes each time and the trials are not independent. A binomial model needs independent trials with a constant probability. (b) $\\dfrac{8}{20} \\times \\dfrac{7}{19} \\times \\dfrac{6}{18} = \\dfrac{14}{285}$",
+  "accept": {
+   "kind": "number",
+   "value": 0.04912280701754386,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(8*7*6)/(20*19*18)"
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "normal-distribution-p5",
   "topic": "normal-distribution",
   "subtopic": "The normal distribution",
@@ -323,6 +366,82 @@
   "source": "ai-checked"
  },
  {
+  "id": "normal-distribution-p13",
+  "topic": "normal-distribution",
+  "subtopic": "Choosing a distribution",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "A farmer weighs a random sample of 200 potatoes. The table shows the masses, $m$ grams. The sample has mean 180 g and standard deviation 25 g. The farmer suggests modelling the masses by a normal distribution with this mean and standard deviation. (a) Use the farmer's model to find the expected number of potatoes, out of 200, with masses between 130 g and 155 g. Give your answer to 3 significant figures. (b) Use the table and your answer to (a) to comment on whether a normal distribution is a suitable model. Give your answer to (a) as your answer.",
+  "answer": "$27.2$. (a) $P(130 < M < 155) = 0.1359$ for $M \\sim \\mathrm{N}(180, 25^2)$, and $200 \\times 0.1359 = 27.2$. (b) It is suitable. The model predicts about 27 potatoes in this class and the sample has 28. The table is also roughly symmetrical about the mean, with most of the masses in the two middle classes and few at either end, and mass is a continuous variable",
+  "accept": {
+   "kind": "number",
+   "value": 27.181024396654664,
+   "tolerance": 0.061
+  },
+  "check": {
+   "kind": "value",
+   "expr": "200*0.1359051"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Mass, m (g)",
+    "Frequency"
+   ],
+   "rows": [
+    [
+     "105 ≤ m < 130",
+     "5"
+    ],
+    [
+     "130 ≤ m < 155",
+     "28"
+    ],
+    [
+     "155 ≤ m < 180",
+     "69"
+    ],
+    [
+     "180 ≤ m < 205",
+     "65"
+    ],
+    [
+     "205 ≤ m < 230",
+     "27"
+    ],
+    [
+     "230 ≤ m < 255",
+     "6"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-p14",
+  "topic": "normal-distribution",
+  "subtopic": "Choosing a distribution",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "The life of a certain type of battery, in hours, is modelled by a normal distribution with mean 40 and standard deviation 4. (a) Find the probability that a battery chosen at random has a life of less than 35 hours. (b) A torch uses 8 of these batteries, chosen at random. By using a suitable distribution for the number of these batteries with a life of less than 35 hours, find the probability that at most one of the 8 batteries has a life of less than 35 hours. Give your answer to (b) as your answer, to 3 significant figures.",
+  "answer": "$0.796$. (a) $P(L < 35) = 0.1056$ for $L \\sim \\mathrm{N}(40, 4^2)$. (b) The number, $Y$, with a life of less than 35 hours is a count from a fixed number of independent batteries, each with the same probability, so $Y \\sim \\mathrm{B}(8, 0.1056)$ and $P(Y \\leqslant 1) = 0.796$",
+  "accept": {
+   "kind": "number",
+   "value": 0.7961407787943638,
+   "tolerance": 0.0006
+  },
+  "check": {
+   "kind": "binomial",
+   "n": 8,
+   "p": 0.10564977366685357,
+   "from": 0,
+   "to": 1
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "normal-distribution-e5",
   "topic": "normal-distribution",
   "subtopic": "The normal distribution",
@@ -522,6 +641,90 @@
   "check": {
    "kind": "value",
    "expr": "1 - (1 - 0.0429565)^10"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-e15",
+  "topic": "normal-distribution",
+  "subtopic": "Choosing a distribution",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "The lengths of the carrots grown on a farm have mean 17 cm and standard deviation 2.5 cm. A histogram of the lengths of a large sample of the carrots is roughly symmetrical, with one peak in the middle. (a) Give two reasons why a normal distribution is a suitable model for the length of a carrot. (b) A carrot is graded premium if its length is between 15 cm and 20 cm. Use a normal model to find the probability that a carrot chosen at random is graded premium. (c) A box holds 25 carrots, chosen at random. State a suitable distribution for the number of premium carrots in the box, and give two conditions needed for this model. (d) Find the probability that at least 20 of the carrots in the box are graded premium. (e) Another box is filled with 25 carrots that were all grown in the same corner of one field, where the soil is poor. Explain why the distribution in (c) may not be suitable for this box. Give your answer to (d) as your answer, to 3 significant figures.",
+  "answer": "$0.125$. (a) Length is a continuous variable, and the histogram is symmetrical with one central peak, so the lengths cluster round the mean and tail off on both sides. (b) $P(15 < L < 20) = 0.673$ for $L \\sim \\mathrm{N}(17, 2.5^2)$. (c) $Y \\sim \\mathrm{B}(25, 0.673)$. The probability of being premium must be the same for every carrot, and whether one carrot is premium must be independent of the others. (d) $P(Y \\geqslant 20) = 1 - P(Y \\leqslant 19) = 0.125$. (e) These carrots are not a random sample. They share the same poor soil, so they are all more likely to be short: the probability of being premium is probably not 0.673, and the lengths are not independent of each other",
+  "accept": {
+   "kind": "number",
+   "value": 0.12514818710630332,
+   "tolerance": 0.0008
+  },
+  "check": {
+   "kind": "binomial",
+   "n": 25,
+   "p": 0.6730749311948945,
+   "from": 20,
+   "to": 25
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-e16",
+  "topic": "normal-distribution",
+  "subtopic": "Choosing a distribution",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A museum records the times, in minutes, that 60 visitors chosen at random spend looking at a painting. The times have mean 9.2, median 5.5 and standard deviation 8. (a) Give two reasons, using these numbers, why a normal distribution is not a suitable model for the time that a visitor spends looking at the painting. (b) Of the 60 visitors, 21 looked at the painting for more than 10 minutes. Use this to estimate the probability that a visitor looks at the painting for more than 10 minutes. (c) Another 12 visitors are chosen at random. Use your answer to (b) and a suitable distribution to find the probability that at least 6 of them look at the painting for more than 10 minutes. (d) The next 12 visitors are a group of friends who walk round the museum together. Explain why your distribution in (c) may not be suitable for this group. Give your answer to (c) as your answer, to 3 significant figures.",
+  "answer": "$0.213$. (a) The mean, 9.2, is much greater than the median, 5.5, so the times are skewed, but a normal distribution is symmetrical. Also, 0 is only $\\dfrac{9.2}{8} = 1.15$ standard deviations below the mean, so a normal model gives $P(T < 0) = 0.125$, but a time cannot be negative. (b) $\\dfrac{21}{60} = 0.35$. (c) The number, $X$, who look for more than 10 minutes is modelled by $X \\sim \\mathrm{B}(12, 0.35)$, and $P(X \\geqslant 6) = 1 - P(X \\leqslant 5) = 0.213$. (d) Friends are likely to stay at the painting for about the same time, so whether one of them looks for more than 10 minutes is not independent of the others",
+  "accept": {
+   "kind": "number",
+   "value": 0.2127353827206596,
+   "sf": 3
+  },
+  "check": {
+   "kind": "binomial",
+   "n": 12,
+   "p": 0.35,
+   "from": 6,
+   "to": 12
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-c1",
+  "topic": "normal-distribution",
+  "subtopic": "Finding probabilities for normal distributions",
+  "alsoTopics": [
+   "quadratics",
+   "conditional-probability"
+  ],
+  "set": "challenge",
+  "marks": 11,
+  "calculator": true,
+  "question": "The random variable $X$ is normally distributed with mean $1$ and standard deviation $5$. A value of $X$ is chosen at random and used in the quadratic equation $t^2 + Xt + (X + 3) = 0$. Given that the equation has real roots, find the probability that both of its roots are negative. Give your answer to 3 significant figures.",
+  "answer": "$0.366$. The roots are real when $X^2 - 4(X + 3) \\geqslant 0$, so $(X - 6)(X + 2) \\geqslant 0$: $X \\leqslant -2$ or $X \\geqslant 6$. $P(X \\leqslant -2) = P(Z \\leqslant -0.6) = 0.27425$ and $P(X \\geqslant 6) = P(Z \\geqslant 1) = 0.15866$, so $P(\\text{real roots}) = 0.43291$. The roots add up to $-X$ and multiply to $X + 3$, so real roots are both negative when $X > 0$ and $X + 3 > 0$. With the condition for real roots, this means $X \\geqslant 6$. The probability is $\\dfrac{0.15866}{0.43291} = 0.366$.",
+  "accept": {
+   "kind": "number",
+   "value": 0.3664869,
+   "tolerance": 0.001
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-c2",
+  "topic": "normal-distribution",
+  "subtopic": "Approximating a binomial distribution",
+  "alsoTopics": [
+   "quadratics"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": true,
+  "question": "A ferry has seats for 200 passengers. From past records, 92% of the people who buy a ticket turn up, so the company sells $n$ tickets for each crossing, where $n > 200$. The number of people who turn up is modelled by a binomial distribution. The company wants the probability that more than 200 people turn up to be less than $0.02$. (a) Use a normal approximation, with a continuity correction, to find the largest number of tickets the company can sell. (b) Many of the passengers travel in families. Explain why this means that the binomial model may not be suitable. Give your answer to (a) as your answer.",
+  "answer": "$209$ tickets. (a) The number who turn up is $Y \\sim \\mathrm{B}(n, 0.92)$, approximately normal with mean $0.92n$ and variance $0.92 \\times 0.08n = 0.0736n$. We need $P(Y > 200) \\approx P\\left(Z > \\dfrac{200.5 - 0.92n}{\\sqrt{0.0736n}}\\right) < 0.02$, so $\\dfrac{200.5 - 0.92n}{\\sqrt{0.0736n}} > 2.0537$. This gives $0.92n + 0.5572\\sqrt{n} - 200.5 < 0$, a quadratic in $\\sqrt{n}$, so $\\sqrt{n} < 14.463$ and $n < 209.2$. The largest number is $209$. (b) A family is likely to turn up together or stay away together, so whether one person turns up is not independent of whether the others do.",
+  "accept": {
+   "kind": "number",
+   "value": 209
   },
   "source": "ai-checked"
  }

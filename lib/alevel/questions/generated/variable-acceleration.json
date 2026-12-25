@@ -1052,5 +1052,115 @@
   },
   "source": "ai-checked",
   "examOnly": true
+ },
+ {
+  "id": "variable-acceleration-c1",
+  "topic": "variable-acceleration",
+  "subtopic": "Using integration",
+  "alsoTopics": [
+   "algebraic-methods",
+   "integration-y12",
+   "differentiation-y12"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "A particle $P$ moves along a straight line. At time $t$ seconds, $t \\geqslant 0$, its acceleration is $(6t - b)$ m s⁻², where $b$ is a positive constant. When $t = 0$, $P$ passes through the fixed point $O$ on the line with velocity $c$ m s⁻¹, where $c$ is a positive constant. The next time that $P$ is at $O$, it is instantaneously at rest. Between these two times, the greatest distance of $P$ from $O$ is $32$ m. Find the value of $c$.",
+  "answer": "$c = 36$. Integrating twice, $v = 3t^2 - bt + c$ and $s = t^3 - \\tfrac{1}{2}bt^2 + ct = t\\left(t^2 - \\tfrac{1}{2}bt + c\\right)$. Let $P$ next be at $O$ when $t = T$. Both $s$ and $\\dfrac{\\mathrm{d}s}{\\mathrm{d}t}$ are zero there, so $T$ is a repeated root: $s = t(t - T)^2 = t^3 - 2Tt^2 + T^2t$, and $c = T^2$. Then $v = 3t^2 - 4Tt + T^2 = (3t - T)(t - T)$, so $P$ is furthest from $O$ when $t = \\dfrac{T}{3}$, where $s = \\dfrac{T}{3} \\times \\dfrac{4T^2}{9} = \\dfrac{4T^3}{27}$. So $\\dfrac{4T^3}{27} = 32$, $T^3 = 216$, $T = 6$ and $c = 36$ (with $b = 24$).",
+  "accept": {
+   "kind": "number",
+   "value": 36,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(27*32/4)^(2/3)"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "O"
+    },
+    {
+     "at": 3,
+     "label": "furthest point"
+    }
+   ],
+   "bodyAt": 0,
+   "bodyLabel": "P",
+   "arrows": [
+    {
+     "at": 0,
+     "label": "c m s⁻¹ at t = 0",
+     "dir": 1
+    }
+   ],
+   "gaps": [
+    {
+     "from": 0,
+     "to": 3,
+     "label": "32 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "variable-acceleration-c2",
+  "topic": "variable-acceleration",
+  "subtopic": "Maxima and minima problems",
+  "alsoTopics": [
+   "integration-y12",
+   "differentiation-y12",
+   "equations-inequalities"
+  ],
+  "set": "challenge",
+  "marks": 11,
+  "calculator": true,
+  "question": "A train travels $1200$ m along a straight track, from rest at one station to rest at the next. The journey takes $T$ seconds. In a model, the velocity of the train $t$ seconds after it leaves the first station is $v$ m s⁻¹, where $v = kt(T - t)$ for $0 \\leqslant t \\leqslant T$, and $k$ is a positive constant which depends on $T$. For safety, the speed of the train must never be more than $20$ m s⁻¹. For comfort, the magnitude of its acceleration must never be more than $0.72$ m s⁻². Find the least possible value of $T$.",
+  "answer": "$T = 100$. The distance is $\\displaystyle\\int_0^T (kTt - kt^2)\\,\\mathrm{d}t = \\dfrac{kT^3}{6} = 1200$, so $k = \\dfrac{7200}{T^3}$. Speed: $\\dfrac{\\mathrm{d}v}{\\mathrm{d}t} = k(T - 2t) = 0$ when $t = \\dfrac{T}{2}$, so the greatest speed is $\\dfrac{kT^2}{4} = \\dfrac{1800}{T}$, and $\\dfrac{1800}{T} \\leqslant 20$ gives $T \\geqslant 90$. Acceleration: $k(T - 2t)$ goes steadily from $kT$ to $-kT$, so its greatest magnitude is $kT = \\dfrac{7200}{T^2}$, and $\\dfrac{7200}{T^2} \\leqslant 0.72$ gives $T^2 \\geqslant 10\\,000$, so $T \\geqslant 100$. Both conditions must hold, so the least value of $T$ is $100$.",
+  "accept": {
+   "kind": "number",
+   "value": 100,
+   "units": "s"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(6*1200/0.72)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    11.5
+   ],
+   "yRange": [
+    0,
+    7
+   ],
+   "curves": [
+    {
+     "expr": "0.24x(10 - x)",
+     "domain": [
+      0,
+      10
+     ]
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "v"
+   },
+   "points": [
+    {
+     "x": 10,
+     "y": 0,
+     "label": "T"
+    }
+   ]
+  },
+  "source": "ai-checked"
  }
 ]

@@ -4,7 +4,8 @@ import ALevelHeader from "@/components/alevel/ALevelHeader";
 import BoardFilter from "@/components/alevel/BoardFilter";
 import YearSections from "@/components/alevel/YearSections";
 import { BOARD_PAPERS } from "@/lib/alevel/syllabus";
-import { BOARD_SLUGS, MOCK_VERSIONS, type BoardSlug } from "@/lib/alevel/exams";
+import { BOARD_SLUGS, type BoardSlug } from "@/lib/alevel/boards";
+import { EDEXCEL_AS_PAPERS, EDEXCEL_AS_SLUG, MOCK_VERSIONS } from "@/lib/alevel/exams";
 
 export const metadata = { title: "A-level Maths mock papers · Mathrix" };
 
@@ -63,6 +64,23 @@ export default function ALevelMocksPage() {
                       <p className="font-semibold text-gray-900">{name}</p>
                       <p className="text-sm text-gray-500">{meta}</p>
                       <Versions base={`/a-level/mock/year-12/${slug}`} />
+                    </div>
+                  ))}
+                </div>
+                <h2 id={EDEXCEL_AS_SLUG} className="mt-8 scroll-mt-24 text-lg font-semibold text-gray-900">
+                  Edexcel AS papers <span className="text-sm font-medium text-gray-500">8MA0</span>
+                </h2>
+                <p className="mt-1 max-w-2xl text-sm text-gray-600">The two papers Edexcel sets for AS Maths, with the same marks and time.</p>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  {EDEXCEL_AS_PAPERS.map((p) => (
+                    <div key={p.paper} className="rounded-2xl border border-gray-200 p-4">
+                      <p className="font-semibold text-gray-900">
+                        Paper {p.paper}: {p.name}
+                      </p>
+                      <p className="text-sm text-gray-500">
+                        {p.marks} marks · {p.minutes === 120 ? "2 hours" : "1 hour 15"}
+                      </p>
+                      <Versions base={`/a-level/mock/${EDEXCEL_AS_SLUG}/${p.paper}`} />
                     </div>
                   ))}
                 </div>

@@ -1079,5 +1079,118 @@
   },
   "source": "ai-checked",
   "examOnly": true
+ },
+ {
+  "id": "modelling-units-c1",
+  "topic": "modelling-units",
+  "subtopic": "Working with vectors",
+  "alsoTopics": [
+   "quadratics",
+   "vectors-2d"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": true,
+  "question": "In this question $\\mathbf{i}$ and $\\mathbf{j}$ are unit vectors due east and due north, and position vectors are given relative to a harbour $O$. At noon a tanker is at the point with position vector $(40\\mathbf{i} + 30\\mathbf{j})$ km. It moves with constant velocity $(-14\\mathbf{i} + 2\\mathbf{j})$ km h⁻¹. A patrol boat leaves $O$ at noon and moves in a straight line at a constant speed of $V$ km h⁻¹. Its captain may choose any direction. The boats are modelled as particles. Find the least value of $V$ for which the patrol boat can meet the tanker.",
+  "answer": "$V = 10$. If they meet $t$ hours after noon, the patrol boat has gone $Vt$ km, so $V^2t^2 = (40 - 14t)^2 + (30 + 2t)^2 = 2500 - 1000t + 200t^2$. Divide by $t^2$ and write $x = \\dfrac{1}{t}$: $V^2 = 2500x^2 - 1000x + 200 = 2500\\left(x - \\tfrac{1}{5}\\right)^2 + 100$. So $V^2 \\geqslant 100$, and the least speed is reached when $x = \\tfrac{1}{5}$, which means they meet at 5 pm.",
+  "accept": {
+   "kind": "number",
+   "value": 10,
+   "units": "km h^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "abs(40*2 - 30*(-14))/sqrt(40^2 + 30^2)"
+  },
+  "diagram": {
+   "type": "vectors",
+   "axes": {
+    "x": "i (east)",
+    "y": "j (north)"
+   },
+   "points": [
+    {
+     "x": 40,
+     "y": 30,
+     "label": "tanker"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      40,
+      30
+     ],
+     "to": [
+      26,
+      32
+     ],
+     "label": "−14i + 2j",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "modelling-units-c2",
+  "topic": "modelling-units",
+  "subtopic": "Constructing a model",
+  "alsoTopics": [
+   "differentiation-y12",
+   "equations-inequalities"
+  ],
+  "set": "challenge",
+  "marks": 11,
+  "calculator": true,
+  "question": "In a model of a car stopping in an emergency, the car first moves at constant speed during the driver's reaction time, and then slows down with constant deceleration until it stops. The reaction time and the deceleration are the same at every speed. In tests, a car moving at $10$ m s⁻¹ stops in a total distance of $18$ m, and a car moving at $20$ m s⁻¹ stops in a total distance of $56$ m. A long line of cars, each $3.6$ m long, moves through a tunnel in a single lane. Every car moves at the same constant speed, $v$ m s⁻¹, and the gap between the back of each car and the front of the next is equal to the stopping distance for that speed. The manager of the tunnel can choose the value of $v$. Use the model to find the greatest number of cars that can pass a fixed point in the tunnel in one hour.",
+  "answer": "$1800$ cars. The stopping distance is $pv + qv^2$, where $p$ is the reaction time. The tests give $10p + 100q = 18$ and $20p + 400q = 56$, so $q = 0.1$ and $p = 0.8$. The front of one car passes the point $T$ s after the front of the car ahead, where $T = \\dfrac{3.6 + 0.8v + 0.1v^2}{v} = \\dfrac{3.6}{v} + 0.8 + 0.1v$. $\\dfrac{\\mathrm{d}T}{\\mathrm{d}v} = -\\dfrac{3.6}{v^2} + 0.1 = 0$ when $v^2 = 36$, so $v = 6$, and $\\dfrac{\\mathrm{d}^2T}{\\mathrm{d}v^2} = \\dfrac{7.2}{v^3} > 0$, so this is a minimum. The least $T$ is $0.6 + 0.8 + 0.6 = 2$ s, and $3600 \\div 2 = 1800$.",
+  "accept": {
+   "kind": "number",
+   "value": 1800
+  },
+  "check": {
+   "kind": "value",
+   "expr": "3600/(0.8 + 2*sqrt(3.6*0.1))"
+  },
+  "diagram": {
+   "type": "motion",
+   "body": "car",
+   "bodyAt": 0,
+   "points": [
+    {
+     "at": 0,
+     "label": "front of car"
+    },
+    {
+     "at": 3,
+     "label": "back of next car"
+    },
+    {
+     "at": 6,
+     "label": "front of next car"
+    }
+   ],
+   "gaps": [
+    {
+     "from": 0,
+     "to": 3,
+     "label": "stopping distance"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "label": "3.6 m"
+    }
+   ],
+   "arrows": [
+    {
+     "at": 0,
+     "label": "v m s⁻¹",
+     "dir": 1
+    }
+   ]
+  },
+  "source": "ai-checked"
  }
 ]

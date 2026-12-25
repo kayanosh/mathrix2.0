@@ -2,7 +2,7 @@
  * The student's exam board, chosen on the hub and kept in this browser, so the
  * mocks and past papers can open at their board's papers.
  */
-import { BOARD_SLUGS, type BoardSlug } from "@/lib/alevel/exams";
+import { BOARD_SLUGS, type BoardSlug } from "@/lib/alevel/boards";
 
 const KEY = "mathrix_alevel_board";
 /** Sent on window when the board changes, so every picker on the page agrees. */
@@ -19,6 +19,12 @@ export function loadMyBoard(): BoardSlug | null {
   } catch {
     return null;
   }
+}
+
+/** The board by name ("Edexcel"), for Mr Mathrix; undefined when none is chosen. */
+export function myBoardName(): string | undefined {
+  const slug = loadMyBoard();
+  return slug ? BOARD_SLUGS[slug] : undefined;
 }
 
 export function saveMyBoard(board: BoardSlug | null): void {

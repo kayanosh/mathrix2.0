@@ -17,7 +17,7 @@ import { BoardSelect, ResultsCard, YearSwitch, ago, useExamAttempts, useMyBoard,
 import { loadALevelProgress, loadLastTopic } from "@/lib/alevel/progress";
 import { GRADE_COLOUR, gradeName, gradeOfTopic, type ALevelGrade } from "@/lib/alevel/grades";
 import { ALEVEL_STRANDS, ALEVEL_TOPICS, alevelTopicById } from "@/lib/alevel/syllabus";
-import { BOARD_SLUGS } from "@/lib/alevel/exams";
+import { BOARD_SLUGS } from "@/lib/alevel/boards";
 import { examDatesFor, examDay, nextExam } from "@/lib/alevel/exam-dates";
 import { saveMyYear, yearOfPaper, type SchoolYear } from "@/lib/alevel/my-year";
 import {

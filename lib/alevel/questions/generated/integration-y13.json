@@ -112,6 +112,87 @@
   "source": "ai-checked"
  },
  {
+  "id": "integration-y13-w11",
+  "topic": "integration-y13",
+  "subtopic": "The trapezium rule",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": true,
+  "question": "The table shows values of $y = \\ln(1 + x^2)$, given to 4 decimal places. Use the trapezium rule with all the values in the table to estimate $\\displaystyle\\int_1^3 \\ln(1 + x^2)\\,dx$. Give your answer to 3 significant figures.",
+  "answer": "$3.13$. The strips have width $h = 0.5$, so the estimate is $\\dfrac{0.5}{2}\\big[0.6931 + 2(1.1787 + 1.6094 + 1.9810) + 2.3026\\big] = 3.1335$",
+  "accept": {
+   "kind": "number",
+   "value": 3.133480257209663,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.25*(0.6931 + 2.3026 + 2*(1.1787 + 1.6094 + 1.9810))"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "x",
+    "1",
+    "1.5",
+    "2",
+    "2.5",
+    "3"
+   ],
+   "rows": [
+    [
+     "y",
+     "0.6931",
+     "1.1787",
+     "1.6094",
+     "1.9810",
+     "2.3026"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-w12",
+  "topic": "integration-y13",
+  "subtopic": "Modelling with differential equations",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "A circular patch of mould is growing on a wall. After $t$ days its radius is $r$ cm. The rate at which the radius increases is inversely proportional to the radius. (a) Write down a differential equation connecting $r$ and $t$, using $k$ for the constant of proportionality. (b) When the radius is 4 cm, it is increasing at 0.6 cm per day. Find the value of $k$. Give your answer to (b) as your answer.",
+  "answer": "$2.4$. (a) $\\dfrac{dr}{dt} = \\dfrac{k}{r}$. (b) $0.6 = \\dfrac{k}{4}$, so $k = 0.6 \\times 4 = 2.4$",
+  "accept": {
+   "kind": "number",
+   "value": 2.4
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.6*4"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-w13",
+  "topic": "integration-y13",
+  "subtopic": "Modelling with differential equations",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": true,
+  "question": "Some salt is stirred into a tank of water. The mass of salt, $m$ grams, that has dissolved after $t$ minutes is modelled by the differential equation $\\dfrac{dm}{dt} = 0.2(50 - m)$, with $m = 0$ when $t = 0$. The solution of this differential equation is $m = 50\\left(1 - e^{-0.2t}\\right)$. Find the time taken for 40 grams of salt to dissolve. Give your answer in minutes, to 3 significant figures.",
+  "answer": "$8.05$ minutes. $40 = 50\\left(1 - e^{-0.2t}\\right)$ gives $e^{-0.2t} = 0.2$, so $t = \\dfrac{\\ln 0.2}{-0.2} = 5\\ln 5 = 8.05$",
+  "accept": {
+   "kind": "number",
+   "value": 8.047189562170502,
+   "sf": 3,
+   "units": "minutes"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "ln(1 - 40/50)/(-0.2)"
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "integration-y13-p5",
   "topic": "integration-y13",
   "subtopic": "Integrating standard functions",
@@ -496,6 +577,59 @@
   "source": "ai-checked"
  },
  {
+  "id": "integration-y13-p23",
+  "topic": "integration-y13",
+  "subtopic": "Solving differential equations",
+  "set": "practice",
+  "marks": 6,
+  "calculator": false,
+  "question": "A family of curves satisfies the differential equation $\\dfrac{dy}{dx} = \\dfrac{1 - x}{y}$, $y > 0$. The diagram shows three curves of the family. (a) Find the general solution of the differential equation, and show that every curve of the family is part of a circle with centre $(1, 0)$. (b) Find the radius of the circle for the curve of the family that passes through the point $(6, 12)$. Give your answer to (b) as your answer.",
+  "answer": "$13$. (a) Separating the variables, $\\displaystyle\\int y\\,dy = \\int (1 - x)\\,dx$, so $\\dfrac{y^2}{2} = x - \\dfrac{x^2}{2} + c$. Then $x^2 - 2x + y^2 = 2c$, so $(x - 1)^2 + y^2 = 2c + 1$. This is a circle with centre $(1, 0)$ and radius $\\sqrt{2c + 1}$; each value of $c$ gives a different curve. (b) $(6 - 1)^2 + 12^2 = 169$, so the radius is $\\sqrt{169} = 13$",
+  "accept": {
+   "kind": "number",
+   "value": 13
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((6 - 1)^2 + 12^2)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -4,
+    6
+   ],
+   "yRange": [
+    0,
+    7
+   ],
+   "curves": [
+    {
+     "expr": "sqrt(4 - (x - 1)^2)",
+     "domain": [
+      -1,
+      3
+     ]
+    },
+    {
+     "expr": "sqrt(9 - (x - 1)^2)",
+     "domain": [
+      -2,
+      4
+     ]
+    },
+    {
+     "expr": "sqrt(16 - (x - 1)^2)",
+     "domain": [
+      -3,
+      5
+     ]
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "integration-y13-e5",
   "topic": "integration-y13",
   "subtopic": "Integrating f(ax + b)",
@@ -691,5 +825,175 @@
   },
   "source": "ai-checked",
   "examOnly": true
+ },
+ {
+  "id": "integration-y13-e15",
+  "topic": "integration-y13",
+  "subtopic": "Integration by substitution",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The region $R$ is bounded by the curve $y = \\dfrac{e^{2x}}{1 + e^x}$, the $x$-axis, the $y$-axis and the line $x = \\ln 3$. (a) Use the substitution $u = 1 + e^x$ to show that the area of $R$ is $\\displaystyle\\int_2^4 \\left(1 - \\dfrac{1}{u}\\right)du$. (b) Hence find the exact area of $R$. Give your answer to (b) as your answer.",
+  "answer": "$2 - \\ln 2$. (a) $\\dfrac{du}{dx} = e^x$, so $e^x\\,dx = du$, and $e^{2x}\\,dx = e^x \\times e^x\\,dx = (u - 1)\\,du$. When $x = 0$, $u = 2$, and when $x = \\ln 3$, $u = 4$. So the area is $\\displaystyle\\int_2^4 \\dfrac{u - 1}{u}\\,du = \\int_2^4 \\left(1 - \\dfrac{1}{u}\\right)du$. (b) $\\big[u - \\ln u\\big]_2^4 = (4 - \\ln 4) - (2 - \\ln 2) = 2 - \\ln 2$",
+  "accept": {
+   "kind": "exact",
+   "expr": "2 - ln(2)"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "e^(2x)/(1 + e^x)",
+   "a": "0",
+   "b": "ln(3)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-e16",
+  "topic": "integration-y13",
+  "subtopic": "Integration by substitution",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "The diagram shows the curve $C$ with equation $y = \\dfrac{x^3}{\\sqrt{x^2 + 9}}$, $x \\geqslant 0$, and the straight line $OP$, where $O$ is the origin and $P$ is the point on $C$ with $x$-coordinate $4$. (a) Use a suitable substitution to show that $\\displaystyle\\int_0^4 \\dfrac{x^3}{\\sqrt{x^2 + 9}}\\,dx = \\dfrac{44}{3}$. (b) Hence find the exact area of the region enclosed by $C$ and the line $OP$. Give your answer to (b) as your answer.",
+  "answer": "$\\dfrac{164}{15}$. (a) Let $u = x^2 + 9$, so $\\dfrac{du}{dx} = 2x$ and $x\\,dx = \\dfrac{1}{2}\\,du$. Also $x^2 = u - 9$. When $x = 0$, $u = 9$, and when $x = 4$, $u = 25$. The integral is $\\dfrac{1}{2}\\displaystyle\\int_9^{25} \\dfrac{u - 9}{\\sqrt{u}}\\,du = \\dfrac{1}{2}\\int_9^{25} \\left(u^{\\frac{1}{2}} - 9u^{-\\frac{1}{2}}\\right)du = \\left[\\dfrac{1}{3}u^{\\frac{3}{2}} - 9u^{\\frac{1}{2}}\\right]_9^{25} = \\left(\\dfrac{125}{3} - 45\\right) - (9 - 27) = \\dfrac{44}{3}$. (b) At $P$, $y = \\dfrac{64}{5}$. The triangle under $OP$ has area $\\dfrac{1}{2} \\times 4 \\times \\dfrac{64}{5} = \\dfrac{128}{5}$, so the area enclosed is $\\dfrac{128}{5} - \\dfrac{44}{3} = \\dfrac{164}{15}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "164/15"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "16x/5 - x^3/sqrt(x^2 + 9)",
+   "a": "0",
+   "b": "4"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    5
+   ],
+   "yRange": [
+    0,
+    18
+   ],
+   "curves": [
+    {
+     "expr": "x^3/sqrt(x^2 + 9)",
+     "label": "C"
+    }
+   ],
+   "lines": [
+    {
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      4,
+      12.8
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": 4,
+     "y": 12.8,
+     "label": "P"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-e17",
+  "topic": "integration-y13",
+  "subtopic": "Partial fractions",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "$f(x) = \\dfrac{2x^2 + 1}{(x - 2)(x + 1)}$, $x > 2$. (a) Find the values of the constants $A$, $B$ and $C$ for which $f(x) \\equiv A + \\dfrac{B}{x - 2} + \\dfrac{C}{x + 1}$. (b) Hence find the exact value of $\\displaystyle\\int_3^5 f(x)\\,dx$, giving your answer in the form $p + \\ln q$, where $p$ and $q$ are integers. Give your answer to (b) as your answer.",
+  "answer": "$4 + \\ln 18$. (a) $2x^2 + 1 \\equiv A(x - 2)(x + 1) + B(x + 1) + C(x - 2)$. The $x^2$ terms give $A = 2$, $x = 2$ gives $9 = 3B$, so $B = 3$, and $x = -1$ gives $3 = -3C$, so $C = -1$. (b) $\\big[2x + 3\\ln(x - 2) - \\ln(x + 1)\\big]_3^5 = (10 + 3\\ln 3 - \\ln 6) - (6 + 3\\ln 1 - \\ln 4) = 4 + \\ln\\dfrac{27 \\times 4}{6} = 4 + \\ln 18$",
+  "accept": {
+   "kind": "exact",
+   "expr": "4 + ln(18)"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "(2x^2 + 1)/((x - 2)(x + 1))",
+   "a": "3",
+   "b": "5"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-e18",
+  "topic": "integration-y13",
+  "subtopic": "Partial fractions",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "(a) Express $\\dfrac{9}{(2x - 1)(x + 1)^2}$ in the form $\\dfrac{A}{2x - 1} + \\dfrac{B}{x + 1} + \\dfrac{C}{(x + 1)^2}$, where $A$, $B$ and $C$ are constants. (b) The region $R$ is bounded by the curve $y = \\dfrac{9}{(2x - 1)(x + 1)^2}$, the $x$-axis and the lines $x = 1$ and $x = 2$. Find the exact area of $R$, giving your answer in the form $a\\ln 2 + b$, where $a$ and $b$ are rational numbers. Give your answer to (b) as your answer.",
+  "answer": "$2\\ln 2 - \\dfrac{1}{2}$. (a) $9 \\equiv A(x + 1)^2 + B(2x - 1)(x + 1) + C(2x - 1)$. $x = \\dfrac{1}{2}$ gives $9 = \\dfrac{9}{4}A$, so $A = 4$. $x = -1$ gives $9 = -3C$, so $C = -3$. The $x^2$ terms give $0 = A + 2B$, so $B = -2$. (b) $\\displaystyle\\int_1^2 \\left(\\dfrac{4}{2x - 1} - \\dfrac{2}{x + 1} - \\dfrac{3}{(x + 1)^2}\\right)dx = \\left[2\\ln(2x - 1) - 2\\ln(x + 1) + \\dfrac{3}{x + 1}\\right]_1^2 = (2\\ln 3 - 2\\ln 3 + 1) - \\left(0 - 2\\ln 2 + \\dfrac{3}{2}\\right) = 2\\ln 2 - \\dfrac{1}{2}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "2ln(2) - 1/2",
+   "or": [
+    "ln(4) - 1/2"
+   ]
+  },
+  "check": {
+   "kind": "definite",
+   "f": "9/((2x - 1)(x + 1)^2)",
+   "a": "1",
+   "b": "2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-c1",
+  "topic": "integration-y13",
+  "subtopic": "Modelling with differential equations",
+  "alsoTopics": [
+   "differentiation-y13"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "A water tank is a hollow cone with its point at the bottom and its axis vertical. When the tank is full the water is $4$ m deep. Water leaks out through a small hole at the point of the cone. In a model, the volume of water in the tank decreases at a rate proportional to the square root of the depth of the water. The tank is full at first, and it takes $31$ minutes for the depth to fall to $1$ m. Find the total time, in minutes, that the model predicts for the full tank to empty completely.",
+  "answer": "$32$ minutes. The volume is proportional to $h^3$, so $h^{\\frac{3}{2}}\\dfrac{dh}{dt} = -c$ for a positive constant $c$, which gives $h^{\\frac{5}{2}} = 32 - t$ when the two given depths are used",
+  "accept": {
+   "kind": "number",
+   "value": 32,
+   "units": "minutes"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "31*4^(5/2)/(4^(5/2) - 1)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-c2",
+  "topic": "integration-y13",
+  "subtopic": "Integration by substitution",
+  "alsoTopics": [
+   "trig-further"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "(a) Use a substitution to show that $\\displaystyle\\int_0^a g(x)\\,dx = \\int_0^a g(a - x)\\,dx$, where $a$ is a constant. (b) Hence find the exact value of $\\displaystyle\\int_0^{\\frac{\\pi}{3}} \\ln\\left(1 + \\sqrt{3}\\tan x\\right)dx$. Give your answer to (b) as your answer.",
+  "answer": "$\\dfrac{\\pi}{3}\\ln 2$, since $1 + \\sqrt{3}\\tan\\left(\\dfrac{\\pi}{3} - x\\right) = \\dfrac{4}{1 + \\sqrt{3}\\tan x}$, so twice the integral is $\\displaystyle\\int_0^{\\frac{\\pi}{3}} \\ln 4\\,dx$",
+  "accept": {
+   "kind": "exact",
+   "expr": "pi/3*ln(2)"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "ln(1 + sqrt(3)tan(x))",
+   "a": "0",
+   "b": "pi/3"
+  },
+  "source": "ai-checked"
  }
 ]

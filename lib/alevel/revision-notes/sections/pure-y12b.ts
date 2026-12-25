@@ -264,6 +264,16 @@ export const SECTIONS: SectionNotes = {
       watchOut:
         "Stopping at the $x$-values: a stationary point needs both coordinates, so substitute each $x$ into the curve's equation for $y$, not into $\\dfrac{dy}{dx}$, which would just give $0$.",
     },
+    "Sketching gradient functions": {
+      points: [
+        "The graph of $y = f'(x)$ shows the gradient of $y = f(x)$ at each $x$. Where $f$ has a stationary point, $f'(x) = 0$, so the gradient graph meets the $x$-axis there.",
+        "Where $f$ is increasing the graph of $f'$ is above the $x$-axis, and where $f$ is decreasing it is below. The steeper the curve, the further the gradient graph is from the axis.",
+        "Example: a cubic with a maximum at $x = -1$ and a minimum at $x = 3$ goes up, down, then up. So $y = f'(x)$ is a parabola that crosses the $x$-axis at $-1$ and $3$, positive outside them and negative between.",
+        "The power goes down by one: a cubic's gradient graph is a quadratic, a quadratic's is a straight line, and a straight line's is horizontal. If $y = f(x)$ has a horizontal asymptote, the gradient graph gets close to the $x$-axis.",
+      ],
+      watchOut:
+        "The $x$-intercepts of $y = f'(x)$ come from the stationary points of $y = f(x)$, not from where $y = f(x)$ crosses the $x$-axis. The $y$-values of $f$ do not matter at all, only its gradient.",
+    },
     "Optimisation problems": {
       points: [
         "Steps: write the quantity to be maximised or minimised, use the given constraint to write it in one variable, differentiate and set equal to $0$, solve, then use the second derivative to show whether it is a maximum or a minimum.",

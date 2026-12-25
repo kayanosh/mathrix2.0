@@ -5,7 +5,7 @@
  * other boards a click away. The board is chosen here or on the hub (lib/alevel/my-board.ts).
  */
 import { useEffect, useState, type ReactNode } from "react";
-import { BOARD_SLUGS, type BoardSlug } from "@/lib/alevel/exams";
+import { BOARD_SLUGS, type BoardSlug } from "@/lib/alevel/boards";
 import { BOARD_EVENT, isBoardSlug, loadMyBoard, saveMyBoard } from "@/lib/alevel/my-board";
 
 export default function BoardFilter({ sections, intro }: { sections: Array<{ slug: BoardSlug; node: ReactNode }>; intro?: string }) {

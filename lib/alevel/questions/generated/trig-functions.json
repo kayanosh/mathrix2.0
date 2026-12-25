@@ -657,5 +657,49 @@
    "expr": "sqrt((-1 + sqrt(1 + 4*6))/2)"
   },
   "source": "ai-checked"
+ },
+ {
+  "id": "trig-functions-c1",
+  "topic": "trig-functions",
+  "subtopic": "Inverse trigonometric functions",
+  "alsoTopics": [
+   "trig-further"
+  ],
+  "set": "challenge",
+  "marks": 7,
+  "calculator": false,
+  "question": "Solve the equation $2\\arcsin x + \\arcsin\\left(\\dfrac{x}{6}\\right) = \\dfrac{\\pi}{2}$. Show clearly that your answer is the only solution.",
+  "answer": "$\\dfrac{2}{3}$. Taking the sine of both sides of $\\arcsin\\left(\\dfrac{x}{6}\\right) = \\dfrac{\\pi}{2} - 2\\arcsin x$ gives $\\dfrac{x}{6} = 1 - 2x^2$, so $(3x - 2)(4x + 3) = 0$. When $x = -\\dfrac{3}{4}$ the left-hand side of the equation in the question is negative, so this is not a solution.",
+  "accept": {
+   "kind": "exact",
+   "expr": "2/3"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(-1 + sqrt(1 + 4*12*6))/24"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-functions-c2",
+  "topic": "trig-functions",
+  "subtopic": "Using sec, cosec and cot",
+  "alsoTopics": [
+   "trig-identities-y12",
+   "quadratics"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "The acute angle $x$ satisfies $\\sec x + \\tan x + \\operatorname{cosec} x + \\cot x = 5$. Find the possible exact values of $\\tan x$.",
+  "answer": "$\\dfrac{3}{4}$, $\\dfrac{4}{3}$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "3/4",
+    "4/3"
+   ]
+  },
+  "source": "ai-checked"
  }
 ]

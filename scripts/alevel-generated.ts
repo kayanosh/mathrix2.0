@@ -23,7 +23,7 @@ export function loadKept(topic: string): ALevelQuestion[] {
 
 /** A topic's kept drafts, in set order. */
 export function saveKept(topic: string, questions: ALevelQuestion[]) {
-  const order = ["warm-up", "practice", "exam"];
+  const order = ["warm-up", "practice", "exam", "challenge"];
   const sorted = [...questions].sort((a, b) => order.indexOf(a.set) - order.indexOf(b.set) || a.id.localeCompare(b.id, undefined, { numeric: true }));
   fs.mkdirSync(GENERATED_DIR, { recursive: true });
   fs.writeFileSync(generatedFile(topic), JSON.stringify(sorted, null, 1) + "\n");
@@ -52,7 +52,7 @@ export function writeIndex() {
 
 /** The next free id in a topic's set: "integration-y13-p9". */
 export function nextId(topic: string, set: ALevelQuestion["set"], taken: Iterable<string>): string {
-  const letter = set === "warm-up" ? "w" : set === "practice" ? "p" : "e";
+  const letter = set === "warm-up" ? "w" : set === "practice" ? "p" : set === "challenge" ? "c" : "e";
   const used = [...taken].map((id) => Number(id.match(new RegExp(`^${topic}-${letter}(\\d+)$`))?.[1] ?? 0));
   return `${topic}-${letter}${Math.max(0, ...used) + 1}`;
 }

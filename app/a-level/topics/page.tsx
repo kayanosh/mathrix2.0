@@ -7,7 +7,7 @@ export const metadata = { title: "A-level Maths topics · Mathrix" };
 
 export default function ALevelTopicsPage() {
   const questionIds: Record<string, string[]> = {};
-  for (const q of ALEVEL_QUESTIONS) if (!q.examOnly) (questionIds[q.topic] ??= []).push(q.id);
+  for (const q of ALEVEL_QUESTIONS) if (!q.examOnly && q.set !== "challenge") (questionIds[q.topic] ??= []).push(q.id);
   return (
     <div className="min-h-screen bg-white text-gray-900">
       <ALevelHeader back={{ href: "/a-level", label: "A-level Maths" }} />

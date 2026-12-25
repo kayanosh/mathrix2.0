@@ -274,6 +274,44 @@
   "source": "ai-checked"
  },
  {
+  "id": "conditional-probability-w11",
+  "topic": "conditional-probability",
+  "subtopic": "Modelling with probability",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": true,
+  "question": "The probability that Asha's train is late on any day is 0.15. Asha finds the probability that her train is late on both Monday and Tuesday of the same week by multiplying two probabilities together. (a) Find the probability that Asha gets. (b) State the assumption that Asha has made, and give a reason, in context, why it may not be realistic. Give your answer to (a) as your answer.",
+  "answer": "$0.0225$. (a) $0.15 \\times 0.15 = 0.0225$. (b) She has assumed that the train being late on Monday and the train being late on Tuesday are independent events. This may not be realistic: a problem that makes the train late on Monday, such as repairs to the track, could still be there on Tuesday. The train would then be more likely to be late on Tuesday, and the true probability would be greater than $0.0225$",
+  "accept": {
+   "kind": "number",
+   "value": 0.0225
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.15^2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-w12",
+  "topic": "conditional-probability",
+  "subtopic": "Modelling with probability",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "A spinner has five equal sections, coloured red, blue, green, yellow and white. Marcus models the spinner as fair. To test his model, he spins it 400 times, and it lands on red 124 times. (a) Find the number of times his model predicts that the spinner will land on red. (b) Explain whether the results support his model. (c) Use the results to find a better estimate of the probability that the spinner lands on red. Give your answer to (c) as your answer.",
+  "answer": "$0.31$. (a) $400 \\times \\dfrac{1}{5} = 80$. (b) No: 124 is much greater than 80, which suggests that the spinner is biased towards red and the model is not suitable. (c) $\\dfrac{124}{400} = 0.31$",
+  "accept": {
+   "kind": "number",
+   "value": 0.31
+  },
+  "check": {
+   "kind": "value",
+   "expr": "124/400"
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "conditional-probability-p5",
   "topic": "conditional-probability",
   "subtopic": "Set notation",
@@ -516,6 +554,44 @@
      ]
     }
    ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-p13",
+  "topic": "conditional-probability",
+  "subtopic": "Modelling with probability",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "Freya shoots two arrows at a target. In model A, she hits the gold with each arrow with probability 0.7, and her two shots are independent. In model B, she hits the gold with her first arrow with probability 0.7. If she hits the gold with her first arrow, the probability that she hits it with her second is 0.8. If she misses the gold with her first arrow, the probability that she hits it with her second is 0.6. (a) Use model A to find the probability that she hits the gold with exactly one of the two arrows. (b) Use model B to find this probability. (c) Explain, in context, what model B assumes about Freya that model A does not. Give your answer to (b) as your answer.",
+  "answer": "$0.32$. (a) $0.7 \\times 0.3 + 0.3 \\times 0.7 = 0.42$. (b) $0.7 \\times 0.2 + 0.3 \\times 0.6 = 0.14 + 0.18 = 0.32$. (c) Model B assumes that her first shot affects her second: hitting the gold makes her more likely to hit it again, perhaps because she is more confident, and missing makes her less likely to hit it. Model A assumes that the first shot makes no difference",
+  "accept": {
+   "kind": "number",
+   "value": 0.32
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.7*(1 - 0.8) + (1 - 0.7)*0.6"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-p14",
+  "topic": "conditional-probability",
+  "subtopic": "Modelling with probability",
+  "set": "practice",
+  "marks": 6,
+  "calculator": true,
+  "question": "A factory has two warning alarms. In a test, each alarm fails with probability 0.02. An engineer models the failures of the two alarms as independent. (a) Use the engineer's model to find the expected number of tests, out of 5000, in which both alarms fail. In the last 5000 tests, the first alarm failed 100 times. In 30 of those 100 tests, the second alarm failed too. (b) Use these results to estimate the probability that the second alarm fails, given that the first alarm fails. (c) Explain what your answers to (a) and (b) show about the engineer's model, and suggest a reason in context. Give your answer to (b) as your answer.",
+  "answer": "$0.3$. (a) $5000 \\times 0.02^2 = 2$. (b) $\\dfrac{30}{100} = 0.3$. (c) If the failures were independent, the probability in (b) would be close to 0.02, and both alarms would fail in about 2 tests, not 30. So the failures are not independent and the model is not suitable: it makes a failure of both alarms seem much less likely than it is. The two alarms may share something that can fail, such as the same power supply",
+  "accept": {
+   "kind": "number",
+   "value": 0.3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(30/5000)/(100/5000)"
   },
   "source": "ai-checked"
  },
@@ -887,6 +963,66 @@
   "check": {
    "kind": "value",
    "expr": "(0.35*0.1)/(0.65*0.25 + 0.35*0.9*0.5 + 0.35*0.1)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-e15",
+  "topic": "conditional-probability",
+  "subtopic": "Modelling with probability",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "In a large population, 2% of people have a certain blood condition. When a person with the condition is tested, the result is positive with probability 0.95. When a person without the condition is tested, the result is positive with probability 0.04. A person is chosen at random and tested. (a) Find the probability that the person has the condition, given that the result is positive. The person is tested a second time. A doctor's model assumes that, for any one person, the results of the two tests are independent. (b) Use the doctor's model to show that the probability that the person has the condition, given that both results are positive, is 0.920 to 3 significant figures. (c) Give a reason why the doctor's assumption may not be realistic for a person without the condition. In a better model, a person without the condition whose first result is positive has probability 0.5 of a positive second result. The other probabilities do not change, and the two results for a person with the condition are still independent. (d) Use the better model to find the probability that the person has the condition, given that both results are positive. (e) State the effect of the doctor's assumption on the answer. Give your answer to (d) as your answer, to 3 significant figures.",
+  "answer": "$0.479$. (a) $\\dfrac{0.02 \\times 0.95}{0.02 \\times 0.95 + 0.98 \\times 0.04} = \\dfrac{0.019}{0.0582} = 0.326$. (b) $\\dfrac{0.02 \\times 0.95^2}{0.02 \\times 0.95^2 + 0.98 \\times 0.04^2} = \\dfrac{0.01805}{0.019618} = 0.920$. (c) Whatever caused the first false positive, such as another substance in the person's blood, is likely to be there for the second test too, so a second false positive is more likely than 0.04. (d) $\\dfrac{0.02 \\times 0.95^2}{0.02 \\times 0.95^2 + 0.98 \\times 0.04 \\times 0.5} = \\dfrac{0.01805}{0.03765} = 0.479$. (e) Assuming independence makes the probability much too big: 0.920 instead of 0.479, so two positive results are weaker evidence of the condition than the doctor's model suggests",
+  "accept": {
+   "kind": "number",
+   "value": 0.4794156706507304,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.02*0.95^2/(0.02*0.95^2 + 0.98*0.04*0.5)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-c1",
+  "topic": "conditional-probability",
+  "subtopic": "Conditional probability",
+  "alsoTopics": [
+   "sequences-series"
+  ],
+  "set": "challenge",
+  "marks": 8,
+  "calculator": false,
+  "question": "Ana and Bo take turns to throw a ball at a target, and Ana throws first. The first player to hit the target wins, and they keep throwing until someone wins. Every throw is independent. Ana hits the target with probability $p$ on each of her throws, and Bo hits it with probability $0.4$ on each of his throws. Given that Ana wins, the probability that she wins with her first throw is $0.7$. Find the probability that Ana wins. Give your answer as an exact fraction.",
+  "answer": "$\\dfrac{5}{7}$. Ana wins on her first, second, third, … throw with probabilities $p$, $0.6(1 - p)p$, $[0.6(1 - p)]^2p$, …. This is a geometric series with common ratio $c = 0.6(1 - p)$, where $0 < c < 1$, so $P(\\text{Ana wins}) = \\dfrac{p}{1 - c}$. Then $P(\\text{first throw} \\mid \\text{Ana wins}) = p \\div \\dfrac{p}{1 - c} = 1 - c = 0.7$. So $0.6(1 - p) = 0.3$ and $p = 0.5$, and $P(\\text{Ana wins}) = \\dfrac{0.5}{0.7} = \\dfrac{5}{7}$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "5/7"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.5/(1 - 0.6*0.5)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-c2",
+  "topic": "conditional-probability",
+  "subtopic": "Modelling with probability",
+  "alsoTopics": [
+   "exponentials-logs"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": true,
+  "question": "A factory checks its roof tiles for hidden cracks, and 2% of the tiles are cracked. A scanner gives a warning for 80% of cracked tiles, but it also gives a warning for 20% of tiles that are not cracked. A tile chosen at random is scanned $n$ times, and it gives a warning every time. In a model, whether or not a tile is cracked, the results of its scans are independent of each other. (a) Find the smallest value of $n$ for which the probability that this tile is cracked is greater than $0.99$. (b) Give a reason why the model may make the scanner seem more useful than it really is. Give your answer to (a) as your answer.",
+  "answer": "$7$. (a) $P(\\text{cracked} \\mid n \\text{ warnings}) = \\dfrac{0.02 \\times 0.8^n}{0.02 \\times 0.8^n + 0.98 \\times 0.2^n} = \\dfrac{4^n}{4^n + 49}$. This is greater than $0.99$ when $0.01 \\times 4^n > 0.99 \\times 49$, so $4^n > 4851$ and $n > \\dfrac{\\log 4851}{\\log 4} = 6.12$. The smallest value is $n = 7$. (b) Repeated scans of the same tile may not be independent. For example, a mark on a tile that is not cracked could cause a warning every time, so several warnings in a row would be weaker evidence of a crack than the model says.",
+  "accept": {
+   "kind": "number",
+   "value": 7
   },
   "source": "ai-checked"
  }

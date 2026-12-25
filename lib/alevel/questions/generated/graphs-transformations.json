@@ -121,6 +121,72 @@
   "source": "ai-checked"
  },
  {
+  "id": "graphs-transformations-w11",
+  "topic": "graphs-transformations",
+  "subtopic": "Proportional relationships",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "$y$ is directly proportional to $\\sqrt{x}$. When $x = 16$, $y = 10$. Find an equation for $y$ in terms of $x$.",
+  "answer": "$y = \\dfrac{5}{2}\\sqrt{x}$, since $y = k\\sqrt{x}$ and $10 = 4k$",
+  "accept": {
+   "kind": "expression",
+   "expr": "5/2*sqrt(x)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "graphs-transformations-w12",
+  "topic": "graphs-transformations",
+  "subtopic": "Proportional relationships",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The graph shows $y$ against $x$ for $x > 0$. It passes through the points $(2, 9)$ and $(6, 3)$. One of these is true: $y$ is directly proportional to $x$, $y$ is inversely proportional to $x$, or $y$ is inversely proportional to $x^2$. Decide which one is true, and find the constant of proportionality, $k$. Give the value of $k$ as your answer.",
+  "answer": "$18$: $y$ is inversely proportional to $x$, because $xy$ is the same at both points ($2 \\times 9 = 6 \\times 3$), so $y = \\dfrac{k}{x}$ with $k = xy$",
+  "accept": {
+   "kind": "number",
+   "value": 18
+  },
+  "check": {
+   "kind": "value",
+   "expr": "6*3"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    10
+   ],
+   "yRange": [
+    0,
+    14
+   ],
+   "curves": [
+    {
+     "expr": "18/x",
+     "domain": [
+      1.3,
+      10
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": 2,
+     "y": 9,
+     "label": "(2, 9)"
+    },
+    {
+     "x": 6,
+     "y": 3,
+     "label": "(6, 3)"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "graphs-transformations-p5",
   "topic": "graphs-transformations",
   "subtopic": "Points of intersection",
@@ -415,6 +481,41 @@
   "source": "ai-checked"
  },
  {
+  "id": "graphs-transformations-p13",
+  "topic": "graphs-transformations",
+  "subtopic": "Proportional relationships",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "The time, $T$ seconds, that a pendulum takes to swing there and back is directly proportional to the square root of its length, $L$ cm. A pendulum of length $64$ cm takes $1.6$ seconds. (a) Show that $T = 0.2\\sqrt{L}$. (b) The length of a pendulum is increased by 44%. Find the percentage increase in $T$. Give your answer to (b) as your answer.",
+  "answer": "$20\\%$: $L$ is multiplied by $1.44$, so $T$ is multiplied by $\\sqrt{1.44} = 1.2$, whatever the first length was. (a) $T = k\\sqrt{L}$ and $1.6 = 8k$, so $k = 0.2$.",
+  "accept": {
+   "kind": "number",
+   "value": 20,
+   "units": "%"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "100*(0.2*sqrt(64*1.44) - 1.6)/1.6"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "graphs-transformations-p14",
+  "topic": "graphs-transformations",
+  "subtopic": "Proportional relationships",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "$p$ is directly proportional to $q^2$, and $q$ is inversely proportional to $r$. When $r = 2$, $q = 6$ and $p = 90$. (a) Find $q$ in terms of $r$. (b) Hence find $p$ in terms of $r$. Give your answer to (b) as your answer.",
+  "answer": "$p = \\dfrac{360}{r^2}$. (a) $q = \\dfrac{12}{r}$. (b) $90 = 36k$, so $p = \\dfrac{5}{2}q^2 = \\dfrac{5}{2} \\times \\dfrac{144}{r^2}$.",
+  "accept": {
+   "kind": "expression",
+   "expr": "360/r^2"
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "graphs-transformations-e5",
   "topic": "graphs-transformations",
   "subtopic": "Points of intersection",
@@ -685,6 +786,73 @@
    "range": [
     -10,
     10
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "graphs-transformations-e15",
+  "topic": "graphs-transformations",
+  "subtopic": "Proportional relationships",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "The brightness, $B$ lux, of the light from a lamp is inversely proportional to the square of the distance, $d$ metres, from the lamp. At a distance of $2$ m the brightness is $150$ lux. (a) Find an equation for $B$ in terms of $d$. (b) A plant needs a brightness of at least $24$ lux. Find the greatest distance from the lamp at which the plant can be placed. (c) Sketch the graph of $B$ against $d$ for $d > 0$, and write down the equations of its asymptotes. (d) The distance from the lamp is increased by 25%. Find the percentage decrease in the brightness. Give your answer to (d) as your answer.",
+  "answer": "$36\\%$: $d$ is multiplied by $1.25$, so $B$ is divided by $1.25^2 = 1.5625$, which is the same as multiplying it by $0.64$. (a) $150 = \\dfrac{k}{2^2}$, so $k = 600$ and $B = \\dfrac{600}{d^2}$. (b) $\\dfrac{600}{d^2} \\geqslant 24$ gives $d^2 \\leqslant 25$, so the greatest distance is $5$ m. (c) A curve in the first quadrant only, falling steeply at first and then levelling off towards the $d$-axis, without touching either axis. The asymptotes are $d = 0$ and $B = 0$.",
+  "accept": {
+   "kind": "number",
+   "value": 36,
+   "units": "%"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "100*(150 - 600/2.5^2)/150"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "graphs-transformations-c1",
+  "topic": "graphs-transformations",
+  "subtopic": "Translations",
+  "alsoTopics": [
+   "algebraic-methods"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "The curve $C$ has equation $y = x^3 - 9x^2 + 20x - 7$. (a) A translation maps $C$ onto a curve with equation $y = x^3 + ax$, where $a$ is a constant. Describe the translation and find the value of $a$. (b) A horizontal line meets $C$ at three points $P$, $Q$ and $R$, where $Q$ is the midpoint of $PR$. Find the exact length of $PR$. Give your answer to (b) as your answer.",
+  "answer": "$2\\sqrt{7}$. (a) Replacing $x$ by $x + 3$ gives $y = x^3 - 7x - 1$, so the translation is $3$ units to the left and $1$ unit up, and $a = -7$. (b) By the symmetry of $y = x^3 - 7x$ about the origin, the matching line is $y = 0$, which meets that curve at $x = -\\sqrt{7}, 0, \\sqrt{7}$. So the line meeting $C$ is $y = -1$, and $PR = 2\\sqrt{7}$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "2sqrt(7)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(6^2 - 4*2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "graphs-transformations-c2",
+  "topic": "graphs-transformations",
+  "subtopic": "Reciprocal graphs",
+  "alsoTopics": [
+   "quadratics"
+  ],
+  "set": "challenge",
+  "marks": 8,
+  "calculator": false,
+  "question": "The curve $C$ has equation $y = \\dfrac{k}{x}$, where $k$ is a non-zero constant. $C$ is translated $8$ units in the positive $x$-direction and $3$ units in the positive $y$-direction to give the curve $D$. Find the set of values of $k$ for which $C$ and $D$ do not meet.",
+  "answer": "$k > 6$. $D$ is $y = \\dfrac{k}{x - 8} + 3$. Setting this equal to $\\dfrac{k}{x}$ gives $3x^2 - 24x + 8k = 0$, which has no real roots when $576 - 96k < 0$.",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     6,
+     null,
+     false,
+     false
+    ]
    ]
   },
   "source": "ai-checked"

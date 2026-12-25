@@ -378,6 +378,26 @@
     ]
    }
   ],
+  "Proportional relationships": [
+   {
+    "id": "graphs-transformations-w12",
+    "steps": [
+     "$xy = 2 \\times 9 = 18$ and $6 \\times 3 = 18$, so $y$ is inversely proportional to $x$.",
+     "$y = \\dfrac{k}{x}$ with $k = 18$."
+    ]
+   },
+   {
+    "id": "graphs-transformations-e15",
+    "steps": [
+     "(a) $B = \\dfrac{k}{d^2}$, so $150 = \\dfrac{k}{4} \\Rightarrow k = 600$ and $B = \\dfrac{600}{d^2}$.",
+     "(b) $\\dfrac{600}{d^2} \\geqslant 24 \\Rightarrow d^2 \\leqslant 25$, so the greatest distance is $5$ m.",
+     "(c) A decreasing curve in the first quadrant, steep near the vertical axis and levelling off towards the $d$-axis.",
+     "The asymptotes are $d = 0$ and $B = 0$.",
+     "(d) The new brightness is $\\dfrac{600}{(1.25d)^2} = 0.64B$.",
+     "The brightness decreases by 36%."
+    ]
+   }
+  ],
   "Points of intersection": [
    {
     "id": "graphs-transformations-w5",
@@ -1211,6 +1231,26 @@
     ]
    }
   ],
+  "Sketching gradient functions": [
+   {
+    "id": "differentiation-y12-w11",
+    "steps": [
+     "$\\mathrm{f}'(x) = 0$ at the stationary points of $y = \\mathrm{f}(x)$.",
+     "So the graph of $y = \\mathrm{f}'(x)$ meets the $x$-axis at $x = -2$ and $x = 1$."
+    ]
+   },
+   {
+    "id": "differentiation-y12-e15",
+    "steps": [
+     "(a) $A$ and $B$ are stationary points, so $\\mathrm{f}'(x) = 0$ at $x = -3$ and $x = 1$, and the gradient changes sign at each.",
+     "(b) $\\mathrm{f}'(x) = 3x^2 + 2ax + b$.",
+     "$\\mathrm{f}'(1) = 3 + 2a + b = 0$ and $\\mathrm{f}'(-3) = 27 - 6a + b = 0$.",
+     "Solving gives $a = 3$ and $b = -9$.",
+     "(c) $y = 3x^2 + 6x - 9$: a U-shaped parabola through $(-3, 0)$, $(1, 0)$ and $(0, -9)$.",
+     "(d) By symmetry the lowest point is at $x = -1$, where $y = 3 - 6 - 9 = -12$, giving $(-1, -12)$."
+    ]
+   }
+  ],
   "Optimisation problems": [
    {
     "id": "differentiation-y12-w9",
@@ -1532,6 +1572,26 @@
      "Mean $\\approx \\dfrac{300}{40} = 7.5$ visits."
     ]
    }
+  ],
+  "The large data set": [
+   {
+    "id": "sampling-w11",
+    "steps": [
+     "(a) 'tr' means a trace: some rain fell, but less than $0.05$ mm.",
+     "(b) Leaving out n/a, the mean is $\\dfrac{3.0 + 0 + 0 + 5.1 + 0.6 + 3.9}{6} = \\dfrac{12.6}{6} = 2.1$ mm."
+    ]
+   },
+   {
+    "id": "sampling-e15",
+    "steps": [
+     "(a) n/a means no reading is available, not no wind; using 0 would lower the mean and distort the spread.",
+     "(b) $n = 8$, $\\sum x = 72$, so $\\bar{x} = 9$ knots.",
+     "$\\sum x^2 = 720$, so $\\sigma = \\sqrt{\\dfrac{720}{8} - 9^2} = 3$ knots.",
+     "(c) $3 \\times 1.852 = 5.556 = 5.56$ km/h (3 s.f.)",
+     "(d) There are no data for Hurn to compare with.",
+     "The sample is only a few days in May, so it does not represent the whole of 2015."
+    ]
+   }
   ]
  },
  "data-measures": {
@@ -1658,6 +1718,28 @@
      "The total squared deviation from the mean is $12(6^2)=432$.",
      "Another value below $38$ would, together with $37$ and $61$, contribute more than $13^2+12^2+11^2=434$, which is impossible.",
      "(c) Removing $37$ leaves a mean of $(600-37)/11=51.1818\\ldots$."
+    ]
+   }
+  ],
+  "Cleaning data": [
+   {
+    "id": "data-presentation-w11",
+    "steps": [
+     "(a) $70$, because there are only 24 hours in a day.",
+     "(b) Remove $70$ and the two n/a entries: $7.5, 8, 6.5, 9, 7, 8.5$.",
+     "Mean $= \\dfrac{46.5}{6} = 7.75$ hours."
+    ]
+   },
+   {
+    "id": "data-presentation-e15",
+    "steps": [
+     "(a) A resting heart rate of 640 beats per minute is not humanly possible.",
+     "(b) IQR $= 71 - 61 = 10$, so the limits are $61 - 15 = 46$ and $71 + 15 = 86$.",
+     "Only $108$ lies outside these limits, so it is the only outlier.",
+     "(c) Running raises the heart rate, so 108 is not a resting heart rate.",
+     "(d) $\\sum x = 585$, so $\\bar{x} = \\dfrac{585}{9} = 65$.",
+     "$\\sum (x - \\bar{x})^2 = 234$, so $\\sigma = \\sqrt{\\dfrac{234}{9}} = \\sqrt{26} = 5.10$ (3 s.f.)",
+     "(e) Smaller: 108 was far from the mean, so removing it reduces the spread."
     ]
    }
   ],
@@ -3667,13 +3749,13 @@
     ]
    },
    {
-    "id": "integration-y13-p2",
+    "id": "integration-y13-e16",
     "steps": [
-     "Let $u=2x+1$, so $x=\\frac{u-1}{2}$ and $dx=\\frac12\\,du$.",
-     "The limits $x=0$ and $x=4$ become $u=1$ and $u=9$ respectively.",
-     "Substitute and expand: $\\displaystyle\\int_0^4 x\\sqrt{2x+1}\\,dx=\\frac14\\int_1^9\\left(u^{3/2}-u^{1/2}\\right)\\,du$.",
-     "Integrate to obtain $\\displaystyle\\left[\\frac{u^{5/2}}{10}-\\frac{u^{3/2}}6\\right]_1^9$.",
-     "Evaluate at the limits: $\\displaystyle\\frac{243-1}{10}-\\frac{27-1}{6}=\\frac{298}{15}$."
+     "Let $u = x^2 + 9$, so $du = 2x\\,dx$, $x^2 = u - 9$; limits $9$ to $25$.",
+     "$\\int_9^{25} \\dfrac{u-9}{2\\sqrt{u}}\\,du = \\left[\\dfrac{1}{3}u^{\\frac32} - 9u^{\\frac12}\\right]_9^{25}$",
+     "$= \\left(\\dfrac{125}{3} - 45\\right) - (9 - 27) = \\dfrac{44}{3}$",
+     "$P$ has $y = \\dfrac{64}{5}$, so the area under $OP$ is $\\dfrac12 \\times 4 \\times \\dfrac{64}{5} = \\dfrac{128}{5}$.",
+     "The line lies above the curve, so area $= \\dfrac{128}{5} - \\dfrac{44}{3} = \\dfrac{164}{15}$."
     ]
    }
   ],
@@ -3707,13 +3789,13 @@
     ]
    },
    {
-    "id": "integration-y13-p3",
+    "id": "integration-y13-e17",
     "steps": [
-     "Write $\\dfrac{5x+1}{(x-1)(x+2)}=\\dfrac{A}{x-1}+\\dfrac{B}{x+2}$, so $5x+1=A(x+2)+B(x-1)$.",
-     "Set $x=1$: $6=3A$, so $A=2$.",
-     "Set $x=-2$: $-9=-3B$, so $B=3$.",
-     "Integrate the partial fractions: $\\displaystyle\\int_2^4\\left(\\frac{2}{x-1}+\\frac{3}{x+2}\\right)\\,dx=\\left[2\\ln(x-1)+3\\ln(x+2)\\right]_2^4$.",
-     "Evaluate at the limits and combine the logarithms: $2\\ln 3+3\\ln(6/4)=\\ln\\!\\left(3^2(3/2)^3\\right)=\\ln(243/8)$."
+     "$2x^2 + 1 \\equiv A(x-2)(x+1) + B(x+1) + C(x-2)$",
+     "Comparing $x^2$: $A = 2$. $x = 2$: $B = 3$. $x = -1$: $C = -1$.",
+     "$\\int_3^5 f(x)\\,dx = [2x + 3\\ln(x-2) - \\ln(x+1)]_3^5$",
+     "$= (10 + 3\\ln 3 - \\ln 6) - (6 - \\ln 4)$",
+     "$= 4 + \\ln\\dfrac{27 \\times 4}{6} = 4 + \\ln 18$"
     ]
    }
   ],
@@ -3739,13 +3821,11 @@
   ],
   "The trapezium rule": [
    {
-    "id": "integration-y13-p4",
+    "id": "integration-y13-w11",
     "steps": [
-     "The strip width is $h=\\frac{2-0}{4}=0.5$.",
-     "For $f(x)=\\sqrt{1+x^3}$, the ordinates at $x=0,0.5,1,1.5,2$ are $1,\\sqrt{1.125},\\sqrt{2},\\sqrt{4.375},3$.",
-     "The trapezium rule gives $\\frac{0.5}{2}\\left[1+3+2\\left(\\sqrt{1.125}+\\sqrt{2}+\\sqrt{4.375}\\right)\\right]=3.2832619\\ldots$.",
-     "$f''(x)=\\frac{3x(4+x^3)}{4(1+x^3)^{3/2}}>0$ for $0<x<2$, so the curve is convex.",
-     "The chords lie above the curve, so the trapezium rule gives an overestimate."
+     "$h = 0.5$",
+     "$\\int \\approx \\dfrac{0.5}{2}\\left[0.6931 + 2.3026 + 2(1.1787 + 1.6094 + 1.9810)\\right]$",
+     "$= 3.13$ (3 s.f.)"
     ]
    },
    {
@@ -3784,13 +3864,10 @@
   ],
   "Modelling with differential equations": [
    {
-    "id": "integration-y13-p8",
+    "id": "integration-y13-w12",
     "steps": [
-     "$\\dfrac{dP}{dt} = kP \\Rightarrow \\ln P = kt + c$, so $P = Ae^{kt}$.",
-     "$t = 0$, $P = 500$ gives $A = 500$.",
-     "$800 = 500e^{4k} \\Rightarrow k = \\dfrac{1}{4}\\ln 1.6$",
-     "$P(10) = 500 \\times 1.6^{2.5} = 1619.09\\ldots$",
-     "About $1620$ birds (3 s.f.)."
+     "(a) $\\dfrac{dr}{dt} = \\dfrac{k}{r}$",
+     "(b) $0.6 = \\dfrac{k}{4} \\Rightarrow k = 2.4$"
     ]
    },
    {
@@ -4067,6 +4144,27 @@
      "(b) Use conditional probability: $P(C\\mid F)=\\frac{P(C\\cap F)}{P(F)}=\\frac{0.010}{0.029}\\approx0.3448$."
     ]
    }
+  ],
+  "Modelling with probability": [
+   {
+    "id": "conditional-probability-w11",
+    "steps": [
+     "(a) $0.15 \\times 0.15 = 0.0225$",
+     "(b) She assumes lateness on the two days is independent.",
+     "This may not hold: e.g. engineering works or bad weather could make the train late on both days."
+    ]
+   },
+   {
+    "id": "conditional-probability-e15",
+    "steps": [
+     "(a) $P(C \\mid +) = \\dfrac{0.02 \\times 0.95}{0.02 \\times 0.95 + 0.98 \\times 0.04} = \\dfrac{0.019}{0.0582} = 0.326$",
+     "(b) $\\dfrac{0.02 \\times 0.95^2}{0.02 \\times 0.95^2 + 0.98 \\times 0.04^2} = \\dfrac{0.01805}{0.019618} = 0.920$",
+     "(c) Something particular to that person (e.g. medication or another condition) may cause false positives both times.",
+     "(d) $P(++ \\text{ and no condition}) = 0.98 \\times 0.04 \\times 0.5 = 0.0196$",
+     "$P(C \\mid ++) = \\dfrac{0.01805}{0.01805 + 0.0196} = 0.479$",
+     "(e) The doctor's assumption greatly overstates the probability ($0.920$ instead of $0.479$)."
+    ]
+   }
   ]
  },
  "normal-distribution": {
@@ -4183,6 +4281,26 @@
      "Use $Y\\sim N(45,31.5)$, since the variance is $150(0.3)(0.7)=31.5$.",
      "The required counts are $40$ to $49$, so the continuity correction gives $P(39.5<Y<49.5)$.",
      "Standardise to get $P\\!\\left(\\frac{-5.5}{\\sqrt{31.5}}<Z<\\frac{4.5}{\\sqrt{31.5}}\\right)\\approx 0.625$ (3 s.f.)."
+    ]
+   }
+  ],
+  "Choosing a distribution": [
+   {
+    "id": "normal-distribution-w11",
+    "steps": [
+     "(a) Number faulty: binomial (fixed $30$ trials, two outcomes, independent, constant $p = 0.04$).",
+     "Length: normal (a continuous measurement, likely symmetrical about a mean).",
+     "(b) $X \\sim \\mathrm{B}(30, 0.04)$: $P(X \\leq 1) = 0.96^{30} + 30(0.04)(0.96)^{29} = 0.661$"
+    ]
+   },
+   {
+    "id": "normal-distribution-e15",
+    "steps": [
+     "(a) Length is continuous, and the histogram is roughly symmetrical with one central peak.",
+     "(b) $L \\sim \\mathrm{N}(17, 2.5^2)$: $P(15 < L < 20) = 0.6731$",
+     "(c) $X \\sim \\mathrm{B}(25, 0.6731)$; carrots are independent, and each has the same probability of being premium.",
+     "(d) $P(X \\geq 20) = 1 - P(X \\leq 19) = 0.125$",
+     "(e) These carrots are not a random sample: poor soil lowers the chance of premium, and their lengths may not be independent."
     ]
    }
   ],

@@ -581,5 +581,52 @@
   },
   "source": "ai-checked",
   "examOnly": true
+ },
+ {
+  "id": "trig-identities-y12-c1",
+  "topic": "trig-identities-y12",
+  "subtopic": "Harder equations and quadratics in trigonometry",
+  "alsoTopics": [
+   "quadratics"
+  ],
+  "set": "challenge",
+  "marks": 8,
+  "calculator": false,
+  "question": "Find the set of values of the constant $k$ for which the equation $3\\sin^2\\theta - 4\\cos\\theta = k$ has at least one real solution $\\theta$.",
+  "answer": "$-4 \\leqslant k \\leqslant \\dfrac{13}{3}$. With $c = \\cos\\theta$, $k = 3 - 3c^2 - 4c = \\dfrac{13}{3} - 3\\left(c + \\dfrac{2}{3}\\right)^2$, where $-1 \\leqslant c \\leqslant 1$. The greatest value is $\\dfrac{13}{3}$, at $c = -\\dfrac{2}{3}$. The least is at the end furthest from this, $c = 1$, where $k = -4$.",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     -4,
+     4.333333333333333,
+     true,
+     true
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-identities-y12-c2",
+  "topic": "trig-identities-y12",
+  "subtopic": "The two identities",
+  "alsoTopics": [
+   "quadratics"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "The equation $25x^2 + kx + k + 47 = 0$, where $k$ is a constant, has roots $\\sin\\theta$ and $\\cos\\theta$, where $0^\\circ < \\theta < 45^\\circ$. Find the exact value of $\\tan\\theta$.",
+  "answer": "$\\dfrac{3}{4}$. The roots add up to $-\\dfrac{k}{25}$ and multiply to $\\dfrac{k + 47}{25}$. As $(\\sin\\theta + \\cos\\theta)^2 = 1 + 2\\sin\\theta\\cos\\theta$, $\\dfrac{k^2}{625} = 1 + \\dfrac{2(k + 47)}{25}$, so $k^2 - 50k - 2975 = 0$ and $k = 85$ or $k = -35$. Both roots are positive, so $k = -35$, and $25x^2 - 35x + 12 = (5x - 3)(5x - 4)$. As $\\theta < 45^\\circ$, $\\sin\\theta = \\dfrac{3}{5}$ and $\\cos\\theta = \\dfrac{4}{5}$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "3/4"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(35 - sqrt(35^2 - 1200))/(35 + sqrt(35^2 - 1200))"
+  },
+  "source": "ai-checked"
  }
 ]

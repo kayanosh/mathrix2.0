@@ -29,7 +29,7 @@ export interface TopicNotes {
  * know and how to do it, then the one thing to watch out for.
  */
 export interface SubtopicNotes {
-  /** 2 to 4 key points, each one to three sentences, most with a short example in maths. */
+  /** 2 to 5 key points, each one to three sentences, most with a short example in maths. */
   points: string[];
   /** The mistake to watch out for in this subtopic: one or two sentences. */
   watchOut: string;

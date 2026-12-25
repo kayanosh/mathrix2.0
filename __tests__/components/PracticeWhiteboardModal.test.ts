@@ -100,6 +100,26 @@ describe("Mr Mathrix on the whiteboard, over the page", () => {
     expect(bodies[0].lessonMode).toBeUndefined();
   });
 
+  it("gives only a hint when asked for one, with the full working a tap away", async () => {
+    const bodies = serve([["solver_done", { whiteboard: board }]]);
+    render(h(PracticeWhiteboardModal, { mode: "hint", level: "A-Level", question: "Differentiate x^2", answerRef: "alevel:differentiation-y12-w1", onClose: () => {} }));
+    expect(await screen.findByTestId("written")).toBeInTheDocument();
+    expect(drawn.at(-1)).toMatchObject({ kind: "hint", answerFirst: false });
+    expect(drawn.at(-1)?.onWatch).toBeUndefined();
+    expect(bodies[0].hintMode).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: "Show me the full working" }));
+    await waitFor(() => expect(bodies).toHaveLength(2));
+    expect(bodies[1].hintMode).toBeUndefined();
+    await waitFor(() => expect(drawn.at(-1)).toMatchObject({ kind: "solve", answerFirst: true }));
+  });
+
+  it("sends the student's wrong answer and board, so the slip can be explained", async () => {
+    const bodies = serve([["solver_done", { whiteboard: board }]]);
+    render(h(PracticeWhiteboardModal, { level: "A-Level", question: "Differentiate x^2", answerRef: "alevel:differentiation-y12-w1", studentAnswer: "x", board: "Edexcel", onClose: () => {} }));
+    await screen.findByTestId("written");
+    expect(bodies[0]).toMatchObject({ studentAnswer: "x", studentBoard: "Edexcel", answerRef: "alevel:differentiation-y12-w1" });
+  });
+
   it("marks the answer as being checked until the second opinion is in, as the homepage does", async () => {
     // The answer first, and the check's verdict only when the test lets it through.
     let release: () => void = () => {};

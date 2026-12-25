@@ -514,5 +514,51 @@
   },
   "source": "ai-checked",
   "examOnly": true
+ },
+ {
+  "id": "radians-c1",
+  "topic": "radians",
+  "subtopic": "Areas of sectors and segments",
+  "alsoTopics": [
+   "sequences-series"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": true,
+  "question": "A sector of a circle has centre $O$ and angle $\\theta$ radians, where $0 < \\theta < \\pi$. An endless chain of circles is drawn inside the sector. Every circle touches both straight edges of the sector. The first circle also touches the arc. Each of the other circles touches the circle before it and is closer to $O$ than that circle. The radius of each circle is half the radius of the circle before it. Find the percentage of the area of the sector that is covered by the circles, giving your answer to 3 significant figures.",
+  "answer": "$77.0$%. If the sector has radius $R$, then $\\sin\\dfrac{\\theta}{2} = \\dfrac{1}{3}$, the first circle has radius $\\dfrac{R}{4}$, the circles have total area $\\dfrac{\\pi R^2}{12}$ and the sector has area $R^2\\arcsin\\dfrac{1}{3}$.",
+  "accept": {
+   "kind": "number",
+   "value": 77.03677279188899,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "100*(pi/16)/(1 - 1/4)/arcsin(1/3)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "radians-c2",
+  "topic": "radians",
+  "subtopic": "Small angle approximations",
+  "alsoTopics": [
+   "trig-further",
+   "algebraic-methods"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "$f(x) = \\dfrac{a - 6\\cos 2x + \\cos bx}{x\\tan 3x}$, where $x$ is in radians, $0 < x < \\dfrac{\\pi}{6}$, and $a$ and $b$ are positive constants. As $x$ approaches $0$, $f(x)$ approaches $-2$. (a) Find the value of $a$ and the value of $b$. (b) Find the exact value of $\\cos 2x$ for which $f(x) = 0$. Give your answer to (b) as your answer.",
+  "answer": "$\\dfrac{\\sqrt{6} - 1}{2}$ (with $a = 5$ and $b = 6$; writing $c = \\cos 2x$, $\\cos 6x = 4c^3 - 3c$, so $4c^3 - 9c + 5 = 0$, which is $(c - 1)(4c^2 + 4c - 5) = 0$, and $\\dfrac{1}{2} < c < 1$)",
+  "accept": {
+   "kind": "exact",
+   "expr": "(sqrt(6) - 1)/2"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(-4 + sqrt(4^2 + 4*4*5))/8"
+  },
+  "source": "ai-checked"
  }
 ]

@@ -11,6 +11,7 @@ import { getTeacherRequiredVisuals, buildLessonPrompt } from "@/lib/prompts/teac
 import { validateLessonContract, buildLessonRetryMessage } from "@/lib/lesson-contract";
 import { normalizeLessonForDisplay, validateGcseLessonQuality } from "@/lib/gcse-lesson-quality";
 import { hashLessonKey, lookupLessonCache, writeLessonCache } from "@/lib/lesson-cache";
+import { alevelLessonVersion, isALevel } from "@/lib/alevel/tutor";
 import { planVersionFor } from "@/lib/topic-plans";
 import { validateResponse } from "@/lib/validate";
 import type { WhiteboardResponse } from "@/types/whiteboard";
@@ -44,10 +45,20 @@ export const FAILED_LESSON: WhiteboardResponse = {
   conclusion: "",
 };
 
+/**
+ * An A-level lesson's saved copy has a key of its own, without the GCSE tier
+ * and plan: lessons saved before that were written at GCSE level.
+ */
+const lessonKey = (topic: string, level: string, tier?: string) =>
+  isALevel(level) ? hashLessonKey(topic, level, null, alevelLessonVersion(topic)) : hashLessonKey(topic, level, tier, planVersionFor(topic));
+
+/** The drawings a lesson must have. They are chosen by GCSE topic name, so an A-level lesson, whose brief says what to teach, chooses its own. */
+const visualsFor = (topic: string, level: string) => (isALevel(level) ? { blocks: [], hint: "" } : getTeacherRequiredVisuals(topic));
+
 /** A saved lesson for the topic that still passes every check, or null. */
 export async function savedTopicLesson(topic: string, level = "GCSE", tier?: string): Promise<WhiteboardResponse | null> {
-  const visuals = getTeacherRequiredVisuals(topic);
-  const cachedLesson = await lookupLessonCache(hashLessonKey(topic, level, tier, planVersionFor(topic)));
+  const visuals = visualsFor(topic, level);
+  const cachedLesson = await lookupLessonCache(lessonKey(topic, level, tier));
   if (!cachedLesson) return null;
   const cachedValidation = validateResponse(JSON.stringify(cachedLesson.response_json), visuals.blocks, {
     requireAlgebraArrows: false,
@@ -68,10 +79,10 @@ export async function buildTopicLesson(options: {
 }): Promise<BuiltLesson> {
   const { topic: lessonTopic, tier, guard = "" } = options;
   const level = options.level || "GCSE";
-  const lessonHash = hashLessonKey(lessonTopic, level, tier, planVersionFor(lessonTopic));
+  const lessonHash = lessonKey(lessonTopic, level, tier);
 
   // Topic-aware visual requirements are part of validation, including cache hits.
-  const visuals = getTeacherRequiredVisuals(lessonTopic);
+  const visuals = visualsFor(lessonTopic, level);
 
   // ── Cache lookup: replay a previously generated lesson ──────────────
   const cachedLesson = await lookupLessonCache(lessonHash);
@@ -161,7 +172,7 @@ export async function buildTopicLesson(options: {
       lessonHash,
       topic: lessonTopic,
       level,
-      tier: tier || null,
+      tier: isALevel(level) ? null : tier || null,
       responseJson: lessonData,
       contractJson: contract,
     }).catch((err) => {

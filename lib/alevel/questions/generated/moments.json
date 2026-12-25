@@ -1489,5 +1489,139 @@
    ]
   },
   "source": "ai-checked"
+ },
+ {
+  "id": "moments-c1",
+  "topic": "moments",
+  "subtopic": "Equilibrium",
+  "alsoTopics": [
+   "trig-further"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": true,
+  "question": "A uniform rod $AB$ of weight $50$ N is smoothly hinged at $A$ to a vertical wall. A light inextensible string joins $B$ to the point $C$ on the wall, where $C$ is vertically above $A$ and $AC = AB$. The rod rests in equilibrium in a vertical plane perpendicular to the wall, and the tension in the string is $14$ N. In the diagram, the dashed line is the rod. Find the magnitude of the force that the hinge exerts on the rod, in newtons.",
+  "answer": "$48$ N. Let $AB = AC = 2a$ and let angle $CAB = 2\\phi$. Triangle $ABC$ is isosceles, so the angle between the string and the rod is $90^\\circ - \\phi$. Moments about $A$: $50 \\times a\\sin 2\\phi = 14 \\times 2a\\sin(90^\\circ - \\phi)$, so $100a\\sin\\phi\\cos\\phi = 28a\\cos\\phi$. As $\\cos\\phi \\neq 0$, $\\sin\\phi = \\dfrac{7}{25}$ and $\\cos\\phi = \\dfrac{24}{25}$. The string makes an angle $90^\\circ - \\phi$ with the wall, so the hinge force has a horizontal part $14\\cos\\phi = 13.44$ N and a vertical part $50 - 14\\sin\\phi = 46.08$ N. Its magnitude is $\\sqrt{13.44^2 + 46.08^2} = 48$ N.",
+  "accept": {
+   "kind": "number",
+   "value": 48,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "50*cos(asin(14/50))"
+  },
+  "diagram": {
+   "type": "vectors",
+   "origin": "A",
+   "axes": {
+    "x": "",
+    "y": "wall"
+   },
+   "path": {
+    "x": "1.92t",
+    "y": "1.6t",
+    "t": [
+     0,
+     1
+    ]
+   },
+   "points": [
+    {
+     "x": 0,
+     "y": 2.5,
+     "label": "C"
+    },
+    {
+     "x": 1.92,
+     "y": 1.6,
+     "label": "B"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      1.92,
+      1.6
+     ],
+     "to": [
+      0,
+      2.5
+     ],
+     "label": "14 N"
+    },
+    {
+     "from": [
+      0.96,
+      0.8
+     ],
+     "to": [
+      0.96,
+      0
+     ],
+     "label": "50 N"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "moments-c2",
+  "topic": "moments",
+  "subtopic": "Tilting",
+  "alsoTopics": [
+   "straight-lines"
+  ],
+  "set": "challenge",
+  "marks": 8,
+  "calculator": true,
+  "question": "A uniform beam $AB$ of length $8$ m rests horizontally on two supports, one at $A$ and one at a point $C$ of the beam. A worker of weight $600$ N walks along the beam from $A$ towards $B$ at a constant speed of $0.5$ m s⁻¹. The graph shows the reaction, $R$ newtons, of the support at $A$ on the beam, $t$ seconds after the worker leaves $A$. When $t = 13$ the beam is on the point of tilting. The worker is modelled as a particle. Find the weight of the beam, in newtons.",
+  "answer": "$900$ N. Let $AC = d$ m and let the beam's weight be $W$ N. Moments about $C$ at time $t$: $Rd = 600(d - 0.5t) + W(d - 4)$, so the graph is a straight line with gradient $-\\dfrac{300}{d}$. From the graph the gradient is $-\\dfrac{780}{13} = -60$, so $d = 5$. When $t = 13$, $R = 0$ and the worker is $6.5$ m from $A$, which is $1.5$ m beyond $C$. So $600 \\times 1.5 = W(5 - 4)$ and $W = 900$. (Check: when $t = 0$, $5R = 600 \\times 5 + 900 \\times 1$, so $R = 780$.)",
+  "accept": {
+   "kind": "number",
+   "value": 900,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(780 - 600)*(600*0.5*13/780)/((600*0.5*13/780) - 8/2)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    15
+   ],
+   "yRange": [
+    0,
+    900
+   ],
+   "curves": [
+    {
+     "expr": "780 - 60x",
+     "domain": [
+      0,
+      13
+     ]
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "R"
+   },
+   "points": [
+    {
+     "x": 0,
+     "y": 780,
+     "label": "780"
+    },
+    {
+     "x": 13,
+     "y": 0,
+     "label": "13"
+    }
+   ]
+  },
+  "source": "ai-checked"
  }
 ]

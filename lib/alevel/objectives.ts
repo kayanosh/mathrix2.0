@@ -1,0 +1,60 @@
+/**
+ * What a student can do by the end of each topic: the lesson's objectives,
+ * shown at the top of it. Written from the course content (lib/alevel/syllabus.ts),
+ * each one something the topic's questions test. Maths in $…$.
+ */
+export const OBJECTIVES: Record<string, string[]> = {
+  // Year 12 Pure
+  "proof-y12": ["Prove a statement by a chain of logical steps", "Prove one by checking every case", "Disprove one with a counter-example"],
+  "indices-surds": ["Use the laws of indices, with negative and fractional powers", "Simplify, add and multiply surds", "Rationalise a denominator, including one like $3 + \\sqrt{2}$"],
+  quadratics: ["Solve a quadratic by factorising, the formula or completing the square", "Use the discriminant to say how many roots there are", "Sketch a quadratic with its turning point and intercepts", "Spot and solve a quadratic in disguise"],
+  "equations-inequalities": ["Solve simultaneous equations, one of them quadratic", "Solve linear and quadratic inequalities, and write the answer in set notation", "Show a region given by inequalities on a graph"],
+  "graphs-transformations": ["Sketch cubic, quartic and reciprocal graphs with their intercepts and asymptotes", "Use graphs to solve equations", "Work with direct and inverse proportion", "Translate, stretch and reflect $y = f(x)$"],
+  "algebraic-methods": ["Expand and factorise up to cubics", "Divide a polynomial by $(x - a)$", "Use the factor theorem to factorise a cubic and find unknown constants"],
+  "straight-lines": ["Find the equation of a line from a point and a gradient, or two points", "Use the gradients of parallel and perpendicular lines", "Model a real situation with a straight line, and say what its gradient means"],
+  circles: ["Write down and use $(x - a)^2 + (y - b)^2 = r^2$", "Find a centre and radius by completing the square", "Find the equation of a tangent", "Use circle properties to solve coordinate problems"],
+  "binomial-y12": ["Expand $(a + bx)^n$ for a positive whole number $n$", "Find one coefficient without the whole expansion", "Use an expansion to estimate a power"],
+  "trig-y12": ["Use the sine and cosine rules, including the ambiguous case", "Find the area of a triangle from two sides and the angle between them", "Sketch and transform the graphs of sine, cosine and tangent"],
+  "trig-identities-y12": ["Find sine, cosine and tangent of any angle", "Use $\\sin^2\\theta + \\cos^2\\theta \\equiv 1$ and $\\tan\\theta \\equiv \\dfrac{\\sin\\theta}{\\cos\\theta}$", "Find every solution of a trigonometric equation in an interval"],
+  "vectors-2d": ["Add and scale vectors, and write them with $\\mathbf{i}$ and $\\mathbf{j}$", "Find a magnitude, a direction and a unit vector", "Use position vectors to prove geometric facts"],
+  "differentiation-y12": ["Differentiate from first principles, and powers of $x$ by rule", "Find tangents, normals and stationary points, and say which kind they are", "Sketch the gradient function from a graph", "Solve optimisation problems"],
+  "integration-y12": ["Integrate powers of $x$, with the constant", "Find a curve from its gradient and a point", "Work out definite integrals and the areas they give"],
+  "exponentials-logs": ["Sketch and use $e^x$ and $\\ln x$", "Use the laws of logarithms to solve equations", "Find the constants in $y = ax^n$ and $y = kb^x$ from a straight-line graph", "Use and criticise exponential models"],
+  // Year 12 Statistics
+  sampling: ["Tell a population from a sample, and a census from a survey", "Describe and criticise each sampling method", "Know what your board's large data set contains"],
+  "data-measures": ["Find averages, percentiles and measures of spread, from lists and grouped tables", "Find a standard deviation from summary totals", "Use coding"],
+  "data-presentation": ["Find outliers with a given rule, and clean data", "Draw and read box plots, cumulative frequency graphs and histograms", "Compare two sets of data in context"],
+  correlation: ["Describe correlation in context, without claiming a cause", "Interpret the gradient and intercept of a regression line", "Say when a prediction is reliable"],
+  "probability-y12": ["Use Venn diagrams and tree diagrams", "Test whether events are independent or mutually exclusive"],
+  "binomial-distribution": ["Use a probability distribution table, including the discrete uniform distribution", "Say when a binomial model is suitable", "Find binomial probabilities on a calculator"],
+  "hypothesis-binomial": ["Write hypotheses, and carry out a one-tailed or two-tailed test", "Find a critical region and the actual significance level", "Write a conclusion in context"],
+  // Year 12 Mechanics
+  "modelling-units": ["Say what assumptions like particle, light and smooth mean", "Convert to SI units", "Tell a vector from a scalar"],
+  "constant-acceleration": ["Read displacement-time and velocity-time graphs", "Derive and use the constant acceleration formulae", "Solve problems on vertical motion under gravity"],
+  "forces-motion": ["Draw a force diagram and find a resultant force", "Use $F = ma$, with vectors too", "Solve problems on connected particles and pulleys"],
+  "variable-acceleration": ["Differentiate to go from displacement to velocity to acceleration", "Integrate to go back, using the starting conditions", "Find a greatest or least displacement or velocity"],
+  // Year 13 Pure
+  "proof-y13": ["Set out a proof by contradiction", "Prove that $\\sqrt{2}$ is irrational and that there are infinitely many primes"],
+  "partial-fractions": ["Simplify, add and subtract algebraic fractions", "Split a fraction into partial fractions, with a repeated factor too", "Divide first when the fraction is improper"],
+  functions: ["Find a function's domain and range, and combine two functions", "Find an inverse and sketch it", "Solve equations and inequalities with the modulus function", "Combine several transformations of a graph"],
+  "sequences-series": ["Use the formulae for arithmetic and geometric sequences and series", "Find a sum to infinity, and say when there is one", "Use sigma notation and recurrence relations"],
+  "binomial-y13": ["Expand $(a + bx)^n$ for a negative or fractional $n$", "State the values of $x$ it is valid for", "Use partial fractions to expand a fraction"],
+  radians: ["Work in radians", "Find arc lengths and the areas of sectors and segments", "Use the small angle approximations"],
+  "trig-functions": ["Use and sketch sec, cosec and cot", "Use the identities with $\\sec^2\\theta$ and $\\operatorname{cosec}^2\\theta$", "Use the inverse trigonometric functions with the right domain"],
+  "trig-further": ["Use the addition and double-angle formulae", "Write $a\\cos x + b\\sin x$ as a single sine or cosine, and use it", "Prove identities and solve harder equations"],
+  parametric: ["Turn parametric equations into a Cartesian equation, with its domain", "Sketch a parametric curve and find where it meets other lines", "Use parametric equations to model motion"],
+  "differentiation-y13": ["Use the chain, product and quotient rules", "Differentiate trigonometric, exponential and logarithmic functions", "Differentiate parametric and implicit equations", "Use the second derivative to find where a curve is convex or concave"],
+  "numerical-methods": ["Show a root lies in an interval, and say when a change of sign can mislead", "Find a root by iteration and by the Newton-Raphson method", "Estimate an area with the trapezium rule"],
+  "integration-y13": ["Choose between standard results, substitution, parts and partial fractions", "Find areas between curves, and under parametric curves", "Solve a differential equation by separating the variables, and interpret the answer"],
+  "vectors-3d": ["Find distances and unit vectors in three dimensions", "Use vectors to solve geometric problems in 3D"],
+  // Year 13 Statistics
+  "regression-y13": ["Use logarithms to turn an exponential or power model into a straight line", "Interpret a correlation coefficient", "Test whether there is correlation in a population"],
+  "conditional-probability": ["Use set notation for probabilities", "Find conditional probabilities from Venn diagrams, tree diagrams and the formula", "Question the assumptions behind a probability model"],
+  "normal-distribution": ["Find probabilities and values for a normal distribution", "Find an unknown mean or standard deviation", "Choose a suitable distribution, and say why", "Test a claim about a population mean"],
+  // Year 13 Mechanics
+  moments: ["Find a moment, and the total moment about a point", "Solve problems on rods in equilibrium", "Find when a rod is about to tilt"],
+  "forces-friction": ["Resolve forces in any direction, and on a slope", "Use $F \\leqslant \\mu R$ for a rough surface"],
+  projectiles: ["Split a projectile's motion into horizontal and vertical parts", "Find its range, greatest height and time of flight", "Derive the general formulae and its path"],
+  "applications-forces": ["Solve statics problems by resolving", "Solve problems on ladders and other rigid bodies", "Solve problems on motion on a slope, and connected particles"],
+  "further-kinematics": ["Use the constant acceleration formulae with vectors", "Differentiate and integrate vectors to go between position, velocity and acceleration"],
+};

@@ -2,8 +2,11 @@ import Link from "next/link";
 import { ChevronRight, NotebookPen } from "lucide-react";
 import ALevelHeader from "@/components/alevel/ALevelHeader";
 import YearSections from "@/components/alevel/YearSections";
+import { LessonStatusBadge, LessonsSummary } from "@/components/alevel/LessonCheck";
 import { ALEVEL_STRANDS, ALEVEL_TOPICS, ALEVEL_YEARS } from "@/lib/alevel/syllabus";
 import { gradeOfTopic } from "@/lib/alevel/grades";
+import { ALEVEL_QUESTIONS } from "@/lib/alevel/questions";
+import { lessonCheck } from "@/lib/alevel/lesson-check";
 import { revisionSections } from "@/lib/alevel/revision";
 
 export const metadata = {
@@ -11,8 +14,13 @@ export const metadata = {
   description: "Revision for every A-level Maths topic: a lesson for every subtopic, with key points, what to watch out for, and worked examples with full working.",
 };
 
+/** The questions that finish each topic's lesson. */
+const checkIds = (topicId: string) =>
+  lessonCheck(ALEVEL_QUESTIONS, topicId, new Set(revisionSections(topicId).flatMap((s) => s.examples.map((e) => e.question.id)))).map((q) => q.id);
+
 /** Every topic's revision page, by year and strand. */
 export default function ALevelRevisionPage() {
+  const checks = Object.fromEntries(ALEVEL_TOPICS.map((t) => [t.id, checkIds(t.id)]));
   return (
     <div className="min-h-screen bg-white text-gray-900">
       <ALevelHeader back={{ href: "/a-level", label: "A-level Maths" }} />
@@ -21,7 +29,7 @@ export default function ALevelRevisionPage() {
         <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-gray-900">Revision</h1>
         <p className="mt-2 text-gray-600 max-w-2xl">
           For every topic: an overview, then a lesson for each subtopic with its key points, what to watch out for, a worked example
-          with every step, and one to try yourself. Use the working as a model for setting out your own answers.
+          with every step, one to try yourself, and a quick check at the end. Use the working as a model for setting out your own answers.
         </p>
         <YearSections
           sections={ALEVEL_YEARS.map((year) => {
@@ -46,6 +54,7 @@ export default function ALevelRevisionPage() {
                       <span className="hidden sm:inline text-xs text-gray-400 whitespace-nowrap">
                         {t.subtopics.length} lessons · {revisionSections(t.id).reduce((n, x) => n + x.examples.length, 0)} examples · {t.year === 12 ? "AS " : ""}grade {gradeOfTopic(t.id)}
                       </span>
+                      <LessonStatusBadge topicId={t.id} checkIds={checks[t.id]} />
                       <ChevronRight size={16} className="text-gray-300" />
                     </Link>
                   </li>
@@ -60,6 +69,7 @@ export default function ALevelRevisionPage() {
               <h2 className="text-xl font-bold text-gray-900">
                 Year {year} <span className="text-sm font-medium text-gray-500">{year === 12 ? "· AS content" : "· the rest of the A level"}</span>
               </h2>
+              <LessonsSummary lessons={ALEVEL_TOPICS.filter((t) => t.year === year).map((t) => ({ topicId: t.id, checkIds: checks[t.id] }))} />
               <div className="mt-4 grid grid-cols-1 items-start gap-4 lg:grid-cols-2 [&>*]:min-w-0">
                 {first && card(first)}
                 {rest.length > 0 && <div className="space-y-4">{rest.map(card)}</div>}

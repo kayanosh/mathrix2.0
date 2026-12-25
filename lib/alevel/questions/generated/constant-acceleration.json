@@ -810,6 +810,75 @@
   "source": "ai-checked"
  },
  {
+  "id": "constant-acceleration-p13",
+  "topic": "constant-acceleration",
+  "subtopic": "The constant acceleration formulae",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "A particle moves in a straight line with constant acceleration $a$. In time $T$ its velocity increases from $u$ to $v$ and its displacement is $s$. The velocity-time graph shows this motion. (a) Use the graph to show that $a = \\dfrac{v - u}{T}$ and $s = \\dfrac{1}{2}(u + v)T$. (b) Hence, by eliminating $T$, show that $v^2 = u^2 + 2as$.",
+  "answer": "(a) The acceleration is the gradient of the velocity-time graph. The velocity goes up by $v - u$ in time $T$, so $a = \\dfrac{v - u}{T}$. The displacement is the area under the graph. This is a trapezium with parallel sides $u$ and $v$ a distance $T$ apart, so $s = \\dfrac{1}{2}(u + v)T$.\n(b) From the first equation, $T = \\dfrac{v - u}{a}$. Substitute this into the second: $s = \\dfrac{1}{2}(u + v) \\times \\dfrac{v - u}{a} = \\dfrac{(v + u)(v - u)}{2a} = \\dfrac{v^2 - u^2}{2a}$. Multiply both sides by $2a$: $2as = v^2 - u^2$, so $v^2 = u^2 + 2as$.",
+  "accept": {
+   "kind": "self"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    8
+   ],
+   "yRange": [
+    0,
+    11
+   ],
+   "curves": [],
+   "lines": [
+    {
+     "from": [
+      0,
+      4
+     ],
+     "to": [
+      6,
+      9
+     ]
+    },
+    {
+     "from": [
+      6,
+      0
+     ],
+     "to": [
+      6,
+      9
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 4,
+     "label": "u"
+    },
+    {
+     "x": 6,
+     "y": 9,
+     "label": "v"
+    },
+    {
+     "x": 6,
+     "y": 0,
+     "label": "T"
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "velocity"
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "constant-acceleration-e5",
   "topic": "constant-acceleration",
   "subtopic": "Displacement-time graphs",
@@ -1482,5 +1551,187 @@
   },
   "source": "ai-checked",
   "examOnly": true
+ },
+ {
+  "id": "constant-acceleration-e15",
+  "topic": "constant-acceleration",
+  "subtopic": "The constant acceleration formulae",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A train moves along a straight track with constant acceleration $a$ m s⁻². It passes a signal $A$ with speed $u$ m s⁻¹ and, $T$ seconds later, passes a signal $B$ with speed $v$ m s⁻¹. The velocity-time graph shows the motion between the signals, where $t$ seconds is the time after the train passes $A$. (a) Use the graph to show that the distance $AB$, in metres, is $vT - \\dfrac{1}{2}aT^2$. The train takes $12$ s to travel the $246$ m from $A$ to $B$, and its speed at $B$ is $28$ m s⁻¹. (b) Find the value of $a$. (c) Find the speed of the train at $A$. (d) The train started from rest at a station and had the same constant acceleration all the way to $B$. Find the distance from the station to $A$, in metres. Give your answer to (d) as your answer.",
+  "answer": "$67.6$ m, from $13^2 = 0^2 + 2 \\times 1.25 \\times s$. (a) The area under the graph is a rectangle of height $v$ and width $T$, less the triangle above the line. The triangle has base $T$ and height $v - u = aT$, so the distance is $vT - \\dfrac{1}{2} \\times T \\times aT = vT - \\dfrac{1}{2}aT^2$. (b) $246 = 28 \\times 12 - \\dfrac{1}{2}a \\times 12^2$, so $72a = 90$ and $a = 1.25$. (c) $28 - 1.25 \\times 12 = 13$ m s⁻¹.",
+  "accept": {
+   "kind": "number",
+   "value": 67.6,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(2*246/12 - 28)^2/(2*(28 - (2*246/12 - 28))/12)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    8
+   ],
+   "yRange": [
+    0,
+    11
+   ],
+   "curves": [],
+   "lines": [
+    {
+     "from": [
+      0,
+      4
+     ],
+     "to": [
+      6,
+      9
+     ]
+    },
+    {
+     "from": [
+      6,
+      0
+     ],
+     "to": [
+      6,
+      9
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 4,
+     "label": "u"
+    },
+    {
+     "x": 6,
+     "y": 9,
+     "label": "v"
+    },
+    {
+     "x": 6,
+     "y": 0,
+     "label": "T"
+    }
+   ],
+   "axes": {
+    "x": "t",
+    "y": "velocity (m s⁻¹)"
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "constant-acceleration-c1",
+  "topic": "constant-acceleration",
+  "subtopic": "Vertical motion under gravity",
+  "alsoTopics": [
+   "equations-inequalities"
+  ],
+  "set": "challenge",
+  "marks": 8,
+  "calculator": true,
+  "question": "A stone $A$ is dropped from rest from the top of a vertical tower of height $h$ metres, which stands on horizontal ground. At the same instant a stone $B$ is projected vertically upwards with speed $14$ m s⁻¹ from the ground directly below $A$. The stones collide above the ground, before either of them lands, and at the instant of the collision they are moving in the same direction. The stones are modelled as particles moving freely under gravity, with $g = 9.8$ m s⁻². Find the set of possible values of $h$.",
+  "answer": "$20 < h < 40$. At time $t$, $A$ has fallen $4.9t^2$ and $B$ is $14t - 4.9t^2$ above the ground. They meet when these add up to $h$: $14t = h$, so $t = \\dfrac{h}{14}$. $A$ is moving down, so $B$ must be moving down too: $14 - 9.8t < 0$, so $t > \\dfrac{10}{7}$ and $h > 20$. $B$ must not have landed: $14t - 4.9t^2 > 0$, so $t < \\dfrac{20}{7}$ and $h < 40$.",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     20,
+     40,
+     false,
+     false
+    ]
+   ]
+  },
+  "diagram": {
+   "type": "motion",
+   "vertical": true,
+   "structure": "tower",
+   "ground": "ground",
+   "points": [
+    {
+     "at": 1,
+     "label": "top of tower"
+    },
+    {
+     "at": 0,
+     "label": "ground"
+    }
+   ],
+   "gaps": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "h"
+    }
+   ],
+   "bodyAt": 1,
+   "bodyLabel": "A, from rest",
+   "arrows": [
+    {
+     "at": 0,
+     "label": "B: 14 m s⁻¹",
+     "dir": 1
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "constant-acceleration-c2",
+  "topic": "constant-acceleration",
+  "subtopic": "The constant acceleration formulae",
+  "alsoTopics": [
+   "equations-inequalities",
+   "quadratics"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "A cyclist moves along a straight road from $A$ to $B$, speeding up with constant acceleration. The point $M$ is the midpoint of $AB$, and the cyclist passes $M$ with speed $17$ m s⁻¹. At the instant when exactly half of the time taken to travel from $A$ to $B$ has passed, the cyclist's speed is $15$ m s⁻¹. At this instant the cyclist is $16$ m from $M$. Find the distance $AB$, in metres.",
+  "answer": "$120$ m. Let the speeds at $A$ and $B$ be $u$ and $w$, and the acceleration be $a$. Halfway through the time the speed is $\\dfrac{u + w}{2} = 15$, so $u + w = 30$. At $M$, $17^2 - u^2 = w^2 - 17^2$, so $u^2 + w^2 = 578$. So $u^2 + (30 - u)^2 = 578$, which gives $u^2 - 30u + 161 = 0$ and $u = 7$ or $u = 23$. The cyclist is speeding up, so $u = 7$ and $w = 23$. Between the two instants described, $17^2 = 15^2 + 2a \\times 16$, so $a = 2$. Then $AB = \\dfrac{23^2 - 7^2}{2 \\times 2} = 120$.",
+  "accept": {
+   "kind": "number",
+   "value": 120,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*15*sqrt(4*(17^2 - 15^2))/(2*(17^2 - 15^2)/(2*16))"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "A"
+    },
+    {
+     "at": 5,
+     "label": "M"
+    },
+    {
+     "at": 10,
+     "label": "B"
+    }
+   ],
+   "bodyAt": 0,
+   "bodyLabel": "cyclist",
+   "arrows": [
+    {
+     "at": 5,
+     "label": "17 m s⁻¹",
+     "dir": 1
+    }
+   ]
+  },
+  "source": "ai-checked"
  }
 ]

@@ -356,6 +356,7 @@ export const SECTIONS: SectionNotes = {
         "Exact values: $\\sin 75^\\circ = \\sin(45^\\circ + 30^\\circ) = \\dfrac{\\sqrt{2}}{2} \\times \\dfrac{\\sqrt{3}}{2} + \\dfrac{\\sqrt{2}}{2} \\times \\dfrac{1}{2} = \\dfrac{\\sqrt{6} + \\sqrt{2}}{4}$, and $\\tan 15^\\circ = \\tan(45^\\circ - 30^\\circ) = 2 - \\sqrt{3}$.",
         "With given ratios: if $\\sin A = \\dfrac{3}{5}$ and $\\cos B = \\dfrac{5}{13}$, both acute, then $\\cos A = \\dfrac{4}{5}$ and $\\sin B = \\dfrac{12}{13}$, so $\\sin(A + B) = \\dfrac{15}{65} + \\dfrac{48}{65} = \\dfrac{63}{65}$.",
         "To solve $\\sin\\left(x + \\dfrac{\\pi}{6}\\right) = 2\\cos x$, expand: $\\dfrac{\\sqrt{3}}{2}\\sin x + \\dfrac{1}{2}\\cos x = 2\\cos x$, so $\\dfrac{\\sqrt{3}}{2}\\sin x = \\dfrac{3}{2}\\cos x$ and $\\tan x = \\sqrt{3}$.",
+        "To prove $\\sin(A + B)$ for acute angles, draw a triangle with a perpendicular of height $h$ splitting one angle into $A$ and $B$. If the sides next to the angle are $a$ and $b$, then $h = a\\cos A = b\\cos B$. Its area is $\\dfrac{1}{2}ab\\sin(A + B)$, and the two parts are $\\dfrac{1}{2}ah\\sin A$ and $\\dfrac{1}{2}bh\\sin B$. Writing $h = b\\cos B$ in the first and $h = a\\cos A$ in the second, then dividing by $\\dfrac{1}{2}ab$, gives the formula.",
       ],
       watchOut:
         "In the cosine formula the sign flips: $\\cos(A + B) = \\cos A\\cos B - \\sin A\\sin B$ and $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",

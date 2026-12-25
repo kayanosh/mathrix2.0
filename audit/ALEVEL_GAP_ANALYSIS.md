@@ -51,7 +51,7 @@ Status: **1** fully implemented · **2** exists but needs content · **3** exist
 | 16 | A-level Statistics | 4.3: choose a distribution | Conditions for each, separately | The choice, and when neither fits | Content | 2 | New subtopic in Normal distribution | None |
 | 17 | A-level Statistics | 3.3: modelling with probability | One line | Lesson and questions | Content | 2 | New subtopic in Conditional probability | None |
 | 18 | Exams | 8MA0 papers: 100 marks in 2 h; 60 marks in 1 h 15 | A general Year 12 mock: 80 marks, 1 h 30 | The real structure | Assessment | 4 | Add Edexcel AS Papers 1 and 2; keep the general mock | Existing paper addresses must keep working |
-| 19 | Exams | Paper totals | 20 of 42 mocks fall 1 to 3 marks short, but the mocks page states the full total | Exact totals | Assessment | 3 | Choose questions to the exact total | Papers already exact must not change: a student may have printed one |
+| 19 | Exams | Paper totals | 22 of 42 mocks fall 1 to 3 marks short, but the mocks page states the full total | Exact totals | Assessment | 3 | Choose questions to the exact total | Papers already exact must not change: a student may have printed one |
 | 20 | Exams | Diagnostics by strand | Check-ins by year | Pure, Statistics, Mechanics | Assessment | 4 | Extend the check-in | None |
 | 21 | Exams | Exam technique | Nothing | Timing, "show that", modelling comments | Content | 4 | One page | None |
 | 22 | A/A* | Level 4 | "Exam-style" is the top set | Unfamiliar and multi-topic questions | Content | 4 | "Challenge" set | Must not lower a student's grade estimate |

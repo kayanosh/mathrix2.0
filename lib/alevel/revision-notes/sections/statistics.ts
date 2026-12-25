@@ -40,6 +40,16 @@ export const SECTIONS: SectionNotes = {
       watchOut:
         "Find class widths from the class boundaries, not the numbers printed: for lengths to the nearest cm, the class \"10–14\" is 5 wide, not 4.",
     },
+    "The large data set": {
+      points: [
+        "Every board gives students a large data set to get to know before the exam. You do not learn its values and you do not take it in, but questions assume you know what it contains, so open your own board's from its website and explore it.",
+        "Edexcel's is weather data from May to October in 1987 and 2015. The UK stations are Camborne, Heathrow, Hurn, Leeming and Leuchars; the overseas ones are Beijing, Jacksonville and Perth. Perth is in the southern hemisphere, so those months are its winter.",
+        "Know the units and codes: temperature in $^\\circ$C, rainfall in mm, wind speed in knots, cloud cover in oktas (eighths of the sky, from $0$ to $8$). Rainfall of \"tr\" is a trace, less than $0.05$ mm, and is usually treated as $0$ in calculations. \"n/a\" means the reading is not available.",
+        "Use the context when you interpret: stations further north are usually cooler, coastal ones are usually windier, and one month at one place cannot stand for the whole year or the whole country.",
+      ],
+      watchOut:
+        "Edexcel's data set covers only May to October, so it cannot support a conclusion about winter in the UK or about a whole year. AQA, OCR A and OCR B (MEI) each use a different data set, and boards can change theirs: check which one your exam uses.",
+    },
   },
 
   "data-measures": {
@@ -100,6 +110,16 @@ export const SECTIONS: SectionNotes = {
       watchOut:
         "Use the rule given in the question, and show the limits you worked out (here 3 and 27) before saying which values are outliers.",
     },
+    "Cleaning data": {
+      points: [
+        "Cleaning data means dealing with missing values, errors and outliers before you calculate anything. Say what you did and why.",
+        "A missing value (\"n/a\" or a blank) is left out, and the number of values $n$ goes down: it is not counted as $0$. For $12$, $15$, n/a, $18$ the mean is $\\dfrac{45}{3} = 15$, not $\\dfrac{45}{4}$.",
+        "An error is a value that cannot be right, such as an age of $214$ or a cloud cover of $9$ oktas. Correct it if you can find the true value; otherwise remove it.",
+        "An outlier is unusual but may be real. Remove it only with a reason, such as a faulty reading or a member of a different population. Removing a value far above the rest lowers the mean and the standard deviation, but changes the median very little.",
+      ],
+      watchOut:
+        "Do not remove a value just because the outlier rule flags it. A genuine extreme value, such as the rainfall on a day with a storm, is part of the data and should usually stay.",
+    },
     "Box plots": {
       points: [
         "A box plot shows five values: the lowest value, $Q_1$, the median, $Q_3$ and the highest value. The box covers the middle 50% of the data, with a line at the median.",
@@ -123,6 +143,7 @@ export const SECTIONS: SectionNotes = {
         "A histogram shows grouped continuous data. The area of each bar is proportional to the frequency, so the height is the frequency density: $\\dfrac{\\text{frequency}}{\\text{class width}}$.",
         "A class $10 \\leqslant t < 15$ with frequency 30 has width 5, so its bar has height $\\dfrac{30}{5} = 6$. The estimated number of values from 12 to 15 is $3 \\times 6 = 18$.",
         "If the vertical axis has no scale, use one bar whose frequency you know to find how many values one unit of area stands for, then apply it to the others.",
+        "Joining the midpoints of the tops of the bars with straight lines makes a frequency polygon. It shows the shape of the data, and two of them on the same axes make two sets easy to compare.",
       ],
       watchOut:
         "Read frequencies as areas, not heights: a bar of height 6 and width 5 stands for 30 values, not 6.",
@@ -263,6 +284,7 @@ export const SECTIONS: SectionNotes = {
         "A one-tailed test looks for a change in one direction only: $H_1: p > p_0$ (upper tail) or $H_1: p < p_0$ (lower tail). The wording decides which: \"increased\" or \"more than\" means $>$, \"decreased\" means $<$.",
         "A company claims 40% of customers choose its brand; in a sample of 25 only 5 do. Test $H_0: p = 0.4$ against $H_1: p < 0.4$ at 5%: $X \\sim \\mathrm{B}(25, 0.4)$ and $P(X \\leqslant 5) = 0.0294 < 0.05$, so reject $H_0$.",
         "Conclusion in context: \"There is evidence at the 5% level that the proportion of customers choosing the brand is less than 40%.\"",
+        "The $p$-value is the probability, when $H_0$ is true, of a result at least as extreme as the one observed: here it is $0.0294$. Reject $H_0$ when the $p$-value is less than the significance level.",
       ],
       watchOut:
         "For a lower-tail test use $P(X \\leqslant x)$, and for an upper-tail test use $P(X \\geqslant x)$; using the wrong tail gives a probability near 1 and the wrong conclusion.",
@@ -355,6 +377,16 @@ export const SECTIONS: SectionNotes = {
       watchOut:
         "For $P(A \\mid B)$, $P(B)$ in the denominator must include every path that ends in $B$ ($0.18 + 0.14$), not just the path through $A$.",
     },
+    "Modelling with probability": {
+      points: [
+        "A probability calculation is a model: it rests on assumptions, such as a fair dice, independent events, or a probability that stays the same each time. Questions ask you to name the assumption and say whether it is realistic.",
+        "Write it in context. If a player scores a penalty with probability $0.8$, then $P(\\text{scores three in a row}) = 0.8^3 = 0.512$ assumes the penalties are independent. That may be wrong: confidence after scoring could raise the next probability.",
+        "Then say what a more realistic assumption would do to the answer. If scoring makes the next score more likely, the true probability of three in a row is greater than $0.512$.",
+        "Compare a model with data: if a dice is modelled as fair, about $100$ sixes are expected in $600$ throws. Getting $150$ suggests the model is not suitable, and a better estimate of the probability is $\\dfrac{150}{600} = 0.25$.",
+      ],
+      watchOut:
+        "\"The events might not be independent\" is not enough on its own. Say which events, why one affects the other, and whether that makes your answer too big or too small.",
+    },
   },
 
   "normal-distribution": {
@@ -363,6 +395,7 @@ export const SECTIONS: SectionNotes = {
         "$X \\sim \\mathrm{N}(\\mu, \\sigma^2)$ is a continuous distribution: bell-shaped, symmetrical about the mean $\\mu$ (which is also the median and mode), with points of inflection at $\\mu \\pm \\sigma$. The second number is the variance, so $\\mathrm{N}(50, 16)$ has $\\sigma = 4$.",
         "Probabilities are areas under the curve, and the total area is 1. About 68% lies within $\\mu \\pm \\sigma$, 95% within $\\mu \\pm 2\\sigma$ and 99.7% within $\\mu \\pm 3\\sigma$: for $\\mathrm{N}(50, 16)$, about 95% lies between 42 and 58.",
         "Because $X$ is continuous, $P(X = a) = 0$, so $P(X < a) = P(X \\leqslant a)$. A normal model suits data such as heights or masses, which cluster symmetrically about a mean.",
+        "It links to histograms: area stands for frequency in a histogram and for probability under the curve. With more data and narrower classes, the histogram of a normal variable gets closer to the bell shape.",
       ],
       watchOut:
         "In $\\mathrm{N}(\\mu, \\sigma^2)$ the second parameter is the variance: take its square root before using it as the standard deviation.",
@@ -411,6 +444,16 @@ export const SECTIONS: SectionNotes = {
       ],
       watchOut:
         "Write the inequality for $X$ first, then apply the correction: $P(X < 45)$ means $X \\leqslant 44$, so it becomes $P(Y < 44.5)$, not $P(Y < 45.5)$.",
+    },
+    "Choosing a distribution": {
+      points: [
+        "Use a binomial model for counting successes: a fixed number of trials, two outcomes, a constant probability, and independent trials. The variable is discrete, taking the values $0, 1, 2, \\ldots, n$.",
+        "Use a normal model for measuring something continuous, such as a mass or a time, when the data are roughly symmetrical, cluster round the mean and tail off on both sides. A histogram with that shape supports it, and nearly all the data should lie within $\\mu \\pm 3\\sigma$.",
+        "Say why a model fails. Taking counters without replacement changes the probability, so it is not binomial. Waiting times with mean $4$ and standard deviation $5$ are not normal: the model gives $P(X < 0) = 0.212$, but a time cannot be negative.",
+        "Sometimes you need both. If a bag's mass is normal and $P(\\text{underweight}) = 0.03$, then the number underweight in a box of $20$ bags is $\\mathrm{B}(20, 0.03)$.",
+      ],
+      watchOut:
+        "If the mean and median are very different the data are skewed, so a normal model is not suitable. Quote the numbers when you say so.",
     },
     "Hypothesis testing with the normal distribution": {
       points: [

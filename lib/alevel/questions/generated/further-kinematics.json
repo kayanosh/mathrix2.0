@@ -1046,5 +1046,83 @@
    ]
   },
   "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-c1",
+  "topic": "further-kinematics",
+  "subtopic": "Differentiating vectors",
+  "alsoTopics": [
+   "trig-further",
+   "quadratics",
+   "differentiation-y13"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": true,
+  "question": "A particle moves in a plane. At time $t$ seconds, $t \\geqslant 0$, its position vector relative to a fixed origin $O$ is $\\mathbf{r} = 2\\sin t\\,\\mathbf{i} + \\cos 2t\\,\\mathbf{j}$ metres. The diagram shows the path along which the particle moves to and fro. Find the greatest speed of the particle, in m s⁻¹.",
+  "answer": "$2.5$ m s⁻¹. The velocity is $2\\cos t\\,\\mathbf{i} - 2\\sin 2t\\,\\mathbf{j}$, so the speed $V$ satisfies $V^2 = 4\\cos^2 t + 4\\sin^2 2t = 4\\cos^2 t + 16\\sin^2 t\\cos^2 t$. Write $x = \\sin^2 t$, where $0 \\leqslant x \\leqslant 1$: $V^2 = 4(1 - x)(1 + 4x) = 4 + 12x - 16x^2 = \\dfrac{25}{4} - 16\\left(x - \\tfrac{3}{8}\\right)^2$. The value $x = \\tfrac{3}{8}$ is possible, so the greatest value of $V^2$ is $\\dfrac{25}{4}$ and the greatest speed is $2.5$ m s⁻¹.",
+  "accept": {
+   "kind": "number",
+   "value": 2.5,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(4*cos(asin(sqrt(3/8)))^2 + 4*sin(2*asin(sqrt(3/8)))^2)"
+  },
+  "diagram": {
+   "type": "vectors",
+   "path": {
+    "x": "2sin(t)",
+    "y": "cos(2t)",
+    "t": [
+     0,
+     6.2832
+    ],
+    "label": "path"
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-c2",
+  "topic": "further-kinematics",
+  "subtopic": "Variable acceleration in one dimension",
+  "alsoTopics": [
+   "exponentials-logs",
+   "integration-y13"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "A particle $P$ moves along a straight line. When $t = 0$ it is at the fixed point $O$ on the line. At time $t$ seconds, $t \\geqslant 0$, its velocity is $v$ m s⁻¹, where $v = 27e^{-3t} - 9e^{-t}$. The total distance that $P$ has travelled is always less than $L$ metres, however large $t$ is. Find the exact least possible value of $L$.",
+  "answer": "$4\\sqrt{3}$. The displacement is $s = \\displaystyle\\int_0^t \\left(27e^{-3u} - 9e^{-u}\\right)\\mathrm{d}u = 9e^{-t} - 9e^{-3t}$. $P$ is at rest when $27e^{-3t} = 9e^{-t}$, so $e^{2t} = 3$ and $e^{-t} = \\dfrac{1}{\\sqrt{3}}$, which happens once only. There $s = \\dfrac{9}{\\sqrt{3}} - \\dfrac{9}{3\\sqrt{3}} = 2\\sqrt{3}$. After this $v < 0$, so $P$ moves back towards $O$. As $t$ gets large, $e^{-t}$ and $e^{-3t}$ tend to $0$, so $s$ tends to $0$ but stays positive: $P$ gets as close to $O$ as we like without reaching it. The total distance is $2\\sqrt{3} + \\left(2\\sqrt{3} - s\\right) = 4\\sqrt{3} - s$, which is always less than $4\\sqrt{3}$ and gets as close to it as we like. So the least value of $L$ is $4\\sqrt{3}$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "4sqrt(3)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*(9*e^(-ln(3)/2) - 9*e^(-3*ln(3)/2))"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "O"
+    }
+   ],
+   "bodyAt": 2,
+   "bodyLabel": "P",
+   "arrows": [
+    {
+     "at": 2,
+     "label": "v = 27e⁻³ᵗ − 9e⁻ᵗ",
+     "dir": 1
+    }
+   ]
+  },
+  "source": "ai-checked"
  }
 ]

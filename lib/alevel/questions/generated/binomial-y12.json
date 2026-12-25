@@ -467,5 +467,47 @@
    "expr": "1 - 2*0.1 + (7/4)*0.1^2 - (7/8)*0.1^3"
   },
   "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y12-c1",
+  "topic": "binomial-y12",
+  "subtopic": "Expanding (a + bx)^n",
+  "set": "challenge",
+  "marks": 7,
+  "calculator": false,
+  "question": "When $(1 + kx)^6$, where $k$ is a positive constant, is expanded in powers of $x$, the sum of all the coefficients, including the constant term, is $4096$. Find the sum of the constant term and the coefficients of $x^2$, $x^4$ and $x^6$.",
+  "answer": "$2080$. Putting $x = 1$ gives $(1 + k)^6 = 4096$, so $k = 3$. Putting $x = -1$ gives $(-2)^6 = 64$, which is the even-power coefficients minus the odd-power coefficients. So the even-power coefficients add up to $\\dfrac{4096 + 64}{2}$.",
+  "accept": {
+   "kind": "number",
+   "value": 2080
+  },
+  "check": {
+   "kind": "value",
+   "expr": "1 + 15*3^2 + 15*3^4 + 3^6"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y12-c2",
+  "topic": "binomial-y12",
+  "subtopic": "Finding a coefficient",
+  "alsoTopics": [
+   "indices-surds",
+   "quadratics"
+  ],
+  "set": "challenge",
+  "marks": 8,
+  "calculator": false,
+  "question": "$k$ is a positive integer that is not a square number, and $\\left(2 + \\sqrt{k}\\right)^5 = a + 356\\sqrt{k}$, where $a$ is an integer. Find the value of $a$.",
+  "answer": "$872$. $(2 + \\sqrt{k})^5 = 32 + 80k + 10k^2 + (80 + 40k + k^2)\\sqrt{k}$. So $k^2 + 40k + 80 = 356$, which gives $(k - 6)(k + 46) = 0$ and $k = 6$. Then $a = 32 + 480 + 360$.",
+  "accept": {
+   "kind": "number",
+   "value": 872
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(2 + sqrt(6))^5 - 356sqrt(6)"
+  },
+  "source": "ai-checked"
  }
 ]

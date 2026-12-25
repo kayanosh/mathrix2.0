@@ -520,5 +520,48 @@
    ]
   },
   "source": "ai-checked"
+ },
+ {
+  "id": "functions-c1",
+  "topic": "functions",
+  "subtopic": "Composite functions",
+  "alsoTopics": [
+   "sequences-series"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "The function $f$ is defined by $f(x) = \\dfrac{x - k}{x + 1}$, $x \\in \\mathbb{R}$, $x \\neq -1$, $x \\neq 1$, where $k$ is a constant. It is given that $fff(x) = x$ for all values of $x$ in the domain of $f$. (a) Find the value of $k$. (b) A sequence is defined by $u_1 = 2$ and $u_{n+1} = f(u_n)$ for $n \\geqslant 1$. Find the exact value of $\\displaystyle\\sum_{n=1}^{100} u_n$. Give your answer to (b) as your answer.",
+  "answer": "$-108$ (with $k = 3$; the sequence repeats $2, -\\dfrac{1}{3}, -5$, so the sum is $33 \\times \\left(-\\dfrac{10}{3}\\right) + 2$)",
+  "accept": {
+   "kind": "number",
+   "value": -108
+  },
+  "check": {
+   "kind": "value",
+   "expr": "33*(2 - 1/3 - 5) + 2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "functions-c2",
+  "topic": "functions",
+  "subtopic": "y = |f(x)| and y = f(|x|)",
+  "alsoTopics": [
+   "quadratics"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "The equation $|x^2 - 6x + 5| = kx + 1$, where $k$ is a constant, has exactly three distinct real solutions. Find all the possible values of $k$, giving your answers as exact values.",
+  "answer": "$-\\dfrac{1}{5}$, $6 - 2\\sqrt{6}$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "-1/5",
+    "6 - 2sqrt(6)"
+   ]
+  },
+  "source": "ai-checked"
  }
 ]

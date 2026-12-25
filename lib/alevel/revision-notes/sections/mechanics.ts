@@ -26,6 +26,7 @@ export const SECTIONS: SectionNotes = {
         "The SI base units are the kilogram (kg), the metre (m) and the second (s). Velocity is in m s$^{-1}$, acceleration in m s$^{-2}$, and force in newtons, where $1$ N is the force that gives a 1 kg mass an acceleration of 1 m s$^{-2}$.",
         "Convert to SI before using any formula: $72$ km h$^{-1}$ $= \\dfrac{72 \\times 1000}{3600} = 20$ m s$^{-1}$, $250$ g $= 0.25$ kg, and 1 tonne $= 1000$ kg.",
         "Mass (in kg) is the amount of matter and does not change; weight is the force of gravity on it, $W = mg$. A 0.25 kg mass has weight $0.25 \\times 9.8 = 2.45$ N.",
+        "$g$ is not the same everywhere: it changes slightly with where you are on Earth, and on the Moon it is only about $1.6$ m s$^{-2}$. Taking $g = 9.8$ m s$^{-2}$ is a modelling assumption, and some questions use $g = 10$ instead.",
       ],
       watchOut:
         "Mixing units in one calculation, such as a speed in km h$^{-1}$ with a time in seconds, gives nonsense. Change everything into kg, m and s first.",

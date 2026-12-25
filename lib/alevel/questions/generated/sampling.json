@@ -195,6 +195,54 @@
   "source": "ai-checked"
  },
  {
+  "id": "sampling-w11",
+  "topic": "sampling",
+  "subtopic": "The large data set",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "The figures below are made up, in the style of the large data set. The daily total rainfall, in mm, at Hurn on seven days in June was: 3.0, tr, 0, 5.1, n/a, 0.6, 3.9. (a) State what \"tr\" means. (b) Find the mean daily rainfall, in mm, for the days with a reading. Treat \"tr\" as 0. Give your answer to (b) as your answer.",
+  "answer": "$2.1$ mm: the reading that is n/a is left out, so there are six values, and $\\dfrac{3.0 + 0 + 0 + 5.1 + 0.6 + 3.9}{6} = \\dfrac{12.6}{6}$. (a) A trace: there was some rain, but less than $0.05$ mm.",
+  "accept": {
+   "kind": "number",
+   "value": 2.1,
+   "units": "mm"
+  },
+  "check": {
+   "kind": "stat",
+   "measure": "mean",
+   "data": [
+    3,
+    0,
+    0,
+    5.1,
+    0.6,
+    3.9
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-w12",
+  "topic": "sampling",
+  "subtopic": "The large data set",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The figures below are made up, in the style of the large data set. The daily mean total cloud at Leeming on one day was 6 oktas. (a) State what one okta measures. (b) Find the percentage of the sky that was covered by cloud. Give your answer to (b) as your answer.",
+  "answer": "$75\\%$, from $\\dfrac{6}{8} \\times 100$. (a) One okta is one eighth of the sky covered by cloud.",
+  "accept": {
+   "kind": "number",
+   "value": 75,
+   "units": "%"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "6/8*100"
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "sampling-p5",
   "topic": "sampling",
   "subtopic": "Populations and samples",
@@ -546,6 +594,383 @@
     5,
     0,
     2.4
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-p13",
+  "topic": "sampling",
+  "subtopic": "The large data set",
+  "set": "practice",
+  "marks": 3,
+  "calculator": false,
+  "question": "Lena is using the Edexcel large data set, which contains weather data for 1987 and 2015. (a) She says, \"July is a summer month, so I expect July to be warmer than October at Perth.\" Explain why she is wrong. (b) She wants to test whether Perth is warmer in January than in July. Explain why she cannot use the large data set to do this. Give your answer to (b) as your answer.",
+  "answer": "The large data set only covers May to October, so it has no data for January. (a) Perth is in the southern hemisphere, so July is a winter month there and is likely to be cooler than October.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "may to oct"
+    ],
+    [
+     "may and oct"
+    ],
+    [
+     "may until oct"
+    ],
+    [
+     "may till oct"
+    ],
+    [
+     "may through oct"
+    ],
+    [
+     "may oct"
+    ],
+    [
+     "between may"
+    ],
+    [
+     "from may"
+    ],
+    [
+     "starts in may"
+    ],
+    [
+     "only",
+     "october"
+    ],
+    [
+     "six months"
+    ],
+    [
+     "6 months"
+    ],
+    [
+     "no january"
+    ],
+    [
+     "no data",
+     "january"
+    ],
+    [
+     "no record",
+     "january"
+    ],
+    [
+     "no value",
+     "january"
+    ],
+    [
+     "no reading",
+     "january"
+    ],
+    [
+     "no information",
+     "january"
+    ],
+    [
+     "without january"
+    ],
+    [
+     "january",
+     "missing"
+    ],
+    [
+     "january",
+     "outside"
+    ],
+    [
+     "not",
+     "january",
+     "data"
+    ],
+    [
+     "not",
+     "january",
+     "includ"
+    ],
+    [
+     "not",
+     "january",
+     "cover"
+    ],
+    [
+     "not",
+     "january",
+     "contain"
+    ],
+    [
+     "not",
+     "january",
+     "have"
+    ],
+    [
+     "not",
+     "january",
+     "record"
+    ],
+    [
+     "not",
+     "january",
+     "months"
+    ],
+    [
+     "not",
+     "january",
+     "there"
+    ],
+    [
+     "n t",
+     "january",
+     "data"
+    ],
+    [
+     "n t",
+     "january",
+     "includ"
+    ],
+    [
+     "n t",
+     "january",
+     "cover"
+    ],
+    [
+     "n t",
+     "january",
+     "contain"
+    ],
+    [
+     "n t",
+     "january",
+     "have"
+    ],
+    [
+     "n t",
+     "january",
+     "record"
+    ],
+    [
+     "n t",
+     "january",
+     "months"
+    ],
+    [
+     "n t",
+     "january",
+     "there"
+    ],
+    [
+     "dont",
+     "january",
+     "data"
+    ],
+    [
+     "dont",
+     "january",
+     "includ"
+    ],
+    [
+     "dont",
+     "january",
+     "cover"
+    ],
+    [
+     "dont",
+     "january",
+     "contain"
+    ],
+    [
+     "dont",
+     "january",
+     "have"
+    ],
+    [
+     "dont",
+     "january",
+     "record"
+    ],
+    [
+     "dont",
+     "january",
+     "months"
+    ],
+    [
+     "dont",
+     "january",
+     "there"
+    ],
+    [
+     "doesnt",
+     "january",
+     "data"
+    ],
+    [
+     "doesnt",
+     "january",
+     "includ"
+    ],
+    [
+     "doesnt",
+     "january",
+     "cover"
+    ],
+    [
+     "doesnt",
+     "january",
+     "contain"
+    ],
+    [
+     "doesnt",
+     "january",
+     "have"
+    ],
+    [
+     "doesnt",
+     "january",
+     "record"
+    ],
+    [
+     "doesnt",
+     "january",
+     "months"
+    ],
+    [
+     "doesnt",
+     "january",
+     "there"
+    ],
+    [
+     "isnt",
+     "january",
+     "data"
+    ],
+    [
+     "isnt",
+     "january",
+     "includ"
+    ],
+    [
+     "isnt",
+     "january",
+     "cover"
+    ],
+    [
+     "isnt",
+     "january",
+     "contain"
+    ],
+    [
+     "isnt",
+     "january",
+     "have"
+    ],
+    [
+     "isnt",
+     "january",
+     "record"
+    ],
+    [
+     "isnt",
+     "january",
+     "months"
+    ],
+    [
+     "isnt",
+     "january",
+     "there"
+    ],
+    [
+     "never",
+     "january",
+     "data"
+    ],
+    [
+     "never",
+     "january",
+     "includ"
+    ],
+    [
+     "never",
+     "january",
+     "cover"
+    ],
+    [
+     "never",
+     "january",
+     "contain"
+    ],
+    [
+     "never",
+     "january",
+     "have"
+    ],
+    [
+     "never",
+     "january",
+     "record"
+    ],
+    [
+     "never",
+     "january",
+     "months"
+    ],
+    [
+     "never",
+     "january",
+     "there"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-p14",
+  "topic": "sampling",
+  "subtopic": "The large data set",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "The figures below are made up, in the style of the large data set. The table summarises the daily total rainfall at Camborne for the 31 days of one August. (a) Find the mean daily rainfall, in mm, for the days with a reading. Treat \"tr\" as 0. (b) Show that using 0.04 mm for each \"tr\" instead gives the same mean, to 1 decimal place. (c) Explain why it would be wrong to divide the total rainfall by 31. Give your answer to (a) as your answer.",
+  "answer": "$1.7$ mm: there are $31 - 3 = 28$ days with a reading, and $\\dfrac{47.6}{28} = 1.7$. (b) $\\dfrac{47.6 + 5 \\times 0.04}{28} = \\dfrac{47.8}{28} = 1.707\\ldots$, which is $1.7$ to 1 decimal place. (c) That would count the three n/a days as days with no rain, but their rainfall is not known.",
+  "accept": {
+   "kind": "number",
+   "value": 1.7,
+   "units": "mm"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "47.6/(9 + 5 + 14)"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Daily total rainfall",
+    "Number of days",
+    "Total rainfall (mm)"
+   ],
+   "rows": [
+    [
+     "0",
+     "9",
+     "0"
+    ],
+    [
+     "tr",
+     "5",
+     "tr"
+    ],
+    [
+     "0.05 mm or more",
+     "14",
+     "47.6"
+    ],
+    [
+     "n/a",
+     "3",
+     "n/a"
+    ]
    ]
   },
   "source": "ai-checked"
@@ -936,5 +1361,77 @@
   },
   "source": "ai-checked",
   "examOnly": true
+ },
+ {
+  "id": "sampling-e15",
+  "topic": "sampling",
+  "subtopic": "The large data set",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "The figures below are made up, in the style of the large data set. The daily mean windspeed, in knots, at Leuchars on ten days in May 2015 was: 8, 13, n/a, 6, 9, 4, 11, n/a, 13, 8. (a) Explain why the two values recorded as n/a should not be replaced by 0. (b) For the days with a reading, find the mean and the standard deviation, $\\sigma$, in knots. (c) Given that 1 knot is 1.852 km/h, find the standard deviation in km/h, to 3 significant figures. (d) Sam uses these ten days to conclude that Leuchars was windier than Hurn in 2015. Give two reasons why these data do not support his conclusion. Give your answer to (c) as your answer.",
+  "answer": "$5.56$ km/h, from $3 \\times 1.852 = 5.556$. (a) n/a means that the reading is not available. It does not mean that there was no wind, and using 0 would make the mean too low. (b) There are eight readings with $\\sum x = 72$ and $\\sum x^2 = 720$, so the mean is $\\dfrac{72}{8} = 9$ knots and $\\sigma = \\sqrt{\\dfrac{720}{8} - 9^2} = 3$ knots. (d) Two of: there are no data for Hurn to compare with; ten days (only eight of them with readings) is a very small sample; the days are all in May, so they may not represent the rest of 2015.",
+  "accept": {
+   "kind": "number",
+   "value": 5.556,
+   "sf": 3,
+   "units": "km/h"
+  },
+  "check": {
+   "kind": "stat",
+   "measure": "sd",
+   "data": [
+    14.816,
+    24.076,
+    11.112,
+    16.668,
+    7.408,
+    20.372,
+    24.076,
+    14.816
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-c1",
+  "topic": "sampling",
+  "subtopic": "Random sampling",
+  "set": "challenge",
+  "marks": 7,
+  "calculator": false,
+  "question": "The $360$ members of a chess club are numbered from $1$ to $360$. The secretary takes a systematic sample: she chooses a starting number at random from the first $k$ members, and then takes every $k$th member after that. The sample size is a factor of $360$, and is at least $15$ and at most $40$. Members $47$ and $155$ are both in the sample, but member $65$ is not. (a) Find the largest membership number in the sample. (b) Before the sample is taken, every member has the same probability of being chosen. Explain why it is still not a simple random sample. Give your answer to (a) as your answer.",
+  "answer": "$359$. (a) The interval is $k = \\dfrac{360}{n}$, where $n$ is the sample size, so $k$ is $24$, $20$, $18$, $15$, $12$, $10$ or $9$. Members $47$ and $155$ are both chosen, so $k$ is a factor of $155 - 47 = 108$: $k$ is $18$, $12$ or $9$. Member $65$ is not chosen, so $k$ is not a factor of $65 - 47 = 18$: $k = 12$ and $n = 30$. Going back from $47$ in steps of $12$, the first member is $11$, so the last is $11 + 29 \\times 12 = 359$. (b) In a simple random sample every possible set of $30$ members is equally likely. Here only $12$ different samples are possible: for example, members $1$ and $2$ can never both be chosen.",
+  "accept": {
+   "kind": "number",
+   "value": 359
+  },
+  "check": {
+   "kind": "value",
+   "expr": "11 + 29*12"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-c2",
+  "topic": "sampling",
+  "subtopic": "Random sampling",
+  "alsoTopics": [
+   "data-measures"
+  ],
+  "set": "challenge",
+  "marks": 8,
+  "calculator": false,
+  "question": "A gym manager asks $30$ members aged under 40 and $30$ members aged 40 or over how many times they visited the gym last month. In each age group, the standard deviation of the $30$ replies is $4$ visits. For all $60$ replies together, the mean is $11$ visits and the standard deviation is $5$ visits. The mean for the under 40s is higher than the mean for the other group. The manager then realises that the two age groups are not the same size in the whole membership. Using the mean of each group of replies, and the true proportion of members in each age group, she estimates that the mean number of visits for all the members is $9.2$. Find how many under 40s there would have been if the $60$ members had been a sample stratified by age group.",
+  "answer": "$12$ under 40s. Let the group means be $11 + d$ and $11 - d$, where $d > 0$ (the groups are the same size, so their means are the same distance from $11$). For all $60$ replies, $\\sum x^2 = 60(5^2 + 11^2) = 8760$. From the two groups, $\\sum x^2 = 30(4^2 + (11 + d)^2) + 30(4^2 + (11 - d)^2) = 60(16 + 121 + d^2)$. So $137 + d^2 = 146$ and $d = 3$: the means are $14$ and $8$. If a proportion $w$ of the members are under 40, $14w + 8(1 - w) = 9.2$, so $w = 0.2$ and $0.2 \\times 60 = 12$.",
+  "accept": {
+   "kind": "number",
+   "value": 12
+  },
+  "check": {
+   "kind": "value",
+   "expr": "60*(9.2 - 8)/(14 - 8)"
+  },
+  "source": "ai-checked"
  }
 ]

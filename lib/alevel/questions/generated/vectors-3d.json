@@ -476,5 +476,50 @@
   },
   "source": "ai-checked",
   "examOnly": true
+ },
+ {
+  "id": "vectors-3d-c1",
+  "topic": "vectors-3d",
+  "subtopic": "3D coordinates",
+  "alsoTopics": [
+   "quadratics"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "The points $A$ and $B$ have coordinates $(1, 1, 2)$ and $(7, 3, 1)$. The point $C$ lies on the $x$-axis and has coordinates $(c, 0, 0)$. Triangle $ABC$ is right-angled. Find all the possible values of $c$.",
+  "answer": "$1$, $2$, $6$, $\\dfrac{47}{6}$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "1",
+    "2",
+    "6",
+    "47/6"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-c2",
+  "topic": "vectors-3d",
+  "subtopic": "Vectors in 3D",
+  "alsoTopics": [
+   "equations-inequalities"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "The point $O$ is the origin, and $OA$, $OB$ and $OC$ are three edges of a cube. The position vectors of $A$ and $B$ are $2\\mathbf{i} + 3\\mathbf{j} + 6\\mathbf{k}$ and $3\\mathbf{i} - 6\\mathbf{j} + 2\\mathbf{k}$. The $\\mathbf{j}$ component of the position vector of $C$ is positive. Find the position vector of the vertex of the cube that is furthest from $O$.",
+  "answer": "$11\\mathbf{i} - \\mathbf{j} + 5\\mathbf{k}$ (with $C$ at $6\\mathbf{i} + 2\\mathbf{j} - 3\\mathbf{k}$)",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "11",
+    "-1",
+    "5"
+   ]
+  },
+  "source": "ai-checked"
  }
 ]

@@ -7,7 +7,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ClipboardCheck } from "lucide-react";
-import { BOARD_SLUGS, type BoardSlug } from "@/lib/alevel/exams";
+import { BOARD_SLUGS, type BoardSlug } from "@/lib/alevel/boards";
 import { BOARD_EVENT, isBoardSlug, loadMyBoard, saveMyBoard } from "@/lib/alevel/my-board";
 import { YEAR_EVENT, isSchoolYear, loadMyYear, saveMyYear, type SchoolYear } from "@/lib/alevel/my-year";
 import { loadAttempts, mergeAttempts, type ExamAttempt } from "@/lib/alevel/exam-attempts";

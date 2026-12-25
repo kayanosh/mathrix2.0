@@ -469,5 +469,52 @@
    "expr": "0.5*sqrt((2 + 2)^2 + (10 - 6)^2)*sqrt((2 - 10)^2 + (10 - 2)^2)"
   },
   "source": "ai-checked"
+ },
+ {
+  "id": "circles-c1",
+  "topic": "circles",
+  "subtopic": "Equation of a circle",
+  "alsoTopics": [
+   "straight-lines"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "$A$ is the point $(-2, 1)$ and $B$ is the point $(4, 4)$. The point $P$ moves so that its distance from $A$ is always twice its distance from $B$. Find the greatest possible area of triangle $PAB$.",
+  "answer": "$15$. $(x + 2)^2 + (y - 1)^2 = 4\\left((x - 4)^2 + (y - 4)^2\\right)$ simplifies to $(x - 6)^2 + (y - 5)^2 = 20$, a circle with radius $2\\sqrt{5}$. Its centre $(6, 5)$ lies on the line $AB$, so the greatest height of the triangle above the base $AB$ is the radius. $AB = 3\\sqrt{5}$, so the greatest area is $\\dfrac{1}{2} \\times 3\\sqrt{5} \\times 2\\sqrt{5}$.",
+  "accept": {
+   "kind": "number",
+   "value": 15
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.5*sqrt(6^2 + 3^2)*sqrt(6^2 + 5^2 - 41)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "circles-c2",
+  "topic": "circles",
+  "subtopic": "Completing the square to find centre and radius",
+  "alsoTopics": [
+   "equations-inequalities"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "The circle with equation $x^2 + y^2 - 2kx - 6y + 6k - 5 = 0$, where $k$ is a constant, lies entirely inside the first quadrant ($x > 0$, $y > 0$) and does not touch either axis. Find the set of possible values of $k$.",
+  "answer": "$\\dfrac{7}{3} < k < 5$. The centre is $(k, 3)$ and $r^2 = k^2 - 6k + 14 = (k - 3)^2 + 5$, which is always positive. The circle must not reach the $x$-axis, so $r < 3$: $k^2 - 6k + 5 < 0$, so $1 < k < 5$. It must not reach the $y$-axis, so $r < k$ with $k > 0$: $k^2 - 6k + 14 < k^2$, so $k > \\dfrac{7}{3}$.",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     2.3333333333333335,
+     5,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
  }
 ]

@@ -1072,5 +1072,79 @@
    ]
   },
   "source": "ai-checked"
+ },
+ {
+  "id": "forces-motion-c1",
+  "topic": "forces-motion",
+  "subtopic": "Motion in two dimensions",
+  "alsoTopics": [
+   "vectors-2d",
+   "straight-lines"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "The unit vectors $\\mathbf{i}$ and $\\mathbf{j}$ are horizontal and perpendicular. A particle of mass $4$ kg moves on a smooth horizontal table under the action of a single constant horizontal force. It passes through the point $O$ with velocity $(4\\mathbf{i} - 3\\mathbf{j})$ m s⁻¹. Later it passes through the point $A$, whose position vector relative to $O$ is $(20\\mathbf{i} + 10\\mathbf{j})$ m. At $A$ the particle is moving at right angles to the direction in which it was moving at $O$. Find the exact magnitude of the force, in newtons.",
+  "answer": "$5\\sqrt{5}$ N. At right angles to $4\\mathbf{i} - 3\\mathbf{j}$ (gradient $-\\tfrac{3}{4}$) means gradient $\\tfrac{4}{3}$, so the velocity at $A$ is $k(3\\mathbf{i} + 4\\mathbf{j})$. The acceleration is constant, so if $A$ is reached after $T$ s the displacement is $\\dfrac{T}{2}\\left[(4 + 3k)\\mathbf{i} + (-3 + 4k)\\mathbf{j}\\right] = 20\\mathbf{i} + 10\\mathbf{j}$. So $4 + 3k = 2(-3 + 4k)$, giving $k = 2$, then $5T = 20$ and $T = 4$. The acceleration is $\\dfrac{(6\\mathbf{i} + 8\\mathbf{j}) - (4\\mathbf{i} - 3\\mathbf{j})}{4} = 0.5\\mathbf{i} + 2.75\\mathbf{j}$, the force is $2\\mathbf{i} + 11\\mathbf{j}$, and its magnitude is $\\sqrt{4 + 121} = 5\\sqrt{5}$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "5sqrt(5)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "4*sqrt((2*(20 - 4*4)/4^2)^2 + (2*(10 + 3*4)/4^2)^2)"
+  },
+  "diagram": {
+   "type": "vectors",
+   "points": [
+    {
+     "x": 20,
+     "y": 10,
+     "label": "A"
+    }
+   ],
+   "arrows": [
+    {
+     "to": [
+      4,
+      -3
+     ],
+     "label": "4i − 3j",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-motion-c2",
+  "topic": "forces-motion",
+  "subtopic": "Pulleys",
+  "alsoTopics": [
+   "equations-inequalities"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "Two particles, $A$ of mass $3$ kg and $B$ of mass $m$ kg, where $m > 3$, are attached to the ends of a light inextensible string which passes over a smooth fixed pulley. The particles are held at rest at the same height, $h$ metres above a horizontal floor, with the string taut and its hanging parts vertical. The system is released from rest. $B$ hits the floor and does not rebound, and $A$ does not reach the pulley. (a) Show that, however heavy $B$ is, $A$ never reaches a height of $3h$ metres above the floor. (b) The greatest height that $A$ reaches above the floor is $2.6h$ metres. Find the value of $m$. Give your answer to (b) as your answer.",
+  "answer": "$m = 12$. (a) While both particles move, $mg - T = ma$ and $T - 3g = 3a$, so $a = \\dfrac{(m - 3)g}{m + 3}$. $B$ falls $h$, so $A$ rises $h$ and is then moving with speed $v$, where $v^2 = 2ah$. The string goes slack and $A$ rises freely a further $\\dfrac{v^2}{2g} = \\dfrac{ah}{g}$. Its greatest height above the floor is $h + h + \\dfrac{ah}{g} = h\\left(2 + \\dfrac{m - 3}{m + 3}\\right)$. As $m - 3 < m + 3$, this is less than $3h$. (b) $\\dfrac{m - 3}{m + 3} = 0.6$, so $m - 3 = 0.6m + 1.8$, $0.4m = 4.8$ and $m = 12$.",
+  "accept": {
+   "kind": "number",
+   "value": 12,
+   "units": "kg"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "3*(1 + (2.6 - 2))/(1 - (2.6 - 2))"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "pulley",
+   "masses": [
+    "A: 3 kg",
+    "B: m kg"
+   ]
+  },
+  "source": "ai-checked"
  }
 ]

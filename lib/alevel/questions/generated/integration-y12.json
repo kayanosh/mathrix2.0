@@ -544,5 +544,50 @@
   },
   "source": "ai-checked",
   "examOnly": true
+ },
+ {
+  "id": "integration-y12-c1",
+  "topic": "integration-y12",
+  "subtopic": "Definite integrals",
+  "set": "challenge",
+  "marks": 8,
+  "calculator": false,
+  "question": "$f(x) = 3x^2 + kx$, where the constant $k$ is equal to $\\displaystyle\\int_0^2 f(x)\\,dx$. Find the exact area of the finite region bounded by the curve $y = f(x)$ and the $x$-axis.",
+  "answer": "$\\dfrac{256}{27}$. $\\displaystyle\\int_0^2 (3x^2 + kx)\\,dx = 8 + 2k$, so $k = 8 + 2k$ and $k = -8$. The curve $y = 3x^2 - 8x$ meets the $x$-axis at $x = 0$ and $x = \\dfrac{8}{3}$, and is below the axis between them. The integral between these limits is $-\\dfrac{256}{27}$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "256/27"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "8x - 3x^2",
+   "a": "0",
+   "b": "8/3"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y12-c2",
+  "topic": "integration-y12",
+  "subtopic": "Areas between curves and lines",
+  "alsoTopics": [
+   "quadratics"
+  ],
+  "set": "challenge",
+  "marks": 11,
+  "calculator": false,
+  "question": "A straight line with gradient $m$ passes through the point $(2, 13)$ and meets the curve $y = x^2$ at two points, with $x$-coordinates $a$ and $b$, where $a < b$. (a) Show that the area of the finite region bounded by the line and the curve is $\\dfrac{1}{6}(b - a)^3$. (b) Find the least possible area of this region as $m$ varies. Give your answer to (b) as your answer.",
+  "answer": "$36$. (a) The line and curve meet where $x^2 - mx + 2m - 13 = 0$, so the line minus the curve is $-(x - a)(x - b) = (a + b)x - ab - x^2$. Integrating from $a$ to $b$ gives $\\dfrac{1}{2}(a + b)(b^2 - a^2) - ab(b - a) - \\dfrac{1}{3}(b^3 - a^3) = \\dfrac{1}{6}(b - a)\\left(3(a + b)^2 - 6ab - 2(a^2 + ab + b^2)\\right) = \\dfrac{1}{6}(b - a)^3$. (b) $(b - a)^2$ is the discriminant, $m^2 - 8m + 52 = (m - 4)^2 + 36$. So the least value of $b - a$ is $6$, when $m = 4$, and the least area is $\\dfrac{1}{6} \\times 6^3$.",
+  "accept": {
+   "kind": "number",
+   "value": 36
+  },
+  "check": {
+   "kind": "definite",
+   "f": "4x + 5 - x^2",
+   "a": "-1",
+   "b": "5"
+  },
+  "source": "ai-checked"
  }
 ]

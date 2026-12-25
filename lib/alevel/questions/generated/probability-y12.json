@@ -749,5 +749,49 @@
   },
   "source": "ai-checked",
   "examOnly": true
+ },
+ {
+  "id": "probability-y12-c1",
+  "topic": "probability-y12",
+  "subtopic": "Mutually exclusive and independent events",
+  "alsoTopics": [
+   "differentiation-y12"
+  ],
+  "set": "challenge",
+  "marks": 8,
+  "calculator": false,
+  "question": "The events $A$ and $B$ are independent. The probability that neither $A$ nor $B$ happens is $0.36$. Find the greatest possible value of P($A$ and $B$).",
+  "answer": "$0.16$. Let $u = $ P(not $A$) and $v = $ P(not $B$). As $A$ and $B$ are independent, $uv = 0.36$. P($A$ and $B$) $= (1 - u)(1 - v) = 1 - (u + v) + uv = 1.36 - \\left(u + \\dfrac{0.36}{u}\\right)$. Differentiating, $-1 + \\dfrac{0.36}{u^2} = 0$ gives $u = 0.6$ (as $u > 0$). The second derivative, $-\\dfrac{0.72}{u^3}$, is negative, so this is a maximum. Then $v = 0.6$ and P($A$ and $B$) $= 0.4 \\times 0.4 = 0.16$.",
+  "accept": {
+   "kind": "number",
+   "value": 0.16
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(1 - sqrt(0.36))^2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "probability-y12-c2",
+  "topic": "probability-y12",
+  "subtopic": "Calculating probabilities",
+  "alsoTopics": [
+   "proof-y12"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": true,
+  "question": "A bag contains $r$ red counters and $b$ blue counters, where $r > b > 0$. Two counters are taken from the bag at random, without replacement. The probability that they are the same colour is equal to the probability that they are different colours. (a) Prove that the total number of counters in the bag is a square number. (b) The total number of counters is between $50$ and $80$. Find the probability that both of the counters taken are red. Give your answer to (b) as your answer, as an exact fraction or decimal.",
+  "answer": "$\\dfrac{5}{16}$. (a) Let $n = r + b$. The two probabilities add up to $1$, so each is $\\dfrac{1}{2}$: $2 \\times \\dfrac{r}{n} \\times \\dfrac{b}{n - 1} = \\dfrac{1}{2}$, which gives $4rb = n(n - 1) = n^2 - n$. So $n = (r + b)^2 - 4rb = (r - b)^2$, and $r - b$ is a whole number, so $n$ is a square number. (b) The only square number between $50$ and $80$ is $64$, so $r + b = 64$ and, as $r > b$, $r - b = 8$. Then $r = 36$ and the probability is $\\dfrac{36}{64} \\times \\dfrac{35}{63} = \\dfrac{5}{16}$.",
+  "accept": {
+   "kind": "number",
+   "value": 0.3125
+  },
+  "check": {
+   "kind": "value",
+   "expr": "36*35/(64*63)"
+  },
+  "source": "ai-checked"
  }
 ]

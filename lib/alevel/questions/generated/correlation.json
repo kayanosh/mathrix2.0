@@ -1909,5 +1909,50 @@
   },
   "source": "ai-checked",
   "examOnly": true
+ },
+ {
+  "id": "correlation-c1",
+  "topic": "correlation",
+  "subtopic": "Interpolation and extrapolation",
+  "alsoTopics": [
+   "quadratics",
+   "straight-lines"
+  ],
+  "set": "challenge",
+  "marks": 8,
+  "calculator": false,
+  "question": "A trader sells candles at a market. On each of $15$ days she chose a price, £$p$, from £2 to £6, and recorded the number of candles sold that day, $n$. The regression line of $n$ on $p$ predicts that she sells $180$ candles when the price is £4, and that each increase of 50p in the price reduces the number sold by $10$. Each candle costs the trader £1 to make, and she pays £90 a day for her stall. Find the greatest daily profit, in pounds, that the regression line can reliably be used to predict.",
+  "answer": "$610$ (£610). The gradient is $-10 \\div 0.5 = -20$, so the line is $n = 260 - 20p$. The profit is $(p - 1)(260 - 20p) - 90 = -20p^2 + 280p - 350 = 630 - 20(p - 7)^2$. This is greatest at $p = 7$, but a price of £7 is outside the data (extrapolation), so the prediction there is not reliable. From £2 to £6 the profit increases with $p$, so the greatest reliable prediction is at $p = 6$: $5 \\times 140 - 90 = 610$.",
+  "accept": {
+   "kind": "number",
+   "value": 610
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(6 - 1)*(260 - 20*6) - 90"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "correlation-c2",
+  "topic": "correlation",
+  "subtopic": "Linear regression",
+  "alsoTopics": [
+   "differentiation-y12"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "A forester measures the age, $t$ years, and the trunk radius, $r$ cm, of some pine trees aged from 10 to 50 years. The regression line of $r$ on $t$ is $r = a + bt$, where $a$ and $b$ are positive constants. The cross-section of a trunk is modelled as a circle whose radius is given by the regression line. For a tree aged 20 years, this model gives a radius of $12$ cm, and a cross-sectional area that is increasing at a rate of $9.6\\pi$ cm² per year. Find the cross-sectional area that the model gives for a tree aged 35 years. Give your answer in cm², as an exact multiple of $\\pi$.",
+  "answer": "$324\\pi$ cm². The area is $A = \\pi(a + bt)^2 = \\pi(a^2 + 2abt + b^2t^2)$, so $\\dfrac{\\mathrm{d}A}{\\mathrm{d}t} = \\pi(2ab + 2b^2t) = 2\\pi b(a + bt)$. At $t = 20$, $a + 20b = 12$, so $24\\pi b = 9.6\\pi$ and $b = 0.4$. Then $a = 12 - 8 = 4$. At $t = 35$, $r = 4 + 0.4 \\times 35 = 18$ and $A = \\pi \\times 18^2 = 324\\pi$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "324pi"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "pi*(12 + 15*9.6/24)^2"
+  },
+  "source": "ai-checked"
  }
 ]

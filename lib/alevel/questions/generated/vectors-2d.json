@@ -494,5 +494,49 @@
    "expr": "sqrt((4*7 - 16)^2 + (2*7 - 2)^2)"
   },
   "source": "ai-checked"
+ },
+ {
+  "id": "vectors-2d-c1",
+  "topic": "vectors-2d",
+  "subtopic": "Solving geometric problems",
+  "alsoTopics": [
+   "trig-y12"
+  ],
+  "set": "challenge",
+  "marks": 7,
+  "calculator": false,
+  "question": "The vectors $\\mathbf{p}$ and $\\mathbf{q}$ satisfy $|\\mathbf{p}| = 9$, $|\\mathbf{q}| = 7$ and $|\\mathbf{p} + \\mathbf{q}| = 14$. Find the value of $|\\mathbf{p} - \\mathbf{q}|$.",
+  "answer": "$8$. $\\mathbf{p} + \\mathbf{q}$ and $\\mathbf{p} - \\mathbf{q}$ are the diagonals of a parallelogram with sides $9$ and $7$. If the angle between the sides is $\\theta$, the cosine rule gives $|\\mathbf{p} - \\mathbf{q}|^2 = 130 - 126\\cos\\theta$ and $14^2 = 130 - 126\\cos(180^\\circ - \\theta) = 130 + 126\\cos\\theta$. Adding, $|\\mathbf{p} - \\mathbf{q}|^2 = 260 - 196 = 64$.",
+  "accept": {
+   "kind": "number",
+   "value": 8
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(81 + 49 - 126*(66/126))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-2d-c2",
+  "topic": "vectors-2d",
+  "subtopic": "Modelling with vectors",
+  "alsoTopics": [
+   "quadratics"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "The unit vectors $\\mathbf{i}$ and $\\mathbf{j}$ point due east and due north. At noon a ship is at the point with position vector $(10\\mathbf{i} + 20\\mathbf{j})$ km relative to a harbour $O$. The ship moves with constant velocity $(4\\mathbf{i} - 7\\mathbf{j})$ km h$^{-1}$. A patrol boat leaves $O$ at noon and moves in a straight line at a constant speed of $v$ km h$^{-1}$. It chooses its direction so that it meets the ship. Find the least possible value of $v$, giving your answer as a simplified surd.",
+  "answer": "$3\\sqrt{5}$. If they meet after $t$ hours, $vt = |(10 + 4t)\\mathbf{i} + (20 - 7t)\\mathbf{j}|$, so $v^2t^2 = 65t^2 - 200t + 500$. With $u = \\dfrac{1}{t}$, $v^2 = 500u^2 - 200u + 65 = 500\\left(u - \\dfrac{1}{5}\\right)^2 + 45$. So the least value of $v$ is $\\sqrt{45}$, when $t = 5$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "3sqrt(5)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(30^2 + 15^2)/5"
+  },
+  "source": "ai-checked"
  }
 ]

@@ -5,11 +5,12 @@
  *   export default { "quadratics": [ q("w", "The discriminant", 2, R`Find …`, R`$k = 4$`, num(4)), … ] };
  *
  * q(kind, subtopic, marks, question, answer, accept, more): kind is "w" (warm-up),
- * "p" (practice), "e" (exam-style) or "x" (exam-style, kept for exams). `more` adds
- * check, diagram, calculator: true or answerInQuestion: true.
+ * "p" (practice), "e" (exam-style), "x" (exam-style, kept for exams) or "c" (Challenge,
+ * A/A*). `more` adds check, diagram, calculator: true, answerInQuestion: true or
+ * alsoTopics: ["<topic id>", …] for a question that joins several topics.
  */
 export const R = String.raw;
-const SETS = { w: "warm-up", p: "practice", e: "exam", x: "exam" };
+const SETS = { w: "warm-up", p: "practice", e: "exam", x: "exam", c: "challenge" };
 export const q = (kind, subtopic, marks, question, answer, accept, more = {}) => ({
   subtopic, set: SETS[kind], marks, calculator: false, question, answer, accept, ...(kind === "x" ? { examOnly: true } : {}), ...more,
 });

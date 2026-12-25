@@ -1095,5 +1095,84 @@
    ]
   },
   "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-c1",
+  "topic": "applications-forces",
+  "subtopic": "Static rigid bodies",
+  "alsoTopics": [
+   "equations-inequalities"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": true,
+  "question": "A uniform ladder $AB$ rests with its foot $A$ on rough horizontal ground and its top $B$ against a smooth vertical wall. It is in a vertical plane perpendicular to the wall, and it makes an angle $\\alpha$ with the ground. The coefficient of friction between the ladder and the ground is $0.4$. The ladder is called safe if it does not slip when one person stands on it, however heavy the person is and wherever on the ladder the person stands. The ladder is modelled as a rod and the person as a particle. Find the least value of $\\tan\\alpha$ for which the ladder is safe.",
+  "answer": "$\\tan\\alpha = 2.5$. Let the ladder have length $L$ and weight $W$, and let a person of weight $P$ stand a distance $xL$ from the foot, $0 \\leqslant x \\leqslant 1$. Vertically, $R = W + P$. If $S$ is the force from the wall, the friction is $S$. Moments about the foot: $SL\\sin\\alpha = \\tfrac{1}{2}WL\\cos\\alpha + PxL\\cos\\alpha$, so $S\\tan\\alpha = \\tfrac{1}{2}W + Px$. It does not slip if $S \\leqslant 0.4R$, which is $\\tan\\alpha \\geqslant \\dfrac{\\tfrac{1}{2}W + Px}{0.4(W + P)}$. The right-hand side is greatest at the top, $x = 1$, where it is $2.5 \\times \\dfrac{\\tfrac{1}{2}W + P}{W + P}$. This is always less than $2.5$, but it gets as close to $2.5$ as we like when $P$ is large enough. So $\\tan\\alpha = 2.5$ is safe for every person, and any smaller value is not safe for a heavy enough person at the top.",
+  "accept": {
+   "kind": "number",
+   "value": 2.5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "1/0.4"
+  },
+  "diagram": {
+   "type": "ladder",
+   "angle": 60,
+   "angleLabel": "α",
+   "groundLabel": "rough",
+   "wallLabel": "smooth",
+   "person": {
+    "at": 0.65,
+    "label": "person"
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-c2",
+  "topic": "applications-forces",
+  "subtopic": "Connected particles",
+  "alsoTopics": [
+   "equations-inequalities"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": true,
+  "question": "Two blocks, $X$ and $Y$, are joined by a light inextensible string which passes over a small smooth pulley fixed at the edge of a rough horizontal table. At first $X$ is on the table and $Y$ hangs freely. The system is released from rest with the string taut, and the blocks move with acceleration $4.9$ m s⁻². The blocks then change places, so that $Y$ is on the table and $X$ hangs freely. When the system is released from rest with the string taut, the blocks move with acceleration $1.96$ m s⁻². The coefficient of friction between the table and each block is $\\mu$. The blocks are modelled as particles, and in each case no block reaches the pulley or the floor. Take $g = 9.8$ m s⁻². Find the value of $\\mu$.",
+  "answer": "$\\mu = 0.3$. Let the masses of $X$ and $Y$ be $x$ kg and $y$ kg. With $X$ on the table, $yg - T = 4.9y$ and $T - \\mu xg = 4.9x$, so $(y - \\mu x)g = 4.9(x + y)$. After the change, in the same way, $(x - \\mu y)g = 1.96(x + y)$. Adding, $(x + y)(1 - \\mu)g = 6.86(x + y)$. The masses cancel: $1 - \\mu = \\dfrac{6.86}{9.8} = 0.7$, so $\\mu = 0.3$. (The first equation then gives $y = 1.6x$.)",
+  "accept": {
+   "kind": "number",
+   "value": 0.3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "1 - (4.9 + 1.96)/9.8"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "surface": true,
+   "bodyLabel": "X",
+   "forces": [
+    {
+     "label": "T",
+     "angle": 0
+    },
+    {
+     "label": "R",
+     "angle": 90
+    },
+    {
+     "label": "F",
+     "angle": 180
+    },
+    {
+     "label": "weight",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
  }
 ]

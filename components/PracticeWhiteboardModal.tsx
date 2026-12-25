@@ -39,8 +39,9 @@ interface Props {
    * "solve" (the default): a worked solution, with a button to watch it taught.
    * "teach": a full whiteboard lesson on the topic, which opens from a
    * "Start the lesson" button (the tap lets the browser play Mr Mathrix's voice).
+   * "hint": one nudge towards the method, with the full working a tap away.
    */
-  mode?: "solve" | "teach";
+  mode?: "solve" | "teach" | "hint";
   /** Student level for the tutor prompt (e.g. "GCSE", "KS2"). Defaults to "GCSE". */
   level?: string;
   /** Difficulty tier. Defaults to the saved GCSE tier (or "higher"). */
@@ -53,6 +54,10 @@ interface Props {
    * what Mr Mathrix's answer is checked against (lib/alevel/answer-key.ts).
    */
   answerRef?: string;
+  /** What the student typed for that question, when it was marked wrong: Mr Mathrix starts from the slip in it. */
+  studentAnswer?: string;
+  /** The student's exam board, by name ("Edexcel"). */
+  board?: string;
 }
 
 function buildQuestionWithContext(
@@ -88,6 +93,8 @@ export default function PracticeWhiteboardModal({
   subtopics,
   subject,
   answerRef,
+  studentAnswer,
+  board,
 }: Props) {
   const [whiteboardData, setWhiteboardData] = useState<WhiteboardResponse | null>(null);
   const [playbackData, setPlaybackData] = useState<WhiteboardResponse | null>(null);
@@ -96,6 +103,9 @@ export default function PracticeWhiteboardModal({
   const [signingIn, setSigningIn] = useState(false);
   const error = problem?.message ?? null;
   const teach = mode === "teach";
+  // A hint gives way to the full working when the student asks for it.
+  const [wantsAll, setWantsAll] = useState(false);
+  const hint = mode === "hint" && !wantsAll;
   const [watchMode, setWatchMode] = useState(false);
   // As on the homepage: the answer is shown as soon as it is written, and
   // marked as still being checked until the second opinion is in.
@@ -142,6 +152,9 @@ export default function PracticeWhiteboardModal({
           subtopics,
           lessonMode: teach || undefined,
           answerRef: teach ? undefined : answerRef,
+          hintMode: hint || undefined,
+          studentAnswer: teach ? undefined : studentAnswer,
+          studentBoard: board,
         }),
         signal: controller.signal,
       });
@@ -185,7 +198,7 @@ export default function PracticeWhiteboardModal({
             // playback opens once, with a stable, checked board.
             if (!isKS2 && !teach) {
               setLoading(false);
-              setChecking(true);
+              setChecking(!hint);
             }
           }
 
@@ -225,7 +238,7 @@ export default function PracticeWhiteboardModal({
         setChecking(false);
       }
     }
-  }, [question, level, tierProp, topic, subtopics, subject, isKS2, teach, answerRef]);
+  }, [question, level, tierProp, topic, subtopics, subject, isKS2, teach, answerRef, hint, studentAnswer, board]);
 
   useEffect(() => {
     fetchSolution();
@@ -362,7 +375,7 @@ export default function PracticeWhiteboardModal({
           {loading && (
             <div className="flex flex-col items-center justify-center py-20 gap-3">
               <Loader2 size={28} className="animate-spin text-indigo-500" />
-              <p className="text-sm text-gray-500">Solving step by step…</p>
+              <p className="text-sm text-gray-500">{hint ? "Thinking of a hint…" : studentAnswer ? "Looking at your answer…" : "Solving step by step…"}</p>
             </div>
           )}
 
@@ -381,18 +394,33 @@ export default function PracticeWhiteboardModal({
             <div className="p-3 sm:p-4">
               <WhiteboardRenderer
                 data={whiteboardData}
-                kind="solve"
-                answerFirst
+                kind={hint ? "hint" : "solve"}
+                answerFirst={!hint}
                 checking={checking}
-                onWatch={() => {
-                  primeSpeech();
-                  setPlaybackData(whiteboardData);
-                  setWatchMode(true);
-                }}
+                onWatch={
+                  hint
+                    ? undefined
+                    : () => {
+                        primeSpeech();
+                        setPlaybackData(whiteboardData);
+                        setWatchMode(true);
+                      }
+                }
                 paper
                 write
                 offerPractice={false}
               />
+              {hint && (
+                <div className="mt-3 text-center">
+                  <button
+                    type="button"
+                    onClick={() => setWantsAll(true)}
+                    className="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-100"
+                  >
+                    Show me the full working
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </div>

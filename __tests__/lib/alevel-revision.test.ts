@@ -57,7 +57,7 @@ describe("A-level revision", () => {
       expect([t.id, Object.keys(REVISION_SECTIONS[t.id]).sort()]).toEqual([t.id, [...t.subtopics].sort()]);
       for (const s of revisionSections(t.id)) {
         const n = s.notes!;
-        expect([t.id, s.subtopic, n.points.length >= 2 && n.points.length <= 4, !!n.watchOut.trim()]).toEqual([t.id, s.subtopic, true, true]);
+        expect([t.id, s.subtopic, n.points.length >= 2 && n.points.length <= 5, !!n.watchOut.trim()]).toEqual([t.id, s.subtopic, true, true]);
         for (const text of [...n.points, n.watchOut]) {
           expect([t.id, text, renders(text)]).toEqual([t.id, text, true]);
           // Set notation is Year 13 (DfE: AS statistics uses words).

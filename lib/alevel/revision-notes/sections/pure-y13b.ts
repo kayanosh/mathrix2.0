@@ -306,7 +306,7 @@ export const SECTIONS: SectionNotes = {
         "A first-order differential equation $\\dfrac{dy}{dx} = f(x)g(y)$ can be solved by separating the variables: $\\displaystyle\\int \\dfrac{1}{g(y)}\\,dy = \\int f(x)\\,dx$.",
         "Example: $\\dfrac{dy}{dx} = xy$ gives $\\displaystyle\\int \\dfrac{1}{y}\\,dy = \\int x\\,dx$, so $\\ln|y| = \\dfrac{x^2}{2} + c$ and $y = Ae^{x^2/2}$. If $y = 2$ when $x = 0$, then $A = 2$ and $y = 2e^{x^2/2}$.",
         "Add one constant as soon as you integrate. With logs, write it as $\\ln A$ to combine: $\\ln y = \\dfrac{x^2}{2} + \\ln A$ gives $y = Ae^{x^2/2}$ in one step.",
-        "The answer with $c$ (or $A$) is the general solution; using a given condition to find the constant gives the particular solution.",
+        "The answer with $c$ (or $A$) is the general solution; using a given condition to find the constant gives the particular solution. Different values of $A$ give a family of solution curves: for $\\dfrac{dy}{dx} = xy$ they all have the shape of $y = Ae^{x^2/2}$, each crossing the $y$-axis at its own $A$, and none of them meet.",
       ],
       watchOut:
         "Exponentiating $\\ln y = \\dfrac{x^2}{2} + c$ gives $y = e^c e^{x^2/2} = Ae^{x^2/2}$, not $y = e^{x^2/2} + c$.",

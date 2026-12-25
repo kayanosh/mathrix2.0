@@ -35,7 +35,7 @@ export function saveMyYear(year: SchoolYear): void {
 export function yearOfPaper(paper: string, topicYear: (id: string) => SchoolYear | null): SchoolYear | null {
   const topic = /^\/a-level\/exam\/([a-z0-9-]+)/.exec(paper);
   if (topic) return topicYear(topic[1]);
-  if (paper.startsWith("/a-level/mock/year-12/")) return 12;
+  if (/^\/a-level\/mock\/(year-12|edexcel-as)\//.test(paper)) return 12;
   if (paper.startsWith("/a-level/mock/")) return 13;
   return null;
 }

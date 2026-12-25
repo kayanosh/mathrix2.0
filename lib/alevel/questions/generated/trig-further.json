@@ -299,6 +299,20 @@
   "source": "ai-checked"
  },
  {
+  "id": "trig-further-p13",
+  "topic": "trig-further",
+  "subtopic": "Addition formulae",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "In triangle $PQR$, the point $N$ lies on the side $PQ$, between $P$ and $Q$, and $RN$ is perpendicular to $PQ$. The length of $PR$ is $a$ and the length of $QR$ is $b$. Angle $PRN = A$ and angle $QRN = B$, so $A$ and $B$ are both acute and angle $PRQ = A + B$. (a) Show that $a\\cos A = b\\cos B$. (b) By writing the area of triangle $PQR$ in two ways, prove that $\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B$.",
+  "answer": "(a) Triangles $PRN$ and $QRN$ both have a right angle at $N$. In triangle $PRN$ the hypotenuse is $PR = a$, so $RN = a\\cos A$. In triangle $QRN$ the hypotenuse is $QR = b$, so $RN = b\\cos B$. Both are the length of $RN$, so $a\\cos A = b\\cos B$. (b) Using two sides and the angle between them, the area of triangle $PQR$ is $\\dfrac{1}{2}ab\\sin(A + B)$. The area is also the sum of the areas of triangles $PRN$ and $QRN$. In triangle $PRN$, $PN = a\\sin A$, so its area is $\\dfrac{1}{2} \\times PN \\times RN = \\dfrac{1}{2}(a\\sin A)(b\\cos B) = \\dfrac{1}{2}ab\\sin A\\cos B$, using $RN = b\\cos B$. In triangle $QRN$, $QN = b\\sin B$, so its area is $\\dfrac{1}{2} \\times QN \\times RN = \\dfrac{1}{2}(b\\sin B)(a\\cos A) = \\dfrac{1}{2}ab\\cos A\\sin B$, using $RN = a\\cos A$. So $\\dfrac{1}{2}ab\\sin(A + B) = \\dfrac{1}{2}ab\\sin A\\cos B + \\dfrac{1}{2}ab\\cos A\\sin B$. Dividing both sides by $\\dfrac{1}{2}ab$, which is not zero, gives $\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B$.",
+  "accept": {
+   "kind": "self"
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "trig-further-e5",
   "topic": "trig-further",
   "subtopic": "Addition formulae",
@@ -565,6 +579,59 @@
   "check": {
    "kind": "value",
    "expr": "2(arccos(1.3/2.6) + arctan(1/2.4))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-c1",
+  "topic": "trig-further",
+  "subtopic": "Simplifying a cos x ± b sin x",
+  "alsoTopics": [
+   "equations-inequalities"
+  ],
+  "set": "challenge",
+  "marks": 7,
+  "calculator": false,
+  "question": "Find the set of values of the constant $k$ for which the equation $k\\cos x + (k + 1)\\sin x = k + 2$ has exactly two solutions in the interval $0 \\leqslant x < 2\\pi$.",
+  "answer": "$k < -1 \\text{ or } k > 3$, since the left-hand side can be written as $\\sqrt{k^2 + (k + 1)^2}\\,\\cos(x - \\alpha)$, so $k^2 + (k + 1)^2 > (k + 2)^2$",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     null,
+     -1,
+     false,
+     false
+    ],
+    [
+     3,
+     null,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-c2",
+  "topic": "trig-further",
+  "subtopic": "Double-angle formulae",
+  "alsoTopics": [
+   "trig-y12"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "In triangle $ABC$, $BC = 9$ cm and $AC = 12$ cm. Angle $ABC$ is exactly twice angle $BAC$. Find the exact area of the triangle, in cm².",
+  "answer": "$14\\sqrt{5}$ cm². By the sine rule $\\cos BAC = \\dfrac{2}{3}$, and then $AB = 7$ cm. (The cosine rule also gives $AB = 9$ cm, but then angle $ACB$ would equal angle $BAC$, so the angles would be $45^\\circ$, $45^\\circ$ and $90^\\circ$, and $\\cos BAC$ would not be $\\dfrac{2}{3}$.)",
+  "accept": {
+   "kind": "exact",
+   "expr": "14sqrt(5)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(14*(14 - 9)*(14 - 12)*(14 - 7))"
   },
   "source": "ai-checked"
  }

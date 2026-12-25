@@ -44,7 +44,8 @@ describe("the A-level question bank", () => {
     for (const topic of ALEVEL_TOPICS.filter((t) => WRITTEN_STRANDS.has(t.strand))) {
       for (const set of ALEVEL_SETS) {
         const n = ALEVEL_QUESTIONS.filter((q) => q.topic === topic.id && q.set === set.id).length;
-        expect([topic.id, set.id, n >= 4]).toEqual([topic.id, set.id, true]);
+        // Challenge is two a topic, on top of the three sets that teach it.
+        expect([topic.id, set.id, n >= (set.id === "challenge" ? 2 : 4)]).toEqual([topic.id, set.id, true]);
       }
     }
   });

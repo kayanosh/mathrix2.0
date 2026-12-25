@@ -1094,5 +1094,142 @@
   },
   "source": "ai-checked",
   "examOnly": true
+ },
+ {
+  "id": "projectiles-c1",
+  "topic": "projectiles",
+  "subtopic": "Projection at any angle",
+  "alsoTopics": [
+   "quadratics",
+   "trig-functions"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": true,
+  "question": "A hose lies on horizontal ground. Water leaves its nozzle, which is at ground level, with speed $21$ m s⁻¹, and the nozzle can be set at any angle to the horizontal. The hose is pointed towards a tall vertical wall, whose foot is $30$ m from the nozzle, so that the water moves in a vertical plane perpendicular to the wall. The water is modelled as particles moving freely under gravity, with $g = 9.8$ m s⁻². The diagram shows one possible path of the water. Find the height above the ground of the highest point of the wall that the water can hit, in metres.",
+  "answer": "$12.5$ m. Let the nozzle be at an angle $\\theta$ above the horizontal and let $k = \\tan\\theta$. The water reaches the wall after $\\dfrac{30}{21\\cos\\theta}$ s, at a height $y = 30\\tan\\theta - \\dfrac{4.9 \\times 900}{441\\cos^2\\theta} = 30\\tan\\theta - 10\\sec^2\\theta$. As $\\sec^2\\theta = 1 + \\tan^2\\theta$, $y = 30k - 10 - 10k^2 = 12.5 - 10(k - 1.5)^2$. So the greatest height is $12.5$ m, when $\\tan\\theta = 1.5$. (The water is then already coming down: this is not the path whose highest point is at the wall.)",
+  "accept": {
+   "kind": "number",
+   "value": 12.5,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "21^2/(2*9.8) - 9.8*30^2/(2*21^2)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    34
+   ],
+   "yRange": [
+    0,
+    18
+   ],
+   "curves": [
+    {
+     "expr": "0.8x - 0.0182222x^2",
+     "domain": [
+      0,
+      30
+     ],
+     "dashed": true
+    }
+   ],
+   "axes": {
+    "x": "x",
+    "y": "y"
+   },
+   "lines": [
+    {
+     "from": [
+      30,
+      0
+     ],
+     "to": [
+      30,
+      17
+     ],
+     "label": "wall"
+    }
+   ],
+   "points": [
+    {
+     "x": 30,
+     "y": 0,
+     "label": "30 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-c2",
+  "topic": "projectiles",
+  "subtopic": "Horizontal and vertical components",
+  "alsoTopics": [
+   "trig-identities-y12",
+   "straight-lines"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": true,
+  "question": "A particle is projected from a point $O$ on horizontal ground with speed $u$ m s⁻¹, at an acute angle to the horizontal. It moves freely under gravity, with $g = 9.8$ m s⁻². Later, when the particle is at the point $P$, it is moving at right angles to the direction in which it was projected. At $P$ its speed is $\\dfrac{3}{4}u$ m s⁻¹ and it is $17.5$ m above the ground. Find the value of $u$.",
+  "answer": "$u = 28$. Let the angle of projection be $\\alpha$. At $P$ the particle moves at $90^\\circ - \\alpha$ below the horizontal. The horizontal velocity does not change: $u\\cos\\alpha = \\tfrac{3}{4}u\\cos(90^\\circ - \\alpha) = \\tfrac{3}{4}u\\sin\\alpha$, so $\\tan\\alpha = \\tfrac{4}{3}$, $\\sin\\alpha = \\tfrac{4}{5}$ and $\\cos\\alpha = \\tfrac{3}{5}$. The vertical velocity is $\\tfrac{4}{5}u$ upwards at $O$ and $\\tfrac{3}{4}u\\cos\\alpha = \\tfrac{9}{20}u$ downwards at $P$. So $\\left(\\tfrac{9}{20}u\\right)^2 = \\left(\\tfrac{4}{5}u\\right)^2 - 2 \\times 9.8 \\times 17.5$, which gives $\\tfrac{7}{16}u^2 = 343$, $u^2 = 784$ and $u = 28$.",
+  "accept": {
+   "kind": "number",
+   "value": 28,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(2*9.8*17.5/(1 - (3/4)^2))"
+  },
+  "diagram": {
+   "type": "vectors",
+   "axes": {
+    "x": "",
+    "y": ""
+   },
+   "path": {
+    "x": "5.59t",
+    "y": "8.29t - 5t^2",
+    "t": [
+     0,
+     1.658
+    ]
+   },
+   "points": [
+    {
+     "x": 6.74,
+     "y": 2.73,
+     "label": "P"
+    }
+   ],
+   "arrows": [
+    {
+     "to": [
+      2.24,
+      3.32
+     ],
+     "label": "u m s⁻¹",
+     "kind": "velocity"
+    },
+    {
+     "from": [
+      6.74,
+      2.73
+     ],
+     "to": [
+      8.98,
+      1.22
+     ],
+     "label": "¾u m s⁻¹",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "source": "ai-checked"
  }
 ]

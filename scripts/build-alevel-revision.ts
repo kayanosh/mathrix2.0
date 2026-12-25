@@ -35,7 +35,9 @@ const PLAN = [
 
 async function main() {
   const { ALEVEL_TOPICS } = await import("../lib/alevel/syllabus");
-  const { practiceQuestions } = await import("../lib/alevel/questions");
+  const bank = await import("../lib/alevel/questions");
+  // Challenge questions are for after the lesson, not worked through in it.
+  const practiceQuestions = (topicId: string) => bank.practiceQuestions(topicId).filter((q) => q.set !== "challenge");
   const { canHaveSolution, loadSolution } = await import("../lib/alevel/solutions");
   type Q = ReturnType<typeof practiceQuestions>[number];
 

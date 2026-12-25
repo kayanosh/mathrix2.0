@@ -15,7 +15,7 @@ export default async function ALevelTopicPage({ params, searchParams }: { params
   const topic = alevelTopicById((await params).topic);
   if (!topic) notFound();
   const { set: requested, sub } = await searchParams;
-  const set: ALevelSet = requested === "practice" || requested === "exam" ? requested : "warm-up";
+  const set: ALevelSet = requested === "practice" || requested === "exam" || requested === "challenge" ? requested : "warm-up";
   return (
     <div className="min-h-screen bg-gray-50/60 text-gray-900">
       <ALevelHeader back={{ href: "/a-level", label: "A-level Maths" }} />

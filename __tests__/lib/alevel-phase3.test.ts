@@ -4,6 +4,7 @@
 import { NextRequest } from "next/server";
 import { ALEVEL_QUESTIONS, alevelQuestionById } from "@/lib/alevel/questions";
 import { CHECKIN_PICK, CHECKIN_TOPICS, checkInQuestions, checkInResult } from "@/lib/alevel/checkin";
+import { alevelTopicById } from "@/lib/alevel/syllabus";
 import { cleanEvent } from "@/lib/learning-record";
 
 describe("the A-level check-in", () => {
@@ -12,7 +13,8 @@ describe("the A-level check-in", () => {
     expect(items).toHaveLength(20);
     expect(items.map((i) => i.topic.id)).toEqual(CHECKIN_TOPICS[year]);
     for (const i of items) {
-      expect([i.question.id, i.topic.year, i.question.set, i.question.accept.kind === "self" || i.question.accept.kind === "choice"]).toEqual([i.question.id, year, "warm-up", false]);
+      const kept = ALEVEL_QUESTIONS.find((q) => q.id === i.question.id);
+      expect([i.question.id, alevelTopicById(i.topic.id)?.year, kept?.set, i.question.accept.kind === "self" || i.question.accept.kind === "choice"]).toEqual([i.question.id, year, "warm-up", false]);
     }
   });
   it("asks the topic's own question where its first warm-up is Year 12 work", () => {

@@ -753,5 +753,52 @@
    "expr": "(10/8*62 - 55)/(10/8 - 1)"
   },
   "source": "ai-checked"
+ },
+ {
+  "id": "data-measures-c1",
+  "topic": "data-measures",
+  "subtopic": "Variance and standard deviation",
+  "alsoTopics": [
+   "quadratics"
+  ],
+  "set": "challenge",
+  "marks": 8,
+  "calculator": false,
+  "question": "For a set of $n$ values of $x$, the function $f$ is defined by $f(a) = \\sum (x - a)^2$, where $a$ can be any number. For this set of values, $f(10) = 500$, $f(14) = 340$ and $f(16) = 500$. Find the standard deviation of the $n$ values of $x$.",
+  "answer": "$4$. Expanding, $f(a) = \\sum x^2 - 2a\\sum x + na^2$, a quadratic in $a$ with its minimum at $a = \\dfrac{\\sum x}{n}$, the mean. As $f(10) = f(16)$, symmetry gives a mean of $13$. Completing the square, $f(a) = n(a - 13)^2 + n\\sigma^2$. So $f(10) - f(14) = 9n - n = 160$, which gives $n = 20$. Then $20 + 20\\sigma^2 = 340$, so $\\sigma^2 = 16$ and $\\sigma = 4$.",
+  "accept": {
+   "kind": "number",
+   "value": 4
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(340/20 - (14 - 13)^2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-measures-c2",
+  "topic": "data-measures",
+  "subtopic": "Variance and standard deviation",
+  "alsoTopics": [
+   "equations-inequalities"
+  ],
+  "set": "challenge",
+  "marks": 8,
+  "calculator": true,
+  "question": "A set of $15$ values has mean $30$ and variance $60$. One more value, $k$, is added to the set. Find the range of values of $k$ for which the standard deviation of the $16$ values is less than the standard deviation of the original $15$ values.",
+  "answer": "$22 < k < 38$. For the $15$ values, $\\sum x = 450$ and $\\sum x^2 = 15(60 + 30^2) = 14400$. The new variance must be less than $60$: $\\dfrac{14400 + k^2}{16} - \\left(\\dfrac{450 + k}{16}\\right)^2 < 60$. Multiplying by $256$, $16(14400 + k^2) - (450 + k)^2 < 15360$, which simplifies to $k^2 - 60k + 836 < 0$, so $(k - 22)(k - 38) < 0$.",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     22,
+     38,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
  }
 ]

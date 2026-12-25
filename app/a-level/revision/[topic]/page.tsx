@@ -1,9 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, ArrowLeft, ArrowRight, BookOpen, Calculator, ClipboardCheck, Lightbulb, PencilLine } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowRight, BookOpen, Calculator, Check, CheckCircle2, ClipboardCheck, Lightbulb, PencilLine } from "lucide-react";
 import ALevelHeader from "@/components/alevel/ALevelHeader";
 import ALevelDiagram from "@/components/alevel/ALevelDiagram";
+import LessonCheck from "@/components/alevel/LessonCheck";
+import Prerequisites from "@/components/alevel/Prerequisites";
 import InlineMath from "@/components/InlineMath";
+import { ALEVEL_QUESTIONS } from "@/lib/alevel/questions";
+import { lessonCheck } from "@/lib/alevel/lesson-check";
+import { OBJECTIVES } from "@/lib/alevel/objectives";
 import { ALEVEL_TOPICS, alevelTopicById } from "@/lib/alevel/syllabus";
 import { GRADE_COLOUR, gradeName, gradeOfTopic } from "@/lib/alevel/grades";
 import { revisionNotes, revisionSections, subtopicSlug, type RevisionSection, type WorkedExample } from "@/lib/alevel/revision";
@@ -23,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ topic: st
 /** The lesson's handwriting: a size smaller on a phone, so a line of maths fits the sheet. */
 const LESSON_PROSE = "text-[18px] leading-[38px] sm:text-[21px]";
 
-const SET_LABEL = { "warm-up": "Warm-up", practice: "Practice", exam: "Exam-style" } as const;
+const SET_LABEL = { "warm-up": "Warm-up", practice: "Practice", exam: "Exam-style", challenge: "Challenge" } as const;
 
 /**
  * A worked example written out by hand on ruled paper, the same sheet and hand
@@ -174,6 +179,8 @@ export default async function ALevelTopicRevisionPage({ params }: { params: Prom
   if (!topic) notFound();
   const notes = revisionNotes(topic.id);
   const sections = revisionSections(topic.id);
+  const check = lessonCheck(ALEVEL_QUESTIONS, topic.id, new Set(sections.flatMap((s) => s.examples.map((e) => e.question.id))));
+  const objectives = OBJECTIVES[topic.id] ?? [];
   const exampleCount = sections.reduce((n, s) => n + s.examples.length, 0);
   const grade = gradeOfTopic(topic.id);
   const at = ALEVEL_TOPICS.findIndex((t) => t.id === topic.id);
@@ -195,6 +202,11 @@ export default async function ALevelTopicRevisionPage({ params }: { params: Prom
           </a>
         </li>
       ))}
+      <li>
+        <a href="#quick-check" className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-gray-700 hover:bg-gray-50">
+          <CheckCircle2 size={14} className="shrink-0 text-gray-400" /> Quick check
+        </a>
+      </li>
     </ol>
   );
 
@@ -241,6 +253,22 @@ export default async function ALevelTopicRevisionPage({ params }: { params: Prom
               <h2 id="overview-h" className="text-xl font-bold text-gray-900">
                 Overview
               </h2>
+              <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                <div className="rounded-2xl border border-gray-200 bg-white p-4">
+                  <h3 className="text-sm font-bold text-gray-900">By the end you can</h3>
+                  <ul className="mt-2 space-y-1.5 text-sm text-gray-700">
+                    {objectives.map((o) => (
+                      <li key={o} className="flex gap-2">
+                        <Check size={15} className="mt-0.5 shrink-0 text-green-600" />
+                        <span className="min-w-0">
+                          <InlineMath text={o} />
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <Prerequisites topicId={topic.id} />
+              </div>
               {notes && (
                 <div className="mt-3 rounded-2xl border border-gray-200 bg-white p-5">
                   <h3 className="flex items-center gap-2 font-bold text-gray-900">
@@ -291,6 +319,8 @@ export default async function ALevelTopicRevisionPage({ params }: { params: Prom
             {sections.map((section, i) => (
               <Lesson key={section.subtopic} section={section} n={i + 1} topicId={topic.id} />
             ))}
+
+            {check.length > 0 && <LessonCheck topicId={topic.id} topicName={topic.name} questions={check} />}
 
             <nav className="grid gap-3 border-t border-gray-200 pt-8 sm:grid-cols-2" aria-label="Other topics">
               {prev ? (

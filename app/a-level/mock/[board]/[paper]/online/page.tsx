@@ -3,7 +3,8 @@ import ALevelHeader from "@/components/alevel/ALevelHeader";
 import OnlineExam from "@/components/alevel/OnlineExam";
 import { ALEVEL_QUESTIONS } from "@/lib/alevel/questions";
 import { ALEVEL_TOPICS } from "@/lib/alevel/syllabus";
-import { BOARD_SLUGS, buildMock, type BoardSlug } from "@/lib/alevel/exams";
+import { BOARD_SLUGS, type BoardSlug } from "@/lib/alevel/boards";
+import { EDEXCEL_AS_SLUG, buildMock } from "@/lib/alevel/exams";
 
 type Params = { params: Promise<{ board: string; paper: string }>; searchParams: Promise<{ v?: string }> };
 
@@ -28,8 +29,8 @@ export default async function ALevelOnlineMockPage({ params, searchParams }: Par
         kind="mock"
         back={{ href: "/a-level/mocks", label: "All mock papers" }}
         printHref={`/a-level/mock/${board}/${paper}${query}`}
-        level={board === "year-12" ? "AS" : "A-level"}
-        board={board in BOARD_SLUGS ? BOARD_SLUGS[board as BoardSlug] : null}
+        level={board === "year-12" || board === EDEXCEL_AS_SLUG ? "AS" : "A-level"}
+        board={board === EDEXCEL_AS_SLUG ? "Edexcel" : board in BOARD_SLUGS ? BOARD_SLUGS[board as BoardSlug] : null}
         topicNames={Object.fromEntries(ALEVEL_TOPICS.map((t) => [t.id, t.name]))}
       />
     </div>

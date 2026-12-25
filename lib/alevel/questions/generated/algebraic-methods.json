@@ -486,5 +486,53 @@
   },
   "source": "ai-checked",
   "examOnly": true
+ },
+ {
+  "id": "algebraic-methods-c1",
+  "topic": "algebraic-methods",
+  "subtopic": "The factor theorem",
+  "set": "challenge",
+  "marks": 7,
+  "calculator": false,
+  "question": "$f(x)$ is a cubic polynomial with $f(1) = 1$, $f(2) = 4$, $f(3) = 9$ and $f(4) = 28$. Find the value of $f(6)$.",
+  "answer": "$156$. $f(x) - x^2$ is a cubic that is zero when $x = 1, 2, 3$, so $f(x) = x^2 + a(x - 1)(x - 2)(x - 3)$. $f(4) = 28$ gives $a = 2$, so $f(6) = 36 + 2 \\times 60$.",
+  "accept": {
+   "kind": "number",
+   "value": 156
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*6^3 - 11*6^2 + 22*6 - 12"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "algebraic-methods-c2",
+  "topic": "algebraic-methods",
+  "subtopic": "Expanding and factorising",
+  "alsoTopics": [
+   "differentiation-y12"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "The equation $x^3 - 3x^2 - 24x + k = 0$, where $k$ is a constant, has exactly two different real roots. Find the possible values of $k$.",
+  "answer": "$-28$, $80$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "-28",
+    "80"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "(x + 28)*(x - 80)",
+   "range": [
+    -200,
+    200
+   ]
+  },
+  "source": "ai-checked"
  }
 ]

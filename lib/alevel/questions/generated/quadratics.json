@@ -644,5 +644,46 @@
    ]
   },
   "source": "ai-checked"
+ },
+ {
+  "id": "quadratics-c1",
+  "topic": "quadratics",
+  "subtopic": "Factorising and the quadratic formula",
+  "set": "challenge",
+  "marks": 8,
+  "calculator": false,
+  "question": "The equations $x^2 + px + q = 0$ and $x^2 + qx + p = 0$, where $p$ and $q$ are constants and $p > q$, have one root in common. The other root of the first equation multiplied by the other root of the second equation is $-12$. Find the value of $p$.",
+  "answer": "$3$. Subtracting the equations gives $(p - q)x = p - q$, so the common root is $1$ and $p + q = -1$. The other roots are $q$ and $p$, so $pq = -12$, which gives $p^2 + p - 12 = 0$. As $p > q$, $p = 3$ and $q = -4$.",
+  "accept": {
+   "kind": "number",
+   "value": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(-1 + sqrt(1 + 48))/2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "quadratics-c2",
+  "topic": "quadratics",
+  "subtopic": "Completing the square",
+  "alsoTopics": [
+   "straight-lines"
+  ],
+  "set": "challenge",
+  "marks": 8,
+  "calculator": false,
+  "question": "The curve with equation $y = x^2 - 4kx + 4k^2 + k - 5$, where $k$ is a constant, has its minimum point at $M$. Different values of $k$ give different positions of $M$. Find the least possible distance of $M$ from the origin, giving your answer as a simplified surd.",
+  "answer": "$2\\sqrt{5}$. $y = (x - 2k)^2 + k - 5$, so $M$ is $(2k, k - 5)$ and $OM^2 = 5k^2 - 10k + 25 = 5(k - 1)^2 + 20$, which is least when $k = 1$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "2sqrt(5)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "5/sqrt(1 + (1/2)^2)"
+  },
+  "source": "ai-checked"
  }
 ]

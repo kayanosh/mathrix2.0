@@ -388,5 +388,45 @@
   },
   "source": "ai-checked",
   "examOnly": true
+ },
+ {
+  "id": "proof-y13-c1",
+  "topic": "proof-y13",
+  "subtopic": "Proof by contradiction",
+  "alsoTopics": [
+   "sequences-series"
+  ],
+  "set": "challenge",
+  "marks": 8,
+  "calculator": false,
+  "question": "Prove by contradiction that the numbers $2$, $3$ and $5$ cannot all be terms of the same geometric sequence. (The three numbers do not have to be next to each other in the sequence, and they may come in any order.)",
+  "answer": "Assume that $2$, $3$ and $5$ are all terms of a geometric sequence with common ratio $r$. Any two terms of the sequence differ by a factor that is a power of $r$, so $\\dfrac{3}{2} = r^m$ and $\\dfrac{5}{2} = r^n$ for some integers $m$ and $n$. Then $\\left(\\dfrac{3}{2}\\right)^n = r^{mn} = \\left(\\dfrac{5}{2}\\right)^m$. Neither $m$ nor $n$ is $0$, because $\\dfrac{3}{2}$ and $\\dfrac{5}{2}$ are not $1$. Both $r^m$ and $r^n$ are greater than $1$, so $m$ and $n$ are both positive (if $|r| > 1$) or both negative (if $|r| < 1$); $|r| = 1$ is impossible. If both are negative, taking the reciprocal of each side gives the same equation with the positive powers $-n$ and $-m$. So in every case there are positive integers $a$ and $b$ with $\\left(\\dfrac{3}{2}\\right)^a = \\left(\\dfrac{5}{2}\\right)^b$. Multiplying both sides by $2^a \\times 2^b$ gives $3^a \\times 2^b = 5^b \\times 2^a$. Since $b \\geqslant 1$, the right-hand side is a multiple of $5$. But the only prime factors of the left-hand side are $2$ and $3$, so it is not a multiple of $5$. This is a contradiction, so the assumption is false: $2$, $3$ and $5$ cannot all be terms of the same geometric sequence.",
+  "accept": {
+   "kind": "self"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "proof-y13-c2",
+  "topic": "proof-y13",
+  "subtopic": "Irrationality proofs",
+  "alsoTopics": [
+   "exponentials-logs",
+   "indices-surds"
+  ],
+  "set": "challenge",
+  "marks": 8,
+  "calculator": false,
+  "question": "The rational numbers $p$ and $q$ satisfy $12^p \\times 18^q = 16\\sqrt{3}$. You may use without proof the fact that $\\log_2 3$ is irrational. Find the value of $p$, and prove that no other value of $p$ is possible.",
+  "answer": "$\\dfrac{5}{2}$, with $q = -1$. The equation is $2^{2p + q} \\times 3^{p + 2q} = 2^4 \\times 3^{\\frac{1}{2}}$, so $2p + q - 4 = \\left(\\dfrac{1}{2} - p - 2q\\right)\\log_2 3$. If $\\dfrac{1}{2} - p - 2q \\neq 0$, then $\\log_2 3$ would be a rational number divided by a rational number, which is rational: a contradiction. So $p + 2q = \\dfrac{1}{2}$ and $2p + q = 4$, and these have only one solution.",
+  "accept": {
+   "kind": "exact",
+   "expr": "5/2"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(2*4 - 1/2)/(2*2 - 1)"
+  },
+  "source": "ai-checked"
  }
 ]

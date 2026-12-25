@@ -409,5 +409,49 @@
   },
   "source": "ai-checked",
   "examOnly": true
+ },
+ {
+  "id": "proof-y12-c1",
+  "topic": "proof-y12",
+  "subtopic": "Proof by deduction",
+  "set": "challenge",
+  "marks": 7,
+  "calculator": false,
+  "question": "$p$ and $q$ are odd prime numbers with $p < q$, and there are no prime numbers between $p$ and $q$. (a) Prove that $p + q$ can always be written as the product of three integers that are all greater than $1$. (b) A student claims that $p + q$ is always a multiple of $4$. Show that the student's claim is false.",
+  "answer": "(a) $p$ and $q$ are both odd, so $p + q$ is even. Let $p + q = 2m$, where $m = \\dfrac{p + q}{2}$ is an integer. $m$ is the mean of two different numbers, $p$ and $q$, so $p < m < q$. There are no prime numbers between $p$ and $q$, so $m$ is not prime. Also $m > p > 1$. An integer greater than $1$ that is not prime is the product of two integers that are both greater than $1$, so $m = ab$, where $a$ and $b$ are integers, $a > 1$ and $b > 1$. So $p + q = 2ab$, which is the product of the three integers $2$, $a$ and $b$, all greater than $1$. (b) Take $p = 7$ and $q = 11$. These are odd primes, and $8$, $9$ and $10$ are not prime, so there are no primes between them. $p + q = 18 = 4 \\times 4 + 2$, which is not a multiple of $4$. So the claim is false.",
+  "accept": {
+   "kind": "self"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "proof-y12-c2",
+  "topic": "proof-y12",
+  "subtopic": "Proof by deduction",
+  "alsoTopics": [
+   "algebraic-methods",
+   "quadratics"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "$N = n^4 - 27n^2 + 121$, where $n$ is a positive integer. (a) Show that $N$ can be written as the product of two quadratic expressions in $n$ with integer coefficients. (b) Hence find all the values of $n$ for which $N$ is a prime number, proving that there are no others. Give your answer to (b) as your answer.",
+  "answer": "$2$, $5$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "2",
+    "5"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "x^2 - 7x + 10",
+   "range": [
+    0,
+    50
+   ]
+  },
+  "source": "ai-checked"
  }
 ]

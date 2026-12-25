@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, ClipboardCheck, FileText, GraduationCap, MessageCircle, NotebookPen, RotateCcw, Sigma, Target } from "lucide-react";
+import { BookOpen, ClipboardCheck, FileText, GraduationCap, MessageCircle, Mountain, NotebookPen, RotateCcw, Sigma, Target, Timer } from "lucide-react";
 import ALevelHeader from "@/components/alevel/ALevelHeader";
 import ALevelProgressPanel from "@/components/alevel/ALevelProgressPanel";
 import { ALEVEL_BOARDS, ALEVEL_TOPICS, BOARD_PAPERS } from "@/lib/alevel/syllabus";
@@ -20,7 +20,9 @@ const PARTS = [
   { href: "/a-level/mocks", icon: ClipboardCheck, title: "Mocks", body: "Timed mock papers in your board's format, and an exam for every topic." },
   { href: "/a-level/past-papers", icon: FileText, title: "Past papers", body: "Every board's real A-level and AS papers and mark schemes." },
   { href: "/a-level/formulae", icon: Sigma, title: "Formulae", body: "What to learn by heart, and what the formula booklet gives you." },
-  { href: "/a-level/check-in", icon: GraduationCap, title: "Check-in", body: "20 questions on the Year 12 or Year 13 basics that tell you where to start." },
+  { href: "/a-level/check-in", icon: GraduationCap, title: "Check-in", body: "Find where to start: the GCSE work A-level needs, a year's basics, or Pure, Statistics or Mechanics on its own." },
+  { href: "/a-level/challenge", icon: Mountain, title: "Challenge", body: "Unfamiliar problems that join topics up, for A and A*." },
+  { href: "/a-level/exam-technique", icon: Timer, title: "Exam technique", body: "How the papers are marked, how to pace them, and a plan from first diagnostic to final mock." },
   { href: "/a-level/mistakes", icon: RotateCcw, title: "Mistakes", body: "Every question you got wrong, from practice, exams and the check-in, to try again." },
   { href: "/?level=A-Level", icon: MessageCircle, title: "Ask Mr Mathrix", body: "Type or photograph any A-level question for a step-by-step answer." },
 ];
@@ -36,7 +38,7 @@ export default function ALevelHub() {
   ];
 
   const questionIds: Record<string, string[]> = {};
-  for (const q of ALEVEL_QUESTIONS) if (!q.examOnly) (questionIds[q.topic] ??= []).push(q.id);
+  for (const q of ALEVEL_QUESTIONS) if (!q.examOnly && q.set !== "challenge") (questionIds[q.topic] ??= []).push(q.id);
 
   return (
     <div className="min-h-screen bg-gray-50/70 text-gray-900">
@@ -58,13 +60,13 @@ export default function ALevelHub() {
           <h2 id="everything" className="text-lg font-bold text-gray-900">
             Everything in the course
           </h2>
-          <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-9">
+          <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
             {PARTS.map(({ href, icon: Icon, title, body }) => (
               <li key={href}>
                 <Link
                   href={href}
                   title={body}
-                  className="group flex h-full items-center gap-2.5 rounded-xl border border-gray-200 bg-white px-3 py-2.5 transition hover:border-indigo-300 hover:shadow-sm lg:flex-col lg:items-start lg:gap-2 lg:py-3"
+                  className="group flex h-full items-center gap-2.5 rounded-xl border border-gray-200 bg-white px-3 py-2.5 transition hover:border-indigo-300 hover:shadow-sm lg:py-3"
                 >
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 group-hover:bg-indigo-100">
                     <Icon size={17} />

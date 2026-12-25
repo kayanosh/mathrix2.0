@@ -654,5 +654,52 @@
    ]
   },
   "source": "ai-checked"
+ },
+ {
+  "id": "trig-y12-c1",
+  "topic": "trig-y12",
+  "subtopic": "The cosine rule",
+  "alsoTopics": [
+   "quadratics"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "In triangle $ABC$, angle $BAC = 60^\\circ$, $BC = 7$ cm and $AB = x$ cm. For this value of $x$ there are two possible triangles, and their lengths of $AC$ differ by $2$ cm. Find the exact total of the areas of the two triangles, in cm².",
+  "answer": "$16\\sqrt{3}$ cm². If $AC = y$ cm, the cosine rule gives $y^2 - xy + x^2 - 49 = 0$. The two values of $y$ differ by $\\sqrt{x^2 - 4(x^2 - 49)} = 2$, so $x = 8$, and $y = 3$ or $y = 5$. The total area is $\\dfrac{1}{2} \\times 8 \\times (3 + 5) \\times \\sin 60^\\circ$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "16sqrt(3)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(9*1*2*6) + sqrt(10*2*3*5)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-y12-c2",
+  "topic": "trig-y12",
+  "subtopic": "Transforming trigonometric graphs",
+  "alsoTopics": [
+   "trig-identities-y12"
+  ],
+  "set": "challenge",
+  "marks": 7,
+  "calculator": false,
+  "question": "$k$ is a positive constant. The curve $y = \\sin(kx)^\\circ$ meets the line $y = \\dfrac{1}{2}$ at exactly five points for which $0 \\leqslant x \\leqslant 360$. Find the set of possible values of $k$.",
+  "answer": "$\\dfrac{25}{12} \\leqslant k < \\dfrac{29}{12}$. The values of $kx$ go from $0$ to $360k$, and $\\sin\\theta^\\circ = \\dfrac{1}{2}$ at $\\theta = 30, 150, 390, 510, 750, 870, \\ldots$ The fifth must be included and the sixth must not, so $750 \\leqslant 360k < 870$.",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     2.0833333333333335,
+     2.4166666666666665,
+     true,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
  }
 ]

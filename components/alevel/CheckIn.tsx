@@ -10,8 +10,20 @@ import { checkInResult, type CheckInItem, type CheckInYear } from "@/lib/alevel/
 import { recordAnswers } from "@/lib/learning-client";
 import { loadALevelProgress, recordALevelAnswer } from "@/lib/alevel/progress";
 
+/** A whole year, one strand of it, or the GCSE work before it. */
+export type CheckInKind = "year" | "strand" | "gcse";
+
+/** What to say when every topic came out secure. */
+function allRight(kind: CheckInKind, year: CheckInYear): string {
+  if (kind === "gcse") return "You have the GCSE work A-level starts from. Go straight on to Year 12.";
+  if (kind === "strand") return "Every topic here is secure at Practice level. Try their exam-style questions next, then a mock paper.";
+  return year === 12
+    ? "Every Year 12 basic is secure. Go straight on to the Year 13 topics, or try a mock paper."
+    : "Every Year 13 topic is secure. Sit a full mock paper to check it holds up under time.";
+}
+
 /** The check-in: one question at a time, then where to start. */
-export default function CheckIn({ items, year = 12 }: { items: CheckInItem[]; year?: CheckInYear }) {
+export default function CheckIn({ items, year = 12, kind = "year" }: { items: CheckInItem[]; year?: CheckInYear; kind?: CheckInKind }) {
   const [index, setIndex] = useState(0);
   const [typed, setTyped] = useState("");
   const [right, setRight] = useState<Set<string>>(new Set());
@@ -29,9 +41,9 @@ export default function CheckIn({ items, year = 12 }: { items: CheckInItem[]; ye
       setDone(true);
       // Into this browser's practice, for the A-level page's grade and "Study next" when signed out.
       let progress = loadALevelProgress();
-      for (const i of items) progress = recordALevelAnswer(progress, i.question.id, updated.has(i.question.id));
+      if (kind !== "gcse") for (const i of items) progress = recordALevelAnswer(progress, i.question.id, updated.has(i.question.id));
       // Into the learning record, so the progress page and study plan know where to start.
-      recordAnswers(items.map((i) => ({ topicKey: `alevel:${i.topic.id}`, source: "alevel_checkin", correct: updated.has(i.question.id), questionRef: i.question.id })));
+      recordAnswers(items.map((i) => ({ topicKey: i.topic.topicKey, source: "alevel_checkin", correct: updated.has(i.question.id), questionRef: i.question.id })));
     }
   };
 
@@ -44,16 +56,16 @@ export default function CheckIn({ items, year = 12 }: { items: CheckInItem[]; ye
         </p>
         <p className="mt-1 text-gray-600">
           {result.startWith.length === 0
-            ? year === 12
-              ? "Every Year 12 basic is secure. Go straight on to the Year 13 topics, or try a mock paper."
-              : "Every Year 13 topic is secure. Sit a full mock paper to check it holds up under time."
-            : `Start with ${result.startWith.length === 1 ? "this topic" : `these ${result.startWith.length} topics`}, in this order. Each has a warm-up, practice and exam-style questions, and Mr Mathrix can teach it from the start.`}
+            ? allRight(kind, year)
+            : kind === "gcse"
+              ? `Go back over ${result.startWith.length === 1 ? "this GCSE topic" : `these ${result.startWith.length} GCSE topics`} before the A-level topics that use them.`
+              : `Start with ${result.startWith.length === 1 ? "this topic" : `these ${result.startWith.length} topics`}, in this order. Each has a warm-up, practice and exam-style questions, and Mr Mathrix can teach it from the start.`}
         </p>
         {result.startWith.length > 0 && (
           <ol className="mt-4 space-y-2">
             {result.startWith.map((t, i) => (
               <li key={t.id}>
-                <Link href={`/a-level/topics/${t.id}`} className="flex items-center gap-3 rounded-xl border border-gray-200 px-4 py-3 hover:border-indigo-300 hover:bg-indigo-50/40">
+                <Link href={t.href} className="flex items-center gap-3 rounded-xl border border-gray-200 px-4 py-3 hover:border-indigo-300 hover:bg-indigo-50/40">
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">{i + 1}</span>
                   <span className="flex-1">
                     <span className="block font-medium text-gray-900">{t.name}</span>
@@ -75,12 +87,12 @@ export default function CheckIn({ items, year = 12 }: { items: CheckInItem[]; ye
           <Link href="/a-level/topics" className="rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700">
             All topics
           </Link>
-          {year === 12 && result.startWith.length <= 4 && (
+          {kind === "year" && year === 12 && result.startWith.length <= 4 && (
             <Link href="/a-level/check-in?year=13" className="rounded-xl border border-indigo-200 px-4 py-2.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-50">
               Try the Year 13 check-in
             </Link>
           )}
-          {result.startWith.length > 0 && (
+          {kind !== "gcse" && result.startWith.length > 0 && (
             <Link href="/a-level/mistakes" className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50">
               Redo the ones I got wrong
             </Link>

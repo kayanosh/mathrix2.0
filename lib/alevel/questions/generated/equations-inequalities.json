@@ -169,6 +169,28 @@
   "source": "ai-checked"
  },
  {
+  "id": "equations-inequalities-w11",
+  "topic": "equations-inequalities",
+  "subtopic": "Linear inequalities",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "Solve the inequality $3(2x - 1) \\geqslant 8x + 7$. Write your answer in set notation.",
+  "answer": "$\\{x : x \\leqslant -5\\}$, since $-2x \\geqslant 10$ and dividing by $-2$ reverses the sign",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     null,
+     -5,
+     false,
+     true
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "equations-inequalities-p5",
   "topic": "equations-inequalities",
   "subtopic": "Linear simultaneous equations",
@@ -375,6 +397,34 @@
      "expr": "10 - x",
      "label": "x + y = 10"
     }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "equations-inequalities-p13",
+  "topic": "equations-inequalities",
+  "subtopic": "Quadratic inequalities",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "Solve the inequality $x(x - 3) \\geqslant 2(x + 7)$. Write your answer in set notation.",
+  "answer": "$\\{x : x \\leqslant -2\\} \\cup \\{x : x \\geqslant 7\\}$. It rearranges to $x^2 - 5x - 14 \\geqslant 0$, so $(x + 2)(x - 7) \\geqslant 0$, and the curve $y = (x + 2)(x - 7)$ is on or above the $x$-axis outside its roots.",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     null,
+     -2,
+     false,
+     true
+    ],
+    [
+     7,
+     null,
+     true,
+     false
+    ]
    ]
   },
   "source": "ai-checked"
@@ -671,6 +721,83 @@
     "curve": 0,
     "from": -1,
     "toX": 4,
+    "to": 1
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "equations-inequalities-c1",
+  "topic": "equations-inequalities",
+  "subtopic": "Quadratic inequalities",
+  "alsoTopics": [
+   "quadratics"
+  ],
+  "set": "challenge",
+  "marks": 7,
+  "calculator": false,
+  "question": "$k$ is a constant. (a) Explain why the number of integers $x$ that satisfy $x^2 - 5x < k$ can never be odd. (b) Find the set of values of $k$ for which exactly six integers satisfy $x^2 - 5x < k$. Give your answer to (b) as your answer.",
+  "answer": "$0 < k \\leqslant 6$. (a) $x^2 - 5x$ has the same value at $x$ and at $5 - x$, and these are never the same integer, so the integers that work come in pairs. (b) The six integers must be $0, 1, 2, 3, 4, 5$. The greatest value of $x^2 - 5x$ for these is $0$, so $k > 0$. The next pair, $-1$ and $6$, give $6$ and must not work, so $k \\leqslant 6$.",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     0,
+     6,
+     false,
+     true
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "equations-inequalities-c2",
+  "topic": "equations-inequalities",
+  "subtopic": "Regions on graphs",
+  "alsoTopics": [
+   "quadratics"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "The diagram shows the curve $y = x^2 - 6x + 5$ and the line $x + y = 5$. The shaded region $R$, including its boundary, is defined by $y \\geqslant x^2 - 6x + 5$ and $x + y \\leqslant 5$. The point $(x, y)$ can be anywhere in $R$, and $k = y - 2x$. Find the set of possible values of $k$.",
+  "answer": "$-11 \\leqslant k \\leqslant 5$. The line $y = 2x + k$ must meet $R$. The curve and the line $x + y = 5$ meet at $(0, 5)$, where $k = 5$ is greatest, and at $(5, 0)$, where $k = -10$. The least value is where $y = 2x + k$ touches the curve: $x^2 - 8x + 5 - k = 0$ has equal roots when $64 - 4(5 - k) = 0$, so $k = -11$, at the point $(4, -3)$, which is in $R$.",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     -11,
+     5,
+     true,
+     true
+    ]
+   ]
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -1.5,
+    7
+   ],
+   "yRange": [
+    -6,
+    8
+   ],
+   "curves": [
+    {
+     "expr": "x^2 - 6x + 5",
+     "label": "y = x² − 6x + 5"
+    },
+    {
+     "expr": "5 - x",
+     "label": "x + y = 5"
+    }
+   ],
+   "shade": {
+    "curve": 0,
+    "from": 0,
+    "toX": 5,
     "to": 1
    }
   },

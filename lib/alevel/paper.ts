@@ -6,7 +6,7 @@
 import type { SheetQuestion } from "@/lib/topic-sheets";
 import { ALEVEL_SETS, type ALevelQuestion } from "@/lib/alevel/question";
 
-const DIFFICULTY = { "warm-up": "easy", practice: "medium", exam: "exam" } as const;
+const DIFFICULTY = { "warm-up": "easy", practice: "medium", exam: "exam", challenge: "exam" } as const;
 
 export function asPaperQuestion(q: ALevelQuestion, number: number): SheetQuestion & { alevelId: string } {
   return {

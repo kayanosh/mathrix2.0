@@ -33,6 +33,11 @@ import { simplifyLanguage } from "@/lib/plain-language";
 import { canAsk, dailyCap } from "@/lib/plans";
 import { effectivePlan } from "@/lib/schools";
 import { buildTopicLesson } from "@/lib/topic-lesson";
+import { ANSWER_REF } from "@/lib/alevel/answer-key";
+import { alevelQuestionById } from "@/lib/alevel/questions";
+import { alevelTopicById } from "@/lib/alevel/syllabus";
+import { courseNote, findALevelTopic, isALevel, studentNote, wrongAttempt } from "@/lib/alevel/tutor";
+import { readLearningEvents } from "@/lib/learning-events-server";
 import { genZBoard, usesGenZVoice } from "@/lib/gen-z-voice";
 import { drawBareMaths } from "@/lib/maths-text";
 import { settleShapeAnswers } from "@/lib/shape-answers";
@@ -123,6 +128,9 @@ async function handlePOST(req: NextRequest) {
       subtopics: subtopicsContext,
       // The bank question this was asked from (alevel:<id>), to check the answer against.
       answerRef,
+      // A-level practice: what the student typed for that question, and their exam board.
+      studentAnswer,
+      studentBoard,
     } = body;
 
     if (!messages || !Array.isArray(messages)) {
@@ -276,7 +284,28 @@ async function handlePOST(req: NextRequest) {
     // answers, and its lookup runs before those branches, so "Teach me: Surds"
     // was handed a saved worked answer in place of the full lesson whenever
     // someone had once typed that text into the chat.
-    const cacheable = !hasImage && turn.standalone && !hintMode && !lessonMode && !teacherMode;
+    // Nor an A-level answer about this student's own mistake (lib/alevel/tutor.ts):
+    // it says what they typed, so it is never saved for, or taken from, others.
+    const alevel = isALevel(level);
+    const aboutTheirAnswer = alevel && !lessonMode && !teacherMode && wrongAttempt(answerRef, studentAnswer) !== null;
+    const cacheable = !hasImage && turn.standalone && !hintMode && !lessonMode && !teacherMode && !aboutTheirAnswer;
+
+    /**
+     * For an A-level question: the course facts, the same for everyone, and,
+     * only where the answer can't be saved for others, this student's own.
+     */
+    const alevelNotes = async (): Promise<string> => {
+      if (!alevel) return "";
+      const asked = typeof answerRef === "string" && ANSWER_REF.test(answerRef) ? alevelQuestionById(answerRef.slice("alevel:".length)) : null;
+      const topic = asked ? alevelTopicById(asked.topic) : (findALevelTopic(topicContext)?.topic ?? null);
+      const subtopics = asked ? [asked.subtopic] : Array.isArray(subtopicsContext) ? (subtopicsContext as unknown[]).filter((s): s is string => typeof s === "string") : [];
+      const notes = topic ? [courseNote(topic, subtopics)] : [];
+      if (!cacheable) {
+        const record = user ? await readLearningEvents(user.id, undefined, "alevel:").catch(() => null) : null;
+        notes.push(studentNote({ topic, events: record?.ok ? record.events : [], board: studentBoard, answerRef, attempt: studentAnswer }));
+      }
+      return notes.filter(Boolean).map((n) => `\n\n${n}`).join("");
+    };
 
     const lastUserMsg = [...messages]
       .reverse()
@@ -445,7 +474,7 @@ async function handlePOST(req: NextRequest) {
 
     if (isFollowUp) {
       console.log("[FastPath] Follow-up detected — skipping CAS/SymPy/critic");
-      const followUpSystemPrompt = buildFollowUpPrompt(voice.on) + injectionGuard;
+      const followUpSystemPrompt = buildFollowUpPrompt(voice.on) + (await alevelNotes()) + injectionGuard;
       // The model is shown the question the pupil is asking about and the full
       // working they were given — not the bare opening and closing lines, which
       // is all it used to get.
@@ -653,7 +682,7 @@ async function handlePOST(req: NextRequest) {
       level || undefined,
       contentChunkBlock || undefined,
       questionText || undefined,
-    ) + injectionGuard;
+    ) + (await alevelNotes()) + injectionGuard;
 
     // ── Stage 4: Prepare messages ─────────────────────────────────────
     const contextPrefix =

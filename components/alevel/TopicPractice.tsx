@@ -7,10 +7,13 @@ import { ArrowLeft, ClipboardCheck, MonitorPlay, NotebookPen, Printer, Sigma } f
 import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
 import ProgressRing from "@/components/alevel/ProgressRing";
 import QuestionCard, { whiteboardRequest } from "@/components/alevel/QuestionCard";
+import Prerequisites from "@/components/alevel/Prerequisites";
+import { LEVELS, levelAdvice, levelStanding } from "@/lib/alevel/mastery";
 import { GRADE_COLOUR, gradeName, gradeOfTopic } from "@/lib/alevel/grades";
 import { ALEVEL_SETS, type ALevelQuestion, type ALevelSet } from "@/lib/alevel/question";
 import { loadALevelProgress, noteLastTopic, recordALevelAnswer, type ALevelProgress } from "@/lib/alevel/progress";
 import { recordAnswerForRecord } from "@/lib/learning-client";
+import { myBoardName } from "@/lib/alevel/my-board";
 import type { ALevelTopic } from "@/lib/alevel/syllabus";
 
 /** A button's words: in full, or short on a phone. */
@@ -57,7 +60,7 @@ export default function TopicPractice({
   const [progress, setProgress] = useState<ALevelProgress>({ right: [], tried: [] });
   // The subtopics are fixed when the whiteboard opens: a new list on each render would make it
   // start its request again (PracticeWhiteboardModal fetches when its props change).
-  const [whiteboard, setWhiteboard] = useState<{ question: string; mode: "teach" | "solve"; subtopics: string[]; answerRef?: string } | null>(null);
+  const [whiteboard, setWhiteboard] = useState<{ question: string; mode: "teach" | "solve" | "hint"; subtopics: string[]; answerRef?: string; studentAnswer?: string } | null>(null);
   const grade = gradeOfTopic(topic.id);
 
   useEffect(() => {
@@ -95,16 +98,20 @@ export default function TopicPractice({
   const inSet = questions.filter((q) => q.set === set);
   const shown = subtopic ? inSet.filter((q) => q.subtopic === subtopic) : inSet;
   const rightOf = (list: ALevelQuestion[]) => list.filter((q) => progress.right.includes(q.id)).length;
-  const share = questions.length ? rightOf(questions) / questions.length : 0;
+  // The topic's own ring leaves out Challenge, which goes beyond being secure.
+  const core = questions.filter((q) => q.set !== "challenge");
+  const share = core.length ? rightOf(core) / core.length : 0;
+  const standing = (s: ALevelSet) => levelStanding(s, questions.filter((q) => q.set === s).map((q) => q.id), progress);
+  const now = standing(set);
 
   const learnLinks = (
     <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
       <button
         type="button"
-        onClick={() => setWhiteboard({ question: topic.name, mode: "teach", subtopics: topic.subtopics })}
+        onClick={() => setWhiteboard({ question: subtopic ? `${topic.name}: ${subtopic}` : topic.name, mode: "teach", subtopics: subtopic ? [subtopic] : topic.subtopics })}
         className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
       >
-        <MonitorPlay size={15} /> <Label full="Teach me this topic" short="Teach me" />
+        <MonitorPlay size={15} /> <Label full={subtopic ? "Teach me this part" : "Teach me this topic"} short="Teach me" />
       </button>
       <Link
         href={`/a-level/revision/${topic.id}`}
@@ -143,7 +150,7 @@ export default function TopicPractice({
             </span>
             <span className="text-sm text-indigo-50">
               <span className="block font-bold text-white">
-                {rightOf(questions)} of {questions.length} right
+                {rightOf(core)} of {core.length} right
               </span>
               {topic.subtopics.length} subtopics
             </span>
@@ -160,6 +167,7 @@ export default function TopicPractice({
           <div role="tablist" aria-label="Question sets" className="flex flex-wrap gap-2">
             {ALEVEL_SETS.map((s) => {
               const list = questions.filter((q) => q.set === s.id);
+              if (list.length === 0) return null;
               return (
                 <button
                   key={s.id}
@@ -178,6 +186,14 @@ export default function TopicPractice({
               );
             })}
           </div>
+
+          {/* The level these questions are at, and when to move on */}
+          <p className="mt-3 text-sm text-gray-600">
+            <span className={`mr-1.5 rounded-md px-1.5 py-0.5 text-xs font-bold ${now.met ? "bg-green-100 text-green-800" : "bg-indigo-50 text-indigo-700"}`}>
+              Level {LEVELS[set].level} · {LEVELS[set].name}
+            </span>
+            {LEVELS[set].about}. {levelAdvice(set, now)}
+          </p>
 
           {/* Subtopics */}
           <div className="mt-3 flex flex-wrap gap-1.5" aria-label="Subtopics">
@@ -235,7 +251,7 @@ export default function TopicPractice({
                   noteLastTopic(topic.id);
                   recordAnswerForRecord({ topicKey: `alevel:${topic.id}`, source: "alevel_practice", correct: right, questionRef: q.id });
                 }}
-                onAsk={() => setWhiteboard(whiteboardRequest(q))}
+                onAsk={(how) => setWhiteboard(whiteboardRequest(q, how))}
               />
             ))}
           </ol>
@@ -250,6 +266,9 @@ export default function TopicPractice({
               {ALEVEL_SETS.map((s) => {
                 const list = questions.filter((q) => q.set === s.id);
                 const r = rightOf(list);
+                const level = LEVELS[s.id];
+                const at = standing(s.id);
+                if (list.length === 0) return null;
                 return (
                   <li key={s.id}>
                     <div className="flex justify-between text-xs text-gray-600">
@@ -261,11 +280,16 @@ export default function TopicPractice({
                     <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-gray-100">
                       <div className={`h-full rounded-full ${r === list.length && r > 0 ? "bg-green-600" : "bg-indigo-500"}`} style={{ width: `${list.length ? (r / list.length) * 100 : 0}%` }} />
                     </div>
+                    <p className={`mt-0.5 text-[11px] ${at.met ? "font-semibold text-green-700" : "text-gray-400"}`}>
+                      {level.name}
+                      {at.met ? " · ready" : level.target ? ` · aim for ${Math.round(level.target * 100)}%` : " · try them all"}
+                    </p>
                   </li>
                 );
               })}
             </ul>
           </div>
+          <Prerequisites topicId={topic.id} title="Builds on" />
           <div className="rounded-2xl border border-gray-200 bg-white p-4">
             <h2 className="text-sm font-bold text-gray-900">Subtopics</h2>
             <ul className="mt-2 space-y-0.5">
@@ -305,6 +329,8 @@ export default function TopicPractice({
             topic={topic.name}
             subtopics={whiteboard.subtopics}
             answerRef={whiteboard.answerRef}
+            studentAnswer={whiteboard.studentAnswer}
+            board={myBoardName()}
             onClose={() => setWhiteboard(null)}
           />
         )}

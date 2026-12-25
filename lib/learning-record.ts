@@ -15,6 +15,8 @@
  * (3 days, then 6, 12, 24, capped at 30).
  */
 
+import { isChallengeRef } from "@/lib/alevel/challenge";
+
 export const LEARNING_SOURCES = ["grades", "grade_test", "question_bank", "ks2_guided", "ks2_quiz", "alevel_practice", "alevel_checkin"] as const;
 export type LearningSource = (typeof LEARNING_SOURCES)[number];
 
@@ -101,11 +103,14 @@ export function summariseTopic(topicKey: string, events: LearningEvent[], now: D
 
 const ORDER: Record<TopicStatus, number> = { struggling: 0, review: 1, learning: 2, secure: 3 };
 
+/** Whether an answer counts towards a topic being secure. A Challenge question (A/A*, "alevel" ids ending -c1) is practice at stretching, so it doesn't. */
+export const countsForStatus = (e: LearningEvent) => !(e.topicKey.startsWith("alevel:") && isChallengeRef(e.questionRef));
+
 /** Every topic with answers, most in need of help first (then most recent). */
 export function summariseRecord(events: LearningEvent[], now = new Date()): TopicSummary[] {
   const byTopic = new Map<string, LearningEvent[]>();
   for (const e of events) {
-    if (!TOPIC_KEY.test(e.topicKey)) continue;
+    if (!TOPIC_KEY.test(e.topicKey) || !countsForStatus(e)) continue;
     const list = byTopic.get(e.topicKey) ?? [];
     list.push(e);
     byTopic.set(e.topicKey, list);

@@ -13,12 +13,13 @@ import type { AnyPicture } from "@/lib/alevel/diagram";
 import { evaluate, parseMath, valueOf } from "@/lib/alevel/expr";
 import { binomialBetween, inverseNormal, mean, normalBetween, pmcc, variance } from "@/lib/alevel/stats";
 
-export type ALevelSet = "warm-up" | "practice" | "exam";
+export type ALevelSet = "warm-up" | "practice" | "exam" | "challenge";
 
 export const ALEVEL_SETS: { id: ALevelSet; name: string }[] = [
   { id: "warm-up", name: "Warm-up" },
   { id: "practice", name: "Practice" },
   { id: "exam", name: "Exam-style" },
+  { id: "challenge", name: "Challenge" },
 ];
 
 /**
@@ -52,6 +53,8 @@ export interface ALevelQuestion {
   id: string;
   topic: string;
   subtopic: string;
+  /** Other topics it draws on, for a question that joins several (most Challenge questions do). */
+  alsoTopics?: string[];
   set: ALevelSet;
   marks: number;
   calculator: boolean;

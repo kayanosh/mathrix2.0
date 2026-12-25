@@ -31,7 +31,7 @@ export function readDraft(raw: unknown, topic: string, id: string): { question: 
   const r = raw as Record<string, unknown>;
   const str = (k: string) => (typeof r[k] === "string" ? (r[k] as string).trim() : "");
   const set = str("set") as ALevelSet;
-  if (!ALEVEL_SETS.some((s) => s.id === set)) return { problem: `set "${set}" is not warm-up, practice or exam` };
+  if (!ALEVEL_SETS.some((s) => s.id === set)) return { problem: `set "${set}" is not warm-up, practice, exam or challenge` };
   const marks = Number(r.marks);
   if (!Number.isInteger(marks)) return { problem: "marks is not a whole number" };
   const accept = r.accept as ALevelQuestion["accept"] | undefined;
@@ -41,6 +41,7 @@ export function readDraft(raw: unknown, topic: string, id: string): { question: 
     id,
     topic,
     subtopic: str("subtopic"),
+    ...(Array.isArray(r.alsoTopics) && r.alsoTopics.length ? { alsoTopics: r.alsoTopics.map(String) } : {}),
     set,
     marks,
     calculator: r.calculator === true,
@@ -115,6 +116,11 @@ export function questionProblems(q: ALevelQuestion, bank: ALevelQuestion[] = [])
   const topic = alevelTopicById(q.topic);
   if (!topic) return [`no topic ${q.topic}`];
   if (!topic.subtopics.includes(q.subtopic)) problems.push(`subtopic "${q.subtopic}" is not one of ${topic.name}'s`);
+  for (const other of q.alsoTopics ?? []) {
+    const joined = alevelTopicById(other);
+    if (!joined || other === q.topic) problems.push(`alsoTopics "${other}" is not another topic`);
+    else if (topic.year === 12 && joined.year === 13) problems.push(`a Year 12 question can't need ${joined.name}, which is Year 13`);
+  }
   if (q.marks < 1 || q.marks > 12) problems.push(`${q.marks} marks is out of range`);
   if (q.question.length < 20) problems.push("the question is too short");
 

@@ -114,6 +114,25 @@
   "source": "ai-checked"
  },
  {
+  "id": "sequences-series-w11",
+  "topic": "sequences-series",
+  "subtopic": "Recurrence relations",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The $n$th term of a sequence is $u_n = 5 + 2\\sin(90n^\\circ)$, for $n \\geqslant 1$. By writing down enough terms of the sequence, show that it is periodic, and state its order.",
+  "answer": "$4$. The terms are $7, 5, 3, 5, 7, 5, 3, 5, \\ldots$, and the block $7, 5, 3, 5$ repeats because adding $4$ to $n$ adds $360^\\circ$ to the angle",
+  "accept": {
+   "kind": "number",
+   "value": 4
+  },
+  "check": {
+   "kind": "value",
+   "expr": "360/90"
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "sequences-series-p5",
   "topic": "sequences-series",
   "subtopic": "Arithmetic sequences and series",
@@ -276,6 +295,28 @@
   "check": {
    "kind": "value",
    "expr": "90 + 48/(1 - 5/6)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-p13",
+  "topic": "sequences-series",
+  "subtopic": "Recurrence relations",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The $n$th term of a sequence is $u_n = n^2 - kn + 10$, for integers $n \\geqslant 1$, where $k$ is a constant. The sequence is increasing, which means that $u_{n+1} > u_n$ for every $n \\geqslant 1$. Find the set of possible values of $k$.",
+  "answer": "$k < 3$. $u_{n+1} - u_n = (n + 1)^2 - k(n + 1) - n^2 + kn = 2n + 1 - k$. This must be positive for every $n \\geqslant 1$. It is smallest when $n = 1$, where it equals $3 - k$, so $3 - k > 0$",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     null,
+     3,
+     false,
+     false
+    ]
+   ]
   },
   "source": "ai-checked"
  },
@@ -454,6 +495,68 @@
   "accept": {
    "kind": "number",
    "value": 27
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-e15",
+  "topic": "sequences-series",
+  "subtopic": "Recurrence relations",
+  "set": "exam",
+  "marks": 10,
+  "calculator": false,
+  "question": "A sequence is defined by $u_1 = 3$ and $u_{n+1} = \\dfrac{ku_n - 10}{u_n - 2}$ for $n \\geqslant 1$, where $k$ is a constant. (a) Find $u_2$ in terms of $k$, and show that $u_3 = \\dfrac{3k^2 - 10k - 10}{3k - 12}$. The sequence is periodic with order $2$. (b) Show that $3k^2 - 19k + 26 = 0$. (c) Find the value of $k$, explaining why the other root of the equation in (b) is not possible. (d) Find the value of $\\displaystyle\\sum_{r=1}^{75} u_r$. Give your answer to (d) as your answer.",
+  "answer": "$-34$. (a) $u_2 = \\dfrac{3k - 10}{3 - 2} = 3k - 10$, so $u_3 = \\dfrac{k(3k - 10) - 10}{(3k - 10) - 2} = \\dfrac{3k^2 - 10k - 10}{3k - 12}$. (b) Order $2$ means $u_3 = u_1 = 3$, so $3k^2 - 10k - 10 = 9k - 36$, which gives $3k^2 - 19k + 26 = 0$. (c) $(3k - 13)(k - 2) = 0$, so $k = \\dfrac{13}{3}$ or $k = 2$. If $k = \\dfrac{13}{3}$ then $u_2 = 3 = u_1$, so every term is $3$ and the order is not $2$. So $k = 2$. (d) The terms are $3, -4, 3, -4, \\ldots$. The first $74$ terms make $37$ pairs, each with sum $-1$, and $u_{75} = 3$, so the sum is $-37 + 3 = -34$",
+  "accept": {
+   "kind": "number",
+   "value": -34
+  },
+  "check": {
+   "kind": "value",
+   "expr": "37*(3 + (3*2 - 10)) + 3"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-c1",
+  "topic": "sequences-series",
+  "subtopic": "Sum to infinity",
+  "alsoTopics": [
+   "trig-further"
+  ],
+  "set": "challenge",
+  "marks": 8,
+  "calculator": false,
+  "question": "In this question $x$ is in radians and $0 < x < \\dfrac{\\pi}{2}$. The infinite geometric series $\\sin 2x + \\sin 2x\\cos 2x + \\sin 2x\\cos^2 2x + \\cdots$ has sum to infinity $4\\cos^2 x$. Find the exact values of $x$.",
+  "answer": "$\\dfrac{\\pi}{12}$, $\\dfrac{5\\pi}{12}$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "pi/12",
+    "5pi/12"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-c2",
+  "topic": "sequences-series",
+  "subtopic": "Geometric sequences and series",
+  "alsoTopics": [
+   "proof-y12"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": true,
+  "question": "An arithmetic sequence has a common difference that is not zero. Its first, second and sixth terms are, in that order, the first three terms of a geometric sequence. (a) Prove that every term of the geometric sequence is also a term of the arithmetic sequence. (b) The $10$th term of the geometric sequence is the $N$th term of the arithmetic sequence. Find the value of $N$. Give your answer to (b) as your answer.",
+  "answer": "$87382$. If the first term is $a$ and the common difference is $d$, then $(a + d)^2 = a(a + 5d)$, so $d = 3a$ and the common ratio is $4$. The $m$th term of the geometric sequence is $4^{m-1}a$ and the $N$th term of the arithmetic sequence is $a(3N - 2)$, so $N = \\dfrac{4^{m-1} + 2}{3}$. This is always a positive integer, because $4^{m-1}$ is always one more than a multiple of $3$.",
+  "accept": {
+   "kind": "number",
+   "value": 87382
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(4^9 + 2)/3"
   },
   "source": "ai-checked"
  }

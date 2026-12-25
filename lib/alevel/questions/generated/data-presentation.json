@@ -217,6 +217,172 @@
   "source": "ai-checked"
  },
  {
+  "id": "data-presentation-w11",
+  "topic": "data-presentation",
+  "subtopic": "Cleaning data",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": true,
+  "question": "Nine students were asked how many hours they slept last night. The answers recorded were: 7.5, 8, n/a, 6.5, 70, 9, 7, n/a, 8.5. (a) State which value must be an error, and give a reason. (b) The students cannot be asked again. Clean the data by removing every value that cannot be used, and find the mean of the values that are left, in hours. Give your answer to (b) as your answer.",
+  "answer": "$7.75$ hours: the error and the two missing values are removed, which leaves six values, and $\\dfrac{7.5 + 8 + 6.5 + 9 + 7 + 8.5}{6} = \\dfrac{46.5}{6}$. (a) 70 is an error, because there are only 24 hours in a day.",
+  "accept": {
+   "kind": "number",
+   "value": 7.75,
+   "units": "hours"
+  },
+  "check": {
+   "kind": "stat",
+   "measure": "mean",
+   "data": [
+    7.5,
+    8,
+    6.5,
+    9,
+    7,
+    8.5
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-w12",
+  "topic": "data-presentation",
+  "subtopic": "Cleaning data",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": true,
+  "question": "Eight people each record how long it takes them to walk to work. The mean of the eight recorded times is 15.5 minutes. One time was recorded as 51 minutes by mistake: the digits were swapped, and it should have been 15 minutes. Find the correct mean time, in minutes.",
+  "answer": "$11$ minutes: the recorded total is $8 \\times 15.5 = 124$, so the correct total is $124 - 51 + 15 = 88$, and $88 \\div 8 = 11$",
+  "accept": {
+   "kind": "number",
+   "value": 11,
+   "units": "minutes"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "15.5 - (51 - 15)/8"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-w13",
+  "topic": "data-presentation",
+  "subtopic": "Histograms",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The frequency polygon shows the times, $t$ minutes, that some students took to travel to school. The points are plotted at the midpoints of the classes $0 \\leqslant t < 10$, $10 \\leqslant t < 20$, $20 \\leqslant t < 30$, $30 \\leqslant t < 40$ and $40 \\leqslant t < 50$. Find the number of students who took 20 minutes or more.",
+  "answer": "$23$ students: the frequencies of the last three classes, read at $25$, $35$ and $45$ minutes, are 12, 8 and 3",
+  "accept": {
+   "kind": "number",
+   "value": 23
+  },
+  "check": {
+   "kind": "value",
+   "expr": "12 + 8 + 3"
+  },
+  "diagram": {
+   "type": "coordinate_graph",
+   "xRange": [
+    0,
+    50
+   ],
+   "yRange": [
+    0,
+    14
+   ],
+   "plots": [],
+   "points": [
+    {
+     "point": {
+      "x": 5,
+      "y": 4
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 15,
+      "y": 9
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 25,
+      "y": 12
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 35,
+      "y": 8
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 45,
+      "y": 3
+     },
+     "label": ""
+    }
+   ],
+   "joined": true,
+   "segments": [
+    {
+     "from": {
+      "x": 5,
+      "y": 4
+     },
+     "to": {
+      "x": 15,
+      "y": 9
+     },
+     "color": "#4f46e5"
+    },
+    {
+     "from": {
+      "x": 15,
+      "y": 9
+     },
+     "to": {
+      "x": 25,
+      "y": 12
+     },
+     "color": "#4f46e5"
+    },
+    {
+     "from": {
+      "x": 25,
+      "y": 12
+     },
+     "to": {
+      "x": 35,
+      "y": 8
+     },
+     "color": "#4f46e5"
+    },
+    {
+     "from": {
+      "x": 35,
+      "y": 8
+     },
+     "to": {
+      "x": 45,
+      "y": 3
+     },
+     "color": "#4f46e5"
+    }
+   ],
+   "grid": true,
+   "xLabel": "Time, t (minutes)",
+   "yLabel": "Frequency"
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "data-presentation-p5",
   "topic": "data-presentation",
   "subtopic": "Outliers",
@@ -510,6 +676,164 @@
     "max": 38
    },
    "xLabel": "Boys' times (minutes)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-p13",
+  "topic": "data-presentation",
+  "subtopic": "Cleaning data",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "A sensor recorded the temperature, $x$ °C, in a greenhouse at 16 different times. The results are summarised by $\\sum x = 368$ and $\\sum x^2 = 9664$. An outlier is a value more than 3 standard deviations from the mean. (a) Show that a reading of 53 °C is an outlier. (b) The sensor was found to be faulty when it recorded the 53 °C, so this reading is removed. Find the standard deviation, $\\sigma$, of the other 15 readings, in °C. Give your answer to (b) as your answer.",
+  "answer": "$4$ °C: without the 53, $\\sum x = 315$ and $\\sum x^2 = 9664 - 53^2 = 6855$, so the mean is $21$ and $\\sigma = \\sqrt{\\dfrac{6855}{15} - 21^2} = \\sqrt{16}$. (a) The mean is $\\dfrac{368}{16} = 23$ and the standard deviation is $\\sqrt{\\dfrac{9664}{16} - 23^2} = 8.66$, so $23 + 3 \\times 8.66 = 49.0$, and $53 > 49.0$.",
+  "accept": {
+   "kind": "number",
+   "value": 4,
+   "units": "°C"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((9664 - 53^2)/15 - ((368 - 53)/15)^2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-p14",
+  "topic": "data-presentation",
+  "subtopic": "Cleaning data",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "A teacher records the scores of 40 students in a test marked out of 100. The mean is 51, the lower quartile is 42 and the upper quartile is 58. An outlier is a value more than 1.5 times the interquartile range below the lower quartile or above the upper quartile. (a) Show that scores of 12 and 97 are both outliers. (b) The student who scored 12 became ill and left after five minutes. The student who scored 97 finished the test, and the marking has been checked. The teacher wants to describe the scores of the students who finished the test. All the other 39 students finished it. State, with reasons, which of the two outliers should be removed. (c) Find the mean score after the data have been cleaned in this way. Give your answer to (c) as your answer.",
+  "answer": "$52$: the total was $40 \\times 51 = 2040$, and $\\dfrac{2040 - 12}{39} = \\dfrac{2028}{39}$. (a) The interquartile range is $16$, and $1.5 \\times 16 = 24$. The limits are $42 - 24 = 18$ and $58 + 24 = 82$, and $12 < 18$ and $97 > 82$. (b) Remove only the 12, because that student did not finish the test. Keep the 97: it is a genuine score, even though it is unusual.",
+  "accept": {
+   "kind": "number",
+   "value": 52
+  },
+  "check": {
+   "kind": "value",
+   "expr": "51 + (51 - 12)/39"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-p15",
+  "topic": "data-presentation",
+  "subtopic": "Histograms",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "The frequency polygon shows the masses, $m$ grams, of 40 apples from tree $A$. The points are plotted at the midpoints of the classes $60 \\leqslant m < 80$, $80 \\leqslant m < 100$, $100 \\leqslant m < 120$, $120 \\leqslant m < 140$ and $140 \\leqslant m < 160$. For 40 apples from tree $B$, the frequencies of the same classes, in order, are 2, 5, 12, 15 and 6. (a) Write down the coordinates of the five points needed to draw a frequency polygon for tree $B$. (b) Estimate how much greater the mean mass of the apples from tree $B$ is than the mean mass of the apples from tree $A$, in grams. (c) State how you could tell from the two polygons that the apples from tree $B$ are generally heavier. Give your answer to (b) as your answer.",
+  "answer": "$16$ g: the frequencies for tree $A$ are 6, 12, 14, 6 and 2, so the estimated means are $\\dfrac{4120}{40} = 103$ g for tree $A$ and $\\dfrac{4760}{40} = 119$ g for tree $B$. (a) $(70, 2)$, $(90, 5)$, $(110, 12)$, $(130, 15)$ and $(150, 6)$. (c) The polygon for tree $B$ is further to the right: its highest point is at $130$ g, and the highest point for tree $A$ is at $110$ g.",
+  "accept": {
+   "kind": "number",
+   "value": 16,
+   "units": "g"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "((2 - 6)*70 + (5 - 12)*90 + (12 - 14)*110 + (15 - 6)*130 + (6 - 2)*150)/40"
+  },
+  "diagram": {
+   "type": "coordinate_graph",
+   "xRange": [
+    60,
+    160
+   ],
+   "yRange": [
+    0,
+    16
+   ],
+   "plots": [],
+   "points": [
+    {
+     "point": {
+      "x": 70,
+      "y": 6
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 90,
+      "y": 12
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 110,
+      "y": 14
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 130,
+      "y": 6
+     },
+     "label": ""
+    },
+    {
+     "point": {
+      "x": 150,
+      "y": 2
+     },
+     "label": ""
+    }
+   ],
+   "joined": true,
+   "segments": [
+    {
+     "from": {
+      "x": 70,
+      "y": 6
+     },
+     "to": {
+      "x": 90,
+      "y": 12
+     },
+     "color": "#4f46e5"
+    },
+    {
+     "from": {
+      "x": 90,
+      "y": 12
+     },
+     "to": {
+      "x": 110,
+      "y": 14
+     },
+     "color": "#4f46e5"
+    },
+    {
+     "from": {
+      "x": 110,
+      "y": 14
+     },
+     "to": {
+      "x": 130,
+      "y": 6
+     },
+     "color": "#4f46e5"
+    },
+    {
+     "from": {
+      "x": 130,
+      "y": 6
+     },
+     "to": {
+      "x": 150,
+      "y": 2
+     },
+     "color": "#4f46e5"
+    }
+   ],
+   "grid": true,
+   "xLabel": "Mass, m (grams)",
+   "yLabel": "Frequency"
   },
   "source": "ai-checked"
  },
@@ -973,6 +1297,104 @@
    ],
    "xLabel": "Waiting time (minutes)",
    "yLabel": "Cumulative frequency"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-e15",
+  "topic": "data-presentation",
+  "subtopic": "Cleaning data",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A nurse records the resting heart rates, in beats per minute, of 12 adults. The values recorded are: 62, 71, 58, n/a, 66, 640, 74, 69, 60, n/a, 61, 108. (a) Explain why the value 640 must be an error. (b) The nurse's notes show that 640 should have been 64, so it is corrected. The two missing values cannot be found, so they are left out. For the ten values that are left, the lower quartile is 61 and the upper quartile is 71. An outlier is a value more than 1.5 times the interquartile range below the lower quartile or above the upper quartile. Show that 108 is the only outlier. (c) The person with a heart rate of 108 had just run up the stairs. Explain why it is reasonable to remove this value. (d) Find the mean and the standard deviation, $\\sigma$, of the nine values that are left. (e) State, with a reason, whether removing the 108 made the standard deviation larger or smaller. Give the standard deviation in (d), to 3 significant figures, as your answer.",
+  "answer": "$5.10$ beats per minute: $\\sum x = 585$ and $\\sum x^2 = 38259$, so the mean is $\\dfrac{585}{9} = 65$ and $\\sigma = \\sqrt{\\dfrac{38259}{9} - 65^2} = \\sqrt{26}$. (a) A heart cannot beat 640 times in a minute. (b) The interquartile range is $10$ and $1.5 \\times 10 = 15$, so the limits are $61 - 15 = 46$ and $71 + 15 = 86$. Only 108 is outside them: the other values go from 58 to 74. (c) The nurse wants resting heart rates, and this person was not resting, so the value does not belong with the others. (e) Smaller: 108 was a long way from the mean, so the values that are left are less spread out.",
+  "accept": {
+   "kind": "number",
+   "value": 5.0990195135927845,
+   "tolerance": 0.005,
+   "units": "beats per minute"
+  },
+  "check": {
+   "kind": "stat",
+   "measure": "sd",
+   "data": [
+    62,
+    71,
+    58,
+    66,
+    64,
+    74,
+    69,
+    60,
+    61
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-c1",
+  "topic": "data-presentation",
+  "subtopic": "Cleaning data",
+  "alsoTopics": [
+   "data-measures"
+  ],
+  "set": "challenge",
+  "marks": 7,
+  "calculator": false,
+  "question": "A sensor in a cold store records the temperature $n$ times. The store is kept at a constant temperature, so all the readings should be the same. In fact $n - 1$ of the readings are $c$ °C, and one faulty reading is $(c + d)$ °C, where $d > 0$. The readings are cleaned by removing any outliers, where an outlier is a reading more than $3$ standard deviations from the mean of all $n$ readings. Find the smallest value of $n$ for which the faulty reading is removed.",
+  "answer": "$11$. Subtracting $c$ from every reading does not change the standard deviation, so use $n - 1$ zeros and one value $d$. The mean is $\\dfrac{d}{n}$ and the variance is $\\dfrac{d^2}{n} - \\dfrac{d^2}{n^2} = \\dfrac{d^2(n - 1)}{n^2}$. The faulty reading is $d - \\dfrac{d}{n} = \\dfrac{d(n - 1)}{n}$ above the mean, so it is an outlier when $\\dfrac{d(n - 1)}{n} > \\dfrac{3d\\sqrt{n - 1}}{n}$. This gives $\\sqrt{n - 1} > 3$, so $n > 10$, whatever the values of $c$ and $d$.",
+  "accept": {
+   "kind": "number",
+   "value": 11
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-c2",
+  "topic": "data-presentation",
+  "subtopic": "Cumulative frequency",
+  "alsoTopics": [
+   "quadratics",
+   "differentiation-y12"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "The waiting times of $400$ patients at a clinic were all between $0$ and $20$ minutes. The graph shows a model for their cumulative frequency, $C = \\dfrac{t^2(30 - t)}{10}$ for $0 \\leqslant t \\leqslant 20$, where $C$ is the number of patients who waited less than $t$ minutes. (a) Use differentiation to show that $C$ increases as $t$ goes from $0$ to $20$, and explain why a cumulative frequency model must have this property. (b) The clinic wants to study the patients whose waiting times lie in one interval that is $10$ minutes long, and chooses the interval that contains the most patients. According to the model, find how many patients this interval contains. Give your answer to (b) as your answer.",
+  "answer": "$275$ patients. (a) $C = 3t^2 - \\dfrac{t^3}{10}$, so $\\dfrac{\\mathrm{d}C}{\\mathrm{d}t} = 6t - \\dfrac{3t^2}{10} = \\dfrac{3t(20 - t)}{10}$, which is positive for $0 < t < 20$. A cumulative frequency is a running total, so it can never go down. (b) For the interval from $T$ to $T + 10$, where $0 \\leqslant T \\leqslant 10$, the number of patients is $\\dfrac{(T + 10)^2(20 - T) - T^2(30 - T)}{10} = \\dfrac{2000 + 300T - 30T^2}{10} = 200 + 30T - 3T^2 = 275 - 3(T - 5)^2$. The greatest value is $275$, when $T = 5$ (from $5$ to $15$ minutes).",
+  "accept": {
+   "kind": "number",
+   "value": 275
+  },
+  "check": {
+   "kind": "value",
+   "expr": "15^2*15/10 - 5^2*25/10"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    22
+   ],
+   "yRange": [
+    0,
+    440
+   ],
+   "curves": [
+    {
+     "expr": "x^2(30 - x)/10",
+     "domain": [
+      0,
+      20
+     ]
+    }
+   ],
+   "axes": {
+    "x": "t (minutes)",
+    "y": "C"
+   },
+   "ticks": true
   },
   "source": "ai-checked"
  }

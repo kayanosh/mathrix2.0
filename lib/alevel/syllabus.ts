@@ -132,9 +132,10 @@ export const ALEVEL_TOPICS: ALevelTopic[] = [
     "Quadratic inequalities",
     "Regions on graphs",
   ]),
-  t("graphs-transformations", 12, "Pure", "B", "Graphs and transformations", "Sketching cubics, quartics and reciprocal graphs, and transforming y = f(x).", [
+  t("graphs-transformations", 12, "Pure", "B", "Graphs and transformations", "Sketching cubics, quartics and reciprocal graphs, proportion, and transforming y = f(x).", [
     "Cubic and quartic graphs",
     "Reciprocal graphs",
+    "Proportional relationships",
     "Points of intersection",
     "Translations",
     "Stretches and reflections",
@@ -192,6 +193,7 @@ export const ALEVEL_TOPICS: ALevelTopic[] = [
     "Tangents and normals",
     "Increasing and decreasing functions",
     "Stationary points and the second derivative",
+    "Sketching gradient functions",
     "Optimisation problems",
   ]),
   t("integration-y12", 12, "Pure", "H", "Integration", "Integrating powers of x, finding a curve from its gradient, definite integrals and areas.", [
@@ -216,6 +218,7 @@ export const ALEVEL_TOPICS: ALevelTopic[] = [
     "Random sampling",
     "Non-random sampling",
     "Types of data",
+    "The large data set",
   ]),
   t("data-measures", 12, "Statistics", "L", "Measures of location and spread", "Mean, median, quartiles, variance and standard deviation, including from grouped data and coding.", [
     "Measures of central tendency",
@@ -226,6 +229,7 @@ export const ALEVEL_TOPICS: ALevelTopic[] = [
   ]),
   t("data-presentation", 12, "Statistics", "L", "Representations of data", "Outliers, box plots, cumulative frequency, histograms and comparing data.", [
     "Outliers",
+    "Cleaning data",
     "Box plots",
     "Cumulative frequency",
     "Histograms",
@@ -397,6 +401,7 @@ export const ALEVEL_TOPICS: ALevelTopic[] = [
     "Conditional probabilities in Venn diagrams",
     "Probability formulae",
     "Tree diagrams",
+    "Modelling with probability",
   ]),
   t("normal-distribution", 13, "Statistics", "N, O", "The normal distribution", "The normal distribution, the standard normal, finding μ and σ, approximating a binomial, and testing a mean.", [
     "The normal distribution",
@@ -405,6 +410,7 @@ export const ALEVEL_TOPICS: ALevelTopic[] = [
     "The standard normal distribution",
     "Finding μ and σ",
     "Approximating a binomial distribution",
+    "Choosing a distribution",
     "Hypothesis testing with the normal distribution",
   ]),
 

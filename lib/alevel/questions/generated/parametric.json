@@ -519,5 +519,50 @@
   },
   "source": "ai-checked",
   "examOnly": true
+ },
+ {
+  "id": "parametric-c1",
+  "topic": "parametric",
+  "subtopic": "Parametric equations",
+  "alsoTopics": [
+   "straight-lines"
+  ],
+  "set": "challenge",
+  "marks": 11,
+  "calculator": false,
+  "question": "The curve $C$ has parametric equations $x = 2t^2$, $y = 4t$, $t \\in \\mathbb{R}$. The point $A$ on $C$ has coordinates $(2, 4)$. Two other points, $P$ and $Q$, move on $C$ so that angle $PAQ$ is always a right angle. Show that the line $PQ$ always passes through one fixed point, and find the coordinates of this point.",
+  "answer": "$(10, -4)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "10",
+     "-4"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "parametric-c2",
+  "topic": "parametric",
+  "subtopic": "Curve sketching",
+  "alsoTopics": [
+   "integration-y13"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "The curve $C$ has parametric equations $x = t^3 - kt$, $y = t^2$, $t \\in \\mathbb{R}$, where $k$ is a positive constant. $C$ crosses itself at one point, so that part of $C$ forms a closed loop. The area of the region inside the loop is $\\dfrac{256}{15}$. Find the value of $k$.",
+  "answer": "$4$. The curve crosses itself where $t = \\pm\\sqrt{k}$, and the area inside the loop is $\\dfrac{8}{15}k^{\\frac{5}{2}}$, so $k^{\\frac{5}{2}} = 32$",
+  "accept": {
+   "kind": "number",
+   "value": 4
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(256/15*15/8)^(2/5)"
+  },
+  "source": "ai-checked"
  }
 ]

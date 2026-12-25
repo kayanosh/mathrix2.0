@@ -239,6 +239,29 @@
   "source": "ai-checked"
  },
  {
+  "id": "hypothesis-binomial-w11",
+  "topic": "hypothesis-binomial",
+  "subtopic": "Finding critical values",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The random variable $X \\sim \\mathrm{B}(20, p)$ is used for a two-tailed test of $\\text{H}_0: p = 0.3$ against $\\text{H}_1: p \\neq 0.3$, at the 5% significance level. The critical region is $X \\leqslant 1$ or $X \\geqslant 11$. (a) Find the acceptance region, as a single inequality for $X$. (b) The observed value of $X$ is 10. State whether $\\text{H}_0$ is rejected. Give your answer to (a) as your answer.",
+  "answer": "$2 \\leqslant X \\leqslant 10$: every value that is not in the critical region. (b) $\\text{H}_0$ is not rejected, because 10 is in the acceptance region.",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     2,
+     10,
+     true,
+     true
+    ]
+   ],
+   "discrete": true
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "hypothesis-binomial-p5",
   "topic": "hypothesis-binomial",
   "subtopic": "Hypothesis testing",
@@ -1248,5 +1271,51 @@
   },
   "source": "ai-checked",
   "examOnly": true
+ },
+ {
+  "id": "hypothesis-binomial-c1",
+  "topic": "hypothesis-binomial",
+  "subtopic": "Two-tailed tests",
+  "alsoTopics": [
+   "exponentials-logs",
+   "binomial-distribution"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": true,
+  "question": "Ola will test $\\text{H}_0: p = 0.15$ against $\\text{H}_1: p \\neq 0.15$, using a random sample of size $n$. The probability in each tail of the critical region is to be as large as possible, but no more than $0.025$. Ola notices that the lower tail of the critical region is empty: even if there are no successes in the sample, $\\text{H}_0$ will not be rejected. In fact, $n$ is the largest sample size for which this happens. Find the actual significance level of Ola's test, as a decimal to 3 significant figures.",
+  "answer": "$0.0114$. The lower tail is empty when $P(X = 0) = 0.85^n > 0.025$, so $n < \\dfrac{\\log 0.025}{\\log 0.85} = 22.7$ and $n = 22$. For $X \\sim \\mathrm{B}(22, 0.15)$, $P(X \\geqslant 7) = 0.0368 > 0.025$ and $P(X \\geqslant 8) = 0.0114 \\leqslant 0.025$, so the critical region is $X \\geqslant 8$ only. The actual significance level is $0.0114$.",
+  "accept": {
+   "kind": "number",
+   "value": 0.011385907807869744,
+   "sf": 3
+  },
+  "check": {
+   "kind": "binomial",
+   "n": 22,
+   "p": 0.15,
+   "from": 8,
+   "to": 22
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "hypothesis-binomial-c2",
+  "topic": "hypothesis-binomial",
+  "subtopic": "One-tailed tests",
+  "alsoTopics": [
+   "binomial-distribution",
+   "exponentials-logs"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": true,
+  "question": "A water company says that 30% of the homes in a city have a leaking tap. A newspaper believes that the true proportion is higher. Each of its reporters will take a separate random sample of 25 homes, and use it to test the company's claim at the 5% significance level. The samples are independent of each other. In fact, the true proportion is 50%. Find the smallest number of reporters needed for the probability that at least one of them rejects the company's claim to be greater than $0.999$.",
+  "answer": "$7$ reporters. Let $X$ be the number of homes with a leaking tap in one sample. The hypotheses are $\\text{H}_0: p = 0.3$ and $\\text{H}_1: p > 0.3$. Under $\\text{H}_0$, $X \\sim \\mathrm{B}(25, 0.3)$: $P(X \\geqslant 11) = 0.0978 > 0.05$ and $P(X \\geqslant 12) = 0.0442 < 0.05$, so the critical region is $X \\geqslant 12$. In fact $X \\sim \\mathrm{B}(25, 0.5)$, so one reporter does not reject $\\text{H}_0$ with probability $P(X \\leqslant 11) = 0.3450$. With $m$ reporters, $1 - 0.3450^m > 0.999$, so $0.3450^m < 0.001$ and $m > \\dfrac{\\log 0.001}{\\log 0.3450} = 6.49$. So $m = 7$.",
+  "accept": {
+   "kind": "number",
+   "value": 7
+  },
+  "source": "ai-checked"
  }
 ]

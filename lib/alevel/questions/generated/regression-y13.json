@@ -1249,5 +1249,80 @@
   },
   "source": "ai-checked",
   "examOnly": true
+ },
+ {
+  "id": "regression-y13-c1",
+  "topic": "regression-y13",
+  "subtopic": "Exponential models",
+  "alsoTopics": [
+   "differentiation-y13"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": true,
+  "question": "A company sells a phone case at different prices in different towns. The price is £$x$, where $8 \\leqslant x \\leqslant 30$, and $n$ is the number sold in a week. The regression line of $\\log_{10} n$ on $x$ is $\\log_{10} n = 3.2 - 0.03x$. Each case costs the company £4 to make. According to this model, find the price that gives the greatest weekly profit. Give your answer in pounds, to 3 significant figures.",
+  "answer": "$18.5$ (£18.50 to 3 s.f.). The model is $n = 10^{3.2} \\times 10^{-0.03x} = 10^{3.2}e^{-kx}$, where $k = 0.03\\ln 10 = 0.06908$. The profit is $P = 10^{3.2}(x - 4)e^{-kx}$, so $\\dfrac{\\mathrm{d}P}{\\mathrm{d}x} = 10^{3.2}e^{-kx}\\left(1 - k(x - 4)\\right)$. This is zero when $x = 4 + \\dfrac{1}{k} = 4 + \\dfrac{1}{0.03\\ln 10} = 18.476$. The derivative is positive for smaller $x$ and negative for larger $x$, so this is a maximum, and it is between $8$ and $30$.",
+  "accept": {
+   "kind": "number",
+   "value": 18.476482730108394,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "4 + 1/(0.03*ln(10))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-c2",
+  "topic": "regression-y13",
+  "subtopic": "Hypothesis testing for zero correlation",
+  "alsoTopics": [
+   "equations-inequalities"
+  ],
+  "set": "challenge",
+  "marks": 11,
+  "calculator": true,
+  "question": "A gardener believes that plants given more feed grow more. She gives five plants different amounts of feed, $x$ ml per day, and records the growth of each plant, $y$ cm, in a month. The table shows her results, where $k$ is a positive whole number. She uses the product moment correlation coefficient to test her belief at the 5% significance level. The critical value for this one-tailed test is $0.8054$. Find all the values of $k$ for which her test gives significant evidence of a positive correlation.",
+  "answer": "$k = 6, 7, 8, 9$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "6",
+    "7",
+    "8",
+    "9"
+   ]
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "$x$ (ml per day)",
+    "$y$ (cm)"
+   ],
+   "rows": [
+    [
+     "1",
+     "2"
+    ],
+    [
+     "2",
+     "1"
+    ],
+    [
+     "3",
+     "4"
+    ],
+    [
+     "4",
+     "3"
+    ],
+    [
+     "5",
+     "$k$"
+    ]
+   ]
+  },
+  "source": "ai-checked"
  }
 ]

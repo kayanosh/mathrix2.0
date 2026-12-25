@@ -53,7 +53,7 @@ export function YearBar({ year, note }: { year: SchoolYear; note?: string }) {
 /** Anchors that belong to one year, for the pages that use them. */
 export const HASH_YEARS = {
   /** A board's mocks (#aqa) are full A-level papers: Year 13. */
-  mocks: (hash: string): SchoolYear | null => (["aqa", "edexcel", "ocr-a", "ocr-b-mei"].includes(hash) ? 13 : null),
+  mocks: (hash: string): SchoolYear | null => (hash === "edexcel-as" ? 12 : ["aqa", "edexcel", "ocr-a", "ocr-b-mei"].includes(hash) ? 13 : null),
   /** E, D and C are Year 12 grades (AS) and A* Year 13; B and A are on both years' scales. */
   grades: (hash: string): SchoolYear | null => (/^grade-(e|d|c)$/.test(hash) ? 12 : hash === "grade-a-star" ? 13 : null),
 } as const;

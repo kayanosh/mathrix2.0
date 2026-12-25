@@ -1,6 +1,7 @@
 import { ALEVEL_QUESTIONS, questionsForTopic } from "@/lib/alevel/questions";
 import { BOARD_PAPERS, alevelTopicById } from "@/lib/alevel/syllabus";
-import { BOARD_SLUGS, MOCK_VERSIONS, mockPaper, paperMinutes, topicExam, year12Mock, type BoardSlug } from "@/lib/alevel/exams";
+import { MOCK_VERSIONS, mockPaper, paperMinutes, topicExam, year12Mock } from "@/lib/alevel/exams";
+import { BOARD_SLUGS, type BoardSlug } from "@/lib/alevel/boards";
 
 const ids = (p: { sections: { questions: { id: string }[] }[] }) => p.sections.flatMap((s) => s.questions.map((q) => q.id));
 

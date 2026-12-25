@@ -10,7 +10,7 @@
  * answered.
  */
 import { useState, type ReactNode } from "react";
-import { Calculator, Check, Eye, ListOrdered, MonitorPlay, X } from "lucide-react";
+import { Calculator, Check, Eye, Lightbulb, ListOrdered, MonitorPlay, X } from "lucide-react";
 import InlineMath from "@/components/InlineMath";
 import ALevelDiagram from "@/components/alevel/ALevelDiagram";
 import WrittenAnswer from "@/components/alevel/WrittenAnswer";
@@ -18,13 +18,21 @@ import { describeALevelPicture } from "@/lib/alevel/diagram";
 import { markALevelAnswer } from "@/lib/alevel/answer";
 import type { ALevelQuestion } from "@/lib/alevel/question";
 
+/** How Mr Mathrix is asked: for the full working, only a hint, or what went wrong with the answer typed. */
+export interface AskHow {
+  hint?: boolean;
+  /** The answer typed, when it was marked wrong. */
+  attempt?: string;
+}
+
 /** What "Ask Mr Mathrix" sends for a question: its text, its picture in words (he can't see it), and its id to check his answer against. */
-export function whiteboardRequest(q: ALevelQuestion) {
+export function whiteboardRequest(q: ALevelQuestion, how: AskHow = {}) {
   return {
     question: `${q.question.replace(/\$/g, "")}${q.diagram ? `\n\nThe question shows this picture: ${describeALevelPicture(q.diagram)}` : ""}`,
-    mode: "solve" as const,
+    mode: how.hint ? ("hint" as const) : ("solve" as const),
     subtopics: [q.subtopic],
     answerRef: `alevel:${q.id}`,
+    ...(how.attempt ? { studentAnswer: how.attempt } : {}),
   };
 }
 
@@ -53,7 +61,7 @@ export default function QuestionCard({
   number: number;
   alreadyRight: boolean;
   onResult: (right: boolean) => void;
-  onAsk: () => void;
+  onAsk: (how?: AskHow) => void;
   /** A line above the question, e.g. how often it was got wrong. */
   note?: ReactNode;
 }) {
@@ -155,8 +163,13 @@ export default function QuestionCard({
       )}
       {result === "wrong" && (
         <p role="status" className="mt-2 inline-flex items-center gap-1 text-sm text-amber-700">
-          <X size={15} /> Not quite. Check your working, or ask Mr Mathrix to go through it.
+          <X size={15} /> Not quite. Check your working and try again.
         </p>
+      )}
+      {result === "wrong" && !written && (
+        <button type="button" onClick={() => onAsk({ attempt: typed.trim() })} className="mt-1 block text-sm font-semibold text-indigo-600 hover:text-indigo-700">
+          What went wrong? Ask Mr Mathrix about your answer
+        </button>
       )}
 
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
@@ -173,9 +186,14 @@ export default function QuestionCard({
             <ListOrdered size={15} /> {working.kind === "shown" ? "Hide the working" : working.kind === "loading" ? "Working it out…" : "Show the working"}
           </button>
         )}
+        {result !== "right" && (
+          <button type="button" onClick={() => onAsk({ hint: true })} className="inline-flex items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-700">
+            <Lightbulb size={15} /> Give me a hint
+          </button>
+        )}
         <button
           type="button"
-          onClick={onAsk}
+          onClick={() => onAsk()}
           className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 font-semibold text-indigo-700 hover:bg-indigo-100 hover:border-indigo-300 transition-colors"
         >
           <MonitorPlay size={15} /> Ask Mr Mathrix

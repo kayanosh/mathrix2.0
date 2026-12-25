@@ -261,6 +261,26 @@
   "source": "ai-checked"
  },
  {
+  "id": "exponentials-logs-p13",
+  "topic": "exponentials-logs",
+  "subtopic": "Exponential modelling",
+  "set": "practice",
+  "marks": 6,
+  "calculator": true,
+  "question": "Priya learns a list of $80$ words. The number of the words, $W$, that she still remembers $t$ days later is modelled by $W = a + be^{-0.3t}$, where $a$ and $b$ are constants. The model predicts that in the long term she will remember $20$ of the words. (a) Write down the value of $a$, and show that $b = 60$. (b) Find the value of $t$ when the model predicts that she remembers $35$ words, to 3 significant figures. (c) An earlier model was $W = 80e^{-0.3t}$. Give one reason why the new model may be more realistic. Give your answer to (b) as your answer.",
+  "answer": "$4.62$ (days): $20 + 60e^{-0.3t} = 35$ gives $e^{-0.3t} = \\dfrac{1}{4}$, so $t = \\dfrac{\\ln 4}{0.3}$. (a) As $t$ gets large, $e^{-0.3t}$ gets close to $0$, so $a = 20$. When $t = 0$, $W = 80$, so $a + b = 80$ and $b = 60$. (c) The earlier model predicts that in the long term she will forget every word, but she is likely to go on remembering some of them.",
+  "accept": {
+   "kind": "number",
+   "value": 4.620981203732969,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "-ln((35 - 20)/60)/0.3"
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "exponentials-logs-e5",
   "topic": "exponentials-logs",
   "subtopic": "Exponential functions and e^x",
@@ -506,6 +526,69 @@
   "check": {
    "kind": "value",
    "expr": "ln(24/15)/(ln(sqrt(4/3)) - 0.08)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "exponentials-logs-e15",
+  "topic": "exponentials-logs",
+  "subtopic": "Exponential modelling",
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "An island has a population of 60 thousand, which does not change. The number of people on the island who use a new app, $t$ weeks after its launch, is $N$ thousand. When $t = 0$, $N = 12$, and when $t = 4$, $N = 36$. Two models are suggested, where $a$ and $b$ are constants. Model A: $N = 12e^{at}$. Model B: $N = 60 - 48e^{-bt}$. (a) Show that $a = \\dfrac{1}{4}\\ln 3$ and $b = \\dfrac{1}{4}\\ln 2$. (b) Find the value of $N$ that Model A predicts when $t = 8$, and explain why Model A is not suitable for this value of $t$. (c) State what Model B predicts about the number of people who use the app in the long term. (d) Use Model B to find how many weeks after the launch 95% of the population will be using the app. Give your answer to (d) as your answer.",
+  "answer": "$16$ weeks: 95% of the population is 57 thousand, and $60 - 48e^{-bt} = 57$ gives $e^{bt} = 16$, so $t = \\dfrac{\\ln 16}{\\frac{1}{4}\\ln 2} = 4 \\times 4$. (a) Model A: $12e^{4a} = 36$, so $e^{4a} = 3$ and $a = \\dfrac{1}{4}\\ln 3$. Model B: $60 - 48e^{-4b} = 36$, so $e^{-4b} = \\dfrac{1}{2}$, $4b = \\ln 2$ and $b = \\dfrac{1}{4}\\ln 2$. (b) $e^{8a} = 3^2 = 9$, so $N = 12 \\times 9 = 108$. This is 108 thousand people, more than the population of the island, which is impossible. (c) As $t$ gets large, $e^{-bt}$ gets close to $0$, so $N$ gets close to $60$: almost everyone on the island will use the app.",
+  "accept": {
+   "kind": "number",
+   "value": 16,
+   "units": "weeks"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "-ln((60 - 0.95*60)/48)/(ln(2)/4)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "exponentials-logs-c1",
+  "topic": "exponentials-logs",
+  "subtopic": "Solving equations with exponentials",
+  "alsoTopics": [
+   "quadratics",
+   "indices-surds"
+  ],
+  "set": "challenge",
+  "marks": 7,
+  "calculator": false,
+  "question": "The equation $4^x - k(2^x) + 32 = 0$, where $k$ is a constant, has two real solutions, and one solution is $3$ more than the other. Find the value of $k$.",
+  "answer": "$18$. With $u = 2^x$, $u^2 - ku + 32 = 0$. If the solutions are $x$ and $x + 3$, the two values of $u$ are $u$ and $8u$. Their product is $8u^2 = 32$, and $u > 0$, so $u = 2$. The values of $u$ are $2$ and $16$, and their sum is $k$. (The solutions are $x = 1$ and $x = 4$.)",
+  "accept": {
+   "kind": "number",
+   "value": 18
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(4^4 + 32)/2^4"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "exponentials-logs-c2",
+  "topic": "exponentials-logs",
+  "subtopic": "Exponential modelling",
+  "set": "challenge",
+  "marks": 9,
+  "calculator": true,
+  "question": "A pan of soup is put in a cold room. Its temperature, $T$ °C, $t$ minutes later is modelled by $T = c + Ae^{-kt}$, where $c$, $A$ and $k$ are positive constants. The temperature of the soup is $80$ °C when $t = 0$, $56$ °C when $t = 10$ and $40$ °C when $t = 20$. Find the value of $t$ when the model gives a temperature of $12$ °C, to 3 significant figures.",
+  "answer": "$71.3$. $T - c$ is multiplied by the same number in each $10$ minutes, so $\\dfrac{56 - c}{80 - c} = \\dfrac{40 - c}{56 - c}$. This gives $c = 8$, so $A = 72$ and $e^{-10k} = \\dfrac{2}{3}$. Then $72e^{-kt} = 4$, so $t = \\dfrac{10\\ln 18}{\\ln 1.5}$.",
+  "accept": {
+   "kind": "number",
+   "value": 71.28533874054364,
+   "sf": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "10*ln(18)/ln(3/2)"
   },
   "source": "ai-checked"
  }

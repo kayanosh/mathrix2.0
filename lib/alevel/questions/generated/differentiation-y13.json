@@ -104,6 +104,26 @@
   "source": "ai-checked"
  },
  {
+  "id": "differentiation-y13-w11",
+  "topic": "differentiation-y13",
+  "subtopic": "Using second derivatives",
+  "set": "warm-up",
+  "marks": 3,
+  "calculator": false,
+  "question": "The curve $y = x^3 + 6x^2 - 4x + 1$ has one point of inflection. Find its coordinates.",
+  "answer": "$(-2, 25)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "-2",
+     "25"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "differentiation-y13-p5",
   "topic": "differentiation-y13",
   "subtopic": "Differentiating sin x and cos x",
@@ -253,6 +273,43 @@
      false
     ]
    ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y13-p13",
+  "topic": "differentiation-y13",
+  "subtopic": "Using second derivatives",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "The function $f$ is given by $f(x) = x^4 + kx^3 + 6x^2$, where $k$ is a constant. Given that the curve $y = f(x)$ is convex for all real values of $x$, find the set of possible values of $k$.",
+  "answer": "$-4 \\leqslant k \\leqslant 4$. $f''(x) = 12x^2 + 6kx + 12$, and the curve is convex for all $x$ when $f''(x) \\geqslant 0$ for all $x$. So the quadratic $12x^2 + 6kx + 12$ has at most one real root: $(6k)^2 - 4 \\times 12 \\times 12 \\leqslant 0$, which gives $k^2 \\leqslant 16$",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     -4,
+     4,
+     true,
+     true
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y13-p14",
+  "topic": "differentiation-y13",
+  "subtopic": "The chain rule",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "The curve $C$ has equation $x = 4e^{2y} - 3y$. (a) Find $\\dfrac{dx}{dy}$, and hence write down $\\dfrac{dy}{dx}$ in terms of $y$. (b) Find the equation of the normal to $C$ at the point where $y = 0$, giving your answer in the form $ax + by + c = 0$, where $a$, $b$ and $c$ are integers. Give your answer to (b) as your answer.",
+  "answer": "$5x + y - 20 = 0$. (a) $\\dfrac{dx}{dy} = 8e^{2y} - 3$, so $\\dfrac{dy}{dx} = \\dfrac{1}{8e^{2y} - 3}$. (b) When $y = 0$, $x = 4$ and $\\dfrac{dy}{dx} = \\dfrac{1}{5}$. The normal has gradient $-5$, so it is $y = -5(x - 4)$",
+  "accept": {
+   "kind": "equation",
+   "expr": "5x + y - 20"
   },
   "source": "ai-checked"
  },
@@ -465,5 +522,92 @@
   },
   "source": "ai-checked",
   "examOnly": true
+ },
+ {
+  "id": "differentiation-y13-e15",
+  "topic": "differentiation-y13",
+  "subtopic": "Using second derivatives",
+  "set": "exam",
+  "marks": 10,
+  "calculator": false,
+  "question": "The curve $C$ has equation $y = \\ln(x^2 + 4)$. (a) Find $\\dfrac{dy}{dx}$, and show that $\\dfrac{d^2y}{dx^2} = \\dfrac{8 - 2x^2}{(x^2 + 4)^2}$. (b) Hence find the $x$-coordinates of the two points of inflection of $C$, justifying that they are points of inflection. (c) The tangent to $C$ at the point of inflection with positive $x$-coordinate meets the $y$-axis at the point $P$. Find the exact $y$-coordinate of $P$. Give your answer to (c) as your answer.",
+  "answer": "$\\ln 8 - 1$. (a) $\\dfrac{dy}{dx} = \\dfrac{2x}{x^2 + 4}$, and by the quotient rule $\\dfrac{d^2y}{dx^2} = \\dfrac{2(x^2 + 4) - 2x \\times 2x}{(x^2 + 4)^2} = \\dfrac{8 - 2x^2}{(x^2 + 4)^2}$. (b) $8 - 2x^2 = 0$ gives $x = \\pm 2$. The denominator is always positive, and $8 - 2x^2$ is negative for $x < -2$, positive for $-2 < x < 2$ and negative for $x > 2$. So $\\dfrac{d^2y}{dx^2}$ changes sign at both values, and both are points of inflection. (c) At $x = 2$, $y = \\ln 8$ and $\\dfrac{dy}{dx} = \\dfrac{4}{8} = \\dfrac{1}{2}$. The tangent is $y - \\ln 8 = \\dfrac{1}{2}(x - 2)$, and $x = 0$ gives $y = \\ln 8 - 1$",
+  "accept": {
+   "kind": "exact",
+   "expr": "ln(8) - 1",
+   "or": [
+    "3ln(2) - 1"
+   ]
+  },
+  "check": {
+   "kind": "value",
+   "expr": "ln(2^2 + 4) - 2*(2*2/(2^2 + 4))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y13-e16",
+  "topic": "differentiation-y13",
+  "subtopic": "Differentiating trigonometric functions",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "(a) Given that $y = \\arctan 2x$, write $x$ in terms of $y$ and use $\\dfrac{dy}{dx} = \\dfrac{1}{dx/dy}$ to show that $\\dfrac{dy}{dx} = \\dfrac{2}{1 + 4x^2}$. (b) The curve $C$ has equation $y = \\arctan 2x - x$, where $\\arctan 2x$ is in radians. Find the exact coordinates of the stationary point of $C$ for which $x > 0$. (c) Determine whether this stationary point is a maximum or a minimum. Give the coordinates in (b) as your answer.",
+  "answer": "$\\left(\\dfrac{1}{2}, \\dfrac{\\pi}{4} - \\dfrac{1}{2}\\right)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "1/2",
+     "pi/4 - 1/2"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y13-c1",
+  "topic": "differentiation-y13",
+  "subtopic": "Implicit differentiation",
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "The closed curve $C$ has equation $x^2 - 2xy + 4y^2 = 12$. A rectangle is drawn around $C$. Its sides are parallel to the coordinate axes and each side touches $C$. Find the area of the rectangle.",
+  "answer": "$32$ square units. $\\dfrac{dy}{dx} = \\dfrac{x - y}{x - 4y}$, so the horizontal sides touch $C$ where $x = y$, at $y = \\pm 2$, and the vertical sides touch $C$ where $x = 4y$, at $x = \\pm 4$",
+  "accept": {
+   "kind": "number",
+   "value": 32
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*sqrt(12/3)*2*4*sqrt(12/12)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y13-c2",
+  "topic": "differentiation-y13",
+  "subtopic": "The product rule",
+  "alsoTopics": [
+   "graphs-transformations",
+   "exponentials-logs"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "Find the set of values of the constant $k$ for which the equation $x^2 - 8 = ke^x$ has three distinct real roots. Give your answer in exact form. You may use without proof the fact that $x^2e^{-x} \\to 0$ as $x \\to \\infty$.",
+  "answer": "$0 < k < \\dfrac{8}{e^4}$. The equation is $k = (x^2 - 8)e^{-x}$, and the curve $y = (x^2 - 8)e^{-x}$ has a minimum at $(-2, -4e^2)$ and a maximum at $\\left(4, \\dfrac{8}{e^4}\\right)$, with $y \\to 0$ from above as $x \\to \\infty$",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     0,
+     0.14652511110987343,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
  }
 ]

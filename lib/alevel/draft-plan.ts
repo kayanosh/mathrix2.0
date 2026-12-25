@@ -12,7 +12,8 @@
 import type { ALevelQuestion, ALevelSet } from "@/lib/alevel/question";
 import type { ALevelTopic } from "@/lib/alevel/syllabus";
 
-export const TARGETS: Record<ALevelSet, number> = { "warm-up": 10, practice: 12, exam: 10 };
+/** Challenge questions aren't planned here: they are written to join topics up, not to fill subtopics evenly. */
+export const TARGETS: Record<Exclude<ALevelSet, "challenge">, number> = { "warm-up": 10, practice: 12, exam: 10 };
 export const EXAM_ONLY = 4;
 export const PER_SUBTOPIC = 3;
 
@@ -52,7 +53,7 @@ export function draftRequests(topic: ALevelTopic, questions: ALevelQuestion[]): 
     inSet.get(sub)?.set(set, (inSet.get(sub)?.get(set) ?? 0) + 1);
   };
 
-  const order: ALevelSet[] = ["warm-up", "practice", "exam"];
+  const order: Exclude<ALevelSet, "challenge">[] = ["warm-up", "practice", "exam"];
   const short = new Map(order.map((s) => [s, Math.max(0, TARGETS[s] - visible.filter((q) => q.set === s).length)]));
   // Round-robin over the sets, so each subtopic gets a spread of easy and hard.
   while ([...short.values()].some((n) => n > 0)) {

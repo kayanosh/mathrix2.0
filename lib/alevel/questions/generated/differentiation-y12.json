@@ -104,6 +104,99 @@
   "source": "ai-checked"
  },
  {
+  "id": "differentiation-y12-w11",
+  "topic": "differentiation-y12",
+  "subtopic": "Sketching gradient functions",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The graph shows the curve $y = \\mathrm{f}(x)$. It has a maximum point at $A(-2, 20)$ and a minimum point at $B(1, -7)$, and no other stationary points. Write down the $x$-coordinates of the points where the graph of $y = \\mathrm{f}'(x)$ meets the $x$-axis.",
+  "answer": "$x = -2, 1$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "-2",
+    "1"
+   ]
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -4.2,
+    3.2
+   ],
+   "yRange": [
+    -18,
+    30
+   ],
+   "curves": [
+    {
+     "expr": "2x^3 + 3x^2 - 12x",
+     "label": "y = f(x)"
+    }
+   ],
+   "points": [
+    {
+     "x": -2,
+     "y": 20,
+     "label": "A"
+    },
+    {
+     "x": 1,
+     "y": -7,
+     "label": "B"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-w12",
+  "topic": "differentiation-y12",
+  "subtopic": "Sketching gradient functions",
+  "set": "warm-up",
+  "marks": 2,
+  "calculator": false,
+  "question": "The graph shows the quadratic curve $y = \\mathrm{f}(x)$, which has a maximum point at $P(3, 4)$. The graph of $y = \\mathrm{f}'(x)$ is a straight line. Find the set of values of $x$ for which this line is above the $x$-axis.",
+  "answer": "$x < 3$, because the line is above the $x$-axis where $\\mathrm{f}'(x) > 0$, which is where the curve is increasing",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     null,
+     3,
+     false,
+     false
+    ]
+   ]
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -1,
+    7
+   ],
+   "yRange": [
+    -6,
+    6
+   ],
+   "curves": [
+    {
+     "expr": "4 - (x - 3)^2",
+     "label": "y = f(x)"
+    }
+   ],
+   "points": [
+    {
+     "x": 3,
+     "y": 4,
+     "label": "P(3, 4)"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "differentiation-y12-p5",
   "topic": "differentiation-y12",
   "subtopic": "Optimisation problems",
@@ -254,6 +347,117 @@
      false,
      false
     ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-p13",
+  "topic": "differentiation-y12",
+  "subtopic": "Sketching gradient functions",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The graph shows the curve $y = \\mathrm{f}(x)$, where $\\mathrm{f}(x)$ is a polynomial of degree 4. Its only stationary points are $A$, $B$ and $C$, which have $x$-coordinates $-2$, $0$ and $3$. (a) State the degree of $\\mathrm{f}'(x)$. (b) Find the set of values of $x$ for which the graph of $y = \\mathrm{f}'(x)$ is above the $x$-axis. Give your answer to (b) as your answer.",
+  "answer": "$-2 < x < 0 \\text{ or } x > 3$, because the curve is increasing from $A$ to $B$ and to the right of $C$. (a) $3$: the power goes down by one, so $y = \\mathrm{f}'(x)$ is a cubic.",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     -2,
+     0,
+     false,
+     false
+    ],
+    [
+     3,
+     null,
+     false,
+     false
+    ]
+   ]
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -3.7,
+    5
+   ],
+   "yRange": [
+    -20,
+    14
+   ],
+   "curves": [
+    {
+     "expr": "x^4/4 - x^3/3 - 3x^2",
+     "label": "y = f(x)"
+    }
+   ],
+   "points": [
+    {
+     "x": -2,
+     "y": -5.333333333333333,
+     "label": "A"
+    },
+    {
+     "x": 0,
+     "y": 0,
+     "label": "B"
+    },
+    {
+     "x": 3,
+     "y": -15.75,
+     "label": "C"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-p14",
+  "topic": "differentiation-y12",
+  "subtopic": "Sketching gradient functions",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "The graph shows the cubic curve $y = \\mathrm{f}(x)$. It has a minimum point $A$ where $x = -1$ and a maximum point $B$ where $x = 5$. The gradient of the curve at the point where it crosses the $y$-axis is $2.5$. (a) Write down the equation of the line of symmetry of the graph of $y = \\mathrm{f}'(x)$. (b) Find $\\mathrm{f}'(x)$, and hence find the greatest gradient of the curve. Give the greatest gradient as your answer.",
+  "answer": "$4.5$: $\\mathrm{f}'(x) = a(x + 1)(x - 5)$ and $\\mathrm{f}'(0) = -5a = 2.5$, so $a = -0.5$. The graph of $y = \\mathrm{f}'(x)$ is a parabola with its highest point on its line of symmetry, and $\\mathrm{f}'(2) = -0.5 \\times 3 \\times (-3)$. (a) $x = 2$, halfway between $-1$ and $5$.",
+  "accept": {
+   "kind": "number",
+   "value": 4.5
+  },
+  "check": {
+   "kind": "gradient",
+   "f": "-x^3/6 + x^2 + 5x/2 + 4",
+   "at": "2"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -3.5,
+    9
+   ],
+   "yRange": [
+    -6,
+    26
+   ],
+   "curves": [
+    {
+     "expr": "-x^3/6 + x^2 + 5x/2 + 4",
+     "label": "y = f(x)"
+    }
+   ],
+   "points": [
+    {
+     "x": -1,
+     "y": 2.6666666666666665,
+     "label": "A"
+    },
+    {
+     "x": 5,
+     "y": 20.666666666666668,
+     "label": "B"
+    }
    ]
   },
   "source": "ai-checked"
@@ -432,5 +636,146 @@
   },
   "source": "ai-checked",
   "examOnly": true
+ },
+ {
+  "id": "differentiation-y12-e15",
+  "topic": "differentiation-y12",
+  "subtopic": "Sketching gradient functions",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "The graph shows the curve $y = \\mathrm{f}(x)$, where $\\mathrm{f}(x) = x^3 + ax^2 + bx + 2$ and $a$ and $b$ are constants. The curve has a maximum point $A$ where $x = -3$ and a minimum point $B$ where $x = 1$. (a) Explain why the graph of $y = \\mathrm{f}'(x)$ crosses the $x$-axis at $-3$ and $1$. (b) Find the values of $a$ and $b$. (c) Sketch the graph of $y = \\mathrm{f}'(x)$, showing where it crosses the axes. (d) Find the coordinates of the lowest point on the graph of $y = \\mathrm{f}'(x)$. Give the coordinates in (d) as your answer.",
+  "answer": "$(-1, -12)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "-1",
+     "-12"
+    ]
+   ]
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -6,
+    4
+   ],
+   "yRange": [
+    -16,
+    38
+   ],
+   "curves": [
+    {
+     "expr": "x^3 + 3x^2 - 9x + 2",
+     "label": "y = f(x)"
+    }
+   ],
+   "points": [
+    {
+     "x": -3,
+     "y": 29,
+     "label": "A"
+    },
+    {
+     "x": 1,
+     "y": -3,
+     "label": "B"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-e16",
+  "topic": "differentiation-y12",
+  "subtopic": "Sketching gradient functions",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "The graph shows the curve $y = \\mathrm{f}(x)$. It has a minimum point $A(-2, -1)$ and a maximum point $B(2, 3)$, and no other stationary points. The line $y = 1$ is an asymptote to the curve at both ends. The curve crosses the $y$-axis at $(0, 1)$, where its gradient is $2$, and this is the greatest gradient of the curve. Sketch the graph of $y = \\mathrm{f}'(x)$. Show the coordinates of the points where it meets the axes and the equation of its asymptote. Explain how you used the curve to find each of these, and where your graph is above and below the $x$-axis.",
+  "answer": "The sketch is a curve with its highest point on the $y$-axis at $(0, 2)$. It falls on each side, crosses the $x$-axis at $(-2, 0)$ and $(2, 0)$, goes a little way below the axis, then turns and gets closer and closer to the $x$-axis from below, on both the left and the right. The asymptote is $y = 0$ (the $x$-axis).\nReasons. The stationary points of $y = \\mathrm{f}(x)$ are at $x = -2$ and $x = 2$, so $\\mathrm{f}'(x) = 0$ there. The gradient at $x = 0$ is $2$, and it is the greatest gradient, so $(0, 2)$ is the maximum point of $y = \\mathrm{f}'(x)$. The curve is increasing for $-2 < x < 2$, so $\\mathrm{f}'(x) > 0$ and the graph is above the $x$-axis. The curve is decreasing for $x < -2$ and for $x > 2$, so the graph is below the $x$-axis there. At both ends the curve levels off towards the line $y = 1$, so its gradient gets close to $0$. The asymptote of $y = \\mathrm{f}'(x)$ is therefore $y = 0$, not $y = 1$.",
+  "accept": {
+   "kind": "self"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -11,
+    11
+   ],
+   "yRange": [
+    -2,
+    4
+   ],
+   "curves": [
+    {
+     "expr": "1 + 8x/(x^2 + 4)",
+     "label": "y = f(x)"
+    }
+   ],
+   "points": [
+    {
+     "x": -2,
+     "y": -1,
+     "label": "A"
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "label": "B"
+    }
+   ],
+   "asymptotes": {
+    "y": [
+     1
+    ]
+   }
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-c1",
+  "topic": "differentiation-y12",
+  "subtopic": "Tangents and normals",
+  "alsoTopics": [
+   "quadratics"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "There is exactly one straight line that is a tangent to both the curve $y = x^2$ and the curve $y = x^2 - 8x + 24$. Find an equation of this line.",
+  "answer": "$y = 2x - 1$. The tangent to $y = x^2$ at $(a, a^2)$ is $y = 2ax - a^2$. It meets the second curve where $x^2 - (8 + 2a)x + 24 + a^2 = 0$, and it is a tangent when $(8 + 2a)^2 = 4(24 + a^2)$, so $a = 1$. (It touches the second curve at $(5, 9)$.)",
+  "accept": {
+   "kind": "equation",
+   "expr": "y - (2x - 1)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y12-c2",
+  "topic": "differentiation-y12",
+  "subtopic": "Stationary points and the second derivative",
+  "alsoTopics": [
+   "graphs-transformations",
+   "quadratics"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "The curve $C$ has equation $y = x^3 + ax^2 + bx + c$, where $a$, $b$ and $c$ are constants. The least gradient of $C$ at any point is $-12$, and this is the gradient at the point $(1, 5)$ on $C$. Find the set of values of $m$ for which the line $y = m$ meets $C$ at three different points.",
+  "answer": "$-11 < m < 21$. $\\dfrac{dy}{dx} = 3x^2 + 2ax + b$ has its least value, $-12$, when $x = 1$, so $\\dfrac{dy}{dx} = 3(x - 1)^2 - 12 = 3x^2 - 6x - 9$. So $a = -3$, $b = -9$, and $C$ passes through $(1, 5)$, so $c = 16$. $\\dfrac{dy}{dx} = 0$ when $x = -1$ or $x = 3$, giving a maximum at $(-1, 21)$ and a minimum at $(3, -11)$. The line must lie between them.",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     -11,
+     21,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
  }
 ]

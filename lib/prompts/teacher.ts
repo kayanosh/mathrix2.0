@@ -5,6 +5,7 @@
  */
 
 import { SCHEMA, getTierPersona } from "./system";
+import { isALevel, lessonBrief } from "@/lib/alevel/tutor";
 import { PLAIN_ENGLISH_RULES } from "./plain-english";
 import { planForLesson, planForTopic } from "@/lib/topic-plans";
 import { buildLessonContractPromptBlock } from "@/lib/lesson-contract";
@@ -281,9 +282,13 @@ export function buildLessonPrompt(
   tier?: string,
   visuals?: TeacherVisual,
 ): string {
-  const persona = getTierPersona(tier) || getTierPersona(level);
+  // The tier is a GCSE one ("higher"), kept in the browser: it must not turn an
+  // A-level lesson into a GCSE one. Nor may a GCSE plan found by name: "Graphs
+  // and transformations" at A-level is y = f(x + a), not moving shapes.
+  const alevel = isALevel(level);
+  const persona = (alevel ? "" : getTierPersona(tier)) || getTierPersona(level);
   // How this particular topic is taught, where a plan has been written for it.
-  const lessonPlan = planForTopic(topic);
+  const lessonPlan = alevel ? null : planForTopic(topic);
 
   const levelHeader = persona
     ? persona
@@ -309,7 +314,7 @@ You are in TEACH-ME-A-TOPIC mode. The student wants a full lesson on: "${topic}"
 Teach it like a real teacher building the topic from the ground up — do NOT just solve one question.
 
 TEACHING STANDARD:
-• Act as a proficient UK GCSE maths teacher, not a content generator.
+• Act as a proficient UK ${alevel ? "A-level" : "GCSE"} maths teacher, not a content generator.
 • Use the mastery sequence: explain the idea → model it (I do) → guide a fresh attempt (We do) → independent practice (You do) → exit check.
 • Each paragraph should teach one idea. Use short sentences and concrete examples before abstraction.
 • Every equation step changes one thing, names the rule, explains why it applies, and includes a self-check on the final line where useful.
@@ -319,7 +324,7 @@ CRITICAL: Respond with valid JSON matching the WhiteboardResponse schema. Never 
 Do not put Markdown syntax such as **bold**, # headings, fenced code, or hyphen bullets inside JSON strings. The interface supplies all formatting.
 
 ${buildLessonContractPromptBlock()}
-${lessonPlan ? planForLesson(lessonPlan) : ""}
+${lessonPlan ? planForLesson(lessonPlan) : ""}${alevel ? lessonBrief(topic) : ""}
 ${visualSection}
 INLINE MATH: Wrap all maths in $...$ (e.g. "$x = 3$", "$\\frac{1}{2}$"). Never raw LaTeX in text.
 Do NOT double-write expressions (LaTeX + plain text).

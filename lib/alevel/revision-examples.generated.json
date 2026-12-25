@@ -822,13 +822,15 @@
    ]
   },
   {
-   "id": "data-presentation-e9",
+   "id": "data-presentation-e15",
    "steps": [
-    "(a) $200 - 120 = 80$ students.",
-    "(b) $40\\%$ fail: $0.4 \\times 200 = 80$.",
-    "Cumulative frequency 80 gives a pass mark of $40$.",
-    "(c) Distinctions $= 200 - 180 = 20$; passes $= 120$.",
-    "$\\dfrac{20}{120} \\times 100 = 16.7\\%$."
+    "(a) A resting heart rate of 640 beats per minute is not humanly possible.",
+    "(b) IQR $= 71 - 61 = 10$, so the limits are $61 - 15 = 46$ and $71 + 15 = 86$.",
+    "Only $108$ lies outside these limits, so it is the only outlier.",
+    "(c) Running raises the heart rate, so 108 is not a resting heart rate.",
+    "(d) $\\sum x = 585$, so $\\bar{x} = \\dfrac{585}{9} = 65$.",
+    "$\\sum (x - \\bar{x})^2 = 234$, so $\\sigma = \\sqrt{\\dfrac{234}{9}} = \\sqrt{26} = 5.10$ (3 s.f.)",
+    "(e) Smaller: 108 was far from the mean, so removing it reduces the spread."
    ]
   }
  ],

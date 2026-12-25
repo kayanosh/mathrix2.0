@@ -204,6 +204,16 @@ export const SECTIONS: SectionNotes = {
       watchOut:
         "Do not draw a branch of $y = \\dfrac{1}{x^2}$ below the $x$-axis: $x^2 > 0$ for every $x \\neq 0$, so $y$ is always positive.",
     },
+    "Proportional relationships": {
+      points: [
+        "\"$y$ is directly proportional to $x$\" is written $y \\propto x$ and means $y = kx$ for a constant $k$. Its graph is a straight line through the origin with gradient $k$.",
+        "Proportion can be to a power or a reciprocal: $y \\propto x^2$ means $y = kx^2$, and \"$y$ is inversely proportional to $x$\" means $y = \\dfrac{k}{x}$, which has the $x$-axis and $y$-axis as asymptotes.",
+        "Find $k$ from one pair of values, then use the equation. If $P \\propto r^2$ and $P = 45$ when $r = 3$, then $45 = 9k$, so $k = 5$ and $P = 5r^2$. When $r = 4$, $P = 80$.",
+        "To see what a change does, compare the two values: if $y \\propto \\dfrac{1}{x^2}$ and $x$ is doubled, $y$ is divided by $2^2 = 4$, whatever $k$ is.",
+      ],
+      watchOut:
+        "A straight line is only direct proportion if it goes through the origin: $y = 3x + 2$ is linear, but $y$ is not directly proportional to $x$.",
+    },
     "Points of intersection": {
       points: [
         "The graphs of $y = f(x)$ and $y = g(x)$ meet where $f(x) = g(x)$, so the number of meeting points on a sketch is the number of real solutions of that equation.",

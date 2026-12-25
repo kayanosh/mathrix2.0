@@ -7,9 +7,16 @@
  *   Mock paper        – one of a board's A-level papers: questions from the strands
  *                       that paper examines, to its marks, in a few versions.
  *   Year 12 mock      – AS content only: a Pure paper and a Statistics and Mechanics paper.
+ *   Edexcel AS mock   – AS content only, in the structure of Edexcel's 8MA0 papers.
+ *
+ * Which questions are in each mock is kept in mock-papers.generated.json
+ * (scripts/build-alevel-mocks.ts), so a paper printed today is still the same
+ * paper when it's marked online later, however many questions the bank gains.
  *
  * Pure: the same inputs always give the same paper.
  */
+import MOCK_PAPERS from "@/lib/alevel/mock-papers.generated.json";
+import { BOARD_SLUGS, type BoardSlug } from "@/lib/alevel/boards";
 import type { ALevelQuestion } from "@/lib/alevel/question";
 import { ALEVEL_TOPICS, BOARD_PAPERS, type ALevelBoard, type ALevelStrand, type ALevelTopic } from "@/lib/alevel/syllabus";
 
@@ -125,8 +132,52 @@ export function chooseQuestions(questions: ALevelQuestion[], topicIds: string[],
   return picked.sort((a, b) => a.marks - b.marks);
 }
 
-export type BoardSlug = "aqa" | "edexcel" | "ocr-a" | "ocr-b-mei";
-export const BOARD_SLUGS: Record<BoardSlug, ALevelBoard> = { aqa: "AQA", edexcel: "Edexcel", "ocr-a": "OCR A", "ocr-b-mei": "OCR B (MEI)" };
+/**
+ * The same choice brought up to exactly `target` marks, by swapping one
+ * question (or, failing that, two) for one of the same set worth more. A swap
+ * onto a topic the paper hasn't used is preferred.
+ */
+export function fillToTarget(picked: ALevelQuestion[], questions: ALevelQuestion[], topicIds: string[], target: number): ALevelQuestion[] {
+  const swap = (from: ALevelQuestion[], more: number): ALevelQuestion[] | null => {
+    const spare = questions.filter((q) => topicIds.includes(q.topic) && (q.set === "exam" || q.set === "practice") && !from.includes(q));
+    let best: { out: ALevelQuestion; in: ALevelQuestion; cost: number } | null = null;
+    for (const out of from) {
+      for (const q of spare) {
+        if (q.marks !== out.marks + more) continue;
+        const cost = from.filter((p) => p !== out && p.topic === q.topic).length * 2 + Number(q.set !== out.set);
+        if (!best || cost < best.cost) best = { out, in: q, cost };
+      }
+    }
+    return best && from.map((p) => (p === best!.out ? best!.in : p));
+  };
+  let paper = picked;
+  while (total(paper) < target) {
+    const short = target - total(paper);
+    const next = swap(paper, short) ?? (short > 1 ? swap(paper, 1) : null);
+    if (!next) break;
+    paper = next;
+  }
+  return [...paper].sort((a, b) => a.marks - b.marks);
+}
+
+/** One section of a mock before it's chosen: its strand's topics and its marks. */
+export interface SectionPlan {
+  heading?: string;
+  topicIds: string[];
+  marks: number;
+}
+
+/** A mock's sections: the questions kept for it, or, for a paper not kept yet, chosen now. */
+function mockSections(key: string, plan: SectionPlan[], questions: ALevelQuestion[], random: () => number): PaperSection[] {
+  const kept = (MOCK_PAPERS as Record<string, string[][]>)[key];
+  if (kept) {
+    const byId = new Map(questions.map((q) => [q.id, q]));
+    const sections = kept.map((ids, i) => ({ heading: plan[i]?.heading, questions: ids.flatMap((id) => byId.get(id) ?? []) }));
+    if (sections.length === plan.length && sections.every((s, i) => s.questions.length === kept[i].length)) return sections;
+  }
+  return plan.map((s) => ({ heading: s.heading, questions: fillToTarget(chooseQuestions(questions, s.topicIds, s.marks, random), questions, s.topicIds, s.marks) }));
+}
+
 export const MOCK_VERSIONS = [1, 2, 3] as const;
 
 function topicIdsFor(strand: ALevelStrand, year?: 12 | 13): string[] {
@@ -143,13 +194,12 @@ export function mockPaper(slug: BoardSlug, paperNumber: string, version: number,
   if (!spec) return null;
   const random = seeded(`${slug}|${paperNumber}|${version}`);
   const share = Math.floor(spec.marks / spec.strands.length);
-  const sections: PaperSection[] = spec.strands.map((strand, i) => {
-    const target = i === spec.strands.length - 1 ? spec.marks - share * (spec.strands.length - 1) : share;
-    return {
-      heading: spec.strands.length > 1 ? `Section ${String.fromCharCode(65 + i)}: ${strand}` : undefined,
-      questions: chooseQuestions(questions, topicIdsFor(strand), target, random),
-    };
-  });
+  const plan: SectionPlan[] = spec.strands.map((strand, i) => ({
+    heading: spec.strands.length > 1 ? `Section ${String.fromCharCode(65 + i)}: ${strand}` : undefined,
+    topicIds: topicIdsFor(strand),
+    marks: i === spec.strands.length - 1 ? spec.marks - share * (spec.strands.length - 1) : share,
+  }));
+  const sections = mockSections(`${slug}/${paperNumber}/${version}`, plan, questions, random);
   const marks = sections.reduce((n, s) => n + total(s.questions), 0);
   if (marks === 0) return null;
   return {
@@ -164,16 +214,18 @@ export function mockPaper(slug: BoardSlug, paperNumber: string, version: number,
 
 export type Year12Paper = "pure" | "applied";
 
-/** A Year 12 (AS content) mock: Pure, or Statistics and Mechanics, 80 marks in 1 hour 30. */
+/** An AS-content paper: Pure, or Statistics and Mechanics in two equal sections. */
+const asPlan = (paper: Year12Paper, marks: number): SectionPlan[] =>
+  paper === "pure"
+    ? [{ topicIds: topicIdsFor("Pure", 12), marks }]
+    : [
+        { heading: "Section A: Statistics", topicIds: topicIdsFor("Statistics", 12), marks: marks / 2 },
+        { heading: "Section B: Mechanics", topicIds: topicIdsFor("Mechanics", 12), marks: marks / 2 },
+      ];
+
+/** A Year 12 (AS content) mock for any board: Pure, or Statistics and Mechanics, 80 marks in 1 hour 30. */
 export function year12Mock(paper: Year12Paper, version: number, questions: ALevelQuestion[]): ALevelPaper | null {
-  const random = seeded(`y12|${paper}|${version}`);
-  const sections: PaperSection[] =
-    paper === "pure"
-      ? [{ questions: chooseQuestions(questions, topicIdsFor("Pure", 12), 80, random) }]
-      : [
-          { heading: "Section A: Statistics", questions: chooseQuestions(questions, topicIdsFor("Statistics", 12), 40, random) },
-          { heading: "Section B: Mechanics", questions: chooseQuestions(questions, topicIdsFor("Mechanics", 12), 40, random) },
-        ];
+  const sections = mockSections(`year-12/${paper}/${version}`, asPlan(paper, 80), questions, seeded(`y12|${paper}|${version}`));
   const marks = sections.reduce((n, s) => n + total(s.questions), 0);
   if (marks === 0) return null;
   return {
@@ -186,13 +238,50 @@ export function year12Mock(paper: Year12Paper, version: number, questions: ALeve
   };
 }
 
-/** A mock from its address: /a-level/mock/<board>/<paper>?v=<version>, or /a-level/mock/year-12/<pure|applied>. */
+/** Edexcel's AS papers (8MA0): Paper 1, Pure, 100 marks in 2 hours; Paper 2, Statistics and Mechanics, 60 marks in 1 hour 15. */
+export const EDEXCEL_AS_PAPERS = [
+  { paper: "1", kind: "pure", name: "Pure Mathematics", marks: 100, minutes: 120 },
+  { paper: "2", kind: "applied", name: "Statistics and Mechanics", marks: 60, minutes: 75 },
+] as const;
+
+/** The address of the Edexcel AS mocks: /a-level/mock/edexcel-as/<1|2>?v=<version>. */
+export const EDEXCEL_AS_SLUG = "edexcel-as";
+
+export function edexcelAsMock(paperNumber: string, version: number, questions: ALevelQuestion[]): ALevelPaper | null {
+  const spec = EDEXCEL_AS_PAPERS.find((p) => p.paper === paperNumber);
+  if (!spec) return null;
+  const sections = mockSections(`${EDEXCEL_AS_SLUG}/${paperNumber}/${version}`, asPlan(spec.kind, spec.marks), questions, seeded(`${EDEXCEL_AS_SLUG}|${paperNumber}|${version}`));
+  const marks = sections.reduce((n, s) => n + total(s.questions), 0);
+  if (marks === 0) return null;
+  return {
+    title: `Edexcel AS ${spec.name} (Paper ${spec.paper}): mock ${version}`,
+    kicker: "AS Maths · Edexcel 8MA0 · Mock paper",
+    sections,
+    totalMarks: marks,
+    minutes: spec.minutes,
+    calculator: true,
+  };
+}
+
+/** Every mock there is, as its address's parts. */
+export function allMocks(): Array<{ board: string; paper: string; version: number; marks: number }> {
+  const papers = [
+    ...(Object.entries(BOARD_SLUGS) as Array<[BoardSlug, ALevelBoard]>).flatMap(([board, name]) => BOARD_PAPERS[name].papers.map((p) => ({ board: board as string, paper: p.paper, marks: p.marks }))),
+    { board: "year-12", paper: "pure", marks: 80 },
+    { board: "year-12", paper: "applied", marks: 80 },
+    ...EDEXCEL_AS_PAPERS.map((p) => ({ board: EDEXCEL_AS_SLUG, paper: p.paper as string, marks: p.marks as number })),
+  ];
+  return papers.flatMap((p) => MOCK_VERSIONS.map((version) => ({ ...p, version })));
+}
+
+/** A mock from its address: /a-level/mock/<board>/<paper>?v=<version>, /a-level/mock/year-12/<pure|applied> or /a-level/mock/edexcel-as/<1|2>. */
 export function buildMock(board: string, paper: string, requestedVersion: number, questions: ALevelQuestion[]): { built: ALevelPaper | null; version: number } | null {
   const version = (MOCK_VERSIONS as readonly number[]).includes(requestedVersion) ? requestedVersion : 1;
   if (board === "year-12") {
     if (paper !== "pure" && paper !== "applied") return null;
     return { built: year12Mock(paper, version, questions), version };
   }
+  if (board === EDEXCEL_AS_SLUG) return { built: edexcelAsMock(paper, version, questions), version };
   if (!(board in BOARD_SLUGS)) return null;
   return { built: mockPaper(board as BoardSlug, paper, version, questions), version };
 }

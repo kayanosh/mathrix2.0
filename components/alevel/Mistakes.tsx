@@ -13,6 +13,7 @@ import PracticeWhiteboardModal from "@/components/PracticeWhiteboardModal";
 import ProgressRing from "@/components/alevel/ProgressRing";
 import QuestionCard, { whiteboardRequest } from "@/components/alevel/QuestionCard";
 import type { ALevelQuestion } from "@/lib/alevel/question";
+import { myBoardName } from "@/lib/alevel/my-board";
 import { fromJson } from "@/lib/alevel/questions/generated/from-json";
 import { loadALevelProgress, recordALevelAnswer } from "@/lib/alevel/progress";
 import { alevelTopicById, type ALevelTopic } from "@/lib/alevel/syllabus";
@@ -21,7 +22,7 @@ import type { Mistake } from "@/lib/alevel/mistakes";
 
 type Item = Mistake & { question: ALevelQuestion };
 type Load = { kind: "loading" } | { kind: "failed" } | { kind: "ready"; items: Item[]; signedIn: boolean; answered: boolean };
-type Board = { question: string; mode: "teach" | "solve"; subtopics: string[]; answerRef?: string; topic: string };
+type Board = { question: string; mode: "teach" | "solve" | "hint"; subtopics: string[]; answerRef?: string; studentAnswer?: string; topic: string };
 
 function ago(iso: string | null): string | null {
   if (!iso) return null;
@@ -204,7 +205,7 @@ export default function Mistakes() {
                           number={items.indexOf(m) + 1}
                           alreadyRight={false}
                           onResult={(right) => answer(m, right)}
-                          onAsk={() => setWhiteboard({ ...whiteboardRequest(m.question), topic: topic.name })}
+                          onAsk={(how) => setWhiteboard({ ...whiteboardRequest(m.question, how), topic: topic.name })}
                           note={
                             <p className="flex flex-wrap items-center gap-x-1.5 text-xs text-gray-500">
                               {fixed.has(m.id) ? (
@@ -270,6 +271,8 @@ export default function Mistakes() {
             topic={whiteboard.topic}
             subtopics={whiteboard.subtopics}
             answerRef={whiteboard.answerRef}
+            studentAnswer={whiteboard.studentAnswer}
+            board={myBoardName()}
             onClose={() => setWhiteboard(null)}
           />
         )}
