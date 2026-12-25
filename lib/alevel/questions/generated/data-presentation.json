@@ -1391,7 +1391,7 @@
     }
    ],
    "axes": {
-    "x": "t (minutes)",
+    "x": "t",
     "y": "C"
    },
    "ticks": true

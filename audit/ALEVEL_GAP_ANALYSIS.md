@@ -86,3 +86,28 @@ These are in the brief's lists but not where the brief puts them. Nothing should
 6. Full tests, type check, lint and production build.
 
 No database change is needed, and nothing touches payments.
+
+## Found while implementing
+
+- **28 (class 3, tutor).** "Teach me" matched A-level topics to GCSE lesson plans and pictures by name. "Graphs and transformations" got GCSE shape transformations, "Equations and inequalities" got linear equations and "Constant acceleration" got rates of change. A-level lessons now have their own plan and their own saved copies.
+
+## After implementation
+
+| # | Result |
+| --- | --- |
+| 1, 2, 5, 6, 16, 17 | Done: six new lessons with worked examples and questions |
+| 3, 4, 7 to 15 | Done: lessons extended where needed, questions added. All 237 subtopics have warm-up, practice and exam-style questions |
+| 18, 19 | Done: Edexcel AS Papers 1 and 2, three versions each. All 48 mocks match their stated marks and are frozen, so new questions can't change a printed paper |
+| 20, 23 | Done: Pure, Statistics and Mechanics diagnostics for each year, and a GCSE-readiness check |
+| 21 | Done: `/a-level/exam-technique` |
+| 22 | Done: 94 Challenge questions, two a topic, at `/a-level/challenge`. They never count against a grade |
+| 24, 25 | Done: objectives, prerequisites, quick check, lesson status and levels, all worked out from existing answers |
+| 26, 27, 28 | Done: the level, the plan and the student context; also hints, and help with the student's own wrong answer |
+
+156 questions were added (62 for the gaps, 94 Challenge), 1,858 in all. Each was solved again without sight of the answer, and all 156 agreed.
+
+**Still open**
+- A maths teacher has not reviewed the lessons, questions or grade placements.
+- `scripts/sql/alevel-exams.sql` has not been run, so exam attempts stay in the browser.
+- 73 OCR past papers have no worked answers yet.
+- The large data set lesson covers Edexcel's in detail; for other boards it only says that theirs differ.

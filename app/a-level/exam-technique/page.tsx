@@ -113,35 +113,35 @@ export default function ALevelExamTechniquePage() {
 
         <Card title="Your papers">
           <div className="overflow-x-auto rounded-2xl border border-gray-200">
-            <table className="w-full min-w-[34rem] text-left text-sm">
+            <table className="w-full text-left text-sm sm:min-w-[34rem]">
               <thead className="bg-gray-50 text-gray-600">
                 <tr>
-                  <th className="px-4 py-2.5 font-semibold">Board</th>
-                  <th className="px-4 py-2.5 font-semibold">Paper</th>
-                  <th className="px-4 py-2.5 font-semibold">Marks</th>
-                  <th className="px-4 py-2.5 font-semibold">Time</th>
+                  <th className="px-2.5 py-2.5 font-semibold sm:px-4">Board</th>
+                  <th className="px-2.5 py-2.5 font-semibold sm:px-4">Paper</th>
+                  <th className="px-2.5 py-2.5 font-semibold sm:px-4">Marks</th>
+                  <th className="px-2.5 py-2.5 font-semibold sm:px-4">Time</th>
                 </tr>
               </thead>
               <tbody>
                 {EDEXCEL_AS_PAPERS.map((p) => (
                   <tr key={`as-${p.paper}`} className="border-t border-gray-100">
-                    <td className="px-4 py-2 text-gray-600">Edexcel AS 8MA0</td>
-                    <td className="px-4 py-2 font-medium">
+                    <td className="px-2.5 py-2 sm:px-4 text-gray-600">Edexcel AS 8MA0</td>
+                    <td className="px-2.5 py-2 sm:px-4 font-medium">
                       Paper {p.paper}: {p.name}
                     </td>
-                    <td className="px-4 py-2">{p.marks}</td>
-                    <td className="px-4 py-2">{time(p.minutes)}</td>
+                    <td className="px-2.5 py-2 sm:px-4">{p.marks}</td>
+                    <td className="px-2.5 py-2 sm:px-4">{time(p.minutes)}</td>
                   </tr>
                 ))}
                 {ALEVEL_BOARDS.flatMap((b) =>
                   BOARD_PAPERS[b].papers.map((p) => (
                     <tr key={`${b}-${p.paper}`} className="border-t border-gray-100">
-                      <td className="px-4 py-2 text-gray-600">
+                      <td className="px-2.5 py-2 sm:px-4 text-gray-600">
                         {b} {BOARD_PAPERS[b].code}
                       </td>
-                      <td className="px-4 py-2 font-medium">{p.name.startsWith("Paper") ? `${p.name}: ${p.strands.join(" and ")}` : `Paper ${p.paper}: ${p.name}`}</td>
-                      <td className="px-4 py-2">{p.marks}</td>
-                      <td className="px-4 py-2">{time(p.minutes)}</td>
+                      <td className="px-2.5 py-2 sm:px-4 font-medium">{p.name.startsWith("Paper") ? `${p.name}: ${p.strands.join(" and ")}` : `Paper ${p.paper}: ${p.name}`}</td>
+                      <td className="px-2.5 py-2 sm:px-4">{p.marks}</td>
+                      <td className="px-2.5 py-2 sm:px-4">{time(p.minutes)}</td>
                     </tr>
                   )),
                 )}
