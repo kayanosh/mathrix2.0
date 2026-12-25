@@ -1,5 +1,5 @@
 import { estimateGrade, boundaryShares, BOUNDARIES } from "@/lib/alevel/boundaries";
-import { markPaper, markQuestion, maxSelfMarks, shorten } from "@/lib/alevel/exam-marking";
+import { BATCH_CHARS, BATCH_QUESTIONS, PAGES, markingBatches, markPaper, markQuestion, shorten, type ExaminerMark } from "@/lib/alevel/exam-marking";
 import { cleanAttempt, mergeAttempts } from "@/lib/alevel/exam-attempts";
 import { onlineTopicExam, buildMock, ONLINE_TOPIC_MARKS } from "@/lib/alevel/exams";
 import { ALEVEL_QUESTIONS, alevelQuestionById } from "@/lib/alevel/questions";
@@ -34,25 +34,39 @@ describe("grade boundaries", () => {
 describe("marking a paper sat online", () => {
   const typed = q("differentiation-y12-w1");
 
-  it("gives every mark to a right answer, and method marks the student gives themself to a wrong one", () => {
-    expect(markQuestion(typed, { typed: "12x^2 - 10x" })).toMatchObject({ outcome: "right", marks: typed.marks, needsSelfMark: false });
-    expect(markQuestion(typed, { typed: "12x^2" })).toMatchObject({ outcome: "wrong", marks: 0, needsSelfMark: true });
-    // At most one fewer than full marks: the answer mark needs the right answer.
-    expect(markQuestion(typed, { typed: "12x^2", selfMarks: 99 }).marks).toBe(typed.marks - 1);
-    expect(maxSelfMarks(typed)).toBe(typed.marks - 1);
+  const marked = (...got: boolean[]): ExaminerMark => ({ lines: got.map((g) => ({ got: g, for: "a step" })), feedback: "" });
+
+  it("gives every mark to a right answer at once, and sends the rest to be marked", () => {
+    expect(markQuestion(typed, { typed: "12x^2 - 10x" })).toMatchObject({ outcome: "right", marks: typed.marks });
+    expect(markQuestion(typed, { typed: "12x^2" })).toMatchObject({ outcome: "waiting", marks: 0 });
+    expect(markQuestion(typed, { typed: "12x^2", marked: marked(true, false) })).toMatchObject({ outcome: "marked", marks: 1 });
+    // A mark the student gave themself, from before, counts for nothing.
+    expect(markQuestion(typed, { typed: "12x^2", selfMarks: 1 } as never)).toMatchObject({ outcome: "waiting", marks: 0 });
   });
 
-  it("lets a proof be marked up to full marks against the model answer", () => {
-    const proof = ALEVEL_QUESTIONS.find((x) => x.accept.kind === "self")!;
-    expect(maxSelfMarks(proof)).toBe(proof.marks);
-    expect(markQuestion(proof, { typed: "written on paper", selfMarks: proof.marks }).marks).toBe(proof.marks);
+  it("scores a question left blank 0, unless its working may be on a page", () => {
+    expect(markQuestion(typed, undefined).outcome).toBe("blank");
+    expect(markQuestion(typed, { typed: " ", working: "4 x 3 = 12" }).outcome).toBe("waiting");
+    expect(markQuestion(typed, undefined, { [typed.id]: ["photo"] }).outcome).toBe("waiting");
+    expect(markQuestion(typed, undefined, { [PAGES]: ["page"] }).outcome).toBe("waiting");
+  });
+
+  it("sends a few questions at a time, never more than a request can hold", () => {
+    const item = (id: string, photo = 0) => ({ id, number: 1, typed: "1", working: "", photos: photo ? ["x".repeat(photo)] : [] });
+    expect(markingBatches(Array.from({ length: 9 }, (_, i) => item(`q${i}`))).map((b) => b.length)).toEqual([4, 4, 1]);
+    const heavy = markingBatches(Array.from({ length: 6 }, (_, i) => item(`q${i}`, 990_000)), Array(8).fill("p".repeat(250_000)));
+    expect(heavy.flat()).toHaveLength(6);
+    for (const b of heavy) {
+      expect(b.length).toBeLessThanOrEqual(BATCH_QUESTIONS);
+      expect(2_000_000 + b.reduce((n, i) => n + i.photos[0].length + 1, 0)).toBeLessThanOrEqual(BATCH_CHARS);
+    }
   });
 
   it("adds up a paper, worst topic first, with a grade estimate", () => {
     const a = q("differentiation-y12-w1");
     const b = q("moments-w1");
     const paper: ALevelPaper = { title: "t", kicker: "k", sections: [{ questions: [a, b] }], totalMarks: a.marks + b.marks, minutes: 20, calculator: true };
-    const result = markPaper(paper, { [a.id]: { typed: "12x^2 - 10x" }, [b.id]: { typed: "1", selfMarks: 0 } });
+    const result = markPaper(paper, { [a.id]: { typed: "12x^2 - 10x" }, [b.id]: { typed: "1", marked: marked(false) } });
     expect(result.score).toBe(a.marks);
     expect(result.total).toBe(a.marks + b.marks);
     expect(result.byTopic[0].topic).toBe("moments");

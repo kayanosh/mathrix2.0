@@ -35,10 +35,10 @@ export default function ALevelMocksPage() {
         <p className="text-sm font-semibold text-indigo-600">A-level Maths</p>
         <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-gray-900">Mock papers</h1>
         <p className="mt-2 max-w-2xl text-gray-600">
-          Timed papers in your board&apos;s format, built from Mathrix&apos;s checked questions. Sit one online and it&apos;s marked for you, with
-          a grade estimate on this year&apos;s grade boundaries and the topics to work on; or print it, with its answer sheet. Every paper
-          comes in three versions, so you can sit it again with different questions. For each topic on its own, use the end-of-topic exam
-          on its page.
+          Timed papers in your board&apos;s format, built from Mathrix&apos;s checked questions. Sit one online, or print it and photograph
+          your pages: Mr Mathrix marks it, method marks included, with a grade estimate on this year&apos;s grade boundaries and the topics
+          to work on. Every paper comes in three versions, so you can sit it again with different questions. For each topic on its own, use
+          the end-of-topic exam on its page.
         </p>
 
         <YearSections

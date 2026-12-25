@@ -34,7 +34,7 @@ export default async function ALevelMockPage(props: Params) {
             `Allow ${built.minutes === 120 ? "2 hours" : `${built.minutes} minutes`}. You may use a calculator.`,
             "Answer every question, in any order. Show all your working: most of the marks are for the method.",
             "Use g = 9.8 m s⁻² where a value is needed.",
-            "When you finish, mark your answers with the answer sheet and add up your score.",
+            "Number every answer. When you finish, open this paper online on Mathrix, choose \"Done it on paper?\" and photograph your pages: Mr Mathrix marks it for you.",
           ]}
         />
       </Suspense>

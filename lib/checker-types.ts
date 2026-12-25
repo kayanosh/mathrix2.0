@@ -17,4 +17,6 @@ export interface CheckRequest {
   system: string;
   input: CheckerInput[];
   maxTokens?: number;
+  /** Ask for the reply as JSON, where the model has a setting for it. */
+  json?: boolean;
 }

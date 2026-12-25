@@ -1,12 +1,12 @@
 /**
  * Marking an A-level paper sat online (components/alevel/OnlineExam.tsx).
  *
- * A typed final answer the question's own rule marks right earns every mark.
- * A wrong or missing one can still earn method marks, as in the real exam:
- * the student reads the worked solution and gives themselves the marks their
- * working earned, up to one fewer than the question is worth. A proof or
- * explanation (marked "self") is marked against the model answer, up to full
- * marks. The paper's score, its topics and a grade estimate follow.
+ * The student never gives themselves a mark. A typed final answer the
+ * question's own rule marks right earns every mark at once. Everything else
+ * with any work in it, typed or photographed, goes to Mr Mathrix
+ * (lib/alevel/examiner.ts), who marks it as an examiner would: a mark at a
+ * time, method marks included. A question left blank scores 0. The paper's
+ * score, its topics and a grade estimate follow.
  *
  * Pure: the page and the tests share it.
  */
@@ -16,23 +16,43 @@ import type { ALevelPaper } from "@/lib/alevel/exams";
 import type { ALevelQuestion } from "@/lib/alevel/question";
 import type { ALevelBoard } from "@/lib/alevel/syllabus";
 
-export interface ExamAnswer {
-  /** What the student typed (or wrote, for a proof). */
-  typed: string;
-  /** Marks they gave themselves for method, after reading the working. */
-  selfMarks?: number;
-  flagged?: boolean;
+/** One of a question's marks: whether it was earned, and what for. */
+export interface MarkLine {
+  got: boolean;
+  for: string;
 }
 
-export type QuestionOutcome = "right" | "self" | "wrong" | "blank";
+/** A question as Mr Mathrix marked it: one line for each mark it is worth. */
+export interface ExaminerMark {
+  lines: MarkLine[];
+  /** A sentence or two to the student: what cost marks, and how to earn them. */
+  feedback: string;
+  /** The photo of the working couldn't be read. */
+  unreadable?: boolean;
+}
+
+export interface ExamAnswer {
+  /** The final answer typed (or the whole answer, for a proof). */
+  typed: string;
+  /** Working typed out, where it isn't photographed. */
+  working?: string;
+  flagged?: boolean;
+  marked?: ExaminerMark;
+}
+
+export type QuestionOutcome = "right" | "marked" | "blank" | "waiting";
 
 export interface QuestionResult {
   question: ALevelQuestion;
   outcome: QuestionOutcome;
   marks: number;
-  /** Whether the student still has to give themselves marks for this one. */
-  needsSelfMark: boolean;
 }
+
+/** The working photographed: by question id, and whole pages (any questions) under PAGES. */
+export type ExamPhotos = Record<string, string[]>;
+export const PAGES = "pages";
+export const MAX_PHOTOS = 3;
+export const MAX_PAGES = 12;
 
 /** Every question in a paper, in order. */
 export const paperQuestions = (paper: ALevelPaper) => paper.sections.flatMap((s) => s.questions);
@@ -47,23 +67,18 @@ export function autoRight(q: ALevelQuestion, typed: string): boolean {
   }
 }
 
-/** The most a student may give themselves: full marks for a proof, one fewer than full for a wrong final answer. */
-export function maxSelfMarks(q: ALevelQuestion): number {
-  return q.accept.kind === "self" ? q.marks : Math.max(0, q.marks - 1);
+/** Is there anything of the student's to mark for this question? Whole pages may hold any of them. */
+export function hasWork(q: ALevelQuestion, answer: ExamAnswer | undefined, photos: ExamPhotos = {}): boolean {
+  return !!(answer?.typed?.trim() || answer?.working?.trim() || photos[q.id]?.length || photos[PAGES]?.length);
 }
 
-export function markQuestion(q: ALevelQuestion, answer: ExamAnswer | undefined): QuestionResult {
-  const typed = answer?.typed ?? "";
-  if (autoRight(q, typed)) return { question: q, outcome: "right", marks: q.marks, needsSelfMark: false };
-  const self = answer?.selfMarks;
-  const given = typeof self === "number" ? Math.max(0, Math.min(maxSelfMarks(q), Math.round(self))) : 0;
-  const blank = !typed.trim();
-  return {
-    question: q,
-    outcome: q.accept.kind === "self" && given > 0 ? "self" : blank ? "blank" : given > 0 ? "self" : "wrong",
-    marks: given,
-    needsSelfMark: typeof self !== "number",
-  };
+export function markQuestion(q: ALevelQuestion, answer: ExamAnswer | undefined, photos: ExamPhotos = {}): QuestionResult {
+  if (autoRight(q, answer?.typed ?? "")) return { question: q, outcome: "right", marks: q.marks };
+  if (answer?.marked) {
+    const marks = Math.min(q.marks, answer.marked.lines.filter((l) => l.got).length);
+    return { question: q, outcome: "marked", marks };
+  }
+  return { question: q, outcome: hasWork(q, answer, photos) ? "waiting" : "blank", marks: 0 };
 }
 
 export interface PaperResult {
@@ -76,8 +91,12 @@ export interface PaperResult {
   grade: GradeEstimate;
 }
 
-export function markPaper(paper: ALevelPaper, answers: Record<string, ExamAnswer>, opts: { level?: Level; board?: ALevelBoard | null } = {}): PaperResult {
-  const results = paperQuestions(paper).map((q) => markQuestion(q, answers[q.id]));
+export function markPaper(
+  paper: ALevelPaper,
+  answers: Record<string, ExamAnswer>,
+  opts: { level?: Level; board?: ALevelBoard | null; photos?: ExamPhotos } = {},
+): PaperResult {
+  const results = paperQuestions(paper).map((q) => markQuestion(q, answers[q.id], opts.photos));
   const score = results.reduce((n, r) => n + r.marks, 0);
   const total = results.reduce((n, r) => n + r.question.marks, 0);
   const topics = new Map<string, { score: number; total: number }>();
@@ -105,4 +124,38 @@ export function shorten(text: string, n: number): string {
   // An odd number of $ means the cut is inside maths: end before that piece.
   if ((cut.match(/\$/g) ?? []).length % 2 === 1) cut = cut.slice(0, cut.lastIndexOf("$"));
   return `${cut.trimEnd()}…`;
+}
+
+/** One question as it is sent to be marked. */
+export interface ToMark {
+  id: string;
+  /** Its number on the paper, to find it on a page of working. */
+  number: number;
+  typed: string;
+  working: string;
+  photos: string[];
+}
+
+/** Questions to a request: few enough to mark carefully, and to come back in good time. */
+export const BATCH_QUESTIONS = 4;
+/** The most a request may hold, in characters: the server takes 4.5 MB. */
+export const BATCH_CHARS = 4_200_000;
+
+/** Split what is to be marked into requests. Whole pages of working go with every one. */
+export function markingBatches(items: ToMark[], pages: string[] = []): ToMark[][] {
+  const base = pages.reduce((n, p) => n + p.length, 0);
+  const size = (i: ToMark) => i.typed.length + i.working.length + i.photos.reduce((n, p) => n + p.length, 0);
+  const out: ToMark[][] = [];
+  let room = 0;
+  for (const item of items) {
+    const last = out[out.length - 1];
+    if (last && last.length < BATCH_QUESTIONS && size(item) <= room) {
+      last.push(item);
+      room -= size(item);
+    } else {
+      out.push([item]);
+      room = BATCH_CHARS - base - size(item);
+    }
+  }
+  return out;
 }

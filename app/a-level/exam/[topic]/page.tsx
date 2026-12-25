@@ -28,7 +28,7 @@ export default async function ALevelTopicExamPage({ params }: { params: Promise<
           instructions={[
             "Answer every question in the time given, as you would in the real exam.",
             "Show all your working: most of the marks are for the method.",
-            "When you finish, mark your answers with the answer sheet and add up your score.",
+            "Number every answer. When you finish, open this paper online on Mathrix, choose \"Done it on paper?\" and photograph your pages: Mr Mathrix marks it for you.",
           ]}
         />
       </Suspense>

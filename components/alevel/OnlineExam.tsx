@@ -4,30 +4,46 @@
  * An A-level paper sat on screen, timed, then marked (lib/alevel/exam-marking.ts):
  *
  *   intro    – the paper, its time and marks, and how it is marked
- *   sitting  – one question at a time, with a timer, a palette and flags
- *   review   – what is answered, blank or flagged, before finishing
- *   marking  – typed answers are marked at once; for the rest the student
- *              reads the answer and the worked solution, and gives themselves
- *              the method marks they earned
- *   results  – the score, a grade estimate on this year's boundaries, the
- *              topics to work on; the result is kept, and the answers go into
- *              the learning record
+ *   sitting  – one question at a time, with a timer, a palette and flags;
+ *              working is typed or photographed beside each answer
+ *   review   – what is answered, blank or flagged, before finishing, and where
+ *              whole pages of working are added (or a paper done on paper)
+ *   marking  – right answers are marked at once and Mr Mathrix marks the rest,
+ *              method marks included (app/api/alevel/mark-exam). The student
+ *              never marks their own paper: if marking fails, it is tried again
+ *   results  – the score, a grade estimate on this year's boundaries, how each
+ *              question was marked, the topics to work on; the result is kept,
+ *              and the answers go into the learning record
  *
- * Answers are kept in this browser as they are typed, so a refresh doesn't
- * lose them.
+ * Answers and photos are kept in this browser as they are added, so a refresh
+ * doesn't lose them.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Calculator, Check, ClipboardCheck, Clock, Flag, ListOrdered, Printer, RotateCcw, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Calculator, Camera, Check, ClipboardCheck, Clock, Flag, Printer, RotateCcw, X } from "lucide-react";
 import InlineMath from "@/components/InlineMath";
 import ALevelDiagram from "@/components/alevel/ALevelDiagram";
+import ExamMarkedQuestion from "@/components/alevel/ExamMarkedQuestion";
+import ExamPhotoPicker from "@/components/alevel/ExamPhotoPicker";
 import ProgressRing from "@/components/alevel/ProgressRing";
 import { HINTS } from "@/components/alevel/QuestionCard";
 import { GRADE_COLOUR, type ALevelGrade } from "@/lib/alevel/grades";
 import type { ALevelPaper } from "@/lib/alevel/exams";
 import type { Level } from "@/lib/alevel/boundaries";
 import type { ALevelBoard } from "@/lib/alevel/syllabus";
-import { autoRight, markPaper, maxSelfMarks, paperQuestions, shorten, type ExamAnswer } from "@/lib/alevel/exam-marking";
+import {
+  MAX_PAGES,
+  MAX_PHOTOS,
+  PAGES,
+  markingBatches,
+  markPaper,
+  markQuestion,
+  paperQuestions,
+  type ExamAnswer,
+  type ExaminerMark,
+  type ExamPhotos,
+} from "@/lib/alevel/exam-marking";
+import { clearPhotos, loadPhotos, savePhotos } from "@/lib/alevel/exam-photos";
 import { saveAttempt } from "@/lib/alevel/exam-attempts";
 import { recordAnswers } from "@/lib/learning-client";
 import { loadALevelProgress, recordALevelAnswer } from "@/lib/alevel/progress";
@@ -53,35 +69,23 @@ function clock(seconds: number): string {
   return `${h ? `${h}:` : ""}${String(m).padStart(h ? 2 : 1, "0")}:${String(sec).padStart(2, "0")}`;
 }
 
-/** A question's worked solution, loaded when it's needed for marking. */
-function Working({ id }: { id: string }) {
-  const [steps, setSteps] = useState<string[] | null | "none">(null);
-  useEffect(() => {
-    let cancelled = false;
-    void (async () => {
-      try {
-        const res = await fetch(`/api/alevel/solution?id=${encodeURIComponent(id)}`);
-        const data = await res.json().catch(() => ({}));
-        if (!cancelled) setSteps(res.ok && Array.isArray(data.steps) ? (data.steps as string[]) : "none");
-      } catch {
-        if (!cancelled) setSteps("none");
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [id]);
-  if (steps === null) return <p className="text-sm text-gray-500">Loading the working…</p>;
-  if (steps === "none") return null;
-  return (
-    <ol className="mt-1 list-decimal list-inside space-y-1 text-sm text-gray-800 marker:text-gray-400">
-      {steps.map((s, i) => (
-        <li key={i}>
-          <InlineMath text={s} />
-        </li>
-      ))}
-    </ol>
+/** The biggest a photo may be when sent, in characters: a request holds a question's photos and every whole page. */
+const PHOTO_CHARS = 330_000;
+const PAGE_CHARS = 250_000;
+/** Marking requests at once. */
+const AT_ONCE = 3;
+
+/** A paper finished before Mr Mathrix marked them holds the student's own marks: shown as they were. */
+function readSaved(raw: string): Saved {
+  const saved = { ...fresh(), ...(JSON.parse(raw) as Saved) };
+  if (!saved.recorded) return saved;
+  const answers = Object.fromEntries(
+    Object.entries(saved.answers as Record<string, ExamAnswer & { selfMarks?: number }>).map(([id, a]) => [
+      id,
+      a.marked || typeof a.selfMarks !== "number" ? a : { ...a, marked: { lines: Array.from({ length: a.selfMarks }, () => ({ got: true, for: "" })), feedback: "" } },
+    ]),
   );
+  return { ...saved, answers };
 }
 
 export default function OnlineExam({
@@ -113,20 +117,35 @@ export default function OnlineExam({
   const storeKey = `mathrix_alevel_exam:${path}`;
   const [state, setState] = useState<Saved>(fresh);
   const [now, setNow] = useState(() => Date.now());
+  const [photos, setPhotos] = useState<ExamPhotos>({});
+  // The latest photos, so one still being made ready can't overwrite another added since.
+  const latestPhotos = useRef<ExamPhotos>({});
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
   const loaded = useRef(false);
+  const mounted = useRef(false);
 
   // Pick up a paper part-way through (or finished) in this browser.
   useEffect(() => {
     const first = setTimeout(() => {
       try {
         const raw = localStorage.getItem(storeKey);
-        if (raw) setState({ ...fresh(), ...(JSON.parse(raw) as Saved) });
+        if (raw) setState(readSaved(raw));
       } catch {
         /* nothing saved */
       }
       loaded.current = true;
+      void loadPhotos(storeKey).then((saved) => {
+        if (!mounted.current) return;
+        latestPhotos.current = { ...saved, ...latestPhotos.current };
+        setPhotos(latestPhotos.current);
+      });
     }, 0);
-    return () => clearTimeout(first);
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      clearTimeout(first);
+    };
   }, [storeKey]);
   useEffect(() => {
     if (!loaded.current) return;
@@ -149,29 +168,41 @@ export default function OnlineExam({
   const limit = paper.minutes * 60;
   const elapsed = state.startedAt ? Math.max(0, ((state.finishedAt ?? now) - state.startedAt) / 1000) : 0;
   const left = limit - elapsed;
-  const result = useMemo(() => markPaper(paper, state.answers, { level, board }), [paper, state.answers, level, board]);
-  const answered = (id: string) => !!state.answers[id]?.typed?.trim();
-  const toMark = result.results.filter((r) => !autoRight(r.question, state.answers[r.question.id]?.typed ?? ""));
+  const result = useMemo(() => markPaper(paper, state.answers, { level, board, photos }), [paper, state.answers, level, board, photos]);
+  const answered = (id: string) => !!(state.answers[id]?.typed?.trim() || state.answers[id]?.working?.trim() || photos[id]?.length);
+  const setPhotosFor = (key: string, list: string[]) => {
+    latestPhotos.current = { ...latestPhotos.current, [key]: list };
+    setPhotos(latestPhotos.current);
+    void savePhotos(storeKey, latestPhotos.current);
+  };
+  const startAgain = () => {
+    setState(fresh());
+    latestPhotos.current = {};
+    setPhotos({});
+    setProblem(null);
+    void clearPhotos(storeKey);
+  };
 
   // Keep the result and send the answers to the learning record, once, as the result is shown.
-  const finish = () => {
+  const finish = (answers: Record<string, ExamAnswer>, finishedAt: number | null) => {
     if (state.recorded) return set({ phase: "results" });
+    const final = markPaper(paper, answers, { level, board, photos });
     saveAttempt({
       kind,
       paper: path,
       title: paper.title,
-      score: result.score,
-      total: result.total,
-      grade: result.grade.grade,
-      minutesUsed: state.startedAt && state.finishedAt ? Math.round((state.finishedAt - state.startedAt) / 60000) : null,
-      byTopic: result.byTopic,
+      score: final.score,
+      total: final.total,
+      grade: final.grade.grade,
+      minutesUsed: state.startedAt && finishedAt ? Math.round((finishedAt - state.startedAt) / 60000) : null,
+      byTopic: final.byTopic,
       at: new Date().toISOString(),
     });
     // Into this browser's practice too, for the grade and the mistakes list when signed out.
     let progress = loadALevelProgress();
-    for (const r of result.results) progress = recordALevelAnswer(progress, r.question.id, r.marks === r.question.marks);
+    for (const r of final.results) progress = recordALevelAnswer(progress, r.question.id, r.marks === r.question.marks);
     recordAnswers(
-      result.results.map((r) => ({
+      final.results.map((r) => ({
         topicKey: `alevel:${r.question.topic}`,
         source: "alevel_practice" as const,
         correct: r.marks === r.question.marks,
@@ -179,6 +210,55 @@ export default function OnlineExam({
       })),
     );
     set({ phase: "results", recorded: true });
+  };
+
+  /** Have everything still waiting marked, then show the result, unless a photo couldn't be read or marking failed. */
+  const mark = async (from: Record<string, ExamAnswer>, finishedAt: number | null) => {
+    if (busy) return;
+    setBusy(true);
+    setProblem(null);
+    let answers = from;
+    const waiting = () => questions.filter((q) => markQuestion(q, answers[q.id], photos).outcome === "waiting");
+    const pages = photos[PAGES] ?? [];
+    const batches = markingBatches(
+      waiting().map((q) => ({
+        id: q.id,
+        number: questions.indexOf(q) + 1,
+        typed: answers[q.id]?.typed ?? "",
+        working: answers[q.id]?.working ?? "",
+        photos: photos[q.id] ?? [],
+      })),
+      pages,
+    );
+    let message = "";
+    const next = async () => {
+      for (let batch = batches.shift(); batch; batch = batches.shift()) {
+        try {
+          const res = await fetch("/api/alevel/mark-exam", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ questions: batch, pages }),
+          });
+          const data = (await res.json().catch(() => ({}))) as { marks?: Record<string, ExaminerMark>; error?: string };
+          if (!res.ok || !data.marks) {
+            if (res.status === 429 && data.error) message = data.error;
+            continue;
+          }
+          for (const [id, marked] of Object.entries(data.marks)) {
+            answers = { ...answers, [id]: { ...(answers[id] ?? { typed: "" }), marked } };
+            answer(id, { marked });
+          }
+        } catch {
+          /* no connection: still waiting, so it can be tried again */
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: AT_ONCE }, next));
+    // Left the page: what is marked is lost, and marking starts again from the saved answers.
+    if (!mounted.current) return;
+    setBusy(false);
+    if (waiting().length) return setProblem(message || "Some questions couldn't be marked just now.");
+    if (!Object.values(answers).some((a) => a.marked?.unreadable)) finish(answers, finishedAt);
   };
 
   // ── Intro ──────────────────────────────────────────────────────────────
@@ -207,10 +287,10 @@ export default function OnlineExam({
         <section className="mt-6 rounded-2xl border border-gray-200 bg-white p-5">
           <h2 className="font-bold text-gray-900">How it works</h2>
           <ul className="mt-2 space-y-2 text-sm leading-relaxed text-gray-700">
-            <li>• Work on paper as you would in the exam, and type each final answer. {paper.calculator ? "You may use a calculator." : "No calculator."} Take g = 9.8 m s⁻² where it&apos;s needed.</li>
+            <li>• Work on paper as you would in the exam. Type each final answer, and add a photo of your working (or type it). {paper.calculator ? "You may use a calculator." : "No calculator."} Take g = 9.8 m s⁻² where it&apos;s needed.</li>
             <li>• Go back and forth between questions, and flag any to come back to. The timer runs, but you can finish after it ends.</li>
-            <li>• When you finish, right answers are marked at once. For the rest you see the answer and the worked solution, and give yourself the method marks your working earned, as an examiner would.</li>
-            <li>• You get your score and a grade estimate on this year&apos;s grade boundaries, and the topics to work on next.</li>
+            <li>• When you finish, Mr Mathrix marks your paper as an examiner would, method marks included, so show your working: a wrong answer with good working still earns marks.</li>
+            <li>• You get your score and a grade estimate on this year&apos;s grade boundaries, how each mark was given, and the topics to work on next.</li>
           </ul>
           <div className="mt-5 flex flex-wrap gap-2">
             <button
@@ -223,6 +303,13 @@ export default function OnlineExam({
               className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700"
             >
               <Clock size={16} /> Start the paper
+            </button>
+            <button
+              type="button"
+              onClick={() => set({ phase: "review" })}
+              className="inline-flex items-center gap-2 rounded-xl border border-indigo-200 px-4 py-2.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-50"
+            >
+              <Camera size={16} /> Done it on paper? Have it marked
             </button>
             <Link href={printHref} className="inline-flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50">
               <Printer size={16} /> Print it instead
@@ -282,21 +369,13 @@ export default function OnlineExam({
         </div>
         <section className="mt-6 rounded-3xl border border-gray-200 bg-white p-5">
           <h2 className="font-bold text-gray-900">Question by question</h2>
+          <p className="mt-1 text-sm text-gray-600">Marked by Mr Mathrix. Open a question to see what each mark was for.</p>
           <ol className="mt-3 divide-y divide-gray-100">
             {result.results.map((r, i) => (
-              <li key={r.question.id} className="flex items-start gap-3 py-2.5 text-sm">
-                <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-bold ${r.marks === r.question.marks ? "bg-green-600 text-white" : r.marks > 0 ? "bg-amber-100 text-amber-900" : "bg-gray-100 text-gray-600"}`}>
-                  {i + 1}
-                </span>
-                <span className="min-w-0 flex-1 text-gray-800">
-                  <InlineMath text={shorten(r.question.question, 160)} />
-                </span>
-                <span className="shrink-0 text-xs font-semibold text-gray-600">
-                  {r.marks}/{r.question.marks}
-                </span>
-              </li>
+              <ExamMarkedQuestion key={r.question.id} result={r} number={i + 1} answer={state.answers[r.question.id]} photos={photos[r.question.id] ?? []} />
             ))}
           </ol>
+          <p className="mt-3 text-xs text-gray-500">Mr Mathrix is an AI and can misjudge a mark. If one looks wrong, check it with your teacher.</p>
         </section>
         <div className="mt-6 flex flex-wrap gap-2">
           {result.byTopic[0] && result.byTopic[0].score < result.byTopic[0].total && (
@@ -306,7 +385,7 @@ export default function OnlineExam({
           )}
           <button
             type="button"
-            onClick={() => setState(fresh())}
+            onClick={startAgain}
             className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50"
           >
             <RotateCcw size={15} /> Sit it again
@@ -321,87 +400,84 @@ export default function OnlineExam({
 
   // ── Marking ────────────────────────────────────────────────────────────
   if (state.phase === "marking") {
-    const done = toMark.every((r) => typeof state.answers[r.question.id]?.selfMarks === "number");
+    const waiting = result.results.filter((r) => r.outcome === "waiting").length;
+    const marked = result.results.length - waiting;
+    const unreadable = result.results.filter((r) => state.answers[r.question.id]?.marked?.unreadable);
     return (
-      <main className="mx-auto max-w-3xl px-4 py-8 sm:py-10">
-        <h1 className="text-2xl font-extrabold text-gray-900">Mark your working</h1>
-        <p className="mt-2 text-gray-600">
-          {result.results.length - toMark.length} of {result.results.length} answers were marked right at once.
-          {toMark.length > 0 && " For each of these, compare your working with the answer and the worked solution, and give yourself the method marks you earned, as an examiner would: a mark for each correct step."}
-        </p>
-        <ol className="mt-5 space-y-4">
-          {toMark.map((r) => {
-            const q = r.question;
-            const a = state.answers[q.id];
-            const max = maxSelfMarks(q);
-            const n = questions.indexOf(q) + 1;
-            return (
-              <li key={q.id} className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5">
-                <p className="text-xs font-semibold text-gray-500">
-                  Question {n} · {q.marks} {q.marks === 1 ? "mark" : "marks"}
-                </p>
-                <div className="mt-1 text-gray-900">
-                  <InlineMath text={q.question} />
-                </div>
-                <ALevelDiagram diagram={q.diagram} />
-                <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                  <div className="rounded-xl bg-gray-50 p-3 text-sm">
-                    <span className="text-xs font-semibold uppercase tracking-wide text-gray-500">Your answer</span>
-                    <p className="mt-1 whitespace-pre-wrap text-gray-800">{a?.typed?.trim() || <span className="text-gray-400">No answer</span>}</p>
-                  </div>
-                  <div className="rounded-xl bg-green-50 p-3 text-sm">
-                    <span className="text-xs font-semibold uppercase tracking-wide text-green-800">{q.accept.kind === "self" ? "Model answer" : "Answer"}</span>
-                    <div className="mt-1 text-gray-900">
-                      <InlineMath text={q.answer} />
-                    </div>
-                  </div>
-                </div>
-                {q.accept.kind !== "self" && (
-                  <details className="mt-2 text-sm">
-                    <summary className="cursor-pointer font-semibold text-indigo-700">
-                      <ListOrdered size={14} className="mr-1 inline" />
-                      Worked solution
-                    </summary>
-                    <Working id={q.id} />
-                  </details>
+      <main className="mx-auto max-w-3xl px-4 py-8 sm:py-12">
+        <section className="rounded-3xl border border-gray-200 bg-white p-6 sm:p-8">
+          {busy ? (
+            <div role="status">
+              <h1 className="text-2xl font-extrabold text-gray-900">Mr Mathrix is marking your paper</h1>
+              <p className="mt-2 text-gray-600">
+                {marked} of {result.results.length} questions marked. It usually takes a minute or two: keep this page open.
+              </p>
+              <div className="mt-5 h-2.5 overflow-hidden rounded-full bg-gray-100">
+                <div className="h-full animate-pulse rounded-full bg-indigo-600" style={{ width: `${Math.max(6, (marked / result.results.length) * 100)}%` }} />
+              </div>
+            </div>
+          ) : waiting > 0 ? (
+            <>
+              <h1 className="text-2xl font-extrabold text-gray-900">{problem ? "Marking isn't finished" : "Carry on marking"}</h1>
+              <p className="mt-2 text-gray-600">
+                {problem ?? "Marking stopped part-way."} {waiting} question{waiting === 1 ? " is" : "s are"} still to mark. Your answers are kept on this device, so you can try again now or come back later.
+              </p>
+              <button
+                type="button"
+                onClick={() => void mark(state.answers, state.finishedAt)}
+                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700"
+              >
+                <RotateCcw size={16} /> {problem ? "Try again" : "Carry on marking"}
+              </button>
+            </>
+          ) : (
+            <>
+              <h1 className="text-2xl font-extrabold text-gray-900">{unreadable.length ? "Some working couldn't be read" : "Your paper is marked"}</h1>
+              {unreadable.length > 0 && (
+                <>
+                  <p className="mt-2 text-gray-600">Add a clearer photo, flat and in good light, and Mr Mathrix will mark {unreadable.length === 1 ? "it" : "them"} again.</p>
+                  <ul className="mt-4 space-y-4">
+                    {unreadable.map((r) => (
+                      <li key={r.question.id} className="rounded-2xl border border-gray-200 p-4">
+                        <p className="mb-2 text-sm font-semibold text-gray-900">Question {questions.indexOf(r.question) + 1}</p>
+                        <ExamPhotoPicker
+                          photos={photos[r.question.id] ?? []}
+                          onChange={(list) => setPhotosFor(r.question.id, list)}
+                          max={MAX_PHOTOS}
+                          maxChars={PHOTO_CHARS}
+                          label="Add a clearer photo"
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              <div className="mt-5 flex flex-wrap gap-2">
+                {unreadable.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const again = { ...state.answers };
+                      for (const r of unreadable) again[r.question.id] = { ...again[r.question.id], marked: undefined };
+                      set({ answers: again });
+                      void mark(again, state.finishedAt);
+                    }}
+                    className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700"
+                  >
+                    <RotateCcw size={16} /> Mark {unreadable.length === 1 ? "it" : "them"} again
+                  </button>
                 )}
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-semibold text-gray-700">Marks you earned:</span>
-                  {Array.from({ length: max + 1 }, (_, m) => (
-                    <button
-                      key={m}
-                      type="button"
-                      onClick={() => answer(q.id, { selfMarks: m })}
-                      className={`h-9 w-9 rounded-lg text-sm font-bold ring-1 ${a?.selfMarks === m ? "bg-indigo-600 text-white ring-indigo-600" : "bg-white text-gray-700 ring-gray-200 hover:ring-indigo-300"}`}
-                    >
-                      {m}
-                    </button>
-                  ))}
-                  {q.accept.kind !== "self" && <span className="text-xs text-gray-500">(up to {max}: the final answer mark needs the right answer)</span>}
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-        <div className="sticky bottom-0 mt-6 flex flex-wrap items-center gap-3 border-t border-gray-100 bg-white/95 py-3 backdrop-blur">
-          <button
-            type="button"
-            disabled={!done}
-            onClick={finish}
-            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700 disabled:opacity-40"
-          >
-            <ClipboardCheck size={16} /> See my result
-          </button>
-          {!done && (
-            <button
-              type="button"
-              onClick={() => setState((s) => ({ ...s, answers: Object.fromEntries(questions.map((q) => [q.id, { ...(s.answers[q.id] ?? { typed: "" }), selfMarks: s.answers[q.id]?.selfMarks ?? 0 }])) }))}
-              className="text-sm font-semibold text-gray-600 underline-offset-2 hover:underline"
-            >
-              Give 0 to the rest
-            </button>
+                <button
+                  type="button"
+                  onClick={() => finish(state.answers, state.finishedAt)}
+                  className="inline-flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50"
+                >
+                  <ClipboardCheck size={16} /> See my result
+                </button>
+              </div>
+            </>
           )}
-        </div>
+        </section>
       </main>
     );
   }
@@ -439,22 +515,37 @@ export default function OnlineExam({
       <main className="mx-auto max-w-3xl px-4 py-8 sm:py-10">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl font-extrabold text-gray-900">Check before you finish</h1>
-          {timer}
+          {state.startedAt && timer}
         </div>
         <p className="mt-2 text-gray-600">
           {finishedCount} of {questions.length} answered{questions.some((q) => state.answers[q.id]?.flagged) ? ", flags on the ones you marked to come back to" : ""}. Tap a number to go back to it.
         </p>
         <div className="mt-4 rounded-2xl border border-gray-200 bg-white p-4">{palette}</div>
+        <section className="mt-4 rounded-2xl border border-gray-200 bg-white p-4 sm:p-5" aria-labelledby="pages">
+          <h2 id="pages" className="font-bold text-gray-900">
+            Your pages of working
+          </h2>
+          <p className="mb-3 mt-1 text-sm text-gray-600">
+            Worked on paper? Photograph every page here, or add a scanned PDF, up to {MAX_PAGES} pages. Write the question number beside each answer so Mr Mathrix can find it. You don&apos;t need to add photos you&apos;ve already put with a question.
+          </p>
+          <ExamPhotoPicker photos={photos[PAGES] ?? []} onChange={(list) => setPhotosFor(PAGES, list)} max={MAX_PAGES} maxChars={PAGE_CHARS} label="Add my pages" />
+          <p className="mt-2 text-xs text-gray-500">Photos stay on this device and are sent only to be marked.</p>
+        </section>
         <div className="mt-6 flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => set({ phase: "marking", finishedAt: Date.now() })}
-            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700"
+            disabled={finishedCount === 0 && !photos[PAGES]?.length}
+            onClick={() => {
+              const finishedAt = Date.now();
+              set({ phase: "marking", finishedAt });
+              void mark(state.answers, finishedAt);
+            }}
+            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700 disabled:opacity-40"
           >
             <Check size={16} /> Finish and mark
           </button>
-          <button type="button" onClick={() => set({ phase: "sitting" })} className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50">
-            Keep going
+          <button type="button" onClick={() => set({ phase: state.startedAt ? "sitting" : "intro" })} className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50">
+            {state.startedAt ? "Keep going" : "Back"}
           </button>
         </div>
       </main>
@@ -508,7 +599,7 @@ export default function OnlineExam({
               value={a?.typed ?? ""}
               onChange={(e) => answer(q.id, { typed: e.target.value })}
               rows={6}
-              placeholder="Write your answer here, or on paper and type 'on paper'. You'll mark it against the model answer."
+              placeholder="Write your answer here in full, or write it on paper and add a photo."
               aria-label={`Your answer to question ${state.current + 1}`}
               className="mt-4 w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-indigo-400"
             />
@@ -522,9 +613,29 @@ export default function OnlineExam({
                 aria-label={`Your answer to question ${state.current + 1}`}
                 className="mt-4 w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-indigo-400"
               />
-              <p className="mt-1 text-xs text-gray-400">Type the final answer: 3x^2 sin x, sqrt(3), pi/2, e^(2x), ln x. Keep your working on paper for marking.</p>
+              <p className="mt-1 text-xs text-gray-500">Type the final answer: 3x^2 sin x, sqrt(3), pi/2, e^(2x), ln x.</p>
+              <label className="mt-4 block text-sm font-semibold text-gray-800" htmlFor="working">
+                Your working <span className="font-normal text-gray-500">for method marks: type it, or add a photo</span>
+              </label>
+              <textarea
+                id="working"
+                value={a?.working ?? ""}
+                onChange={(e) => answer(q.id, { working: e.target.value })}
+                rows={3}
+                className="mt-1.5 w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-indigo-400"
+              />
             </>
           )}
+          <div className="mt-3">
+            <ExamPhotoPicker
+              key={q.id}
+              photos={photos[q.id] ?? []}
+              onChange={(list) => setPhotosFor(q.id, list)}
+              max={MAX_PHOTOS}
+              maxChars={PHOTO_CHARS}
+              label={q.accept.kind === "self" ? "Add a photo of my answer" : "Add a photo of my working"}
+            />
+          </div>
           <div className="mt-5 flex items-center justify-between gap-2">
             <button
               type="button"
@@ -556,7 +667,7 @@ export default function OnlineExam({
               <Flag size={11} className="fill-amber-400 text-amber-500" /> flagged
             </span>
           </p>
-          <button type="button" onClick={() => setState(fresh())} className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-gray-500 hover:text-rose-700">
+          <button type="button" onClick={startAgain} className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-gray-500 hover:text-rose-700">
             <X size={12} /> Abandon and start again
           </button>
         </aside>
