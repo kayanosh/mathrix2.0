@@ -28,21 +28,13 @@ export function loadAttempts(): ExamAttempt[] {
   }
 }
 
-/** Keep a finished paper here, and send it to the server; never throws. */
-export function saveAttempt(attempt: ExamAttempt): void {
+/** Keep a finished paper in this browser; never throws. lib/alevel/exam-saver.ts gets it to the server. */
+export function keepAttempt(attempt: ExamAttempt): void {
   try {
     localStorage.setItem(KEY, JSON.stringify([...loadAttempts(), attempt].slice(-50)));
   } catch {
     /* storage blocked: the server copy (if signed in) still stands */
   }
-  void fetch("/api/alevel/exam-attempts", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(attempt),
-    keepalive: true,
-  }).catch(() => {
-    /* offline or signed out: kept in this browser */
-  });
 }
 
 /** Attempts from here and from the server, one each, newest last. */

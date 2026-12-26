@@ -44,8 +44,8 @@ import {
   type ExamPhotos,
 } from "@/lib/alevel/exam-marking";
 import { clearPhotos, loadPhotos, savePhotos } from "@/lib/alevel/exam-photos";
-import { saveAttempt } from "@/lib/alevel/exam-attempts";
-import { recordAnswers } from "@/lib/learning-client";
+import { ExamSaveNote } from "@/components/alevel/ExamSaver";
+import { saveFinishedExam } from "@/lib/alevel/exam-saver";
 import { loadALevelProgress, recordALevelAnswer } from "@/lib/alevel/progress";
 
 type Phase = "intro" | "sitting" | "review" | "marking" | "results";
@@ -192,7 +192,7 @@ export default function OnlineExam({
   const finish = (answers: Record<string, ExamAnswer>, finishedAt: number | null) => {
     if (state.recorded) return set({ phase: "results" });
     const final = markPaper(paper, answers, { level, board, photos });
-    saveAttempt({
+    const attempt = {
       kind,
       paper: path,
       title: paper.title,
@@ -202,11 +202,13 @@ export default function OnlineExam({
       minutesUsed: state.startedAt && finishedAt ? Math.round((finishedAt - state.startedAt) / 60000) : null,
       byTopic: final.byTopic,
       at: new Date().toISOString(),
-    });
+    };
     // Into this browser's practice too, for the grade and the mistakes list when signed out.
     let progress = loadALevelProgress();
     for (const r of final.results) progress = recordALevelAnswer(progress, r.question.id, r.marks === r.question.marks);
-    recordAnswers(
+    // Sent until the server has it: the result, and its answers for the learning record.
+    void saveFinishedExam(
+      attempt,
       final.results.map((r) => ({
         topicKey: `alevel:${r.question.topic}`,
         source: "alevel_practice" as const,
@@ -337,6 +339,7 @@ export default function OnlineExam({
           <ArrowLeft size={14} /> {back.label}
         </Link>
         <h1 className="mt-3 text-2xl font-extrabold text-gray-900 sm:text-3xl">{paper.title}: your result</h1>
+        <ExamSaveNote paper={path} />
         <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,20rem)_1fr] [&>*]:min-w-0">
           <section className="flex items-center gap-5 rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-600 p-6 text-white">
             <span className="relative">
