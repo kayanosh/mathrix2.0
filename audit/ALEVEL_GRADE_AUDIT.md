@@ -391,9 +391,19 @@ Nothing was rebuilt or removed: all 1,858 questions, their ids, the mock papers 
 | A-level grade classification | 4 | 8 | The same. The C–B and B–A line is the least certain |
 | Topic and specification coverage | 8 | 9 | The large data set is taught in outline only, and lessons have no pictures |
 | Practice question difficulty | 7 | 8 | Some topics have only 5 or 6 practice questions in the top two bands |
-| A and A* preparation | 7 | 8 | Several Year 13 topics have only 2 A–A* questions to practise |
+| A and A* preparation | 7 | 9 | Fixed after the audit (see the end): Year 13 topics had only 2 A–A* questions to practise and now have 6 or more. Year 12 topics still have about 2 of the hardest each |
 | Student progression and tracking | 4 | 8 | The 5-question and two-thirds rules are MATHRIX's judgement, not tested against real results |
 | Technical functionality | 7 | 9 | Not yet used by real students, and a signed-in exam save has not been tested |
-| **Overall** | **6** | **8** | Teacher review, more A–A* questions, and evidence from real students |
+| **Overall** | **6** | **8** | Teacher review, and evidence from real students |
 
 These scores are our own judgement, not an outside one.
+
+## After the audit: more A–A* questions (26 December 2026)
+
+Most Year 13 topics had only 2 A–A* questions to practise. 95 new questions were written, and every Year 13 topic now has at least 6 (Further differentiation and Further integration have 8; Proof by contradiction keeps its 4).
+
+- **How they were checked.** A separate AI examiner solved each one without seeing our answer, and rated it. All 95 answers agreed. 83 were rated A–A*. The 12 rated B–A were kept as exam-style questions at that level, and harder ones were written in their place.
+- **What makes them hard** is finding the way in, not longer working.
+- **Course limits.** One question no longer needs division by a quadratic, and one working no longer uses energy: neither is in 9MA0.
+- **Counts now.** 2,008 questions in all; Year 13 topics: 166 E–D, 427 C–B, 230 B–A and 132 A–A*.
+- **Not done.** No teacher has checked them. The mock papers do not use them.

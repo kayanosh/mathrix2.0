@@ -744,6 +744,32 @@
   "examOnly": true
  },
  {
+  "id": "numerical-methods-e15",
+  "topic": "numerical-methods",
+  "subtopic": "Locating roots",
+  "alsoTopics": [
+   "differentiation-y13",
+   "exponentials-logs"
+  ],
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "$f(x) = e^x - kx$, where $k$ is a constant. A student works out $f(0)$ and $f(2)$ and finds that they have the same sign. The student says, \"There is no change of sign, so the equation $f(x) = 0$ has no roots between $0$ and $2$.\" Find the exact set of values of $k$ for which the student is right about the signs but wrong about the roots.",
+  "answer": "$e \\leqslant k < \\dfrac{e^2}{2}$. $f(0) = 1$, so $f(2) = e^2 - 2k$ must be positive, which gives $k < \\dfrac{e^2}{2}$. If $k \\leqslant 0$ then $f(x) > 0$ for $0 < x < 2$, so there are no roots there. If $k > 0$, $f'(x) = e^x - k = 0$ only at $x = \\ln k$, and this is a minimum, with value $k - k\\ln k = k(1 - \\ln k)$. There is a root only if this is zero or negative, so $k \\geqslant e$. When $e \\leqslant k < \\dfrac{e^2}{2}$, $\\ln k$ is between $0$ and $2$, so there is a root between $0$ and $2$.",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     2.718281828459045,
+     3.694528049465325,
+     true,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "numerical-methods-c1",
   "topic": "numerical-methods",
   "subtopic": "The Newton-Raphson method",
@@ -783,6 +809,91 @@
   "check": {
    "kind": "value",
    "expr": "100*(ln(3) - 1)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-c3",
+  "topic": "numerical-methods",
+  "subtopic": "Iteration",
+  "alsoTopics": [
+   "quadratics",
+   "sequences-series"
+  ],
+  "set": "challenge",
+  "marks": 8,
+  "calculator": false,
+  "question": "To look for a root of the equation $x^2 + x = k$, where $k$ is a constant, a student uses the iteration formula $x_{n+1} = k - x_n^2$. For some values of $k$ there is a starting value $x_0$ for which the iteration never settles down, but goes for ever back and forth between two different real numbers. Find the set of values of $k$ for which there is such a starting value.",
+  "answer": "$k > \\dfrac{3}{4}$. If the two numbers are $p$ and $q$, then $q = k - p^2$ and $p = k - q^2$. Subtracting, $q - p = q^2 - p^2 = (q - p)(q + p)$, and $q \\neq p$, so $p + q = 1$. Then $1 - p = k - p^2$, so $p^2 - p + 1 - k = 0$. Its two roots add up to $1$, so they are $p$ and $q$, and they are real and different when $1 - 4(1 - k) > 0$. For every such $k$, starting at $x_0 = p$ gives $p, q, p, q, \\ldots$",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     0.75,
+     null,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-c4",
+  "topic": "numerical-methods",
+  "subtopic": "The Newton-Raphson method",
+  "alsoTopics": [
+   "integration-y13",
+   "sequences-series"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "The function $f$ is defined for $x > 0$, and $f(x) > 0$ for all $x > 0$. When the Newton-Raphson method is applied to $f$, every positive starting value $x_0$ gives a geometric sequence $x_0, x_1, x_2, \\ldots$ with common ratio $\\dfrac{1}{3}$. Given that $f(4) = 40$, find $f(x)$ in terms of $x$.",
+  "answer": "$5x^{\\frac{3}{2}}$. For every $x > 0$, $x - \\dfrac{f(x)}{f'(x)} = \\dfrac{x}{3}$, so $\\dfrac{f'(x)}{f(x)} = \\dfrac{3}{2x}$. Integrating, $\\ln f(x) = \\dfrac{3}{2}\\ln x + c$, so $f(x) = Ax^{\\frac{3}{2}}$. Then $f(4) = 8A = 40$ gives $A = 5$.",
+  "accept": {
+   "kind": "expression",
+   "expr": "5x^(3/2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-c5",
+  "topic": "numerical-methods",
+  "subtopic": "Applications to modelling",
+  "alsoTopics": [
+   "radians",
+   "trig-further"
+  ],
+  "set": "challenge",
+  "marks": 12,
+  "calculator": true,
+  "question": "An island is modelled as a circle of radius $10$ km. A phone mast stands at a point on the coast of the island. The mast covers every point that is within $R$ km of it, and no other points. The mast covers exactly half of the area of the island. Use a numerical method to find the value of $R$ to 3 significant figures.",
+  "answer": "$11.6$. Let $O$ be the centre of the island, $M$ the mast, and $A$ and $B$ the points on the coast that are $R$ km from $M$. Let angle $AOM = $ angle $BOM = \\pi - \\theta$, so the angle $OMA = \\dfrac{\\theta}{2}$, angle $AMB = \\theta$ and $R = 20\\cos\\dfrac{\\theta}{2}$. The covered region is a sector with centre $M$ and angle $\\theta$, together with two segments of the island's circle, each with angle $\\pi - \\theta$ at $O$. Its area is $\\dfrac{1}{2}R^2\\theta + 100\\left[(\\pi - \\theta) - \\sin(\\pi - \\theta)\\right]$. Since $R^2 = 400\\cos^2\\dfrac{\\theta}{2} = 200(1 + \\cos\\theta)$, this is $100(\\pi + \\theta\\cos\\theta - \\sin\\theta)$. Setting it equal to $50\\pi$ gives $\\sin\\theta - \\theta\\cos\\theta = \\dfrac{\\pi}{2}$. The left-hand side is $1.561$ at $\\theta = 1.90$ and $1.579$ at $\\theta = 1.91$, and $\\dfrac{\\pi}{2} = 1.571$, so there is a root between them. Newton-Raphson from $\\theta = 1.9$ gives $\\theta = 1.9057$, and then $R = 20\\cos 0.9528 = 11.59$.",
+  "accept": {
+   "kind": "number",
+   "value": 11.587284730181215,
+   "sf": 3
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-c6",
+  "topic": "numerical-methods",
+  "subtopic": "Locating roots",
+  "alsoTopics": [
+   "functions",
+   "exponentials-logs",
+   "differentiation-y13"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "Show that, for every real value of the constant $k$, the equation $e^{x + 2} = k - x$ has exactly one real root, $\\alpha$, and the equation $\\ln(x - 1) = k + 3 - x$ has exactly one real root, $\\beta$. Find $\\alpha + \\beta$ in terms of $k$, giving your answer in its simplest form.",
+  "answer": "$k + 1$. Let $f(x) = e^{x + 2} + x - k$. $f$ is continuous, and $f'(x) = e^{x + 2} + 1 > 0$, so $f$ is increasing and has at most one root. $f(x)$ is negative when $x$ is large and negative, and positive when $x$ is large and positive, so the change of sign shows that there is exactly one root. Let $g(x) = \\ln(x - 1) + x - k - 3$ for $x > 1$. $g$ is continuous, $g'(x) = \\dfrac{1}{x - 1} + 1 > 0$, $g(x)$ is negative when $x$ is close to $1$ and positive when $x$ is large, so $g$ also has exactly one root. Now let $u = \\alpha + 2$ and $v = \\ln(\\beta - 1)$. The first equation gives $e^u + u = k + 2$. In the second, $\\beta = 1 + e^v$, so $v = k + 3 - 1 - e^v$, which gives $e^v + v = k + 2$. The equation $e^x + x = k + 2$ has only one root, because $e^x + x$ is increasing, so $u = v$. Then $\\alpha + \\beta = (u - 2) + (1 + e^u) = (e^u + u) - 1 = k + 1$.",
+  "accept": {
+   "kind": "expression",
+   "expr": "k + 1"
   },
   "source": "ai-checked"
  }

@@ -77,6 +77,11 @@ export function normaliseMathText(input: string): string {
     .replace(/½/g, "(1/2)")
     .replace(/¼/g, "(1/4)")
     .replace(/¾/g, "(3/4)")
+    // Cube roots, before √ on its own: "∛3", "³√3" (but 2³√3 is 2³ × √3), "cbrt(3)", "cuberoot(3)", "cube root of 3".
+    .replace(/(?<![\w)])\^3\s*√/g, "∛")
+    .replace(/(?<![a-z])(?:cbrt|cube\s*root(?:\s+of\b)?)/gi, "∛")
+    .replace(/∛\s*\(((?:[^()]|\([^()]*\))*)\)/g, "(($1)^(1/3))")
+    .replace(/∛\s*([0-9.]+|[a-z])/gi, "(($1)^(1/3))")
     .replace(/√\s*\(/g, "sqrt(")
     .replace(/√\s*([0-9.]+|[a-z])/gi, "sqrt($1)")
     .replace(/\*\*/g, "^");

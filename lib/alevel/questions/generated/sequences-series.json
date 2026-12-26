@@ -547,6 +547,28 @@
   "source": "ai-checked"
  },
  {
+  "id": "sequences-series-e17",
+  "topic": "sequences-series",
+  "subtopic": "Arithmetic sequences and series",
+  "alsoTopics": [
+   "quadratics",
+   "algebraic-methods"
+  ],
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "The equation $x^4 - (2k + 8)x^2 + k^2 = 0$, where $k$ is a constant, has four different real roots. When they are written in increasing order, the roots are consecutive terms of an arithmetic sequence. Find all the possible values of $k$.",
+  "answer": "$-\\dfrac{3}{2}$, $6$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "-3/2",
+    "6"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "sequences-series-c1",
   "topic": "sequences-series",
   "subtopic": "Sum to infinity",
@@ -586,6 +608,91 @@
   "check": {
    "kind": "value",
    "expr": "(4^9 + 2)/3"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-c3",
+  "topic": "sequences-series",
+  "subtopic": "Sigma notation",
+  "alsoTopics": [
+   "exponentials-logs"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": true,
+  "question": "Find the smallest value of $n$ for which $\\displaystyle\\sum_{r=2}^{n} \\log_2\\left(1 - \\dfrac{1}{r^2}\\right) < -0.999$.",
+  "answer": "$1443$. The sum of the logs is the log of the product of $\\dfrac{(r - 1)(r + 1)}{r^2}$ for $r = 2, 3, \\ldots, n$. In this product $\\dfrac{1}{2} \\times \\dfrac{2}{3} \\times \\cdots \\times \\dfrac{n - 1}{n} = \\dfrac{1}{n}$ and $\\dfrac{3}{2} \\times \\dfrac{4}{3} \\times \\cdots \\times \\dfrac{n + 1}{n} = \\dfrac{n + 1}{2}$, so the sum is $\\log_2\\left(\\dfrac{n + 1}{2n}\\right) = -1 + \\log_2\\left(1 + \\dfrac{1}{n}\\right)$. So $1 + \\dfrac{1}{n} < 2^{0.001}$, which gives $n > 1442.2$.",
+  "accept": {
+   "kind": "number",
+   "value": 1443
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-c4",
+  "topic": "sequences-series",
+  "subtopic": "Recurrence relations",
+  "alsoTopics": [
+   "differentiation-y12"
+  ],
+  "set": "challenge",
+  "marks": 11,
+  "calculator": false,
+  "question": "A sequence is defined by $u_1 = 2$, $u_2 = p$ and $u_{n+2} = \\dfrac{u_{n+1} + 1}{u_n}$ for $n \\geqslant 1$, where $p$ is a positive constant. As $p$ varies, find the least possible value of $\\displaystyle\\sum_{r=1}^{100} u_r$. Give your answer as an exact value.",
+  "answer": "$60 + 60\\sqrt{3}$. The terms are $2$, $p$, $\\dfrac{p + 1}{2}$, $\\dfrac{p + 3}{2p}$, $\\dfrac{3}{p}$, and then $2$, $p$ again, so the sequence is periodic with order $5$. The sum of one period is $3 + \\dfrac{3p}{2} + \\dfrac{9}{2p}$. Its derivative $\\dfrac{3}{2} - \\dfrac{9}{2p^2}$ is zero when $p = \\sqrt{3}$, and the second derivative $\\dfrac{9}{p^3}$ is positive, so the least sum of one period is $3 + 3\\sqrt{3}$. There are $20$ periods in $100$ terms.",
+  "accept": {
+   "kind": "exact",
+   "expr": "60 + 60sqrt(3)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "20*(2 + sqrt(3) + (sqrt(3) + 1)/2 + (sqrt(3) + 3)/(2sqrt(3)) + 3/sqrt(3))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-c5",
+  "topic": "sequences-series",
+  "subtopic": "Modelling with series",
+  "alsoTopics": [
+   "equations-inequalities"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": true,
+  "question": "Marguerite retires with £350 000 in a savings fund. She makes a withdrawal of £$W$ on the day she retires, and one more withdrawal on the same date every year after that. To allow for rising prices, each withdrawal is 2% more than the one before. The money left in the fund earns interest at 5% a year, which is added just before each new withdrawal. No other money is paid in or taken out. Find the greatest value of $W$ for which the fund never runs out, however long the withdrawals go on.",
+  "answer": "$10000$, so the first withdrawal is £10 000. Just after withdrawal number $n$ the fund holds $350000 \\times 1.05^{n-1} - W(1.05^{n-1} + 1.02 \\times 1.05^{n-2} + \\cdots + 1.02^{n-1})$. Dividing by $1.05^{n-1}$, this is never negative if $350000 \\geqslant W(1 + r + r^2 + \\cdots + r^{n-1})$ for every $n$, where $r = \\dfrac{1.02}{1.05} = \\dfrac{34}{35}$. The bracket increases towards its sum to infinity, $\\dfrac{1}{1 - r} = 35$, without reaching it. So the condition is $35W \\leqslant 350000$.",
+  "accept": {
+   "kind": "number",
+   "value": 10000
+  },
+  "check": {
+   "kind": "value",
+   "expr": "350000*(1 - 1.02/1.05)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-c6",
+  "topic": "sequences-series",
+  "subtopic": "Arithmetic sequences and series",
+  "alsoTopics": [
+   "proof-y12"
+  ],
+  "set": "challenge",
+  "marks": 8,
+  "calculator": false,
+  "question": "An infinite arithmetic sequence has first term $a$ and common difference $20$, where $a$ is a positive integer and $a \\leqslant 20$. Whenever two terms of the sequence are multiplied together, the result is also a term of the sequence. Find all the possible values of $a$.",
+  "answer": "$1$, $5$, $16$, $20$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "1",
+    "5",
+    "16",
+    "20"
+   ]
   },
   "source": "ai-checked"
  }

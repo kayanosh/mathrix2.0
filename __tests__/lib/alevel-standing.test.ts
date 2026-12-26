@@ -118,8 +118,10 @@ describe("where an A-level student stands", () => {
     const enough = y12.slice(0, 18); // of 26
     expect(alevelStanding(12, new Map(), LEVEL_IDS, did(firstOf(enough.slice(1), 2, 5))).at).toBeNull();
     expect(alevelStanding(12, new Map(), LEVEL_IDS, did(firstOf(enough, 2, 5))).at?.name).toBe("C–B");
-    // The top questions alone are not an A*.
-    expect(alevelStanding(13, new Map(), LEVEL_IDS, did(firstOf(y13, 4, 9))).at).toBeNull();
+    // Enough top questions for the top band alone (2 a topic) are not an A*: the bands below need 5.
+    expect(alevelStanding(13, new Map(), LEVEL_IDS, did(firstOf(y13, 4, 2))).at).toBeNull();
+    // Five or more a topic are, as a harder question right shows the easier skill too.
+    expect(alevelStanding(13, new Map(), LEVEL_IDS, did(firstOf(y13, 4, 5))).at?.name).toBe("A–A*");
   });
 
   it("always has something to study next until every band is met on every topic", () => {

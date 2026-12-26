@@ -566,6 +566,24 @@
   "source": "ai-checked"
  },
  {
+  "id": "differentiation-y13-e17",
+  "topic": "differentiation-y13",
+  "subtopic": "The quotient rule",
+  "alsoTopics": [
+   "trig-functions"
+  ],
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The curve $C$ has equation $y = \\dfrac{3\\sin x}{x + 2}$, $x \\geqslant 0$, where $x$ is in radians. $C$ has infinitely many stationary points, and all of them lie on the curve with equation $y^2 = g(x)$, where $g(x)$ is a fraction whose numerator and denominator are polynomials. Find $g(x)$.",
+  "answer": "$\\dfrac{9}{x^2 + 4x + 5}$. $\\dfrac{dy}{dx} = \\dfrac{3(x + 2)\\cos x - 3\\sin x}{(x + 2)^2}$, so at every stationary point $\\sin x = (x + 2)\\cos x$. Here $\\cos x \\neq 0$, because $\\sin x$ and $\\cos x$ are never both $0$, so $\\tan x = x + 2$ and $y = 3\\cos x$. Then $y^2 = 9\\cos^2 x = \\dfrac{9}{\\sec^2 x} = \\dfrac{9}{1 + \\tan^2 x} = \\dfrac{9}{1 + (x + 2)^2}$",
+  "accept": {
+   "kind": "expression",
+   "expr": "9/(x^2 + 4x + 5)"
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "differentiation-y13-c1",
   "topic": "differentiation-y13",
   "subtopic": "Implicit differentiation",
@@ -603,6 +621,146 @@
     [
      0,
      0.14652511110987343,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y13-c3",
+  "topic": "differentiation-y13",
+  "subtopic": "Differentiating sin x and cos x",
+  "alsoTopics": [
+   "trig-further",
+   "straight-lines"
+  ],
+  "set": "challenge",
+  "marks": 8,
+  "calculator": false,
+  "question": "The curve $C$ has equation $y = kx + 3\\sin x - 4\\cos x$, where $x$ is in radians and $k$ is a constant. There are two points on $C$ at which the tangents to $C$ are perpendicular to each other. Find the set of possible values of $k$, giving your answer in exact form.",
+  "answer": "$-2\\sqrt{6} \\leqslant k \\leqslant 2\\sqrt{6}$. $\\dfrac{dy}{dx} = k + 3\\cos x + 4\\sin x = k + 5\\cos(x - \\alpha)$, so the gradient of $C$ takes every value from $k - 5$ to $k + 5$ and no others. Two gradients with product $-1$ must have opposite signs, so $k - 5 < 0 < k + 5$. The most negative product possible is then $(k - 5)(k + 5) = k^2 - 25$, and every value between this and $0$ is also possible. So there are perpendicular tangents exactly when $k^2 - 25 \\leqslant -1$, which is $k^2 \\leqslant 24$ (and this makes $k - 5 < 0 < k + 5$ true)",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     -4.898979485566356,
+     4.898979485566356,
+     true,
+     true
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y13-c4",
+  "topic": "differentiation-y13",
+  "subtopic": "Differentiating exponentials and logarithms",
+  "alsoTopics": [
+   "exponentials-logs",
+   "functions",
+   "straight-lines"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "There are exactly two straight lines that are tangents to both of the curves $y = 3e^x$ and $y = 3\\ln x$. Find the product of the gradients of these two lines.",
+  "answer": "$9$. Let a common tangent touch $y = 3e^x$ where $x = p$ and $y = 3\\ln x$ where $x = q$. Equal gradients give $3e^p = \\dfrac{3}{q}$, so $q = e^{-p}$. Equal $y$-intercepts give $3e^p(1 - p) = 3\\ln q - 3 = -3p - 3$, so $e^p(p - 1) = p + 1$. This cannot be solved exactly, but multiplying it by $-e^{-p}$ gives $e^{-p}(-p - 1) = -p + 1$, which is the same equation with $-p$ in place of $p$. So if $p$ is a solution then $-p$ is too. $p = 0$ is not a solution, so the two solutions are $p$ and $-p$, and the product of the gradients is $3e^p \\times 3e^{-p}$. (Or: the curves $y = e^x$ and $y = \\ln x$ are reflections of each other in $y = x$, so their two common tangents are too and have gradients $m$ and $\\dfrac{1}{m}$; a stretch, scale factor $3$, parallel to the $y$-axis makes these $3m$ and $\\dfrac{3}{m}$.)",
+  "accept": {
+   "kind": "number",
+   "value": 9
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y13-c5",
+  "topic": "differentiation-y13",
+  "subtopic": "The chain rule",
+  "alsoTopics": [
+   "functions",
+   "quadratics"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "The function $f$ is defined by $f(x) = x^2 - 4x + k$, $x \\in \\mathbb{R}$, where $k$ is a constant. The curve with equation $y = ff(x)$ has exactly three stationary points, and these are the vertices of an equilateral triangle. Find the exact value of $k$.",
+  "answer": "$6 - \\sqrt[3]{3}$. $\\dfrac{dy}{dx} = f'(f(x))\\,f'(x) = (2f(x) - 4)(2x - 4)$, so the stationary points are where $x = 2$ or $f(x) = 2$. Since $f(x) = (x - 2)^2 + k - 4$, $f(x) = 2$ gives $x = 2 \\pm \\sqrt{u}$, where $u = 6 - k > 0$. At these two points $y = f(2) = k - 4$. At $x = 2$, $y = f(k - 4) = (k - 6)^2 + k - 4 = u^2 + k - 4$. So the triangle has base $2\\sqrt{u}$ and height $u^2$, and it is isosceles. It is equilateral when $u^2 = \\sqrt{3} \\times \\sqrt{u}$, so $u^{\\frac{3}{2}} = \\sqrt{3}$ and $u = \\sqrt[3]{3}$",
+  "accept": {
+   "kind": "exact",
+   "expr": "6 - 3^(1/3)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "6 - (sqrt(3))^(2/3)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y13-c6",
+  "topic": "differentiation-y13",
+  "subtopic": "Differentiating trigonometric functions",
+  "alsoTopics": [
+   "functions",
+   "differentiation-y12"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "The function $f$ is defined by $f(x) = 16\\sin x + \\tan x - kx$, $-\\dfrac{\\pi}{2} < x < \\dfrac{\\pi}{2}$, where $k$ is a constant. Find the set of values of $k$ for which $f$ has an inverse function.",
+  "answer": "$k \\leqslant 12$. $f$ has an inverse only if it is one-one. $f'(x) = 16\\cos x + \\sec^2 x - k$, which is positive when $x$ is close to $\\pm\\dfrac{\\pi}{2}$, so $f$ is one-one only if $f'(x)$ is never negative. Let $c = \\cos x$, so $0 < c \\leqslant 1$, and let $h(c) = 16c + \\dfrac{1}{c^2}$. Then $h'(c) = 16 - \\dfrac{2}{c^3}$, which is negative for $c < \\dfrac{1}{2}$ and positive for $c > \\dfrac{1}{2}$, so the least value of $h$ is $h\\left(\\dfrac{1}{2}\\right) = 8 + 4$. So $f'(x) \\geqslant 0$ for all $x$ exactly when $k$ is at most this value. When they are equal, $f'(x) = 0$ only at the two points $x = \\pm\\dfrac{\\pi}{3}$, so $f$ is still increasing and one-one",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     null,
+     12,
+     false,
+     true
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y13-c7",
+  "topic": "differentiation-y13",
+  "subtopic": "Parametric differentiation",
+  "alsoTopics": [
+   "parametric",
+   "algebraic-methods"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "The curve $C$ has parametric equations $x = 3t^2$, $y = 2t^3$, $t \\in \\mathbb{R}$. The straight line $l$ has positive gradient. It is the tangent to $C$ at a point $P$, and it is also the normal to $C$ at a different point $Q$. Find an equation of $l$, giving your answer in exact form.",
+  "answer": "$y = \\sqrt{2}x - 2\\sqrt{2}$. $\\dfrac{dy}{dx} = \\dfrac{6t^2}{6t} = t$. If $P$ is where $t = p$, the tangent at $P$ is $y = px - p^3$. It meets $C$ where $2t^3 - 3pt^2 + p^3 = 0$, which is $(t - p)^2(2t + p) = 0$, because the line touches $C$ at $t = p$. So $Q$ is where $t = -\\dfrac{p}{2}$. The line is the normal at $Q$ when $p \\times \\left(-\\dfrac{p}{2}\\right) = -1$, so $p^2 = 2$, and the gradient $p$ is positive, so $p = \\sqrt{2}$",
+  "accept": {
+   "kind": "equation",
+   "expr": "y - sqrt(2)*x + 2*sqrt(2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "differentiation-y13-c8",
+  "topic": "differentiation-y13",
+  "subtopic": "Using second derivatives",
+  "alsoTopics": [
+   "graphs-transformations",
+   "straight-lines"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "The curve $C$ has equation $y = e^{-x^2}$. Exactly four different tangents to $C$ pass through the point $(0, a)$, where $a$ is a constant. Find the set of possible values of $a$, giving your answer in exact form. You may use without proof the fact that $x^2e^{-x^2} \\to 0$ as $x \\to \\pm\\infty$.",
+  "answer": "$1 < a < \\dfrac{2}{\\sqrt{e}}$. Let $f(x) = e^{-x^2}$. The tangent at $x = p$ is $y = f(p) + f'(p)(x - p)$, which crosses the $y$-axis at $y = h(p)$, where $h(p) = f(p) - pf'(p) = (1 + 2p^2)e^{-p^2}$. So the question is how many values of $p$ give $h(p) = a$. Differentiating, $h'(p) = f'(p) - f'(p) - pf''(p) = -pf''(p)$, and $f''(p) = (4p^2 - 2)e^{-p^2}$. So $h$ is stationary at $p = 0$ and at the points of inflection of $C$, $p = \\pm\\dfrac{1}{\\sqrt{2}}$. $h$ has a minimum at $p = 0$, where $h = 1$, and maximums at $p = \\pm\\dfrac{1}{\\sqrt{2}}$, where $h = 2e^{-\\frac{1}{2}}$, and $h(p) \\to 0$ as $p \\to \\pm\\infty$. So $h(p) = a$ has four solutions exactly when $a$ is between the minimum and maximum values. They give four different lines: $f'(p) = -2pe^{-p^2}$, so $p$ and $-p$ give opposite gradients, and for the two positive values of $p$ one line lies above $C$ and the other below $C$ at the point of inflection between them",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     1,
+     1.2130613194252668,
      false,
      false
     ]

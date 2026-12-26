@@ -606,5 +606,77 @@
    "expr": "(256/15*15/8)^(2/5)"
   },
   "source": "ai-checked"
+ },
+ {
+  "id": "parametric-c3",
+  "topic": "parametric",
+  "subtopic": "Using trigonometric identities",
+  "alsoTopics": [
+   "trig-functions",
+   "integration-y13"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "The curve $C$ has parametric equations $x = \\sec t + \\tan t$, $y = \\operatorname{cosec} t + \\cot t$, $0 < t < \\dfrac{\\pi}{2}$. The region $R$ is bounded by $C$, the $x$-axis and the lines $x = 2$ and $x = 3$. Find the exact area of $R$.",
+  "answer": "$1 + 2\\ln 2$. Since $\\sec^2 t - \\tan^2 t = 1$, $\\sec t - \\tan t = \\dfrac{1}{x}$. So $\\sec t = \\dfrac{x^2 + 1}{2x}$ and $\\tan t = \\dfrac{x^2 - 1}{2x}$, which give $\\cos t = \\dfrac{2x}{x^2 + 1}$ and $\\sin t = \\dfrac{x^2 - 1}{x^2 + 1}$. Then $y = \\dfrac{1 + \\cos t}{\\sin t} = \\dfrac{(x + 1)^2}{x^2 - 1} = \\dfrac{x + 1}{x - 1} = 1 + \\dfrac{2}{x - 1}$. The area is $\\left[x + 2\\ln(x - 1)\\right]_2^3$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "1 + 2ln(2)"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "(x + 1)/(x - 1)",
+   "a": "2",
+   "b": "3"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "parametric-c4",
+  "topic": "parametric",
+  "subtopic": "Modelling with parametric equations",
+  "alsoTopics": [
+   "radians"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "A wheel of radius $0.6$ m rolls in a straight line along horizontal ground without slipping. $P$ is a point on the rim of the wheel. The wheel makes one complete turn, starting and finishing with $P$ on the ground. Find the exact horizontal distance that $P$ moves during the part of this turn when $P$ is more than $0.9$ m above the ground.",
+  "answer": "$\\dfrac{2\\pi + 3\\sqrt{3}}{5}$ m. When the wheel has turned through $\\theta$ radians, its centre has moved $0.6\\theta$ m. From the starting position of $P$, the coordinates of $P$ are $x = 0.6(\\theta - \\sin\\theta)$ and $y = 0.6(1 - \\cos\\theta)$, $0 \\leqslant \\theta \\leqslant 2\\pi$. Then $y > 0.9$ when $\\cos\\theta < -\\dfrac{1}{2}$, so $\\dfrac{2\\pi}{3} < \\theta < \\dfrac{4\\pi}{3}$. $P$ never moves backwards, as $\\dfrac{dx}{d\\theta} = 0.6(1 - \\cos\\theta) \\geqslant 0$, so the distance is $0.6\\left[\\left(\\dfrac{4\\pi}{3} + \\dfrac{\\sqrt{3}}{2}\\right) - \\left(\\dfrac{2\\pi}{3} - \\dfrac{\\sqrt{3}}{2}\\right)\\right]$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "(2pi + 3sqrt(3))/5"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "0.6(1 - cos(x))",
+   "a": "2pi/3",
+   "b": "4pi/3"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "parametric-c5",
+  "topic": "parametric",
+  "subtopic": "Points of intersection",
+  "alsoTopics": [
+   "circles",
+   "straight-lines"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "The curve $C$ has parametric equations $x = 3t$, $y = \\dfrac{3}{t}$, $t \\neq 0$. The points $P$ and $Q$ lie on $C$, and the line $PQ$ has gradient $4$. The circle with diameter $PQ$ meets $C$ at two further points, $R$ and $S$. Find the exact length of $RS$.",
+  "answer": "$3\\sqrt{17}$. Let $P$, $Q$ and $R$ have parameters $p$, $q$ and $r$. The gradient of $PQ$ is $\\dfrac{\\frac{3}{q} - \\frac{3}{p}}{3q - 3p} = -\\dfrac{1}{pq}$, so $pq = -\\dfrac{1}{4}$. In the same way $PR$ and $QR$ have gradients $-\\dfrac{1}{pr}$ and $-\\dfrac{1}{qr}$. $R$ is on the circle with diameter $PQ$, so angle $PRQ$ is a right angle and $\\dfrac{1}{pr} \\times \\dfrac{1}{qr} = -1$. So $r^2 = -\\dfrac{1}{pq} = 4$. The same is true for $S$, so $R$ and $S$ have parameters $2$ and $-2$, wherever $P$ and $Q$ are. They are the points $\\left(6, \\dfrac{3}{2}\\right)$ and $\\left(-6, -\\dfrac{3}{2}\\right)$, so $RS = \\sqrt{12^2 + 3^2} = \\sqrt{153}$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "3sqrt(17)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*3*sqrt(4 + 1/4)"
+  },
+  "source": "ai-checked"
  }
 ]

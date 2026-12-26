@@ -142,6 +142,16 @@ describe("inequalities in any letter, with LaTeX bounds", () => {
   });
 });
 
+describe("typed cube roots", () => {
+  it("reads each way a student might type one", () => {
+    const a: Accept = { kind: "exact", expr: "6 - 3^(1/3)" };
+    right(a, ["6 - ∛3", "6 - ³√3", "6 - cbrt(3)", "6 - cuberoot(3)", "6 - cube root of 3", "6 - 3^(1/3)", "6 - \\sqrt[3]{3}"]);
+    wrong(a, ["6 - √3", "6 - 3√3", "6 - ∛9"]);
+    right({ kind: "exact", expr: "2*3^(1/3)" }, ["2∛3", "2cbrt(3)", "2 cube root 3"]);
+    expect(valueOf("2³√3")).toBeCloseTo(8 * Math.sqrt(3));
+  });
+});
+
 describe("answers in the form the question asks for", () => {
   it("wants exact values in their simplest form", () => {
     const a: Accept = { kind: "exact", expr: "3sqrt(3)" };

@@ -1189,6 +1189,52 @@
   "source": "ai-checked"
  },
  {
+  "id": "applications-forces-e17",
+  "topic": "applications-forces",
+  "subtopic": "Modelling with statics",
+  "alsoTopics": [
+   "trig-functions",
+   "exponentials-logs",
+   "indices-surds"
+  ],
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "A toy balloon is held by a light string, which is tied to a point on the ground. The balloon is modelled as a particle, and the string is straight. The upthrust on the balloon and its weight together act as a single constant force, vertically upwards. In a horizontal wind of speed $v$ m s⁻¹, the wind exerts a horizontal force of magnitude $kv^n$ N on the balloon, where $k$ and $n$ are constants. In each wind the balloon rests in equilibrium. When $v = 5$ the tension in the string is twice as large as it is in still air, and when $v = 10$ the tension is $7$ times as large as it is in still air. Use the model to find the exact wind speed, in m s⁻¹, for which the string makes an angle of $30^\\circ$ with the vertical.",
+  "answer": "$\\dfrac{5\\sqrt{3}}{3}$ m s⁻¹. Let the constant upward force be $U$ N. In still air the tension is $U$. In a wind the string makes an angle $\\phi$ with the vertical, where $T\\cos\\phi = U$ and $T\\sin\\phi = kv^n$. So $\\dfrac{T}{U} = \\sec\\phi$ and $\\tan\\phi = \\dfrac{k}{U}v^n$. When $v = 5$, $\\sec\\phi = 2$, so $\\tan^2\\phi = 4 - 1 = 3$ and $\\tan\\phi = \\sqrt{3}$. When $v = 10$, $\\sec\\phi = 7$, so $\\tan^2\\phi = 48$ and $\\tan\\phi = 4\\sqrt{3}$. Doubling $v$ makes $\\tan\\phi$ four times as large, so $2^n = 4$ and $n = 2$. So $\\tan\\phi = \\sqrt{3}\\left(\\dfrac{v}{5}\\right)^2$. When $\\phi = 30^\\circ$, $\\sqrt{3} \\times \\dfrac{v^2}{25} = \\dfrac{1}{\\sqrt{3}}$, so $v^2 = \\dfrac{25}{3}$ and $v = \\dfrac{5}{\\sqrt{3}} = \\dfrac{5\\sqrt{3}}{3}$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "5sqrt(3)/3",
+   "or": [
+    "5/sqrt(3)"
+   ]
+  },
+  "check": {
+   "kind": "value",
+   "expr": "5*(tan(pi/6)/sqrt(3))^(ln(2)/ln(sqrt(48)/sqrt(3)))"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "particle",
+   "bodyLabel": "balloon",
+   "forces": [
+    {
+     "label": "upthrust and weight together",
+     "angle": 90
+    },
+    {
+     "label": "wind",
+     "angle": 0
+    },
+    {
+     "label": "tension",
+     "angle": 235
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "applications-forces-c1",
   "topic": "applications-forces",
   "subtopic": "Static rigid bodies",
@@ -1262,6 +1308,473 @@
     {
      "label": "weight",
      "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-c3",
+  "topic": "applications-forces",
+  "subtopic": "Static particles",
+  "alsoTopics": [
+   "trig-identities-y12",
+   "equations-inequalities"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": true,
+  "question": "A light inextensible string passes over two small smooth pegs, $P$ and $Q$, which are fixed at the same horizontal level. A particle of weight $10$ N hangs freely from one end of the string, and a particle of weight $8$ N hangs freely from the other end. A third particle, of weight $W$ N, is attached to the string at the point $C$ between the pegs. The system rests in equilibrium in a vertical plane, with $C$ below the level of the pegs. The string is long enough for no particle to reach a peg. Find the set of possible values of $W$.",
+  "answer": "$6 < W < 18$. The pegs are smooth, so the tensions in the two parts of the string at $C$ are $10$ N and $8$ N. Let these parts make angles $\\alpha$ and $\\beta$ with the vertical. $C$ is below the pegs and between them, so both parts slope upwards from $C$, and both angles are between $0^\\circ$ and $90^\\circ$. Resolving, $10\\sin\\alpha = 8\\sin\\beta$ and $W = 10\\cos\\alpha + 8\\cos\\beta$. So $\\sin\\alpha = 0.8\\sin\\beta$ and $W = 10\\sqrt{1 - 0.64\\sin^2\\beta} + 8\\cos\\beta$. As $\\beta$ goes from $0^\\circ$ to $90^\\circ$, both terms get smaller all the time. Near $\\beta = 0^\\circ$, $W$ is close to $10 + 8 = 18$. Near $\\beta = 90^\\circ$, it is close to $10 \\times 0.6 + 0 = 6$. Neither end can be reached, so $6 < W < 18$. (A triangle with sides $10$, $8$ and $W$ exists when $2 < W < 18$, but for $W \\leqslant 6$ the part with tension $8$ N would not slope upwards.)",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     6,
+     18,
+     false,
+     false
+    ]
+   ]
+  },
+  "diagram": {
+   "type": "vectors",
+   "origin": "",
+   "axes": {
+    "x": "",
+    "y": ""
+   },
+   "path": {
+    "x": "4.3 + 0.7abs(t - 1) + 1.9abs(t - 2) - 2.6abs(t - 3)",
+    "y": "7.4 + 0.2t - 2.05abs(t - 1) + 1.1abs(t - 2) - 1.85abs(t - 3)",
+    "t": [
+     0,
+     4
+    ]
+   },
+   "points": [
+    {
+     "x": 2.4,
+     "y": 3.9,
+     "label": "C"
+    },
+    {
+     "x": 1,
+     "y": 5,
+     "label": "P"
+    },
+    {
+     "x": 7.6,
+     "y": 5,
+     "label": "Q"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      1,
+      2
+     ],
+     "to": [
+      1,
+      0.6
+     ],
+     "label": "10 N"
+    },
+    {
+     "from": [
+      2.4,
+      3.9
+     ],
+     "to": [
+      2.4,
+      2.4
+     ],
+     "label": "W N"
+    },
+    {
+     "from": [
+      7.6,
+      2.4
+     ],
+     "to": [
+      7.6,
+      1.2
+     ],
+     "label": "8 N"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-c4",
+  "topic": "applications-forces",
+  "subtopic": "Friction and static particles",
+  "alsoTopics": [
+   "forces-friction",
+   "equations-inequalities"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": true,
+  "question": "Two blocks, $X$ and $Y$, are joined by a light inextensible string. They are placed on a rough plane, one above the other, with the string taut along a line of greatest slope. The angle $\\alpha$ between the plane and the horizontal is increased slowly from zero. When $X$ is above $Y$, as in the diagram, the blocks stay at rest until $\\tan\\alpha = 0.5$, and then at least one block starts to slide. When the blocks change places, so that $Y$ is above $X$, they stay at rest until $\\tan\\alpha = 0.3$, and then at least one block starts to slide. The coefficient of friction between $X$ and the plane is $0.6$, and $Y$ has mass $3$ kg. The blocks are modelled as particles. Find the mass of $X$, in kg.",
+  "answer": "$6$ kg. A block on its own would slide when $\\tan\\alpha$ reaches its coefficient of friction. Let $\\mu$ be the coefficient for $Y$ and $m$ kg the mass of $X$. First, $X$ is above $Y$. $X$ alone would hold until $\\tan\\alpha = 0.6$, but sliding starts sooner, at $0.5$. So $Y$ must be pulling $X$ down through the string, and the two slide together. (So $Y$ needs help to stay at rest, and $\\mu < 0.5$.) Both frictions are then greatest: $(m + 3)g\\sin\\alpha = 0.6mg\\cos\\alpha + 3\\mu g\\cos\\alpha$, so $0.5(m + 3) = 0.6m + 3\\mu$. Now $Y$ is above $X$. $Y$ has the smaller coefficient, so it slides first, towards $X$. A string can't push, so it goes slack and $X$ does not affect $Y$. So $\\mu = 0.3$. Then $0.5m + 1.5 = 0.6m + 0.9$, so $0.1m = 0.6$ and $m = 6$.",
+  "accept": {
+   "kind": "number",
+   "value": 6,
+   "units": "kg"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "3*(0.5 - 0.3)/(0.6 - 0.5)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    11
+   ],
+   "yRange": [
+    0,
+    7.4
+   ],
+   "curves": [],
+   "axes": {
+    "x": "",
+    "y": ""
+   },
+   "lines": [
+    {
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      10.375,
+      5.188
+     ]
+    },
+    {
+     "from": [
+      1.55,
+      0.72
+     ],
+     "to": [
+      1.75,
+      0
+     ],
+     "label": "α"
+    },
+    {
+     "from": [
+      3.041,
+      1.52
+     ],
+     "to": [
+      2.616,
+      2.37
+     ]
+    },
+    {
+     "from": [
+      2.616,
+      2.37
+     ],
+     "to": [
+      3.868,
+      2.996
+     ]
+    },
+    {
+     "from": [
+      3.868,
+      2.996
+     ],
+     "to": [
+      4.293,
+      2.147
+     ]
+    },
+    {
+     "from": [
+      6.797,
+      3.399
+     ],
+     "to": [
+      6.373,
+      4.248
+     ]
+    },
+    {
+     "from": [
+      6.373,
+      4.248
+     ],
+     "to": [
+      7.625,
+      4.874
+     ]
+    },
+    {
+     "from": [
+      7.625,
+      4.874
+     ],
+     "to": [
+      8.05,
+      4.025
+     ]
+    },
+    {
+     "from": [
+      4.092,
+      2.549
+     ],
+     "to": [
+      6.596,
+      3.801
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": 3.332,
+     "y": 2.057,
+     "label": "Y"
+    },
+    {
+     "x": 7.088,
+     "y": 3.935,
+     "label": "X"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-c5",
+  "topic": "applications-forces",
+  "subtopic": "Dynamics and inclined planes",
+  "alsoTopics": [
+   "trig-identities-y12",
+   "constant-acceleration",
+   "forces-friction"
+  ],
+  "set": "challenge",
+  "marks": 11,
+  "calculator": true,
+  "question": "A crate rests on the rough flat floor of an open truck, and does not touch the sides. The floor is parallel to the road. The crate is modelled as a particle. The truck drives up a straight hill, which is inclined at an unknown angle $\\alpha$ to the horizontal. On the hill, the crate does not slip as long as the truck's acceleration is not more than $1.96$ m s⁻² when it speeds up, and its deceleration is not more than $7.448$ m s⁻² when it brakes. Later the truck drives along a straight horizontal road at $14$ m s⁻¹. It then brakes with constant deceleration until it stops, and the crate does not slip. Take $g = 9.8$ m s⁻². Find the shortest distance in which the truck can stop, in metres.",
+  "answer": "$20$ m. Let the crate have mass $m$ and the coefficient of friction be $\\mu$. On the hill the reaction is $mg\\cos\\alpha$. At the greatest acceleration, friction acts up the hill: $\\mu mg\\cos\\alpha - mg\\sin\\alpha = 1.96m$. At the greatest deceleration, friction acts down the hill: $\\mu mg\\cos\\alpha + mg\\sin\\alpha = 7.448m$. Subtracting, $2g\\sin\\alpha = 5.488$, so $\\sin\\alpha = 0.28$ and $\\cos\\alpha = \\sqrt{1 - 0.28^2} = 0.96$. Adding, $2\\mu g\\cos\\alpha = 9.408$, so $\\mu g = \\dfrac{4.704}{0.96} = 4.9$. On the horizontal road friction is the only horizontal force on the crate, so the greatest deceleration is $\\mu g = 4.9$. From $0 = 14^2 - 2 \\times 4.9s$, $s = 20$.",
+  "accept": {
+   "kind": "number",
+   "value": 20,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "14^2/(2*(7.448 + 1.96)/(2*cos(asin((7.448 - 1.96)/(2*9.8)))))"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "bodyLabel": "crate",
+   "slope": 20,
+   "slopeLabel": "α",
+   "forces": [
+    {
+     "label": "reaction",
+     "angle": 110
+    },
+    {
+     "label": "weight",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-c6",
+  "topic": "applications-forces",
+  "subtopic": "Connected particles",
+  "alsoTopics": [
+   "forces-motion",
+   "equations-inequalities"
+  ],
+  "set": "challenge",
+  "marks": 11,
+  "calculator": true,
+  "question": "A painter stands on scales, which are fixed to a horizontal platform. A light inextensible rope is attached to the platform. It passes over a small smooth pulley, fixed high above the platform, and its other end hangs down beside the painter. The parts of the rope on each side of the pulley are vertical. When a helper on the ground holds this end of the rope, so that the platform hangs at rest, the scales read $735$ N. When the painter holds this end of the rope instead, and keeps the platform at rest without help, the scales read $245$ N. The platform is then lowered to the ground, and boxes are loaded onto it, but not onto the scales. If the total mass of the boxes is more than $M$ kg, the painter cannot lift the platform off the ground by pulling the rope while standing on the scales, however strong the painter is. If the total mass is less than $M$ kg, a strong enough painter can. The platform stays horizontal, and the painter is modelled as a particle. Take $g = 9.8$ m s⁻². Find the value of $M$.",
+  "answer": "$50$. The scales read the reaction, $R$ N, between the painter and the platform. When the helper holds the rope, the reaction is the painter's weight, so the painter's mass is $735 \\div 9.8 = 75$ kg. Let the platform and scales have mass $m$ kg. When the painter holds the rope, the tension $T$ acts upwards on the painter and also upwards on the platform. For the painter, $T + 245 = 735$, so $T = 490$. For the platform, $T = mg + 245$, so $mg = 245$ and $m = 25$. Now let the boxes have mass $x$ kg, and suppose the painter and the platform rise together with acceleration $a \\geqslant 0$. Painter: $T + R - 75g = 75a$. Platform and boxes: $T - R - (25 + x)g = (25 + x)a$. Subtracting, $2R = (50 - x)(g + a)$. The platform can only push up on the painter, so $R \\geqslant 0$. As $g + a > 0$, this needs $x \\leqslant 50$, whatever the acceleration is. If $x > 50$, pulling hard enough to lift the platform would lift the painter off the scales first. So $M = 50$.",
+  "accept": {
+   "kind": "number",
+   "value": 50,
+   "units": "kg"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*245/9.8"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    9
+   ],
+   "yRange": [
+    0,
+    6.1
+   ],
+   "curves": [],
+   "axes": {
+    "x": "",
+    "y": ""
+   },
+   "lines": [
+    {
+     "from": [
+      2,
+      0.6
+     ],
+     "to": [
+      6,
+      0.6
+     ]
+    },
+    {
+     "from": [
+      6,
+      0.6
+     ],
+     "to": [
+      6,
+      0.95
+     ],
+     "label": "platform"
+    },
+    {
+     "from": [
+      6,
+      0.95
+     ],
+     "to": [
+      2,
+      0.95
+     ]
+    },
+    {
+     "from": [
+      2,
+      0.95
+     ],
+     "to": [
+      2,
+      0.6
+     ]
+    },
+    {
+     "from": [
+      3.9,
+      0.95
+     ],
+     "to": [
+      3.9,
+      1.2
+     ]
+    },
+    {
+     "from": [
+      3.9,
+      1.2
+     ],
+     "to": [
+      4.9,
+      1.2
+     ],
+     "label": "scales"
+    },
+    {
+     "from": [
+      4.9,
+      1.2
+     ],
+     "to": [
+      4.9,
+      0.95
+     ]
+    },
+    {
+     "from": [
+      3,
+      0.95
+     ],
+     "to": [
+      3,
+      5.1
+     ]
+    },
+    {
+     "from": [
+      3,
+      5.1
+     ],
+     "to": [
+      3.5,
+      5.5
+     ]
+    },
+    {
+     "from": [
+      3.5,
+      5.5
+     ],
+     "to": [
+      4,
+      5.1
+     ]
+    },
+    {
+     "from": [
+      4,
+      5.1
+     ],
+     "to": [
+      4,
+      2.1
+     ]
+    },
+    {
+     "from": [
+      4,
+      2.3
+     ],
+     "to": [
+      4.4,
+      2.3
+     ]
+    },
+    {
+     "from": [
+      4.4,
+      1.2
+     ],
+     "to": [
+      4.4,
+      2.8
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": 4.4,
+     "y": 2.9,
+     "label": "painter"
+    },
+    {
+     "x": 3.5,
+     "y": 5.5,
+     "label": "pulley"
     }
    ]
   },

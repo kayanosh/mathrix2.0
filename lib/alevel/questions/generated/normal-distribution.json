@@ -745,6 +745,26 @@
   "source": "ai-checked"
  },
  {
+  "id": "normal-distribution-e20",
+  "topic": "normal-distribution",
+  "subtopic": "Choosing a distribution",
+  "alsoTopics": [
+   "data-measures",
+   "conditional-probability"
+  ],
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "A field contains equal, very large numbers of two varieties of sunflower. The heights of variety $S$ are normally distributed with mean $162$ cm and standard deviation $6$ cm. The heights of variety $T$ are normally distributed with mean $178$ cm and standard deviation $6$ cm. Priya models the height of a sunflower chosen at random from the whole field by a single normal distribution. She gives it the same mean and the same standard deviation as the heights of all the sunflowers in the field. (a) Priya uses her model to find the probability that a sunflower chosen at random from the field is between $165$ cm and $175$ cm tall. Find the value of (Priya's probability) ÷ (the true probability), to 2 significant figures. (b) Explain why no normal distribution would be a good model for the heights in the whole field. Give your answer to (a) as your answer.",
+  "answer": "$1.3$. (a) The varieties are equally common, so the mean of all the heights is $170$. For each variety, the mean of the squares of the heights is $6^2 + (\\text{mean})^2$, so for the whole field the variance is $\\dfrac{(36 + 162^2) + (36 + 178^2)}{2} - 170^2 = 36 + 8^2 = 100$. The standard deviation is $10$, not $6$. Priya's probability is $P(165 < H < 175) = P(-0.5 < Z < 0.5) = 0.3829$. The true probability for variety $T$ is $P\\left(\\dfrac{165 - 178}{6} < Z < \\dfrac{175 - 178}{6}\\right) = P(-2.167 < Z < -0.5) = 0.2934$. By symmetry about $170$ it is the same for variety $S$, so it is $0.2934$ for the whole field. The ratio is $\\dfrac{0.3829}{0.2934} = 1.3$. (b) The heights cluster around $162$ cm and around $178$ cm, with fewer in between, so the distribution has two peaks. A normal distribution has only one peak, at its mean.",
+  "accept": {
+   "kind": "number",
+   "value": 1.3051,
+   "tolerance": 0.01
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "normal-distribution-c1",
   "topic": "normal-distribution",
   "subtopic": "Finding probabilities for normal distributions",
@@ -779,6 +799,98 @@
   "accept": {
    "kind": "number",
    "value": 209
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-c3",
+  "topic": "normal-distribution",
+  "subtopic": "The normal distribution",
+  "alsoTopics": [
+   "differentiation-y13"
+  ],
+  "set": "challenge",
+  "marks": 11,
+  "calculator": false,
+  "question": "The random variable $X$ is normally distributed with mean $\\mu$ and standard deviation $\\sigma$. The curve for the distribution of $X$ has equation $y = \\dfrac{1}{\\sigma\\sqrt{2\\pi}}\\,e^{-\\frac{(x - \\mu)^2}{2\\sigma^2}}$. The tangents to this curve at its two points of inflection, together with the $x$-axis, form a triangle. Show that the area of this triangle is the same for every normal distribution, and find its exact value.",
+  "answer": "$\\dfrac{4}{\\sqrt{2\\pi e}}$ (about $0.968$). The points of inflection are at $x = \\mu - \\sigma$ and $x = \\mu + \\sigma$. At $x = \\mu + \\sigma$ the height is $h = \\dfrac{1}{\\sigma\\sqrt{2\\pi}}e^{-\\frac{1}{2}}$. Differentiating, $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = -\\dfrac{x - \\mu}{\\sigma^2}\\,y$, so the gradient there is $-\\dfrac{h}{\\sigma}$. The tangent falls by $h$ over a distance $\\sigma$, so it meets the $x$-axis at $x = \\mu + 2\\sigma$. By symmetry the other tangent meets the $x$-axis at $x = \\mu - 2\\sigma$, and the two tangents meet on the line $x = \\mu$, at height $h + \\sigma \\times \\dfrac{h}{\\sigma} = 2h$. The area is $\\dfrac{1}{2} \\times 4\\sigma \\times 2h = 4\\sigma h = \\dfrac{4}{\\sqrt{2\\pi}}e^{-\\frac{1}{2}} = \\dfrac{4}{\\sqrt{2\\pi e}}$. Both $\\mu$ and $\\sigma$ cancel, so the area is the same for every normal distribution.",
+  "accept": {
+   "kind": "exact",
+   "expr": "4/sqrt(2*pi*e)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "4*e^(-1/2)/sqrt(2*pi)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-c4",
+  "topic": "normal-distribution",
+  "subtopic": "The standard normal distribution",
+  "alsoTopics": [
+   "trig-further",
+   "radians"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "The random variable $Z$ has the standard normal distribution, $\\mathrm{N}(0, 1)$. The number $x$ is an angle in radians, with $0 < x < \\dfrac{3\\pi}{2}$. Find the set of values of $x$ for which $P(Z < \\sin 2x) + P(Z < \\cos x) > 1$. Give your answer in exact form.",
+  "answer": "$0 < x < \\dfrac{\\pi}{2} \\text{ or } \\dfrac{7\\pi}{6} < x < \\dfrac{3\\pi}{2}$. By symmetry, $1 - P(Z < \\cos x) = P(Z > \\cos x) = P(Z < -\\cos x)$. So the condition is $P(Z < \\sin 2x) > P(Z < -\\cos x)$. $P(Z < z)$ increases as $z$ increases, so this is true exactly when $\\sin 2x > -\\cos x$. Then $2\\sin x \\cos x + \\cos x > 0$, so $\\cos x(2\\sin x + 1) > 0$. Either both factors are positive: $\\cos x > 0$ gives $0 < x < \\dfrac{\\pi}{2}$, where $\\sin x > 0$, so the second factor is positive too. Or both are negative: $\\cos x < 0$ gives $\\dfrac{\\pi}{2} < x < \\dfrac{3\\pi}{2}$, and there $\\sin x < -\\dfrac{1}{2}$ gives $\\dfrac{7\\pi}{6} < x < \\dfrac{3\\pi}{2}$.",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     0,
+     1.5707963267948966,
+     false,
+     false
+    ],
+    [
+     3.665191429188092,
+     4.71238898038469,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-c5",
+  "topic": "normal-distribution",
+  "subtopic": "Hypothesis testing with the normal distribution",
+  "set": "challenge",
+  "marks": 9,
+  "calculator": true,
+  "question": "A quantity is normally distributed with a known standard deviation. A company claims that its mean is $\\mu_0$, but a class of students thinks that the mean is higher. Each student takes a separate random sample, and all the samples are the same size. Each student uses their own sample to test $\\text{H}_0: \\mu = \\mu_0$ against $\\text{H}_1: \\mu > \\mu_0$. By chance, every student gets a $p$-value of exactly $0.2$, so not one of them finds significant evidence against the company's claim. Their teacher then puts all the samples together to make one large sample, and uses it to carry out the same test at the 1% significance level. The teacher's result is significant. Find the smallest possible number of students in the class.",
+  "answer": "$8$. Let each sample have size $n$, let the standard deviation be $\\sigma$, and let there be $k$ students. A $p$-value of $0.2$ means that each student's sample mean is $0.8416$ standard deviations of $\\bar{X}$ above $\\mu_0$: $\\bar{x} = \\mu_0 + 0.8416\\dfrac{\\sigma}{\\sqrt{n}}$. Every student has the same sample mean, so the mean of the large sample is also $\\bar{x}$. The large sample has size $kn$, so under $\\text{H}_0$ its mean has distribution $\\mathrm{N}\\left(\\mu_0, \\dfrac{\\sigma^2}{kn}\\right)$. The teacher's test statistic is $\\dfrac{\\bar{x} - \\mu_0}{\\sigma / \\sqrt{kn}} = 0.8416\\sqrt{k}$. This is significant at the 1% level when $0.8416\\sqrt{k} > 2.3263$, so $\\sqrt{k} > 2.764$ and $k > 7.64$. The smallest number is $8$, whatever the values of $\\mu_0$, $\\sigma$ and $n$.",
+  "accept": {
+   "kind": "number",
+   "value": 8
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-c6",
+  "topic": "normal-distribution",
+  "subtopic": "Finding μ and σ",
+  "alsoTopics": [
+   "differentiation-y13",
+   "exponentials-logs"
+  ],
+  "set": "challenge",
+  "marks": 11,
+  "calculator": false,
+  "question": "A machine cuts metal rods. The length of a rod, $X$ cm, is normally distributed with mean $\\mu$ and standard deviation $2$, so the curve for the distribution of $X$ has equation $y = \\dfrac{1}{2\\sqrt{2\\pi}}\\,e^{-\\frac{(x - \\mu)^2}{8}}$. The machine can be set to give any value of $\\mu$, but the standard deviation can't be changed. A rod is too short if $X < 98$ and too long if $X > 104$. A rod that is too short wastes eight times as much money as a rod that is too long, so the manager wants the value of $8P(X < 98) + P(X > 104)$ to be as small as possible. Find the exact value of $\\mu$ that she should choose.",
+  "answer": "$101 + 2\\ln 2$ (about $102.4$). Let $f(x)$ be the height of the curve at $x$, and let $C = 8P(X < 98) + P(X > 104)$. If $\\mu$ increases by a small amount $\\delta$, the whole curve moves $\\delta$ to the right. The area to the left of $98$ goes down by a thin strip of area about $f(98)\\,\\delta$, and the area to the right of $104$ goes up by about $f(104)\\,\\delta$. So $\\dfrac{\\mathrm{d}C}{\\mathrm{d}\\mu} = -8f(98) + f(104)$. This is zero when $\\dfrac{f(104)}{f(98)} = 8$, so $e^{\\frac{(98 - \\mu)^2 - (104 - \\mu)^2}{8}} = 8$. Now $(98 - \\mu)^2 - (104 - \\mu)^2 = (-6)(202 - 2\\mu) = 12(\\mu - 101)$, so $\\dfrac{12(\\mu - 101)}{8} = \\ln 8 = 3\\ln 2$ and $\\mu = 101 + 2\\ln 2$. The ratio $\\dfrac{f(104)}{f(98)} = e^{\\frac{3}{2}(\\mu - 101)}$ increases as $\\mu$ increases, so $\\dfrac{\\mathrm{d}C}{\\mathrm{d}\\mu}$ is negative for smaller $\\mu$ and positive for larger $\\mu$. So this is the minimum.",
+  "accept": {
+   "kind": "exact",
+   "expr": "101 + 2ln(2)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(98 + 104)/2 + 2^2*ln(8)/(104 - 98)"
   },
   "source": "ai-checked"
  }

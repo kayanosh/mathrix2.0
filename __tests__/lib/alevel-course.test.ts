@@ -60,10 +60,10 @@ describe("Challenge questions", () => {
     for (const q of ALEVEL_QUESTIONS) expect([q.id, isChallengeRef(q.id)]).toEqual([q.id, q.set === "challenge"]);
   });
 
-  it("are two for every topic, one of them joining topics, never using a later year's", () => {
+  it("are at least two for every topic, one of them joining topics, never using a later year's", () => {
     for (const t of ALEVEL_TOPICS) {
       const mine = challenge.filter((q) => q.topic === t.id);
-      expect([t.id, mine.length]).toEqual([t.id, 2]);
+      expect([t.id, mine.length >= 2]).toEqual([t.id, true]);
       expect([t.id, mine.some((q) => q.alsoTopics?.length)]).toEqual([t.id, true]);
       for (const q of mine) {
         expect(q.marks).toBeGreaterThanOrEqual(6);
@@ -74,6 +74,14 @@ describe("Challenge questions", () => {
         }
       }
     }
+  });
+
+  it("leave no Year 13 topic short of A–A* questions to practise", () => {
+    const short = ALEVEL_TOPICS.filter((t) => t.year === 13).flatMap((t) => {
+      const n = ALEVEL_QUESTIONS.filter((q) => q.topic === t.id && q.level === 4 && !q.examOnly).length;
+      return n < (t.id === "proof-y13" ? 4 : 6) ? [`${t.id}: ${n}`] : [];
+    });
+    expect(short).toEqual([]);
   });
 
   it("never count against a topic", () => {

@@ -1231,5 +1231,256 @@
    ]
   },
   "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-c3",
+  "topic": "projectiles",
+  "subtopic": "Horizontal projection",
+  "alsoTopics": [
+   "straight-lines",
+   "constant-acceleration"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "$T$ is the top of a vertical tower, which stands on horizontal ground. At the same instant, two stones are thrown horizontally from $T$ in opposite directions, with different speeds. The speeds and the height of the tower are not known. At one instant, while both stones are in the air, they are moving at right angles to each other. The distance between the stones at that instant is $24$ m. The stones land on the ground at the points $A$ and $B$, and angle $ATB = 90^\\circ$. The stones are modelled as particles moving freely under gravity. The diagram, which is not to scale, shows their paths and the foot $O$ of the tower. Find the distance $AB$, in metres.",
+  "answer": "$48$ m. Let the speeds be $u$ and $v$. After $t$ s both stones have fallen $\\tfrac{1}{2}gt^2$, so they are at the same height and $(u + v)t$ apart. Both have downward velocity $gt$, so their directions have gradients $-\\dfrac{gt}{u}$ and $\\dfrac{gt}{v}$. These are at right angles when $\\dfrac{g^2t^2}{uv} = 1$, so $t = \\dfrac{\\sqrt{uv}}{g}$. If the stones land after $S$ s, the lines from $T$ to $A$ and $B$ have gradients $\\dfrac{\\tfrac{1}{2}gS^2}{uS} = \\dfrac{gS}{2u}$ and $-\\dfrac{gS}{2v}$. These are at right angles when $\\dfrac{g^2S^2}{4uv} = 1$, so $S = \\dfrac{2\\sqrt{uv}}{g} = 2t$. The distance apart is $(u + v)$ multiplied by the time, so $AB = 2 \\times 24 = 48$.",
+  "accept": {
+   "kind": "number",
+   "value": 48,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(4.9 + 19.6)*2*(24/(4.9 + 19.6))"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -5.6,
+    11
+   ],
+   "yRange": [
+    0,
+    7.4
+   ],
+   "curves": [
+    {
+     "expr": "6 - 0.375x^2",
+     "domain": [
+      -4,
+      0
+     ],
+     "dashed": true
+    },
+    {
+     "expr": "6 - 0.0740741x^2",
+     "domain": [
+      0,
+      9
+     ],
+     "dashed": true
+    }
+   ],
+   "axes": {
+    "x": "",
+    "y": ""
+   },
+   "points": [
+    {
+     "x": 0,
+     "y": 6,
+     "label": "T"
+    },
+    {
+     "x": -4,
+     "y": 0,
+     "label": "A"
+    },
+    {
+     "x": 9,
+     "y": 0,
+     "label": "B"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-c4",
+  "topic": "projectiles",
+  "subtopic": "Projectile motion formulae",
+  "alsoTopics": [
+   "trig-further",
+   "quadratics"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": true,
+  "question": "A stone is thrown from a point $O$ on horizontal ground towards a small target $T$, which is above the ground. The stone moves in the vertical plane containing $O$ and $T$, and $T$ is a horizontal distance of $36$ m from $O$. When the stone is thrown at a certain speed, which is not known, there are exactly two angles above the horizontal, $\\alpha$ and $\\beta$, at which it can be thrown to hit $T$. It is found that $\\alpha + \\beta = 120^\\circ$. The stone is modelled as a particle moving freely under gravity. The diagram, which is not to scale, shows the two paths. Find the exact height of $T$ above the ground, in metres.",
+  "answer": "$12\\sqrt{3}$ m. Let the speed be $u$ and the height of $T$ be $h$. A stone thrown at an angle $\\theta$ hits $T$ if $h = 36\\tan\\theta - \\dfrac{g \\times 36^2}{2u^2}\\left(1 + \\tan^2\\theta\\right)$. Write $c = \\dfrac{1296g}{2u^2}$. Then $c\\tan^2\\theta - 36\\tan\\theta + (c + h) = 0$, and its roots are $\\tan\\alpha$ and $\\tan\\beta$. So $\\tan\\alpha + \\tan\\beta = \\dfrac{36}{c}$ and $\\tan\\alpha\\tan\\beta = \\dfrac{c + h}{c}$. Then $\\tan(\\alpha + \\beta) = \\dfrac{36/c}{1 - (c + h)/c} = -\\dfrac{36}{h}$: the unknown speed cancels. As $\\tan 120^\\circ = -\\sqrt{3}$, $h = \\dfrac{36}{\\sqrt{3}} = 12\\sqrt{3}$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "12sqrt(3)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "36*tan(2*pi/3 - pi/2)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    9
+   ],
+   "yRange": [
+    0,
+    7.6
+   ],
+   "curves": [
+    {
+     "expr": "1.4x - 0.122222x^2",
+     "domain": [
+      0,
+      6
+     ],
+     "dashed": true
+    },
+    {
+     "expr": "3.4x - 0.455556x^2",
+     "domain": [
+      0,
+      6
+     ],
+     "dashed": true
+    }
+   ],
+   "axes": {
+    "x": "",
+    "y": ""
+   },
+   "points": [
+    {
+     "x": 6,
+     "y": 4,
+     "label": "T"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-c5",
+  "topic": "projectiles",
+  "subtopic": "Projection at any angle",
+  "alsoTopics": [
+   "circles",
+   "straight-lines",
+   "quadratics"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "A ball is kicked from a point $O$ on horizontal ground at an angle $\\theta$ above the horizontal, and it first lands at the point $A$ on the ground. The ball is modelled as a particle moving freely under gravity. There is a point $P$ on the path of the ball, between $O$ and $A$, for which angle $OPA = 90^\\circ$. The diagram shows one possible path. Find the least possible value of $\\tan\\theta$.",
+  "answer": "$2$. Let $OA = D$ and let the path be $y = x\\tan\\theta - kx^2$. As $y = 0$ when $x = D$, $k = \\dfrac{\\tan\\theta}{D}$ and $y = \\dfrac{\\tan\\theta}{D}x(D - x)$. If $P$ is $(x, y)$, $OP$ and $PA$ are at right angles when $\\dfrac{y}{x} \\times \\dfrac{y}{D - x} = 1$, so $y^2 = x(D - x)$. From the path, $x(D - x) = \\dfrac{Dy}{\\tan\\theta}$. So $y^2 = \\dfrac{Dy}{\\tan\\theta}$, and as $y \\neq 0$, $P$ is at height $\\dfrac{D}{\\tan\\theta}$. The path must be able to reach this height. Its greatest height, at $x = \\tfrac{1}{2}D$, is $\\tfrac{1}{4}D\\tan\\theta$. So $\\dfrac{D}{\\tan\\theta} \\leqslant \\tfrac{1}{4}D\\tan\\theta$, which gives $\\tan^2\\theta \\geqslant 4$. As $\\theta$ is acute, the least value of $\\tan\\theta$ is $2$, when $P$ is the highest point.",
+  "accept": {
+   "kind": "number",
+   "value": 2
+  },
+  "check": {
+   "kind": "value",
+   "expr": "tan(2*atan(1/2))*(1 - 1/4)*2"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    11
+   ],
+   "yRange": [
+    0,
+    7.2
+   ],
+   "curves": [
+    {
+     "expr": "2.5x - 0.25x^2",
+     "domain": [
+      0,
+      10
+     ],
+     "dashed": true
+    }
+   ],
+   "axes": {
+    "x": "",
+    "y": ""
+   },
+   "lines": [
+    {
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      8,
+      4
+     ]
+    },
+    {
+     "from": [
+      8,
+      4
+     ],
+     "to": [
+      10,
+      0
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": 8,
+     "y": 4,
+     "label": "P"
+    },
+    {
+     "x": 10,
+     "y": 0,
+     "label": "A"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "projectiles-c6",
+  "topic": "projectiles",
+  "subtopic": "Horizontal and vertical components",
+  "alsoTopics": [
+   "differentiation-y12",
+   "quadratics"
+  ],
+  "set": "challenge",
+  "marks": 11,
+  "calculator": false,
+  "question": "A ball is thrown from a point $O$ on horizontal ground with speed $u$ m s⁻¹ at an acute angle $\\theta$ above the horizontal. It is modelled as a particle moving freely under gravity. The straight-line distance between the ball and $O$ never decreases while the ball is in the air. Find the greatest possible value of $\\sin\\theta$, giving your answer as an exact value.",
+  "answer": "$\\dfrac{2\\sqrt{2}}{3}$. After $t$ s the ball is $ut\\cos\\theta$ across and $ut\\sin\\theta - \\tfrac{1}{2}gt^2$ up, so its distance $r$ from $O$ satisfies $r^2 = u^2t^2\\cos^2\\theta + \\left(ut\\sin\\theta - \\tfrac{1}{2}gt^2\\right)^2 = u^2t^2 - ug\\sin\\theta\\,t^3 + \\tfrac{1}{4}g^2t^4$. $r$ never decreases if $\\dfrac{\\mathrm{d}(r^2)}{\\mathrm{d}t} = t\\left(2u^2 - 3ug\\sin\\theta\\,t + g^2t^2\\right) \\geqslant 0$ during the flight. The quadratic in the bracket is never negative if $9u^2g^2\\sin^2\\theta - 8u^2g^2 \\leqslant 0$, so $\\sin^2\\theta \\leqslant \\dfrac{8}{9}$. If $\\sin^2\\theta > \\dfrac{8}{9}$, it is negative just after its smaller root, $t = \\dfrac{u\\left(3\\sin\\theta - \\sqrt{9\\sin^2\\theta - 8}\\right)}{2g}$, which is less than $\\dfrac{3u\\sin\\theta}{2g}$. The ball lands later than this, when $t = \\dfrac{2u\\sin\\theta}{g}$, so $r$ does decrease in the flight. So the greatest value of $\\sin\\theta$ is $\\dfrac{2\\sqrt{2}}{3}$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "2sqrt(2)/3"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sin(acos(1/3))"
+  },
+  "diagram": {
+   "type": "projectile",
+   "u": 14,
+   "angle": 58,
+   "uLabel": "u m s⁻¹",
+   "angleLabel": "θ",
+   "start": "O"
+  },
+  "source": "ai-checked"
  }
 ]

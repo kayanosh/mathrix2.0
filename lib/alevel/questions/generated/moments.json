@@ -1497,6 +1497,39 @@
   "source": "ai-checked"
  },
  {
+  "id": "moments-e15",
+  "topic": "moments",
+  "subtopic": "Centres of mass",
+  "alsoTopics": [
+   "applications-forces",
+   "trig-identities-y12",
+   "quadratics"
+  ],
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "A non-uniform rod $AB$ has length $5$ m. Its centre of mass is nearer to $A$ than to $B$. The rod rests in a vertical plane with one end on rough horizontal ground and the other end against a smooth vertical wall. The plane is perpendicular to the wall. The coefficient of friction between the ground and either end of the rod is $\\dfrac{12}{25}$. When $A$ is on the ground, as in the diagram, the least angle with the ground at which the rod can rest in equilibrium is $\\alpha$. When the rod is turned round, so that $B$ is on the ground, the least angle with the ground at which it can rest in equilibrium is $\\beta$. It is found that $\\alpha + \\beta = 90^\\circ$. Find the distance of the centre of mass of the rod from $A$, in metres.",
+  "answer": "$1.8$ m. Let the weight be $W$ and let the centre of mass be $d$ m from the end on the ground. The reaction at the ground is $W$, and the force from the wall equals the friction, which is $\\tfrac{12}{25}W$ at the least angle $\\theta$. Moments about the end on the ground: $Wd\\cos\\theta = \\tfrac{12}{25}W \\times 5\\sin\\theta$, so $\\tan\\theta = \\dfrac{5d}{12}$. Let $AG = x$. Then $\\tan\\alpha = \\dfrac{5x}{12}$ and $\\tan\\beta = \\dfrac{5(5 - x)}{12}$. As $\\beta = 90^\\circ - \\alpha$, $\\tan\\alpha\\tan\\beta = 1$, so $25x(5 - x) = 144$. This is $25x^2 - 125x + 144 = 0$, or $(5x - 9)(5x - 16) = 0$, so $x = 1.8$ or $x = 3.2$. The centre of mass is nearer to $A$, so $x = 1.8$.",
+  "accept": {
+   "kind": "number",
+   "value": 1.8,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "5*sin(asin(24/25)/2)^2"
+  },
+  "diagram": {
+   "type": "ladder",
+   "angle": 42,
+   "angleLabel": "α",
+   "groundLabel": "rough",
+   "wallLabel": "smooth",
+   "lengthLabel": "5 m"
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "moments-c1",
   "topic": "moments",
   "subtopic": "Equilibrium",
@@ -1625,6 +1658,315 @@
      "x": 13,
      "y": 0,
      "label": "13"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "moments-c3",
+  "topic": "moments",
+  "subtopic": "Moments",
+  "alsoTopics": [
+   "vectors-2d",
+   "equations-inequalities"
+  ],
+  "set": "challenge",
+  "marks": 8,
+  "calculator": true,
+  "question": "The points $A$, $B$ and $C$ are the corners of an equilateral triangle. The distance from each corner to the opposite side is $3$ m. A single force acts in the plane of the triangle. The magnitude of the force, its direction and its line of action are not known. Its moment about $A$ is $20$ N m anticlockwise, its moment about $B$ is $11$ N m anticlockwise, and its moment about $C$ is $4$ N m clockwise. The diagram shows the triangle, but not the force. Find the magnitude of the force, in newtons.",
+  "answer": "$7$ N. Take axes at $A$ with $B$ on the $x$-axis. The side is $\\dfrac{3}{\\sin 60^\\circ} = 2\\sqrt{3}$, so $B$ is $(2\\sqrt{3}, 0)$ and $C$ is $(\\sqrt{3}, 3)$. Let the force have components $X$ and $Y$ and act at $(p, q)$. Its anticlockwise moment about $A$ is $pY - qX = 20$. About $B$ it is $(p - 2\\sqrt{3})Y - qX = 11$, and about $C$ it is $(p - \\sqrt{3})Y - (q - 3)X = -4$. Subtracting each from the first removes $p$ and $q$: $2\\sqrt{3}\\,Y = 9$, so $Y = \\dfrac{3\\sqrt{3}}{2}$, and $\\sqrt{3}\\,Y - 3X = 24$, so $X = \\dfrac{4.5 - 24}{3} = -6.5$. The magnitude is $\\sqrt{6.5^2 + 6.75} = \\sqrt{49} = 7$.",
+  "accept": {
+   "kind": "number",
+   "value": 7,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(4*(9^2 + 9*15 + 15^2)/3)/(3/sin(pi/3))"
+  },
+  "diagram": {
+   "type": "vectors",
+   "origin": "A",
+   "axes": {
+    "x": "",
+    "y": ""
+   },
+   "path": {
+    "x": "0 + 1.732t - 2.598abs(t - 1) + 0.866abs(t - 3)",
+    "y": "0 + 1.5abs(t - 1) - 3abs(t - 2) + 1.5abs(t - 3)",
+    "t": [
+     0,
+     4
+    ]
+   },
+   "points": [
+    {
+     "x": 3.464,
+     "y": 0,
+     "label": "B"
+    },
+    {
+     "x": 1.732,
+     "y": 3,
+     "label": "C"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "moments-c4",
+  "topic": "moments",
+  "subtopic": "Resultant moments",
+  "alsoTopics": [
+   "trig-further"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": true,
+  "question": "Three particles are attached to a light rigid frame at the points $A$, $B$ and $C$. The frame is hinged at the fixed point $O$ and can turn about $O$ in a vertical plane. The weights of the particles, $W_1$, $W_2$ and $W_3$, and the lengths and angles of the frame are not known. The frame is held at rest in one position, and the resultant moment of the three weights about $O$ is $7$ N m clockwise. The frame is then turned clockwise about $O$ through an angle $\\alpha$, where $\\tan\\alpha = \\dfrac{3}{4}$, and held at rest again. The resultant moment of the three weights about $O$ is now $20$ N m clockwise. Find the greatest possible magnitude of the resultant moment of the three weights about $O$, in N m, as the frame is turned to every possible position.",
+  "answer": "$25$ N m. Suppose that in the first position the line from $O$ to a particle of weight $W$ has length $r$ and makes an angle $\\theta$ clockwise with the upward vertical. The clockwise moment of the weight is $Wr\\sin\\theta$. When the frame has turned clockwise through $\\phi$ it is $Wr\\sin(\\theta + \\phi) = (Wr\\sin\\theta)\\cos\\phi + (Wr\\cos\\theta)\\sin\\phi$. Adding these for the three particles, the resultant moment is $P\\cos\\phi + Q\\sin\\phi$, where $P$ and $Q$ are constants. When $\\phi = 0$ it is $7$, so $P = 7$. When $\\phi = \\alpha$, $\\cos\\alpha = \\tfrac{4}{5}$ and $\\sin\\alpha = \\tfrac{3}{5}$, so $5.6 + 0.6Q = 20$ and $Q = 24$. The greatest value of $7\\cos\\phi + 24\\sin\\phi$ is $\\sqrt{7^2 + 24^2} = 25$.",
+  "accept": {
+   "kind": "number",
+   "value": 25,
+   "units": "N m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "7/cos(atan((20 - 7*0.8)/(0.6*7)))"
+  },
+  "diagram": {
+   "type": "vectors",
+   "axes": {
+    "x": "",
+    "y": ""
+   },
+   "path": {
+    "x": "-3.2 + 1.8t - 2.2abs(t - 2) + 1.8abs(t - 3)",
+    "y": "3.1 - 1.5t + 1.55abs(t - 1) - 1.7abs(t - 2) + 0.05abs(t - 3)",
+    "t": [
+     0,
+     4
+    ]
+   },
+   "points": [
+    {
+     "x": -2.2,
+     "y": 1.4,
+     "label": "A"
+    },
+    {
+     "x": 2.2,
+     "y": 1.7,
+     "label": "B"
+    },
+    {
+     "x": 1.4,
+     "y": -1.6,
+     "label": "C"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -2.2,
+      1.4
+     ],
+     "to": [
+      -2.2,
+      0.3
+     ],
+     "label": "W_1"
+    },
+    {
+     "from": [
+      2.2,
+      1.7
+     ],
+     "to": [
+      2.2,
+      0.6
+     ],
+     "label": "W_2"
+    },
+    {
+     "from": [
+      1.4,
+      -1.6
+     ],
+     "to": [
+      1.4,
+      -2.7
+     ],
+     "label": "W_3"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "moments-c5",
+  "topic": "moments",
+  "subtopic": "Tilting",
+  "alsoTopics": [
+   "equations-inequalities"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": true,
+  "question": "A uniform plank $AB$ of length $10$ m and weight $200$ N rests horizontally on two supports, at $C$ and $D$, where $AC = 2$ m and $DB = 3$ m. A painter of weight $700$ N is going to walk along the whole length of the plank, from $A$ to $B$. To stop the plank from tilting, a helper will stand still at one point of the plank. The helper chooses this point before the painter steps onto the plank, and stays there until the painter has reached $B$. The painter and the helper are modelled as particles. Find the least possible weight of the helper, in newtons, for which the plank can stay in equilibrium the whole time.",
+  "answer": "$500$ N. Let the helper have weight $H$ N and stand $x$ m from $A$. The plank is most likely to tilt about $C$ when the painter is at $A$, and about $D$ when the painter is at $B$. No tilting about $C$: $700 \\times 2 \\leqslant 200 \\times 3 + H(x - 2)$, so $H(x - 2) \\geqslant 800$. No tilting about $D$: $700 \\times 3 \\leqslant 200 \\times 2 + H(7 - x)$, so $H(7 - x) \\geqslant 1700$. Both must hold for the same $x$. Adding them removes $x$: $5H \\geqslant 2500$, so $H \\geqslant 500$. A weight of $500$ N does work: $x - 2 = \\dfrac{800}{500} = 1.6$ gives $x = 3.6$, and then $500(7 - 3.6) = 1700$. So the least weight is $500$ N, with the helper $3.6$ m from $A$.",
+  "accept": {
+   "kind": "number",
+   "value": 500,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "700*10/(10 - 2 - 3) - 700 - 200"
+  },
+  "diagram": {
+   "type": "rod",
+   "length": 10,
+   "marks": [
+    {
+     "at": 2,
+     "label": "C"
+    },
+    {
+     "at": 7,
+     "label": "D"
+    }
+   ],
+   "supports": [
+    {
+     "at": 2,
+     "kind": "support"
+    },
+    {
+     "at": 7,
+     "kind": "support"
+    }
+   ],
+   "forces": [
+    {
+     "at": 5,
+     "label": "200 N",
+     "dir": "down"
+    }
+   ],
+   "dims": [
+    {
+     "from": 0,
+     "to": 2,
+     "label": "2 m"
+    },
+    {
+     "from": 7,
+     "to": 10,
+     "label": "3 m"
+    },
+    {
+     "from": 0,
+     "to": 10,
+     "label": "10 m"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "moments-c6",
+  "topic": "moments",
+  "subtopic": "Centres of mass",
+  "alsoTopics": [
+   "trig-y12",
+   "quadratics",
+   "applications-forces"
+  ],
+  "set": "challenge",
+  "marks": 11,
+  "calculator": true,
+  "question": "A non-uniform rod $AB$ has length $1.4$ m. One end of a light inextensible string of length $1.6$ m is attached to $A$, and the other end is attached to $B$. The string is hung over a small smooth fixed peg, and the rod hangs at rest in equilibrium, touching nothing but the string. The tension in the string is equal to the weight of the rod. The centre of mass of the rod is nearer to $A$ than to $B$. The diagram, which is not to scale, shows the rod, the string and the peg. Find the distance of the centre of mass of the rod from $A$, in metres.",
+  "answer": "$0.525$ m. Let the peg be $P$, the centre of mass $G$ and the weight $W$. The peg is smooth, so the tension is $W$ in both $PA$ and $PB$. Resolving horizontally, the two parts make equal angles $\\phi$ with the vertical. Resolving vertically, $2W\\cos\\phi = W$, so $\\phi = 60^\\circ$ and angle $APB = 120^\\circ$. Let $PA = a$ and $PB = b$. Then $a + b = 1.6$, and by the cosine rule $a^2 + b^2 + ab = 1.4^2$. As $a^2 + b^2 + ab = (a + b)^2 - ab$, $ab = 2.56 - 1.96 = 0.6$. So $a$ and $b$ are the roots of $x^2 - 1.6x + 0.6 = 0$, which are $0.6$ and $1$. Moments about $P$: the tensions act through $P$, so the weight must too, and $G$ is vertically below $P$. $A$ and $B$ are horizontal distances $a\\sin 60^\\circ$ and $b\\sin 60^\\circ$ from the vertical through $G$, so $AG : GB = a : b$. $G$ is nearer to $A$, so $a = 0.6$, $b = 1$ and $AG = \\dfrac{0.6}{1.6} \\times 1.4 = 0.525$.",
+  "accept": {
+   "kind": "number",
+   "value": 0.525,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "1.4*(1.6 - sqrt(1.6^2 - 4*(1.6^2 - 1.4^2)))/(2*1.6)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    10
+   ],
+   "yRange": [
+    0,
+    6.7
+   ],
+   "curves": [],
+   "axes": {
+    "x": "",
+    "y": ""
+   },
+   "lines": [
+    {
+     "from": [
+      4,
+      5.6
+     ],
+     "to": [
+      1.6,
+      3.9
+     ]
+    },
+    {
+     "from": [
+      4,
+      5.6
+     ],
+     "to": [
+      8,
+      2.5
+     ]
+    },
+    {
+     "from": [
+      1.6,
+      3.9
+     ],
+     "to": [
+      8,
+      2.5
+     ]
+    },
+    {
+     "from": [
+      1.4,
+      3.3
+     ],
+     "to": [
+      1.4,
+      3.3
+     ],
+     "label": "A"
+    }
+   ],
+   "points": [
+    {
+     "x": 4,
+     "y": 5.6,
+     "label": "peg"
+    },
+    {
+     "x": 8,
+     "y": 2.5,
+     "label": "B"
     }
    ]
   },

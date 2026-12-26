@@ -961,6 +961,81 @@
   "examOnly": true
  },
  {
+  "id": "forces-friction-e15",
+  "topic": "forces-friction",
+  "subtopic": "Friction",
+  "alsoTopics": [
+   "forces-motion",
+   "equations-inequalities"
+  ],
+  "set": "exam",
+  "marks": 10,
+  "calculator": true,
+  "question": "Block $A$, of mass $2$ kg, rests on top of block $B$, which rests on a smooth horizontal table. The coefficient of friction between the two blocks is $\\mu$. The mass of $B$ is not known. When a horizontal force acts on $A$ only, the blocks move together without slipping as long as the force is not more than $9.8$ N. When instead a horizontal force acts on $B$ only, the blocks move together without slipping as long as the force is not more than $39.2$ N. The diagram shows the two forces, which do not act at the same time. The blocks do not tip over. Take $g = 9.8$ m s⁻². Find the value of $\\mu$.",
+  "answer": "$0.4$. Let $B$ have mass $M$ kg. The reaction between the blocks is $2g$, so when they are about to slip the friction between them is $F = 2\\mu g$ in both cases. Force on $A$ only: friction is the only horizontal force on $B$, so the acceleration is $\\dfrac{F}{M}$, and for both blocks together $9.8 = (M + 2)\\dfrac{F}{M}$. Force on $B$ only: friction is the only horizontal force on $A$, so the acceleration is $\\dfrac{F}{2}$, and $39.2 = (M + 2)\\dfrac{F}{2}$. Dividing, $\\dfrac{39.2}{9.8} = \\dfrac{M}{2}$, so $M = 8$. Then $39.2 = 10 \\times \\dfrac{F}{2}$, so $F = 7.84$ and $\\mu = \\dfrac{7.84}{2 \\times 9.8} = 0.4$.",
+  "accept": {
+   "kind": "number",
+   "value": 0.4
+  },
+  "check": {
+   "kind": "value",
+   "expr": "39.2/((2 + 2*39.2/9.8)*9.8)"
+  },
+  "diagram": {
+   "type": "vectors",
+   "origin": "",
+   "axes": {
+    "x": "table",
+    "y": ""
+   },
+   "path": {
+    "x": "0.6 + 2.7t - 2.7abs(t - 1) - 1.9abs(t - 2) + 1.9abs(t - 3) + 1.2abs(t - 4) - 1.2abs(t - 5) - 2abs(t - 6) + 2abs(t - 7)",
+    "y": "6 - 0.75t + 0.75abs(t - 1) - 0.75abs(t - 2) + 0.75abs(t - 3) - 0.75abs(t - 4) - 0.75abs(t - 5) + 0.75abs(t - 6) - 0.75abs(t - 7)",
+    "t": [
+     0,
+     8
+    ]
+   },
+   "points": [
+    {
+     "x": 3.4,
+     "y": 2.1,
+     "label": "A"
+    },
+    {
+     "x": 3.4,
+     "y": 0.6,
+     "label": "B"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      4.6,
+      2.3
+     ],
+     "to": [
+      7,
+      2.3
+     ],
+     "label": "on A only"
+    },
+    {
+     "from": [
+      6,
+      0.7
+     ],
+     "to": [
+      8.4,
+      0.7
+     ],
+     "label": "on B only"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "forces-friction-c1",
   "topic": "forces-friction",
   "subtopic": "Friction",
@@ -1042,6 +1117,280 @@
     {
      "label": "W",
      "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-friction-c3",
+  "topic": "forces-friction",
+  "subtopic": "Resolving forces",
+  "alsoTopics": [
+   "trig-y12",
+   "equations-inequalities"
+  ],
+  "set": "challenge",
+  "marks": 8,
+  "calculator": true,
+  "question": "Two vertical walls face each other, $1.5$ m apart. One end of a light inextensible string of length $2.5$ m is fixed to a point $A$ on one wall. The other end is fixed to a point $B$ on the other wall, and $A$ is $1.2$ m higher than $B$. A small smooth ring $R$ is threaded on the string and hangs at rest in equilibrium. The string and the ring lie in a vertical plane perpendicular to the walls, and the ring touches neither wall. The weight of the ring is not known. The diagram, which is not to scale, shows the string. Find how far the ring is below the level of $A$, in metres.",
+  "answer": "$1.6$ m. The ring is smooth, so the tension $T$ is the same in $RA$ and $RB$. Let these parts make angles $\\theta$ and $\\phi$ with the vertical. Horizontally, $T\\sin\\theta = T\\sin\\phi$, so $\\theta = \\phi$: the two parts are equally steep. The parts together reach across from one wall to the other, so $AR\\sin\\theta + RB\\sin\\theta = 1.5$. But $AR + RB = 2.5$, so $\\sin\\theta = 0.6$ and $\\cos\\theta = 0.8$. The difference in height is $AR\\cos\\theta - RB\\cos\\theta = 1.2$, so $AR - RB = 1.5$. So $AR = 2$ and $RB = 0.5$, and the ring is $2 \\times 0.8 = 1.6$ m below $A$.",
+  "accept": {
+   "kind": "number",
+   "value": 1.6,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(sqrt(2.5^2 - 1.5^2) + 1.2)/2"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    7.4
+   ],
+   "yRange": [
+    0,
+    5
+   ],
+   "curves": [],
+   "axes": {
+    "x": "",
+    "y": "wall"
+   },
+   "lines": [
+    {
+     "from": [
+      0,
+      4.2
+     ],
+     "to": [
+      2.6,
+      1
+     ]
+    },
+    {
+     "from": [
+      2.6,
+      1
+     ],
+     "to": [
+      4.2,
+      2.7
+     ]
+    },
+    {
+     "from": [
+      4.2,
+      0
+     ],
+     "to": [
+      4.2,
+      4.8
+     ],
+     "label": "wall"
+    },
+    {
+     "from": [
+      2.6,
+      0.55
+     ],
+     "to": [
+      2.6,
+      0.55
+     ],
+     "label": "ring R"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 4.2,
+     "label": "A"
+    },
+    {
+     "x": 4.2,
+     "y": 2.7,
+     "label": "B"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-friction-c4",
+  "topic": "forces-friction",
+  "subtopic": "Inclined planes",
+  "alsoTopics": [
+   "trig-further",
+   "constant-acceleration",
+   "differentiation-y13"
+  ],
+  "set": "challenge",
+  "marks": 11,
+  "calculator": true,
+  "question": "A straight chute is to be built from a point $T$ on a vertical wall down to a fixed point $F$ on horizontal ground. $F$ is $4.9$ m from the foot of the wall, and the chute lies in a vertical plane perpendicular to the wall. The height of $T$ above the ground can be chosen freely. A parcel is released from rest at $T$ and slides down the chute to $F$. The parcel is modelled as a particle, and the coefficient of friction between the parcel and the chute is $\\dfrac{3}{4}$. Take $g = 9.8$ m s⁻². Find the least possible time that the parcel can take to slide from $T$ to $F$, in seconds.",
+  "answer": "$2$ s. Let the chute make an angle $\\theta$ with the ground. Its length is $\\dfrac{4.9}{\\cos\\theta}$ and the parcel's acceleration is $g\\left(\\sin\\theta - \\tfrac{3}{4}\\cos\\theta\\right)$. From $s = \\tfrac{1}{2}at^2$, $t^2 = \\dfrac{9.8}{9.8\\cos\\theta\\left(\\sin\\theta - \\tfrac{3}{4}\\cos\\theta\\right)}$, so $\\dfrac{1}{t^2} = \\sin\\theta\\cos\\theta - \\tfrac{3}{4}\\cos^2\\theta = \\tfrac{1}{2}\\sin 2\\theta - \\tfrac{3}{8}\\cos 2\\theta - \\tfrac{3}{8}$. The greatest value of $\\tfrac{1}{2}\\sin 2\\theta - \\tfrac{3}{8}\\cos 2\\theta$ is $\\sqrt{\\tfrac{1}{4} + \\tfrac{9}{64}} = \\tfrac{5}{8}$, so the greatest value of $\\dfrac{1}{t^2}$ is $\\tfrac{5}{8} - \\tfrac{3}{8} = \\tfrac{1}{4}$, and the least time is $2$ s. (This is when $\\tan 2\\theta = -\\tfrac{4}{3}$, so $\\tan\\theta = 2$. As $2 > \\tfrac{3}{4}$, the parcel does slide.)",
+  "accept": {
+   "kind": "number",
+   "value": 2,
+   "units": "s"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(2*4.9*sqrt(5)/(9.8*(2 - 0.75)/sqrt(5)))"
+  },
+  "diagram": {
+   "type": "ladder",
+   "angle": 54,
+   "angleLabel": "?",
+   "ends": [
+    "F",
+    "T"
+   ],
+   "groundLabel": "ground",
+   "wallLabel": "wall"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-friction-c5",
+  "topic": "forces-friction",
+  "subtopic": "Friction",
+  "alsoTopics": [
+   "equations-inequalities",
+   "trig-identities-y12"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": true,
+  "question": "A crate of weight $126$ N rests on rough horizontal ground. In a first test, a rod pushes the crate with a force directed at an angle $\\theta$ below the horizontal. If $\\tan\\theta < \\dfrac{12}{5}$, the crate slides when the push is strong enough. If $\\tan\\theta \\geqslant \\dfrac{12}{5}$, the crate does not slide, however strong the push is. In a second test there is no rod, and the crate is pulled by a light rope at an angle $\\alpha$ above the horizontal, where $\\tan\\alpha = \\dfrac{3}{4}$. The diagram shows the forces in the second test. The crate is modelled as a particle. Find the tension in the rope when the crate is on the point of sliding, in newtons.",
+  "answer": "$50$ N. Let the coefficient of friction be $\\mu$. With a push of $P$ N, the reaction is $126 + P\\sin\\theta$, and the crate slides if $P\\cos\\theta > \\mu(126 + P\\sin\\theta)$, which is $P(\\cos\\theta - \\mu\\sin\\theta) > 126\\mu$. If $\\cos\\theta - \\mu\\sin\\theta > 0$, a large enough $P$ makes this true. If $\\cos\\theta - \\mu\\sin\\theta \\leqslant 0$, no value of $P$ does. The change is where $\\tan\\theta = \\dfrac{1}{\\mu}$, so $\\dfrac{1}{\\mu} = \\dfrac{12}{5}$ and $\\mu = \\dfrac{5}{12}$. With the rope, $R = 126 - \\tfrac{3}{5}T$ and $\\tfrac{4}{5}T = \\tfrac{5}{12}\\left(126 - \\tfrac{3}{5}T\\right)$. So $\\tfrac{4}{5}T + \\tfrac{1}{4}T = 52.5$, which is $1.05T = 52.5$, and $T = 50$.",
+  "accept": {
+   "kind": "number",
+   "value": 50,
+   "units": "N"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "126*sin(atan(5/12))/cos(atan(3/4) - atan(5/12))"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "surface": true,
+   "forces": [
+    {
+     "label": "T, at α",
+     "angle": 36.87
+    },
+    {
+     "label": "R",
+     "angle": 90
+    },
+    {
+     "label": "friction",
+     "angle": 180
+    },
+    {
+     "label": "126 N",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-friction-c6",
+  "topic": "forces-friction",
+  "subtopic": "Inclined planes",
+  "alsoTopics": [
+   "sequences-series",
+   "constant-acceleration"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "Two rough planes slope down towards each other and meet at $B$. They make the same angle with the horizontal, and the coefficient of friction between a small block and each plane is the same. The angle and the coefficient of friction are not known. The block is released from rest at a point $A$ on one plane, where $AB = 5$ m. It slides down a line of greatest slope to $B$, then up the other plane, and first comes to instantaneous rest at the point $C$, where $BC = 3$ m. The block goes on moving between the planes until it stops for good. The block is modelled as a particle, and its speed does not change as it passes from one plane to the other. Find the total distance that the block travels, from when it is released until it stops for good, in metres.",
+  "answer": "$20$ m. Let the planes make an angle $\\alpha$ with the horizontal and let the coefficient of friction be $\\mu$. Going down, the acceleration is $p = g(\\sin\\alpha - \\mu\\cos\\alpha)$. Going up, the deceleration is $q = g(\\sin\\alpha + \\mu\\cos\\alpha)$. If the block starts from rest a distance $d$ from $B$, its speed $v$ at $B$ satisfies $v^2 = 2pd$, and it then goes a distance $\\dfrac{v^2}{2q} = \\dfrac{p}{q}d$ up the other plane. So each distance up a plane is the same fraction, $\\dfrac{p}{q}$, of the one before. From $5$ m and $3$ m, this fraction is $\\dfrac{3}{5}$. The block started to slide when it was released at $A$, so $\\tan\\alpha > \\mu$, and it slides down again every time it comes to rest on a plane. So it can only stop for good at $B$. It travels $5$ m, and then up and down $3$ m, up and down $\\dfrac{9}{5}$ m, and so on. The total is $5 + 2\\left(3 + \\dfrac{9}{5} + \\dots\\right) = 5 + 2 \\times \\dfrac{3}{1 - \\frac{3}{5}} = 5 + 15 = 20$.",
+  "accept": {
+   "kind": "number",
+   "value": 20,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "5*(5 + 3)/(5 - 3)"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    0,
+    11
+   ],
+   "yRange": [
+    -1,
+    5
+   ],
+   "curves": [],
+   "axes": {
+    "x": "",
+    "y": ""
+   },
+   "lines": [
+    {
+     "from": [
+      0,
+      3.3
+     ],
+     "to": [
+      5.5,
+      0
+     ]
+    },
+    {
+     "from": [
+      5.5,
+      0
+     ],
+     "to": [
+      11,
+      3.3
+     ]
+    },
+    {
+     "from": [
+      0.55,
+      2.6
+     ],
+     "to": [
+      0.95,
+      3.2
+     ],
+     "label": "A"
+    },
+    {
+     "from": [
+      5.5,
+      0.25
+     ],
+     "to": [
+      5.5,
+      -0.6
+     ],
+     "label": "B"
+    },
+    {
+     "from": [
+      8,
+      1.9
+     ],
+     "to": [
+      8.4,
+      1.3
+     ],
+     "label": "C"
     }
    ]
   },

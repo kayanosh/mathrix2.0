@@ -1570,5 +1570,93 @@
    ]
   },
   "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-c3",
+  "topic": "regression-y13",
+  "subtopic": "Exponential models",
+  "alsoTopics": [
+   "differentiation-y13",
+   "exponentials-logs"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": true,
+  "question": "The power output of a wind turbine is $y$ kW when the wind speed is $x$ metres per second. Two readings are taken: the output is $p$ kW when $x = 2$, and $q$ kW when $x = 8$, where $q > p > 0$. Tess uses these two readings to find a model of the form $y = ax^n$. Umar uses the same two readings to find a model of the form $y = kb^x$. Each model gives exactly the right output at both of these wind speeds. For one wind speed between these two, the value of (Tess's prediction) ÷ (Umar's prediction) is as large as possible. Find the exact value of $x$ at this wind speed, showing that it does not depend on $p$ or $q$.",
+  "answer": "$\\dfrac{3}{\\ln 2}$ (about $4.33$). Let $L = \\ln\\left(\\dfrac{q}{p}\\right)$, so $L > 0$. Tess: $\\ln y = \\ln a + n\\ln x$, and going from $x = 2$ to $x = 8$, $L = n(\\ln 8 - \\ln 2)$, so $n = \\dfrac{L}{\\ln 4}$. Umar: $\\ln y = \\ln k + x\\ln b$, so $L = 6\\ln b$ and $\\ln b = \\dfrac{L}{6}$. The ratio of the predictions is greatest when its logarithm, $D$, is greatest. $D = n\\ln x - x\\ln b + \\text{constant}$, so $\\dfrac{\\mathrm{d}D}{\\mathrm{d}x} = \\dfrac{n}{x} - \\ln b = L\\left(\\dfrac{1}{x\\ln 4} - \\dfrac{1}{6}\\right)$. This is zero when $x = \\dfrac{6}{\\ln 4} = \\dfrac{3}{\\ln 2}$, as $L$ cancels. $\\dfrac{\\mathrm{d}^2D}{\\mathrm{d}x^2} = -\\dfrac{n}{x^2} < 0$, so this is a maximum, whatever the values of $p$ and $q$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "3/ln(2)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(8 - 2)/(ln(8) - ln(2))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-c4",
+  "topic": "regression-y13",
+  "subtopic": "Measuring correlation",
+  "alsoTopics": [
+   "differentiation-y13",
+   "exponentials-logs"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "A courier charges £$y$ to deliver a parcel a distance of $x$ miles. Three deliveries have distances of $2$ miles, $5$ miles and $9$ miles. For these three deliveries, the product moment correlation coefficient between $x$ and $y$ is exactly $1$. The product moment correlation coefficient between $\\log_{10} x$ and $\\log_{10}(y - 6)$ is also exactly $1$. The $2$-mile delivery costs £$14$. Find the cost, in pounds, of the $9$-mile delivery, and prove that no other cost is possible.",
+  "answer": "$42$ (£42). The first coefficient is $1$, so the three points $(x, y)$ lie on a straight line with positive gradient. The second is $1$, so $\\log_{10}(y - 6) = \\log_{10} c + n\\log_{10} x$ with $n > 0$, which means that the points also lie on the curve $y = 6 + cx^n$, where $c > 0$. For this curve $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = cn(n - 1)x^{n - 2}$. If $n \\neq 1$, this has the same sign for all $x > 0$, so the curve is always convex or always concave, and a straight line can meet it at most twice. But here a straight line meets it at three different points. So $n = 1$ and $y = 6 + cx$. When $x = 2$, $6 + 2c = 14$, so $c = 4$. When $x = 9$, $y = 6 + 4 \\times 9 = 42$.",
+  "accept": {
+   "kind": "number",
+   "value": 42
+  },
+  "check": {
+   "kind": "value",
+   "expr": "6 + 9*(14 - 6)/2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-c5",
+  "topic": "regression-y13",
+  "subtopic": "Measuring correlation",
+  "alsoTopics": [
+   "sequences-series",
+   "exponentials-logs"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "Three pairs of readings, $(x, y)$, are taken in an experiment. All the values of $y$ are positive. In order, the three values of $x$ are the 3rd, 5th and 9th terms of an increasing arithmetic sequence. The second value of $y$ is $4$ more than the first, and the third value of $y$ is $52$ more than the first. The product moment correlation coefficient between $x$ and $\\log_{10} y$ is exactly $1$. A fourth pair of readings is taken, where $x$ is the 12th term of the same sequence. The product moment correlation coefficient between $x$ and $\\log_{10} y$ for all four pairs is still exactly $1$. Find the exact value of $y$ in the fourth pair.",
+  "answer": "$162\\sqrt{3}$. A coefficient of exactly $1$ means that the points $(x, \\log_{10} y)$ lie on a straight line with positive gradient. So each step of one term in the sequence adds the same amount to $\\log_{10} y$, which multiplies $y$ by the same number $m$, where $m > 1$. From the 3rd term to the 5th is $2$ steps and from the 3rd to the 9th is $6$ steps. If the first value of $y$ is $a$ and $s = m^2$, the values are $a$, $as$ and $as^3$. So $a(s - 1) = 4$ and $a(s^3 - 1) = 52$. Dividing, $s^2 + s + 1 = 13$, so $(s + 4)(s - 3) = 0$. As $s > 1$, $s = 3$, and $a = 2$. The 12th term is $9$ steps after the 3rd, so $y = 2m^9 = 2 \\times \\left(\\sqrt{3}\\right)^9 = 162\\sqrt{3}$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "162sqrt(3)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*3^(9/2)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "regression-y13-c6",
+  "topic": "regression-y13",
+  "subtopic": "Hypothesis testing for zero correlation",
+  "alsoTopics": [
+   "conditional-probability",
+   "exponentials-logs"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": true,
+  "question": "Nadia has a large set of data that gives the values of $m$ different variables for many towns. For every possible pair of these variables, she uses a random sample of towns to test $\\text{H}_0: \\rho = 0$ against $\\text{H}_1: \\rho \\neq 0$ at the 5% significance level, with 2.5% in each tail. Whenever a result is significant, she repeats the test for that pair of variables with a new random sample. She reports a correlation between two variables only if both of their results are significant and both sample correlation coefficients have the same sign. In fact, there is no correlation between any two of the variables. Assume that the results of all the tests are independent. Find the smallest value of $m$ for which the probability that Nadia reports at least one correlation is greater than $0.5$.",
+  "answer": "$34$. There is no correlation, so for one pair of variables each test gives a significant positive result with probability $0.025$ and a significant negative result with probability $0.025$. She reports that pair if both results are significant and positive, or both are significant and negative: the probability is $2 \\times 0.025^2 = 0.00125$. With $N$ pairs of variables, $P(\\text{at least one report}) = 1 - 0.99875^N > 0.5$, so $0.99875^N < 0.5$ and $N > \\dfrac{\\log 0.5}{\\log 0.99875} = 554.2$. The number of pairs is $N = \\dbinom{m}{2} = \\dfrac{m(m - 1)}{2}$, so $m(m - 1) \\geqslant 1110$. $33 \\times 32 = 1056$ is too small and $34 \\times 33 = 1122$ is large enough, so $m = 34$.",
+  "accept": {
+   "kind": "number",
+   "value": 34
+  },
+  "source": "ai-checked"
  }
 ]

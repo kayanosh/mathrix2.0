@@ -1164,5 +1164,244 @@
    ]
   },
   "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-c3",
+  "topic": "further-kinematics",
+  "subtopic": "Vectors in kinematics",
+  "alsoTopics": [
+   "quadratics",
+   "vectors-2d"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "A particle moves on a horizontal plane with constant acceleration. Its velocity and its acceleration are vectors in the plane, and neither of them is known. The speed of the particle is $20$ m s⁻¹ when $t = 0$, $15$ m s⁻¹ when $t = 1$ and $13$ m s⁻¹ when $t = 3$, where $t$ is the time in seconds. The diagram, which is not to scale, shows a possible path, with the velocity at each of these times. Find the least speed of the particle during its motion for $t \\geqslant 0$, in m s⁻¹.",
+  "answer": "$12$ m s⁻¹. Let the velocity when $t = 0$ be $p\\mathbf{i} + q\\mathbf{j}$ and the acceleration be $a\\mathbf{i} + b\\mathbf{j}$. The velocity at time $t$ is $(p + at)\\mathbf{i} + (q + bt)\\mathbf{j}$, so the speed $V$ satisfies $V^2 = (p + at)^2 + (q + bt)^2$. This is a quadratic in $t$: $V^2 = Lt^2 + Mt + N$, whatever $p$, $q$, $a$ and $b$ are. $t = 0$ gives $N = 400$. $t = 1$ gives $L + M = 225 - 400 = -175$. $t = 3$ gives $9L + 3M = 169 - 400 = -231$, so $3L + M = -77$. So $L = 49$ and $M = -224$. $V^2 = 49t^2 - 224t + 400 = (7t - 16)^2 + 144$. This is least when $t = \\dfrac{16}{7}$, which is after $t = 0$, and then $V = \\sqrt{144} = 12$.",
+  "accept": {
+   "kind": "number",
+   "value": 12,
+   "units": "m s^-1"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(400 - 224^2/(4*49))"
+  },
+  "diagram": {
+   "type": "vectors",
+   "origin": "",
+   "axes": {
+    "x": "",
+    "y": ""
+   },
+   "path": {
+    "x": "3 + 4t",
+    "y": "1 + 4t - 0.9t^2",
+    "t": [
+     0,
+     3.7
+    ]
+   },
+   "arrows": [
+    {
+     "from": [
+      3,
+      1
+     ],
+     "to": [
+      5.4,
+      3.4
+     ],
+     "label": "20 m s⁻¹",
+     "kind": "velocity"
+    },
+    {
+     "from": [
+      7,
+      4.1
+     ],
+     "to": [
+      9.24,
+      5.33
+     ],
+     "label": "15 m s⁻¹",
+     "kind": "velocity"
+    },
+    {
+     "from": [
+      15,
+      4.9
+     ],
+     "to": [
+      17.08,
+      4.17
+     ],
+     "label": "13 m s⁻¹",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-c4",
+  "topic": "further-kinematics",
+  "subtopic": "Vector methods with projectiles",
+  "alsoTopics": [
+   "projectiles",
+   "quadratics",
+   "vectors-2d"
+  ],
+  "set": "challenge",
+  "marks": 12,
+  "calculator": true,
+  "question": "A firework explodes at a point $E$, which is vertically above the point $O$ on horizontal ground. At the instant of the explosion, a very large number of sparks fly out from $E$ in every direction in a vertical plane, all with the same speed. The sparks are modelled as particles moving freely under gravity, with $g = 9.8$ m s⁻². The first spark to reach the ground lands $1$ second after the explosion, and the last spark to reach the ground lands $3$ seconds after the explosion. The diagram, which is not to scale, shows some of the paths. Find the greatest distance from $O$ at which a spark lands, in metres.",
+  "answer": "$19.6$ m. Let the speed be $V$ and let $OE = h$. The first spark to land is thrown straight down and the last is thrown straight up: $h = V + 4.9$ and $h = -3V + 44.1$. So $4V = 39.2$, $V = 9.8$ and $h = 14.7$. A spark with initial velocity $p\\mathbf{i} + q\\mathbf{j}$, where $p^2 + q^2 = V^2$, has position vector $pt\\mathbf{i} + (h + qt - 4.9t^2)\\mathbf{j}$ relative to $O$. If it lands at $x\\mathbf{i}$ at time $t$, then $pt = x$ and $qt = 4.9t^2 - h$. Squaring and adding removes the direction: $V^2t^2 = x^2 + (4.9t^2 - h)^2$. With $s = t^2$, $x^2 = 96.04s - (4.9s - 14.7)^2 = 24.01\\left(4s - (s - 3)^2\\right) = 24.01\\left(16 - (s - 5)^2\\right)$. This is greatest when $s = 5$, which is possible as $t = \\sqrt{5}$ is between $1$ and $3$. Then $x = 4.9 \\times 4 = 19.6$.",
+  "accept": {
+   "kind": "number",
+   "value": 19.6,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "9.8*sqrt(9.8^2 + 2*9.8*14.7)/9.8"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -5.6,
+    5.6
+   ],
+   "yRange": [
+    0,
+    5.6
+   ],
+   "curves": [
+    {
+     "expr": "3.4 - 0.25x^2",
+     "domain": [
+      -3.6878,
+      3.6878
+     ],
+     "dashed": true
+    },
+    {
+     "expr": "3.4 - x - 0.5x^2",
+     "domain": [
+      0,
+      1.793
+     ],
+     "dashed": true
+    },
+    {
+     "expr": "3.4 - x - 0.5x^2",
+     "domain": [
+      -3.793,
+      0
+     ],
+     "dashed": true
+    }
+   ],
+   "axes": {
+    "x": "",
+    "y": ""
+   },
+   "points": [
+    {
+     "x": 0,
+     "y": 3.4,
+     "label": "E"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-c5",
+  "topic": "further-kinematics",
+  "subtopic": "Integrating vectors",
+  "alsoTopics": [
+   "integration-y12",
+   "parametric",
+   "straight-lines"
+  ],
+  "set": "challenge",
+  "marks": 12,
+  "calculator": false,
+  "question": "A particle $P$ moves in a plane. At time $t$ seconds, $t \\geqslant 0$, its acceleration is $\\left(2\\mathbf{i} + (6t - 12)\\mathbf{j}\\right)$ m s⁻². When $t = 0$, $P$ is at the origin $O$ and has velocity $(-4\\mathbf{i} + k\\mathbf{j})$ m s⁻¹, where $k$ is a constant. The path of $P$ crosses itself at right angles at the point $X$. The diagram, which is not to scale, shows part of the path. Find the value of $k$.",
+  "answer": "$k = 11$. Integrating, the velocity is $(2t - 4)\\mathbf{i} + (3t^2 - 12t + k)\\mathbf{j}$ and the position vector is $(t^2 - 4t)\\mathbf{i} + (t^3 - 6t^2 + kt)\\mathbf{j}$. Let $P$ be at $X$ when $t = a$ and when $t = b$, with $a \\neq b$. The $\\mathbf{i}$ components agree: $a^2 - 4a = b^2 - 4b$, so $(a - b)(a + b - 4) = 0$ and $a + b = 4$. The $\\mathbf{j}$ components agree: dividing by $a - b$, $a^2 + ab + b^2 - 6(a + b) + k = 0$. As $a^2 + ab + b^2 = 16 - ab$, this gives $ab = k - 8$. At $X$, $a^2 - 4a = -a(4 - a) = -ab$, and in the same way $b^2 - 4b = -ab$, so at both times the $\\mathbf{j}$ component of the velocity is $-3ab + k = 24 - 2k$. The product of the gradients is $-1$: $(24 - 2k)^2 = -(2a - 4)(2b - 4) = -4(ab - 8 + 4) = -4(k - 12)$. So $4(k - 12)^2 + 4(k - 12) = 0$, and $k = 12$ or $k = 11$. If $k = 12$, then $ab = 4$ and $a = b = 2$, so the path does not cross itself. So $k = 11$ (with $a = 1$ and $b = 3$).",
+  "accept": {
+   "kind": "number",
+   "value": 11
+  },
+  "check": {
+   "kind": "value",
+   "expr": "12 - (3 - 1)^2/4"
+  },
+  "diagram": {
+   "type": "vectors",
+   "path": {
+    "x": "6t^2 - 12t",
+    "y": "12t^3 - 36t^2 + 33t",
+    "t": [
+     0,
+     1.72
+    ]
+   },
+   "points": [
+    {
+     "x": -4.5,
+     "y": 9,
+     "label": " X"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "further-kinematics-c6",
+  "topic": "further-kinematics",
+  "subtopic": "Variable acceleration in one dimension",
+  "alsoTopics": [
+   "exponentials-logs",
+   "algebraic-methods",
+   "integration-y13"
+  ],
+  "set": "challenge",
+  "marks": 11,
+  "calculator": false,
+  "question": "A particle $P$ moves along a straight line. When $t = 0$, $P$ is at the fixed point $O$ on the line. At time $t$ seconds, $t \\geqslant 0$, its velocity is $v$ m s⁻¹, where $v = e^{2t} - ke^t$ and $k$ is a constant with $k > 1$. $P$ is instantaneously at rest when $t = T$, and it returns to $O$ when $t = \\dfrac{3}{2}T$. Find the exact value of $k$.",
+  "answer": "$\\dfrac{3 + \\sqrt{5}}{2}$. $v = e^t(e^t - k)$, so $P$ is at rest when $e^T = k$. The displacement is $\\displaystyle\\int_0^t \\left(e^{2x} - ke^x\\right)\\mathrm{d}x = \\tfrac{1}{2}\\left(e^{2t} - 1\\right) - k\\left(e^t - 1\\right) = \\left(e^t - 1\\right)\\left(\\tfrac{1}{2}\\left(e^t + 1\\right) - k\\right)$. This is zero again when $e^t = 2k - 1$. So $e^{3T/2} = 2k - 1$, and as $e^T = k$, $k^{3/2} = 2k - 1$. Let $m = \\sqrt{k}$: $m^3 - 2m^2 + 1 = 0$. $m = 1$ is a root, so $(m - 1)\\left(m^2 - m - 1\\right) = 0$. $k > 1$, so $m > 1$ and $m = \\dfrac{1 + \\sqrt{5}}{2}$. Then $k = m^2 = m + 1 = \\dfrac{3 + \\sqrt{5}}{2}$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "(3 + sqrt(5))/2"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "4*cos(pi/5)^2"
+  },
+  "diagram": {
+   "type": "motion",
+   "points": [
+    {
+     "at": 0,
+     "label": "O"
+    },
+    {
+     "at": -4,
+     "label": "P at rest"
+    }
+   ],
+   "bodyAt": -2.2,
+   "bodyLabel": "P",
+   "arrows": [
+    {
+     "at": -2.2,
+     "label": "v = e²ᵗ − keᵗ",
+     "dir": 1
+    }
+   ]
+  },
+  "source": "ai-checked"
  }
 ]

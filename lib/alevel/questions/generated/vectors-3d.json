@@ -521,5 +521,88 @@
    ]
   },
   "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-c3",
+  "topic": "vectors-3d",
+  "subtopic": "3D coordinates",
+  "set": "challenge",
+  "marks": 8,
+  "calculator": false,
+  "question": "The points $A$ and $B$ have coordinates $(1, 2, 4)$ and $(7, 5, 2)$. The point $P$ moves in the plane $z = 0$. Find the position vector of $P$, relative to the origin, when the total distance $AP + PB$ is as small as possible.",
+  "answer": "$5\\mathbf{i} + 4\\mathbf{j}$. Let $D$ be the reflection of $B$ in the plane $z = 0$, so $D$ is $(7, 5, -2)$. For every point $P$ in the plane, $PB = PD$, so $AP + PB = AP + PD \\geqslant AD$. This is least when $P$ is on the straight line $AD$. Going from $A$ to $D$, $z$ falls from $4$ to $-2$, so $z = 0$ is $\\dfrac{2}{3}$ of the way along, at $(5, 4, 0)$. (The least distance is $AD = 9$.)",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "5",
+    "4",
+    "0"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-c4",
+  "topic": "vectors-3d",
+  "subtopic": "Vectors in 3D",
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "Relative to the origin $O$, the points $A$ and $B$ have position vectors $2\\mathbf{i} + 3\\mathbf{j} + 6\\mathbf{k}$ and $18\\mathbf{i} - 9\\mathbf{j} + 6\\mathbf{k}$. The point $C$ lies on the line segment $AB$, and $OC$ bisects angle $AOB$. Find the position vector of $C$.",
+  "answer": "$6\\mathbf{i} + 6\\mathbf{k}$. $OA = 7$ and $OB = 21$. The point $D$ with position vector $3\\overrightarrow{OA} = 6\\mathbf{i} + 9\\mathbf{j} + 18\\mathbf{k}$ is on $OA$ extended, and $OD = 21 = OB$. So triangle $OBD$ is isosceles, and the bisector of angle $AOB$ passes through the midpoint of $BD$. So $\\overrightarrow{OC}$ is a multiple of $3\\overrightarrow{OA} + \\overrightarrow{OB} = 24\\mathbf{i} + 24\\mathbf{k}$. As $C$ is on $AB$, $\\overrightarrow{OC} = (1 - \\lambda)\\overrightarrow{OA} + \\lambda\\overrightarrow{OB}$, so the multiples of $\\overrightarrow{OA}$ and $\\overrightarrow{OB}$ must add up to $1$. So $\\overrightarrow{OC} = \\dfrac{1}{4}(24\\mathbf{i} + 24\\mathbf{k})$.",
+  "accept": {
+   "kind": "vector",
+   "components": [
+    "6",
+    "0",
+    "6"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-c5",
+  "topic": "vectors-3d",
+  "subtopic": "Solving geometric problems",
+  "alsoTopics": [
+   "equations-inequalities"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "$OABC$ is a tetrahedron (a pyramid with four triangular faces). The position vectors of $A$, $B$ and $C$ relative to $O$ are $\\mathbf{a}$, $\\mathbf{b}$ and $\\mathbf{c}$. It is given that $|\\mathbf{a}| = |\\mathbf{b} - \\mathbf{c}| = \\sqrt{13}$, $|\\mathbf{b}| = |\\mathbf{c} - \\mathbf{a}| = 2\\sqrt{5}$ and $|\\mathbf{c}| = |\\mathbf{a} - \\mathbf{b}| = 5$. Find the volume of the tetrahedron.",
+  "answer": "$8$ cubic units. Opposite edges are equal, so the six edges can be the diagonals of the six faces of a cuboid. If the cuboid has edges $p$, $q$ and $r$, then $p^2 + q^2 = 13$, $p^2 + r^2 = 20$ and $q^2 + r^2 = 25$, so $p = 2$, $q = 3$ and $r = 4$. For example, take $\\mathbf{a} = 2\\mathbf{i} + 3\\mathbf{j}$, $\\mathbf{b} = 2\\mathbf{i} + 4\\mathbf{k}$ and $\\mathbf{c} = 3\\mathbf{j} + 4\\mathbf{k}$: all six lengths are right, and the six lengths fix the size and shape of the tetrahedron. The cuboid has volume $24$. The tetrahedron is what is left when four corner pyramids are cut off, each with volume $\\dfrac{1}{3} \\times \\dfrac{1}{2} \\times 2 \\times 3 \\times 4 = 4$. So the volume is $24 - 4 \\times 4 = 8$.",
+  "accept": {
+   "kind": "number",
+   "value": 8
+  },
+  "check": {
+   "kind": "value",
+   "expr": "2*3*4 - 4*(2*3*4)/6"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "vectors-3d-c6",
+  "topic": "vectors-3d",
+  "subtopic": "Application to mechanics",
+  "alsoTopics": [
+   "quadratics",
+   "constant-acceleration"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "Drone $A$ flies with constant velocity $(-4\\mathbf{i} + \\mathbf{j} - \\mathbf{k})$ m s$^{-1}$. At time $t = 0$ it is at the point with position vector $(40\\mathbf{i} + 20\\mathbf{j} + 40\\mathbf{k})$ m relative to a fixed origin $O$. At the same instant drone $B$ leaves $O$ and flies in a straight line at a constant speed of $V$ m s$^{-1}$. The direction of flight of $B$ can be chosen freely. Find the least value of $V$ for which $B$ can intercept $A$.",
+  "answer": "$3$. If they meet at time $t$, then $B$ has travelled $Vt$ m, so $V^2t^2 = (40 - 4t)^2 + (20 + t)^2 + (40 - t)^2$. Dividing by $t^2$ and writing $u = \\dfrac{1}{t}$, $V^2 = (40u - 4)^2 + (20u + 1)^2 + (40u - 1)^2 = 3600u^2 - 360u + 18 = (60u - 3)^2 + 9$. The least value of $V^2$ is $9$, when $u = \\dfrac{1}{20}$, which is a possible time ($t = 20$).",
+  "accept": {
+   "kind": "number",
+   "value": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(18 - 360^2/(4*3600))"
+  },
+  "source": "ai-checked"
  }
 ]

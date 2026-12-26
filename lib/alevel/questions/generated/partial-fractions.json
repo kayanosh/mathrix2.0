@@ -514,5 +514,95 @@
    ]
   },
   "source": "ai-checked"
+ },
+ {
+  "id": "partial-fractions-c3",
+  "topic": "partial-fractions",
+  "subtopic": "Simplifying algebraic fractions",
+  "alsoTopics": [
+   "quadratics",
+   "algebraic-methods"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "$f(x) = \\dfrac{x^2 + ax + b}{x^2 + bx + a}$, where $a$ and $b$ are constants and $a \\neq b$. The function $f$ is defined for every real value of $x$ for which the denominator is not zero. The numerator and the denominator of $f(x)$ have a common linear factor, and the equation $f(x) = x$ has exactly one real solution. Find the possible values of $a$.",
+  "answer": "$-5$, $-1$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "-5",
+    "-1"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "partial-fractions-c4",
+  "topic": "partial-fractions",
+  "subtopic": "Adding and subtracting algebraic fractions",
+  "alsoTopics": [
+   "quadratics",
+   "graphs-transformations"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "The curve $C$ has equation $y = \\dfrac{1}{x - p} + \\dfrac{1}{x - q}$, where $p$ and $q$ are constants and $p > q$. The line $y = c$, where $c$ is a positive constant, meets $C$ at two points that are $10$ units apart. The line $y = 2c$ meets $C$ at two points that are $2\\sqrt{13}$ units apart. Find the distance between the two vertical asymptotes of $C$.",
+  "answer": "$6$. Where $y = c$, $c(x - p)(x - q) = 2x - p - q$, so $x^2 - \\left(p + q + \\dfrac{2}{c}\\right)x + pq + \\dfrac{p + q}{c} = 0$. The square of the difference of the roots is $\\left(p + q + \\dfrac{2}{c}\\right)^2 - 4pq - \\dfrac{4(p + q)}{c} = (p - q)^2 + \\dfrac{4}{c^2}$. So $(p - q)^2 + \\dfrac{4}{c^2} = 100$ and, for the second line, $(p - q)^2 + \\dfrac{1}{c^2} = 52$. Subtracting gives $\\dfrac{1}{c^2} = 16$, so $(p - q)^2 = 36$.",
+  "accept": {
+   "kind": "number",
+   "value": 6
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((4*52 - 100)/3)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "partial-fractions-c5",
+  "topic": "partial-fractions",
+  "subtopic": "Partial fractions",
+  "alsoTopics": [
+   "differentiation-y13"
+  ],
+  "set": "challenge",
+  "marks": 8,
+  "calculator": false,
+  "question": "$f(x) = \\dfrac{px + q}{(x - 1)(x + 2)}$, $x \\neq 1$, $x \\neq -2$, where $p$ and $q$ are constants that are not both zero. When $f(x)$ is differentiated nine times, the result is equal to zero at $x = 2$. Find the other value of $x$ at which the result is equal to zero.",
+  "answer": "$\\dfrac{2}{5}$. Write $f(x) = \\dfrac{A}{x - 1} + \\dfrac{B}{x + 2}$. Each differentiation multiplies by the next negative power, so the ninth derivative is $-9!\\left(\\dfrac{A}{(x - 1)^{10}} + \\dfrac{B}{(x + 2)^{10}}\\right)$. This is zero when $\\left(\\dfrac{x + 2}{x - 1}\\right)^{10} = -\\dfrac{B}{A}$. At $x = 2$ the fraction $\\dfrac{x + 2}{x - 1}$ is $4$, so $-\\dfrac{B}{A} = 4^{10}$. The only other possibility is $\\dfrac{x + 2}{x - 1} = -4$, so $x + 2 = 4 - 4x$. ($A$ cannot be $0$, because then $B$ would be $0$ too.)",
+  "accept": {
+   "kind": "exact",
+   "expr": "2/5"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(4*1 - 2)/(1 + 4)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "partial-fractions-c6",
+  "topic": "partial-fractions",
+  "subtopic": "Algebraic division",
+  "alsoTopics": [
+   "integration-y13",
+   "exponentials-logs"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "The curve $C$ has equation $y = \\dfrac{x^3 + 5x^2 + kx + 12}{x^2 + 4x}$, $x > 0$, where $k$ is a constant. The equation of $C$ can be written as $y = Ax + B + \\dfrac{Dx + 12}{x^2 + 4x}$, where $A$, $B$ and $D$ are constants. As $x$ tends to infinity, $C$ gets closer and closer to a straight line $L$. The region $R$ is bounded by $C$, $L$, the line $x = 1$ and the line $x = t$, where $t > 1$. As $t$ tends to infinity, the area of $R$ tends to a finite limit. Find the exact value of this limit.",
+  "answer": "$3\\ln 5$, with $k = 4$. Multiplying out $(Ax + B)(x^2 + 4x) + Dx + 12$ and comparing coefficients gives $A = 1$, $B = 1$ and $D = k - 4$. So $y = x + 1 + \\dfrac{(k - 4)x + 12}{x(x + 4)}$, so $L$ is $y = x + 1$. The gap between $C$ and $L$ is $\\dfrac{3}{x} + \\dfrac{k - 7}{x + 4}$, and its integral from $1$ to $t$ is $3\\ln t + (k - 7)\\ln\\dfrac{t + 4}{5}$. For large $t$ this behaves like $(k - 4)\\ln t$, so it has a finite limit only if $k = 4$. Then the gap is always positive and the area is $3\\ln\\dfrac{5t}{t + 4}$, which tends to $3\\ln 5$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "3ln(5)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "ln(125)"
+  },
+  "source": "ai-checked"
  }
 ]

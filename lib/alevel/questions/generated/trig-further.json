@@ -609,6 +609,28 @@
   "source": "ai-checked"
  },
  {
+  "id": "trig-further-e15",
+  "topic": "trig-further",
+  "subtopic": "Modelling with trigonometric functions",
+  "alsoTopics": [
+   "trig-identities-y12"
+  ],
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "Three fans in a factory each make a steady hum. At time $t$ seconds the hums are modelled by $3\\sin 400t$, $5\\sin(400t + \\alpha)$ and $7\\sin(400t + \\beta)$, where the angles are in radians, $0 < \\alpha < \\pi$ and $0 < \\beta < 2\\pi$. The total noise is modelled by the sum of the three hums. The fans are set up so that, in the model, the total noise is zero at all times. Find the exact value of $\\alpha$.",
+  "answer": "$\\dfrac{\\pi}{3}$. Expanding, the total is $(3 + 5\\cos\\alpha + 7\\cos\\beta)\\sin 400t + (5\\sin\\alpha + 7\\sin\\beta)\\cos 400t$. This is zero for every $t$, including $t = 0$ and $t = \\dfrac{\\pi}{800}$, so both brackets are zero. Then $7\\cos\\beta = -(3 + 5\\cos\\alpha)$ and $7\\sin\\beta = -5\\sin\\alpha$. Squaring and adding, $49 = 9 + 30\\cos\\alpha + 25$, so $\\cos\\alpha = \\dfrac{1}{2}$. (Then $\\cos\\beta = -\\dfrac{11}{14}$ and $\\sin\\beta < 0$, so a suitable $\\beta$ does exist.)",
+  "accept": {
+   "kind": "exact",
+   "expr": "pi/3"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "arccos((7^2 - 3^2 - 5^2)/(2*3*5))"
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "trig-further-c1",
   "topic": "trig-further",
   "subtopic": "Simplifying a cos x ± b sin x",
@@ -658,6 +680,95 @@
   "check": {
    "kind": "value",
    "expr": "sqrt(14*(14 - 9)*(14 - 12)*(14 - 7))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-c3",
+  "topic": "trig-further",
+  "subtopic": "Addition formulae",
+  "alsoTopics": [
+   "trig-identities-y12"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "Three straight lines are parallel. The middle line is $3$ cm from one of the other lines and $5$ cm from the other. An equilateral triangle has one vertex on each of the three lines. Find the exact side length of the triangle, in cm.",
+  "answer": "$\\dfrac{14\\sqrt{3}}{3}$ cm. Let the side length be $L$ cm. The middle line passes inside the triangle and splits the $60^\\circ$ angle at its vertex into $\\theta$ and $60^\\circ - \\theta$, with $L\\sin\\theta = 3$ and $L\\sin(60^\\circ - \\theta) = 5$. Expanding, $\\dfrac{\\sqrt{3}}{2}L\\cos\\theta - \\dfrac{1}{2}L\\sin\\theta = 5$, so $L\\cos\\theta = \\dfrac{13}{\\sqrt{3}}$. Then $L^2 = L^2\\sin^2\\theta + L^2\\cos^2\\theta = 9 + \\dfrac{169}{3} = \\dfrac{196}{3}$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "14sqrt(3)/3"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(4/3*(3^2 + 3*5 + 5^2))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-c4",
+  "topic": "trig-further",
+  "subtopic": "Solving trigonometric equations",
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "Solve the equation $\\cos x\\cos 2x\\cos 4x = -\\dfrac{1}{8}$ for $0 < x < \\pi$. Give your answers in radians, as exact multiples of $\\pi$.",
+  "answer": "$\\dfrac{\\pi}{7}$, $\\dfrac{2\\pi}{9}$, $\\dfrac{3\\pi}{7}$, $\\dfrac{4\\pi}{9}$, $\\dfrac{2\\pi}{3}$, $\\dfrac{5\\pi}{7}$, $\\dfrac{8\\pi}{9}$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "pi/7",
+    "2pi/9",
+    "3pi/7",
+    "4pi/9",
+    "2pi/3",
+    "5pi/7",
+    "8pi/9"
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-c5",
+  "topic": "trig-further",
+  "subtopic": "Proving trigonometric identities",
+  "alsoTopics": [
+   "trig-y12",
+   "equations-inequalities"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "The angles of triangle $ABC$ satisfy $\\cos^2 A + \\cos^2 B + \\cos^2 C = 1$. The longest side of the triangle is $17$ cm and its perimeter is $40$ cm. Find the area of the triangle, in cm². You must prove any special property of the triangle that you use.",
+  "answer": "$60$ cm². Since $C = 180^\\circ - (A + B)$, $\\cos C = -\\cos(A + B)$. Also $\\cos(A + B)\\cos(A - B) = \\cos^2 A\\cos^2 B - \\sin^2 A\\sin^2 B = \\cos^2 A - \\sin^2 B = \\cos^2 A + \\cos^2 B - 1$. So the condition becomes $\\cos(A + B)\\cos(A - B) + \\cos^2(A + B) = 0$, that is $\\cos(A + B)\\left[\\cos(A - B) + \\cos(A + B)\\right] = 0$, or $-2\\cos A\\cos B\\cos C = 0$. So one of the angles is $90^\\circ$, and the longest side is the hypotenuse. If the other sides are $p$ and $q$, then $p + q = 23$ and $p^2 + q^2 = 289$, so $2pq = 23^2 - 289 = 240$ and the area is $\\dfrac{1}{2}pq = 60$.",
+  "accept": {
+   "kind": "number",
+   "value": 60
+  },
+  "check": {
+   "kind": "value",
+   "expr": "((40 - 17)^2 - 17^2)/4"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-further-c6",
+  "topic": "trig-further",
+  "subtopic": "Modelling with trigonometric functions",
+  "alsoTopics": [
+   "proof-y12"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "Two sets of waves pass a buoy at the same time. The height of the buoy above its still-water level, $h$ metres, is modelled by $h = 3\\cos t + 2\\cos kt$, $t \\geqslant 0$, where $t$ is the time in seconds, the angles are in radians and $k$ is a constant with $2 < k < 3$. At $t = 0$ the buoy is at the greatest height that the model allows. The next time that it is at this height is $t = 12\\pi$. Find all the possible values of $k$.",
+  "answer": "$\\dfrac{13}{6}$, $\\dfrac{17}{6}$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "13/6",
+    "17/6"
+   ]
   },
   "source": "ai-checked"
  }

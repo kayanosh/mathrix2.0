@@ -987,6 +987,25 @@
   "source": "ai-checked"
  },
  {
+  "id": "conditional-probability-e16",
+  "topic": "conditional-probability",
+  "subtopic": "Tree diagrams",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "A bag contains some red counters and some blue counters. A counter is taken from the bag at random. It is then put back, together with $k$ more counters of the same colour, where $k$ is a positive whole number. A second counter is now taken from the bag at random. Given that the second counter is red, the probability that the first counter was red is $\\dfrac{3}{4}$. Given that the second counter is blue, the probability that the first counter was blue is $\\dfrac{5}{8}$. Find the probability that the two counters taken are the same colour.",
+  "answer": "$0.7$. Let there be $r$ red and $b$ blue counters at the start, with $r + b = n$. From a tree diagram, $P(\\text{second red}) = \\dfrac{r}{n} \\times \\dfrac{r + k}{n + k} + \\dfrac{b}{n} \\times \\dfrac{r}{n + k} = \\dfrac{r(r + b + k)}{n(n + k)} = \\dfrac{r}{n}$. So $P(\\text{first red} \\mid \\text{second red}) = \\dfrac{r(r + k)}{n(n + k)} \\div \\dfrac{r}{n} = \\dfrac{r + k}{n + k} = \\dfrac{3}{4}$. In the same way, $\\dfrac{b + k}{n + k} = \\dfrac{5}{8}$. Adding these, $\\dfrac{n + 2k}{n + k} = \\dfrac{11}{8}$, so $8n + 16k = 11n + 11k$ and $k = 0.6n$. Then $r + 0.6n = \\dfrac{3}{4} \\times 1.6n = 1.2n$, so $r = 0.6n$ and $b = 0.4n$. The numbers of counters can't be found, but $P(\\text{same colour}) = \\dfrac{r}{n} \\times \\dfrac{r + k}{n + k} + \\dfrac{b}{n} \\times \\dfrac{b + k}{n + k} = 0.6 \\times \\dfrac{3}{4} + 0.4 \\times \\dfrac{5}{8} = 0.45 + 0.25 = 0.7$.",
+  "accept": {
+   "kind": "number",
+   "value": 0.7
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(6/10)*(12/16) + (4/10)*(10/16)"
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "conditional-probability-c1",
   "topic": "conditional-probability",
   "subtopic": "Conditional probability",
@@ -1023,6 +1042,91 @@
   "accept": {
    "kind": "number",
    "value": 7
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-c3",
+  "topic": "conditional-probability",
+  "subtopic": "Set notation",
+  "set": "challenge",
+  "marks": 8,
+  "calculator": false,
+  "question": "The events $A$ and $B$ are not mutually exclusive: $P(A \\cap B) > 0$. The events $A \\cap B$ and $A \\cup B$ are independent of each other. It is also given that $P(B \\mid A) = 2P(A \\mid B)$ and $P\\big(A \\mid (A \\cap B)'\\big) = \\dfrac{1}{7}$. Find $P(A)$, as an exact fraction.",
+  "answer": "$\\dfrac{5}{11}$. $A \\cap B$ is inside $A \\cup B$, so the intersection of these two events is $A \\cap B$. Independence gives $P(A \\cap B) = P(A \\cap B) \\times P(A \\cup B)$, and $P(A \\cap B) > 0$, so $P(A \\cup B) = 1$. Let $P(A) = a$ and $P(A \\cap B) = x$. $\\dfrac{x}{a} = \\dfrac{2x}{P(B)}$, so $P(B) = 2a$. Then $a + 2a - x = 1$, so $x = 3a - 1$. The part of $A$ outside $A \\cap B$ has probability $a - x = 1 - 2a$, and $P\\big((A \\cap B)'\\big) = 1 - x = 2 - 3a$. So $\\dfrac{1 - 2a}{2 - 3a} = \\dfrac{1}{7}$, which gives $7 - 14a = 2 - 3a$ and $a = \\dfrac{5}{11}$. (Check: $P(B) = \\dfrac{10}{11}$ and $P(A \\cap B) = \\dfrac{4}{11}$, which are possible.)",
+  "accept": {
+   "kind": "exact",
+   "expr": "5/11"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(7 - 2)/(14 - 3)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-c4",
+  "topic": "conditional-probability",
+  "subtopic": "Conditional probabilities in Venn diagrams",
+  "alsoTopics": [
+   "equations-inequalities"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "Each of the events $A$, $B$ and $C$ has probability $0.6$. The events $A$ and $B$ are independent, the events $A$ and $C$ are independent, and the events $B$ and $C$ are independent. Ed says that $C$ must therefore have probability $0.6$ even when it is known that both $A$ and $B$ have happened. Show that Ed is wrong by finding the set of all the possible values of $r$, where $r = P(C \\mid A \\cap B)$. Give your answer as an inequality for $r$, with exact fractions.",
+  "answer": "$\\dfrac{1}{3} \\leqslant r \\leqslant \\dfrac{7}{9}$. Let $P(A \\cap B \\cap C) = t$. Each pair of events has $P = 0.6^2 = 0.36$ for its intersection. In a Venn diagram, each region for exactly two events has probability $0.36 - t$. Each region for exactly one event has probability $0.6 - 2(0.36 - t) - t = t - 0.12$. The region outside all three has probability $1 - t - 3(0.36 - t) - 3(t - 0.12) = 0.28 - t$. No probability can be negative, so $t \\leqslant 0.36$, $t \\geqslant 0.12$ and $t \\leqslant 0.28$. Together, $0.12 \\leqslant t \\leqslant 0.28$, and every value of $t$ in this range gives a possible Venn diagram. $r = \\dfrac{t}{0.36}$, so it can be anything from $\\dfrac{1}{3}$ to $\\dfrac{7}{9}$. Knowing that each pair is independent does not fix what happens with all three.",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     0.3333333333333333,
+     0.7777777777777778,
+     true,
+     true
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-c5",
+  "topic": "conditional-probability",
+  "subtopic": "Probability formulae",
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "In a large town, 50% of the adults have a garden. Of the adults with a garden, 80% grow vegetables. Of the adults without a garden, 10% grow vegetables. Also, 40% of the adults in the town are over 50 years old, and 75% of the adults who are over 50 have a garden. An adult who is over 50 is chosen at random, and $p$ is the probability that this adult grows vegetables. Leo works out $p = 0.75 \\times 0.8 + 0.25 \\times 0.1 = 0.625$. (a) Explain what Leo has assumed that he has not been told. (b) Without Leo's assumption, find the set of all the possible values of $p$, as an inequality. Give your answer to (b) as your answer.",
+  "answer": "$0.5 \\leqslant p \\leqslant 0.875$. (a) Leo has used $0.8$ and $0.1$ for people over 50, but these are the proportions for adults of all ages. He has assumed that, among adults with a garden (and among adults without one), growing vegetables is independent of being over 50. (b) Let $G$, $V$ and $F$ be the events that an adult has a garden, grows vegetables and is over 50. $P(G \\cap V) = 0.4$, so $P(G \\cap V') = 0.1$, and $P(G \\cap F) = 0.4 \\times 0.75 = 0.3$. So $P(G \\cap F \\cap V)$ is at most $0.3$, and is at least $0.3 - 0.1 = 0.2$ (when everyone with a garden who does not grow vegetables is over 50). Without a garden, $P(G' \\cap V) = 0.05$ and $P(G' \\cap F) = 0.4 - 0.3 = 0.1$, so $P(G' \\cap F \\cap V)$ is at least $0$ and at most $0.05$. So $0.2 \\leqslant P(F \\cap V) \\leqslant 0.35$, and dividing by $P(F) = 0.4$ gives $0.5 \\leqslant p \\leqslant 0.875$.",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     0.5,
+     0.875,
+     true,
+     true
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "conditional-probability-c6",
+  "topic": "conditional-probability",
+  "subtopic": "Tree diagrams",
+  "set": "challenge",
+  "marks": 11,
+  "calculator": false,
+  "question": "A bag contains some red counters and some blue counters. Counters are taken from the bag at random, one at a time, and are not put back. This stops as soon as all the counters left in the bag are the same colour. The probability that the counters left in the bag are red is $\\dfrac{3}{5}$. Given that the counters left in the bag are red, the probability that the first counter taken was also red is $\\dfrac{4}{7}$. Find the probability that exactly two counters are left in the bag. Give your answer as an exact fraction.",
+  "answer": "$\\dfrac{9}{35}$. Imagine that the counters left in the bag are then taken out too, one at a time, so that all $n$ counters are in a random order. The counters left in the bag are red exactly when the very last counter in this order is red. Every counter is equally likely to be last, so if there are $r$ red counters, $\\dfrac{r}{n} = \\dfrac{3}{5}$. Given that the last counter is red, the first is equally likely to be any of the other $n - 1$ counters, and $r - 1$ of these are red, so $\\dfrac{r - 1}{n - 1} = \\dfrac{4}{7}$. Then $7(0.6n - 1) = 4(n - 1)$, so $n = 15$ and $r = 9$, with $6$ blue counters. Exactly two counters are left when the last two are the same colour and the one before them is the other colour. Working back from the end of the order, the probability is $\\dfrac{9}{15} \\times \\dfrac{8}{14} \\times \\dfrac{6}{13} + \\dfrac{6}{15} \\times \\dfrac{5}{14} \\times \\dfrac{9}{13} = \\dfrac{702}{2730} = \\dfrac{9}{35}$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "9/35"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(9*8*6 + 6*5*9)/(15*14*13)"
   },
   "source": "ai-checked"
  }

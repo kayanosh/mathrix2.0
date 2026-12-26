@@ -453,6 +453,51 @@
   "examOnly": true
  },
  {
+  "id": "binomial-y13-e15",
+  "topic": "binomial-y13",
+  "subtopic": "Expanding (a + bx)^n",
+  "alsoTopics": [
+   "sequences-series"
+  ],
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "$f(x) = \\dfrac{1}{(a - bx)^3}$, where $a$ and $b$ are constants and $a > b > 0$. In the binomial expansion of $f(x)$, in ascending powers of $x$, the coefficient of $x^7$ is equal to the coefficient of $x^8$. The infinite series made by adding together all the coefficients in the expansion, including the constant term, has sum $\\dfrac{1}{8}$. Find the value of $a$.",
+  "answer": "$10$, with $b = 8$. $f(x) = a^{-3}\\left(1 - \\dfrac{b}{a}x\\right)^{-3}$, and the coefficient of $x^r$ is $a^{-3} \\times \\dfrac{(r + 1)(r + 2)}{2}\\left(\\dfrac{b}{a}\\right)^r$. So $36\\left(\\dfrac{b}{a}\\right)^7 = 45\\left(\\dfrac{b}{a}\\right)^8$, which gives $\\dfrac{b}{a} = \\dfrac{4}{5}$. The expansion is valid for $|x| < \\dfrac{a}{b}$, which includes $x = 1$, so the sum of all the coefficients is $f(1) = \\dfrac{1}{(a - b)^3}$. So $a - b = 2$, and $\\dfrac{a}{5} = 2$.",
+  "accept": {
+   "kind": "number",
+   "value": 10
+  },
+  "check": {
+   "kind": "value",
+   "expr": "8^(1/3)/(1 - 36/45)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-e16",
+  "topic": "binomial-y13",
+  "subtopic": "Validity of an expansion",
+  "alsoTopics": [
+   "functions",
+   "sequences-series"
+  ],
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "The infinite series $1 - 2\\left(\\dfrac{x - 3}{x + 1}\\right) + 3\\left(\\dfrac{x - 3}{x + 1}\\right)^2 - 4\\left(\\dfrac{x - 3}{x + 1}\\right)^3 + \\cdots$ is convergent, and its sum is $4$. Find the value of $x$.",
+  "answer": "$\\dfrac{5}{3}$. With $y = \\dfrac{x - 3}{x + 1}$, the series is the expansion of $(1 + y)^{-2}$, valid for $|y| < 1$. As $1 + y = \\dfrac{2x - 2}{x + 1}$, the sum is $\\left(\\dfrac{x + 1}{2x - 2}\\right)^2 = 4$, so $x + 1 = 4x - 4$ or $x + 1 = 4 - 4x$. These give $x = \\dfrac{5}{3}$, where $y = -\\dfrac{1}{2}$, and $x = \\dfrac{3}{5}$, where $y = -\\dfrac{3}{2}$ and the series is not convergent.",
+  "accept": {
+   "kind": "exact",
+   "expr": "5/3"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(1 + 4)/(4 - 1)"
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "binomial-y13-c1",
   "topic": "binomial-y13",
   "subtopic": "Expanding (1 + x)^n",
@@ -490,6 +535,98 @@
   "check": {
    "kind": "value",
    "expr": "(1 - 3/4)^(-1/3)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-c3",
+  "topic": "binomial-y13",
+  "subtopic": "Using partial fractions",
+  "alsoTopics": [
+   "partial-fractions",
+   "equations-inequalities"
+  ],
+  "set": "challenge",
+  "marks": 11,
+  "calculator": false,
+  "question": "$f(x) = \\dfrac{k - 13x}{(1 + 2x)(1 - 3x)}$, where $k$ is a constant. $f(x)$ is expanded in ascending powers of $x$, where $|x| < \\dfrac{1}{3}$. Exactly one of the coefficients in the infinite expansion, including the constant term, is negative. Find the set of possible values of $k$.",
+  "answer": "$7 \\leqslant k < 13$. In partial fractions, $f(x) = \\dfrac{A}{1 + 2x} + \\dfrac{B}{1 - 3x}$ with $A = \\dfrac{2k + 13}{5}$ and $B = \\dfrac{3k - 13}{5}$, so the coefficient of $x^n$ is $A(-2)^n + B \\times 3^n$. The constant term is $k$ and the coefficient of $x$ is $k - 13$. If $k < 0$, both of these are negative, and if $k = 0$ the coefficients of $x$ and $x^2$ are both negative ($-13$), so $k > 0$ and $A > 0$. If $B \\leqslant 0$, every odd power has a negative coefficient, so $B > 0$ and every even power has a positive one. For odd $n$ the coefficient is $2^n\\left(B\\left(\\dfrac{3}{2}\\right)^n - A\\right)$, and the bracket increases with $n$. So exactly one is negative when the coefficient of $x$ is negative and the coefficient of $x^3$, which is $13k - 91$, is not negative.",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     7,
+     13,
+     true,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-c4",
+  "topic": "binomial-y13",
+  "subtopic": "Expanding (1 + x)^n",
+  "alsoTopics": [
+   "circles"
+  ],
+  "set": "challenge",
+  "marks": 9,
+  "calculator": false,
+  "question": "A circle has its centre on the positive $y$-axis and touches the $x$-axis at the origin. The curve $P$ has equation $10y = x^2$. When $x$ is small enough for $x^6$ and higher powers of $x$ to be ignored, the vertical distance between $P$ and the lower half of the circle is approximately $cx^4$, where $c$ is a constant. Find the exact value of $c$.",
+  "answer": "$\\dfrac{1}{1000}$, with radius $5$. If the radius is $r$, the circle is $x^2 + (y - r)^2 = r^2$ and its lower half is $y = r - \\sqrt{r^2 - x^2} = r - r\\left(1 - \\dfrac{x^2}{r^2}\\right)^{\\frac{1}{2}}$. The expansion is $y = \\dfrac{x^2}{2r} + \\dfrac{x^4}{8r^3} + \\cdots$. The vertical distance has no term in $x^2$, so $\\dfrac{1}{2r} = \\dfrac{1}{10}$ and $r = 5$. Then $c = \\dfrac{1}{8 \\times 5^3}$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "1/1000"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "5*(1/8)/5^4"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-c5",
+  "topic": "binomial-y13",
+  "subtopic": "Expanding (a + bx)^n",
+  "alsoTopics": [
+   "sequences-series"
+  ],
+  "set": "challenge",
+  "marks": 6,
+  "calculator": false,
+  "question": "When $|x| < \\dfrac{2}{3}$, the binomial expansion of $\\dfrac{1}{\\sqrt{2 - 3x}}$ in ascending powers of $x$ is $c_0 + c_1x + c_2x^2 + c_3x^3 + \\cdots$. Find the exact value of $c_0c_{20} + c_1c_{19} + c_2c_{18} + \\cdots + c_{19}c_1 + c_{20}c_0$. You may leave your answer in terms of powers of integers.",
+  "answer": "$\\dfrac{3^{20}}{2^{21}}$. When the expansion is multiplied by itself, the terms in $x^{20}$ come from $c_0 \\times c_{20}x^{20}$, $c_1x \\times c_{19}x^{19}$, and so on, so the sum is the coefficient of $x^{20}$ in the square of the expansion. The square is $\\dfrac{1}{2 - 3x} = \\dfrac{1}{2}\\left(1 - \\dfrac{3x}{2}\\right)^{-1}$, and the coefficient of $x^{20}$ in this is $\\dfrac{1}{2}\\left(\\dfrac{3}{2}\\right)^{20}$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "3^20/2^21"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.5*1.5^20"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "binomial-y13-c6",
+  "topic": "binomial-y13",
+  "subtopic": "Validity of an expansion",
+  "alsoTopics": [
+   "functions"
+  ],
+  "set": "challenge",
+  "marks": 10,
+  "calculator": false,
+  "question": "$f(x) = \\dfrac{1}{(x + k)^n}$, where $k$ is a constant and $n$ is a positive integer. For some constant $p$, $f(x)$ can be written as an infinite series $c_0 + c_1(x - p) + c_2(x - p)^2 + c_3(x - p)^3 + \\cdots$, where $c_0, c_1, c_2, \\ldots$ are constants. This expansion is valid for $-1 < x < 9$ and for no other values of $x$. Given that $c_1 = 2c_2$, find the exact value of $f(7)$.",
+  "answer": "$\\dfrac{1}{16}$, with $k = -9$ and $n = 4$. Let $h = x - p$ and $q = p + k$, so $f(x) = (q + h)^{-n} = q^{-n}\\left(1 + \\dfrac{h}{q}\\right)^{-n}$, which is valid for $|h| < |q|$, that is, for $p - |q| < x < p + |q|$. So $p = 4$ and $q = \\pm 5$. The expansion is $q^{-n}\\left(1 - \\dfrac{n}{q}h + \\dfrac{n(n + 1)}{2q^2}h^2 - \\cdots\\right)$, so $c_1 = 2c_2$ gives $-\\dfrac{n}{q} = \\dfrac{n(n + 1)}{q^2}$ and $q = -(n + 1)$. As $n$ is positive, $q = -5$ and $n = 4$. Then $k = q - p = -9$ and $f(7) = \\dfrac{1}{(-2)^4}$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "1/16"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(7 - 5 - 4)^(-4)"
   },
   "source": "ai-checked"
  }
