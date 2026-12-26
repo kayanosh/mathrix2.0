@@ -75,9 +75,10 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 3,
     calculator: false,
     question:
-      "The curve $y = \\cos x$ is transformed to the curve $y = 2\\cos(x - 30°) + 1$. Find the coordinates of the maximum point of $y = 2\\cos(x - 30°) + 1$ for $0° \\le x \\le 360°$.",
-    answer: "$(30, 3)$",
-    accept: { kind: "coordinates", points: [["30", "3"]] },
+      "The curve $y = \\cos x$ is translated $35°$ in the positive $x$-direction to give the curve $C$. Find the coordinates of the points where $C$ meets the $x$-axis for $0° \\le x \\le 360°$.",
+    answer: "$(125, 0)$, $(305, 0)$",
+    accept: { kind: "coordinates", points: [["125", "0"], ["305", "0"]] },
+    check: { kind: "roots", f: "cos(x - 35)", range: [0, 360], degrees: true },
   },
   {
     id: `${topic}-p3`,
@@ -140,10 +141,10 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 5,
     calculator: true,
     question:
-      "The curve $C$ has equation $y = 3\\cos(x - 40°) - 1$ for $0° \\le x \\le 360°$. It is a transformation of $y = \\cos x$. Find the coordinates of the points where $C$ crosses the $x$-axis, giving the $x$-coordinates to 1 decimal place.",
-    answer: "$(110.5, 0)$, $(329.5, 0)$",
-    accept: { kind: "coordinates", points: [["110.5", "0"], ["329.5", "0"]], tolerance: 0.05 },
-    check: { kind: "roots", f: "3cos(x - 40) - 1", range: [0, 360], degrees: true },
+      "The curve $C$ has equation $y = \\cos(x - 40°)$ for $0° \\le x \\le 360°$. (a) Describe fully the single transformation that maps the graph of $y = \\cos x$ onto the graph of $y = \\cos(x - 40°)$. (b) Find the $x$-coordinates of the points where $C$ meets the line $y = 0.4$, giving your answers to 1 decimal place. Give your answer to (b) as your answer.",
+    answer: "$x = 106.4°, 333.6°$",
+    accept: { kind: "set", values: ["106.4", "333.6"], tolerance: 0.05 },
+    check: { kind: "roots", f: "cos(x - 40) - 0.4", range: [0, 360], degrees: true },
   },
   {
     id: `${topic}-e4`,

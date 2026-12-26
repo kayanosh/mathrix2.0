@@ -8,6 +8,7 @@
  * redone by machine, a `check`. Worked solutions come from Mr Mathrix, the
  * site's AI, when a student asks for them.
  */
+import type { QuestionLevel } from "@/lib/alevel/bands";
 import type { Accept } from "@/lib/alevel/answer";
 import type { AnyPicture } from "@/lib/alevel/diagram";
 import { evaluate, parseMath, valueOf } from "@/lib/alevel/expr";
@@ -56,6 +57,8 @@ export interface ALevelQuestion {
   /** Other topics it draws on, for a question that joins several (most Challenge questions do). */
   alsoTopics?: string[];
   set: ALevelSet;
+  /** How demanding it is (lib/alevel/bands.ts): filled in from question-levels.json when the bank loads. */
+  level?: QuestionLevel;
   marks: number;
   calculator: boolean;
   /** The question, with maths in $…$ (KaTeX). */

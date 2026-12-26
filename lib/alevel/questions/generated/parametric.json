@@ -294,6 +294,26 @@
   "source": "ai-checked"
  },
  {
+  "id": "parametric-p13",
+  "topic": "parametric",
+  "subtopic": "Modelling with parametric equations",
+  "set": "practice",
+  "marks": 6,
+  "calculator": true,
+  "question": "A model boat moves across a pond in a straight line at a constant velocity. Its position is $(x, y)$, where $x$ and $y$ are distances in metres from a fixed point $O$. When $t = 0$ the boat is at $(-5, 10)$, and when $t = 8$ it is at $(7, -6)$, where $t$ is the time in seconds. (a) Find parametric equations, in terms of $t$, for the position of the boat for $0 \\leqslant t \\leqslant 8$. (b) Hence find the shortest distance between the boat and $O$ during this time. Give your answer to (b) as your answer.",
+  "answer": "$2$ m, when $t = 4.4$. The equations are $x = 1.5t - 5$ and $y = 10 - 2t$, so the square of the distance is $6.25t^2 - 55t + 125 = 6.25(t - 4.4)^2 + 4$",
+  "accept": {
+   "kind": "number",
+   "value": 2,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((1.5*4.4 - 5)^2 + (10 - 2*4.4)^2)"
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "parametric-e5",
   "topic": "parametric",
   "subtopic": "Parametric equations",
@@ -519,6 +539,28 @@
   },
   "source": "ai-checked",
   "examOnly": true
+ },
+ {
+  "id": "parametric-e15",
+  "topic": "parametric",
+  "subtopic": "Points of intersection",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "The curve $C$ has parametric equations $x = 3 + 5\\cos\\theta$, $y = 5\\sin\\theta - 1$, $0 \\leqslant \\theta \\leqslant \\pi$. The line $l$ has equation $y = 2x + k$, where $k$ is a constant. Find the exact set of values of $k$ for which $l$ meets $C$ at two different points.",
+  "answer": "$3 \\leqslant k < 5\\sqrt{5} - 7$. $C$ is the top half of the circle $(x - 3)^2 + (y + 1)^2 = 25$, with end points $(8, -1)$ and $(-2, -1)$. The line touches the top half when $k = 5\\sqrt{5} - 7$, and passes through the end point $(-2, -1)$ when $k = 3$",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     3,
+     4.180339887498949,
+     true,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
  },
  {
   "id": "parametric-c1",

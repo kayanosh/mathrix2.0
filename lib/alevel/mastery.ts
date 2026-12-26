@@ -3,7 +3,9 @@
  * ready for the next: 70% of the warm-up, 75% of the practice and 70% of the
  * exam-style questions they have tried right, and the Challenge questions
  * tried. The topic itself is secure at 80% of its recent answers
- * (lib/learning-record.ts). Guidance only: nothing is ever locked.
+ * with the standard ones among them (lib/learning-record.ts). Guidance only:
+ * nothing is ever locked. How demanding each question is, and its grade band,
+ * is lib/alevel/bands.ts: a set holds a mix.
  *
  * Pure: the page and the tests share it.
  */
@@ -13,8 +15,8 @@ import type { ALevelSet } from "@/lib/alevel/question";
 export const LEVELS: Record<ALevelSet, { level: number; name: string; target: number | null; about: string }> = {
   "warm-up": { level: 1, name: "Foundation", target: 0.7, about: "One method at a time" },
   practice: { level: 2, name: "Application", target: 0.75, about: "Choosing and joining methods" },
-  exam: { level: 3, name: "Problem-solving", target: 0.7, about: "Longer questions, as in the exam" },
-  challenge: { level: 4, name: "A and A*", target: null, about: "Unfamiliar problems that join topics up" },
+  exam: { level: 3, name: "Exam standard", target: 0.7, about: "Longer questions, as in the exam. Each one shows its own grade" },
+  challenge: { level: 4, name: "Stretch", target: null, about: "Unfamiliar problems that join topics up" },
 };
 
 /** Answers needed before a level can count as met: a lucky first one isn't enough. */

@@ -125,7 +125,7 @@
   "topic": "proof-y12",
   "subtopic": "Proof by exhaustion",
   "set": "practice",
-  "marks": 4,
+  "marks": 2,
   "calculator": false,
   "question": "Prove by exhaustion that if $p$ is a prime number and $3 < p < 20$, then $p^2 - 1$ is a multiple of $24$.",
   "answer": "The primes between $3$ and $20$ are $5$, $7$, $11$, $13$, $17$ and $19$. $5^2 - 1 = 24 = 24 \\times 1$. $7^2 - 1 = 48 = 24 \\times 2$. $11^2 - 1 = 120 = 24 \\times 5$. $13^2 - 1 = 168 = 24 \\times 7$. $17^2 - 1 = 288 = 24 \\times 12$. $19^2 - 1 = 360 = 24 \\times 15$. Every possible case gives a multiple of $24$, so the statement is true.",

@@ -151,7 +151,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 6,
     calculator: false,
     question:
-      "The curve $y = f(x)$, where $f(x) = x^2 - 6x + 5$, has exactly one turning point. Without differentiating, find the coordinates of the turning point on each of the curves (a) $y = 2f(x + 1) - 3$ and (b) $y = -f(2x)$, stating whether each is a maximum or a minimum.",
+      "The curve $y = f(x)$, where $f(x) = x^2 - 6x + 5$, has exactly one turning point. Without differentiating, find the coordinates of the turning point on each of the curves (a) $y = 2f(x + 1) - 3$ and (b) $y = -f(2x)$, stating whether each is a maximum or a minimum. Give both points as your answer.",
     answer: "$(2, -11)$, a minimum, and $\\left(\\dfrac{3}{2}, 4\\right)$, a maximum",
     accept: { kind: "coordinates", points: [["2", "-11"], ["3/2", "4"]] },
   },

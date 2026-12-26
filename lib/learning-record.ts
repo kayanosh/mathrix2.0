@@ -15,6 +15,7 @@
  * (3 days, then 6, 12, 24, capped at 30).
  */
 
+import { topicBands, type QuestionLevel, type TopicLevels } from "@/lib/alevel/bands";
 import { isChallengeRef } from "@/lib/alevel/challenge";
 
 export const LEARNING_SOURCES = ["grades", "grade_test", "question_bank", "ks2_guided", "ks2_quiz", "alevel_practice", "alevel_checkin"] as const;
@@ -63,13 +64,25 @@ export function reviewInterval(days: number): number {
   return Math.min(30, 3 * 2 ** Math.max(0, days - 1));
 }
 
-/** Sum up one topic's answers (any order). */
-export function summariseTopic(topicKey: string, events: LearningEvent[], now: Date): TopicSummary {
+/** The latest answer to each question (in order), so doing one question five times isn't five answers. */
+function latestPerQuestion(sorted: LearningEvent[]): LearningEvent[] {
+  const last = new Map(sorted.map((e, i) => [e.questionRef ?? `#${i}`, i]));
+  return sorted.filter((e, i) => last.get(e.questionRef ?? `#${i}`) === i);
+}
+
+/**
+ * Sum up one topic's answers (any order). An A-level topic is judged on
+ * different questions, and with `levelOf` (lib/alevel/question-levels.ts) it is
+ * secure only once its C–B band is met: warm-ups alone don't make it so.
+ */
+export function summariseTopic(topicKey: string, events: LearningEvent[], now: Date, levelOf?: (ref: string) => QuestionLevel | undefined): TopicSummary {
   const sorted = [...events].sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
-  const recent = sorted.slice(-RECENT);
+  const alevel = topicKey.startsWith("alevel:");
+  const counted = alevel ? latestPerQuestion(sorted) : sorted;
+  const recent = counted.slice(-RECENT);
   const recentRight = recent.filter((e) => e.correct).length;
   const recentAccuracy = recent.length ? recentRight / recent.length : 0;
-  const lastThree = sorted.slice(-3);
+  const lastThree = counted.slice(-3);
   const days = new Set(sorted.map((e) => dayOf(e.at))).size;
   const lastAt = sorted[sorted.length - 1]?.at ?? now.toISOString();
 
@@ -80,7 +93,7 @@ export function summariseTopic(topicKey: string, events: LearningEvent[], now: D
     (lastThree.length === 3 && lastThree.every((e) => !e.correct))
   ) {
     status = "struggling";
-  } else if (recent.length >= 5 && recentAccuracy >= 0.8) {
+  } else if (recent.length >= 5 && recentAccuracy >= 0.8 && (!alevel || !levelOf || standardMet(topicKey, sorted, levelOf))) {
     const due = Date.parse(lastAt) + reviewInterval(days) * DAY;
     reviewDue = new Date(due).toISOString();
     status = now.getTime() >= due ? "review" : "secure";
@@ -101,13 +114,25 @@ export function summariseTopic(topicKey: string, events: LearningEvent[], now: D
   };
 }
 
+/** An A-level topic's C–B band, from these answers. */
+function standardMet(topicKey: string, events: LearningEvent[], levelOf: (ref: string) => QuestionLevel | undefined): boolean {
+  const done = questionsDone(events, topicKey);
+  const levels: TopicLevels = [[], [], [], []];
+  for (const id of done.tried) {
+    const level = levelOf(id);
+    if (level) levels[level - 1].push(id);
+  }
+  // The C–B band is the same on both years' scales.
+  return topicBands(12, levels, done)[1].met;
+}
+
 const ORDER: Record<TopicStatus, number> = { struggling: 0, review: 1, learning: 2, secure: 3 };
 
 /** Whether an answer counts towards a topic being secure. A Challenge question (A/A*, "alevel" ids ending -c1) is practice at stretching, so it doesn't. */
 export const countsForStatus = (e: LearningEvent) => !(e.topicKey.startsWith("alevel:") && isChallengeRef(e.questionRef));
 
 /** Every topic with answers, most in need of help first (then most recent). */
-export function summariseRecord(events: LearningEvent[], now = new Date()): TopicSummary[] {
+export function summariseRecord(events: LearningEvent[], now = new Date(), levelOf?: (ref: string) => QuestionLevel | undefined): TopicSummary[] {
   const byTopic = new Map<string, LearningEvent[]>();
   for (const e of events) {
     if (!TOPIC_KEY.test(e.topicKey) || !countsForStatus(e)) continue;
@@ -116,16 +141,16 @@ export function summariseRecord(events: LearningEvent[], now = new Date()): Topi
     byTopic.set(e.topicKey, list);
   }
   return [...byTopic]
-    .map(([key, list]) => summariseTopic(key, list, now))
+    .map(([key, list]) => summariseTopic(key, list, now, levelOf))
     .sort((a, b) => ORDER[a.status] - ORDER[b.status] || Date.parse(b.lastAt) - Date.parse(a.lastAt));
 }
 
-/** The question refs answered right, and tried, for one topic: for a page to show what was done elsewhere. */
-export function questionsDone(events: LearningEvent[], topicKey: string): { right: string[]; tried: string[] } {
+/** The question refs answered right, and tried, for one topic (or, with null, all the events given): for a page to show what was done elsewhere. */
+export function questionsDone(events: LearningEvent[], topicKey: string | null): { right: string[]; tried: string[] } {
   const right = new Set<string>();
   const tried = new Set<string>();
   for (const e of events) {
-    if (e.topicKey !== topicKey || !e.questionRef) continue;
+    if ((topicKey !== null && e.topicKey !== topicKey) || !e.questionRef) continue;
     tried.add(e.questionRef);
     if (e.correct) right.add(e.questionRef);
   }

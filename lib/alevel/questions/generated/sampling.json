@@ -572,29 +572,13 @@
   "topic": "sampling",
   "subtopic": "Types of data",
   "set": "practice",
-  "marks": 4,
-  "calculator": true,
-  "question": "A weather station records the daily rainfall, in mm, on ten days: 0, 1.2, tr, 3.6, 0.4, n/a, tr, 5.0, 0, 2.4. Here \"tr\" (trace) means a tiny amount, less than 0.05 mm, and \"n/a\" means that no reading is available. (a) State whether rainfall is a discrete or a continuous variable. (b) Taking each trace as 0 mm, find the mean daily rainfall, in mm, for the days that have a reading. Give your answer to (b) as your answer.",
-  "answer": "$1.4$ mm: the total is $12.6$ mm over the $9$ days that have a reading. (a) Continuous.",
+  "marks": 2,
+  "calculator": false,
+  "question": "A weather station records the rainfall each day, in mm. It also keeps four other records for each day. Record 1: the number of lightning strikes. Record 2: the type of cloud seen at noon, such as cumulus or stratus. Record 3: the time from sunrise to sunset. Record 4: the air pressure at noon. (a) State whether rainfall is a discrete or a continuous variable. (b) Only one of the four records is both quantitative and discrete. Find which one, and give its number as your answer.",
+  "answer": "Record $1$: the number of lightning strikes is counted, so it can only be a whole number. Record 2 is qualitative. Records 3 and 4 are measured, so they are continuous. (a) Continuous.",
   "accept": {
    "kind": "number",
-   "value": 1.4,
-   "units": "mm"
-  },
-  "check": {
-   "kind": "stat",
-   "measure": "mean",
-   "data": [
-    0,
-    1.2,
-    0,
-    3.6,
-    0.4,
-    0,
-    5,
-    0,
-    2.4
-   ]
+   "value": 1
   },
   "source": "ai-checked"
  },
@@ -1390,6 +1374,96 @@
     24.076,
     14.816
    ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-e16",
+  "topic": "sampling",
+  "subtopic": "Random sampling",
+  "set": "exam",
+  "marks": 6,
+  "calculator": true,
+  "question": "A gym has three types of member: Gold, Silver and Bronze. It has 330 Bronze members, and 40 more Silver members than Gold members. The manager chooses a sample stratified by type of member. The sample contains 36 Gold members and 44 Silver members. (a) Find the number of members in the sample. (b) She decides that this sample is too big. Find the smallest sample she could take that contains the three types of member in exactly the right proportions. Give the number of members in this smaller sample as your answer.",
+  "answer": "$73$. (a) The sample has 8 more Silver members than Gold members, and the gym has 40 more. So 1 member in every 5 is chosen, and there are $\\dfrac{330}{5} = 66$ Bronze members in the sample, which has $36 + 44 + 66 = 146$ members. (b) $36 : 44 : 66 = 18 : 22 : 33$, and 18, 22 and 33 have no common factor greater than 1. So the smallest sample has $18 + 22 + 33$ members.",
+  "accept": {
+   "kind": "number",
+   "value": 73
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(36 + 44 + 330*(44 - 36)/40)/2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-e17",
+  "topic": "sampling",
+  "subtopic": "Random sampling",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "A firm numbers its invoices from 1, in the order they are written. An auditor takes a systematic sample of 40 invoices from the whole list. The 3rd invoice in the sample is number 47, and the 16th invoice in the sample is number 281. The number of invoices in the list is a multiple of 40. (a) Find the total number of invoices in the list. (b) Find how many invoices in the sample have a number from 300 to 450 inclusive. (c) The firm writes its invoices in batches of 9. Each batch has one invoice for each of its nine customers, always in the same order. Explain why this makes the sample unsuitable. Give your answer to (b) as your answer.",
+  "answer": "$8$. (a) There are 13 intervals from the 3rd invoice to the 16th, so the interval is $\\dfrac{281 - 47}{13} = 18$, and the list has $40 \\times 18 = 720$ invoices. (b) The first invoice is number $47 - 2 \\times 18 = 11$, so the numbers are $11 + 18m$. From 300 to 450 these are 317, 335, 353, 371, 389, 407, 425 and 443. (c) The interval, 18, is a multiple of 9, so every invoice in the sample is in the same place in its batch. They are all for the same customer, and the other eight customers' invoices are never checked.",
+  "accept": {
+   "kind": "number",
+   "value": 8
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(443 - 317)/((281 - 47)/13) + 1"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-e18",
+  "topic": "sampling",
+  "subtopic": "Non-random sampling",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "On a typical day a restaurant serves 360 customers at lunchtime and 540 in the evening. The owner wants to estimate the mean amount that a customer spends. One day he asks the first 48 customers at lunchtime and the first 12 customers in the evening. For all 60 customers the mean amount is £10.20. For the 12 evening customers the mean amount is £17. (a) Explain, using the numbers of customers, why £10.20 is likely to be too low as an estimate of the mean amount for all the restaurant's customers. (b) Use the information given to find a better estimate, in pounds. (c) The owner will repeat the survey with 60 customers. Describe how he could use quota sampling so that the mean of the whole sample does not need to be adjusted in this way. (d) Give one reason why the estimate from this quota sample could still be unreliable. Give your answer to (b) as your answer.",
+  "answer": "$13.6$ (£13.60). (a) Lunchtime customers are $\\dfrac{48}{60} = 80\\%$ of the sample but only $\\dfrac{360}{900} = 40\\%$ of all the customers, and they spend less than the evening customers. (b) The lunchtime customers in the sample spent $60 \\times 10.2 - 12 \\times 17 = 408$ pounds, a mean of $\\dfrac{408}{48} = 8.5$. For all the customers the estimate is $\\dfrac{360 \\times 8.5 + 540 \\times 17}{900} = 13.6$. (c) Use quotas in proportion to the numbers of customers: $0.4 \\times 60 = 24$ at lunchtime and 36 in the evening. He asks customers at each time until its quota is full. (d) For example, the customers are not chosen at random, so he may choose people who are not typical; or one day may not be like other days.",
+  "accept": {
+   "kind": "number",
+   "value": 13.6
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(360*(60*10.2 - 12*17)/48 + 540*17)/900"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-e19",
+  "topic": "sampling",
+  "subtopic": "Populations and samples",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "A factory makes 2400 batteries in a day. Testing a battery uses it up. If the number of faulty batteries made in the day is estimated to be more than 150, the whole day's batteries are scrapped. Inspector A tests a random sample of 40 of the batteries and finds that 5 are faulty. Inspector B tests a random sample of 160 other batteries from the same day and finds that 8 are faulty. (a) Show that the two samples lead to different decisions. (b) State, with a reason, which of the two samples is likely to give the better estimate. (c) A third random sample, of 200 more batteries from the same day, is tested. The decision will be made by combining all three samples. Find the greatest number of faulty batteries in the third sample for which the day's batteries are not scrapped. Give your answer to (c) as your answer.",
+  "answer": "$12$. (a) Sample A gives $\\dfrac{5}{40} \\times 2400 = 300$ faulty batteries, so the batteries are scrapped. Sample B gives $\\dfrac{8}{160} \\times 2400 = 120$, so they are not. (b) Sample B, because it is larger and both samples are random. (c) If $f$ batteries in the third sample are faulty, the combined estimate is $\\dfrac{13 + f}{400} \\times 2400 = 6(13 + f)$. This must be no more than 150, so $13 + f \\leqslant 25$ and $f \\leqslant 12$.",
+  "accept": {
+   "kind": "number",
+   "value": 12
+  },
+  "check": {
+   "kind": "value",
+   "expr": "150*400/2400 - 13"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sampling-e20",
+  "topic": "sampling",
+  "subtopic": "Random sampling",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A council wants to estimate the proportion of the 12 000 households in a town that would use a new bus service. The town has a list of all its addresses. There are 7200 households in the north of the town, near the railway station, and 4800 in the south. Three officers each suggest a way to choose a sample of 200 households. Amir: number the addresses and use random numbers to choose 200 of them. Beth: stand outside the railway station and ask people until 120 from the north and 80 from the south have replied. Carl: post a form to every address and use the first 200 replies. (a) State which one of these methods gives a random sample. (b) Give one reason, in context, why each of the other two methods may give a poor estimate. (c) Beth says, \"My sample has the correct proportions from the north and the south, so it is a stratified sample.\" Explain why she is wrong. (d) Describe fully how to choose a sample of 200 households that is both random and certain to represent the north and the south in the correct proportions.",
+  "answer": "(a) Amir's. (b) Beth: people at the railway station already use public transport, so they may be more (or less) likely than other households to use a bus, and households that never use the station are left out. Carl: people choose whether to reply, and those who want the bus service are more likely to send the form back, so the estimate is likely to be too high. (c) In a stratified sample the households in each group are chosen at random from a list. Beth asks whoever is there until she has enough from each group, so hers is a quota sample. (d) Take a stratified sample. Choose $\\dfrac{7200}{12\\,000} \\times 200 = 120$ households from the north and $\\dfrac{4800}{12\\,000} \\times 200 = 80$ from the south. Number the addresses in the north from 1 to 7200, use a random number generator to pick 120 different numbers (ignoring repeats), and choose the addresses with those numbers. Do the same in the south, with the numbers 1 to 4800 and 80 addresses.",
+  "accept": {
+   "kind": "self"
   },
   "source": "ai-checked"
  },

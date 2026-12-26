@@ -106,7 +106,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 5,
     calculator: true,
     question:
-      "(a) Use the trapezium rule with 4 strips to estimate $\\displaystyle\\int_0^1 e^{x^2}\\,dx$, giving your answer to 3 significant figures. (b) State, with a reason, whether your answer is an overestimate or an underestimate.",
+      "(a) Use the trapezium rule with 4 strips to estimate $\\displaystyle\\int_0^1 e^{x^2}\\,dx$, giving your answer to 3 significant figures. (b) State, with a reason, whether your answer is an overestimate or an underestimate. Give your answer to (a) as your answer.",
     answer: "$1.49$, an overestimate, since the curve $y = e^{x^2}$ is convex for $0 \\le x \\le 1$",
     accept: { kind: "number", value: 1.4906788616988553, sf: 3 },
     check: { kind: "value", expr: "0.125*(1 + exp(1) + 2*(exp(0.0625) + exp(0.25) + exp(0.5625)))" },
@@ -147,7 +147,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 6,
     calculator: true,
     question:
-      "A car starts from rest. Its speed, $v$ m/s, is recorded every 10 seconds for one minute: at $t = 0, 10, 20, 30, 40, 50, 60$ the speeds are $0$, $8.2$, $13.5$, $16.1$, $17.4$, $18.0$ and $18.3$. (a) Use the trapezium rule with all of the data to estimate the distance the car travels in the minute, to 3 significant figures. (b) The graph of $v$ against $t$ is concave. State, with a reason, whether your estimate is an overestimate or an underestimate.",
+      "A car starts from rest. Its speed, $v$ m/s, is recorded every 10 seconds for one minute: at $t = 0, 10, 20, 30, 40, 50, 60$ the speeds are $0$, $8.2$, $13.5$, $16.1$, $17.4$, $18.0$ and $18.3$. (a) Use the trapezium rule with all of the data to estimate the distance the car travels in the minute, to 3 significant figures. (b) The graph of $v$ against $t$ is concave. State, with a reason, whether your estimate is an overestimate or an underestimate. Give your answer to (a) as your answer.",
     answer: "$824$ m, an underestimate: on a concave curve each trapezium lies below the curve",
     accept: { kind: "number", value: 823.5, sf: 3, units: "m" },
     check: { kind: "value", expr: "5*(0 + 18.3 + 2*(8.2 + 13.5 + 16.1 + 17.4 + 18.0))" },
@@ -160,7 +160,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 7,
     calculator: true,
     question:
-      "The curve $C$ has equation $y = x\\ln x$, $x > 0$. The region $R$ is bounded by $C$, the $x$-axis and the line $x = 3$, as shaded in the diagram. (a) Find the $x$-coordinate of the point where $C$ meets the $x$-axis. (b) Use the trapezium rule with 4 strips of equal width to estimate the area of $R$, giving your answer to 4 significant figures. (c) State, with a reason, whether your answer is an overestimate or an underestimate.",
+      "The curve $C$ has equation $y = x\\ln x$, $x > 0$. The region $R$ is bounded by $C$, the $x$-axis and the line $x = 3$, as shaded in the diagram. (a) Find the $x$-coordinate of the point where $C$ meets the $x$-axis. (b) Use the trapezium rule with 4 strips of equal width to estimate the area of $R$, giving your answer to 4 significant figures. (c) State, with a reason, whether your answer is an overestimate or an underestimate. Give your answer to (b) as your answer.",
     answer: "$2.967$ ($C$ meets the $x$-axis at $x = 1$; an overestimate, since $\\dfrac{d^2y}{dx^2} = \\dfrac{1}{x} > 0$, so $C$ is convex)",
     accept: { kind: "number", value: 2.9665686429848446, sf: 4 },
     check: { kind: "value", expr: "0.25*(1ln(1) + 3ln(3) + 2*(1.5ln(1.5) + 2ln(2) + 2.5ln(2.5)))" },

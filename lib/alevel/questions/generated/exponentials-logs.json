@@ -287,8 +287,8 @@
   "set": "exam",
   "marks": 8,
   "calculator": false,
-  "question": "The curve $C$ has equation $y = 10 - 4e^{-\\frac{1}{2}x}$. (a) Write down the equation of the asymptote to $C$. (b) The gradient of $C$ at the point $P$ is $\\dfrac{1}{2}$. Show that the $x$-coordinate of $P$ is $4\\ln 2$. (c) The tangent to $C$ at $P$ meets the $y$-axis at the point $Q$. Find the exact $y$-coordinate of $Q$, in the form $a - b\\ln 2$, where $a$ and $b$ are integers. Give your answer to (c) as your answer.",
-  "answer": "$9 - 2\\ln 2$ (the asymptote is $y = 10$)",
+  "question": "The curve $C$ has equation $y = 10 - 4e^{-\\frac{1}{2}x}$. (a) Write down the value that $y$ gets close to as $x$ becomes very large. (b) The gradient of $C$ at the point $P$ is $\\dfrac{1}{2}$. Show that the $x$-coordinate of $P$ is $4\\ln 2$. (c) The tangent to $C$ at $P$ meets the $y$-axis at the point $Q$. Find the exact $y$-coordinate of $Q$, in the form $a - b\\ln 2$, where $a$ and $b$ are integers. Give your answer to (c) as your answer.",
+  "answer": "$9 - 2\\ln 2$ (in (a), $y$ gets close to $10$)",
   "accept": {
    "kind": "exact",
    "expr": "9 - 2ln(2)"
@@ -437,7 +437,7 @@
   "set": "exam",
   "marks": 7,
   "calculator": false,
-  "question": "The curve $C$ has equation $y = \\ln(2x - 5)$, $x > \\dfrac{5}{2}$. (a) Write down the equation of the asymptote to $C$. (b) The line $y = 1$ meets $C$ at $P$, and the line $y = 3$ meets $C$ at $Q$. Find the exact $x$-coordinates of $P$ and $Q$. (c) Find the exact gradient of the line $PQ$, as a single fraction in terms of $e$. Give your answer to (c) as your answer.",
+  "question": "The curve $C$ has equation $y = \\ln(2x - 5)$, $x > \\dfrac{5}{2}$. (a) Find the coordinates of the point where $C$ crosses the $x$-axis. (b) The line $y = 1$ meets $C$ at $P$, and the line $y = 3$ meets $C$ at $Q$. Find the exact $x$-coordinates of $P$ and $Q$. (c) Find the exact gradient of the line $PQ$, as a single fraction in terms of $e$. Give your answer to (c) as your answer.",
   "answer": "$\\dfrac{4}{e^3 - e}$",
   "accept": {
    "kind": "exact",

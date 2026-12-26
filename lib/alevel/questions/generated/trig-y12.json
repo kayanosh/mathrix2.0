@@ -324,15 +324,15 @@
   "set": "practice",
   "marks": 4,
   "calculator": false,
-  "question": "The diagram shows the curve $y = p + q\\cos x$ for $0^\\circ \\leqslant x \\leqslant 360^\\circ$, where $p$ and $q$ are positive constants. The curve has maximum points at $(0, 5)$ and $(360, 5)$, and a minimum point at $(180, -1)$. (a) Find the values of $p$ and $q$. (b) Find the exact value of $y$ when $x = 30^\\circ$. Give your answer to (b) as your answer.",
-  "answer": "$2 + \\dfrac{3\\sqrt{3}}{2}$ (with $p = 2$ and $q = 3$)",
+  "question": "The diagram shows the curve $y = q\\cos x$ for $0^\\circ \\leqslant x \\leqslant 360^\\circ$, where $q$ is a positive constant. The curve passes through the point $(60, 2.5)$. (a) Find the value of $q$. (b) Find the exact value of $y$ when $x = 150^\\circ$. Give your answer to (b) as your answer.",
+  "answer": "$-\\dfrac{5\\sqrt{3}}{2}$ (with $q = 5$)",
   "accept": {
    "kind": "exact",
-   "expr": "2 + 3sqrt(3)/2"
+   "expr": "-5sqrt(3)/2"
   },
   "check": {
    "kind": "value",
-   "expr": "(5 - 1)/2 + (5 + 1)/2*cos(pi/6)"
+   "expr": "2.5/cos(pi/3)*cos(5pi/6)"
   },
   "diagram": {
    "type": "graph",
@@ -341,31 +341,49 @@
     360
    ],
    "yRange": [
-    -2,
+    -6,
     6
    ],
    "curves": [
     {
-     "expr": "2 + 3cos(pi*x/180)"
+     "expr": "5cos(pi*x/180)"
     }
    ],
    "points": [
     {
-     "x": 0,
-     "y": 5,
-     "label": "(0, 5)"
-    },
-    {
-     "x": 180,
-     "y": -1,
-     "label": "(180, −1)"
-    },
-    {
-     "x": 360,
-     "y": 5,
-     "label": "(360, 5)"
+     "x": 60,
+     "y": 2.5,
+     "label": "(60, 2.5)"
     }
    ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "trig-y12-p13",
+  "topic": "trig-y12",
+  "subtopic": "Transforming trigonometric graphs",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "The graph of $y = \\tan x$ is stretched parallel to the $x$-axis to give the graph of $y = \\tan 3x$. (a) Write down the scale factor of the stretch and the period of $y = \\tan 3x$. (b) Find the equations of all the vertical asymptotes of $y = \\tan 3x$ for $0^\\circ \\leqslant x \\leqslant 180^\\circ$. Give your answer to (b) as your answer.",
+  "answer": "$x = 30°, 90°, 150°$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "30",
+    "90",
+    "150"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "cos(3x)",
+   "range": [
+    0,
+    180
+   ],
+   "degrees": true
   },
   "source": "ai-checked"
  },
@@ -600,19 +618,20 @@
   "set": "exam",
   "marks": 7,
   "calculator": false,
-  "question": "The diagram shows the curve $C$ with equation $y = \\sin kx$ for $0^\\circ \\leqslant x \\leqslant 180^\\circ$, where $k$ is a positive constant. $C$ meets the $x$-axis only at $x = 0^\\circ$, $60^\\circ$, $120^\\circ$ and $180^\\circ$. (a) Write down the value of $k$. (b) The curve $y = \\sin kx$ is translated by $20^\\circ$ in the positive $x$-direction to give the curve $D$. Write down an equation for $D$. (c) Find the $x$-coordinates of all the points where $D$ meets the line $y = \\dfrac{1}{2}$ for $0^\\circ \\leqslant x \\leqslant 180^\\circ$. Give your answer to (c) as your answer.",
-  "answer": "$x = 30°, 70°, 150°$",
+  "question": "The diagram shows the curve $C$ with equation $y = \\sin kx$ for $0^\\circ \\leqslant x \\leqslant 180^\\circ$, where $k$ is a positive constant. $C$ meets the $x$-axis only at $x = 0^\\circ$, $60^\\circ$, $120^\\circ$ and $180^\\circ$. (a) Write down the value of $k$. (b) Describe fully the single transformation that maps the graph of $y = \\sin x$ onto the graph of $y = \\sin kx$. (c) Find the $x$-coordinates of all the points where $C$ meets the line $y = \\dfrac{1}{2}$. Give your answer to (c) as your answer.",
+  "answer": "$x = 10°, 50°, 130°, 170°$",
   "accept": {
    "kind": "set",
    "values": [
-    "30",
-    "70",
-    "150"
+    "10",
+    "50",
+    "130",
+    "170"
    ]
   },
   "check": {
    "kind": "roots",
-   "f": "sin(3x - 60) - 0.5",
+   "f": "sin(3x) - 0.5",
    "range": [
     0,
     180

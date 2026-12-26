@@ -4,7 +4,6 @@ import ALevelHeader from "@/components/alevel/ALevelHeader";
 import YearSections from "@/components/alevel/YearSections";
 import { LessonStatusBadge, LessonsSummary } from "@/components/alevel/LessonCheck";
 import { ALEVEL_STRANDS, ALEVEL_TOPICS, ALEVEL_YEARS } from "@/lib/alevel/syllabus";
-import { gradeOfTopic } from "@/lib/alevel/grades";
 import { ALEVEL_QUESTIONS } from "@/lib/alevel/questions";
 import { lessonCheck } from "@/lib/alevel/lesson-check";
 import { revisionSections } from "@/lib/alevel/revision";
@@ -52,7 +51,7 @@ export default function ALevelRevisionPage() {
                         <span className="block text-xs text-gray-500 truncate">{t.summary}</span>
                       </span>
                       <span className="hidden sm:inline text-xs text-gray-400 whitespace-nowrap">
-                        {t.subtopics.length} lessons · {revisionSections(t.id).reduce((n, x) => n + x.examples.length, 0)} examples · {t.year === 12 ? "AS " : ""}grade {gradeOfTopic(t.id)}
+                        {t.subtopics.length} lessons · {revisionSections(t.id).reduce((n, x) => n + x.examples.length, 0)} examples
                       </span>
                       <LessonStatusBadge topicId={t.id} checkIds={checks[t.id]} />
                       <ChevronRight size={16} className="text-gray-300" />

@@ -203,18 +203,73 @@
   "topic": "regression-y13",
   "subtopic": "Measuring correlation",
   "set": "practice",
-  "marks": 4,
+  "marks": 3,
   "calculator": true,
-  "question": "On 10 days, the mean outside temperature, $x$ °C, and the amount of gas used to heat a house, $y$ kWh, were recorded. The results are summarised by $\\sum x = 75$, $\\sum y = 204$, $\\sum x^2 = 645$, $\\sum y^2 = 4402$ and $\\sum xy = 1421$. Find the product moment correlation coefficient between $x$ and $y$, giving your answer to 3 significant figures.",
-  "answer": "$r = -0.774$. $S_{xx} = 645 - \\dfrac{75^2}{10} = 82.5$, $S_{yy} = 4402 - \\dfrac{204^2}{10} = 240.4$ and $S_{xy} = 1421 - \\dfrac{75 \\times 204}{10} = -109$, so $r = \\dfrac{-109}{\\sqrt{82.5 \\times 240.4}}$",
+  "question": "The table shows the mean outside temperature, $x$ °C, and the amount of gas used to heat a house, $y$ kWh, on 10 days. (a) Use your calculator to find the product moment correlation coefficient between $x$ and $y$, to 3 significant figures. (b) Each temperature is changed to $f$ °F, where $f = 1.8x + 32$. State, with a reason, the product moment correlation coefficient between $f$ and $y$. Give your answer to (a) as your answer.",
+  "answer": "$r = -0.961$ (3 s.f.), from the calculator. (b) It is also $-0.961$: $f$ is a linear coding of $x$ with a positive multiplier, and this does not change the product moment correlation coefficient.",
   "accept": {
    "kind": "number",
-   "value": -0.7739845508206156,
+   "value": -0.9611266392645796,
    "sf": 3
   },
   "check": {
-   "kind": "value",
-   "expr": "(10*1421 - 75*204)/sqrt((10*645 - 75^2)*(10*4402 - 204^2))"
+   "kind": "stat",
+   "measure": "pmcc",
+   "data": [
+    1.5,
+    3.2,
+    4.1,
+    5.6,
+    6.8,
+    7.9,
+    9.3,
+    10.5,
+    12.4,
+    14.7
+   ],
+   "y": [
+    31.2,
+    26.8,
+    29.1,
+    24.5,
+    21.7,
+    22.4,
+    17.8,
+    18.9,
+    12.4,
+    14.1
+   ]
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Temperature, $x$ (°C)",
+    "1.5",
+    "3.2",
+    "4.1",
+    "5.6",
+    "6.8",
+    "7.9",
+    "9.3",
+    "10.5",
+    "12.4",
+    "14.7"
+   ],
+   "rows": [
+    [
+     "Gas used, $y$ (kWh)",
+     "31.2",
+     "26.8",
+     "29.1",
+     "24.5",
+     "21.7",
+     "22.4",
+     "17.8",
+     "18.9",
+     "12.4",
+     "14.1"
+    ]
+   ]
   },
   "source": "ai-checked"
  },
@@ -223,7 +278,7 @@
   "topic": "regression-y13",
   "subtopic": "Measuring correlation",
   "set": "practice",
-  "marks": 4,
+  "marks": 2,
   "calculator": true,
   "question": "The table shows the age, $x$ months, and the battery life, $y$ hours, of seven laptops of the same model. (a) One laptop has a faulty battery. Identify which laptop this is likely to be. (b) Remove this laptop from the data, and find the product moment correlation coefficient for the other six laptops. Give your answer to (b) as your answer, to 3 significant figures.",
   "answer": "$-0.997$. (a) Laptop D: 3.2 hours is far below the pattern of the other values. (b) For laptops A, B, C, E, F and G, a calculator gives $r = -0.997$",
@@ -296,7 +351,7 @@
   "set": "practice",
   "marks": 4,
   "calculator": true,
-  "question": "For 20 pairs of values of $x$ and $y$, the product moment correlation coefficient is 0.85, $S_{xx} = 50$ and $S_{xy} = 68$. (a) Find the value of $S_{yy}$. (b) One more pair is added to the data, in which $x$ is equal to the mean of the 20 values of $x$ and $y$ is equal to the mean of the 20 values of $y$. State, with a reason, the effect on the product moment correlation coefficient. Give your answer to (a) as your answer.",
+  "question": "For 20 pairs of values of $x$ and $y$, the product moment correlation coefficient is 0.85, $S_{xx} = 50$ and $S_{xy} = 68$. You may use $r = \\dfrac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}$. (a) Find the value of $S_{yy}$. (b) One more pair is added to the data, in which $x$ is equal to the mean of the 20 values of $x$ and $y$ is equal to the mean of the 20 values of $y$. State, with a reason, the effect on the product moment correlation coefficient. Give your answer to (a) as your answer.",
   "answer": "$128$. (a) $0.85 = \\dfrac{68}{\\sqrt{50S_{yy}}}$, so $\\sqrt{50S_{yy}} = 80$ and $S_{yy} = \\dfrac{6400}{50}$. (b) No change: the means stay the same and the new pair adds 0 to each of $S_{xx}$, $S_{yy}$ and $S_{xy}$.",
   "accept": {
    "kind": "number",
@@ -313,7 +368,7 @@
   "topic": "regression-y13",
   "subtopic": "Hypothesis testing for zero correlation",
   "set": "practice",
-  "marks": 5,
+  "marks": 3,
   "calculator": true,
   "question": "A coach believes that there is positive correlation between the number of hours that swimmers sleep and the distance they can swim in 10 minutes. For a random sample of 12 swimmers, the product moment correlation coefficient is 0.72. The critical value for a one-tailed test at the 1% significance level is 0.6581. Stating your hypotheses clearly, test the coach's belief at the 1% significance level. State, with a reason, whether or not the null hypothesis is rejected.",
   "answer": "Reject $H_0$. $H_0: \\rho = 0$, $H_1: \\rho > 0$. Since $0.72 > 0.6581$, the result is significant: there is evidence at the 1% level of positive correlation between hours of sleep and distance swum.",
@@ -522,6 +577,197 @@
   "source": "ai-checked"
  },
  {
+  "id": "regression-y13-p13",
+  "topic": "regression-y13",
+  "subtopic": "Hypothesis testing for zero correlation",
+  "set": "practice",
+  "marks": 5,
+  "calculator": true,
+  "question": "Two researchers each test whether there is any correlation between the amount of coffee that adults drink and the amount they sleep. Each uses a random sample and tests $H_0: \\rho = 0$ against $H_1: \\rho \\neq 0$. The table shows the size of each sample, the product moment correlation coefficient, $r$, and the $p$-value of the two-tailed test. (a) State, with a reason, the conclusion of researcher A's test at the 5% significance level. (b) State, with a reason, the conclusion of researcher B's test at the 5% significance level. (c) Researcher A says, \"My value of $r$ is further from 0, so I have the stronger evidence of correlation.\" Explain why this is wrong. Give your answer to (a), in terms of $H_0$, as your answer.",
+  "answer": "Do not reject $H_0$. (a) $0.083 > 0.05$, so there is insufficient evidence of correlation between the amounts of coffee and sleep. (b) $0.0031 < 0.05$, so reject $H_0$: there is evidence of correlation (negative in the sample). (c) The evidence depends on the size of the sample as well as on $r$. In a sample of only 12, a value of $r$ as far from 0 as $-0.52$ is not very unlikely when $\\rho = 0$. In a sample of 150, a value as far from 0 as $-0.24$ is very unlikely. B has the smaller $p$-value, so B has the stronger evidence.",
+  "accept": {
+   "kind": "choice",
+   "any": [
+    [
+     "not reject"
+    ],
+    [
+     "don t reject"
+    ],
+    [
+     "dont reject"
+    ],
+    [
+     "can t reject"
+    ],
+    [
+     "cannot reject"
+    ],
+    [
+     "shouldn t reject"
+    ],
+    [
+     "won t reject"
+    ],
+    [
+     "doesn t reject"
+    ],
+    [
+     "not be rejected"
+    ],
+    [
+     "cannot be rejected"
+    ],
+    [
+     "isn t rejected"
+    ],
+    [
+     "shouldn t be rejected"
+    ],
+    [
+     "can t be rejected"
+    ],
+    [
+     "fail to reject"
+    ],
+    [
+     "fails to reject"
+    ],
+    [
+     "failed to reject"
+    ],
+    [
+     "no reason to reject"
+    ],
+    [
+     "unable to reject"
+    ],
+    [
+     "insufficient"
+    ],
+    [
+     "not enough evidence"
+    ],
+    [
+     "t enough evidence"
+    ],
+    [
+     "not sufficient evidence"
+    ],
+    [
+     "t sufficient evidence"
+    ],
+    [
+     "not have enough evidence"
+    ],
+    [
+     "not have sufficient evidence"
+    ],
+    [
+     "no evidence"
+    ],
+    [
+     "no significant evidence"
+    ],
+    [
+     "no sufficient evidence"
+    ],
+    [
+     "not significant"
+    ],
+    [
+     "t significant"
+    ],
+    [
+     "insignificant"
+    ],
+    [
+     "accept h0"
+    ],
+    [
+     "accept h 0"
+    ],
+    [
+     "accept h₀"
+    ],
+    [
+     "accept the null"
+    ],
+    [
+     "accept null"
+    ],
+    [
+     "accept text h 0"
+    ],
+    [
+     "accept mathrm h 0"
+    ],
+    [
+     "h0 is accepted"
+    ],
+    [
+     "h 0 is accepted"
+    ],
+    [
+     "null hypothesis is accepted"
+    ]
+   ],
+   "not": [
+    "not reject h1",
+    "not reject h 1",
+    "t reject h1",
+    "t reject h 1",
+    "not reject the alternative",
+    "to reject h1",
+    "to reject h 1",
+    "to reject the alternative",
+    "so reject",
+    "therefore reject",
+    "hence reject",
+    "thus reject",
+    "we reject",
+    "i reject",
+    "must reject",
+    "should reject",
+    "can reject",
+    "is rejected",
+    "be rejected so",
+    "h0 rejected",
+    "not accept h0",
+    "not accept h 0",
+    "t accept h0",
+    "t accept h 0",
+    "not accept the null",
+    "t accept the null",
+    "not insignificant"
+   ]
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Researcher",
+    "Sample size",
+    "$r$",
+    "$p$-value"
+   ],
+   "rows": [
+    [
+     "A",
+     "12",
+     "$-0.52$",
+     "0.083"
+    ],
+    [
+     "B",
+     "150",
+     "$-0.24$",
+     "0.0031"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "regression-y13-e5",
   "topic": "regression-y13",
   "subtopic": "Exponential models",
@@ -669,7 +915,7 @@
   "set": "exam",
   "marks": 9,
   "calculator": true,
-  "question": "On 8 days, a café owner records the highest temperature, $x$ °C, and the number of iced drinks sold, $y$. The results are summarised by $\\sum x = 156$, $\\sum y = 316$, $\\sum x^2 = 3220$, $\\sum y^2 = 13166$ and $\\sum xy = 6251$. (a) Show that the product moment correlation coefficient for these results is 0.255, to 3 significant figures. The owner then finds a mistake: on the day when the temperature was 27 °C, 62 iced drinks were sold, but this was recorded as 26. (b) Find the correct values of $\\sum y$, $\\sum y^2$ and $\\sum xy$. (c) Find the correct product moment correlation coefficient, to 3 significant figures. (d) Interpret your answer to (c) in context. Give your answer to (c) as your answer.",
+  "question": "On 8 days, a café owner records the highest temperature, $x$ °C, and the number of iced drinks sold, $y$. The results are summarised by $\\sum x = 156$, $\\sum y = 316$, $\\sum x^2 = 3220$, $\\sum y^2 = 13166$ and $\\sum xy = 6251$. You may use $r = \\dfrac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}$, where $S_{xx} = \\sum x^2 - \\dfrac{(\\sum x)^2}{n}$, $S_{yy} = \\sum y^2 - \\dfrac{(\\sum y)^2}{n}$ and $S_{xy} = \\sum xy - \\dfrac{\\sum x \\sum y}{n}$. (a) Show that the product moment correlation coefficient for these results is 0.255, to 3 significant figures. The owner then finds a mistake: on the day when the temperature was 27 °C, 62 iced drinks were sold, but this was recorded as 26. (b) Find the correct values of $\\sum y$, $\\sum y^2$ and $\\sum xy$. (c) Find the correct product moment correlation coefficient, to 3 significant figures. (d) Interpret your answer to (c) in context. Give your answer to (c) as your answer.",
   "answer": "$0.925$. (a) $S_{xx} = 178$, $S_{yy} = 684$, $S_{xy} = 89$, so $r = \\dfrac{89}{\\sqrt{178 \\times 684}} = 0.255$. (b) $\\sum y = 316 - 26 + 62 = 352$, $\\sum y^2 = 13166 - 26^2 + 62^2 = 16334$, $\\sum xy = 6251 + 27 \\times 36 = 7223$. (c) $S_{yy} = 846$ and $S_{xy} = 359$, so $r = \\dfrac{359}{\\sqrt{178 \\times 846}} = 0.925$. (d) Strong positive correlation: more iced drinks tend to be sold on hotter days.",
   "accept": {
    "kind": "number",
@@ -708,7 +954,7 @@
   "topic": "regression-y13",
   "subtopic": "Hypothesis testing for zero correlation",
   "set": "exam",
-  "marks": 8,
+  "marks": 6,
   "calculator": true,
   "question": "A farmer believes that hens that lay more eggs tend to lay lighter eggs. For a random sample of 16 hens, $x$ is the number of eggs laid in a month and $y$ grams is the mean mass of the eggs. For these data, $S_{xx} = 128$, $S_{yy} = 450$ and $S_{xy} = -94.8$, and the product moment correlation coefficient is $r = \\dfrac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}$. (a) Find the value of $r$. (b) State suitable hypotheses for a test of the farmer's belief. (c) Carry out the test at the 5% significance level, given that the critical value for a one-tailed test is 0.4259. State, with a reason, whether or not the null hypothesis is rejected. (d) Give the conclusion in context. Give your answer to (c) as your answer.",
   "answer": "Do not reject $H_0$. (a) $r = \\dfrac{-94.8}{\\sqrt{128 \\times 450}} = -0.395$. (b) $H_0: \\rho = 0$, $H_1: \\rho < 0$. (c) $-0.395 > -0.4259$, so $r$ is not in the critical region and $H_0$ is not rejected. (d) There is insufficient evidence that hens that lay more eggs tend to lay lighter eggs.",
@@ -878,8 +1124,8 @@
   "set": "exam",
   "marks": 7,
   "calculator": true,
-  "question": "A gardener tests whether there is positive correlation between the number of daylight hours, $x$, and the growth, $y$ mm, of a plant. She records $x$ and $y$ on 12 randomly chosen days, and will carry out a one-tailed test at the 5% significance level. The critical value is 0.4973, and the product moment correlation coefficient is $r = \\dfrac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}$. (a) State suitable hypotheses for the test. (b) For her data, $S_{xx} = 45$ and $S_{yy} = 320$. Show that the null hypothesis is rejected if $S_{xy} > 59.7$, to 3 significant figures. (c) For her data, $S_{xy}$ is a whole number. Write down the smallest value of $S_{xy}$ for which the null hypothesis is rejected, and find $r$ in this case. Give the smallest value of $S_{xy}$ as your answer.",
-  "answer": "$60$. (a) $H_0: \\rho = 0$, $H_1: \\rho > 0$. (b) $\\sqrt{45 \\times 320} = 120$, so $H_0$ is rejected if $\\dfrac{S_{xy}}{120} > 0.4973$, which is $S_{xy} > 59.676$. (c) The smallest whole number is 60, which gives $r = \\dfrac{60}{120} = 0.5$.",
+  "question": "A gardener tests whether there is positive correlation between the number of daylight hours, $x$, and the growth, $y$ mm, of a plant. She records $x$ and $y$ on 12 randomly chosen days, and will carry out a one-tailed test at the 5% significance level. The critical value is 0.4973, and the product moment correlation coefficient is $r = \\dfrac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}$. (a) State suitable hypotheses for the test. (b) For her data, $S_{xx} = 45$ and $S_{yy} = 320$. Find the set of values of $S_{xy}$ for which the null hypothesis is rejected, giving the boundary to 3 significant figures. (c) In fact, $S_{xy}$ is a whole number. Find the smallest value of $S_{xy}$ for which the null hypothesis is rejected, and find $r$ in this case. Give the smallest value of $S_{xy}$ as your answer.",
+  "answer": "$60$. (a) $H_0: \\rho = 0$, $H_1: \\rho > 0$. (b) $\\sqrt{45 \\times 320} = 120$, so $H_0$ is rejected if $\\dfrac{S_{xy}}{120} > 0.4973$, which is $S_{xy} > 59.7$ (3 s.f.; the boundary is 59.676). (c) The smallest whole number is 60, which gives $r = \\dfrac{60}{120} = 0.5$.",
   "accept": {
    "kind": "number",
    "value": 60
@@ -895,7 +1141,7 @@
   "topic": "regression-y13",
   "subtopic": "Hypothesis testing for zero correlation",
   "set": "exam",
-  "marks": 8,
+  "marks": 5,
   "calculator": true,
   "question": "The table shows the age, $x$ years, and the mean number of hours of sleep a night, $y$, of nine randomly chosen adults. A researcher tests whether there is any correlation between age and hours of sleep. (a) Find the product moment correlation coefficient, to 3 significant figures. (b) State suitable hypotheses. (c) Carry out the test at the 5% significance level, given that the critical values are $\\pm 0.6664$. State, with a reason, whether or not the null hypothesis is rejected. (d) A newspaper reports: \"Getting older makes adults sleep less.\" Explain why the test does not show this. Give your answer to (c) as your answer.",
   "answer": "Reject $H_0$. (a) $r = -0.820$. (b) $H_0: \\rho = 0$, $H_1: \\rho \\neq 0$. (c) $-0.820 < -0.6664$, so $r$ is in the critical region: there is evidence of correlation between age and hours of sleep. (d) Correlation does not show that one thing causes the other: another factor, such as health or work, could affect both.",
@@ -1086,10 +1332,10 @@
   "topic": "regression-y13",
   "subtopic": "Hypothesis testing for zero correlation",
   "set": "exam",
-  "marks": 9,
+  "marks": 5,
   "calculator": true,
-  "question": "A music teacher believes that pupils who practise for longer each week get higher marks in their exam. For a random sample of 14 pupils, $x$ hours is the time spent practising each week and $y$ is the exam mark. The results are summarised by $\\sum x = 98$, $\\sum y = 280$, $\\sum x^2 = 750$, $\\sum y^2 = 5825$ and $\\sum xy = 2029$. (a) Show that the product moment correlation coefficient is 0.575. (b) State suitable hypotheses for a test of the teacher's belief. (c) Carry out the test at the 1% significance level, given that the critical value for a one-tailed test is 0.6120. State, with a reason, whether or not the null hypothesis is rejected. (d) Give the conclusion in context. (e) Explain why the pupils in the sample should be chosen at random, rather than by asking for volunteers. Give your answer to (c) as your answer.",
-  "answer": "Do not reject $H_0$. (a) $S_{xx} = 750 - \\frac{98^2}{14} = 64$, $S_{yy} = 5825 - \\frac{280^2}{14} = 225$ and $S_{xy} = 2029 - \\frac{98 \\times 280}{14} = 69$, so $r = \\dfrac{69}{\\sqrt{64 \\times 225}} = 0.575$. (b) $H_0: \\rho = 0$, $H_1: \\rho > 0$. (c) $0.575 < 0.6120$, so $r$ is not in the critical region and $H_0$ is not rejected. (d) There is insufficient evidence, at the 1% level, that pupils who practise for longer get higher marks. (e) The test assumes a random sample. Volunteers may be keener than other pupils, so they may not represent all the pupils.",
+  "question": "A music teacher believes that pupils who practise for longer each week get higher marks in their exam. For a random sample of 14 pupils, the product moment correlation coefficient between the number of hours spent practising each week and the exam mark is 0.575. (a) State suitable hypotheses for a test of the teacher's belief. (b) Carry out the test at the 1% significance level, given that the critical value for a one-tailed test is 0.6120. State, with a reason, whether or not the null hypothesis is rejected. (c) Give the conclusion in context. (d) Explain why the pupils in the sample should be chosen at random, rather than by asking for volunteers. Give your answer to (b) as your answer.",
+  "answer": "Do not reject $H_0$. (a) $H_0: \\rho = 0$, $H_1: \\rho > 0$. (b) $0.575 < 0.6120$, so $r$ is not in the critical region and $H_0$ is not rejected. (c) There is insufficient evidence, at the 1% level, that pupils who practise for longer get higher marks. (d) The test assumes a random sample. Volunteers may be keener than other pupils, so they may not represent all the pupils.",
   "accept": {
    "kind": "choice",
    "any": [

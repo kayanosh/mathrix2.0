@@ -463,6 +463,29 @@
   "source": "ai-checked"
  },
  {
+  "id": "differentiation-y12-p15",
+  "topic": "differentiation-y12",
+  "subtopic": "Differentiating powers of x",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "An oven is switched on. Its temperature, $\\theta$ °C, after $t$ minutes is modelled by $\\theta = 20 + 72\\sqrt{t} - 4t$, for $0 \\leqslant t \\leqslant 16$. (a) Find the rate at which the temperature is increasing when $t = 4$, and state its units. (b) Find the value of $t$ when the temperature is increasing at a rate of $8$ °C per minute. Give your answer to (b) as your answer.",
+  "answer": "$9$. $\\dfrac{d\\theta}{dt} = 36t^{-\\frac{1}{2}} - 4$, and $\\dfrac{36}{\\sqrt{t}} - 4 = 8$ gives $\\sqrt{t} = 3$. (a) $\\dfrac{36}{2} - 4 = 14$ °C per minute.",
+  "accept": {
+   "kind": "number",
+   "value": 9
+  },
+  "check": {
+   "kind": "roots",
+   "f": "36/sqrt(x) - 4 - 8",
+   "range": [
+    0.5,
+    16
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "differentiation-y12-e5",
   "topic": "differentiation-y12",
   "subtopic": "Increasing and decreasing functions",

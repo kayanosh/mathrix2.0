@@ -5,6 +5,7 @@ import { allowRequest } from "@/lib/rate-limit";
 import { gradeLabel, gradeTopicById } from "@/lib/grade-topics";
 import { getKS2TopicById } from "@/lib/ks2";
 import { alevelTopicById } from "@/lib/alevel/syllabus";
+import { levelOf } from "@/lib/alevel/question-levels";
 import { matchGradeTopic } from "@/lib/live-practice";
 import { cleanEvent, questionsDone, summariseRecord, TOPIC_KEY } from "@/lib/learning-record";
 import { learningTableMissing, readLearningEvents } from "@/lib/learning-events-server";
@@ -45,6 +46,7 @@ function describeTopic(topicKey: string): { name: string; level: string; href: s
 /**
  * GET /api/learning-record           – the signed-in student's record, topic by topic
  * GET /api/learning-record?topic=key – which questions of one topic were done (any device)
+ * GET /api/learning-record?course=alevel – the A-level topics only, and which of their questions were done
  */
 export async function GET(req: NextRequest) {
   const userId = await signedInUser();
@@ -53,7 +55,9 @@ export async function GET(req: NextRequest) {
   const topic = req.nextUrl.searchParams.get("topic");
   if (topic !== null && !TOPIC_KEY.test(topic)) return NextResponse.json({ error: "No such topic." }, { status: 400 });
 
-  const read = await readLearningEvents(userId, topic ?? undefined);
+  const alevel = req.nextUrl.searchParams.get("course") === "alevel";
+
+  const read = await readLearningEvents(userId, topic ?? undefined, alevel ? "alevel:" : undefined);
   if (!read.ok) {
     if (read.setupNeeded) return NextResponse.json({ setupNeeded: true, topics: [], done: { right: [], tried: [] } }, { headers: NO_STORE });
     console.error("learning record: could not read:", read.message);
@@ -63,13 +67,13 @@ export async function GET(req: NextRequest) {
 
   if (topic) return NextResponse.json({ setupNeeded: false, done: questionsDone(events, topic) }, { headers: NO_STORE });
 
-  const topics = summariseRecord(events)
+  const topics = summariseRecord(events, new Date(), levelOf)
     .map((s) => {
       const about = describeTopic(s.topicKey);
       return about ? { ...s, ...about } : null;
     })
     .filter(Boolean);
-  return NextResponse.json({ setupNeeded: false, topics, answers: events.length }, { headers: NO_STORE });
+  return NextResponse.json({ setupNeeded: false, topics, answers: events.length, ...(alevel ? { done: questionsDone(events, null) } : {}) }, { headers: NO_STORE });
 }
 
 /**

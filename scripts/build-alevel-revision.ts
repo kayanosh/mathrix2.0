@@ -33,6 +33,9 @@ const PLAN = [
   ["exam", 2],
 ] as const;
 
+/** Harder examples chosen by hand, where the first exam question misses the lesson's main method or needs a later lesson. */
+const HARDER = new Set(["differentiation-y12-e10", "moments-p5"]);
+
 async function main() {
   const { ALEVEL_TOPICS } = await import("../lib/alevel/syllabus");
   const bank = await import("../lib/alevel/questions");
@@ -82,7 +85,7 @@ async function main() {
     for (const sub of topic.subtopics) {
       const pool = all.filter((q) => q.subtopic === sub && usable(q)).sort((a, b) => rank(a) - rank(b) || all.indexOf(a) - all.indexOf(b));
       const first = pool[0];
-      const second = first && (pool.find((q) => q !== first && q.set === "exam") ?? pool.find((q) => q !== first && q.set !== first.set) ?? pool[1]);
+      const second = first && (pool.find((q) => q !== first && HARDER.has(q.id)) ?? pool.find((q) => q !== first && q.set === "exam") ?? pool.find((q) => q !== first && q.set !== first.set) ?? pool[1]);
       const picked = [first, second].filter((q): q is Q => !!q);
       bySub[topic.id][sub] = picked.map((q) => ({ id: q.id, steps: working.get(q.id) ?? null }));
       if (picked.length === 0) noExample.push(`${topic.id} / ${sub}`);

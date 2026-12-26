@@ -167,7 +167,7 @@
   "set": "warm-up",
   "marks": 3,
   "calculator": false,
-  "question": "A light rod $AB$ of length $1.5$ m has a particle of mass $2$ kg attached at $A$ and a particle of mass $m$ kg attached at $B$. The centre of mass of the system is at the point $G$, where $AG = 0.9$ m. Find the value of $m$.",
+  "question": "A light rod $AB$ of length $1.5$ m has a particle of mass $2$ kg attached at $A$ and a particle of mass $m$ kg attached at $B$. The rod rests horizontally in equilibrium on a single support at the point $G$, where $AG = 0.9$ m. Find the value of $m$.",
   "answer": "$m = 3$",
   "accept": {
    "kind": "number",
@@ -184,6 +184,12 @@
     {
      "at": 0.9,
      "label": "G"
+    }
+   ],
+   "supports": [
+    {
+     "at": 0.9,
+     "kind": "support"
     }
    ],
    "forces": [
@@ -694,7 +700,7 @@
   "set": "practice",
   "marks": 5,
   "calculator": true,
-  "question": "A uniform rod $AB$ has length $1$ m and mass $2$ kg. A second uniform rod $BC$ has length $1.4$ m and mass $5$ kg. The rods are joined at $B$ so that $ABC$ is a straight line. (a) Find the distance of the centre of mass of the combined rod $ABC$ from $A$. (b) A particle of mass $m$ kg is now attached at $A$, and the centre of mass of the whole system is then at $B$. Find the value of $m$. Give your answer to (b) as your answer.",
+  "question": "A uniform rod $AB$ has length $1$ m and mass $2$ kg. A second uniform rod $BC$ has length $1.4$ m and mass $5$ kg. The rods are joined at $B$ so that $ABC$ is a straight line. The diagram shows the weights of the two rods. (a) The joined rod $ABC$ rests horizontally in equilibrium on a single support at the point $P$. Find the distance $AP$. (b) A particle of mass $m$ kg is now attached at $A$, and the support is moved to $B$. The joined rod rests horizontally in equilibrium on this support alone. Find the value of $m$. Give your answer to (b) as your answer.",
   "answer": "$m = 2.5$ (the distance in (a) is $1.36$ m)",
   "accept": {
    "kind": "number",
@@ -892,7 +898,7 @@
  {
   "id": "moments-e6",
   "topic": "moments",
-  "subtopic": "Moments",
+  "subtopic": "Equilibrium",
   "set": "exam",
   "marks": 7,
   "calculator": false,
@@ -960,7 +966,7 @@
  {
   "id": "moments-e7",
   "topic": "moments",
-  "subtopic": "Moments",
+  "subtopic": "Equilibrium",
   "set": "exam",
   "marks": 9,
   "calculator": true,

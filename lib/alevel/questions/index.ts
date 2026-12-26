@@ -51,8 +51,9 @@ import { QUESTIONS as projectiles } from "./mechanics/projectiles";
 import { QUESTIONS as applicationsForces } from "./mechanics/applications-forces";
 import { QUESTIONS as furtherKinematics } from "./mechanics/further-kinematics";
 import { GENERATED } from "./generated";
+import { levelOf } from "@/lib/alevel/question-levels";
 
-export const ALEVEL_QUESTIONS: ALevelQuestion[] = [
+const WRITTEN: ALevelQuestion[] = [
   ...proofY12,
   ...indicesSurds,
   ...quadratics,
@@ -102,6 +103,8 @@ export const ALEVEL_QUESTIONS: ALevelQuestion[] = [
   ...furtherKinematics,
   ...GENERATED,
 ];
+
+export const ALEVEL_QUESTIONS: ALevelQuestion[] = WRITTEN.map((q) => ({ ...q, level: levelOf(q.id) }));
 
 export function questionsForTopic(topicId: string): ALevelQuestion[] {
   return ALEVEL_QUESTIONS.filter((q) => q.topic === topicId);

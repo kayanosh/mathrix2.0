@@ -1911,6 +1911,234 @@
   "examOnly": true
  },
  {
+  "id": "correlation-e17",
+  "topic": "correlation",
+  "subtopic": "Linear regression",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "A driver records the distance, $d$ km, and the amount of petrol used, $f$ litres, for 30 journeys. The distances are from 20 km to 400 km. The regression line of $f$ on $d$ is $f = 1.8 + 0.065d$. Petrol costs £1.50 a litre, and 1 mile is 1.6 km. (a) Use the regression line to find an equation for the cost of the petrol, £$c$, in terms of the length of the journey, $x$ miles. (b) Interpret, in context, the gradient of your line. (c) The driver uses your equation to estimate the cost of the petrol for a journey of 300 miles. State, with a reason, whether this estimate is reliable. Give your answer to (a) as your answer.",
+  "answer": "$c = 2.7 + 0.156x$. (a) $d = 1.6x$, so $f = 1.8 + 0.065 \\times 1.6x = 1.8 + 0.104x$, and $c = 1.5f$. (b) Each extra mile adds about £0.156 (15.6p) to the cost of the petrol. (c) It may not be reliable. 300 miles is $300 \\times 1.6 = 480$ km, which is more than 400 km, so this is extrapolation.",
+  "accept": {
+   "kind": "expression",
+   "expr": "2.7 + 0.156x"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "correlation-e18",
+  "topic": "correlation",
+  "subtopic": "Interpolation and extrapolation",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "A club times 40 runners, aged from 20 to 60, over 5 km. The regression line of the time, $t$ minutes, on the runner's age, $a$ years, is $t = 19.2 + 0.15a$. Five more runners then join the club. The table shows their ages and their times. The club gives a prize to the new runner whose time is furthest below the time that the line gives for their age. A runner can only win if the line should give a reliable estimate for their age. (a) Find which runner wins, and how many seconds their time is below the time given by the line. (b) A member says, \"The line shows that every runner gets 9 seconds slower each year.\" Give two reasons why the data do not show this. Give the number of seconds in (a) as your answer.",
+  "answer": "$72$ seconds, for runner 3. (a) Runner 5 is 70, which is outside the range of the data (20 to 60), so the line may not be reliable for them. For the others, the times from the line are 22.95, 24.3, 26.4 and 27.45 minutes, and their own times are 0.85, 0.4, 1.2 and 0.65 minutes below these. The greatest is $26.4 - 25.2 = 1.2$ minutes. (b) Any two of: the line describes an average trend, so an individual runner may be very different; each runner was timed once, so the data compare different people of different ages and do not follow one person as they get older; correlation does not show that age causes the slower times (for example, older members may train less).",
+  "accept": {
+   "kind": "number",
+   "value": 72
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(19.2 + 0.15*48 - 25.2)*60"
+  },
+  "diagram": {
+   "type": "table",
+   "headers": [
+    "Runner",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "rows": [
+    [
+     "Age (years)",
+     "25",
+     "34",
+     "48",
+     "55",
+     "70"
+    ],
+    [
+     "Time (minutes)",
+     "22.1",
+     "23.9",
+     "25.2",
+     "26.8",
+     "27.9"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "correlation-e19",
+  "topic": "correlation",
+  "subtopic": "Linear regression",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "The scatter diagram shows the maximum temperature, $t$ °C, and the amount of water used per person, $w$ litres, in a town on 16 days. A water company finds three regression lines of $w$ on $t$. Line P, $w = 126.4 + 1.9t$, uses all 16 days. Line Q, $w = 142 + 0.5t$, uses only the eight days with $t \\leqslant 18$. Line R, $w = 88 + 3.5t$, uses only the eight days with $t > 18$, when the temperature was from 19 °C to 30 °C. (a) By comparing the gradients of line Q and line R, describe in context how the use of water changes with temperature. (b) Explain why the scatter diagram suggests that line P is not a good model for all the days. (c) For days with a temperature above 18 °C and up to 30 °C, find the set of values of $t$ for which line P gives a lower estimate than line R. (d) The company must have enough water on the hottest days. State, with a reason, whether it is safe to plan for these days using line P. Give your answer to (c) as your answer.",
+  "answer": "$24 < t \\leqslant 30$. (a) On days up to 18 °C, each extra 1 °C goes with only about 0.5 litres more water per person. On hotter days each extra 1 °C goes with about 3.5 litres more, 7 times as much. (b) The points are in two sections with different slopes: nearly level up to about 18 °C, then rising steeply. One straight line cannot fit both. (c) $126.4 + 1.9t < 88 + 3.5t$, so $38.4 < 1.6t$ and $t > 24$. (d) No. On the hottest days line P gives estimates that are too low (below those of line R, which fits these days better), so the company could run short of water.",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     24,
+     30,
+     false,
+     true
+    ]
+   ]
+  },
+  "diagram": {
+   "type": "coordinate_graph",
+   "xRange": [
+    0,
+    32
+   ],
+   "yRange": [
+    130,
+    200
+   ],
+   "plots": [],
+   "points": [
+    {
+     "point": {
+      "x": 5,
+      "y": 145
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 7,
+      "y": 146
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 9,
+      "y": 147
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 10,
+      "y": 147
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 12,
+      "y": 147
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 14,
+      "y": 146
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 16,
+      "y": 152
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 18,
+      "y": 152
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 19,
+      "y": 151
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 20,
+      "y": 160
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 22,
+      "y": 168
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 23,
+      "y": 171
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 25,
+      "y": 179
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 26,
+      "y": 171
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 28,
+      "y": 186
+     },
+     "label": " "
+    },
+    {
+     "point": {
+      "x": 30,
+      "y": 195
+     },
+     "label": " "
+    }
+   ],
+   "grid": true,
+   "xLabel": "Maximum temperature, t (°C)",
+   "yLabel": "Water used per person, w (litres)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "correlation-e20",
+  "topic": "correlation",
+  "subtopic": "Correlation",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "For 40 countries, a student records the number of doctors for every 1000 people, $d$, and the mean length of life, $y$ years. The values of $d$ are from 0.2 to 4.5, and the correlation is strong and positive. The regression line of $y$ on $d$ is $y = 58 + 4.2d$. The student writes: \"Claim 1: If a country trains one more doctor for every 1000 people, its people will live 4.2 years longer. Claim 2: In a country with no doctors, people live to 58 on average. Claim 3: A country with 9 doctors for every 1000 people would have a mean length of life of about 96 years.\" (a) Explain what is wrong with each claim. (b) Suggest a third variable that could explain the correlation, and explain how it would do so. (c) Rewrite claim 1 so that it is a correct interpretation of the value 4.2.",
+  "answer": "(a) Claim 1: correlation does not show that one thing causes the other, so the data do not show that training more doctors would make people live longer. Claim 2: $d = 0$ is outside the range of the data (0.2 to 4.5), so 58 is an extrapolation and may not be reliable. Claim 3: the line does give $58 + 4.2 \\times 9 = 95.8$, but $d = 9$ is far outside the range of the data. There is no evidence that the straight-line pattern continues that far. (b) For example, how wealthy the country is. A wealthier country can pay for more doctors, and it can also afford better food, housing and clean water, which help people to live longer. So $d$ and $y$ rise together even if neither causes the other. (c) For these countries, each extra doctor for every 1000 people goes with a mean length of life that is about 4.2 years greater, on average.",
+  "accept": {
+   "kind": "self"
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "correlation-c1",
   "topic": "correlation",
   "subtopic": "Interpolation and extrapolation",

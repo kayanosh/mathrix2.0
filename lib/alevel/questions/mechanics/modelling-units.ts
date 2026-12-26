@@ -109,7 +109,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 4,
     calculator: true,
     question:
-      "A stone is dropped from rest from a bridge and hits the water below $2.5$ seconds later. The height of the bridge above the water is modelled by $h = \\tfrac{1}{2}gt^2$, taking $g = 9.8$ m s⁻². (a) Use the model to estimate the height of the bridge above the water. (b) Give one reason why the true height may be less than this estimate.",
+      "A stone is dropped from rest from a bridge and hits the water below $2.5$ seconds later. The height of the bridge above the water is modelled by $h = \\tfrac{1}{2}gt^2$, taking $g = 9.8$ m s⁻². (a) Use the model to estimate the height of the bridge above the water. (b) Give one reason why the true height may be less than this estimate. Give your answer to (a) as your answer.",
     answer:
       "$30.6$ m (3 s.f.). (b) Air resistance slows the stone, so it takes longer to fall than it would freely: the true height is less than the model's estimate.",
     accept: { kind: "number", value: 30.625, sf: 3 },
@@ -126,7 +126,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 6,
     calculator: true,
     question:
-      "A ball is thrown vertically upwards from a point $1.5$ m above horizontal ground. Its height $h$ m above the ground $t$ seconds after it is thrown is modelled by $h = 1.5 + 14t - 4.9t^2$. (a) Find the greatest height of the ball above the ground. (b) Find the time at which the ball hits the ground, giving your answer to 3 significant figures. (c) Suggest one refinement that would make the model more realistic.",
+      "A ball is thrown vertically upwards from a point $1.5$ m above horizontal ground. Its height $h$ m above the ground $t$ seconds after it is thrown is modelled by $h = 1.5 + 14t - 4.9t^2$. (a) Find the greatest height of the ball above the ground. (b) Find the time at which the ball hits the ground, giving your answer to 3 significant figures. (c) Suggest one refinement that would make the model more realistic. Give your answer to (b) as your answer.",
     answer:
       "$t = 2.96$ s (3 s.f.). (a) The greatest height is $11.5$ m, when $t = \\tfrac{10}{7}$. (c) For example, include air resistance, or allow for the ball's spin.",
     accept: { kind: "number", value: 2.960543613537658, sf: 3 },
@@ -161,9 +161,9 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 7,
     calculator: true,
     question:
-      "In this question $\\mathbf{i}$ and $\\mathbf{j}$ are unit vectors due east and due north. A ship leaves a port $O$ at noon and sails with constant velocity $(6\\mathbf{i} + 8\\mathbf{j})$ km h⁻¹. A lighthouse is at the point with position vector $(20\\mathbf{i} + 5\\mathbf{j})$ km relative to $O$. (a) Find the speed of the ship. (b) Find the bearing on which the ship sails. (c) Find the distance between the ship and the lighthouse at 2:30 pm, giving your answer to 3 significant figures.",
+      "In this question $\\mathbf{i}$ and $\\mathbf{j}$ are unit vectors due east and due north. A ship leaves a port $O$ at noon and sails with constant velocity $(6\\mathbf{i} + 8\\mathbf{j})$ km h⁻¹. A lighthouse is at the point with position vector $(20\\mathbf{i} + 5\\mathbf{j})$ km relative to $O$. (a) Find the speed of the ship. (b) Find the bearing on which the ship sails, to the nearest degree. (c) Find the distance between the ship and the lighthouse at 2:30 pm, giving your answer to 3 significant figures.",
     answer:
-      "$15.8$ km (3 s.f.). (a) $10$ km h⁻¹. (b) $036.9$°. (c) At 2:30 pm the ship is at $15\\mathbf{i} + 20\\mathbf{j}$, so the lighthouse is $5\\mathbf{i} - 15\\mathbf{j}$ from it, a distance of $\\sqrt{250}$ km.",
+      "$15.8$ km (3 s.f.). (a) $10$ km h⁻¹. (b) $037$°. (c) At 2:30 pm the ship is at $15\\mathbf{i} + 20\\mathbf{j}$, so the lighthouse is $5\\mathbf{i} - 15\\mathbf{j}$ from it, a distance of $\\sqrt{250}$ km.",
     accept: { kind: "number", value: 15.811388300841896, sf: 3 },
     check: { kind: "value", expr: "sqrt((20 - 6*2.5)^2 + (5 - 8*2.5)^2)" },
     diagram: { type: "vectors", axes: { x: "i (east)", y: "j (north)" }, points: [{ x: 20, y: 5, label: "lighthouse" }], arrows: [{ to: [6, 8], label: "6i + 8j", kind: "velocity" }] },
@@ -176,7 +176,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 6,
     calculator: true,
     question:
-      "A car is travelling at $108$ km h⁻¹ when its driver sees a hazard ahead. The stopping distance $d$ metres is modelled as $d = vT + \\dfrac{v^2}{2a}$, where $v$ is the car's speed in m s⁻¹, $T = 0.6$ s is the driver's reaction time and $a = 7.5$ m s⁻² is the car's deceleration when braking. (a) Convert the speed of the car into m s⁻¹. (b) Use the model to find the stopping distance. (c) State one assumption made about the braking in this model.",
+      "A car is travelling at $108$ km h⁻¹ when its driver sees a hazard ahead. The stopping distance $d$ metres is modelled as $d = vT + \\dfrac{v^2}{2a}$, where $v$ is the car's speed in m s⁻¹, $T = 0.6$ s is the driver's reaction time and $a = 7.5$ m s⁻² is the car's deceleration when braking. (a) Convert the speed of the car into m s⁻¹. (b) Use the model to find the stopping distance. (c) State one assumption made about the braking in this model. Give your answer to (b) as your answer.",
     answer:
       "$78$ m. (a) $30$ m s⁻¹. (b) Thinking distance $18$ m plus braking distance $60$ m. (c) The deceleration is constant once the brakes are applied (and the car moves at constant speed during the reaction time).",
     accept: { kind: "number", value: 78 },

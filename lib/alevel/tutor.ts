@@ -19,6 +19,7 @@ import { prerequisitesOf } from "@/lib/alevel/prerequisites";
 import { alevelQuestionById } from "@/lib/alevel/questions";
 import { REVISION_NOTES, REVISION_SECTIONS } from "@/lib/alevel/revision-notes";
 import { ALEVEL_BOARDS, ALEVEL_TOPICS, BOARD_PAPERS, type ALevelBoard, type ALevelTopic } from "@/lib/alevel/syllabus";
+import { levelOf } from "@/lib/alevel/question-levels";
 import { summariseRecord, type LearningEvent } from "@/lib/learning-record";
 import { detectPromptInjection } from "@/lib/input-safety";
 
@@ -129,14 +130,14 @@ export function studentNote({ topic, events, board, answerRef, attempt, now = ne
   if (typeof board === "string" && (ALEVEL_BOARDS as string[]).includes(board)) {
     out.push(`Their exam board is ${board} (${BOARD_PAPERS[board as ALevelBoard].code}).`);
   }
-  const summaries = summariseRecord(events.filter((e) => e.topicKey.startsWith("alevel:")), now);
+  const summaries = summariseRecord(events.filter((e) => e.topicKey.startsWith("alevel:")), now, levelOf);
   const nameOf = (key: string) => ALEVEL_TOPICS.find((t) => `alevel:${t.id}` === key)?.name;
   if (topic) {
     const here = summaries.find((s) => s.topicKey === `alevel:${topic.id}`);
     if (here) {
       out.push(`On ${topic.name} they are ${STATE_WORDS[here.status]}: ${Math.round(here.recentAccuracy * 100)}% of their last ${here.recentCount} answers right.`);
       if (here.status === "struggling") out.push("Take smaller steps and say why each one is allowed.");
-      else if (here.status === "secure") out.push("They can take a brisker pace, with a word on how an A* question would push the idea further.");
+      else if (here.status === "secure") out.push("They can take a brisker pace, with a word on how a top-grade question would push the idea further.");
     }
     const shaky = prerequisitesOf(topic.id).alevel.filter((p) => summaries.some((s) => s.topicKey === `alevel:${p.id}` && s.status === "struggling"));
     if (shaky.length) out.push(`They are finding earlier work this builds on hard: ${shaky.map((t) => t.name).join(", ")}. Where a step uses it, give a one-line reminder and suggest going back to it.`);

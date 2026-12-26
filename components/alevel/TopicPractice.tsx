@@ -9,7 +9,7 @@ import ProgressRing from "@/components/alevel/ProgressRing";
 import QuestionCard, { whiteboardRequest } from "@/components/alevel/QuestionCard";
 import Prerequisites from "@/components/alevel/Prerequisites";
 import { LEVELS, levelAdvice, levelStanding } from "@/lib/alevel/mastery";
-import { GRADE_COLOUR, gradeName, gradeOfTopic } from "@/lib/alevel/grades";
+import { bandName, bandOf, topicBands, YEAR_BANDS, type BandId, type TopicLevels } from "@/lib/alevel/bands";
 import { ALEVEL_SETS, type ALevelQuestion, type ALevelSet } from "@/lib/alevel/question";
 import { loadALevelProgress, noteLastTopic, recordALevelAnswer, type ALevelProgress } from "@/lib/alevel/progress";
 import { recordAnswerForRecord } from "@/lib/learning-client";
@@ -49,11 +49,17 @@ export default function TopicPractice({
   questions,
   initialSet,
   initialSubtopic = null,
+  initialBand = null,
+  levels,
 }: {
   topic: ALevelTopic;
   questions: ALevelQuestion[];
   initialSet: ALevelSet;
   initialSubtopic?: string | null;
+  /** Open on one grade band's questions, from every set (?band=c-b). */
+  initialBand?: string | null;
+  /** Every question id on the topic by level, the exam-only ones too: they count once met in an exam. */
+  levels: TopicLevels;
 }) {
   const [set, setSet] = useState<ALevelSet>(initialSet);
   const [subtopic, setSubtopic] = useState<string | null>(initialSubtopic && topic.subtopics.includes(initialSubtopic) ? initialSubtopic : null);
@@ -61,7 +67,7 @@ export default function TopicPractice({
   // The subtopics are fixed when the whiteboard opens: a new list on each render would make it
   // start its request again (PracticeWhiteboardModal fetches when its props change).
   const [whiteboard, setWhiteboard] = useState<{ question: string; mode: "teach" | "solve" | "hint"; subtopics: string[]; answerRef?: string; studentAnswer?: string } | null>(null);
-  const grade = gradeOfTopic(topic.id);
+  const [bandId, setBandId] = useState<BandId | null>(YEAR_BANDS[topic.year].find((b) => b.id === initialBand)?.id ?? null);
 
   useEffect(() => {
     const first = setTimeout(() => setProgress(loadALevelProgress()), 0);
@@ -87,15 +93,19 @@ export default function TopicPractice({
     };
   }, [topic.id]);
 
-  // The URL keeps the set and subtopic, so a link (or a refresh) opens the same questions.
-  const go = (nextSet: ALevelSet, nextSub: string | null) => {
+  // The URL keeps the set (or grade band) and subtopic, so a link (or a refresh) opens the same questions.
+  const go = (nextSet: ALevelSet, nextSub: string | null, nextBand: BandId | null = null) => {
     setSet(nextSet);
     setSubtopic(nextSub);
-    const params = new URLSearchParams({ set: nextSet, ...(nextSub ? { sub: nextSub } : {}) });
+    setBandId(nextBand);
+    const params = new URLSearchParams({ ...(nextBand ? { band: nextBand } : { set: nextSet }), ...(nextSub ? { sub: nextSub } : {}) });
     window.history.replaceState(null, "", `?${params}`);
   };
 
-  const inSet = questions.filter((q) => q.set === set);
+  const bands = topicBands(topic.year, levels, progress);
+  const band = bands.find((b) => b.band.id === bandId) ?? null;
+  const inBand = (id: BandId) => questions.filter((q) => q.level && bandOf(topic.year, q.level).id === id);
+  const inSet = band ? inBand(band.band.id) : questions.filter((q) => q.set === set);
   const shown = subtopic ? inSet.filter((q) => q.subtopic === subtopic) : inSet;
   const rightOf = (list: ALevelQuestion[]) => list.filter((q) => progress.right.includes(q.id)).length;
   // The topic's own ring leaves out Challenge, which goes beyond being secure.
@@ -138,7 +148,6 @@ export default function TopicPractice({
       <header className="mt-3 rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-600 px-5 py-6 text-white sm:px-8 sm:py-7">
         <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-indigo-100">
           Year {topic.year} · {topic.strand}
-          {grade && <span className={`rounded-md px-1.5 text-xs font-extrabold ${GRADE_COLOUR[grade]}`}>{gradeName(grade, topic.year)}</span>}
         </p>
         <h1 className="mt-1 text-2xl font-extrabold sm:text-3xl">{topic.name}</h1>
         <p className="mt-1.5 max-w-2xl text-indigo-50">{topic.summary}</p>
@@ -172,14 +181,14 @@ export default function TopicPractice({
                 <button
                   key={s.id}
                   role="tab"
-                  aria-selected={set === s.id}
+                  aria-selected={!band && set === s.id}
                   onClick={() => go(s.id, subtopic)}
                   className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold ${
-                    set === s.id ? "bg-gray-900 text-white" : "border border-gray-200 bg-white text-gray-700 hover:bg-gray-50"
+                    !band && set === s.id ? "bg-gray-900 text-white" : "border border-gray-200 bg-white text-gray-700 hover:bg-gray-50"
                   }`}
                 >
                   {s.name}
-                  <span className={`rounded-full px-1.5 text-xs ${set === s.id ? "bg-white/20" : "bg-gray-100 text-gray-500"}`}>
+                  <span className={`rounded-full px-1.5 text-xs ${!band && set === s.id ? "bg-white/20" : "bg-gray-100 text-gray-500"}`}>
                     {rightOf(list)}/{list.length}
                   </span>
                 </button>
@@ -187,19 +196,51 @@ export default function TopicPractice({
             })}
           </div>
 
+          {/* Or by grade: the same questions, picked by how demanding they are */}
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5" role="group" aria-label="Questions by grade">
+            <span className="mr-0.5 text-xs font-semibold text-gray-500">{topic.year === 12 ? "Or by AS grade" : "Or by grade"}</span>
+            {bands.map((b) => {
+              if (inBand(b.band.id).length === 0) return null;
+              const on = band?.band.id === b.band.id;
+              return (
+                <button
+                  key={b.band.id}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => go(set, null, on ? null : b.band.id)}
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ${b.band.colour} ${on ? "ring-2 ring-gray-900" : "hover:opacity-80"}`}
+                >
+                  {b.band.name} <span className="font-semibold opacity-70">{b.met ? "✓" : `${b.right}/${b.band.need}`}</span>
+                </button>
+              );
+            })}
+          </div>
+
           {/* The level these questions are at, and when to move on */}
+          {band ? (
+          <p className="mt-3 text-sm text-gray-600">
+            <span className={`mr-1.5 rounded-md px-1.5 py-0.5 text-xs font-bold ${band.band.colour}`}>{bandName(band.band, topic.year)}</span>
+            {band.band.blurb}{" "}
+            {band.met
+              ? "You've met this grade on this topic."
+              : band.right >= band.band.need
+                ? `Get at least ${Math.round((band.band.target ?? 0) * 100)}% of them right to meet it: try again the ones you missed.`
+                : `Get ${band.band.need} different ones right to meet it on this topic: ${band.right} so far${band.band.levels.includes(4) ? "" : ", counting harder ones"}.`}
+          </p>
+          ) : (
           <p className="mt-3 text-sm text-gray-600">
             <span className={`mr-1.5 rounded-md px-1.5 py-0.5 text-xs font-bold ${now.met ? "bg-green-100 text-green-800" : "bg-indigo-50 text-indigo-700"}`}>
               Level {LEVELS[set].level} · {LEVELS[set].name}
             </span>
             {LEVELS[set].about}. {levelAdvice(set, now)}
           </p>
+          )}
 
           {/* Subtopics */}
           <div className="mt-3 flex flex-wrap gap-1.5" aria-label="Subtopics">
             <button
               type="button"
-              onClick={() => go(set, null)}
+              onClick={() => go(set, null, bandId)}
               className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 ${!subtopic ? "bg-indigo-600 text-white ring-indigo-600" : "bg-white text-gray-600 ring-gray-200 hover:ring-indigo-300"}`}
             >
               All subtopics
@@ -211,7 +252,7 @@ export default function TopicPractice({
                 <button
                   key={s}
                   type="button"
-                  onClick={() => go(set, subtopic === s ? null : s)}
+                  onClick={() => go(set, subtopic === s ? null : s, bandId)}
                   className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 ${subtopic === s ? "bg-indigo-600 text-white ring-indigo-600" : "bg-white text-gray-600 ring-gray-200 hover:ring-indigo-300"}`}
                 >
                   {s} <span className="opacity-60">{n}</span>

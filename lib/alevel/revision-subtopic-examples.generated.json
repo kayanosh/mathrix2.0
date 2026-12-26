@@ -280,13 +280,13 @@
     ]
    },
    {
-    "id": "equations-inequalities-e2",
+    "id": "equations-inequalities-e10",
     "steps": [
-     "(a) Expand the brackets: $2x-6<3x+1$.",
-     "Subtract $2x$ and then $1$ to obtain $-7<x$.",
-     "(b) Factorise: $(x-5)(x+2)>0$.",
-     "The product is positive outside the roots $-2$ and $5$, so $x<-2$ or $x>5$.",
-     "(c) Intersect with $x>-7$ to obtain $-7<x<-2$ or $x>5$."
+     "(a) $48 + 0.15x < 30 + 0.24x$",
+     "$18 < 0.09x$, so $x > 200$",
+     "(b) $48 + 0.15x \\leqslant 84$",
+     "$0 \\leqslant x \\leqslant 240$",
+     "(c) Both: $200 < x \\leqslant 240$"
     ]
    }
   ],
@@ -300,15 +300,13 @@
     ]
    },
    {
-    "id": "equations-inequalities-e4",
+    "id": "equations-inequalities-e2",
     "steps": [
-     "(a) The perimeter condition gives $2(x+5)+2(x-1)>30$.",
-     "Simplifying gives $4x+8>30$, so $4x>22$ and hence $x>5.5$.",
-     "(b) The area condition gives $(x+5)(x-1)<72$.",
-     "Expanding gives $x^2+4x-5<72$, so $x^2+4x-77<0$.",
-     "(c) Factorising gives $(x+11)(x-7)<0$.",
-     "The quadratic opens upwards, so it is negative between its roots: $-11<x<7$.",
-     "Combining this with $x>5.5$ gives $5.5<x<7$."
+     "(a) $2x-6<3x+1\\Rightarrow x>-7$.",
+     "(b) $x^2-3x-10=(x-5)(x+2)$, so the critical values are $-2$ and $5$.",
+     "The quadratic is positive outside the roots: $x<-2$ or $x>5$.",
+     "(c) Both are true where $x>-7$ overlaps with $x<-2$ or $x>5$.",
+     "So $-7<x<-2$ or $x>5$."
     ]
    }
   ],
@@ -360,21 +358,19 @@
    {
     "id": "graphs-transformations-w4",
     "steps": [
-     "On the $x$-axis, $y=0$, so $\\dfrac{3}{x-2}+1=0$.",
-     "Rearrange to get $\\dfrac{3}{x-2}=-1$, so $x-2=-3$.",
-     "Hence $x=-1$ and the point is $(-1,0)$."
+     "On the $x$-axis $y=0$, so $\\dfrac{3}{x}=-1$.",
+     "$x=-3$, so the point is $(-3,0)$."
     ]
    },
    {
     "id": "graphs-transformations-e2",
     "steps": [
-     "(a) For $y=\\frac{2}{x}$, the asymptotes are $x=0$ and $y=0$. The branches lie in the first and third quadrants and approach both axes.",
-     "Plot $(1,2)$ and $(2,1)$ on the positive branch, and $(-1,-2)$ and $(-2,-1)$ on the negative branch. Draw each branch as a smooth decreasing curve.",
-     "Draw the straight line $y=x+1$ through $(-1,0)$ and $(0,1)$; it has gradient $1$.",
-     "Schematic sketch: the curve follows the $\\bullet$ marks, the line follows the $/$ marks, and $\\times$ marks the crossings: $\\begin{array}{ccccccccccc} &&&&&\\uparrow y&&&&&\\\\ &&&&&|&\\bullet&&&&/\\\\ &&&&&|&&&&/&\\\\ &&&&&|&&&/&&\\\\ &&&&&|&&\\times&&&\\\\ &&&&&/&&&\\bullet&&\\\\ &&&&/ &|&&&&&\\bullet\\\\ -&-&-&/&-&+&-&-&-&-&\\to x\\\\ \\bullet&&&&&|&&&&&\\\\ &&\\times&&&|&&&&&\\\\ &/&&\\bullet&&|&&&&&\\\\ /&&&&&|&&&&&\\\\ &&&&\\bullet&|&&&&&\\end{array}$",
-     "(b) At an intersection, $\\frac{2}{x}=x+1$. Since $x\\ne 0$, multiplying by $x$ gives $x^2+x-2=0$.",
-     "Factorise: $(x+2)(x-1)=0$, so $x=-2$ or $x=1$.",
-     "Substitute into $y=x+1$: when $x=-2$, $y=-1$; when $x=1$, $y=2$."
+     "(a) The curve $y = \\dfrac{2}{x}$ has asymptotes $x = 0$ and $y = 0$.",
+     "It has one branch in the first quadrant, through $(1, 2)$ and $(2, 1)$, and one in the third quadrant, through $(-1, -2)$ and $(-2, -1)$. Each branch gets closer to the axes but never touches them.",
+     "The line $y = x + 1$ crosses the axes at $(-1, 0)$ and $(0, 1)$. It meets each branch of the curve once.",
+     "(b) Where they meet, $\\dfrac{2}{x} = x + 1$. Multiply by $x$, which is not $0$: $x^2 + x - 2 = 0$.",
+     "Factorise: $(x + 2)(x - 1) = 0$, so $x = -2$ or $x = 1$.",
+     "Use $y = x + 1$: when $x = 1$, $y = 2$, and when $x = -2$, $y = -1$. The points are $(1, 2)$ and $(-2, -1)$."
     ]
    }
   ],
@@ -441,19 +437,18 @@
    {
     "id": "graphs-transformations-w3",
     "steps": [
-     "The original point gives $f(4)=6$.",
-     "Set $2x=4$, so $x=2$.",
-     "The minus sign gives $y=-f(4)=-6$."
+     "$y=f(2x)$ is a stretch parallel to the $x$-axis, scale factor $\\dfrac{1}{2}$, so halve the $x$-coordinate.",
+     "$(4,6)$ maps to $(2,6)$."
     ]
    },
    {
     "id": "graphs-transformations-e4",
     "steps": [
-     "A stretch parallel to the $x$-axis by scale factor $\\frac12$ replaces $x$ with $2x$, giving $y=f(2x)$.",
-     "Reflecting in the $x$-axis changes the sign of $y$, so $C$ has equation $y=-f(2x)=-(2x-1)(2x-5)$.",
-     "Expanding gives $y=-4x^2+12x-5$.",
-     "At the $x$-intercepts, $y=0$, so $2x-1=0$ or $2x-5=0$.",
-     "Thus $x=\\frac12$ or $x=\\frac52$, giving $(\\frac12,0)$ and $(\\frac52,0)$."
+     "(a) A stretch of scale factor $\\dfrac{1}{2}$ parallel to the $x$-axis gives $y=f(2x)=(2x-1)(2x-5)$.",
+     "So $C$ is $y=4x^2-12x+5$.",
+     "(b) $y=0$ when $2x=1$ or $2x=5$: the points are $\\left(\\dfrac{1}{2},0\\right)$ and $\\left(\\dfrac{5}{2},0\\right)$.",
+     "(c) By symmetry the minimum is at $x=\\dfrac{1}{2}\\left(\\dfrac{1}{2}+\\dfrac{5}{2}\\right)=\\dfrac{3}{2}$.",
+     "$y=(3-1)(3-5)=-4$, so the minimum point is $\\left(\\dfrac{3}{2},-4\\right)$."
     ]
    }
   ]
@@ -555,17 +550,13 @@
     ]
    },
    {
-    "id": "straight-lines-e4",
+    "id": "straight-lines-e5",
     "steps": [
-     "(a) The gradient of $l_1$ is $\\dfrac{6-0}{2-(-1)}=2$.",
-     "Substitute $A(-1,0)$ into $y=2x+c$: $0=-2+c$, so $l_1$ is $y=2x+2$.",
-     "(b) The perpendicular gradient is $-\\dfrac12$, so using $C(7,1)$ gives $y-1=-\\dfrac12(x-7)$.",
-     "Rearrange to get $l_2$: $y=-\\dfrac12x+\\dfrac92$.",
-     "(c) Equate the two expressions for $y$: $2x+2=-\\dfrac12x+\\dfrac92$, so $\\dfrac52x=\\dfrac52$ and $x=1$.",
-     "Substitute $x=1$ into $y=2x+2$ to get $y=4$, so $D=(1,4)$.",
-     "(d) Since $AD$ and $CD$ are perpendicular, use them as the base and height.",
-     "By Pythagoras, $AD=\\sqrt{2^2+4^2}=2\\sqrt5$ and $CD=\\sqrt{6^2+3^2}=3\\sqrt5$.",
-     "The area is $\\dfrac12(2\\sqrt5)(3\\sqrt5)=15$ square units."
+     "(a) Gradient $=-\\dfrac32$, so $y-6=-\\dfrac32(x-2)$.",
+     "$3x+2y-18=0$.",
+     "(b) $3x+2(x-1)-18=0 \\Rightarrow P(4,3)$.",
+     "(c) $A(6,0)$, $B(1,0)$, so $AB=5$.",
+     "Area $=\\dfrac12\\times5\\times3=\\dfrac{15}{2}$."
     ]
    }
   ],
@@ -579,15 +570,13 @@
     ]
    },
    {
-    "id": "straight-lines-e1",
+    "id": "straight-lines-e4",
     "steps": [
-     "The midpoint of $AB$ is $M=\\left(\\frac{-2+4}{2},\\frac{3+7}{2}\\right)=(1,5)$.",
-     "The gradient of $AB$ is $\\frac{7-3}{4-(-2)}=\\frac23$, so the perpendicular gradient is $-\\frac32$.",
-     "The perpendicular bisector is $y-5=-\\frac32(x-1)$, which rearranges to $3x+2y-13=0$.",
-     "At $C$, $y=0$, so $3x=13$ and $C=\\left(\\frac{13}{3},0\\right)$.",
-     "The base length is $AB=\\sqrt{6^2+4^2}=2\\sqrt{13}$.",
-     "Since $CM$ is perpendicular to $AB$, the height is $CM=\\sqrt{\\left(\\frac{13}{3}-1\\right)^2+5^2}=\\frac{5\\sqrt{13}}{3}$.",
-     "The area is $\\frac12\\times 2\\sqrt{13}\\times\\frac{5\\sqrt{13}}{3}=\\frac{65}{3}$ square units."
+     "(a) Gradient $=\\dfrac{6-0}{2-(-1)}=2$, so $l_1$ is $y=2x+2$.",
+     "(b) The perpendicular gradient is $-\\dfrac{1}{2}$: $y-1=-\\dfrac{1}{2}(x-7)$, so $l_2$ is $y=-\\dfrac{1}{2}x+\\dfrac{9}{2}$.",
+     "(c) $2x+2=-\\dfrac{1}{2}x+\\dfrac{9}{2}\\Rightarrow x=1$ and $y=4$, so $D$ is $(1,4)$.",
+     "(d) $AD=\\sqrt{2^2+4^2}=2\\sqrt{5}$ and $CD=\\sqrt{6^2+3^2}=3\\sqrt{5}$.",
+     "The angle at $D$ is $90^\\circ$, so the area is $\\dfrac{1}{2}\\times 2\\sqrt{5}\\times 3\\sqrt{5}=15$."
     ]
    }
   ],
@@ -848,13 +837,13 @@
    {
     "id": "trig-y12-e4",
     "steps": [
-     "(a) The reverse bearing of $P$ from $A$ is $040°+180°=220°$.",
-     "So $\\angle PAB=220°-150°=70°$.",
-     "(b) By the cosine rule, $PB^2=12^2+8^2-2(12)(8)\\cos 70°$.",
-     "Taking the positive square root gives $PB=11.930\\\\ldots$ km.",
-     "(c) By the sine rule, $\\sin\\angle APB=\\dfrac{8\\sin70°}{PB}$.",
-     "$\\angle APB$ is acute because it is opposite the shortest side, so $\\angle APB=39.06°$ to 2 decimal places.",
-     "$PB$ lies clockwise from $PA$, so the bearing is $040°+39.06°=079.1°$ to 1 decimal place."
+     "(a) The bearing of $P$ from $A$ is $040^\\circ + 180^\\circ = 220^\\circ$.",
+     "The bearing of $B$ from $A$ is $150^\\circ$, so angle $PAB = 220^\\circ - 150^\\circ = 70^\\circ$.",
+     "(b) Cosine rule: $PB^2 = 12^2 + 8^2 - 2 \\times 12 \\times 8 \\times \\cos 70^\\circ = 142.33\\ldots$",
+     "So $PB = 11.930\\ldots = 11.9$ km to 3 significant figures.",
+     "(c) Sine rule: $\\sin APB = \\dfrac{8\\sin 70^\\circ}{11.930\\ldots} = 0.6301\\ldots$",
+     "Angle $APB$ is opposite the shortest side, so it is acute: angle $APB = 39.06^\\circ$ to 2 decimal places.",
+     "$B$ is clockwise from $A$ as seen from $P$, so the bearing of $B$ from $P$ is $40^\\circ + 39.06^\\circ = 079.1^\\circ$ to 1 decimal place."
     ]
    }
   ],
@@ -928,11 +917,11 @@
    {
     "id": "trig-y12-e14",
     "steps": [
-     "Period is $120^\\circ$, so $k=3$",
-     "$D$: $y=\\sin3(x-20^\\circ)=\\sin(3x-60^\\circ)$",
-     "$\\sin(3x-60^\\circ)=\\dfrac12$ with $-60^\\circ\\leqslant3x-60^\\circ\\leqslant480^\\circ$",
-     "$3x-60^\\circ=30^\\circ,150^\\circ,390^\\circ$",
-     "$x=30^\\circ,70^\\circ,150^\\circ$"
+     "(a) $\\sin kx$ is first zero again at $x=60^\\circ$, so $60k=180$ and $k=3$.",
+     "(b) A stretch parallel to the $x$-axis, scale factor $\\dfrac{1}{3}$.",
+     "(c) $\\sin 3x=\\dfrac{1}{2}$ with $0^\\circ\\le 3x\\le 540^\\circ$.",
+     "$3x=30^\\circ$, $150^\\circ$, $390^\\circ$ or $510^\\circ$.",
+     "$x=10^\\circ$, $50^\\circ$, $130^\\circ$ or $170^\\circ$."
     ]
    }
   ]
@@ -1108,12 +1097,12 @@
    {
     "id": "vectors-2d-e1",
     "steps": [
-     "Use $\\overrightarrow{AC}=\\overrightarrow{OC}-\\overrightarrow{OA}=(1-4)\\mathbf{i}+(3-1)\\mathbf{j}=-3\\mathbf{i}+2\\mathbf{j}$.",
-     "Calculate the dot product: $\\overrightarrow{OA}\\cdot\\overrightarrow{OC}=4(1)+1(3)=7$.",
-     "Find the lengths: $|\\overrightarrow{OA}|=\\sqrt{17}$ and $|\\overrightarrow{OC}|=\\sqrt{10}$.",
-     "Use the dot product formula: $\\cos\\angle AOC=\\dfrac{7}{\\sqrt{170}}$.",
-     "Take the inverse cosine: $\\angle AOC=57.5^\\circ$ to 1 decimal place.",
-     "Take the absolute value of the determinant of the adjacent sides: $\\text{Area}=|4(3)-1(1)|=11$ square units."
+     "(a) $\\overrightarrow{AC} = \\overrightarrow{OC} - \\overrightarrow{OA} = (1 - 4)\\mathbf{i} + (3 - 1)\\mathbf{j} = -3\\mathbf{i} + 2\\mathbf{j}$.",
+     "(b) Find the sides of triangle $AOC$: $OA = \\sqrt{4^2 + 1^2} = \\sqrt{17}$, $OC = \\sqrt{1^2 + 3^2} = \\sqrt{10}$ and $AC = \\sqrt{3^2 + 2^2} = \\sqrt{13}$.",
+     "Cosine rule: $\\cos AOC = \\dfrac{17 + 10 - 13}{2 \\times \\sqrt{17} \\times \\sqrt{10}} = \\dfrac{7}{\\sqrt{170}}$.",
+     "So angle $AOC = 57.5^\\circ$ to 1 decimal place.",
+     "(c) $\\sin^2 AOC = 1 - \\cos^2 AOC = 1 - \\dfrac{49}{170} = \\dfrac{121}{170}$, so $\\sin AOC = \\dfrac{11}{\\sqrt{170}}$.",
+     "The parallelogram is two triangles the same as $AOC$, so its area is $2 \\times \\dfrac{1}{2} \\times \\sqrt{17} \\times \\sqrt{10} \\times \\dfrac{11}{\\sqrt{170}} = 11$."
     ]
    }
   ],
@@ -1182,12 +1171,14 @@
     ]
    },
    {
-    "id": "differentiation-y12-e4",
+    "id": "differentiation-y12-e10",
     "steps": [
-     "The line $y = 2x + 1$ has gradient $2$, so the parallel tangent also has gradient $2$.",
-     "Differentiate the curve to get $\\frac{dy}{dx} = 2x - 4$.",
-     "Set $2x - 4 = 2$ and solve to get $x = 3$.",
-     "Substitute into the curve: $y = 3^2 - 4(3) + 7 = 4$."
+     "(a) $\\dfrac{dy}{dx} = 3x^2 - 6x$, which is $9$ at $x = 3$.",
+     "Tangent: $y - 4 = 9(x - 3)$, so $y = 9x - 23$.",
+     "(b) Intersect: $x^3 - 3x^2 + 4 = 9x - 23$.",
+     "$x^3 - 3x^2 - 9x + 27 = 0$.",
+     "$(x-3)^2(x+3) = 0$, so at $Q$, $x = -3$.",
+     "$y = 9(-3) - 23 = -50$, so $Q$ is $(-3, -50)$."
     ]
    }
   ],
@@ -1382,19 +1373,18 @@
    {
     "id": "exponentials-logs-w2",
     "steps": [
-     "Differentiate using the chain rule: $\\dfrac{dy}{dx}=4e^{4x}$.",
-     "Substitute $x=\\ln 2$: $\\dfrac{dy}{dx}=4e^{4\\ln 2}$.",
-     "Since $e^{\\ln 2}=2$, the gradient is $4\\times 2^4=64$."
+     "The gradient of $y = e^{kx}$ is $ke^{kx}$, so for $y = e^{4x}$, $\\dfrac{dy}{dx} = 4e^{4x}$.",
+     "Substitute $x = \\ln 2$: $\\dfrac{dy}{dx} = 4e^{4\\ln 2} = 4\\left(e^{\\ln 2}\\right)^4$.",
+     "Since $e^{\\ln 2} = 2$, the gradient is $4 \\times 2^4 = 64$."
     ]
    },
    {
     "id": "exponentials-logs-e4",
     "steps": [
-     "(a) As $x\\to-\\infty$, $e^{3x}\\to0$, so the horizontal asymptote is $y=-5$.",
-     "(b) Differentiate to obtain $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=6e^{3x}$.",
-     "Set the gradient equal to $12$: $6e^{3x}=12$, so $e^{3x}=2$.",
-     "Taking natural logarithms gives $3x=\\ln 2$, so $x=\\frac{\\ln 2}{3}$.",
-     "Substitute $e^{3x}=2$ into the curve equation: $y=2(2)-5=-1$."
+     "(a) At $x=0$, $y=2e^0-5=-3$.",
+     "(b) $\\dfrac{dy}{dx}=6e^{3x}$.",
+     "$6e^{3x}=12\\Rightarrow e^{3x}=2\\Rightarrow x=\\dfrac{1}{3}\\ln 2$.",
+     "$y=2\\times 2-5=-1$, so $P$ is $\\left(\\dfrac{1}{3}\\ln 2,-1\\right)$."
     ]
    }
   ],
@@ -1449,10 +1439,11 @@
    {
     "id": "exponentials-logs-e10",
     "steps": [
-     "Asymptote: $x=\\dfrac52$",
-     "$P$: $2x-5=e\\Rightarrow x=\\dfrac{e+5}{2}$",
-     "$Q$: $x=\\dfrac{e^3+5}{2}$",
-     "Gradient $=\\dfrac{3-1}{\\frac{e^3-e}{2}}=\\dfrac{4}{e^3-e}$"
+     "(a) $\\ln(2x-5)=0\\Rightarrow 2x-5=1\\Rightarrow x=3$, so the point is $(3,0)$.",
+     "(b) $\\ln(2x-5)=1\\Rightarrow 2x-5=e$, so $x_P=\\dfrac{e+5}{2}$.",
+     "$\\ln(2x-5)=3\\Rightarrow 2x-5=e^3$, so $x_Q=\\dfrac{e^3+5}{2}$.",
+     "(c) $x_Q-x_P=\\dfrac{e^3-e}{2}$ and $y_Q-y_P=2$.",
+     "Gradient $=2\\div\\dfrac{e^3-e}{2}=\\dfrac{4}{e^3-e}$."
     ]
    }
   ],
@@ -1646,13 +1637,11 @@
    {
     "id": "data-measures-e3",
     "steps": [
-     "The cumulative frequencies are $8, 24, 56, 72, 80$.",
-     "(a) The lower quartile, median and upper quartile are at the $20$th, $40$th and $60$th positions.",
-     "$Q_1 = 10 + \\frac{20-8}{16}\\times 10 = 17.5$ cm.",
-     "$\\text{Median} = 20 + \\frac{40-24}{32}\\times 10 = 25$ cm.",
-     "$Q_3 = 30 + \\frac{60-56}{16}\\times 10 = 32.5$ cm.",
-     "(b) The interquartile range is $32.5 - 17.5 = 15$ cm.",
-     "(c) The distribution is symmetric about $25$ cm: the class frequencies mirror each other and the quartiles are equally far from the median."
+     "(a) The cumulative frequencies are 8, 24, 56, 72, 80. The median is the 40th value: $20 + \\dfrac{40 - 24}{32} \\times 10 = 25$ cm.",
+     "$Q_1$ is the 20th value: $10 + \\dfrac{20 - 8}{16} \\times 10 = 17.5$ cm.",
+     "$Q_3$ is the 60th value: $30 + \\dfrac{60 - 56}{16} \\times 10 = 32.5$ cm.",
+     "(b) Interquartile range $= 32.5 - 17.5 = 15$ cm.",
+     "(c) $Q_3 - Q_2 = 7.5$ and $Q_2 - Q_1 = 7.5$. These are equal, so the quartiles suggest that the distribution is symmetrical."
     ]
    }
   ],
@@ -1711,13 +1700,11 @@
    {
     "id": "data-presentation-e3",
     "steps": [
-     "(a) Mean: $\\bar{x}=600/12=50$.",
-     "Standard deviation: $\\sqrt{30432/12-50^2}=6$.",
-     "(b) An outlier must be below $50-2(6)=38$ or above $50+2(6)=62$.",
-     "The minimum, $37$, is an outlier; the maximum, $61$, rules out any upper outlier.",
-     "The total squared deviation from the mean is $12(6^2)=432$.",
-     "Another value below $38$ would, together with $37$ and $61$, contribute more than $13^2+12^2+11^2=434$, which is impossible.",
-     "(c) Removing $37$ leaves a mean of $(600-37)/11=51.1818\\ldots$."
+     "(a) Mean $= \\dfrac{600}{12} = 50$",
+     "Standard deviation $= \\sqrt{\\dfrac{30432}{12} - 50^2} = \\sqrt{36} = 6$",
+     "(b) The limits are $50 - 2 \\times 6 = 38$ and $50 + 2 \\times 6 = 62$.",
+     "$37 < 38$, so 37 is an outlier. The next smallest value is $40 > 38$ and the largest is $61 < 62$, so no other value is an outlier.",
+     "(c) New mean $= \\dfrac{600 - 37}{11} = \\dfrac{563}{11} = 51.18\\ldots = 51.2$ to 3 significant figures."
     ]
    }
   ],
@@ -1836,13 +1823,12 @@
     ]
    },
    {
-    "id": "correlation-e5",
+    "id": "correlation-e7",
     "steps": [
-     "(a) Value falls steadily as age increases, showing strong negative correlation.",
-     "(b) For each extra year of age, the predicted value decreases by £1,630.",
-     "(c) Substitute $a=5.5$: $v=19.4-1.63\\times5.5$.",
-     "$v=19.4-8.965=10.435$, which rounds to $10.4$ to 3 significant figures.",
-     "(d) An age of $15$ years is outside the observed range of $1$ to $8$ years, so this would be extrapolation."
+     "(a) Plot the nine points, $t$ across and $h$ up, with labelled axes.",
+     "(b) There is positive correlation: $h$ tends to increase as $t$ increases.",
+     "(c) $(16, 63)$ is well above the pattern; swapping the digits gives $36$, which fits between $29$ and $42$.",
+     "(d) Correcting it makes the positive correlation stronger."
     ]
    }
   ],
@@ -1856,12 +1842,12 @@
     ]
    },
    {
-    "id": "correlation-e10",
+    "id": "correlation-e5",
     "steps": [
-     "(a) Strong positive correlation.",
-     "(b) For each extra £100 spent on advertising, there are about $3.7$ more new members per month.",
-     "(c) £700 gives $a = 7$: $n = 6.6 + 3.7 \\times 7 = 32.5$",
-     "$36 - 32.5 = 3.5$"
+     "(a) Strong negative correlation: older cars tend to have a lower value.",
+     "(b) The value of a car of this model falls by about £1630, on average, for each extra year of age.",
+     "(c) $v = 19.4 - 1.63 \\times 5.5 = 19.4 - 8.965 = 10.435$, so about 10.4 (£10 400).",
+     "(d) 15 years is outside the range of the data (1 to 8 years), so this is extrapolation and is unreliable. The line even gives a negative value: $19.4 - 1.63 \\times 15 = -5.05$."
     ]
    }
   ],
@@ -2167,12 +2153,11 @@
    {
     "id": "modelling-units-e3",
     "steps": [
-     "(a) The speed is the magnitude of the velocity: $\\sqrt{6^2+8^2}=10$ km/h.",
-     "(b) The ship sails north-east, so its bearing is measured clockwise from north: $\\tan\\theta=\\frac{6}{8}$.",
-     "Hence $\\theta=\\tan^{-1}\\!\\left(\\frac{6}{8}\\right)=36.87^\\circ$, giving a bearing of $037^\\circ$ to the nearest degree.",
-     "(c) At 2:30 pm, the ship has travelled for $2.5$ hours, so its position is $2.5(6\\mathbf{i}+8\\mathbf{j})=15\\mathbf{i}+20\\mathbf{j}$ km.",
-     "The displacement from the ship to the lighthouse is $(20-15)\\mathbf{i}+(5-20)\\mathbf{j}=5\\mathbf{i}-15\\mathbf{j}$ km.",
-     "The distance is $\\sqrt{5^2+(-15)^2}=\\sqrt{250}=15.8$ km to 3 significant figures."
+     "(a) Speed $= \\sqrt{6^2 + 8^2} = 10$ km h⁻¹.",
+     "(b) Angle from north: $\\tan\\theta = \\dfrac{6}{8} \\Rightarrow \\theta = 36.9^\\circ$, so the bearing is $037^\\circ$.",
+     "(c) At 2:30 pm, $t = 2.5$, so the ship is at $2.5(6\\mathbf{i} + 8\\mathbf{j}) = (15\\mathbf{i} + 20\\mathbf{j})$ km.",
+     "From ship to lighthouse: $(20 - 15)\\mathbf{i} + (5 - 20)\\mathbf{j} = 5\\mathbf{i} - 15\\mathbf{j}$.",
+     "Distance $= \\sqrt{5^2 + 15^2} = \\sqrt{250} = 15.8$ km (3 s.f.)."
     ]
    }
   ]
@@ -2208,13 +2193,11 @@
    {
     "id": "constant-acceleration-e1",
     "steps": [
-     "Put time $t$ (s) on the horizontal axis and velocity $v$ (m s$^{-1}$) on the vertical axis.",
-     "The car reaches $24$ m s$^{-1}$ at $t=24/2=12$ s. Draw a straight line from $(0,0)$ to $(12,24)$, then continue horizontally.",
-     "Draw the motorcycle's graph as a horizontal line at $v=20$; it crosses the car's graph at $t=10$ s, when their speeds are equal.",
-     "At $t=12$ s, the area under the car's graph is $\\tfrac12\\times12\\times24=144$ m.",
-     "At $t=12$ s, the motorcycle has travelled $20\\times12=240$ m, so it is $240-144=96$ m ahead.",
-     "The car closes the gap at $24-20=4$ m s$^{-1}$, so $T=12+96/4=36$ s.",
-     "The overtaking distance from $A$ is $20\\times36=720$ m."
+     "(a) Motorcycle: a horizontal line at $20$. Car: a straight line from $(0, 0)$ to $(12, 24)$, then horizontal at $24$.",
+     "(b) The car reaches $24$ m s⁻¹ after $\\dfrac{24}{2} = 12$ s, having travelled $\\dfrac{1}{2} \\times 12 \\times 24 = 144$ m (the motorcycle is ahead, at $240$ m).",
+     "Equal distances at time $T$: $144 + 24(T - 12) = 20T$.",
+     "$4T = 144 \\Rightarrow T = 36$.",
+     "(c) Distance $= 20 \\times 36 = 720$ m."
     ]
    }
   ],
@@ -2266,9 +2249,8 @@
    {
     "id": "forces-motion-w2",
     "steps": [
-     "Force diagram: $\\begin{array}{c}\\uparrow\\ R\\ \\text{(normal reaction)}\\\\ \\bullet\\ \\text{(book)}\\\\ \\downarrow\\ 3g\\ \\text{(weight)}\\end{array}$",
-     "The book is at rest, so the vertical forces balance: $R-3g=0$.",
-     "Substitute $g=9.8$: $R=3\\times9.8=29.4\\,\\mathrm{N}$."
+     "The other force is the normal reaction $R$ of the table on the book, drawn vertically upwards.",
+     "The book is in equilibrium, so $R = 3g = 3 \\times 9.8 = 29.4$ N."
     ]
    },
    {
@@ -2335,12 +2317,11 @@
    {
     "id": "forces-motion-e3",
     "steps": [
-     "(a) Add the forces to get $\\mathbf{R}=(3+\\lambda)\\mathbf{i}+6\\mathbf{j}$.",
-     "Since $\\mathbf{R}=k(2\\mathbf{i}+3\\mathbf{j})$, comparing $\\mathbf{j}$ components gives $3k=6$, so $k=2$.",
-     "Comparing $\\mathbf{i}$ components gives $3+\\lambda=4$, so $\\lambda=1$.",
-     "(b) The magnitude of the resultant is $|\\mathbf{R}|=\\sqrt{4^2+6^2}=2\\sqrt{13}\\,\\mathrm{N}$.",
-     "By Newton’s second law, the acceleration has magnitude $a=\\frac{2\\sqrt{13}}{2}=\\sqrt{13}\\,\\mathrm{m\\,s^{-2}}$.",
-     "(c) Starting from rest with constant acceleration, the distance is $s=\\tfrac12 at^2=\\tfrac12\\sqrt{13}\\times5^2=45.069\\ldots\\,\\mathrm{m}$."
+     "(a) Resultant $= (3 + \\lambda)\\mathbf{i} + 6\\mathbf{j}$, parallel to $2\\mathbf{i} + 3\\mathbf{j}$, so $\\dfrac{3 + \\lambda}{2} = \\dfrac{6}{3}$.",
+     "$3 + \\lambda = 4 \\Rightarrow \\lambda = 1$.",
+     "(b) $\\mathbf{a} = \\dfrac{1}{2}(4\\mathbf{i} + 6\\mathbf{j}) = 2\\mathbf{i} + 3\\mathbf{j}$, so $a = \\sqrt{2^2 + 3^2} = \\sqrt{13} = 3.61$ m s⁻².",
+     "(c) From rest with constant acceleration: $s = \\dfrac{1}{2}at^2 = \\dfrac{1}{2} \\times \\sqrt{13} \\times 5^2 = 45.069...$",
+     "The distance is $45.1$ m (3 s.f.)."
     ]
    }
   ],
@@ -2398,14 +2379,14 @@
     ]
    },
    {
-    "id": "variable-acceleration-e3",
+    "id": "variable-acceleration-e5",
     "steps": [
-     "Integrate $P$'s velocity: $s_P=3t^2-\\frac{t^3}{3}+C$.",
-     "Since $P$ starts at $O$, $s_P(0)=0$, so $C=0$.",
-     "Since $Q$ starts at $O$ and has constant velocity $5$, $s_Q=5t$.",
-     "Equate the displacements: $3t^2-\\frac{t^3}{3}=5t$.",
-     "Divide by $t$ (since $t>0$) and rearrange to get $t^2-9t+15=0$.",
-     "Using the quadratic formula, $t=\\frac{9\\pm\\sqrt{21}}{2}$, giving $2.21$ s and $6.79$ s to 3 significant figures."
+     "(a) $3 \\times 4 = 12$ and $\\dfrac{192}{4^2} = 12$",
+     "(b) Distance $= \\dfrac{1}{2} \\times 4 \\times 12 = 24$ m",
+     "(c) $3t > 0$ for $0 < t \\leqslant 4$ and $\\dfrac{192}{t^2} > 0$ for $t \\geqslant 4$, so $v$ is never zero after the start",
+     "(d) $3t \\geqslant 3 \\Rightarrow t \\geqslant 1$",
+     "$\\dfrac{192}{t^2} \\geqslant 3 \\Rightarrow t^2 \\leqslant 64 \\Rightarrow t \\leqslant 8$",
+     "Length of time $= 8 - 1 = 7$ s"
     ]
    }
   ],
@@ -2515,10 +2496,10 @@
  "partial-fractions": {
   "Simplifying algebraic fractions": [
    {
-    "id": "partial-fractions-w5",
+    "id": "partial-fractions-w1",
     "steps": [
-     "$\\dfrac{x(x - 5)}{(x - 5)(x + 5)}$",
-     "$= \\dfrac{x}{x + 5}$"
+     "Factorise: $2x^2 + 5x - 3 = (2x - 1)(x + 3)$ and $x^2 - 9 = (x - 3)(x + 3)$.",
+     "Cancel the common factor $(x + 3)$: $\\dfrac{2x - 1}{x - 3}$."
     ]
    },
    {
@@ -2534,11 +2515,10 @@
   ],
   "Adding and subtracting algebraic fractions": [
    {
-    "id": "partial-fractions-w1",
+    "id": "partial-fractions-w7",
     "steps": [
-     "Factorise the numerator: $2x^2+5x-3=(2x-1)(x+3)$.",
-     "Factorise the denominator: $x^2-9=(x-3)(x+3)$.",
-     "Cancel the common factor $x+3$ to get $\\dfrac{2x-1}{x-3}$; the original fraction excludes $x=\\pm3$."
+     "Common denominator $6x^2$.",
+     "$\\dfrac{15x + 2}{6x^2}$"
     ]
    },
    {
@@ -2916,14 +2896,13 @@
    {
     "id": "binomial-y13-e4",
     "steps": [
-     "(a) Write $\\sqrt{\\dfrac{1+x}{1-x}}=(1+x)^{1/2}(1-x)^{-1/2}$.",
-     "By the binomial theorem, $(1+x)^{1/2}=1+\\dfrac{x}{2}-\\dfrac{x^2}{8}+\\cdots$.",
-     "Similarly, $(1-x)^{-1/2}=1+\\dfrac{x}{2}+\\dfrac{3x^2}{8}+\\cdots$.",
-     "Multiplying gives $1+x+\\left(-\\dfrac18+\\dfrac14+\\dfrac38\\right)x^2+\\cdots=1+x+\\dfrac{x^2}{2}+\\cdots$.",
-     "(b) Both binomial expansions are valid for $|x|<1$, so $-1<x<1$.",
-     "(c) At $x=\\dfrac17$, the exact expression is $\\sqrt{\\dfrac{8/7}{6/7}}=\\dfrac23\\sqrt3$.",
-     "The expansion gives $\\dfrac23\\sqrt3\\approx 1+\\dfrac17+\\dfrac1{98}=\\dfrac{113}{98}$.",
-     "Multiplying by $\\dfrac32$ gives $\\sqrt3\\approx\\dfrac{339}{196}$."
+     "(a) Write the function as $(1 + x)^{1/2}(1 - x)^{-1/2}$.",
+     "$(1 + x)^{1/2} = 1 + \\dfrac{1}{2}x - \\dfrac{1}{8}x^2 + \\cdots$ and $(1 - x)^{-1/2} = 1 + \\dfrac{1}{2}x + \\dfrac{3}{8}x^2 + \\cdots$",
+     "Multiply: $1 + \\left(\\dfrac{1}{2} + \\dfrac{1}{2}\\right)x + \\left(\\dfrac{3}{8} + \\dfrac{1}{4} - \\dfrac{1}{8}\\right)x^2 = 1 + x + \\dfrac{1}{2}x^2 + \\cdots$",
+     "(b) Both expansions need $|x| < 1$, so it is valid for $-1 < x < 1$.",
+     "(c) When $x = \\dfrac{1}{7}$: $\\sqrt{\\dfrac{8/7}{6/7}} = \\sqrt{\\dfrac{4}{3}} = \\dfrac{2}{\\sqrt{3}} = \\dfrac{2\\sqrt{3}}{3}$.",
+     "The expansion gives $1 + \\dfrac{1}{7} + \\dfrac{1}{98} = \\dfrac{113}{98}$.",
+     "So $\\dfrac{2\\sqrt{3}}{3} \\approx \\dfrac{113}{98}$, and $\\sqrt{3} \\approx \\dfrac{3}{2} \\times \\dfrac{113}{98} = \\dfrac{339}{196}$."
     ]
    }
   ],
@@ -3080,14 +3059,14 @@
     ]
    },
    {
-    "id": "trig-functions-e2",
+    "id": "trig-functions-e4",
     "steps": [
-     "(a) Use $1+\\cot^2 x=\\operatorname{cosec}^2 x$, so $\\cot^2 x=\\operatorname{cosec}^2 x-1$.",
-     "Substitute and rearrange: $2(\\operatorname{cosec}^2 x-1)+5\\operatorname{cosec}x=10 \\implies 2\\operatorname{cosec}^2 x+5\\operatorname{cosec}x-12=0$.",
-     "(b) Let $y=\\operatorname{cosec}x$. Factorise: $2y^2+5y-12=(2y-3)(y+4)=0$.",
-     "So $\\operatorname{cosec}x=\\frac32$ or $-4$, giving $\\sin x=\\frac23$ or $-\\frac14$.",
-     "For $\\sin x=\\frac23$, use quadrants I and II: $x=\\sin^{-1}(\\frac23)$ or $180^\\circ-\\sin^{-1}(\\frac23)$, giving $41.8^\\circ,\\ 138.2^\\circ$.",
-     "For $\\sin x=-\\frac14$, use quadrants III and IV: $x=180^\\circ+\\sin^{-1}(\\frac14)$ or $360^\\circ-\\sin^{-1}(\\frac14)$, giving $194.5^\\circ,\\ 345.5^\\circ$."
+     "(a) For $\\sin x\\cos x\\ne 0$, take a common denominator: $\\sec^2 x+\\operatorname{cosec}^2 x=\\dfrac{\\sin^2 x+\\cos^2 x}{\\sin^2 x\\cos^2 x}$.",
+     "Using $\\sin^2 x+\\cos^2 x=1$, this equals $\\dfrac{1}{\\sin^2 x\\cos^2 x}=\\sec^2 x\\operatorname{cosec}^2 x$.",
+     "(b) Since $\\sin 2x=2\\sin x\\cos x$, part (a) gives $\\sec^2 x+\\operatorname{cosec}^2 x=\\dfrac{4}{\\sin^2 2x}$ wherever defined.",
+     "(c) Set $\\dfrac{4}{\\sin^2 2x}=\\dfrac{16}{3}$ to obtain $\\sin^2 2x=\\dfrac34$, so $\\sin 2x=\\pm\\dfrac{\\sqrt3}{2}$.",
+     "For $0<2x<2\\pi$, the reference angle is $\\pi/3$, giving $2x=\\dfrac\\pi3,\\dfrac{2\\pi}3,\\dfrac{4\\pi}3,\\dfrac{5\\pi}3$.",
+     "Halve each angle: $x=\\dfrac\\pi6,\\dfrac\\pi3,\\dfrac{2\\pi}3,\\dfrac{5\\pi}6$. All four lie in the domain."
     ]
    }
   ],
@@ -3937,10 +3916,10 @@
    {
     "id": "vectors-3d-e2",
     "steps": [
-     "$\\overrightarrow{AB}=\\overrightarrow{OB}-\\overrightarrow{OA}=2\\mathbf{i}-3\\mathbf{j}+6\\mathbf{k}$.",
-     "$|\\overrightarrow{AB}|=\\sqrt{2^2+(-3)^2+6^2}=\\sqrt{49}=7$.",
-     "The positive $x$-axis has unit direction $\\mathbf{i}$, so $\\cos\\theta=\\dfrac{\\overrightarrow{AB}\\cdot\\mathbf{i}}{|\\overrightarrow{AB}|}=\\dfrac{2}{7}$.",
-     "$\\theta=\\cos^{-1}(2/7)=73.4^\\circ$ to 1 decimal place."
+     "(a) $\\overrightarrow{AB} = \\overrightarrow{OB} - \\overrightarrow{OA} = 2\\mathbf{i} - 3\\mathbf{j} + 6\\mathbf{k}$.",
+     "$|\\overrightarrow{AB}| = \\sqrt{2^2 + (-3)^2 + 6^2} = \\sqrt{49} = 7$.",
+     "(b) The angle $\\theta$ with the positive $x$-axis has $\\cos\\theta = \\dfrac{\\mathbf{i}\\text{ component}}{\\text{magnitude}} = \\dfrac{2}{7}$.",
+     "$\\theta = \\cos^{-1}\\left(\\dfrac{2}{7}\\right) = 73.4^\\circ$ to 1 decimal place."
     ]
    }
   ],
@@ -4019,11 +3998,9 @@
    {
     "id": "regression-y13-e4",
     "steps": [
-     "(a) From the table, $\\sum x=21$, $\\sum y=65.9$, $\\sum x^2=91$, $\\sum y^2=1049.11$ and $\\sum xy=302.9$.",
-     "Use the PMCC formula: $r=\\dfrac{302.9-21(65.9)/6}{\\sqrt{(91-21^2/6)(1049.11-65.9^2/6)}}$.",
-     "This gives $r=0.95757\\ldots$, so $r=0.958$ to 3 significant figures.",
-     "(b) The model $y=ab^x$ gives $\\log_{10}y=\\log_{10}a+x\\log_{10}b$, a linear relationship between $x$ and $\\log_{10}y$.",
-     "Since $0.9998$ is closer to $1$ than $0.958$, the transformed data fit a straight line better, so $y=ab^x$ is more suitable."
+     "(a) Entering the six pairs in the calculator gives $r = 0.95757\\ldots = 0.958$ to 3 significant figures.",
+     "(b) If $y = ab^x$, then $\\log_{10} y = \\log_{10} a + x\\log_{10} b$, so $\\log_{10} y$ against $x$ is a straight line.",
+     "0.9998 is closer to 1 than 0.958, so $x$ and $\\log_{10} y$ are closer to a straight line than $x$ and $y$. The model $y = ab^x$ is more suitable."
     ]
    }
   ],
@@ -4035,10 +4012,10 @@
    {
     "id": "regression-y13-e13",
     "steps": [
-     "(a) Calculator: $r=-0.820$",
-     "(b) $H_0:\\rho=0$, $H_1:\\rho\\neq0$",
-     "(c) $-0.820<-0.6664$, so reject $H_0$: there is evidence of correlation between age and sleep",
-     "(d) Correlation does not imply causation; another factor could explain the link"
+     "(a) Entering the nine pairs in the calculator gives $r = -0.81986\\ldots = -0.820$ to 3 significant figures.",
+     "(b) $H_0: \\rho = 0$, $H_1: \\rho \\neq 0$",
+     "(c) $-0.820 < -0.6664$, so the result is in the critical region. Reject $H_0$: there is evidence of correlation between age and hours of sleep.",
+     "(d) Correlation does not show that one thing causes the other. Another factor linked with age, such as work or health, could explain the pattern."
     ]
    }
   ]
@@ -4276,11 +4253,12 @@
    {
     "id": "normal-distribution-e2",
     "steps": [
-     "(a) The normal approximation is suitable when both $np$ and $n(1-p)$ are at least $5$.",
-     "(b) Here $X\\sim\\mathrm{Bin}(150,0.3)$, so $np=45$ and $n(1-p)=105$. Both conditions are met.",
-     "Use $Y\\sim N(45,31.5)$, since the variance is $150(0.3)(0.7)=31.5$.",
-     "The required counts are $40$ to $49$, so the continuity correction gives $P(39.5<Y<49.5)$.",
-     "Standardise to get $P\\!\\left(\\frac{-5.5}{\\sqrt{31.5}}<Z<\\frac{4.5}{\\sqrt{31.5}}\\right)\\approx 0.625$ (3 s.f.)."
+     "(a) $n$ is large and $p$ is close to $0.5$.",
+     "(b) $X\\sim\\mathrm{B}(150,0.3)$, so the mean is $150\\times0.3=45$ and the variance is $150\\times0.3\\times0.7=31.5$.",
+     "Use $Y\\sim\\mathrm{N}(45,31.5)$. Here $n=150$ is large enough for this to work well, although $p=0.3$ is a little way from $0.5$.",
+     "\"At least 40 but fewer than 50\" means the whole numbers $40$ to $49$.",
+     "With the continuity correction, $P(40\\leqslant X\\leqslant49)\\approx P(39.5<Y<49.5)$.",
+     "From a calculator with $\\sigma=\\sqrt{31.5}$, this is $0.625$ (3 s.f.)."
     ]
    }
   ],
@@ -4336,13 +4314,11 @@
     ]
    },
    {
-    "id": "moments-e5",
+    "id": "moments-p5",
     "steps": [
-     "$\\tan\\alpha=\\dfrac{3}{4}\\Rightarrow\\sin\\alpha=0.6$",
-     "(a) Moments about $A$: $T(0.6)(1.8)=20g(1.2)$",
-     "$T=\\dfrac{235.2}{1.08}=218$ N",
-     "(b) With $T=490$: $490(0.6)(1.8)=20g(1.2)+Mg(2.4)$",
-     "$529.2=235.2+23.52M \\Rightarrow M=12.5$"
+     "Let $AP=d$: $Fd=21$ and $F(3.2-d)=35$",
+     "(a) Adding: $3.2F=56 \\Rightarrow F=17.5$",
+     "(b) $d=\\dfrac{21}{17.5}=1.2$ m"
     ]
    }
   ],
@@ -4393,9 +4369,8 @@
    {
     "id": "moments-w4",
     "steps": [
-     "Measure distances from $A$: the $3$ kg mass is at $0$ m and the $5$ kg mass is at $2$ m.",
-     "The rod is light, so its mass is neglected. Taking moments about $A$ gives $(3+5)x=3\\times 0+5\\times 2$.",
-     "Hence $x=\\frac{10}{8}=\\frac54$ m."
+     "Let $AP = x$ m, so $PB = (2 - x)$ m. Moments about $P$: $3g \\times x = 5g(2 - x)$.",
+     "$8x = 10 \\Rightarrow x = 1.25$, so $AP = 1.25$ m."
     ]
    },
    {
@@ -4458,9 +4433,8 @@
    {
     "id": "forces-friction-w2",
     "steps": [
-     "The weight of the particle is $mg = 5 \\times 9.8 = 49\\,\\mathrm{N}$.",
-     "Resolving perpendicular to the plane gives $R = 49\\cos 30^\\circ$.",
-     "Evaluating and rounding to 3 significant figures gives $R = 42.4\\,\\mathrm{N}$."
+     "Perpendicular to the plane: $R = 7g\\cos 25^\\circ$.",
+     "$R = 68.6\\cos 25^\\circ = 62.2$ N (3 s.f.)."
     ]
    },
    {
@@ -4523,9 +4497,8 @@
    {
     "id": "projectiles-w1",
     "steps": [
-     "Use cosine for the horizontal component: $u_x=u\\cos\\theta$.",
-     "Substitute: $u_x=20\\cos 30^\\circ=17.3205\\ldots$.",
-     "Round to 3 significant figures: $u_x=17.3\\,\\mathrm{m\\,s^{-1}}$."
+     "Horizontal component $= 26\\cos 40^\\circ$.",
+     "$= 19.9$ m s⁻¹ (3 s.f.)."
     ]
    },
    {
@@ -4684,8 +4657,10 @@
    {
     "id": "applications-forces-w10",
     "steps": [
-     "$B$: $3g - T = 3a$; $A$: $T - 4g\\sin 30^\\circ = 4a$",
-     "$9.8 = 7a \\Rightarrow a = 1.4$ m s$^{-2}$"
+     "$B$ (downwards): $3g - T = 3a$.",
+     "$A$ (up the plane): $T - 4g\\sin 30^\\circ = 4a$, so $T - 2g = 4a$.",
+     "Add: $g = 7a$.",
+     "$a = \\dfrac{9.8}{7} = 1.4$ m s⁻², downwards."
     ]
    },
    {
@@ -4796,12 +4771,11 @@
    {
     "id": "further-kinematics-e4",
     "steps": [
-     "(a) Integrate the acceleration: $\\mathbf{v}=(3t^2+C)\\mathbf{i}+(-4t+D)\\mathbf{j}$.",
-     "Use $\\mathbf{v}(0)=-3\\mathbf{i}+8\\mathbf{j}$ to get $\\mathbf{v}=(3t^2-3)\\mathbf{i}+(8-4t)\\mathbf{j}$.",
-     "(b) Set the $\\mathbf{i}$-component to zero: $3t^2-3=0$, so $t=1$ since $t\\geq 0$.",
-     "At $t=1$, $\\mathbf{v}=4\\mathbf{j}$, so the particle is moving parallel to $\\mathbf{j}$.",
-     "(c) Integrate the velocity and use $\\mathbf{r}(0)=\\mathbf{0}$: $\\mathbf{r}=(t^3-3t)\\mathbf{i}+(8t-2t^2)\\mathbf{j}$.",
-     "At $t=1$, $\\mathbf{r}=-2\\mathbf{i}+6\\mathbf{j}$, so $OP=\\sqrt{(-2)^2+6^2}=6.32\\,\\mathrm{m}$ to 3 significant figures."
+     "(a) Integrate: $\\mathbf{v} = 6t^2\\mathbf{i} - 6t\\mathbf{j} + \\mathbf{c}$, and $\\mathbf{c} = -6\\mathbf{i} + 10\\mathbf{j}$ from $t = 0$.",
+     "$\\mathbf{v} = (6t^2 - 6)\\mathbf{i} + (10 - 6t)\\mathbf{j}$ m s⁻¹.",
+     "(b) Parallel to $\\mathbf{j}$: $6t^2 - 6 = 0 \\Rightarrow t = 1$ (as $t \\geq 0$), and then $\\mathbf{v} = 4\\mathbf{j} \\neq \\mathbf{0}$.",
+     "(c) Integrate again, from $O$: $\\mathbf{r} = (2t^3 - 6t)\\mathbf{i} + (10t - 3t^2)\\mathbf{j}$.",
+     "At $t = 1$, $\\mathbf{r} = -4\\mathbf{i} + 7\\mathbf{j}$, so $OP = \\sqrt{16 + 49} = \\sqrt{65} = 8.06$ m (3 s.f.)."
     ]
    }
   ]

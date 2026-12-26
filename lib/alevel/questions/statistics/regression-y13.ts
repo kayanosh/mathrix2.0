@@ -87,7 +87,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     topic,
     subtopic: "Measuring correlation",
     set: "practice",
-    marks: 4,
+    marks: 2,
     calculator: true,
     question:
       "The arm span, $x$ cm, and height, $y$ cm, of seven adults are (152, 150), (160, 163), (165, 162), (170, 172), (174, 171), (181, 184) and (188, 186). (a) Find the product moment correlation coefficient, giving your answer to 3 significant figures. (b) Interpret your answer in context. Give the answer to (a) as your answer.",
@@ -100,7 +100,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     topic,
     subtopic: "Hypothesis testing for zero correlation",
     set: "practice",
-    marks: 5,
+    marks: 3,
     calculator: false,
     question:
       "A doctor believes that there is negative correlation between the hours of exercise a week and the resting heart rate of adults. For a random sample of 10 adults, the product moment correlation coefficient is $-0.62$. Test, at the 5% level of significance, whether there is evidence to support the doctor's belief. The critical value is 0.5494.",
@@ -129,7 +129,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     topic,
     subtopic: "Measuring correlation",
     set: "exam",
-    marks: 7,
+    marks: 4,
     calculator: true,
     question:
       "On 8 randomly chosen days, a shop recorded the hours of sunshine, $x$, and the number of cold drinks sold, $y$: (2.5, 21), (4.0, 18), (5.5, 30), (6.0, 27), (7.5, 35), (8.0, 31), (9.5, 40), (11.0, 38). (a) Find the product moment correlation coefficient, giving your answer to 3 significant figures. (b) Test, at the 5% level of significance, whether there is evidence of positive correlation between hours of sunshine and cold drink sales. The critical value is 0.6215. Give the answer to (a) as your answer.",
@@ -143,7 +143,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     topic,
     subtopic: "Hypothesis testing for zero correlation",
     set: "exam",
-    marks: 6,
+    marks: 4,
     calculator: false,
     question:
       "A researcher wants to know whether there is any correlation between the age of a driver and their reaction time. For a random sample of 20 drivers, the product moment correlation coefficient is $-0.42$. (a) State suitable hypotheses. (b) Carry out the test at the 5% level of significance, given that the critical values are $\\pm 0.4438$. (c) State the conclusion in context.",
@@ -156,7 +156,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     topic,
     subtopic: "Measuring correlation",
     set: "exam",
-    marks: 6,
+    marks: 3,
     calculator: true,
     question:
       "The table shows six values of $x$ and $y$. (a) Find the product moment correlation coefficient between $x$ and $y$, giving your answer to 3 significant figures. (b) The product moment correlation coefficient between $x$ and $\\log_{10} y$ is 0.9998. Explain which of the models $y = a + bx$ and $y = ab^x$ is more suitable for these data. Give the answer to (a) as your answer.",

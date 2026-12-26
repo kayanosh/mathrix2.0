@@ -137,10 +137,11 @@
   {
    "id": "equations-inequalities-p1",
    "steps": [
-    "Substitute $y=x+1$ into the circle equation: $x^2+(x+1)^2=25$.",
-    "Expand and simplify: $2x^2+2x-24=0$, so $x^2+x-12=0$.",
-    "Factorise: $(x+4)(x-3)=0$, so $x=-4$ or $x=3$.",
-    "Using $y=x+1$, the corresponding $y$-coordinates are $-3$ and $4$."
+    "Rearrange the linear equation: $y=4-3x$.",
+    "Substitute: $x^2-2(4-3x)=8\\Rightarrow x^2+6x-16=0$.",
+    "$(x-2)(x+8)=0$, so $x=2$ or $x=-8$.",
+    "$x=2$ gives $y=-2$, and $x=-8$ gives $y=28$.",
+    "The solutions are $(2,-2)$ and $(-8,28)$."
    ]
   },
   {
@@ -153,16 +154,6 @@
    ]
   },
   {
-   "id": "equations-inequalities-e2",
-   "steps": [
-    "(a) Expand the brackets: $2x-6<3x+1$.",
-    "Subtract $2x$ and then $1$ to obtain $-7<x$.",
-    "(b) Factorise: $(x-5)(x+2)>0$.",
-    "The product is positive outside the roots $-2$ and $5$, so $x<-2$ or $x>5$.",
-    "(c) Intersect with $x>-7$ to obtain $-7<x<-2$ or $x>5$."
-   ]
-  },
-  {
    "id": "equations-inequalities-e10",
    "steps": [
     "(a) $48 + 0.15x < 30 + 0.24x$",
@@ -170,6 +161,17 @@
     "(b) $48 + 0.15x \\leqslant 84$",
     "$0 \\leqslant x \\leqslant 240$",
     "(c) Both: $200 < x \\leqslant 240$"
+   ]
+  },
+  {
+   "id": "equations-inequalities-e18",
+   "steps": [
+    "$R$ is a triangle with one vertex at the origin $O$.",
+    "$y=2x$ meets $x+y=k$ at $\\left(\\dfrac{k}{3},\\dfrac{2k}{3}\\right)$, and $y=\\dfrac{1}{2}x$ meets it at $\\left(\\dfrac{2k}{3},\\dfrac{k}{3}\\right)$.",
+    "The line $x+y=k$ makes a triangle of area $\\dfrac{1}{2}k^2$ with the axes.",
+    "Take off the two triangles outside $R$, each with base $k$ on an axis and height $\\dfrac{k}{3}$: area $\\dfrac{k^2}{6}$ each.",
+    "Area of $R=\\dfrac{k^2}{2}-\\dfrac{k^2}{3}=\\dfrac{k^2}{6}$.",
+    "$\\dfrac{k^2}{6}=24\\Rightarrow k^2=144$, so $k=12$ since $k>0$."
    ]
   }
  ],
@@ -195,32 +197,31 @@
   {
    "id": "graphs-transformations-p3",
    "steps": [
-    "A shift 2 units right replaces $x$ with $x-2$.",
-    "A shift 3 units down gives $y=(x-2)^3-2(x-2)-3$.",
-    "Expand: $y=x^3-6x^2+12x-8-2x+4-3$.",
-    "Collect like terms: $y=x^3-6x^2+10x-7$."
+    "A translation of $2$ units to the right replaces $x$ by $x-2$: $y=(x-2)^3-2(x-2)$.",
+    "Expand the cube: $(x-2)^3=x^3-6x^2+12x-8$.",
+    "So $y=x^3-6x^2+12x-8-2x+4$.",
+    "$y=x^3-6x^2+10x-4$."
    ]
   },
   {
    "id": "graphs-transformations-e2",
    "steps": [
-    "(a) For $y=\\frac{2}{x}$, the asymptotes are $x=0$ and $y=0$. The branches lie in the first and third quadrants and approach both axes.",
-    "Plot $(1,2)$ and $(2,1)$ on the positive branch, and $(-1,-2)$ and $(-2,-1)$ on the negative branch. Draw each branch as a smooth decreasing curve.",
-    "Draw the straight line $y=x+1$ through $(-1,0)$ and $(0,1)$; it has gradient $1$.",
-    "Schematic sketch: the curve follows the $\\bullet$ marks, the line follows the $/$ marks, and $\\times$ marks the crossings: $\\begin{array}{ccccccccccc} &&&&&\\uparrow y&&&&&\\\\ &&&&&|&\\bullet&&&&/\\\\ &&&&&|&&&&/&\\\\ &&&&&|&&&/&&\\\\ &&&&&|&&\\times&&&\\\\ &&&&&/&&&\\bullet&&\\\\ &&&&/ &|&&&&&\\bullet\\\\ -&-&-&/&-&+&-&-&-&-&\\to x\\\\ \\bullet&&&&&|&&&&&\\\\ &&\\times&&&|&&&&&\\\\ &/&&\\bullet&&|&&&&&\\\\ /&&&&&|&&&&&\\\\ &&&&\\bullet&|&&&&&\\end{array}$",
-    "(b) At an intersection, $\\frac{2}{x}=x+1$. Since $x\\ne 0$, multiplying by $x$ gives $x^2+x-2=0$.",
-    "Factorise: $(x+2)(x-1)=0$, so $x=-2$ or $x=1$.",
-    "Substitute into $y=x+1$: when $x=-2$, $y=-1$; when $x=1$, $y=2$."
+    "(a) The curve $y = \\dfrac{2}{x}$ has asymptotes $x = 0$ and $y = 0$.",
+    "It has one branch in the first quadrant, through $(1, 2)$ and $(2, 1)$, and one in the third quadrant, through $(-1, -2)$ and $(-2, -1)$. Each branch gets closer to the axes but never touches them.",
+    "The line $y = x + 1$ crosses the axes at $(-1, 0)$ and $(0, 1)$. It meets each branch of the curve once.",
+    "(b) Where they meet, $\\dfrac{2}{x} = x + 1$. Multiply by $x$, which is not $0$: $x^2 + x - 2 = 0$.",
+    "Factorise: $(x + 2)(x - 1) = 0$, so $x = -2$ or $x = 1$.",
+    "Use $y = x + 1$: when $x = 1$, $y = 2$, and when $x = -2$, $y = -1$. The points are $(1, 2)$ and $(-2, -1)$."
    ]
   },
   {
    "id": "graphs-transformations-e4",
    "steps": [
-    "A stretch parallel to the $x$-axis by scale factor $\\frac12$ replaces $x$ with $2x$, giving $y=f(2x)$.",
-    "Reflecting in the $x$-axis changes the sign of $y$, so $C$ has equation $y=-f(2x)=-(2x-1)(2x-5)$.",
-    "Expanding gives $y=-4x^2+12x-5$.",
-    "At the $x$-intercepts, $y=0$, so $2x-1=0$ or $2x-5=0$.",
-    "Thus $x=\\frac12$ or $x=\\frac52$, giving $(\\frac12,0)$ and $(\\frac52,0)$."
+    "(a) A stretch of scale factor $\\dfrac{1}{2}$ parallel to the $x$-axis gives $y=f(2x)=(2x-1)(2x-5)$.",
+    "So $C$ is $y=4x^2-12x+5$.",
+    "(b) $y=0$ when $2x=1$ or $2x=5$: the points are $\\left(\\dfrac{1}{2},0\\right)$ and $\\left(\\dfrac{5}{2},0\\right)$.",
+    "(c) By symmetry the minimum is at $x=\\dfrac{1}{2}\\left(\\dfrac{1}{2}+\\dfrac{5}{2}\\right)=\\dfrac{3}{2}$.",
+    "$y=(3-1)(3-5)=-4$, so the minimum point is $\\left(\\dfrac{3}{2},-4\\right)$."
    ]
   }
  ],
@@ -439,9 +440,9 @@
   {
    "id": "trig-y12-p2",
    "steps": [
-    "The maximum value of $\\cos(x-30^\\circ)$ is $1$.",
-    "In the given interval this occurs at $x-30^\\circ=0^\\circ$, so $x=30^\\circ$.",
-    "The maximum value of $y$ is $2(1)+1=3$."
+    "$C$ has equation $y=\\cos(x-35^\\circ)$.",
+    "$\\cos(x-35^\\circ)=0\\Rightarrow x-35^\\circ=90^\\circ$ or $270^\\circ$.",
+    "$x=125^\\circ$ or $305^\\circ$, so the points are $(125^\\circ,0)$ and $(305^\\circ,0)$."
    ]
   },
   {
@@ -545,12 +546,12 @@
   {
    "id": "vectors-2d-e1",
    "steps": [
-    "Use $\\overrightarrow{AC}=\\overrightarrow{OC}-\\overrightarrow{OA}=(1-4)\\mathbf{i}+(3-1)\\mathbf{j}=-3\\mathbf{i}+2\\mathbf{j}$.",
-    "Calculate the dot product: $\\overrightarrow{OA}\\cdot\\overrightarrow{OC}=4(1)+1(3)=7$.",
-    "Find the lengths: $|\\overrightarrow{OA}|=\\sqrt{17}$ and $|\\overrightarrow{OC}|=\\sqrt{10}$.",
-    "Use the dot product formula: $\\cos\\angle AOC=\\dfrac{7}{\\sqrt{170}}$.",
-    "Take the inverse cosine: $\\angle AOC=57.5^\\circ$ to 1 decimal place.",
-    "Take the absolute value of the determinant of the adjacent sides: $\\text{Area}=|4(3)-1(1)|=11$ square units."
+    "(a) $\\overrightarrow{AC} = \\overrightarrow{OC} - \\overrightarrow{OA} = (1 - 4)\\mathbf{i} + (3 - 1)\\mathbf{j} = -3\\mathbf{i} + 2\\mathbf{j}$.",
+    "(b) Find the sides of triangle $AOC$: $OA = \\sqrt{4^2 + 1^2} = \\sqrt{17}$, $OC = \\sqrt{1^2 + 3^2} = \\sqrt{10}$ and $AC = \\sqrt{3^2 + 2^2} = \\sqrt{13}$.",
+    "Cosine rule: $\\cos AOC = \\dfrac{17 + 10 - 13}{2 \\times \\sqrt{17} \\times \\sqrt{10}} = \\dfrac{7}{\\sqrt{170}}$.",
+    "So angle $AOC = 57.5^\\circ$ to 1 decimal place.",
+    "(c) $\\sin^2 AOC = 1 - \\cos^2 AOC = 1 - \\dfrac{49}{170} = \\dfrac{121}{170}$, so $\\sin AOC = \\dfrac{11}{\\sqrt{170}}$.",
+    "The parallelogram is two triangles the same as $AOC$, so its area is $2 \\times \\dfrac{1}{2} \\times \\sqrt{17} \\times \\sqrt{10} \\times \\dfrac{11}{\\sqrt{170}} = 11$."
    ]
   },
   {
@@ -635,25 +636,24 @@
    ]
   },
   {
-   "id": "integration-y12-e1",
+   "id": "integration-y12-e15",
    "steps": [
-    "At an intersection, $x+3=x^2-2x+3$.",
-    "Rearrange and factorise: $x^2-3x=x(x-3)=0$.",
-    "Hence the intersections have $x=0$ and $x=3$.",
-    "For $0<x<3$, the line is above the curve since the difference is $3x-x^2=x(3-x)>0$.",
-    "The area is $\\displaystyle\\int_0^3(3x-x^2)\\,\\mathrm{d}x=\\left[\\frac{3x^2}{2}-\\frac{x^3}{3}\\right]_0^3$.",
-    "Evaluating gives $\\frac{27}{2}-9=\\frac92$ square units."
+    "$\\dfrac{dy}{dx}=2x-4=2$ at $x=3$, so the normal has gradient $-\\dfrac{1}{2}$.",
+    "Normal: $y-3=-\\dfrac{1}{2}(x-3)\\Rightarrow y=\\dfrac{9}{2}-\\dfrac{1}{2}x$.",
+    "It meets $C$ where $x^2-4x+6=\\dfrac{9}{2}-\\dfrac{1}{2}x\\Rightarrow 2x^2-7x+3=0$.",
+    "$(2x-1)(x-3)=0$, so $Q$ is at $x=\\dfrac{1}{2}$.",
+    "Area $=\\int_{1/2}^{3}\\left(-x^2+\\dfrac{7}{2}x-\\dfrac{3}{2}\\right)dx=\\left[-\\dfrac{x^3}{3}+\\dfrac{7x^2}{4}-\\dfrac{3x}{2}\\right]_{1/2}^{3}$.",
+    "$=\\dfrac{9}{4}-\\left(-\\dfrac{17}{48}\\right)=\\dfrac{125}{48}$."
    ]
   },
   {
-   "id": "integration-y12-e2",
+   "id": "integration-y12-e16",
    "steps": [
-    "Take out the common factor and factorise the quadratic: $x^3-2x^2-3x=x(x^2-2x-3)=x(x-3)(x+1)$.",
-    "Set each factor equal to zero: $x=-1,0,3$, so the intercepts are $(-1,0)$, $(0,0)$ and $(3,0)$.",
-    "From the signs of the factors, the curve is above the axis on $(-1,0)$ and below it on $(0,3)$.",
-    "An antiderivative is $F(x)=\\frac{x^4}{4}-\\frac{2x^3}{3}-\\frac{3x^2}{2}$.",
-    "Evaluate at the intercepts: $F(-1)=-\\frac{7}{12}$, $F(0)=0$ and $F(3)=-\\frac{45}{4}$.",
-    "Subtract the signed integral for the region below the axis: $[F(x)]_{-1}^{0}-[F(x)]_{0}^{3}=\\frac{7}{12}+\\frac{45}{4}=\\frac{71}{6}$."
+    "$C$ meets the $x$-axis at $x=0$ and $x=6$. Whole area $=\\int_0^6(6x-x^2)\\,dx=\\left[3x^2-\\dfrac{x^3}{3}\\right]_0^6=36$.",
+    "The line meets $C$ where $6x-x^2=kx\\Rightarrow x=0$ or $x=6-k$.",
+    "Area above the line $=\\int_0^{6-k}\\left((6-k)x-x^2\\right)dx=\\dfrac{(6-k)^3}{2}-\\dfrac{(6-k)^3}{3}=\\dfrac{(6-k)^3}{6}$.",
+    "$\\dfrac{(6-k)^3}{6}=\\dfrac{1}{8}\\times 36\\Rightarrow (6-k)^3=27$.",
+    "$6-k=3$, so $k=3$."
    ]
   }
  ],
@@ -1032,9 +1032,12 @@
   {
    "id": "modelling-units-p2",
    "steps": [
-    "(a) The speed is $\\lvert\\mathbf{v}\\rvert=\\sqrt{(-6)^2+8^2}=10\\,\\mathrm{m\\,s^{-1}}$.",
-    "(b) Let $\\theta$ be the angle between $\\mathbf{v}$ and $\\mathbf{i}$. The dot product gives $\\cos\\theta=\\dfrac{\\mathbf{v}\\cdot\\mathbf{i}}{\\lvert\\mathbf{v}\\rvert\\lvert\\mathbf{i}\\rvert}=\\dfrac{-6}{10}$.",
-    "Hence $\\theta=\\cos^{-1}(-0.6)=126.9^\\circ$ to 1 decimal place."
+    "(a) The speed is the magnitude of the velocity: $\\sqrt{(-6)^2 + 8^2} = \\sqrt{100} = 10$ m s⁻¹.",
+    "(b) Sketch the vector: $6$ to the left and $8$ up, so it points up and to the left.",
+    "The angle $\\alpha$ between the vector and the direction of $-\\mathbf{i}$ has $\\tan\\alpha = \\dfrac{8}{6}$.",
+    "So $\\alpha = \\tan^{-1}\\dfrac{8}{6} = 53.13^\\circ$.",
+    "The angle with $\\mathbf{i}$ is the rest of the straight line: $180^\\circ - 53.13^\\circ = 126.87^\\circ$.",
+    "To 1 decimal place, the angle is $126.9^\\circ$."
    ]
   },
   {
@@ -1131,9 +1134,9 @@
   {
    "id": "forces-motion-p2",
    "steps": [
-    "By Newton's second law, $\\mathbf{a}=\\mathbf{F}/m=(2\\mathbf{i}-1.5\\mathbf{j})/0.5=4\\mathbf{i}-3\\mathbf{j}$.",
-    "Use $\\mathbf{v}=\\mathbf{u}+t\\mathbf{a}$ since the acceleration is constant.",
-    "At $t=6$, $\\mathbf{v}=(\\mathbf{i}+2\\mathbf{j})+6(4\\mathbf{i}-3\\mathbf{j})=25\\mathbf{i}-16\\mathbf{j}$ m s$^{-1}$."
+    "$\\mathbf{F} = m\\mathbf{a}$: $\\mathbf{a} = \\dfrac{2\\mathbf{i} - 1.5\\mathbf{j}}{0.5} = (4\\mathbf{i} - 3\\mathbf{j})$ m s⁻².",
+    "$\\mathbf{v} = \\mathbf{u} + \\mathbf{a}t = (-8\\mathbf{i} + 6\\mathbf{j}) + 6(4\\mathbf{i} - 3\\mathbf{j})$.",
+    "$\\mathbf{v} = (16\\mathbf{i} - 12\\mathbf{j})$ m s⁻¹."
    ]
   },
   {
@@ -1242,9 +1245,8 @@
   {
    "id": "partial-fractions-w1",
    "steps": [
-    "Factorise the numerator: $2x^2+5x-3=(2x-1)(x+3)$.",
-    "Factorise the denominator: $x^2-9=(x-3)(x+3)$.",
-    "Cancel the common factor $x+3$ to get $\\dfrac{2x-1}{x-3}$; the original fraction excludes $x=\\pm3$."
+    "Factorise: $2x^2 + 5x - 3 = (2x - 1)(x + 3)$ and $x^2 - 9 = (x - 3)(x + 3)$.",
+    "Cancel the common factor $(x + 3)$: $\\dfrac{2x - 1}{x - 3}$."
    ]
   },
   {
@@ -1277,13 +1279,13 @@
    ]
   },
   {
-   "id": "partial-fractions-e5",
+   "id": "partial-fractions-e4",
    "steps": [
-    "Factor the first numerator: $x^2+x-12=(x+4)(x-3)$.",
-    "Factor the first denominator: $2x^2-9x+9=(2x-3)(x-3)$.",
-    "Factor the second fraction: $x^2+4x=x(x+4)$ and $6x-9=3(2x-3)$.",
-    "Multiply by the reciprocal: $\\dfrac{(x+4)(x-3)}{(2x-3)(x-3)}\\times\\dfrac{3(2x-3)}{x(x+4)}$.",
-    "Cancel the common factors to get $\\dfrac{3}{x}$. The original expression excludes $x=-4,0,\\tfrac32,3$."
+    "The denominators require $x\\ne 1$ and $x\\ne -1$.",
+    "Write the left-hand side as a single fraction: $\\dfrac{3(x+1)-2(x-1)}{(x-1)(x+1)}=\\dfrac{x+5}{x^2-1}$.",
+    "Multiply $\\dfrac{x+5}{x^2-1}=1$ by $x^2-1$ to get $x+5=x^2-1$.",
+    "Rearrange and factorise: $x^2-x-6=0$, so $(x-3)(x+2)=0$.",
+    "Thus $x=3$ or $x=-2$; neither value makes a denominator zero."
    ]
   }
  ],
@@ -1802,10 +1804,10 @@
   {
    "id": "vectors-3d-e2",
    "steps": [
-    "$\\overrightarrow{AB}=\\overrightarrow{OB}-\\overrightarrow{OA}=2\\mathbf{i}-3\\mathbf{j}+6\\mathbf{k}$.",
-    "$|\\overrightarrow{AB}|=\\sqrt{2^2+(-3)^2+6^2}=\\sqrt{49}=7$.",
-    "The positive $x$-axis has unit direction $\\mathbf{i}$, so $\\cos\\theta=\\dfrac{\\overrightarrow{AB}\\cdot\\mathbf{i}}{|\\overrightarrow{AB}|}=\\dfrac{2}{7}$.",
-    "$\\theta=\\cos^{-1}(2/7)=73.4^\\circ$ to 1 decimal place."
+    "(a) $\\overrightarrow{AB} = \\overrightarrow{OB} - \\overrightarrow{OA} = 2\\mathbf{i} - 3\\mathbf{j} + 6\\mathbf{k}$.",
+    "$|\\overrightarrow{AB}| = \\sqrt{2^2 + (-3)^2 + 6^2} = \\sqrt{49} = 7$.",
+    "(b) The angle $\\theta$ with the positive $x$-axis has $\\cos\\theta = \\dfrac{\\mathbf{i}\\text{ component}}{\\text{magnitude}} = \\dfrac{2}{7}$.",
+    "$\\theta = \\cos^{-1}\\left(\\dfrac{2}{7}\\right) = 73.4^\\circ$ to 1 decimal place."
    ]
   },
   {
@@ -1831,19 +1833,16 @@
   {
    "id": "regression-y13-p3",
    "steps": [
-    "Let $u=x-170$ and $v=y-170$. Subtracting constants does not affect the correlation.",
-    "From the seven pairs, $\\sum u=0$, $\\sum v=-2$, $\\sum u^2=910$, $\\sum v^2=970$ and $\\sum uv=916$.",
-    "(a) $r=\\dfrac{916}{\\sqrt{910\\left(970-\\frac{4}{7}\\right)}}=0.975$ to 3 significant figures.",
-    "(b) There is a strong positive correlation: adults in this sample with longer arm spans tend to be taller."
+    "(a) Entering the seven pairs in the calculator gives $r = 0.97525\\ldots = 0.975$ to 3 significant figures.",
+    "(b) There is strong positive correlation: adults with a longer arm span tend to be taller."
    ]
   },
   {
    "id": "regression-y13-p4",
    "steps": [
-    "Let $\\rho$ be the population correlation coefficient.",
-    "State $H_0: \\rho = 0$ and $H_1: \\rho < 0$.",
-    "For this one-tailed test at the $5\\%$ level, the critical region is $r < -0.5494$.",
-    "The observed value $r = -0.62$ lies in the critical region, so reject $H_0$."
+    "$H_0: \\rho = 0$, $H_1: \\rho < 0$",
+    "The test is one-tailed, so reject $H_0$ if $r < -0.5494$. Here $-0.62 < -0.5494$, so reject $H_0$.",
+    "There is evidence, at the 5% level, to support the doctor's belief that adults who exercise for more hours tend to have a lower resting heart rate."
    ]
   },
   {
@@ -1861,13 +1860,10 @@
   {
    "id": "regression-y13-e2",
    "steps": [
-    "(a) The means are $\\bar{x}=54/8=6.75$ and $\\bar{y}=240/8=30$.",
-    "$S_{xx}=420-54^2/8=55.5$ and $S_{yy}=7624-240^2/8=424$.",
-    "$S_{xy}=1760-(54)(240)/8=140$.",
-    "$r=\\dfrac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}=\\dfrac{140}{\\sqrt{55.5\\times424}}=0.913$ (3 s.f.).",
-    "(b) Use $H_0:\\rho=0$ and $H_1:\\rho>0$, where $\\rho$ is the population correlation coefficient.",
-    "Since $r>0.6215$, reject $H_0$ at the 5% significance level.",
-    "There is sufficient evidence of a positive correlation between hours of sunshine and cold drink sales."
+    "(a) Entering the eight pairs in the calculator gives $r = 0.91264\\ldots = 0.913$ to 3 significant figures.",
+    "(b) $H_0: \\rho = 0$, $H_1: \\rho > 0$",
+    "$0.913 > 0.6215$, so the result is in the critical region. Reject $H_0$.",
+    "There is evidence, at the 5% level, of positive correlation between hours of sunshine and the number of cold drinks sold."
    ]
   }
  ],
@@ -2072,9 +2068,8 @@
   {
    "id": "projectiles-w1",
    "steps": [
-    "Use cosine for the horizontal component: $u_x=u\\cos\\theta$.",
-    "Substitute: $u_x=20\\cos 30^\\circ=17.3205\\ldots$.",
-    "Round to 3 significant figures: $u_x=17.3\\,\\mathrm{m\\,s^{-1}}$."
+    "Horizontal component $= 26\\cos 40^\\circ$.",
+    "$= 19.9$ m s⁻¹ (3 s.f.)."
    ]
   },
   {
@@ -2090,12 +2085,10 @@
   {
    "id": "projectiles-p2",
    "steps": [
-    "From $\\tan\\alpha=\\frac{3}{4}$, a $3$–$4$–$5$ triangle gives $\\sin\\alpha=\\frac{3}{5}$ and $\\cos\\alpha=\\frac{4}{5}$.",
-    "The initial vertical and horizontal speeds are $25\\times\\frac{3}{5}=15$ and $25\\times\\frac{4}{5}=20$ m s$^{-1}$ respectively.",
-    "At the greatest height $h$, the vertical velocity is zero, so $0=15^2-2(9.8)h$.",
-    "Hence $h=\\frac{225}{19.6}=11.5$ m to 3 significant figures.",
-    "The vertical displacement on landing is zero, so $0=15t-4.9t^2$, giving the non-zero flight time $t=\\frac{15}{4.9}$ s.",
-    "The horizontal distance is $20t=20\\times\\frac{15}{4.9}=61.2$ m to 3 significant figures."
+    "$\\sin\\alpha = \\dfrac{3}{5}$ and $\\cos\\alpha = \\dfrac{4}{5}$, so the initial components are $28$ m s⁻¹ horizontally and $21$ m s⁻¹ vertically.",
+    "(a) At the greatest height $0 = 21^2 - 2 \\times 9.8H \\Rightarrow H = 22.5$ m.",
+    "(b) It lands when $21t - 4.9t^2 = 0 \\Rightarrow t = \\dfrac{21}{4.9} = \\dfrac{30}{7}$ s.",
+    "Horizontal distance $= 28 \\times \\dfrac{30}{7} = 120$ m."
    ]
   },
   {
@@ -2215,12 +2208,11 @@
   {
    "id": "further-kinematics-e4",
    "steps": [
-    "(a) Integrate the acceleration: $\\mathbf{v}=(3t^2+C)\\mathbf{i}+(-4t+D)\\mathbf{j}$.",
-    "Use $\\mathbf{v}(0)=-3\\mathbf{i}+8\\mathbf{j}$ to get $\\mathbf{v}=(3t^2-3)\\mathbf{i}+(8-4t)\\mathbf{j}$.",
-    "(b) Set the $\\mathbf{i}$-component to zero: $3t^2-3=0$, so $t=1$ since $t\\geq 0$.",
-    "At $t=1$, $\\mathbf{v}=4\\mathbf{j}$, so the particle is moving parallel to $\\mathbf{j}$.",
-    "(c) Integrate the velocity and use $\\mathbf{r}(0)=\\mathbf{0}$: $\\mathbf{r}=(t^3-3t)\\mathbf{i}+(8t-2t^2)\\mathbf{j}$.",
-    "At $t=1$, $\\mathbf{r}=-2\\mathbf{i}+6\\mathbf{j}$, so $OP=\\sqrt{(-2)^2+6^2}=6.32\\,\\mathrm{m}$ to 3 significant figures."
+    "(a) Integrate: $\\mathbf{v} = 6t^2\\mathbf{i} - 6t\\mathbf{j} + \\mathbf{c}$, and $\\mathbf{c} = -6\\mathbf{i} + 10\\mathbf{j}$ from $t = 0$.",
+    "$\\mathbf{v} = (6t^2 - 6)\\mathbf{i} + (10 - 6t)\\mathbf{j}$ m s⁻¹.",
+    "(b) Parallel to $\\mathbf{j}$: $6t^2 - 6 = 0 \\Rightarrow t = 1$ (as $t \\geq 0$), and then $\\mathbf{v} = 4\\mathbf{j} \\neq \\mathbf{0}$.",
+    "(c) Integrate again, from $O$: $\\mathbf{r} = (2t^3 - 6t)\\mathbf{i} + (10t - 3t^2)\\mathbf{j}$.",
+    "At $t = 1$, $\\mathbf{r} = -4\\mathbf{i} + 7\\mathbf{j}$, so $OP = \\sqrt{16 + 49} = \\sqrt{65} = 8.06$ m (3 s.f.)."
    ]
   }
  ]

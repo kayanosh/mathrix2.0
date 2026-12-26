@@ -119,31 +119,31 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 5,
     calculator: true,
     question:
-      "2% of a population have a certain condition. A test for the condition gives a positive result for 95% of people who have the condition, and for 4% of people who do not. The tree diagram shows this information. A person chosen at random tests positive. Find the probability that they have the condition. Give your answer to 4 decimal places.",
+      "5% of a population have a certain condition. A test for the condition gives a positive result for 90% of people who have the condition, and for 8% of people who do not. The tree diagram shows this information. A person chosen at random tests positive. Find the probability that they have the condition. Give your answer to 4 decimal places.",
     answer:
-      "$0.3265$, from $\\dfrac{0.02 \\times 0.95}{0.02 \\times 0.95 + 0.98 \\times 0.04} = \\dfrac{0.019}{0.0582}$",
-    accept: { kind: "number", value: 0.019 / 0.0582, dp: 4 },
-    check: { kind: "value", expr: "(0.02*0.95)/(0.02*0.95 + 0.98*0.04)" },
+      "$0.3719$, from $\\dfrac{0.05 \\times 0.9}{0.05 \\times 0.9 + 0.95 \\times 0.08} = \\dfrac{0.045}{0.121}$",
+    accept: { kind: "number", value: 0.045 / 0.121, dp: 4 },
+    check: { kind: "value", expr: "(0.05*0.9)/(0.05*0.9 + 0.95*0.08)" },
     diagram: {
       type: "probability_tree",
       rootLabel: "Condition, then test",
       branches: [
         {
           event: "Condition",
-          probability: "0.02",
-          probabilityValue: 0.02,
+          probability: "0.05",
+          probabilityValue: 0.05,
           children: [
-            { event: "Positive", probability: "0.95", probabilityValue: 0.95 },
-            { event: "Negative", probability: "0.05", probabilityValue: 0.05 },
+            { event: "Positive", probability: "0.9", probabilityValue: 0.9 },
+            { event: "Negative", probability: "0.1", probabilityValue: 0.1 },
           ],
         },
         {
           event: "No condition",
-          probability: "0.98",
-          probabilityValue: 0.98,
+          probability: "0.95",
+          probabilityValue: 0.95,
           children: [
-            { event: "Positive", probability: "0.04", probabilityValue: 0.04 },
-            { event: "Negative", probability: "0.96", probabilityValue: 0.96 },
+            { event: "Positive", probability: "0.08", probabilityValue: 0.08 },
+            { event: "Negative", probability: "0.92", probabilityValue: 0.92 },
           ],
         },
       ],

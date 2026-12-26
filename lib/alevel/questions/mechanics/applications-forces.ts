@@ -155,11 +155,11 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 6,
     calculator: true,
     question:
-      "A uniform ladder of length $6$ m and mass $15$ kg rests with its foot on rough horizontal ground and its top against a smooth vertical wall. The ladder makes an angle of $60^\\circ$ with the ground and is on the point of slipping. Find the coefficient of friction between the ladder and the ground, to 3 significant figures.",
-    answer: "$\\mu = 0.289$",
-    accept: { kind: "number", value: 1 / (2 * Math.tan(60 * D)), sf: 3 },
-    check: { kind: "value", expr: "(15*9.8*3*cos(60*pi/180)/(6*sin(60*pi/180)))/(15*9.8)" },
-    diagram: { type: "ladder", angle: 60, lengthLabel: "6 m", groundLabel: "rough", wallLabel: "smooth", forces: [{ at: 0, label: "R", dir: "up" }, { at: 0, label: "F", dir: "right" }, { at: 1, label: "S", dir: "left" }, { at: 0.5, label: "15g", dir: "down" }] },
+      "A uniform ladder of length $6$ m and mass $15$ kg rests with its foot on rough horizontal ground and its top against a smooth vertical wall. The ladder makes an angle of $65^\\circ$ with the ground and is on the point of slipping. Find the coefficient of friction between the ladder and the ground, to 3 significant figures.",
+    answer: "$\\mu = 0.233$",
+    accept: { kind: "number", value: 1 / (2 * Math.tan(65 * D)), sf: 3 },
+    check: { kind: "value", expr: "(15*9.8*3*cos(65*pi/180)/(6*sin(65*pi/180)))/(15*9.8)" },
+    diagram: { type: "ladder", angle: 65, lengthLabel: "6 m", groundLabel: "rough", wallLabel: "smooth", forces: [{ at: 0, label: "R", dir: "up" }, { at: 0, label: "F", dir: "right" }, { at: 1, label: "S", dir: "left" }, { at: 0.5, label: "15g", dir: "down" }] },
   },
 
   // ── Exam-style ───────────────────────────────────────────────────────────

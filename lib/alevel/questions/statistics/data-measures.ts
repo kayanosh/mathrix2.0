@@ -167,9 +167,9 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 6,
     calculator: true,
     question:
-      "The lengths, $l$ cm, of 80 leaves are summarised in the table. (a) Use linear interpolation to estimate the median and the quartiles. (b) Hence find the interquartile range. (c) Comment on the skewness of the distribution. Give the interquartile range as your answer.",
+      "The lengths, $l$ cm, of 80 leaves are summarised in the table. (a) Use linear interpolation to estimate the median and the quartiles. (b) Hence find the interquartile range. (c) State, with a reason, whether the quartiles suggest that the distribution is symmetrical. Give the interquartile range as your answer.",
     answer:
-      "$15$ cm. (a) Median $= 20 + \\tfrac{40 - 24}{32} \\times 10 = 25$, $Q_1 = 10 + \\tfrac{20 - 8}{16} \\times 10 = 17.5$, $Q_3 = 30 + \\tfrac{60 - 56}{16} \\times 10 = 32.5$. (b) $32.5 - 17.5 = 15$ cm. (c) $Q_3 - Q_2 = Q_2 - Q_1 = 7.5$, so the distribution is symmetrical.",
+      "$15$ cm. (a) Median $= 20 + \\tfrac{40 - 24}{32} \\times 10 = 25$, $Q_1 = 10 + \\tfrac{20 - 8}{16} \\times 10 = 17.5$, $Q_3 = 30 + \\tfrac{60 - 56}{16} \\times 10 = 32.5$. (b) $32.5 - 17.5 = 15$ cm. (c) Yes: $Q_3 - Q_2 = Q_2 - Q_1 = 7.5$, so the quartiles are the same distance from the median.",
     accept: { kind: "number", value: 15, units: "cm" },
     check: { kind: "value", expr: "(30 + (60 - 56)/16*10) - (10 + (20 - 8)/16*10)" },
     diagram: {

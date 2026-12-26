@@ -60,10 +60,10 @@ export const QUESTIONS: ALevelQuestion[] = [
     set: "practice",
     marks: 5,
     calculator: false,
-    question: "The line $y = x + 1$ meets the circle $x^2 + y^2 = 25$ at the points $A$ and $B$. Find the coordinates of $A$ and $B$.",
-    answer: "$(3, 4)$ and $(-4, -3)$",
-    accept: { kind: "coordinates", points: [["3", "4"], ["-4", "-3"]] },
-    check: { kind: "roots", f: "x^2 + (x + 1)^2 - 25", range: [-10, 10] },
+    question: "Solve the simultaneous equations $3x + y = 4$ and $x^2 - 2y = 8$. Give each solution as coordinates $(x, y)$.",
+    answer: "$(2, -2)$ and $(-8, 28)$",
+    accept: { kind: "coordinates", points: [["2", "-2"], ["-8", "28"]] },
+    check: { kind: "roots", f: "x^2 - 2(4 - 3x) - 8", range: [-10, 10] },
   },
   {
     id: `${topic}-p2`,
@@ -128,7 +128,7 @@ export const QUESTIONS: ALevelQuestion[] = [
   {
     id: `${topic}-e2`,
     topic,
-    subtopic: "Linear inequalities",
+    subtopic: "Quadratic inequalities",
     set: "exam",
     marks: 6,
     calculator: false,
@@ -145,7 +145,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 6,
     calculator: false,
     question:
-      "The diagram shows the curve $C$ with equation $y = 4 - x^2$ and the line $L$ with equation $y = x + 2$. The line meets the curve at the points $A$ and $B$. (a) Find the coordinates of $A$ and $B$. (b) The shaded region $R$ is bounded by $C$ and $L$. Write down the inequalities that define $R$, including its boundaries.",
+      "The diagram shows the curve $C$ with equation $y = 4 - x^2$ and the line $L$ with equation $y = x + 2$. The line meets the curve at the points $A$ and $B$. (a) Find the coordinates of $A$ and $B$. (b) The shaded region $R$ is bounded by $C$ and $L$. Write down the inequalities that define $R$, including its boundaries. Give your answer to (a) as your answer.",
     answer: "$A$ and $B$ are $(-2, 0)$ and $(1, 3)$; $R$ is defined by $y \\leq 4 - x^2$ and $y \\geq x + 2$",
     accept: { kind: "coordinates", points: [["-2", "0"], ["1", "3"]] },
     check: { kind: "roots", f: "4 - x^2 - (x + 2)", range: [-10, 10] },

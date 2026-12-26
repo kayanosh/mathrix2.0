@@ -313,6 +313,32 @@
   "source": "ai-checked"
  },
  {
+  "id": "trig-further-p14",
+  "topic": "trig-further",
+  "subtopic": "Double-angle formulae",
+  "set": "practice",
+  "marks": 6,
+  "calculator": false,
+  "question": "(a) Use a double-angle formula to write $\\cos x$ in terms of $\\sin\\dfrac{x}{2}$. (b) Hence solve the equation $\\cos x = 5\\sin\\dfrac{x}{2} - 2$ for $0 \\leqslant x < 2\\pi$, giving your answers in radians as exact multiples of $\\pi$. Give your answers to (b) as your answer.",
+  "answer": "$x = \\dfrac{\\pi}{3}$, $x = \\dfrac{5\\pi}{3}$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "pi/3",
+    "5pi/3"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "cos(x) - 5sin(x/2) + 2",
+   "range": [
+    0,
+    6.28
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "trig-further-e5",
   "topic": "trig-further",
   "subtopic": "Addition formulae",

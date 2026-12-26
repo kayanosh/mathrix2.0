@@ -132,7 +132,7 @@ export const QUESTIONS: ALevelQuestion[] = [
   {
     id: `${topic}-e5`,
     topic,
-    subtopic: "Correlation",
+    subtopic: "Linear regression",
     set: "exam",
     marks: 7,
     calculator: false,

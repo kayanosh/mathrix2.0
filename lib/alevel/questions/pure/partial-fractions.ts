@@ -7,7 +7,7 @@ export const QUESTIONS: ALevelQuestion[] = [
   {
     id: `${topic}-w1`,
     topic,
-    subtopic: "Adding and subtracting algebraic fractions",
+    subtopic: "Simplifying algebraic fractions",
     set: "warm-up",
     marks: 2,
     calculator: false,

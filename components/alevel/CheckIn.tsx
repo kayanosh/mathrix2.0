@@ -13,13 +13,13 @@ import { loadALevelProgress, recordALevelAnswer } from "@/lib/alevel/progress";
 /** A whole year, one strand of it, or the GCSE work before it. */
 export type CheckInKind = "year" | "strand" | "gcse";
 
-/** What to say when every topic came out secure. */
+/** What to say when every question was right. One question a topic is a start, not proof the topic is secure. */
 function allRight(kind: CheckInKind, year: CheckInYear): string {
   if (kind === "gcse") return "You have the GCSE work A-level starts from. Go straight on to Year 12.";
-  if (kind === "strand") return "Every topic here is secure at Practice level. Try their exam-style questions next, then a mock paper.";
+  if (kind === "strand") return "You got every one right. Try the exam-style questions on these topics next, then a mock paper.";
   return year === 12
-    ? "Every Year 12 basic is secure. Go straight on to the Year 13 topics, or try a mock paper."
-    : "Every Year 13 topic is secure. Sit a full mock paper to check it holds up under time.";
+    ? "You have the Year 12 basics. Try the exam-style questions next, then a Year 12 mock paper."
+    : "You have the Year 13 basics. Try the exam-style questions next, then a full mock paper.";
 }
 
 /** The check-in: one question at a time, then where to start. */
@@ -79,7 +79,7 @@ export default function CheckIn({ items, year = 12, kind = "year" }: { items: Ch
         )}
         {result.secure.length > 0 && (
           <p className="mt-6 text-sm text-gray-600">
-            <span className="font-semibold text-green-700">Secure: </span>
+            <span className="font-semibold text-green-700">Right here: </span>
             {result.secure.map((t) => t.name).join(", ")}.
           </p>
         )}

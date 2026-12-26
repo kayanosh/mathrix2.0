@@ -113,7 +113,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     topic,
     subtopic: "Tree diagrams",
     set: "practice",
-    marks: 5,
+    marks: 3,
     calculator: true,
     question:
       "The probability that it rains on a Monday is 0.3. If it rains on a given day, the probability that it rains on the next day is 0.6. If it does not rain on a given day, the probability that it rains on the next day is 0.25. The tree diagram shows this information for Monday and Tuesday. Find the probability that it rains on exactly one of Monday and Tuesday.",

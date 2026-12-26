@@ -38,7 +38,8 @@ export const SECTIONS: SectionNotes = {
         "The term in $x^r$ in $(a + bx)^n$ is $\\binom{n}{r}a^{n-r}(bx)^r$, so you can find one coefficient without the whole expansion. In $(1 - 2x)^6$ the coefficient of $x^3$ is $\\binom{6}{3}(-2)^3 = 20 \\times (-8) = -160$.",
         "Another example: in $(2 + x)^7$ the term in $x^3$ is $\\binom{7}{3}(2^4)x^3 = 35 \\times 16x^3 = 560x^3$, so the coefficient is $560$.",
         "If a coefficient is given, set up an equation for the unknown. If the coefficient of $x^2$ in $(1 + kx)^6$ is $60$ and $k > 0$, then $\\binom{6}{2}k^2 = 15k^2 = 60$, so $k^2 = 4$ and $k = 2$.",
-        "For a product such as $(1 + 3x)(1 - x)^5$, expand $(1 - x)^5 = 1 - 5x + 10x^2 + \\dots$, then collect every way of making $x^2$: $1 \\times 10x^2 + 3x \\times (-5x) = -5x^2$, so the coefficient is $-5$.",
+        "For a product such as $(1 + 3x)(1 - x)^5$, expand $(1 - x)^5 = 1 - 5x + 10x^2 + \\dots$, then collect every way of making $x^2$: $1 \\times 10x^2 + 3x \\times (-5x) = -5x^2$, so the coefficient is $-5$. For $(1 + px)(1 - x)^5$ it is $10 - 5p$, so if you are told it is $-20$, then $p = 6$.",
+        "For a bracket such as $\\left(x^2 + \\dfrac{2}{x}\\right)^6$, write the general term and collect the powers of $x$: $\\binom{6}{r}(x^2)^{6 - r}\\left(\\dfrac{2}{x}\\right)^r$ has the power $x^{12 - 3r}$. The constant term needs $12 - 3r = 0$, so $r = 4$, and it is $\\binom{6}{4} \\times 2^4 = 15 \\times 16 = 240$.",
       ],
       watchOut:
         "The term in $x^r$ uses $\\binom{n}{r}$ and is the $(r + 1)$th term: the term in $x^3$ is the fourth term, so it needs $\\binom{n}{3}$, not $\\binom{n}{4}$.",
@@ -62,7 +63,8 @@ export const SECTIONS: SectionNotes = {
         "In any triangle with side $a$ opposite angle $A$, $a^2 = b^2 + c^2 - 2bc\\cos A$, where $b$ and $c$ are the two sides that meet at $A$. Use it when you know two sides and the angle between them, or all three sides.",
         "To find a side: with $b = 5$, $c = 7$ and $A = 60^\\circ$, $a^2 = 25 + 49 - 70\\cos 60^\\circ = 74 - 35 = 39$, so $a = \\sqrt{39} \\approx 6.24$.",
         "To find an angle, rearrange to $\\cos A = \\dfrac{b^2 + c^2 - a^2}{2bc}$. For sides $4, 5, 6$, the largest angle is opposite $6$: $\\cos A = \\dfrac{16 + 25 - 36}{40} = \\dfrac{1}{8}$, so $A \\approx 82.8^\\circ$.",
-        "A negative value of $\\cos A$ means the angle is obtuse, and $\\cos^{-1}$ gives it directly, so the cosine rule never has an ambiguous case. Keep unrounded values in your calculator until the final answer.",
+        "A negative value of $\\cos A$ means the angle is obtuse, and $\\cos^{-1}$ gives it directly, so there is only one answer when you find an angle from three sides. Keep unrounded values in your calculator until the final answer.",
+        "If you know two sides and an angle that is not between them, the cosine rule gives a quadratic in the third side. With $A = 60^\\circ$, $a = 7$ and $b = 8$: $49 = 64 + c^2 - 8c$, so $c^2 - 8c + 15 = 0$ and $c = 3$ or $c = 5$. Two positive roots mean two possible triangles.",
       ],
       watchOut:
         "Working out $(b^2 + c^2 - 2bc) \\times \\cos A$: the cosine only multiplies $2bc$. Find $2bc\\cos A$ first, then subtract it from $b^2 + c^2$.",
@@ -73,6 +75,7 @@ export const SECTIONS: SectionNotes = {
         "To find a side: if $A = 40^\\circ$, $a = 8$ and $B = 65^\\circ$, then $b = \\dfrac{8\\sin 65^\\circ}{\\sin 40^\\circ} \\approx 11.3$.",
         "Finding an angle can give two triangles, because $\\sin B = \\sin(180^\\circ - B)$. With $A = 30^\\circ$, $a = 6$ and $b = 10$: $\\sin B = \\dfrac{10\\sin 30^\\circ}{6} = \\dfrac{5}{6}$, so $B \\approx 56.4^\\circ$ or $B \\approx 123.6^\\circ$, and both work since $30^\\circ + 123.6^\\circ < 180^\\circ$.",
         "If the known angle is opposite the longer of the two known sides, the angle you find must be smaller than it, so it is acute and there is only one triangle.",
+        "To see when there are two triangles, take an acute angle $A$, the side $b$ next to it and the side $a$ opposite it. The shortest distance from $C$ to the line $AB$ is $b\\sin A$. So there are two triangles when $b\\sin A < a < b$, one right-angled triangle when $a = b\\sin A$, one triangle when $a \\geqslant b$, and none when $a < b\\sin A$.",
       ],
       watchOut:
         "Always test $180^\\circ - B$ as well as the calculator's value. Reject it only if, added to the angle you already know, it makes $180^\\circ$ or more, not just because it is obtuse.",
@@ -101,7 +104,8 @@ export const SECTIONS: SectionNotes = {
       points: [
         "Outside the function: $y = a\\sin x$ is a vertical stretch with scale factor $a$, so the amplitude is $|a|$; $y = \\sin x + d$ moves the graph up by $d$; $y = -\\sin x$ reflects it in the $x$-axis.",
         "Inside the function: $y = \\sin bx$ is a horizontal stretch with scale factor $\\dfrac{1}{b}$, so the period is $\\dfrac{360^\\circ}{b}$ (for $y = \\cos 3x$ it is $120^\\circ$); $y = \\sin(x + c)$ is a translation of $c$ to the left; $y = \\sin(-x)$ reflects in the $y$-axis.",
-        "Track key points through the change. For $y = 2\\cos(x + 30^\\circ)$ with $0^\\circ \\leq x \\leq 360^\\circ$: the minimum is where $x + 30^\\circ = 180^\\circ$, at $(150^\\circ, -2)$; the maximum is where $x + 30^\\circ = 360^\\circ$, at $(330^\\circ, 2)$; and the $y$-intercept is $2\\cos 30^\\circ = \\sqrt{3}$.",
+        "Track key points through the change. For $y = \\cos(x + 30^\\circ)$ with $0^\\circ \\leq x \\leq 360^\\circ$: the minimum is where $x + 30^\\circ = 180^\\circ$, at $(150^\\circ, -1)$; the maximum is where $x + 30^\\circ = 360^\\circ$, at $(330^\\circ, 1)$; and the $y$-intercept is $\\cos 30^\\circ = \\dfrac{\\sqrt{3}}{2}$.",
+        "$y = \\tan bx$ has period $\\dfrac{180^\\circ}{b}$, and its asymptotes move too. $y = \\tan 2x$ has period $90^\\circ$ and asymptotes where $2x = 90^\\circ, 270^\\circ, \\dots$, so for $0^\\circ \\leqslant x \\leqslant 360^\\circ$ they are $x = 45^\\circ$, $135^\\circ$, $225^\\circ$ and $315^\\circ$.",
       ],
       watchOut:
         "Changes inside the bracket do the opposite of what they look like: $y = \\sin(x - 45^\\circ)$ moves $45^\\circ$ to the right, and $y = \\sin 3x$ has period $120^\\circ$, not $1080^\\circ$.",
@@ -169,6 +173,7 @@ export const SECTIONS: SectionNotes = {
         "A vector has size and direction; a scalar has only size. Vectors are printed in bold, $\\mathbf{a}$, underlined when handwritten, or written $\\overrightarrow{AB}$ for the vector from $A$ to $B$. $2\\mathbf{i} - 3\\mathbf{j}$ is the same as the column vector with $2$ on top and $-3$ underneath.",
         "Add, subtract and multiply by a scalar one component at a time. With $\\mathbf{a} = 2\\mathbf{i} + 3\\mathbf{j}$ and $\\mathbf{b} = \\mathbf{i} - 4\\mathbf{j}$, $2\\mathbf{a} - \\mathbf{b} = 4\\mathbf{i} + 6\\mathbf{j} - \\mathbf{i} + 4\\mathbf{j} = 3\\mathbf{i} + 10\\mathbf{j}$.",
         "Joining routes end to end gives the triangle law: $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$. The vector $-\\mathbf{a}$ has the same size as $\\mathbf{a}$ but the opposite direction, so $\\overrightarrow{BA} = -\\overrightarrow{AB}$.",
+        "The parallelogram law gives the same sum. If $\\mathbf{a}$ and $\\mathbf{b}$ are two sides of a parallelogram from the same corner, the diagonal from that corner is $\\mathbf{a} + \\mathbf{b}$. The other diagonal, from the end of $\\mathbf{b}$ to the end of $\\mathbf{a}$, is $\\mathbf{a} - \\mathbf{b}$.",
         "Vectors are parallel when one is a scalar multiple of the other: $6\\mathbf{i} - 9\\mathbf{j} = 3(2\\mathbf{i} - 3\\mathbf{j})$, so these two are parallel.",
       ],
       watchOut:
@@ -198,6 +203,7 @@ export const SECTIONS: SectionNotes = {
         "Write each vector you need as a route through known vectors. In triangle $OAB$ with $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$, the midpoint $M$ of $AB$ has $\\overrightarrow{OM} = \\mathbf{a} + \\dfrac{1}{2}(\\mathbf{b} - \\mathbf{a}) = \\dfrac{1}{2}\\mathbf{a} + \\dfrac{1}{2}\\mathbf{b}$.",
         "To show three points are collinear, show two of the vectors between them are parallel and share a point. For $A(1, 2)$, $B(3, 5)$ and $C(7, 11)$: $\\overrightarrow{AB} = 2\\mathbf{i} + 3\\mathbf{j}$ and $\\overrightarrow{BC} = 4\\mathbf{i} + 6\\mathbf{j} = 2\\overrightarrow{AB}$.",
         "If $\\mathbf{a}$ and $\\mathbf{b}$ are not parallel and $\\lambda\\mathbf{a} + \\mu\\mathbf{b} = 3\\mathbf{a} - 2\\mathbf{b}$, then $\\lambda = 3$ and $\\mu = -2$. So to find where two lines cross, write the vector to the crossing point two ways, with an unknown in each, and equate the coefficients of $\\mathbf{a}$ and of $\\mathbf{b}$.",
+        "Example: in triangle $OAB$, $M$ and $N$ are the midpoints of $OA$ and $OB$, and $AN$ and $BM$ meet at $X$. Along $AN$, $\\overrightarrow{OX} = \\mathbf{a} + s\\left(\\dfrac{1}{2}\\mathbf{b} - \\mathbf{a}\\right)$, and along $BM$, $\\overrightarrow{OX} = \\mathbf{b} + t\\left(\\dfrac{1}{2}\\mathbf{a} - \\mathbf{b}\\right)$. Equating coefficients, $1 - s = \\dfrac{1}{2}t$ and $\\dfrac{1}{2}s = 1 - t$, so $s = t = \\dfrac{2}{3}$ and $\\overrightarrow{OX} = \\dfrac{1}{3}\\mathbf{a} + \\dfrac{1}{3}\\mathbf{b}$.",
       ],
       watchOut:
         "Showing $\\overrightarrow{AB}$ and $\\overrightarrow{BC}$ are parallel is not enough to prove collinearity: you must also say they share the point $B$, so $A$, $B$ and $C$ lie on one straight line.",
@@ -207,7 +213,8 @@ export const SECTIONS: SectionNotes = {
         "Displacement, velocity, acceleration and force are vectors; distance and speed are scalars. Speed is the magnitude of the velocity: a velocity of $(4\\mathbf{i} - \\mathbf{j})$ km h$^{-1}$ gives speed $\\sqrt{17} \\approx 4.12$ km h$^{-1}$.",
         "At constant velocity $\\mathbf{v}$, the position after time $t$ is $\\mathbf{r} = \\mathbf{r}_0 + t\\mathbf{v}$, where $\\mathbf{r}_0$ is the start. A ship starting at $(2\\mathbf{i} + 3\\mathbf{j})$ km with velocity $(4\\mathbf{i} - \\mathbf{j})$ km h$^{-1}$ is at $2\\mathbf{i} + 3\\mathbf{j} + 3(4\\mathbf{i} - \\mathbf{j}) = 14\\mathbf{i}$ km after $3$ hours.",
         "The resultant of several forces is their sum, and an object in equilibrium has resultant zero. If $\\mathbf{F}_1 = (3\\mathbf{i} + 2\\mathbf{j})$ N, $\\mathbf{F}_2 = (-5\\mathbf{i} + 4\\mathbf{j})$ N and the three forces balance, then $\\mathbf{F}_3 = -(\\mathbf{F}_1 + \\mathbf{F}_2) = (2\\mathbf{i} - 6\\mathbf{j})$ N.",
-        "When $\\mathbf{i}$ points east and $\\mathbf{j}$ north, a sketch turns a vector into a bearing: $3\\mathbf{i} + 3\\mathbf{j}$ is on a bearing of $045^\\circ$.",
+        "When $\\mathbf{i}$ points east and $\\mathbf{j}$ north, a sketch turns a vector into a bearing. $5\\mathbf{i} - 12\\mathbf{j}$ points east and south, at $\\tan^{-1}\\dfrac{12}{5} = 67.4^\\circ$ below east, so its bearing is $90^\\circ + 67.4^\\circ = 157.4^\\circ$.",
+        "Going back from a bearing, a distance $d$ on a bearing of $\\theta$ is $d\\sin\\theta\\,\\mathbf{i} + d\\cos\\theta\\,\\mathbf{j}$. So $10$ km on a bearing of $150^\\circ$ is $10\\sin 150^\\circ\\,\\mathbf{i} + 10\\cos 150^\\circ\\,\\mathbf{j} = 5\\mathbf{i} - 5\\sqrt{3}\\,\\mathbf{j}$.",
       ],
       watchOut:
         "Leaving out the starting position: the position after $t$ hours is $\\mathbf{r}_0 + t\\mathbf{v}$, not just $t\\mathbf{v}$, unless the object starts at the origin.",
@@ -232,6 +239,7 @@ export const SECTIONS: SectionNotes = {
         "Write roots and fractions as powers first: $y = \\dfrac{4}{\\sqrt{x}} = 4x^{-\\frac{1}{2}}$ gives $\\dfrac{dy}{dx} = -2x^{-\\frac{3}{2}}$.",
         "Expand brackets and split fractions before differentiating: $(x + 2)(x - 5) = x^2 - 3x - 10$ gives $2x - 3$, and $\\dfrac{x^2 + 3}{x} = x + 3x^{-1}$ gives $1 - 3x^{-2}$.",
         "$\\dfrac{dy}{dx}$ or $f'(x)$ is the gradient function; substitute a value of $x$ for the gradient there. For $y = x^3 - 4x$ at $x = 2$, the gradient is $3(2)^2 - 4 = 8$.",
+        "$\\dfrac{dy}{dx}$ is also the rate of change of $y$ with respect to $x$. If a tank holds $V = 200 - 12t + t^2$ litres after $t$ minutes, for $0 \\leqslant t \\leqslant 6$, then $\\dfrac{dV}{dt} = 2t - 12$. When $t = 2$ this is $-8$, so the volume is falling at $8$ litres per minute.",
       ],
       watchOut:
         "Differentiating the top and bottom of a fraction separately: $\\dfrac{x^2 + 3}{x}$ does not give $\\dfrac{2x}{1}$. Split it into $x + 3x^{-1}$ first, and expand any product of brackets.",
@@ -242,6 +250,7 @@ export const SECTIONS: SectionNotes = {
         "Method: find the $y$-coordinate if it is not given, find the gradient from $\\dfrac{dy}{dx}$, then use $y - y_1 = m(x - x_1)$. For $y = x^3 - 2x$ at $x = 1$: $y = -1$ and $\\dfrac{dy}{dx} = 3x^2 - 2 = 1$, so the tangent is $y = x - 2$ and the normal is $y = -x$.",
         "Questions often ask for the form $ax + by + c = 0$ with integers $a$, $b$, $c$. The normal with gradient $-\\dfrac{1}{4}$ through $(2, 3)$ is $y - 3 = -\\dfrac{1}{4}(x - 2)$, which becomes $x + 4y - 14 = 0$.",
         "To find where the gradient has a given value, set $\\dfrac{dy}{dx}$ equal to it and solve for $x$, then find $y$ from the curve's equation.",
+        "To find where a tangent meets the curve again, set the two equations equal. The tangent touches at $x = a$, so $(x - a)^2$ is a factor. For $y = x^3 - 2x$ and its tangent $y = x - 2$ at $x = 1$: $x^3 - 3x + 2 = (x - 1)^2(x + 2) = 0$, so they meet again at $(-2, -4)$. For the area of a triangle made with the axes, find where the line crosses each axis.",
       ],
       watchOut:
         "The normal's gradient is the negative reciprocal of the tangent's: if the tangent's gradient is $4$, the normal's is $-\\dfrac{1}{4}$, not $-4$ or $\\dfrac{1}{4}$.",
@@ -257,9 +266,10 @@ export const SECTIONS: SectionNotes = {
     },
     "Stationary points and the second derivative": {
       points: [
-        "A stationary point is where $\\dfrac{dy}{dx} = 0$. Differentiating again gives the second derivative $\\dfrac{d^2y}{dx^2}$, or $f''(x)$: if it is positive the point is a minimum, and if negative a maximum.",
+        "A stationary point is where $\\dfrac{dy}{dx} = 0$. Differentiating again gives the second derivative $\\dfrac{d^2y}{dx^2}$, or $f''(x)$, which is the rate of change of the gradient. At a stationary point, if it is positive the point is a minimum, and if negative a maximum.",
         "Example: $y = x^3 - 3x^2 - 9x + 5$ gives $\\dfrac{dy}{dx} = 3x^2 - 6x - 9 = 3(x - 3)(x + 1) = 0$, so $x = 3$ or $x = -1$. Then $\\dfrac{d^2y}{dx^2} = 6x - 6$ is $12$ at $x = 3$, a minimum at $(3, -22)$, and $-12$ at $x = -1$, a maximum at $(-1, 10)$.",
         "If $\\dfrac{d^2y}{dx^2} = 0$ the test fails, so check the sign of the gradient just either side. For $y = x^3$ at $x = 0$ the gradient is positive on both sides, so it is a point of inflection; for $y = x^4$ at $x = 0$ the gradient goes from negative to positive, so it is a minimum.",
+        "Use the stationary points to sketch the curve and to count solutions. $y = x^3 - 3x^2 - 9x + 5$ goes up to its maximum at $(-1, 10)$, down to its minimum at $(3, -22)$, then up again, so the line $y = k$ meets it three times when $-22 < k < 10$.",
       ],
       watchOut:
         "Stopping at the $x$-values: a stationary point needs both coordinates, so substitute each $x$ into the curve's equation for $y$, not into $\\dfrac{dy}{dx}$, which would just give $0$.",
@@ -348,7 +358,7 @@ export const SECTIONS: SectionNotes = {
         "Transformations move the key features: $y = e^x - 4$ has asymptote $y = -4$, meets the $y$-axis at $-3$ and crosses the $x$-axis where $e^x = 4$, at $x = \\ln 4$.",
       ],
       watchOut:
-        "Using $e^0 = 0$: in fact $e^0 = 1$, so $y = 2e^x + 1$ meets the $y$-axis at $3$, and its asymptote is $y = 1$, not $y = 0$.",
+        "Using $e^0 = 0$: in fact $e^0 = 1$, so $y = e^x + 1$ meets the $y$-axis at $2$, and its asymptote is $y = 1$, not $y = 0$.",
     },
     "Logarithms and the laws of logarithms": {
       points: [
@@ -393,6 +403,7 @@ export const SECTIONS: SectionNotes = {
         "In the model $y = Ae^{kt}$, $A$ is the value when $t = 0$; $k > 0$ means growth and $k < 0$ means decay. The rate of change is $\\dfrac{dy}{dt} = kAe^{kt} = ky$, so it is proportional to the amount present.",
         "Example: a population $P = 200e^{0.05t}$ after $t$ years starts at $200$, and when $t = 10$, $P = 200e^{0.5} \\approx 330$. It doubles when $e^{0.05t} = 2$, at $t = \\dfrac{\\ln 2}{0.05} \\approx 13.9$ years, and at $t = 10$ it is growing at $\\dfrac{dP}{dt} = 10e^{0.5} \\approx 16.5$ per year.",
         "To find the constants from data, use the value at $t = 0$ for $A$, then another reading for $k$: if $y = 50$ at $t = 0$ and $y = 80$ at $t = 4$, then $50e^{4k} = 80$, so $k = \\dfrac{1}{4}\\ln 1.6 \\approx 0.118$.",
+        "Some models have an added constant. In $\\theta = 20 + 65e^{-0.04t}$, $e^{-0.04t}$ gets close to $0$ as $t$ gets large, so the temperature gets close to $20$. The starting value is $20 + 65 = 85$, not $65$. This improves on $\\theta = 85e^{-0.04t}$, which would cool to $0$, below room temperature.",
         "Questions often ask for a limitation: real growth cannot go on forever (a population runs out of food or space), so predictions far outside the data are unreliable.",
       ],
       watchOut:

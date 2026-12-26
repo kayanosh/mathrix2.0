@@ -298,6 +298,26 @@
   "source": "ai-checked"
  },
  {
+  "id": "vectors-2d-p13",
+  "topic": "vectors-2d",
+  "subtopic": "Modelling with vectors",
+  "set": "practice",
+  "marks": 4,
+  "calculator": true,
+  "question": "The unit vectors $\\mathbf{i}$ and $\\mathbf{j}$ point due east and due north. Position vectors are given relative to a lighthouse. A ship sails in a straight line from the point $A$, with position vector $(3\\mathbf{i} + 8\\mathbf{j})$ km, to the point $B$, with position vector $(-2\\mathbf{i} - \\mathbf{j})$ km. Find the bearing on which the ship sails, in degrees to 1 decimal place.",
+  "answer": "$209.1$°. $\\overrightarrow{AB} = -5\\mathbf{i} - 9\\mathbf{j}$, which points west and south. $\\tan^{-1}\\dfrac{5}{9} = 29.1^\\circ$, so the bearing is $180^\\circ + 29.1^\\circ$.",
+  "accept": {
+   "kind": "number",
+   "value": 209.05460409907715,
+   "dp": 1
+  },
+  "check": {
+   "kind": "value",
+   "expr": "270 - atan(9/5)*180/pi"
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "vectors-2d-e5",
   "topic": "vectors-2d",
   "subtopic": "Vector notation",
@@ -503,7 +523,7 @@
    "trig-y12"
   ],
   "set": "challenge",
-  "marks": 7,
+  "marks": 6,
   "calculator": false,
   "question": "The vectors $\\mathbf{p}$ and $\\mathbf{q}$ satisfy $|\\mathbf{p}| = 9$, $|\\mathbf{q}| = 7$ and $|\\mathbf{p} + \\mathbf{q}| = 14$. Find the value of $|\\mathbf{p} - \\mathbf{q}|$.",
   "answer": "$8$. $\\mathbf{p} + \\mathbf{q}$ and $\\mathbf{p} - \\mathbf{q}$ are the diagonals of a parallelogram with sides $9$ and $7$. If the angle between the sides is $\\theta$, the cosine rule gives $|\\mathbf{p} - \\mathbf{q}|^2 = 130 - 126\\cos\\theta$ and $14^2 = 130 - 126\\cos(180^\\circ - \\theta) = 130 + 126\\cos\\theta$. Adding, $|\\mathbf{p} - \\mathbf{q}|^2 = 260 - 196 = 64$.",

@@ -601,8 +601,8 @@
   "set": "exam",
   "marks": 9,
   "calculator": true,
-  "question": "The table shows the lengths, $x$ cm, of 80 fish caught in a lake. Use linear interpolation throughout this question. (a) Estimate the median length. (b) Estimate the lower quartile and the upper quartile. (c) Use the quartiles to describe the skewness of the lengths, giving a reason. (d) A fish of length 33 cm is at the $k$th percentile of these lengths. Estimate the value of $k$. Give your answer to (d) as your answer.",
-  "answer": "$85$: about $52 + \\dfrac{33 - 25}{10} \\times 20 = 68$ fish are shorter than 33 cm, and $\\dfrac{68}{80} \\times 100 = 85$. (a) $20 + \\dfrac{40 - 28}{24} \\times 5 = 22.5$ cm. (b) $Q_1 = 15 + \\dfrac{20 - 8}{20} \\times 5 = 18$ cm and $Q_3 = 25 + \\dfrac{60 - 52}{20} \\times 10 = 29$ cm. (c) Positive skew, because $Q_3 - Q_2 = 6.5$ is greater than $Q_2 - Q_1 = 4.5$.",
+  "question": "The table shows the lengths, $x$ cm, of 80 fish caught in a lake. Use linear interpolation throughout this question. (a) Estimate the median length. (b) Estimate the lower quartile and the upper quartile. (c) Use the quartiles to decide whether the lengths are spread symmetrically about the median, giving a reason. (d) A fish of length 33 cm is at the $k$th percentile of these lengths. Estimate the value of $k$. Give your answer to (d) as your answer.",
+  "answer": "$85$: about $52 + \\dfrac{33 - 25}{10} \\times 20 = 68$ fish are shorter than 33 cm, and $\\dfrac{68}{80} \\times 100 = 85$. (a) $20 + \\dfrac{40 - 28}{24} \\times 5 = 22.5$ cm. (b) $Q_1 = 15 + \\dfrac{20 - 8}{20} \\times 5 = 18$ cm and $Q_3 = 25 + \\dfrac{60 - 52}{20} \\times 10 = 29$ cm. (c) They are not symmetrical, because $Q_3 - Q_2 = 6.5$ is greater than $Q_2 - Q_1 = 4.5$: the lengths above the median are more spread out.",
   "accept": {
    "kind": "number",
    "value": 85
@@ -751,6 +751,24 @@
   "check": {
    "kind": "value",
    "expr": "(10/8*62 - 55)/(10/8 - 1)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-measures-e15",
+  "topic": "data-measures",
+  "subtopic": "Variance and standard deviation",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "The times, in minutes, that 20 people took to finish a fun run had mean 12 and standard deviation 3. The organisers then found that two of these people had taken a short cut, so their times were removed. The other 18 times have mean 12.5 and variance 7.25. Find the two times that were removed, in minutes.",
+  "answer": "$6, 9$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "6",
+    "9"
+   ]
   },
   "source": "ai-checked"
  },

@@ -844,8 +844,8 @@
   "set": "exam",
   "marks": 7,
   "calculator": true,
-  "question": "The times, in seconds, that 15 people can balance on one leg, in order, are 22, 24, 25, 27, 28, 29, 30, 31, 33, 34, 35, 36, 38, 40 and 47. For these times, $\\sum x = 479$ and $\\sum x^2 = 15919$. (a) Rule 1: an outlier is more than 1.5 times the interquartile range beyond the nearer quartile. Show that rule 1 gives no outliers. (b) Rule 2: an outlier is more than 2 standard deviations from the mean. Find the value above which a time is an outlier under rule 2, in seconds, to 3 significant figures. (c) Hence show that rule 2 gives exactly one outlier. Give your answer to (b) as your answer.",
-  "answer": "$44.8$ seconds (3 s.f.): the mean is $\\dfrac{479}{15} = 31.93$, $\\sigma = \\sqrt{\\dfrac{15919}{15} - \\left(\\dfrac{479}{15}\\right)^2} = 6.445$, and $31.93 + 2 \\times 6.445 = 44.8$. (a) $Q_1 = 27$ and $Q_3 = 36$, so the limits are $27 - 13.5 = 13.5$ and $36 + 13.5 = 49.5$, and every time is between them. (c) $47 > 44.8$, but no other time is. The lower limit is $31.93 - 12.89 = 19.0$, and no time is below it. So 47 is the only outlier.",
+  "question": "The times, in seconds, that 15 people can balance on one leg, in order, are 22, 24, 25, 27, 28, 29, 30, 31, 33, 34, 35, 36, 38, 40 and 47. For these times, $\\sum x = 479$ and $\\sum x^2 = 15919$. (a) Rule 1: an outlier is more than 1.5 times the interquartile range beyond the nearer quartile. Show that rule 1 gives no outliers. (b) Rule 2: an outlier is more than 2 standard deviations from the mean, where the standard deviation is found by dividing by $n$. Find the value above which a time is an outlier under rule 2, in seconds, to 3 significant figures. (c) Hence show that rule 2 gives exactly one outlier. Give your answer to (b) as your answer.",
+  "answer": "$44.8$ seconds (3 s.f.): the mean is $\\dfrac{479}{15} = 31.93$, $\\sigma = \\sqrt{\\dfrac{15919}{15} - \\left(\\dfrac{479}{15}\\right)^2} = 6.444$, and $31.93 + 2 \\times 6.444 = 44.8$. (a) $Q_1 = 27$ and $Q_3 = 36$, so the limits are $27 - 13.5 = 13.5$ and $36 + 13.5 = 49.5$, and every time is between them. (c) $47 > 44.8$, but no other time is. The lower limit is $31.93 - 12.89 = 19.0$, and no time is below it. So 47 is the only outlier.",
   "accept": {
    "kind": "number",
    "value": 44.82191570516755,
@@ -887,8 +887,8 @@
   "set": "exam",
   "marks": 7,
   "calculator": true,
-  "question": "The box plot shows the journey times of 120 commuters. (a) Describe the skewness of the journey times, giving a reason. (b) An outlier is a value more than 1.5 times the interquartile range beyond the nearer quartile. Show that there are no outliers. (c) Write down the number of commuters you would expect to have a journey time between the lower quartile and the median. (d) Assume that the times between the lower quartile and the median are evenly spread. Estimate the number of commuters with a journey time between 22 minutes and 40 minutes. Give your answer to (d) as your answer.",
-  "answer": "$48$ commuters: $\\dfrac{25 - 22}{25 - 20} \\times 30 = 18$ between 22 and 25 minutes, and $30$ between the median, 25, and the upper quartile, 40. (a) Positive skew, because $Q_3 - Q_2 = 15$ is greater than $Q_2 - Q_1 = 5$. (b) The interquartile range is $20$, so the limits are $20 - 30 = -10$ and $40 + 30 = 70$. The times go from 5 to 65 minutes, so none is an outlier. (c) $\\dfrac{1}{4} \\times 120 = 30$.",
+  "question": "The box plot shows the journey times of 120 commuters. (a) Use the quartiles to decide whether the journey times are spread symmetrically about the median, giving a reason. (b) An outlier is a value more than 1.5 times the interquartile range beyond the nearer quartile. Show that there are no outliers. (c) Write down the number of commuters you would expect to have a journey time between the lower quartile and the median. (d) Assume that the times between the lower quartile and the median are evenly spread. Estimate the number of commuters with a journey time between 22 minutes and 40 minutes. Give your answer to (d) as your answer.",
+  "answer": "$48$ commuters: $\\dfrac{25 - 22}{25 - 20} \\times 30 = 18$ between 22 and 25 minutes, and $30$ between the median, 25, and the upper quartile, 40. (a) They are not symmetrical, because $Q_3 - Q_2 = 15$ is greater than $Q_2 - Q_1 = 5$: the times above the median are more spread out. (b) The interquartile range is $20$, so the limits are $20 - 30 = -10$ and $40 + 30 = 70$. The times go from 5 to 65 minutes, so none is an outlier. (c) $\\dfrac{1}{4} \\times 120 = 30$.",
   "accept": {
    "kind": "number",
    "value": 48
@@ -1071,8 +1071,8 @@
   "set": "exam",
   "marks": 9,
   "calculator": true,
-  "question": "The cumulative frequency graph shows the lifetimes of a random sample of 160 light bulbs. (a) Use the graph to estimate the median and the interquartile range of the lifetimes. (b) An outlier is a value more than 1.5 times the interquartile range beyond the nearer quartile. Show that there are no outliers. (c) Describe the skewness of the lifetimes, giving a reason. (d) The makers claim that at least 90% of their bulbs last longer than 600 hours. Show that the sample supports this claim. (e) A hotel buys 640 of these bulbs. Estimate the number of them that will last longer than 1400 hours. Give your answer to (e) as your answer.",
-  "answer": "$60$ bulbs, from $\\dfrac{160 - 145}{160} \\times 640$. (a) The median is $950$ hours. $Q_1 = 800$ and $Q_3 = 1200$, so the interquartile range is $400$ hours. (b) The limits are $800 - 600 = 200$ and $1200 + 600 = 1800$ hours. All the lifetimes are between 400 and 1600 hours. (c) Positive skew, because $Q_3 - Q_2 = 250$ is greater than $Q_2 - Q_1 = 150$. (d) $\\dfrac{160 - 10}{160} \\times 100 = 93.75$, so about 94% last longer than 600 hours, which is more than 90%.",
+  "question": "The cumulative frequency graph shows the lifetimes of a random sample of 160 light bulbs. (a) Use the graph to estimate the median and the interquartile range of the lifetimes. (b) An outlier is a value more than 1.5 times the interquartile range beyond the nearer quartile. Show that there are no outliers. (c) Use the quartiles to decide whether the lifetimes are spread symmetrically about the median, giving a reason. (d) The makers claim that at least 90% of their bulbs last longer than 600 hours. Show that the sample supports this claim. (e) A hotel buys 640 of these bulbs. Estimate the number of them that will last longer than 1400 hours. Give your answer to (e) as your answer.",
+  "answer": "$60$ bulbs, from $\\dfrac{160 - 145}{160} \\times 640$. (a) The median is $950$ hours. $Q_1 = 800$ and $Q_3 = 1200$, so the interquartile range is $400$ hours. (b) The limits are $800 - 600 = 200$ and $1200 + 600 = 1800$ hours. All the lifetimes are between 400 and 1600 hours. (c) They are not symmetrical, because $Q_3 - Q_2 = 250$ is greater than $Q_2 - Q_1 = 150$: the lifetimes above the median are more spread out. (d) $\\dfrac{160 - 10}{160} \\times 100 = 93.75$, so about 94% last longer than 600 hours, which is more than 90%.",
   "accept": {
    "kind": "number",
    "value": 60,
@@ -1329,6 +1329,22 @@
     60,
     61
    ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "data-presentation-e16",
+  "topic": "data-presentation",
+  "subtopic": "Histograms",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "A histogram shows the times, $t$ minutes, that 180 people waited at a clinic. The classes are $0 \\leqslant t < 10$, $10 \\leqslant t < 15$, $15 \\leqslant t < 20$ and $20 \\leqslant t < 40$. The bar for $10 \\leqslant t < 15$ is twice as tall as the bar for $0 \\leqslant t < 10$. The bar for $15 \\leqslant t < 20$ is three times as tall as the bar for $0 \\leqslant t < 10$. The bar for $20 \\leqslant t < 40$ is half as tall as the bar for $0 \\leqslant t < 10$. Estimate the number of people who waited longer than the mean time. Give your answer to the nearest whole number.",
+  "answer": "$83$ people. If the first bar has height $h$, the areas of the bars are $10h$, $5 \\times 2h = 10h$, $5 \\times 3h = 15h$ and $20 \\times \\dfrac{h}{2} = 10h$, a total of $45h$. So $45h = 180$, $h = 4$ and the frequencies are 40, 40, 60 and 40. Using midpoints, the estimated mean is $\\dfrac{40 \\times 5 + 40 \\times 12.5 + 60 \\times 17.5 + 40 \\times 30}{180} = \\dfrac{2950}{180} = 16.4$ minutes. This is in the class $15 \\leqslant t < 20$, so the number above it is about $\\dfrac{20 - 16.39}{5} \\times 60 + 40 = 83.3$.",
+  "accept": {
+   "kind": "number",
+   "value": 83,
+   "tolerance": 0.5
   },
   "source": "ai-checked"
  },

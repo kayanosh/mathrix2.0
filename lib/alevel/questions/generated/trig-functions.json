@@ -384,6 +384,30 @@
   "source": "ai-checked"
  },
  {
+  "id": "trig-functions-p13",
+  "topic": "trig-functions",
+  "subtopic": "Inverse trigonometric functions",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "(a) Sketch the graph of $y = \\arccos x$, where $y$ is in radians. Show the exact coordinates of its two end points and of the point where it crosses the $y$-axis. (b) The curve $y = \\arccos x$ is stretched by scale factor $3$ parallel to the $x$-axis, and then translated by $\\dfrac{\\pi}{2}$ units in the negative $y$-direction. Find the exact coordinates of the two end points of the new curve. Give your answer to (b) as your answer.",
+  "answer": "$\\left(-3, \\dfrac{\\pi}{2}\\right)$, $\\left(3, -\\dfrac{\\pi}{2}\\right)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "-3",
+     "pi/2"
+    ],
+    [
+     "3",
+     "-pi/2"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "trig-functions-e5",
   "topic": "trig-functions",
   "subtopic": "Secant, cosecant and cotangent",

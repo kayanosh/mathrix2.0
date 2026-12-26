@@ -362,6 +362,105 @@
   "source": "ai-checked"
  },
  {
+  "id": "numerical-methods-p14",
+  "topic": "numerical-methods",
+  "subtopic": "The trapezium rule",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "The diagram shows the curve $y = \\dfrac{60}{x + 2}$ for $0 \\leqslant x \\leqslant 4$. The shaded region $R$ is bounded by the curve, the coordinate axes and the line $x = 4$. $R$ is divided into 4 strips of equal width, and rectangles are used to find two limits that the area of $R$ must lie between. (a) Explain why a rectangle whose height is the value of $y$ at the left-hand side of its strip has a greater area than the strip. (b) Find the lower limit and the upper limit for the area of $R$. (c) State how the method could be changed to bring the two limits closer together. Give the two limits in (b) as your answer.",
+  "answer": "$57$, $77$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "57",
+    "77"
+   ]
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -0.6,
+    4.8
+   ],
+   "yRange": [
+    -4,
+    36
+   ],
+   "curves": [
+    {
+     "expr": "60/(x + 2)",
+     "domain": [
+      0,
+      4
+     ]
+    }
+   ],
+   "shade": {
+    "curve": 0,
+    "from": 0,
+    "toX": 4
+   },
+   "ticks": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "numerical-methods-p15",
+  "topic": "numerical-methods",
+  "subtopic": "Iteration",
+  "set": "practice",
+  "marks": 6,
+  "calculator": false,
+  "question": "The diagram shows the line $y = x$ and the curve $y = g(x)$, where $g(x) = 4 - \\dfrac{x^2}{9}$, for $x \\geqslant 0$. The iteration $x_{n+1} = g(x_n)$ is used with $x_0 = 1$, which is marked on the $x$-axis. (a) On a copy of the diagram, draw lines to show how the iteration gives $x_1$, $x_2$ and $x_3$, and mark these values on the $x$-axis. (b) State whether your diagram is a staircase or a cobweb. (c) The iteration converges to a number $\\alpha$. Use algebra to find the exact value of $\\alpha$. Give your answer to (c) as your answer.",
+  "answer": "$3$. (a) Go up from $x_0$ to the curve, across to the line $y = x$, down to the curve, across to the line, up to the curve and across to the line. The values where the path meets the line are $x_1 \\approx 3.89$, $x_2 \\approx 2.32$ and $x_3 \\approx 3.40$. (b) A cobweb, because the path goes round the point where the line and the curve meet. (c) $\\alpha = 4 - \\dfrac{\\alpha^2}{9}$ gives $\\alpha^2 + 9\\alpha - 36 = 0$, so $(\\alpha - 3)(\\alpha + 12) = 0$, and $\\alpha$ is positive",
+  "accept": {
+   "kind": "number",
+   "value": 3
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(-9 + sqrt(81 + 144))/2"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -0.5,
+    5.6
+   ],
+   "yRange": [
+    -0.6,
+    5
+   ],
+   "curves": [
+    {
+     "expr": "x",
+     "label": "y = x",
+     "domain": [
+      0,
+      4.8
+     ]
+    },
+    {
+     "expr": "4 - x^2/9",
+     "label": "y = g(x)",
+     "domain": [
+      0,
+      5.4
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 0,
+     "label": "x₀"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "numerical-methods-e5",
   "topic": "numerical-methods",
   "subtopic": "Applications to modelling",

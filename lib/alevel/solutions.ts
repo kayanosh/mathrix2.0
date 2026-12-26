@@ -19,6 +19,7 @@ import { solutionAgrees } from "@/lib/alevel/agree";
 import { alevelTopicById } from "@/lib/alevel/syllabus";
 import { describeALevelPicture } from "@/lib/alevel/diagram";
 import type { ALevelQuestion } from "@/lib/alevel/question";
+import CHECKED from "@/lib/alevel/checked-solutions.json";
 
 const TABLE = "tutor_lesson_cache";
 const KIND = "alevel_solution";
@@ -61,7 +62,26 @@ export function readSolution(value: unknown): ALevelSolution | null {
   return { ...(v as ALevelSolution), steps: v.steps.map((step) => repairLatex(String(step))), finalAnswer: repairLatex(v.finalAnswer) };
 }
 
+/**
+ * Working that ships with the code (checked-solutions.json, written by
+ * scripts/keep-alevel-drafts.ts keep --in-code): for a question whose wording
+ * changed, so its new working goes live with it and the old one, still saved, is
+ * never shown beside it.
+ */
+const IN_CODE = CHECKED as Record<string, Omit<ALevelSolution, "questionId">>;
+
+export function newerSolution(inCode: ALevelSolution | null, saved: ALevelSolution | null): ALevelSolution | null {
+  if (!inCode || !saved) return inCode ?? saved;
+  return Date.parse(saved.writtenAt) > Date.parse(inCode.writtenAt) ? saved : inCode;
+}
+
+/** A question's worked solution: the saved one, or the one in the code where that is newer. */
 export async function loadSolution(questionId: string): Promise<ALevelSolution | null> {
+  const inCode = readSolution(IN_CODE[questionId] ? { ...IN_CODE[questionId], questionId } : null);
+  return newerSolution(inCode, await loadSaved(questionId));
+}
+
+async function loadSaved(questionId: string): Promise<ALevelSolution | null> {
   try {
     const { data, error } = await supabaseAdmin.from(TABLE).select("lesson_json").eq("cache_key", solutionKey(questionId)).maybeSingle();
     return error || !data ? null : readSolution(data.lesson_json);

@@ -225,7 +225,7 @@
   "topic": "applications-forces",
   "subtopic": "Connected particles",
   "set": "warm-up",
-  "marks": 3,
+  "marks": 5,
   "calculator": true,
   "question": "A particle $A$ of mass $4$ kg is on a smooth plane inclined at $30^\\circ$ to the horizontal. It is attached to a light inextensible string, which passes up a line of greatest slope and over a small smooth pulley at the top of the plane. A particle $B$ of mass $3$ kg hangs freely from the other end of the string. The diagram shows the forces on $A$. The system is released from rest with the string taut. Taking $g = 9.8$ m s⁻², find the acceleration of $B$, in m s⁻².",
   "answer": "$1.4$ m s⁻² (downwards)",
@@ -387,17 +387,17 @@
   "set": "practice",
   "marks": 5,
   "calculator": true,
-  "question": "A crate of mass $20$ kg rests on rough horizontal ground. It is pulled by a light rope inclined at $30^\\circ$ above the horizontal. The coefficient of friction between the crate and the ground is $0.45$. The tension in the rope is $P$ N, and the crate is on the point of moving. Modelling the crate as a particle and taking $g = 9.8$ m s⁻², find the value of $P$, to 3 significant figures.",
-  "answer": "$P = 80.8$",
+  "question": "A crate of mass $20$ kg is at rest on rough horizontal ground. It is then pulled by a light rope inclined at $30^\\circ$ above the horizontal. The coefficient of friction between the crate and the ground is $0.45$ and the tension in the rope is $60$ N. The crate is modelled as a particle. Taking $g = 9.8$ m s⁻², show that the crate does not move, and find the magnitude of the frictional force on it, in newtons to 3 significant figures. Give the frictional force as your answer.",
+  "answer": "$52.0$ N (the normal reaction is $166$ N, so friction can be as large as $74.7$ N, which is more than the horizontal pull)",
   "accept": {
    "kind": "number",
-   "value": 80.84138068101875,
+   "value": 51.96152422706631,
    "sf": 3,
    "units": "N"
   },
   "check": {
    "kind": "value",
-   "expr": "20*9.8*sin(atan(0.45))/cos(pi/6 - atan(0.45))"
+   "expr": "60*cos(pi/6)"
   },
   "diagram": {
    "type": "forces",
@@ -405,7 +405,7 @@
    "surface": true,
    "forces": [
     {
-     "label": "P",
+     "label": "60 N",
      "angle": 30
     },
     {
@@ -429,19 +429,19 @@
   "topic": "applications-forces",
   "subtopic": "Static rigid bodies",
   "set": "practice",
-  "marks": 6,
+  "marks": 9,
   "calculator": true,
-  "question": "A uniform beam $AB$ of length $3$ m and mass $8$ kg is smoothly hinged at $A$ to a vertical wall. It is held at rest in a horizontal position by a light cable. One end of the cable is attached to the beam at $C$, where $AC = 2$ m, and the other end is attached to the wall directly above $A$. The cable makes an angle of $35^\\circ$ with the beam. Take $g = 9.8$ m s⁻². (a) Find the tension in the cable. (b) Find the magnitude of the force that the hinge exerts on the beam, in newtons to 3 significant figures. Give your answer to (b) as your answer.",
-  "answer": "$86.2$ N ((a) $103$ N; the hinge force has components $84.0$ N away from the wall and $19.6$ N upwards)",
+  "question": "A uniform beam $AB$ of length $3$ m and mass $8$ kg is smoothly hinged at $A$ to a vertical wall. It is held at rest in a horizontal position by a light cable. One end of the cable is attached to the beam at $C$, where $AC = 2$ m, and the other end is attached to the wall directly above $A$. The cable makes an angle of $35^\\circ$ with the beam. Take $g = 9.8$ m s⁻². (a) Find the tension in the cable. (b) Find the magnitude of the force that the hinge exerts on the beam, in newtons to 3 significant figures. (c) Find the angle that this force makes with the horizontal, in degrees to 1 decimal place. Give your answer to (c) as your answer.",
+  "answer": "$13.1^\\circ$ above the horizontal ((a) $103$ N; (b) $86.2$ N, with components $84.0$ N away from the wall and $19.6$ N upwards)",
   "accept": {
    "kind": "number",
-   "value": 86.23211634693916,
-   "sf": 3,
-   "units": "N"
+   "value": 13.137781278405788,
+   "dp": 1,
+   "units": "°"
   },
   "check": {
    "kind": "value",
-   "expr": "sqrt((8*9.8*1.5/2/tan(35*pi/180))^2 + (8*9.8*0.5/2)^2)"
+   "expr": "atan((8*0.5/2)/(8*1.5/2/tan(35*pi/180)))*180/pi"
   },
   "diagram": {
    "type": "rod",
@@ -1062,35 +1062,127 @@
   "set": "exam",
   "marks": 10,
   "calculator": true,
-  "question": "A particle is projected with speed $12$ m s⁻¹ from a point $A$ up a line of greatest slope of a rough plane. The plane is inclined at an angle $\\alpha$ to the horizontal, where $\\tan\\alpha = \\dfrac{3}{4}$. The coefficient of friction between the particle and the plane is $\\dfrac{1}{4}$. The particle comes to instantaneous rest at the point $B$. The diagram shows the forces on the particle as it moves up the plane. Take $g = 9.8$ m s⁻². (a) Show that the deceleration of the particle as it moves up the plane is $7.84$ m s⁻². (b) Find the distance $AB$. (c) Show that the particle does not stay at rest at $B$. (d) Find the total time from when the particle leaves $A$ until it returns to $A$, in seconds to 3 significant figures. Give your answer to (d) as your answer.",
-  "answer": "$3.70$ s ((b) $9.18$ m; (c) $\\tan\\alpha$ is greater than the coefficient of friction; the acceleration down the plane is $3.92$ m s⁻²)",
+  "question": "A particle is projected with speed $12$ m s⁻¹ from a point $A$ up a line of greatest slope of a rough plane. The plane is inclined at an angle $\\alpha$ to the horizontal, where $\\tan\\alpha = \\dfrac{5}{12}$. The coefficient of friction between the particle and the plane is $\\dfrac{1}{4}$. The particle comes to instantaneous rest at the point $B$. The diagram shows the forces on the particle as it moves up the plane. Take $g = 9.8$ m s⁻². (a) Show that the deceleration of the particle as it moves up the plane is $6.03$ m s⁻², to 3 significant figures. (b) Find the distance $AB$. (c) Show that the particle does not stay at rest at $B$. (d) Find the total time from when the particle leaves $A$ until it returns to $A$, in seconds to 3 significant figures. Give your answer to (d) as your answer.",
+  "answer": "$5.97$ s ((b) $11.9$ m; (c) $\\tan\\alpha$ is greater than the coefficient of friction; the acceleration down the plane is $1.51$ m s⁻²)",
   "accept": {
    "kind": "number",
-   "value": 3.695224840366982,
+   "value": 5.96938775510204,
    "sf": 3,
    "units": "s"
   },
   "check": {
    "kind": "value",
-   "expr": "12/(9.8*(3/5 + 1/5)) + sqrt(2*(12^2/(2*9.8*(3/5 + 1/5)))/(9.8*(3/5 - 1/5)))"
+   "expr": "12/(9.8*(5/13 + 3/13)) + sqrt(2*(12^2/(2*9.8*(5/13 + 3/13)))/(9.8*(5/13 - 3/13)))"
   },
   "diagram": {
    "type": "forces",
    "body": "block",
-   "slope": 36.87,
+   "slope": 22.62,
    "slopeLabel": "α",
    "forces": [
     {
      "label": "F",
-     "angle": 216.87
+     "angle": 202.62
     },
     {
      "label": "R",
-     "angle": 126.87
+     "angle": 112.62
     },
     {
      "label": "mg",
      "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-e15",
+  "topic": "applications-forces",
+  "subtopic": "Static rigid bodies",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A uniform rod $AB$ has length $2.5$ m and weight $W$ newtons. The end $A$ is on rough horizontal ground. The rod rests on a small smooth peg at the point $C$ of the rod, where $AC = 2$ m. The rod is in a vertical plane and makes an angle $\\alpha$ with the ground, where $\\tan\\alpha = \\dfrac{3}{4}$. The rod is on the point of slipping. (a) Find the coefficient of friction between the rod and the ground. (b) The rod is replaced by a heavier uniform rod of the same length, in the same position. The coefficient of friction is the same. Explain whether this rod slips. Give your answer to (a) as your answer.",
+  "answer": "$0.5$. (a) The force $N$ from the peg is perpendicular to the rod. Moments about $A$: $2N = 1.25W\\cos\\alpha = W$, so $N = 0.5W$. The friction is $N\\sin\\alpha = 0.3W$ and the normal reaction from the ground is $W - N\\cos\\alpha = 0.6W$. (b) It does not slip, but it is also on the point of slipping: every force is a multiple of $W$, so $W$ cancels.",
+  "accept": {
+   "kind": "number",
+   "value": 0.5
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(1.25*(4/5)*(3/5)/2)/(1 - 1.25*(4/5)^2/2)"
+  },
+  "diagram": {
+   "type": "vectors",
+   "origin": "A",
+   "axes": {
+    "x": "ground",
+    "y": ""
+   },
+   "path": {
+    "x": "-2t",
+    "y": "1.5t",
+    "t": [
+     0,
+     1
+    ],
+    "label": "B"
+   },
+   "points": [
+    {
+     "x": -1.6,
+     "y": 1.2,
+     "label": "C (peg)"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -1,
+      0.75
+     ],
+     "to": [
+      -1,
+      0.02
+     ],
+     "label": "W"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "applications-forces-e16",
+  "topic": "applications-forces",
+  "subtopic": "Static rigid bodies",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A uniform ladder $AB$ of mass $22$ kg and length $5$ m rests with its foot $A$ on rough horizontal ground and its top $B$ against a rough vertical wall. The ladder is in a vertical plane perpendicular to the wall, and makes an angle $\\theta$ with the ground. The coefficient of friction between the ladder and the ground is $0.4$, and the coefficient of friction between the ladder and the wall is $0.25$. The ladder is on the point of slipping at both ends. Take $g = 9.8$ m s⁻². Find the value of $\\theta$, in degrees to 3 significant figures.",
+  "answer": "$48.4^\\circ$. Let the normal reactions be $R$ at the ground and $S$ at the wall. The friction is $0.4R$ towards the wall at $A$ and $0.25S$ up the wall at $B$. Horizontally $S = 0.4R$, and vertically $R + 0.25S = 22g$, so $R = 196$ N and $S = 78.4$ N. Moments about $A$: $22g \\times 2.5\\cos\\theta = S \\times 5\\sin\\theta + 0.25S \\times 5\\cos\\theta$, so $\\tan\\theta = \\dfrac{9}{8}$.",
+  "accept": {
+   "kind": "number",
+   "value": 48.36646066342981,
+   "sf": 3,
+   "units": "°"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "atan((1 - 0.4*0.25)/(2*0.4))*180/pi"
+  },
+  "diagram": {
+   "type": "ladder",
+   "angle": 60,
+   "angleLabel": "θ",
+   "lengthLabel": "5 m",
+   "groundLabel": "rough",
+   "wallLabel": "rough",
+   "forces": [
+    {
+     "at": 0.5,
+     "label": "22g",
+     "dir": "down"
     }
    ]
   },

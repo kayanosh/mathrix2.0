@@ -489,6 +489,82 @@
   "examOnly": true
  },
  {
+  "id": "indices-surds-e15",
+  "topic": "indices-surds",
+  "subtopic": "Laws of indices",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "The integers $a$ and $b$ satisfy $12^a \\times 18^b = 1152$. Find the exact value of $a^b$.",
+  "answer": "$\\dfrac{1}{4}$. In prime factors, $12^a \\times 18^b = 2^{2a + b} \\times 3^{a + 2b}$ and $1152 = 2^7 \\times 3^2$. The powers are integers, so they must match: $2a + b = 7$ and $a + 2b = 2$. This gives $a = 4$ and $b = -1$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "1/4"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(log(1152/18^(-1))/log(12))^(-1)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "indices-surds-e16",
+  "topic": "indices-surds",
+  "subtopic": "Fractional and negative indices",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "Two positive variables are connected by the equation $y = kx^n$, where $k$ and $n$ are constants. When $x = 4$, $y = 24$, and when $x = 9$, $y = 81$. Without using a calculator, find the exact value of $x$ when $y = \\dfrac{3}{125}$.",
+  "answer": "$\\dfrac{1}{25}$. Dividing, $\\left(\\dfrac{9}{4}\\right)^n = \\dfrac{81}{24} = \\dfrac{27}{8}$, so $n = \\dfrac{3}{2}$. Then $24 = 8k$, so $k = 3$. So $x^{\\frac{3}{2}} = \\dfrac{1}{125}$ and $x = \\left(\\dfrac{1}{125}\\right)^{\\frac{2}{3}}$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "1/25"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(1/125)^(2/3)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "indices-surds-e17",
+  "topic": "indices-surds",
+  "subtopic": "Simplifying surds",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The hypotenuse of a right-angled triangle is $2\\sqrt{15}$ cm long. One of the other two sides is $2\\sqrt{3}$ cm longer than the other. Find the exact perimeter of the triangle, in cm, giving your answer in the form $a\\sqrt{3} + b\\sqrt{15}$, where $a$ and $b$ are integers.",
+  "answer": "$6\\sqrt{3} + 2\\sqrt{15}$ cm. If the shortest side is $x$ cm, then $x^2 + (x + 2\\sqrt{3})^2 = 60$, which simplifies to $x^2 + 2\\sqrt{3}\\,x - 24 = 0$. The positive root is $x = 2\\sqrt{3}$, so the sides are $2\\sqrt{3}$, $4\\sqrt{3}$ and $2\\sqrt{15}$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "6sqrt(3) + 2sqrt(15)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(2*60 - 12) + sqrt(60)"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "indices-surds-e18",
+  "topic": "indices-surds",
+  "subtopic": "Rationalising denominators",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "A right-angled triangle is isosceles and has a perimeter of $10$ cm. Without using a calculator, find the exact area of the triangle, in cm², giving your answer in the form $a + b\\sqrt{2}$, where $a$ and $b$ are integers.",
+  "answer": "$75 - 50\\sqrt{2}$ cm². If the equal sides are $x$ cm, the hypotenuse is $x\\sqrt{2}$ cm, so $2x + x\\sqrt{2} = 10$ and $x = \\dfrac{10}{2 + \\sqrt{2}} = 10 - 5\\sqrt{2}$. The area is $\\dfrac{1}{2}x^2$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "75 - 50sqrt(2)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "0.5*(10/(2 + sqrt(2)))^2"
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "indices-surds-c1",
   "topic": "indices-surds",
   "subtopic": "Simplifying surds",

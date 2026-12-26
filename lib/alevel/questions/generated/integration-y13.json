@@ -178,8 +178,8 @@
   "set": "warm-up",
   "marks": 3,
   "calculator": true,
-  "question": "Some salt is stirred into a tank of water. The mass of salt, $m$ grams, that has dissolved after $t$ minutes is modelled by the differential equation $\\dfrac{dm}{dt} = 0.2(50 - m)$, with $m = 0$ when $t = 0$. The solution of this differential equation is $m = 50\\left(1 - e^{-0.2t}\\right)$. Find the time taken for 40 grams of salt to dissolve. Give your answer in minutes, to 3 significant figures.",
-  "answer": "$8.05$ minutes. $40 = 50\\left(1 - e^{-0.2t}\\right)$ gives $e^{-0.2t} = 0.2$, so $t = \\dfrac{\\ln 0.2}{-0.2} = 5\\ln 5 = 8.05$",
+  "question": "Some salt is stirred into a tank of water. The mass of salt, $m$ grams, that has dissolved after $t$ minutes is modelled by the differential equation $\\dfrac{dm}{dt} = 0.2(50 - m)$, where $m < 50$ and $m = 0$ when $t = 0$. Separating the variables gives $\\displaystyle\\int \\dfrac{1}{50 - m}\\,dm = \\int 0.2\\,dt$. Integrate both sides, find the constant of integration, and hence find the time taken for 40 grams of salt to dissolve. Give your answer in minutes, to 3 significant figures.",
+  "answer": "$8.05$ minutes. Integrating gives $-\\ln(50 - m) = 0.2t + c$. When $t = 0$, $m = 0$, so $c = -\\ln 50$. When $m = 40$, $0.2t = \\ln 50 - \\ln 10 = \\ln 5$, so $t = 5\\ln 5 = 8.05$",
   "accept": {
    "kind": "number",
    "value": 8.047189562170502,
@@ -946,6 +946,73 @@
    "f": "9/((2x - 1)(x + 1)^2)",
    "a": "1",
    "b": "2"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-e19",
+  "topic": "integration-y13",
+  "subtopic": "Solving differential equations",
+  "alsoTopics": [
+   "partial-fractions"
+  ],
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "Given that $\\dfrac{dy}{dx} = 2xy - xy^2$, where $0 < y < 2$, and that $y = \\dfrac{1}{2}$ when $x = 0$, find $y$ in terms of $x$. Give your answer in the form $y = f(x)$.",
+  "answer": "$y = \\dfrac{2e^{x^2}}{3 + e^{x^2}}$. The right-hand side is $xy(2 - y)$, so $\\displaystyle\\int \\dfrac{1}{y(2 - y)}\\,dy = \\int x\\,dx$. In partial fractions $\\dfrac{1}{y(2 - y)} = \\dfrac{1}{2}\\left(\\dfrac{1}{y} + \\dfrac{1}{2 - y}\\right)$, so $\\dfrac{1}{2}\\ln\\dfrac{y}{2 - y} = \\dfrac{x^2}{2} + c$, and $c = \\dfrac{1}{2}\\ln\\dfrac{1}{3}$. So $\\dfrac{y}{2 - y} = \\dfrac{1}{3}e^{x^2}$",
+  "accept": {
+   "kind": "expression",
+   "expr": "2e^(x^2)/(3 + e^(x^2))"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y13-e20",
+  "topic": "integration-y13",
+  "subtopic": "Finding areas",
+  "alsoTopics": [
+   "parametric"
+  ],
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The diagram shows the curve $C$ with parametric equations $x = \\ln(t + 1)$, $y = 4t - t^2$, $0 \\leqslant t \\leqslant 4$. The shaded region $R$ is bounded by $C$ and the $x$-axis. Find the exact area of $R$.",
+  "answer": "$12 - 5\\ln 5$. The area is $\\displaystyle\\int_0^4 \\dfrac{4t - t^2}{t + 1}\\,dt = \\int_0^4 \\left(5 - t - \\dfrac{5}{t + 1}\\right)dt$",
+  "accept": {
+   "kind": "exact",
+   "expr": "12 - 5ln(5)"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "(4x - x^2)/(x + 1)",
+   "a": "0",
+   "b": "4"
+  },
+  "diagram": {
+   "type": "graph",
+   "xRange": [
+    -0.2,
+    1.9
+   ],
+   "yRange": [
+    -0.8,
+    5
+   ],
+   "curves": [
+    {
+     "expr": "(e^x - 1)(5 - e^x)",
+     "domain": [
+      0,
+      1.6094379
+     ]
+    }
+   ],
+   "shade": {
+    "curve": 0,
+    "from": 0,
+    "toX": 1.6094379
+   }
   },
   "source": "ai-checked"
  },

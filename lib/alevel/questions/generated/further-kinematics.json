@@ -1048,6 +1048,46 @@
   "source": "ai-checked"
  },
  {
+  "id": "further-kinematics-e15",
+  "topic": "further-kinematics",
+  "subtopic": "Vectors in kinematics",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "The unit vectors $\\mathbf{i}$ and $\\mathbf{j}$ are due east and due north. A hovercraft moves over calm water with constant acceleration. At first it is at the point $O$ and is moving due north. Later it passes through the point $A$, whose position vector relative to $O$ is $(8\\mathbf{i} + 20\\mathbf{j})$ m. At $A$ it is moving north-east with speed $4\\sqrt{2}$ m s⁻¹. The hovercraft continues with the same acceleration until it is moving due east. Find its exact distance from $O$ at this instant, in metres.",
+  "answer": "$36\\sqrt{5}$ m. The velocity is $u\\mathbf{j}$ at $O$ and $4\\mathbf{i} + 4\\mathbf{j}$ at $A$. If it takes $T$ s to reach $A$, then $\\dfrac{T}{2}\\left[4\\mathbf{i} + (u + 4)\\mathbf{j}\\right] = 8\\mathbf{i} + 20\\mathbf{j}$, so $T = 4$ and $u = 6$. The acceleration is $\\dfrac{4\\mathbf{i} - 2\\mathbf{j}}{4} = \\mathbf{i} - 0.5\\mathbf{j}$ m s⁻². It is moving due east when $6 - 0.5t = 0$, so $t = 12$. Then its position vector is $72\\mathbf{i} + 36\\mathbf{j}$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "36sqrt(5)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt((4*12^2/(2*(2*8/4)))^2 + (12*(2*20/4 - 4)/2)^2)"
+  },
+  "diagram": {
+   "type": "vectors",
+   "axes": {
+    "x": "i (east)",
+    "y": "j (north)"
+   },
+   "arrows": [
+    {
+     "from": [
+      8,
+      20
+     ],
+     "to": [
+      12,
+      24
+     ],
+     "label": "at A: 4√2 m s⁻¹",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "further-kinematics-c1",
   "topic": "further-kinematics",
   "subtopic": "Differentiating vectors",

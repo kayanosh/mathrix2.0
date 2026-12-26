@@ -165,7 +165,7 @@ export const QUESTIONS: ALevelQuestion[] = [
   {
     id: `${topic}-e3`,
     topic,
-    subtopic: "Functions of time",
+    subtopic: "Using integration",
     set: "exam",
     marks: 7,
     calculator: true,

@@ -11,11 +11,12 @@
  *       blind.json   – the same questions with no answers, for the solver
  *       proofs.json  – proofs and explanations with their model answers, to be reviewed
  *
- *   npx tsx scripts/keep-alevel-drafts.ts keep <name> [--dry-run]
+ *   npx tsx scripts/keep-alevel-drafts.ts keep <name> [--dry-run] [--in-code]
  *     Reads every solved*.json in that folder: { "<id>": { steps: […], finalAnswer: "…" } },
  *     or { "<id>": { correct: true } } for a proof. A question whose blind answer its
  *     own marking rule marks right is kept, with that worked solution saved for
- *     students; any other is dropped and listed.
+ *     students; any other is dropped and listed. With --in-code the solutions go in
+ *     lib/alevel/checked-solutions.json, not the database, so they go live with the code.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -56,7 +57,7 @@ async function gate(file: string) {
   console.log(`${passed.length} passed the gates, ${failed} failed. In ${dir}`);
 }
 
-async function keep(name: string, dryRun: boolean) {
+async function keep(name: string, dryRun: boolean, inCode: boolean) {
   const { solutionAgrees } = await import("../lib/alevel/agree");
   const { repairLatex, saveSolution } = await import("../lib/alevel/solutions");
   const { fromJson } = await import("../lib/alevel/questions/generated/from-json");
@@ -96,16 +97,23 @@ async function keep(name: string, dryRun: boolean) {
     saveKept(topic, [...loadKept(topic).filter((q) => !mine.some((m) => m.id === q.id)), ...mine]);
   }
   writeIndex();
+  const file = "lib/alevel/checked-solutions.json";
+  const shipped = read<Record<string, unknown>>(file);
   for (const q of kept) {
     const s = solved[q.id];
     if (q.accept.kind === "self") continue;
+    if (inCode) {
+      shipped[q.id] = { steps: s.steps!.map(repairLatex), finalAnswer: repairLatex(s.finalAnswer!), status: "agrees", model: "claude-opus-5-6 (blind solve)", writtenAt: new Date().toISOString() };
+      continue;
+    }
     await saveSolution(q, { questionId: q.id, steps: s.steps!.map(repairLatex), finalAnswer: repairLatex(s.finalAnswer!), status: "agrees", model: "claude-opus-5-6 (blind solve)", writtenAt: new Date().toISOString() });
   }
+  if (inCode) write(file, Object.fromEntries(Object.entries(shipped).sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))));
   console.log("Kept, with their worked solutions saved.");
 }
 
 const [command, target] = process.argv.slice(2);
-(command === "gate" && target ? gate(target) : command === "keep" && target ? keep(target, process.argv.includes("--dry-run")) : Promise.reject(new Error("Say gate <drafts.mjs> or keep <name>"))).catch((e) => {
+(command === "gate" && target ? gate(target) : command === "keep" && target ? keep(target, process.argv.includes("--dry-run"), process.argv.includes("--in-code")) : Promise.reject(new Error("Say gate <drafts.mjs> or keep <name>"))).catch((e) => {
   console.error(e);
   process.exit(1);
 });

@@ -127,7 +127,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 8,
     calculator: true,
     question:
-      "A ball is struck from a point $O$ on horizontal ground with velocity $(12\\mathbf{i} + 14.7\\mathbf{j})$ m s⁻¹, where $\\mathbf{i}$ and $\\mathbf{j}$ are horizontal and vertically upward unit vectors. The ball is modelled as a particle moving freely under gravity, with $g = 9.8$ m s⁻². (a) Find the position vector of the ball at time $t$ seconds. (b) Find the greatest height of the ball. (c) Find the length of time for which the ball is at least $6.125$ m above the ground. (d) Find the distance from $O$ of the point where the ball lands.",
+      "A ball is struck from a point $O$ on horizontal ground with velocity $(12\\mathbf{i} + 14.7\\mathbf{j})$ m s⁻¹, where $\\mathbf{i}$ and $\\mathbf{j}$ are horizontal and vertically upward unit vectors. The ball is modelled as a particle moving freely under gravity, with $g = 9.8$ m s⁻². (a) Find the position vector of the ball at time $t$ seconds. (b) Find the greatest height of the ball. (c) Find the length of time for which the ball is at least $6.125$ m above the ground. (d) Find the distance from $O$ of the point where the ball lands. Give your answer to (c) as your answer.",
     answer: "$2$ s. (b) $11.0$ m (3 s.f.); (d) $36$ m",
     accept: { kind: "number", value: 2 },
     check: { kind: "value", expr: "sqrt((14.7/4.9)^2 - 4*6.125/4.9)" },
@@ -169,10 +169,10 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 7,
     calculator: true,
     question:
-      "A particle $P$ moves in a plane with acceleration $\\mathbf{a} = (6t\\mathbf{i} - 4\\mathbf{j})$ m s⁻² at time $t$ seconds. When $t = 0$, $P$ is at the origin $O$ and has velocity $(-3\\mathbf{i} + 8\\mathbf{j})$ m s⁻¹. (a) Find the velocity of $P$ at time $t$. (b) Find the time at which $P$ is moving parallel to $\\mathbf{j}$. (c) Find the distance $OP$ at this time, to 3 significant figures.",
-    answer: "$6.32$ m (3 s.f.). (a) $(3t^2 - 3)\\mathbf{i} + (8 - 4t)\\mathbf{j}$; (b) $t = 1$",
-    accept: { kind: "number", value: 6.324555320336759, sf: 3 },
-    check: { kind: "value", expr: "sqrt((1^3 - 3*1)^2 + (8*1 - 2*1^2)^2)" },
-    diagram: { type: "vectors", arrows: [{ to: [-3, 8], label: "−3i + 8j", kind: "velocity" }, { to: [0, -4], label: "a = −4j at t = 0", kind: "acceleration" }] },
+      "A particle $P$ moves in a plane with acceleration $\\mathbf{a} = (12t\\mathbf{i} - 6\\mathbf{j})$ m s⁻² at time $t$ seconds. When $t = 0$, $P$ is at the origin $O$ and has velocity $(-6\\mathbf{i} + 10\\mathbf{j})$ m s⁻¹. (a) Find the velocity of $P$ at time $t$. (b) Find the time at which $P$ is moving parallel to $\\mathbf{j}$. (c) Find the distance $OP$ at this time, to 3 significant figures.",
+    answer: "$8.06$ m (3 s.f.). (a) $(6t^2 - 6)\\mathbf{i} + (10 - 6t)\\mathbf{j}$; (b) $t = 1$",
+    accept: { kind: "number", value: 8.06225774829855, sf: 3 },
+    check: { kind: "value", expr: "sqrt((2*1^3 - 6*1)^2 + (10*1 - 3*1^2)^2)" },
+    diagram: { type: "vectors", arrows: [{ to: [-6, 10], label: "−6i + 10j", kind: "velocity" }, { to: [0, -6], label: "a = −6j at t = 0", kind: "acceleration" }] },
   },
 ];

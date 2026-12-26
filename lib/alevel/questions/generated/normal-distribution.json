@@ -631,8 +631,8 @@
   "set": "exam",
   "marks": 9,
   "calculator": true,
-  "question": "A seed company claims that 85% of its sunflower seeds germinate. A nursery plants 240 of the seeds, and $X$ is the number that germinate. Assume that the claim is correct and that seeds germinate independently of each other. (a) Write down the distribution of $X$, and explain why a normal distribution is a suitable approximation. (b) Use a normal approximation, with a continuity correction, to estimate the probability that fewer than 195 of the seeds germinate. (c) The nursery repeats this with 10 separate batches of 240 seeds. Estimate the probability that fewer than 195 seeds germinate in at least one of the batches. Give your answer to (c) as your answer, to 3 significant figures.",
-  "answer": "$0.355$. (a) $X \\sim \\mathrm{B}(240, 0.85)$. $n$ is large, and $np = 204$ and $n(1 - p) = 36$ are both much greater than 5. (b) $X \\approx Y \\sim \\mathrm{N}(204, 30.6)$, so $P(X < 195) \\approx P(Y < 194.5) = P(Z < -1.717) = 0.0430$. (c) $1 - (1 - 0.0430)^{10} = 0.355$",
+  "question": "A seed company claims that 85% of its sunflower seeds germinate. A nursery plants 240 of the seeds, and $X$ is the number that germinate. Assume that the claim is correct. (a) Write down a suitable binomial model for $X$, and state one assumption, in context, that it needs. (b) The nursery uses a normal approximation to the model in (a). State one feature of the model that supports this, and one feature that does not. (c) Use a normal approximation, with a continuity correction, to estimate the probability that fewer than 195 of the seeds germinate. (d) The nursery repeats this with 10 separate batches of 240 seeds. Estimate the probability that fewer than 195 seeds germinate in at least one of the batches. Give your answer to (d) as your answer, to 3 significant figures.",
+  "answer": "$0.355$. (a) $X \\sim \\mathrm{B}(240, 0.85)$. It assumes that seeds germinate independently of each other (or that each seed has the same probability of germinating). (b) $n = 240$ is large, which supports it. $p = 0.85$ is not close to 0.5, which does not. (c) $X \\approx Y \\sim \\mathrm{N}(204, 30.6)$, so $P(X < 195) \\approx P(Y < 194.5) = P(Z < -1.717) = 0.0430$. (d) $1 - (1 - 0.0430)^{10} = 0.355$",
   "accept": {
    "kind": "number",
    "value": 0.35537,
@@ -687,6 +687,60 @@
    "p": 0.35,
    "from": 6,
    "to": 12
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-e17",
+  "topic": "normal-distribution",
+  "subtopic": "Hypothesis testing with the normal distribution",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "The time that a phone battery lasts is normally distributed with standard deviation 6 hours. The makers claim that the mean is 40 hours. A magazine believes that the mean is lower. It tests a random sample of $n$ phones, and the sample mean is 38.2 hours. (a) Find the smallest value of $n$ for which this result is significant at the 1% level in the magazine's test. (b) For this value of $n$, state with a reason whether the same sample mean would be significant at the 1% level in a two-tailed test of the makers' claim. Give your answer to (a) as your answer.",
+  "answer": "$61$. (a) $\\text{H}_0: \\mu = 40$, $\\text{H}_1: \\mu < 40$. Under $\\text{H}_0$, $\\bar{X} \\sim \\mathrm{N}\\left(40, \\dfrac{36}{n}\\right)$. The result is significant if $\\dfrac{38.2 - 40}{6 / \\sqrt{n}} < -2.3263$, so $0.3\\sqrt{n} > 2.3263$, which gives $\\sqrt{n} > 7.754$ and $n > 60.1$. (b) No. With $n = 61$, $z = -0.3\\sqrt{61} = -2.343$, and a two-tailed test at the 1% level needs $z < -2.5758$ (0.5% in each tail).",
+  "accept": {
+   "kind": "number",
+   "value": 61
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-e18",
+  "topic": "normal-distribution",
+  "subtopic": "Hypothesis testing with the normal distribution",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "A machine fills tubes with glue. The mass of glue in a tube is normally distributed with standard deviation 0.8 g, and the mean is meant to be 25 g. An engineer takes a random sample of 40 tubes, which contain a total of 1009.2 g of glue. She wants to know whether the mean mass has changed. (a) Find the $p$-value for a suitable test, to 3 significant figures. (b) State the conclusion of the test, in context, at the 5% significance level. (c) Her assistant writes: \"$P(\\bar{X} > 25.23) = 0.0345$, which is less than 5%, so the mean has changed.\" Explain the assistant's mistake. Give your answer to (a) as your answer.",
+  "answer": "$0.0690$. (a) $\\text{H}_0: \\mu = 25$, $\\text{H}_1: \\mu \\neq 25$. The sample mean is $\\dfrac{1009.2}{40} = 25.23$ g, and under $\\text{H}_0$, $\\bar{X} \\sim \\mathrm{N}\\left(25, \\dfrac{0.8^2}{40}\\right)$. So $P(\\bar{X} \\geqslant 25.23) = 0.0345$, and the $p$-value of the two-tailed test is twice this. (b) $0.0690 > 0.05$, so do not reject $\\text{H}_0$: there is insufficient evidence at the 5% level that the mean mass of glue in a tube has changed. (c) The test is two-tailed, because it looks for a change in either direction. The assistant should compare 0.0345 with 2.5%, or double it and compare with 5%.",
+  "accept": {
+   "kind": "number",
+   "value": 0.06901681800293336,
+   "sf": 3
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "normal-distribution-e19",
+  "topic": "normal-distribution",
+  "subtopic": "Hypothesis testing with the normal distribution",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A random variable $X$ is normally distributed with mean $\\mu$ and standard deviation $\\sigma$. A random sample of 25 observations of $X$ is used to test $\\text{H}_0: \\mu = k$ against $\\text{H}_1: \\mu \\neq k$ at the 5% significance level, with 2.5% in each tail. $\\text{H}_0$ is not rejected if the sample mean is between 117.65 and 122.35. (a) Find the value of $k$, and show that $\\sigma = 6.0$ to 2 significant figures. (b) In fact, $\\mu = 123$. Using $\\sigma = 6$, find the probability that the test does not reject $\\text{H}_0$. (c) Suggest one way to change the test so that this probability is smaller, but the significance level is still 5%. Give your answer to (b) as your answer, to 3 significant figures.",
+  "answer": "$0.294$. (a) The acceptance region is symmetrical about $k$, so $k = \\dfrac{117.65 + 122.35}{2} = 120$. Under $\\text{H}_0$, $\\bar{X} \\sim \\mathrm{N}\\left(120, \\dfrac{\\sigma^2}{25}\\right)$, so $\\dfrac{122.35 - 120}{\\sigma / 5} = 1.96$ and $\\sigma = \\dfrac{5 \\times 2.35}{1.96} = 5.995$. (b) Now $\\bar{X} \\sim \\mathrm{N}(123, 1.2^2)$, and $P(117.65 < \\bar{X} < 122.35) = 0.294$. (c) Take a larger sample.",
+  "accept": {
+   "kind": "number",
+   "value": 0.294023,
+   "sf": 3
+  },
+  "check": {
+   "kind": "normal",
+   "mu": 123,
+   "sigma": 1.2,
+   "from": 117.65,
+   "to": 122.35
   },
   "source": "ai-checked"
  },

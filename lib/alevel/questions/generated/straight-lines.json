@@ -538,6 +538,56 @@
   "examOnly": true
  },
  {
+  "id": "straight-lines-e15",
+  "topic": "straight-lines",
+  "subtopic": "Parallel and perpendicular lines",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The line $l$ has equation $y = 3x - 4$. The point $P$ lies on the $y$-axis, and the shortest distance from $P$ to $l$ is $2\\sqrt{10}$. Find the two possible $y$-coordinates of $P$.",
+  "answer": "$y = 16$, $y = -24$",
+  "accept": {
+   "kind": "set",
+   "values": [
+    "16",
+    "-24"
+   ]
+  },
+  "check": {
+   "kind": "roots",
+   "f": "(x + 4)^2/10 - 40",
+   "range": [
+    -50,
+    50
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "straight-lines-e16",
+  "topic": "straight-lines",
+  "subtopic": "Length and midpoint of a line segment",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The points $A(-1, 2)$ and $C(5, 10)$ are opposite vertices of a square. Find the coordinates of the other two vertices.",
+  "answer": "$(-2, 9)$ and $(6, 3)$",
+  "accept": {
+   "kind": "coordinates",
+   "points": [
+    [
+     "-2",
+     "9"
+    ],
+    [
+     "6",
+     "3"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "straight-lines-c1",
   "topic": "straight-lines",
   "subtopic": "Parallel and perpendicular lines",

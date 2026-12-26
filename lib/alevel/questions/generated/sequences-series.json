@@ -321,6 +321,20 @@
   "source": "ai-checked"
  },
  {
+  "id": "sequences-series-p14",
+  "topic": "sequences-series",
+  "subtopic": "Geometric sequences and series",
+  "set": "practice",
+  "marks": 4,
+  "calculator": false,
+  "question": "A geometric series has first term $a$ and common ratio $r$, where $r \\neq 1$. The sum of its first $n$ terms is $S_n$. Prove that $S_n = \\dfrac{a(1 - r^n)}{1 - r}$, and state where your proof uses the condition $r \\neq 1$.",
+  "answer": "Write out the sum: $S_n = a + ar + ar^2 + \\cdots + ar^{n-1}$. Multiply every term by $r$: $rS_n = ar + ar^2 + \\cdots + ar^{n-1} + ar^n$. Subtract the second line from the first. All the terms from $ar$ to $ar^{n-1}$ are in both lines, so they cancel: $S_n - rS_n = a - ar^n$. Factorise both sides: $S_n(1 - r) = a(1 - r^n)$. As $r \\neq 1$, $1 - r$ is not zero, so we can divide by it: $S_n = \\dfrac{a(1 - r^n)}{1 - r}$. The condition $r \\neq 1$ is used in this last step, because we cannot divide by zero.",
+  "accept": {
+   "kind": "self"
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "sequences-series-e5",
   "topic": "sequences-series",
   "subtopic": "Arithmetic sequences and series",
@@ -514,6 +528,21 @@
   "check": {
    "kind": "value",
    "expr": "37*(3 + (3*2 - 10)) + 3"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "sequences-series-e16",
+  "topic": "sequences-series",
+  "subtopic": "Modelling with series",
+  "set": "exam",
+  "marks": 7,
+  "calculator": true,
+  "question": "Amara pays £1200 into an empty savings account on 1 January each year. On 31 December each year, interest of 4% of the money in the account is added to the account. No other money is paid in or taken out. By forming a geometric series and using logarithms, find how many payments Amara has made when the amount in the account first goes over £20 000. Show clearly why the amount does not go over £20 000 any earlier.",
+  "answer": "$13$ payments. At the end of year $n$, after the interest is added, the amount is $1200(1.04 + 1.04^2 + \\cdots + 1.04^n) = \\dfrac{1200 \\times 1.04(1.04^n - 1)}{0.04} = 31\\,200(1.04^n - 1)$. This is over $20\\,000$ when $1.04^n > 1.6410\\ldots$, so $n > 12.6\\ldots$ and $n = 13$. The amount also goes up when a payment is made. Straight after the 13th payment it is $\\dfrac{1200(1.04^{13} - 1)}{0.04} = 19\\,952$ to the nearest pound, which is still under £20 000. So the amount first goes over £20 000 when the interest is added at the end of the 13th year, when it becomes £20 750.",
+  "accept": {
+   "kind": "number",
+   "value": 13
   },
   "source": "ai-checked"
  },

@@ -11,6 +11,8 @@
  */
 import { useState, type ReactNode } from "react";
 import { Calculator, Check, Eye, Lightbulb, ListOrdered, MonitorPlay, X } from "lucide-react";
+import { bandName, bandOf } from "@/lib/alevel/bands";
+import { alevelTopicById } from "@/lib/alevel/syllabus";
 import InlineMath from "@/components/InlineMath";
 import ALevelDiagram from "@/components/alevel/ALevelDiagram";
 import WrittenAnswer from "@/components/alevel/WrittenAnswer";
@@ -97,6 +99,9 @@ export default function QuestionCard({
     onResult(right);
   };
 
+  const year = alevelTopicById(q.topic)?.year ?? 12;
+  const band = q.level ? bandOf(year, q.level) : null;
+
   return (
     <li id={`q-${q.id}`} className="scroll-mt-28 rounded-2xl border border-gray-200 bg-white p-4 sm:p-5" data-question={q.id}>
       {note && <div className="mb-2">{note}</div>}
@@ -110,6 +115,11 @@ export default function QuestionCard({
         <span className="inline-flex items-center gap-1">
           <Calculator size={12} /> {q.calculator ? "Calculator" : "No calculator"}
         </span>
+        {band && (
+          <span className={`rounded-md px-1.5 py-0.5 font-bold ${band.colour}`} title={`${band.about}: ${band.blurb} A guide by Mathrix, not an exam board grade.`}>
+            {bandName(band, year)}
+          </span>
+        )}
         {(alreadyRight || result === "right") && (
           <span className="ml-auto inline-flex items-center gap-1 text-green-700">
             <Check size={14} /> Got it

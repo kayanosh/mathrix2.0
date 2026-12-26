@@ -58,3 +58,15 @@ export function noteLastTopic(topic: string): void {
     /* storage blocked */
   }
 }
+
+/** The signed-in student's A-level record, from every device; null when signed out, offline or not set up. */
+export async function fetchALevelRecord<T = unknown>(): Promise<{ topics: T[]; done: ALevelProgress } | null> {
+  try {
+    const res = await fetch("/api/learning-record?course=alevel", { cache: "no-store" });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { topics?: T[]; done?: ALevelProgress };
+    return { topics: data.topics ?? [], done: { right: data.done?.right ?? [], tried: data.done?.tried ?? [] } };
+  } catch {
+    return null;
+  }
+}

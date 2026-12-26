@@ -111,7 +111,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 8,
     calculator: false,
     question:
-      "$f(x) = \\dfrac{4 - 5x}{(1 + x)(2 - x)}$. (a) Express $f(x)$ in partial fractions. (b) Hence find the binomial expansion of $f(x)$, in ascending powers of $x$, up to and including the term in $x^2$. (c) State the values of $x$ for which the expansion is valid.",
+      "$f(x) = \\dfrac{4 - 5x}{(1 + x)(2 - x)}$. (a) Express $f(x)$ in partial fractions. (b) Hence find the binomial expansion of $f(x)$, in ascending powers of $x$, up to and including the term in $x^2$. (c) State the values of $x$ for which the expansion is valid. Give your answer to (b) as your answer.",
     answer: "$2 - \\dfrac{7}{2}x + \\dfrac{11}{4}x^2$, using $f(x) = \\dfrac{3}{1 + x} - \\dfrac{2}{2 - x}$, valid for $|x| < 1$",
     accept: { kind: "expression", expr: "2 - 7x/2 + 11x^2/4", form: "expanded" },
   },
@@ -136,7 +136,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 7,
     calculator: false,
     question:
-      "(a) Find the binomial expansion of $(1 - 2x)^{-2}$, up to and including the term in $x^3$. (b) Hence find the expansion of $\\dfrac{1 + x}{(1 - 2x)^2}$, up to and including the term in $x^3$. (c) State the values of $x$ for which the expansion in (b) is valid.",
+      "(a) Find the binomial expansion of $(1 - 2x)^{-2}$, up to and including the term in $x^3$. (b) Hence find the expansion of $\\dfrac{1 + x}{(1 - 2x)^2}$, up to and including the term in $x^3$. (c) State the values of $x$ for which the expansion in (b) is valid. Give your answer to (b) as your answer.",
     answer: "$1 + 5x + 16x^2 + 44x^3$, from $(1 - 2x)^{-2} = 1 + 4x + 12x^2 + 32x^3 + \\cdots$, valid for $|x| < \\dfrac{1}{2}$",
     accept: { kind: "expression", expr: "1 + 5x + 16x^2 + 44x^3" },
   },
@@ -148,10 +148,10 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 8,
     calculator: false,
     question:
-      "(a) Find the binomial expansion of $\\sqrt{\\dfrac{1 + x}{1 - x}}$, in ascending powers of $x$, up to and including the term in $x^2$. (b) State the values of $x$ for which the expansion is valid. (c) By substituting $x = \\dfrac{1}{7}$ into your expansion, find an approximation to $\\sqrt{3}$, giving your answer as a fraction.",
-    answer: "$\\dfrac{196}{113}$ (or $\\dfrac{339}{196}$), from $\\sqrt{\\dfrac{1 + x}{1 - x}} \\approx 1 + x + \\dfrac{1}{2}x^2$, valid for $|x| < 1$, and $\\sqrt{\\dfrac{8/7}{6/7}} = \\dfrac{2}{\\sqrt{3}}$",
-    // 2/√3 ≈ 113/98 gives √3 ≈ 196/113 (dividing) or 339/196 (as √3 = (3/2)(2/√3)): both are right.
-    accept: { kind: "exact", expr: "196/113", or: ["339/196"] },
-    check: { kind: "value", expr: "2/(1 + 1/7 + (1/7)^2/2)" },
+      "(a) Find the binomial expansion of $\\sqrt{\\dfrac{1 + x}{1 - x}}$, in ascending powers of $x$, up to and including the term in $x^2$. (b) State the values of $x$ for which the expansion is valid. (c) Show that, when $x = \\dfrac{1}{7}$, the exact value of $\\sqrt{\\dfrac{1 + x}{1 - x}}$ is $\\dfrac{2\\sqrt{3}}{3}$. Hence use your expansion to find an approximation to $\\sqrt{3}$, giving your answer as a fraction. Give your approximation to $\\sqrt{3}$ as your answer.",
+    answer: "$\\dfrac{339}{196}$ (or $\\dfrac{196}{113}$), from $\\sqrt{\\dfrac{1 + x}{1 - x}} \\approx 1 + x + \\dfrac{1}{2}x^2$, valid for $|x| < 1$, and $\\dfrac{2\\sqrt{3}}{3} \\approx \\dfrac{113}{98}$",
+    // (2√3)/3 ≈ 113/98 gives √3 ≈ 339/196; writing it as 2/√3 gives 196/113: both are right.
+    accept: { kind: "exact", expr: "339/196", or: ["196/113"] },
+    check: { kind: "value", expr: "3/2*(1 + 1/7 + (1/7)^2/2)" },
   },
 ];

@@ -152,8 +152,8 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 5,
     calculator: false,
     question:
-      "The curve $C$ has equation $y = 2e^{3x} - 5$. (a) State the equation of the asymptote to $C$. (b) The point $P$ on $C$ is where the gradient of $C$ is 12. Find the exact coordinates of $P$.",
-    answer: "$\\left(\\dfrac{\\ln 2}{3}, -1\\right)$ (the asymptote is $y = -5$)",
+      "The curve $C$ has equation $y = 2e^{3x} - 5$. (a) Find the $y$-coordinate of the point where $C$ crosses the $y$-axis. (b) The point $P$ on $C$ is where the gradient of $C$ is 12. Find the exact coordinates of $P$.",
+    answer: "$\\left(\\dfrac{\\ln 2}{3}, -1\\right)$ ($C$ crosses the $y$-axis where $y = -3$)",
     accept: { kind: "coordinates", points: [["ln(2)/3", "-1"]] },
     check: { kind: "roots", f: "6exp(3x) - 12", range: [-5, 5] },
   },

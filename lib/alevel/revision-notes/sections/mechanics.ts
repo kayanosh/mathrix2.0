@@ -34,9 +34,10 @@ export const SECTIONS: SectionNotes = {
     "Working with vectors": {
       points: [
         "A scalar has size only (distance, speed, mass, time); a vector has size and direction (displacement, velocity, acceleration, force). Vectors are written as $a\\mathbf{i} + b\\mathbf{j}$, where $\\mathbf{i}$ and $\\mathbf{j}$ are unit vectors, often east and north.",
-        "For $\\mathbf{v} = 3\\mathbf{i} - 4\\mathbf{j}$ m s$^{-1}$, the speed is $|\\mathbf{v}| = \\sqrt{3^2 + 4^2} = 5$ m s$^{-1}$, and $\\tan\\theta = \\dfrac{4}{3}$ gives $\\theta = 53.1^\\circ$ below the $\\mathbf{i}$ direction.",
-        "With $\\mathbf{i}$ east and $\\mathbf{j}$ north, the same vector points south of east, so its bearing is $90^\\circ + 53.1^\\circ = 143.1^\\circ$. Bearings are measured clockwise from north.",
+        "For $\\mathbf{v} = 3\\mathbf{i} - 4\\mathbf{j}$ m s$^{-1}$, the speed is $|\\mathbf{v}| = \\sqrt{3^2 + 4^2} = 5$ m s$^{-1}$, and $\\tan\\theta = \\dfrac{4}{3}$ gives $\\theta = 53.1^\\circ$ below the $\\mathbf{i}$ direction. With $\\mathbf{i}$ east and $\\mathbf{j}$ north it points south of east, so its bearing, measured clockwise from north, is $90^\\circ + 53.1^\\circ = 143.1^\\circ$.",
         "At constant velocity, position $=$ starting position $+$ velocity $\\times$ time. Starting at $(2\\mathbf{i} + \\mathbf{j})$ m with velocity $(3\\mathbf{i} - 4\\mathbf{j})$ m s$^{-1}$, after 2 s the particle is at $(2\\mathbf{i} + \\mathbf{j}) + 2(3\\mathbf{i} - 4\\mathbf{j}) = (8\\mathbf{i} - 7\\mathbf{j})$ m.",
+        "For two moving objects, write each position vector in terms of $t$. The vector from $P$ to $Q$ is $\\mathbf{r}_Q - \\mathbf{r}_P$. They meet only if both components are zero at the same value of $t$. They are $d$ apart when the squares of the components add up to $d^2$.",
+        "Example: if $\\mathbf{r}_Q - \\mathbf{r}_P = (8 - 4t)\\mathbf{i} + (5 - 2t)\\mathbf{j}$, the components are zero at $t = 2$ and $t = 2.5$, so they never meet. They are 5 m apart when $(8 - 4t)^2 + (5 - 2t)^2 = 25$, which gives $5t^2 - 21t + 16 = 0$, so $t = 1$ or $t = 3.2$.",
       ],
       watchOut:
         "Taking an inverse tan without a sketch often gives the angle from the wrong axis or in the wrong quadrant. Sketch the vector and say clearly which direction the angle is measured from.",
@@ -66,7 +67,8 @@ export const SECTIONS: SectionNotes = {
       points: [
         "For constant acceleration only: $v = u + at$, $s = ut + \\dfrac{1}{2}at^2$, $s = vt - \\dfrac{1}{2}at^2$, $v^2 = u^2 + 2as$ and $s = \\dfrac{(u + v)t}{2}$. Each leaves out one of $s$, $u$, $v$, $a$, $t$.",
         "Write down $s$, $u$, $v$, $a$, $t$, fill in the three you know, mark the one you want, and pick the formula without the fifth. Example: $u = 12$, $a = 1.5$, $s = 40$, find $v$: $v^2 = 12^2 + 2 \\times 1.5 \\times 40 = 264$, so $v = 16.2$ m s$^{-1}$.",
-        "The formulae come from a velocity-time graph: the area of the trapezium gives $s = \\dfrac{(u + v)t}{2}$, and substituting $v = u + at$ gives $s = ut + \\dfrac{1}{2}at^2$. Be ready to derive them.",
+        "Be ready to derive them. The area under a velocity-time graph gives $s = \\dfrac{(u + v)t}{2}$. In this, put $v = u + at$ to get $s = ut + \\dfrac{1}{2}at^2$, or $u = v - at$ to get $s = vt - \\dfrac{1}{2}at^2$, or $t = \\dfrac{v - u}{a}$ to get $s = \\dfrac{v^2 - u^2}{2a}$, which is $v^2 = u^2 + 2as$.",
+        "You can also use calculus. With $a$ constant, $\\dfrac{dv}{dt} = a$ integrates to $v = u + at$, as $v = u$ when $t = 0$. Then $\\dfrac{ds}{dt} = u + at$ integrates to $s = ut + \\dfrac{1}{2}at^2$, as $s = 0$ when $t = 0$.",
         "In a two-stage journey, the final velocity of the first stage is the initial velocity of the second. When one object catches another, write each displacement in terms of $t$ and set them equal.",
       ],
       watchOut:
@@ -136,11 +138,12 @@ export const SECTIONS: SectionNotes = {
       points: [
         "Over a smooth pulley, a light inextensible string has the same tension on both sides, and the two particles have the same size of acceleration. Write $F = ma$ for each particle in its own direction of motion.",
         "Example: 2 kg and 6 kg particles hang over a pulley. For the 6 kg (down): $6g - T = 6a$. For the 2 kg (up): $T - 2g = 2a$. Adding gives $4g = 8a$, so $a = 4.9$ m s$^{-2}$ and $T = 2(9.8 + 4.9) = 29.4$ N.",
-        "On a smooth table: a 4 kg block joined over a pulley at the edge to a hanging 1 kg particle gives $T = 4a$ and $g - T = a$, so $a = \\dfrac{9.8}{5} = 1.96$ m s$^{-2}$ and $T = 7.84$ N.",
-        "When the falling particle hits the floor, the string goes slack. The other particle carries on with the speed it had, and now only its weight (and any resistance) acts on it.",
+        "On a table: a 2 kg block, with a constant resistance of 4 N, is joined over a pulley at the edge to a hanging 1 kg particle. Then $T - 4 = 2a$ and $g - T = a$, so $9.8 - 4 = 3a$, $a = 1.93$ m s$^{-2}$ and $T = 7.87$ N. On a smooth table, leave out the 4 N.",
+        "When the falling particle hits the floor, the string goes slack. The other particle carries on with the speed it had, but with a new acceleration. A hanging particle now moves freely under gravity. The 2 kg block above is slowed by the 4 N resistance alone, so its deceleration is $\\dfrac{4}{2} = 2$ m s$^{-2}$.",
+        "The string pulls on the pulley with the tension from each side. If both parts hang vertically, the force on the pulley is $2T$ downwards. If one part is horizontal and one vertical, the two tensions are at right angles, so its size is $\\sqrt{T^2 + T^2} = T\\sqrt{2}$.",
       ],
       watchOut:
-        "The tension is not the weight of the hanging particle while it accelerates: in the table example $T = 7.84$ N, not $1 \\times 9.8 = 9.8$ N.",
+        "The tension is not the weight of the hanging particle while it accelerates: in the table example $T = 7.87$ N, not $1 \\times 9.8 = 9.8$ N.",
     },
   },
 
@@ -208,6 +211,8 @@ export const SECTIONS: SectionNotes = {
         "A rigid body is in equilibrium when the resultant force is zero and the resultant moment about every point is zero. Usually you resolve once and take moments once.",
         "Take moments about the point where an unknown force acts, so that force drops out. Example: a uniform 4 m rod AB of mass 10 kg rests on supports at A and at C, 3 m from A. About A: $3R_C = 10g \\times 2$, so $R_C = 65.3$ N.",
         "Then resolve vertically for the other unknown: $R_A + R_C = 10g$, so $R_A = 98 - 65.3 = 32.7$ N. Taking moments about C as well gives a check.",
+        "If a string pulls at an angle, resolve horizontally as well. A uniform 2 m beam of mass 6 kg is hinged to a wall at A and held horizontal by a cable from B to the wall above A, at $30^\\circ$ to the beam. About A: $T\\sin 30^\\circ \\times 2 = 6g \\times 1$, so $T = 58.8$ N.",
+        "The force at that hinge has a horizontal part $X = T\\cos 30^\\circ = 50.9$ N and a vertical part $Y = 6g - T\\sin 30^\\circ = 29.4$ N. Its size is $\\sqrt{50.9^2 + 29.4^2} = 58.8$ N, at $\\tan^{-1}\\dfrac{29.4}{50.9} = 30^\\circ$ above the horizontal.",
       ],
       watchOut:
         "Do not forget the weight of the rod itself: it acts at its centre of mass, which for a uniform rod is the midpoint.",
@@ -287,6 +292,7 @@ export const SECTIONS: SectionNotes = {
         "Example: a ball kicked from the ground at 25 m s$^{-1}$ with $\\tan\\alpha = \\dfrac{3}{4}$, so 20 across and 15 up. It lands when $0 = 15t - 4.9t^2$, at $t = \\dfrac{15}{4.9} = 3.06$ s, a distance $20 \\times 3.06 = 61.2$ m away; its greatest height is $\\dfrac{15^2}{2 \\times 9.8} = 11.5$ m.",
         "Finding when it is 10 m up gives a quadratic, $4.9t^2 - 15t + 10 = 0$, with two roots, $t = 0.981$ s on the way up and $t = 2.08$ s on the way down, so it is above 10 m for 1.10 s.",
         "If it lands below the point of projection, the final vertical displacement is negative, such as $s = -h$ for a ball kicked from a cliff of height $h$.",
+        "The model ignores air resistance, wind, and the size and spin of the object, and takes $g$ as constant. To criticise or improve it, name one of these: 'include air resistance' earns the mark, but 'make it more accurate' does not.",
       ],
       watchOut:
         "Do not set the vertical displacement to 0 when the landing point is higher or lower than the launch point; use its actual signed height.",
@@ -298,7 +304,7 @@ export const SECTIONS: SectionNotes = {
         "Setting $v_y = 0$ in $v^2 = u^2 + 2as$ gives the greatest height $H = \\dfrac{u^2\\sin^2\\alpha}{2g}$. Eliminating $t$ gives the path $y = x\\tan\\alpha - \\dfrac{gx^2}{2u^2\\cos^2\\alpha}$.",
       ],
       watchOut:
-        "These formulae hold only on level ground, and when a question says 'show that' you must derive them from the components and suvat, not quote them.",
+        "The time of flight and range formulae hold only when the particle lands at the height it was launched from. $H$ is the height above the launch point, and the path equation holds at every point of the path. When a question says 'show that' you must derive them from the components and suvat, not quote them.",
     },
   },
 
@@ -335,8 +341,9 @@ export const SECTIONS: SectionNotes = {
       points: [
         "For a rigid body in equilibrium, such as a ladder, resolve horizontally, resolve vertically and take moments about one point. A smooth wall gives a reaction at right angles to the wall and no friction.",
         "Example: a uniform 4 m ladder of mass 20 kg rests on rough ground against a smooth wall at $60^\\circ$ to the ground, about to slip. Vertically $R = 20g = 196$ N; horizontally $F = S$, the wall's reaction.",
-        "Moments about the foot: $S \\times 4\\sin 60^\\circ = 20g \\times 2\\cos 60^\\circ$, so $S = 56.6$ N. Then $\\mu = \\dfrac{F}{R} = \\dfrac{56.6}{196} = 0.289$.",
-        "Taking moments about the foot removes both $R$ and $F$, which is why it is usually the best point.",
+        "Moments about the foot, which removes both $R$ and $F$: $S \\times 4\\sin 60^\\circ = 20g \\times 2\\cos 60^\\circ$, so $S = 56.6$ N. Then $\\mu = \\dfrac{F}{R} = \\dfrac{56.6}{196} = 0.289$.",
+        "If the wall is rough, friction also acts on the top of the ladder, up the wall because the top would slide down. Then the vertical equation is $R + F_{\\text{wall}} = W$, and $F_{\\text{wall}}$ has a moment about the foot: $F_{\\text{wall}} \\times L\\cos\\theta$, the same way round as the moment of $S$.",
+        "Where a rod rests on a smooth peg, rail or edge, the reaction $N$ is perpendicular to the rod. Example: a uniform 4 m rod of mass 10 kg has its foot on rough ground and rests on a peg 3 m along it, at $30^\\circ$ to the ground. About the foot, $3N = 10g \\times 2\\cos 30^\\circ$, so $N = 56.6$ N. Its parts give $F = N\\sin 30^\\circ = 28.3$ N and $R = 10g - N\\cos 30^\\circ = 49$ N.",
       ],
       watchOut:
         "Use perpendicular distances: for a ladder of length $L$ at angle $\\theta$ to the ground, the wall's reaction has moment $S \\times L\\sin\\theta$ about the foot, not $S \\times L$.",
@@ -387,6 +394,7 @@ export const SECTIONS: SectionNotes = {
         "The same links hold as in Year 12, $v = \\dfrac{ds}{dt}$, $a = \\dfrac{dv}{dt}$, $v = \\displaystyle\\int a\\,dt$, $s = \\displaystyle\\int v\\,dt$, but now with any function you can differentiate or integrate: exponentials, trigonometric functions, and the chain and product rules.",
         "Example: $v = 6 - 6e^{-0.5t}$, starting at O. Then $a = 3e^{-0.5t}$, and $s = 6t + 12e^{-0.5t} + c$; $s = 0$ at $t = 0$ gives $c = -12$. As $t$ grows, $e^{-0.5t} \\to 0$, so $v$ approaches 6 m s$^{-1}$ but never reaches it.",
         "Example: $x = 2\\sin 3t$ gives $v = 6\\cos 3t$ and $a = -18\\sin 3t$, so the greatest speed is 6 m s$^{-1}$ and the particle moves back and forth between $x = -2$ and $x = 2$.",
+        "Integrating $v$ gives the displacement. For the total distance, first solve $v = 0$, then integrate each part separately and add the sizes. For $v = 2\\cos t$ from $t = 0$ to $t = \\pi$, $v = 0$ at $t = \\dfrac{\\pi}{2}$. The two parts are $2$ and $-2$, so the displacement is 0 but the distance is 4 m.",
       ],
       watchOut:
         "Remember the chain rule factor: $\\dfrac{d}{dt}e^{-0.5t} = -0.5e^{-0.5t}$, and $\\displaystyle\\int e^{-0.5t}\\,dt = -2e^{-0.5t} + c$. Starting at O does not make the constant zero, as the first example shows.",

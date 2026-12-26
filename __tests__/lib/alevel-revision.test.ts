@@ -1,6 +1,5 @@
 import katex from "katex";
 import { ALEVEL_TOPICS } from "@/lib/alevel/syllabus";
-import { ALEVEL_GRADES, GRADE_TOPICS, gradeOfTopic } from "@/lib/alevel/grades";
 import { revisionExamples, revisionNotes, revisionSections, subtopicSlug } from "@/lib/alevel/revision";
 import { REVISION_NOTES, REVISION_SECTIONS } from "@/lib/alevel/revision-notes";
 import { diagramProblemsALevel, isALevelPicture } from "@/lib/alevel/diagram";
@@ -9,15 +8,6 @@ import { diagramProblemsALevel, isALevelPicture } from "@/lib/alevel/diagram";
 function renders(text: string): boolean {
   return text.split("$").every((piece, i) => i % 2 === 0 || !!katex.renderToString(piece, { throwOnError: true }));
 }
-
-describe("A-level topics by grade", () => {
-  it("puts every topic in exactly one grade", () => {
-    const all = ALEVEL_GRADES.flatMap((g) => GRADE_TOPICS[g]);
-    expect(new Set(all).size).toBe(all.length);
-    expect([...all].sort()).toEqual(ALEVEL_TOPICS.map((t) => t.id).sort());
-    expect(gradeOfTopic("integration-y13")).toBe("A*");
-  });
-});
 
 describe("A-level revision", () => {
   it("has five worked examples for every topic, easy to hard, each with its working", () => {

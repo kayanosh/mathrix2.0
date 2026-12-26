@@ -495,7 +495,7 @@
   "topic": "projectiles",
   "subtopic": "Projectile motion formulae",
   "set": "practice",
-  "marks": 6,
+  "marks": 8,
   "calculator": true,
   "question": "A particle is projected from a point on horizontal ground with speed $u$ at an angle $\\alpha$ above the horizontal, and moves freely under gravity. Its greatest height above the ground is $H$ and its range on the ground is $D$. (a) Find $H$ and $D$ in terms of $u$, $\\alpha$ and $g$. (b) Show that $D\\tan\\alpha = 4H$. (c) Given that $D = 5H$, find $\\alpha$, in degrees to 1 decimal place. Give your answer to (c) as your answer.",
   "answer": "$38.7^\\circ$ ((a) $H = \\dfrac{u^2\\sin^2\\alpha}{2g}$ and $D = \\dfrac{2u^2\\sin\\alpha\\cos\\alpha}{g}$)",

@@ -108,12 +108,12 @@ export const QUESTIONS: ALevelQuestion[] = [
     topic,
     subtopic: "Box plots",
     set: "practice",
-    marks: 3,
+    marks: 2,
     calculator: false,
     question:
-      "The box plot summarises the lengths of 40 leaves: the shortest is 3.1 cm, the lower quartile 4.6 cm, the median 5.2 cm, the upper quartile 6.8 cm and the longest 9.0 cm. Describe the skewness of the distribution, giving a reason.",
-    answer: "Positive skew, since $Q_3 - Q_2 = 1.6$ is greater than $Q_2 - Q_1 = 0.6$",
-    accept: { kind: "choice", any: [["positive"]], not: ["negative", "no", "symmetric", "symmetrical"] },
+      "The box plot summarises the lengths of 40 leaves: the shortest is 3.1 cm, the lower quartile 4.6 cm, the median 5.2 cm, the upper quartile 6.8 cm and the longest 9.0 cm. Use the quartiles to decide whether the lengths are spread symmetrically about the median, giving a reason.",
+    answer: "They are not symmetrical: $Q_3 - Q_2 = 1.6$ is greater than $Q_2 - Q_1 = 0.6$, so the lengths above the median are more spread out",
+    accept: { kind: "choice", any: [["not symmetric"], ["n t symmetric"], ["nt symmetric"], ["not spread symmetrically"], ["n t spread symmetrically"], ["nt spread symmetrically"], ["asymmetric"], ["unsymmetrical"], [" no "], ["more spread out"], ["positive skew"], ["positively skewed"]], not: ["yes", "is symmetrical", "are symmetrical", "is symmetric", "are symmetric", "no difference"] },
     diagram: {
       type: "chart",
       chartType: "box_plot",
@@ -196,9 +196,9 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 7,
     calculator: true,
     question:
-      "For 12 values, $\\sum x = 600$ and $\\sum x^2 = 30432$. The smallest value is 37 and the largest is 61. An outlier is a value more than 2 standard deviations from the mean. (a) Find the mean and standard deviation of the values. (b) Show that there is exactly one outlier. (c) The outlier is removed. Find the mean of the remaining values, giving your answer to 3 significant figures. Give the answer to (c) as your answer.",
+      "For 12 values, $\\sum x = 600$ and $\\sum x^2 = 30432$. The two smallest values are 37 and 40, and the largest is 61. An outlier is a value more than 2 standard deviations from the mean. (a) Find the mean and standard deviation of the values. (b) Show that there is exactly one outlier. (c) The outlier is removed. Find the mean of the remaining values, giving your answer to 3 significant figures. Give the answer to (c) as your answer.",
     answer:
-      "$51.2$ (3 s.f.). (a) Mean $= 50$; $\\sigma = \\sqrt{\\tfrac{30432}{12} - 50^2} = \\sqrt{36} = 6$. (b) Outliers are below $50 - 12 = 38$ or above $50 + 12 = 62$: 37 is an outlier, and 61 (the largest) is not, so no other value is. (c) $\\tfrac{600 - 37}{11} = \\tfrac{563}{11} = 51.18$.",
+      "$51.2$ (3 s.f.). (a) Mean $= 50$; $\\sigma = \\sqrt{\\tfrac{30432}{12} - 50^2} = \\sqrt{36} = 6$. (b) Outliers are below $50 - 12 = 38$ or above $50 + 12 = 62$: 37 is below 38, so it is an outlier. The next smallest value, 40, is above 38 and the largest, 61, is below 62, so there are no others. (c) $\\tfrac{600 - 37}{11} = \\tfrac{563}{11} = 51.18$.",
     accept: { kind: "number", value: 51.18181818181818, sf: 3 },
     check: { kind: "value", expr: "(600 - 37)/11" },
   },

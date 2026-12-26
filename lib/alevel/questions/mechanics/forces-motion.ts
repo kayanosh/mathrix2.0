@@ -25,16 +25,16 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 2,
     calculator: false,
     question:
-      "A book of mass $3$ kg rests on a horizontal table. Draw a force diagram for the book and find the magnitude of the normal reaction from the table. Take $g = 9.8$ m s$^{-2}$.",
-    answer: "$R = 29.4$ N",
+      "A book of mass $3$ kg rests on a horizontal table. The diagram shows its weight. Copy the diagram, add the other force that acts on the book, and find the magnitude of this force. Take $g = 9.8$ m s$^{-2}$.",
+    answer: "$29.4$ N (the normal reaction, straight up)",
     accept: { kind: "number", value: 3 * 9.8, sf: 3, units: "N" },
     check: { kind: "value", expr: "3*9.8" },
     diagram: {
       type: "forces",
       body: "block",
+      bodyLabel: "book",
       surface: true,
       forces: [
-        { label: "R", angle: 90 },
         { label: "3g", angle: 270 },
       ],
     },
@@ -100,10 +100,10 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 4,
     calculator: false,
     question:
-      "A particle of mass $0.5$ kg moves under the action of a single constant force $(2\\mathbf{i} - 1.5\\mathbf{j})$ N. At time $t = 0$ its velocity is $(\\mathbf{i} + 2\\mathbf{j})$ m s$^{-1}$. Find its velocity when $t = 6$.",
-    answer: "$25\\mathbf{i} - 16\\mathbf{j}$ m s$^{-1}$",
-    accept: { kind: "vector", components: ["25", "-16"] },
-    diagram: { type: "vectors", arrows: [{ to: [2, -1.5], label: "force 2i − 1.5j" }, { to: [1, 2], label: "velocity at t = 0", kind: "velocity" }] },
+      "A particle of mass $0.5$ kg moves under the action of a single constant force $(2\\mathbf{i} - 1.5\\mathbf{j})$ N. At time $t = 0$ its velocity is $(-8\\mathbf{i} + 6\\mathbf{j})$ m s$^{-1}$. Find its velocity when $t = 6$.",
+    answer: "$16\\mathbf{i} - 12\\mathbf{j}$ m s$^{-1}$",
+    accept: { kind: "vector", components: ["16", "-12"] },
+    diagram: { type: "vectors", arrows: [{ to: [2, -1.5], label: "force 2i − 1.5j" }, { to: [-8, 6], label: "velocity at t = 0", kind: "velocity" }] },
   },
   {
     id: `${topic}-p3`,
@@ -175,7 +175,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$45.1$ m (with $\\lambda = 1$ and acceleration $\\sqrt{13} \\approx 3.61$ m s$^{-2}$)",
     accept: { kind: "number", value: 0.5 * Math.sqrt(13) * 25, sf: 3, units: "m" },
     check: { kind: "value", expr: "0.5*(sqrt((3+1)^2 + (2+4)^2)/2)*5^2" },
-    diagram: { type: "vectors", arrows: [{ to: [3, 2], label: "F₁ = 3i + 2j" }, { to: [4, 6], label: "resultant, parallel to 2i + 3j", kind: "result" }] },
+    diagram: { type: "vectors", arrows: [{ to: [3, 2], label: "F₁ = 3i + 2j" }], path: { x: "4 + 2t", y: "3t", t: [0, 2.2], label: "2i + 3j" } },
   },
   {
     id: `${topic}-e4`,

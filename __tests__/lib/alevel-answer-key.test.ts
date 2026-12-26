@@ -9,7 +9,7 @@ describe("Mr Mathrix's whiteboard answer, checked against the bank's answer", ()
     expect(check("trig-functions-w4", "$\\operatorname{cosec} x = \\frac{5}{4}$")).toBe(true);
     expect(check("algebraic-methods-e5", "$f(x) = (x + 1)(x - 2)^2$")).toBe(true);
     expect(check("correlation-p5", "The stopping distance is $51$ m.")).toBe(true);
-    expect(check("projectiles-w1", "The horizontal component is $17.3$ m s$^{-1}$ (3 s.f.)")).toBe(true);
+    expect(check("projectiles-w1", "The horizontal component is $19.9$ m s$^{-1}$ (3 s.f.)")).toBe(true);
   });
 
   it("disagrees with a wrong one", () => {

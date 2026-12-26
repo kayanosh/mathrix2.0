@@ -4,6 +4,7 @@ import ALevelHeader from "@/components/alevel/ALevelHeader";
 import ALevelProgressPanel from "@/components/alevel/ALevelProgressPanel";
 import { ALEVEL_BOARDS, ALEVEL_TOPICS, BOARD_PAPERS } from "@/lib/alevel/syllabus";
 import { ALEVEL_QUESTIONS } from "@/lib/alevel/questions";
+import { levelsByTopic } from "@/lib/alevel/question-levels";
 import { ALEVEL_PAST_PAPERS } from "@/lib/alevel/past-papers";
 import { revisionExampleCount } from "@/lib/alevel/revision";
 
@@ -16,7 +17,7 @@ export const metadata = {
 const PARTS = [
   { href: "/a-level/topics", icon: BookOpen, title: "Topics", body: "Warm-up, practice and exam-style questions for every topic, marked as you go." },
   { href: "/a-level/revision", icon: NotebookPen, title: "Revision", body: "A lesson for every subtopic: key points, watch-outs and fully worked examples." },
-  { href: "/a-level/grades", icon: Target, title: "By grade", body: "Work up from E to A*, one topic at a time." },
+  { href: "/a-level/grades", icon: Target, title: "By grade", body: "Work up a grade at a time: every topic's questions, from E to A*." },
   { href: "/a-level/mocks", icon: ClipboardCheck, title: "Mocks", body: "Timed mock papers in your board's format, and an exam for every topic." },
   { href: "/a-level/past-papers", icon: FileText, title: "Past papers", body: "Every board's real A-level and AS papers and mark schemes." },
   { href: "/a-level/formulae", icon: Sigma, title: "Formulae", body: "What to learn by heart, and what the formula booklet gives you." },
@@ -53,7 +54,7 @@ export default function ALevelHub() {
         </div>
 
         <div className="mt-4">
-          <ALevelProgressPanel questionIds={questionIds} />
+          <ALevelProgressPanel questionIds={questionIds} levels={levelsByTopic(ALEVEL_QUESTIONS)} />
         </div>
 
         <section className="mt-8" aria-labelledby="everything">

@@ -350,6 +350,7 @@ export default function OnlineExam({
               </p>
               <p className="mt-1 flex items-center gap-2 text-sm text-indigo-50">
                 About grade <span className={`rounded-md px-2 py-0.5 text-base font-extrabold ${gradeClass}`}>{g.grade}</span>
+                {result.byTopic.length === 1 && " on this topic"}
               </p>
               {g.toNext && <p className="mt-1 text-xs text-indigo-100">{g.toNext.marks} more marks for grade {g.toNext.grade}</p>}
             </div>
@@ -371,7 +372,7 @@ export default function OnlineExam({
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-xs text-gray-500">Grade estimate on {g.from} grade boundaries, as a share of the marks: a guide, not a prediction.</p>
+            <p className="mt-3 text-xs text-gray-500">Grade estimate on {g.from} grade boundaries, as a share of the marks: a guide, not a prediction.{result.byTopic.length === 1 && " It's for this topic only: a real grade comes from papers on the whole course."}</p>
           </section>
         </div>
         <section className="mt-6 rounded-3xl border border-gray-200 bg-white p-5">

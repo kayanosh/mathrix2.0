@@ -56,7 +56,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 2,
     calculator: false,
     question:
-      "A light rod $AB$ of length $2$ m has a particle of mass $3$ kg attached at $A$ and a particle of mass $5$ kg attached at $B$. Find the distance of the centre of mass of the system from $A$.",
+      "A light rod $AB$ of length $2$ m has a particle of mass $3$ kg attached at $A$ and a particle of mass $5$ kg attached at $B$. The diagram shows the weights of the particles. The rod rests horizontally in equilibrium on a single support at the point $P$. Find the distance $AP$.",
     answer: "$1.25$ m",
     accept: { kind: "number", value: 1.25, units: "m" },
     check: { kind: "value", expr: "(3*0 + 5*2)/(3 + 5)" },

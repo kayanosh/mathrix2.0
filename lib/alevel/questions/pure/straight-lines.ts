@@ -144,7 +144,7 @@ export const QUESTIONS: ALevelQuestion[] = [
   {
     id: `${topic}-e4`,
     topic,
-    subtopic: "Equations of straight lines",
+    subtopic: "Parallel and perpendicular lines",
     set: "exam",
     marks: 9,
     calculator: false,
@@ -158,7 +158,7 @@ export const QUESTIONS: ALevelQuestion[] = [
       xRange: [-3, 10],
       yRange: [-2, 8],
       curves: [
-        { expr: "2x + 2", label: "l₁" },
+        { expr: "2x + 2", domain: [-2, 3], label: "l₁" },
         { expr: "-x/2 + 9/2", label: "l₂" },
       ],
       points: [

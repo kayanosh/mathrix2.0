@@ -106,16 +106,9 @@ export const QUESTIONS: ALevelQuestion[] = [
     calculator: false,
     question:
       "Sketch the graph of $y = 3\\operatorname{cosec} x - 1$ for $0 < x < 2\\pi$, and find the exact coordinates of its turning points.",
-    answer: "$(\\dfrac{\\pi}{2}, 2)$, a minimum, and $(\\dfrac{3\\pi}{2}, -4)$, a maximum",
+    answer: "$(\\dfrac{\\pi}{2}, 2)$, a minimum, and $(\\dfrac{3\\pi}{2}, -4)$, a maximum. The sketch has one U-shaped branch and one upside-down U-shaped branch, with a vertical asymptote between them and one at each end of the interval",
     accept: { kind: "coordinates", points: [["pi/2", "2"], ["3pi/2", "-4"]] },
     check: { kind: "roots", f: "cos(x)", range: [0.1, 6.2] },
-    diagram: {
-      type: "graph",
-      xRange: [0, 6.3],
-      yRange: [-12, 10],
-      curves: [{ expr: "3cosec(x) - 1", label: "y = 3cosec x − 1" }],
-      asymptotes: { x: [3.141592653589793] },
-    },
   },
 
   // ── Exam-style ───────────────────────────────────────────────────────────
@@ -134,7 +127,7 @@ export const QUESTIONS: ALevelQuestion[] = [
   {
     id: `${topic}-e2`,
     topic,
-    subtopic: "Using sec, cosec and cot",
+    subtopic: "Trigonometric identities",
     set: "exam",
     marks: 7,
     calculator: true,

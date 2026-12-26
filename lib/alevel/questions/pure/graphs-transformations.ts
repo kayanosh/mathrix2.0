@@ -32,11 +32,11 @@ export const QUESTIONS: ALevelQuestion[] = [
     topic,
     subtopic: "Stretches and reflections",
     set: "warm-up",
-    marks: 2,
+    marks: 1,
     calculator: false,
-    question: "The point $(4, 6)$ lies on the curve $y = f(x)$. Write down the coordinates of the point it is mapped to on the curve $y = -f(2x)$.",
-    answer: "$(2, -6)$",
-    accept: { kind: "coordinates", points: [["2", "-6"]] },
+    question: "The point $(4, 6)$ lies on the curve $y = f(x)$. Write down the coordinates of the point it is mapped to on the curve $y = f(2x)$.",
+    answer: "$(2, 6)$",
+    accept: { kind: "coordinates", points: [["2", "6"]] },
   },
   {
     id: `${topic}-w4`,
@@ -45,10 +45,10 @@ export const QUESTIONS: ALevelQuestion[] = [
     set: "warm-up",
     marks: 2,
     calculator: false,
-    question: "Find the coordinates of the point where the curve $y = \\dfrac{3}{x - 2} + 1$ crosses the $x$-axis.",
-    answer: "$(-1, 0)$",
-    accept: { kind: "coordinates", points: [["-1", "0"]] },
-    check: { kind: "roots", f: "3/(x - 2) + 1", range: [-10, 10] },
+    question: "Find the coordinates of the point where the curve $y = \\dfrac{3}{x} + 1$ crosses the $x$-axis.",
+    answer: "$(-3, 0)$",
+    accept: { kind: "coordinates", points: [["-3", "0"]] },
+    check: { kind: "roots", f: "3/x + 1", range: [-10, 10] },
   },
 
   // ── Practice ─────────────────────────────────────────────────────────────
@@ -84,9 +84,9 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 4,
     calculator: false,
     question:
-      "The curve $y = x^3 - 2x$ is translated by the vector $\\begin{pmatrix} 2 \\\\ -3 \\end{pmatrix}$. Find the equation of the new curve, giving your answer in the form $y = ax^3 + bx^2 + cx + d$.",
-    answer: "$y = x^3 - 6x^2 + 10x - 7$",
-    accept: { kind: "expression", expr: "x^3 - 6x^2 + 10x - 7" },
+      "The curve $y = x^3 - 2x$ is translated by the vector $\\begin{pmatrix} 2 \\\\ 0 \\end{pmatrix}$. Find the equation of the new curve, giving your answer in the form $y = ax^3 + bx^2 + cx + d$.",
+    answer: "$y = x^3 - 6x^2 + 10x - 4$",
+    accept: { kind: "expression", expr: "x^3 - 6x^2 + 10x - 4" },
   },
   {
     id: `${topic}-p4`,
@@ -96,9 +96,9 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 4,
     calculator: false,
     question:
-      "Given $f(x) = x^2 - 6x + 5$, find the coordinates of the minimum point of the curve $y = 3f\\left(\\dfrac{1}{2}x\\right)$.",
-    answer: "$(6, -12)$",
-    accept: { kind: "coordinates", points: [["6", "-12"]] },
+      "Given $f(x) = x^2 - 6x + 5$, find the coordinates of the minimum point of the curve $y = f\\left(\\dfrac{1}{2}x\\right)$.",
+    answer: "$(6, -4)$",
+    accept: { kind: "coordinates", points: [["6", "-4"]] },
   },
 
   // ── Exam-style ───────────────────────────────────────────────────────────
@@ -158,9 +158,8 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 6,
     calculator: false,
     question:
-      "Given $f(x) = (x - 1)(x - 5)$, the curve $y = f(x)$ is stretched parallel to the $x$-axis by scale factor $\\dfrac{1}{2}$ and then reflected in the $x$-axis, giving the curve $C$. (a) Write down the equation of $C$, in the form $y = ax^2 + bx + c$. (b) Find the coordinates of the points where $C$ meets the $x$-axis.",
-    answer: "$\\left(\\dfrac{1}{2}, 0\\right)$ and $\\left(\\dfrac{5}{2}, 0\\right)$, with $C$: $y = -4x^2 + 12x - 5$",
-    accept: { kind: "coordinates", points: [["1/2", "0"], ["5/2", "0"]] },
-    check: { kind: "roots", f: "-(2x - 1)(2x - 5)", range: [-10, 10] },
+      "Given $f(x) = (x - 1)(x - 5)$, the curve $y = f(x)$ is stretched parallel to the $x$-axis by scale factor $\\dfrac{1}{2}$, giving the curve $C$. (a) Find the equation of $C$, in the form $y = ax^2 + bx + c$. (b) Write down the coordinates of the points where $C$ meets the $x$-axis. (c) Find the coordinates of the minimum point of $C$. Give your answer to (c) as your answer.",
+    answer: "$\\left(\\dfrac{3}{2}, -4\\right)$, with $C$: $y = 4x^2 - 12x + 5$",
+    accept: { kind: "coordinates", points: [["3/2", "-4"]] },
   },
 ];

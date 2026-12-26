@@ -29,7 +29,7 @@ export default function ALevelChallengePage() {
         <p className="text-sm font-semibold text-indigo-600">A-level Maths</p>
         <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-gray-900">Challenge</h1>
         <p className="mt-2 max-w-2xl text-gray-600">
-          For A and A*. These questions don&apos;t tell you which method to use, and most join two or more topics. Give each one ten
+          For the top grades: A at AS, A and A* at A level. These questions don&apos;t tell you which method to use, and most join two or more topics. Give each one ten
           minutes on paper before you ask for a hint, then read the working even if you got it right. Getting one wrong never lowers
           your grade here.
         </p>

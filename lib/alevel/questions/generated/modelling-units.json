@@ -1081,6 +1081,173 @@
   "examOnly": true
  },
  {
+  "id": "modelling-units-e15",
+  "topic": "modelling-units",
+  "subtopic": "Working with vectors",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "In this question $\\mathbf{i}$ and $\\mathbf{j}$ are unit vectors due east and due north, and position vectors are given relative to a harbour $O$. At noon, boat $P$ is at the point with position vector $(-6\\mathbf{i} + 10\\mathbf{j})$ km and boat $Q$ is at the point with position vector $(-\\mathbf{i} - 11\\mathbf{j})$ km. $P$ moves with constant velocity $(5\\mathbf{i} - 2\\mathbf{j})$ km h⁻¹ and $Q$ moves with constant velocity $(2\\mathbf{i} + 3\\mathbf{j})$ km h⁻¹. The captain of $P$ says, 'The paths of the two boats cross, so the boats will collide.' (a) Show that the paths cross, but that the captain is wrong to say that the boats will collide. (b) Find the exact distance between the boats at the instant when the first of them reaches the point where the paths cross. Give your answer to (b) as your answer.",
+  "answer": "$2\\sqrt{13}$ km. (a) $P$ is at $(-6 + 5s)\\mathbf{i} + (10 - 2s)\\mathbf{j}$ after $s$ hours and $Q$ is at $(-1 + 2t)\\mathbf{i} + (-11 + 3t)\\mathbf{j}$ after $t$ hours. These are the same point when $s = 3$ and $t = 5$, so the paths cross at $9\\mathbf{i} + 4\\mathbf{j}$, but the boats are there at different times. (b) After $3$ hours $Q$ is at $5\\mathbf{i} - 2\\mathbf{j}$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "2sqrt(13)"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(5 - 3)*sqrt(2^2 + 3^2)"
+  },
+  "diagram": {
+   "type": "vectors",
+   "axes": {
+    "x": "i (east)",
+    "y": "j (north)"
+   },
+   "arrows": [
+    {
+     "from": [
+      -6,
+      10
+     ],
+     "to": [
+      -1,
+      8
+     ],
+     "label": "P: 5i − 2j",
+     "kind": "velocity"
+    },
+    {
+     "from": [
+      -1,
+      -11
+     ],
+     "to": [
+      1,
+      -8
+     ],
+     "label": "Q: 2i + 3j",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "modelling-units-e16",
+  "topic": "modelling-units",
+  "subtopic": "Constructing a model",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A stone is dropped from rest down a deep vertical mine shaft. The sound of the stone hitting the bottom is heard at the top of the shaft $7.7$ s after the stone is dropped. In a first model, the stone falls freely under gravity and the sound takes no time to reach the top. In a second model, the stone falls freely under gravity and the sound travels up the shaft at a constant speed of $343$ m s⁻¹. Take $g = 9.8$ m s⁻². (a) The two models predict different depths for the shaft. Find the difference between these depths, in metres to 3 significant figures. (b) Both models ignore air resistance. Explain whether the true depth is likely to be more or less than the depth predicted by the second model. Give your answer to (a) as your answer.",
+  "answer": "$50.4$ m. (a) The first model gives $4.9 \\times 7.7^2 = 290.5$ m. In the second, if the stone falls for $t$ s, $4.9t^2 = 343(7.7 - t)$, so $t^2 + 70t - 539 = 0$ and $t = 7$. This gives $4.9 \\times 7^2 = 240.1$ m. (b) Less: air resistance slows the stone, so it falls a shorter distance in the same time.",
+  "accept": {
+   "kind": "number",
+   "value": 50.42100000000008,
+   "sf": 3,
+   "units": "m"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "4.9*7.7^2 - 343*(7.7 - (-35 + sqrt(35^2 + 70*7.7)))"
+  },
+  "diagram": {
+   "type": "motion",
+   "vertical": true,
+   "points": [
+    {
+     "at": 1,
+     "label": "top of shaft"
+    },
+    {
+     "at": 0,
+     "label": "bottom"
+    }
+   ],
+   "bodyAt": 1,
+   "bodyLabel": "stone, from rest",
+   "gaps": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "depth"
+    }
+   ],
+   "arrows": [
+    {
+     "at": 0,
+     "label": "sound, 343 m s⁻¹",
+     "dir": 1
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "modelling-units-e17",
+  "topic": "modelling-units",
+  "subtopic": "Quantities and units",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "Part of a straight road, $3.3$ km long, is an average speed zone. The average speed of a vehicle over the whole zone must not be more than $54$ km h⁻¹. A van enters the zone at $72$ km h⁻¹ and travels at this constant speed for the first $2$ km. The driver then brakes, so that the van slows down with constant deceleration $0.5$ m s⁻² until its speed is $V$ km h⁻¹. The van travels at this constant speed for the rest of the zone. Find the greatest value of $V$ for which the van keeps to the rule.",
+  "answer": "$V = 36$. $54$ km h⁻¹ is $15$ m s⁻¹, so the van must take at least $3300 \\div 15 = 220$ s. The first $2000$ m, at $20$ m s⁻¹, take $100$ s, which leaves $1300$ m and at least $120$ s. Let the final speed be $w$ m s⁻¹. Braking takes $\\dfrac{20 - w}{0.5} = 40 - 2w$ seconds and covers $\\dfrac{20^2 - w^2}{2 \\times 0.5} = 400 - w^2$ metres. In the limiting case $400 - w^2 + w(120 - 40 + 2w) = 1300$, so $w^2 + 80w - 900 = 0$ and $w = 10$ (not $-90$). $10$ m s⁻¹ is $36$ km h⁻¹.",
+  "accept": {
+   "kind": "number",
+   "value": 36,
+   "units": "km/h"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "3.6*(-40 + sqrt(40^2 + 3300 - 2000 - 20^2))"
+  },
+  "diagram": {
+   "type": "motion",
+   "body": "car",
+   "bodyAt": 0,
+   "bodyLabel": "van",
+   "points": [
+    {
+     "at": 0,
+     "label": "start of zone"
+    },
+    {
+     "at": 2,
+     "label": "brakes"
+    },
+    {
+     "at": 3.3,
+     "label": "end"
+    }
+   ],
+   "gaps": [
+    {
+     "from": 0,
+     "to": 2,
+     "label": "2 km"
+    },
+    {
+     "from": 0,
+     "to": 3.3,
+     "label": "3.3 km"
+    }
+   ],
+   "arrows": [
+    {
+     "at": 0,
+     "label": "72 km h⁻¹",
+     "dir": 1
+    },
+    {
+     "at": 3.3,
+     "label": "V km h⁻¹",
+     "dir": 1
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "modelling-units-c1",
   "topic": "modelling-units",
   "subtopic": "Working with vectors",

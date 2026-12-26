@@ -1,0 +1,1957 @@
+{
+ "algebraic-methods-c2": {
+  "steps": [
+   "Exactly two different real roots means that one root is repeated, so $x^3 - 3x^2 - 24x + k = (x - a)^2(x - b)$ with $a \\neq b$.",
+   "Expand: $(x - a)^2(x - b) = x^3 - (2a + b)x^2 + (a^2 + 2ab)x - a^2b$.",
+   "Compare coefficients: $2a + b = 3$, $a^2 + 2ab = -24$ and $k = -a^2b$.",
+   "Substitute $b = 3 - 2a$: $a^2 + 2a(3 - 2a) = -24$, so $3a^2 - 6a - 24 = 0$.",
+   "Divide by $3$ and factorise: $a^2 - 2a - 8 = (a - 4)(a + 2) = 0$, so $a = 4$ or $a = -2$.",
+   "If $a = 4$, then $b = -5$ and $k = -(16)(-5) = 80$.",
+   "If $a = -2$, then $b = 7$ and $k = -(4)(7) = -28$.",
+   "So $k = -28$ or $k = 80$."
+  ],
+  "finalAnswer": "$-28$, $80$",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (corrected)",
+  "writtenAt": "2026-12-26T02:47:42.407Z"
+ },
+ "algebraic-methods-w9": {
+  "steps": [
+   "Divide $x^3$ by $x$ to get $x^2$. Subtract $x^2(x - 2) = x^3 - 2x^2$, which leaves $-2x^2 + 3x + 7$.",
+   "Divide $-2x^2$ by $x$ to get $-2x$. Subtract $-2x(x - 2) = -2x^2 + 4x$, which leaves $-x + 7$.",
+   "Divide $-x$ by $x$ to get $-1$. Subtract $-1(x - 2) = -x + 2$, which leaves $5$.",
+   "So $x^3 - 4x^2 + 3x + 7 = (x - 2)(x^2 - 2x - 1) + 5$, and the remainder is $5$.",
+   "Check with $x = 2$, which makes the bracket $(x - 2)$ equal to $0$: $8 - 16 + 6 + 7 = 5$."
+  ],
+  "finalAnswer": "$5$",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (corrected)",
+  "writtenAt": "2026-12-26T02:47:42.408Z"
+ },
+ "applications-forces-e14": {
+  "steps": [
+   "$\\sin\\alpha = \\dfrac{5}{13}$, $\\cos\\alpha = \\dfrac{12}{13}$. Perpendicular to the plane: $R = mg\\cos\\alpha$, so $F = \\dfrac{1}{4}mg \\times \\dfrac{12}{13} = \\dfrac{3}{13}mg$.",
+   "(a) Going up, both forces act down the plane: $\\dfrac{5}{13}mg + \\dfrac{3}{13}mg = ma \\Rightarrow a = \\dfrac{8g}{13} = 6.03$ m s⁻² (3 s.f.).",
+   "(b) $0 = 12^2 - 2 \\times 6.0308 \\times AB \\Rightarrow AB = 11.9$ m (3 s.f.; $11.939$).",
+   "(c) At $B$ the weight component down the plane is $\\dfrac{5}{13}mg$, more than the greatest friction $\\dfrac{3}{13}mg$, so the particle slides back down.",
+   "(d) Time up $= \\dfrac{12}{6.0308} = 1.990$ s.",
+   "Going down, friction acts up the plane: $a = \\dfrac{5g}{13} - \\dfrac{3g}{13} = \\dfrac{2g}{13} = 1.5077$ m s⁻².",
+   "$11.939 = \\dfrac{1}{2} \\times 1.5077t^2 \\Rightarrow t = 3.980$ s.",
+   "Total time $= 1.990 + 3.980 = 5.97$ s (3 s.f.)."
+  ],
+  "finalAnswer": "5.97",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.033Z"
+ },
+ "applications-forces-e15": {
+  "steps": [
+   "$\\sin\\alpha = \\dfrac{3}{5}$, $\\cos\\alpha = \\dfrac{4}{5}$. The peg is smooth, so its reaction $N$ is perpendicular to the rod. Let $R$ and $F$ be the reaction and friction at $A$.",
+   "(a) Moments about $A$: $2N = W \\times 1.25\\cos\\alpha = W \\Rightarrow N = \\dfrac{W}{2}$.",
+   "Horizontally: $F = N\\sin\\alpha = 0.3W$.",
+   "Vertically: $R = W - N\\cos\\alpha = W - 0.4W = 0.6W$.",
+   "On the point of slipping $F = \\mu R$: $\\mu = \\dfrac{0.3W}{0.6W} = 0.5$.",
+   "(b) $N$, $F$ and $R$ are all proportional to $W$, so $\\dfrac{F}{R}$ is still $0.5 = \\mu$. The heavier rod does not slip: it is also just on the point of slipping."
+  ],
+  "finalAnswer": "0.5",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:44.933Z"
+ },
+ "applications-forces-e16": {
+  "steps": [
+   "Let the normal reactions be $R$ (ground) and $S$ (wall). Slipping is about to happen at both ends, so the friction is $0.4R$ at the ground (towards the wall) and $0.25S$ at the wall (upwards).",
+   "Horizontally: $S = 0.4R$. Vertically: $R + 0.25S = 22g$.",
+   "$R + 0.1R = 22g \\Rightarrow R = 20g$, $S = 8g$, and the friction at the wall is $2g$.",
+   "Moments about $A$: $22g \\times 2.5\\cos\\theta = 8g \\times 5\\sin\\theta + 2g \\times 5\\cos\\theta$.",
+   "$55\\cos\\theta - 10\\cos\\theta = 40\\sin\\theta \\Rightarrow \\tan\\theta = \\dfrac{45}{40} = 1.125$.",
+   "$\\theta = 48.4^\\circ$ (3 s.f.)."
+  ],
+  "finalAnswer": "48.4",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:44.933Z"
+ },
+ "applications-forces-p4": {
+  "steps": [
+   "Let $R$ and $F$ be the reaction and friction at the foot, and $S$ the reaction at the wall.",
+   "Vertically $R = 15g$; horizontally $F = S$.",
+   "Moments about the foot: $S \\times 6\\sin 65^\\circ = 15g \\times 3\\cos 65^\\circ$, so $S = \\dfrac{15g}{2\\tan 65^\\circ}$.",
+   "On the point of slipping $F = \\mu R$: $\\mu = \\dfrac{S}{15g} = \\dfrac{1}{2\\tan 65^\\circ}$.",
+   "$\\mu = 0.233$ (3 s.f.)."
+  ],
+  "finalAnswer": "0.233",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.034Z"
+ },
+ "applications-forces-p8": {
+  "steps": [
+   "Vertically: $R + 60\\sin 30^\\circ = 20g \\Rightarrow R = 196 - 30 = 166$ N.",
+   "Greatest possible friction: $\\mu R = 0.45 \\times 166 = 74.7$ N.",
+   "Horizontal pull: $60\\cos 30^\\circ = 51.96...$ N.",
+   "$51.96 < 74.7$, so friction can balance the pull and the crate does not move.",
+   "In equilibrium the friction equals the pull: $F = 52.0$ N (3 s.f.)."
+  ],
+  "finalAnswer": "52.0",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.032Z"
+ },
+ "applications-forces-p9": {
+  "steps": [
+   "(a) The weight acts $1.5$ m from $A$. Moments about $A$: $T\\sin 35^\\circ \\times 2 = 8g \\times 1.5$.",
+   "$T = \\dfrac{58.8}{\\sin 35^\\circ} = 102.5...$, so the tension is $103$ N (3 s.f.).",
+   "(b) Horizontally: $X = T\\cos 35^\\circ = 83.98$ N. Vertically: $Y = 8g - T\\sin 35^\\circ = 78.4 - 58.8 = 19.6$ N (upwards).",
+   "Magnitude $= \\sqrt{83.98^2 + 19.6^2} = 86.2$ N (3 s.f.).",
+   "(c) $\\tan\\theta = \\dfrac{19.6}{83.98} \\Rightarrow \\theta = 13.1^\\circ$ above the horizontal (1 d.p.)."
+  ],
+  "finalAnswer": "13.1",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.034Z"
+ },
+ "applications-forces-w10": {
+  "steps": [
+   "$B$ (downwards): $3g - T = 3a$.",
+   "$A$ (up the plane): $T - 4g\\sin 30^\\circ = 4a$, so $T - 2g = 4a$.",
+   "Add: $g = 7a$.",
+   "$a = \\dfrac{9.8}{7} = 1.4$ m s⁻², downwards."
+  ],
+  "finalAnswer": "1.4",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.034Z"
+ },
+ "binomial-y13-e4": {
+  "steps": [
+   "(a) Write the function as $(1 + x)^{1/2}(1 - x)^{-1/2}$.",
+   "$(1 + x)^{1/2} = 1 + \\dfrac{1}{2}x - \\dfrac{1}{8}x^2 + \\cdots$ and $(1 - x)^{-1/2} = 1 + \\dfrac{1}{2}x + \\dfrac{3}{8}x^2 + \\cdots$",
+   "Multiply: $1 + \\left(\\dfrac{1}{2} + \\dfrac{1}{2}\\right)x + \\left(\\dfrac{3}{8} + \\dfrac{1}{4} - \\dfrac{1}{8}\\right)x^2 = 1 + x + \\dfrac{1}{2}x^2 + \\cdots$",
+   "(b) Both expansions need $|x| < 1$, so it is valid for $-1 < x < 1$.",
+   "(c) When $x = \\dfrac{1}{7}$: $\\sqrt{\\dfrac{8/7}{6/7}} = \\sqrt{\\dfrac{4}{3}} = \\dfrac{2}{\\sqrt{3}} = \\dfrac{2\\sqrt{3}}{3}$.",
+   "The expansion gives $1 + \\dfrac{1}{7} + \\dfrac{1}{98} = \\dfrac{113}{98}$.",
+   "So $\\dfrac{2\\sqrt{3}}{3} \\approx \\dfrac{113}{98}$, and $\\sqrt{3} \\approx \\dfrac{3}{2} \\times \\dfrac{113}{98} = \\dfrac{339}{196}$."
+  ],
+  "finalAnswer": "339/196",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:45:59.920Z"
+ },
+ "conditional-probability-p3": {
+  "steps": [
+   "P(condition and positive) $= 0.05 \\times 0.9 = 0.045$",
+   "P(no condition and positive) $= 0.95 \\times 0.08 = 0.076$",
+   "P(positive) $= 0.045 + 0.076 = 0.121$",
+   "P(condition given positive) $= \\dfrac{0.045}{0.121} = 0.3719$ to 4 decimal places."
+  ],
+  "finalAnswer": "0.3719",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.659Z"
+ },
+ "constant-acceleration-e1": {
+  "steps": [
+   "(a) Motorcycle: a horizontal line at $20$. Car: a straight line from $(0, 0)$ to $(12, 24)$, then horizontal at $24$.",
+   "(b) The car reaches $24$ m s⁻¹ after $\\dfrac{24}{2} = 12$ s, having travelled $\\dfrac{1}{2} \\times 12 \\times 24 = 144$ m (the motorcycle is ahead, at $240$ m).",
+   "Equal distances at time $T$: $144 + 24(T - 12) = 20T$.",
+   "$4T = 144 \\Rightarrow T = 36$.",
+   "(c) Distance $= 20 \\times 36 = 720$ m."
+  ],
+  "finalAnswer": "$T = 36$",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.029Z"
+ },
+ "constant-acceleration-e4": {
+  "steps": [
+   "(a) The graph is a trapezium: from $(0, 0)$ up to speed $V$, horizontal at $V$, then down (twice as steeply) to $(75, 0)$.",
+   "(b) Time accelerating is $\\dfrac{V}{1} = V$ and time decelerating is $\\dfrac{V}{2}$, so time at constant speed is $75 - \\dfrac{3V}{2}$.",
+   "Area $=$ distance: $\\dfrac{1}{2}V\\left(75 + 75 - \\dfrac{3V}{2}\\right) = 1200$.",
+   "$150V - \\dfrac{3V^2}{2} = 2400 \\Rightarrow V^2 - 100V + 1600 = 0$, as required.",
+   "(c) $(V - 20)(V - 80) = 0 \\Rightarrow V = 20$ or $V = 80$.",
+   "$V = 80$ would need $80$ s just to accelerate, more than the $75$ s journey, so it is rejected and $V = 20$."
+  ],
+  "finalAnswer": "20",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.028Z"
+ },
+ "correlation-c2": {
+  "steps": [
+   "The area is $A=\\pi r^2=\\pi(a+bt)^2=\\pi(a^2+2abt+b^2t^2)$.",
+   "Differentiate each term: $\\dfrac{dA}{dt}=\\pi(2ab+2b^2t)=2\\pi b(a+bt)$.",
+   "At $t=20$ the radius is $a+20b=12$, so $2\\pi b\\times12=9.6\\pi$ and $b=0.4$.",
+   "Then $a=12-20\\times0.4=4$, so $r=4+0.4t$.",
+   "At $t=35$, which is within the data, $r=4+0.4\\times35=18$.",
+   "$A=\\pi\\times18^2=324\\pi$ cm²."
+  ],
+  "finalAnswer": "$324\\pi$",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (corrected)",
+  "writtenAt": "2026-12-26T02:47:43.665Z"
+ },
+ "correlation-e5": {
+  "steps": [
+   "(a) Strong negative correlation: older cars tend to have a lower value.",
+   "(b) The value of a car of this model falls by about £1630, on average, for each extra year of age.",
+   "(c) $v = 19.4 - 1.63 \\times 5.5 = 19.4 - 8.965 = 10.435$, so about 10.4 (£10 400).",
+   "(d) 15 years is outside the range of the data (1 to 8 years), so this is extrapolation and is unreliable. The line even gives a negative value: $19.4 - 1.63 \\times 15 = -5.05$."
+  ],
+  "finalAnswer": "10.4",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.664Z"
+ },
+ "correlation-e17": {
+  "steps": [
+   "(a) $x$ miles is $1.6x$ km, so $d = 1.6x$ and $f = 1.8 + 0.065 \\times 1.6x = 1.8 + 0.104x$.",
+   "$c = 1.5f = 1.5(1.8 + 0.104x) = 2.7 + 0.156x$",
+   "(b) The petrol costs about £0.156 (15.6p) more, on average, for each extra mile of the journey.",
+   "(c) 300 miles $= 300 \\times 1.6 = 480$ km. This is outside the range of the data (20 km to 400 km), so it is extrapolation and the estimate is not reliable."
+  ],
+  "finalAnswer": "c = 2.7 + 0.156x",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:45.563Z"
+ },
+ "correlation-e18": {
+  "steps": [
+   "(a) The runner aged 70 cannot win: 70 is outside the range of the data (20 to 60), so the line may not be reliable there.",
+   "Times from the line: age 25 gives 22.95, age 34 gives 24.3, age 48 gives 26.4 and age 55 gives 27.45 (minutes).",
+   "Times below the line: $22.95 - 22.1 = 0.85$, $24.3 - 23.9 = 0.4$, $26.4 - 25.2 = 1.2$, $27.45 - 26.8 = 0.65$",
+   "Runner 3 wins, by $1.2 \\times 60 = 72$ seconds.",
+   "(b) The line gives an average pattern, so it does not describe every runner: individual runners are above or below it.",
+   "The data compare different runners of different ages at one time. They do not follow the same runner from year to year, so they do not show that ageing makes a runner slower (correlation is not causation)."
+  ],
+  "finalAnswer": "72",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:45.563Z"
+ },
+ "correlation-e19": {
+  "steps": [
+   "(a) Line Q: up to 18 °C, water use rises by only about 0.5 litres per person for each extra 1 °C. Line R: above 18 °C it rises by about 3.5 litres for each extra 1 °C, which is 7 times as fast.",
+   "(b) The points do not follow one straight line. They are almost level up to about 18 °C, then rise steeply, so a single line does not fit both parts.",
+   "(c) $126.4 + 1.9t < 88 + 3.5t$",
+   "$38.4 < 1.6t$, so $t > 24$. With $18 < t \\leq 30$, this gives $24 < t \\leq 30$.",
+   "(d) Not safe. On the hottest days (above 24 °C) line P gives a lower estimate than line R, which fits those days better. For example, at 30 °C line P gives 183.4 litres but 195 litres were used, so the company could run short of water."
+  ],
+  "finalAnswer": "24 < t <= 30",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:45.563Z"
+ },
+ "data-measures-e3": {
+  "steps": [
+   "(a) The cumulative frequencies are 8, 24, 56, 72, 80. The median is the 40th value: $20 + \\dfrac{40 - 24}{32} \\times 10 = 25$ cm.",
+   "$Q_1$ is the 20th value: $10 + \\dfrac{20 - 8}{16} \\times 10 = 17.5$ cm.",
+   "$Q_3$ is the 60th value: $30 + \\dfrac{60 - 56}{16} \\times 10 = 32.5$ cm.",
+   "(b) Interquartile range $= 32.5 - 17.5 = 15$ cm.",
+   "(c) $Q_3 - Q_2 = 7.5$ and $Q_2 - Q_1 = 7.5$. These are equal, so the quartiles suggest that the distribution is symmetrical."
+  ],
+  "finalAnswer": "15",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.663Z"
+ },
+ "data-measures-e10": {
+  "steps": [
+   "(a) The cumulative frequencies are 8, 28, 52, 72, 80. The median is the 40th value: $20 + \\dfrac{40 - 28}{24} \\times 5 = 22.5$ cm.",
+   "(b) $Q_1$ is the 20th value: $15 + \\dfrac{20 - 8}{20} \\times 5 = 18$ cm.",
+   "$Q_3$ is the 60th value: $25 + \\dfrac{60 - 52}{20} \\times 10 = 29$ cm.",
+   "(c) $Q_3 - Q_2 = 6.5$ and $Q_2 - Q_1 = 4.5$. These are not equal, so the lengths are not spread symmetrically about the median.",
+   "(d) Number of fish shorter than 33 cm: $52 + \\dfrac{33 - 25}{10} \\times 20 = 68$",
+   "$k = \\dfrac{68}{80} \\times 100 = 85$"
+  ],
+  "finalAnswer": "85",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.663Z"
+ },
+ "data-measures-e15": {
+  "steps": [
+   "Let the two times be $a$ and $b$. Sums: $20 \\times 12 = 240$ and $18 \\times 12.5 = 225$, so $a + b = 15$.",
+   "For all 20 people: $\\sum x^2 = 20(3^2 + 12^2) = 3060$",
+   "For the other 18: $\\sum x^2 = 18(7.25 + 12.5^2) = 2943$",
+   "So $a^2 + b^2 = 3060 - 2943 = 117$.",
+   "Substitute $b = 15 - a$: $a^2 + (15 - a)^2 = 117$, so $2a^2 - 30a + 108 = 0$ and $a^2 - 15a + 54 = 0$.",
+   "$(a - 6)(a - 9) = 0$, so the two times are 6 minutes and 9 minutes."
+  ],
+  "finalAnswer": "6, 9",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:45.563Z"
+ },
+ "data-presentation-e3": {
+  "steps": [
+   "(a) Mean $= \\dfrac{600}{12} = 50$",
+   "Standard deviation $= \\sqrt{\\dfrac{30432}{12} - 50^2} = \\sqrt{36} = 6$",
+   "(b) The limits are $50 - 2 \\times 6 = 38$ and $50 + 2 \\times 6 = 62$.",
+   "$37 < 38$, so 37 is an outlier. The next smallest value is $40 > 38$ and the largest is $61 < 62$, so no other value is an outlier.",
+   "(c) New mean $= \\dfrac{600 - 37}{11} = \\dfrac{563}{11} = 51.18\\ldots = 51.2$ to 3 significant figures."
+  ],
+  "finalAnswer": "51.2",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.660Z"
+ },
+ "data-presentation-e5": {
+  "steps": [
+   "(a) $Q_1$ is the 4th value, 27, and $Q_3$ is the 12th value, 36, so the interquartile range is $36 - 27 = 9$.",
+   "The limits are $27 - 1.5 \\times 9 = 13.5$ and $36 + 1.5 \\times 9 = 49.5$. All the times are from 22 to 47, so there are no outliers.",
+   "(b) Mean $= \\dfrac{479}{15} = 31.93\\ldots$ and standard deviation $= \\sqrt{\\dfrac{15919}{15} - \\left(\\dfrac{479}{15}\\right)^2} = 6.444\\ldots$",
+   "Upper limit $= 31.93\\ldots + 2 \\times 6.444\\ldots = 44.82\\ldots = 44.8$ seconds.",
+   "(c) Lower limit $= 31.93\\ldots - 2 \\times 6.444\\ldots = 19.0$, and the smallest time is $22 > 19.0$.",
+   "$47 > 44.8$ but $40 < 44.8$, so 47 is the only outlier."
+  ],
+  "finalAnswer": "44.8",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.661Z"
+ },
+ "data-presentation-e7": {
+  "steps": [
+   "(a) $Q_3 - Q_2 = 40 - 25 = 15$ and $Q_2 - Q_1 = 25 - 20 = 5$. These are not equal, so the times are not spread symmetrically about the median.",
+   "(b) Interquartile range $= 40 - 20 = 20$. The limits are $20 - 1.5 \\times 20 = -10$ and $40 + 1.5 \\times 20 = 70$.",
+   "The shortest time is $5 > -10$ and the longest is $65 < 70$, so there are no outliers.",
+   "(c) A quarter of the commuters: $\\dfrac{120}{4} = 30$",
+   "(d) From 22 to 25 minutes: $\\dfrac{25 - 22}{25 - 20} \\times 30 = 18$. From 25 to 40 minutes (median to upper quartile): 30.",
+   "Total $= 18 + 30 = 48$ commuters."
+  ],
+  "finalAnswer": "48",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.662Z"
+ },
+ "data-presentation-e11": {
+  "steps": [
+   "(a) Median: read across from 80, giving 950 hours. Quartiles: read across from 40 and 120, giving $Q_1 = 800$ and $Q_3 = 1200$.",
+   "Interquartile range $= 1200 - 800 = 400$ hours.",
+   "(b) The limits are $800 - 1.5 \\times 400 = 200$ and $1200 + 1.5 \\times 400 = 1800$. All the lifetimes are between 400 and 1600 hours, so there are no outliers.",
+   "(c) $Q_3 - Q_2 = 250$ and $Q_2 - Q_1 = 150$. These are not equal, so the lifetimes are not spread symmetrically about the median.",
+   "(d) 10 bulbs lasted 600 hours or less, so $\\dfrac{160 - 10}{160} = 93.75\\%$ lasted longer than 600 hours. This is at least 90%, so the sample supports the claim.",
+   "(e) $160 - 145 = 15$ bulbs in the sample lasted longer than 1400 hours. Estimate: $\\dfrac{15}{160} \\times 640 = 60$ bulbs."
+  ],
+  "finalAnswer": "60",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.662Z"
+ },
+ "data-presentation-e16": {
+  "steps": [
+   "Frequency is proportional to height $\\times$ width. If the first bar has frequency density $h$, the frequencies are $10h$, $5 \\times 2h = 10h$, $5 \\times 3h = 15h$ and $20 \\times 0.5h = 10h$.",
+   "$45h = 180$, so $h = 4$ and the frequencies are 40, 40, 60 and 40.",
+   "Using midpoints, mean $= \\dfrac{40 \\times 5 + 40 \\times 12.5 + 60 \\times 17.5 + 40 \\times 30}{180} = \\dfrac{2950}{180} = 16.38\\ldots$ minutes.",
+   "This is in the class $15 \\leq t < 20$. Number in that class above the mean: $\\dfrac{20 - 16.38\\ldots}{5} \\times 60 = 43.3\\ldots$",
+   "Total $= 43.3\\ldots + 40 = 83.3\\ldots$, so about 83 people."
+  ],
+  "finalAnswer": "83",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:45.563Z"
+ },
+ "data-presentation-p3": {
+  "steps": [
+   "Upper quartile to median: $6.8 - 5.2 = 1.6$. Median to lower quartile: $5.2 - 4.6 = 0.6$.",
+   "These distances are not equal ($1.6 > 0.6$), so the lengths are not spread symmetrically about the median. The upper half of the box is more spread out."
+  ],
+  "finalAnswer": "Not symmetrical",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.661Z"
+ },
+ "differentiation-y12-p15": {
+  "steps": [
+   "$\\theta=20+72t^{1/2}-4t\\Rightarrow\\dfrac{d\\theta}{dt}=36t^{-1/2}-4$.",
+   "(a) At $t=4$: $\\dfrac{36}{2}-4=14$ °C per minute.",
+   "(b) $\\dfrac{36}{\\sqrt{t}}-4=8\\Rightarrow\\sqrt{t}=3$.",
+   "$t=9$, which is in $0\\le t\\le 16$."
+  ],
+  "finalAnswer": "9",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:44.281Z"
+ },
+ "equations-inequalities-e2": {
+  "steps": [
+   "(a) $2x-6<3x+1\\Rightarrow x>-7$.",
+   "(b) $x^2-3x-10=(x-5)(x+2)$, so the critical values are $-2$ and $5$.",
+   "The quadratic is positive outside the roots: $x<-2$ or $x>5$.",
+   "(c) Both are true where $x>-7$ overlaps with $x<-2$ or $x>5$.",
+   "So $-7<x<-2$ or $x>5$."
+  ],
+  "finalAnswer": "-7 < x < -2 or x > 5",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:42.397Z"
+ },
+ "equations-inequalities-e15": {
+  "steps": [
+   "Two different real roots need $b^2-4ac>0$: $36-\\dfrac{180}{k}>0$.",
+   "So $\\dfrac{5}{k}<1$.",
+   "$k$ may be negative, so multiply by $k^2$, which is positive: $5k<k^2\\Rightarrow k(k-5)>0$.",
+   "The critical values are $0$ and $5$, and the quadratic is positive outside them.",
+   "$k<0$ or $k>5$."
+  ],
+  "finalAnswer": "k < 0 or k > 5",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:44.281Z"
+ },
+ "equations-inequalities-e16": {
+  "steps": [
+   "Number sold each day: $40+10(12-p)=160-10p$.",
+   "Profit on each candle is $p-4$, so daily profit is $(p-4)(160-10p)$.",
+   "$(p-4)(160-10p)\\ge 350\\Rightarrow (p-4)(16-p)\\ge 35$.",
+   "$-p^2+20p-64\\ge 35\\Rightarrow p^2-20p+99\\le 0$.",
+   "$(p-9)(p-11)\\le 0$, so $9\\le p\\le 11$."
+  ],
+  "finalAnswer": "9 <= p <= 11",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:44.281Z"
+ },
+ "equations-inequalities-e17": {
+  "steps": [
+   "Let the sides be $a$ and $b$ with $a>b$. Area: $a^2+b^2=82$.",
+   "The shared edge $b$ is lost from both squares: $4a+4b-2b=38\\Rightarrow b=19-2a$.",
+   "Substitute: $a^2+(19-2a)^2=82\\Rightarrow 5a^2-76a+279=0$.",
+   "$(a-9)(5a-31)=0$, so $a=9$ or $a=6.2$.",
+   "$a=6.2$ gives $b=6.6>a$, so reject it. $a=9$ gives $b=1$.",
+   "The larger square has side $9$ cm."
+  ],
+  "finalAnswer": "9",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:44.281Z"
+ },
+ "equations-inequalities-e18": {
+  "steps": [
+   "$R$ is a triangle with one vertex at the origin $O$.",
+   "$y=2x$ meets $x+y=k$ at $\\left(\\dfrac{k}{3},\\dfrac{2k}{3}\\right)$, and $y=\\dfrac{1}{2}x$ meets it at $\\left(\\dfrac{2k}{3},\\dfrac{k}{3}\\right)$.",
+   "The line $x+y=k$ makes a triangle of area $\\dfrac{1}{2}k^2$ with the axes.",
+   "Take off the two triangles outside $R$, each with base $k$ on an axis and height $\\dfrac{k}{3}$: area $\\dfrac{k^2}{6}$ each.",
+   "Area of $R=\\dfrac{k^2}{2}-\\dfrac{k^2}{3}=\\dfrac{k^2}{6}$.",
+   "$\\dfrac{k^2}{6}=24\\Rightarrow k^2=144$, so $k=12$ since $k>0$."
+  ],
+  "finalAnswer": "12",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:44.281Z"
+ },
+ "equations-inequalities-p1": {
+  "steps": [
+   "Rearrange the linear equation: $y=4-3x$.",
+   "Substitute: $x^2-2(4-3x)=8\\Rightarrow x^2+6x-16=0$.",
+   "$(x-2)(x+8)=0$, so $x=2$ or $x=-8$.",
+   "$x=2$ gives $y=-2$, and $x=-8$ gives $y=28$.",
+   "The solutions are $(2,-2)$ and $(-8,28)$."
+  ],
+  "finalAnswer": "(2, -2), (-8, 28)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:42.396Z"
+ },
+ "exponentials-logs-e4": {
+  "steps": [
+   "(a) At $x=0$, $y=2e^0-5=-3$.",
+   "(b) $\\dfrac{dy}{dx}=6e^{3x}$.",
+   "$6e^{3x}=12\\Rightarrow e^{3x}=2\\Rightarrow x=\\dfrac{1}{3}\\ln 2$.",
+   "$y=2\\times 2-5=-1$, so $P$ is $\\left(\\dfrac{1}{3}\\ln 2,-1\\right)$."
+  ],
+  "finalAnswer": "(ln(2)/3, -1)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:42.404Z"
+ },
+ "exponentials-logs-e5": {
+  "steps": [
+   "(a) As $x$ becomes very large, $e^{-\\frac{1}{2}x}$ gets close to $0$, so $y$ gets close to $10$.",
+   "(b) $\\dfrac{dy}{dx}=2e^{-\\frac{1}{2}x}=\\dfrac{1}{2}\\Rightarrow e^{-\\frac{1}{2}x}=\\dfrac{1}{4}$.",
+   "$-\\dfrac{1}{2}x=-\\ln 4\\Rightarrow x=2\\ln 4=4\\ln 2$, as required.",
+   "(c) At $P$, $y=10-4\\times\\dfrac{1}{4}=9$.",
+   "The tangent is $y-9=\\dfrac{1}{2}(x-4\\ln 2)$.",
+   "At $x=0$, $y=9-2\\ln 2$."
+  ],
+  "finalAnswer": "9 - 2ln(2)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:42.405Z"
+ },
+ "exponentials-logs-e10": {
+  "steps": [
+   "(a) $\\ln(2x-5)=0\\Rightarrow 2x-5=1\\Rightarrow x=3$, so the point is $(3,0)$.",
+   "(b) $\\ln(2x-5)=1\\Rightarrow 2x-5=e$, so $x_P=\\dfrac{e+5}{2}$.",
+   "$\\ln(2x-5)=3\\Rightarrow 2x-5=e^3$, so $x_Q=\\dfrac{e^3+5}{2}$.",
+   "(c) $x_Q-x_P=\\dfrac{e^3-e}{2}$ and $y_Q-y_P=2$.",
+   "Gradient $=2\\div\\dfrac{e^3-e}{2}=\\dfrac{4}{e^3-e}$."
+  ],
+  "finalAnswer": "4/(e^3 - e)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:42.406Z"
+ },
+ "exponentials-logs-w2": {
+  "steps": [
+   "The gradient of $y = e^{kx}$ is $ke^{kx}$, so for $y = e^{4x}$, $\\dfrac{dy}{dx} = 4e^{4x}$.",
+   "Substitute $x = \\ln 2$: $\\dfrac{dy}{dx} = 4e^{4\\ln 2} = 4\\left(e^{\\ln 2}\\right)^4$.",
+   "Since $e^{\\ln 2} = 2$, the gradient is $4 \\times 2^4 = 64$."
+  ],
+  "finalAnswer": "$64$",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (corrected)",
+  "writtenAt": "2026-12-26T02:47:42.410Z"
+ },
+ "forces-friction-e5": {
+  "steps": [
+   "(a) The ring is smooth, so there is no friction between it and the light string and the tension does not change as the string passes through the ring.",
+   "(b) Let the weight be $W$. Vertically: $T\\sin\\alpha = W$.",
+   "Horizontally: $T + T\\cos\\alpha = 2W$.",
+   "Substitute for $W$: $T(1 + \\cos\\alpha) = 2T\\sin\\alpha \\Rightarrow 1 + \\cos\\alpha = 2\\sin\\alpha$.",
+   "(c) Square: $(1 + \\cos\\alpha)^2 = 4\\sin^2\\alpha = 4(1 - \\cos\\alpha)(1 + \\cos\\alpha)$.",
+   "$\\alpha$ is acute, so $1 + \\cos\\alpha \\neq 0$: $1 + \\cos\\alpha = 4 - 4\\cos\\alpha \\Rightarrow \\cos\\alpha = \\dfrac{3}{5}$.",
+   "Then $\\sin\\alpha = \\dfrac{1}{2}\\left(1 + \\dfrac{3}{5}\\right) = \\dfrac{4}{5}$, so $\\tan\\alpha = \\dfrac{4}{3}$."
+  ],
+  "finalAnswer": "4/3",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.035Z"
+ },
+ "forces-friction-w2": {
+  "steps": [
+   "Perpendicular to the plane: $R = 7g\\cos 25^\\circ$.",
+   "$R = 68.6\\cos 25^\\circ = 62.2$ N (3 s.f.)."
+  ],
+  "finalAnswer": "62.2",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.035Z"
+ },
+ "forces-motion-c1": {
+  "steps": [
+   "$\\mathbf{F} = m\\mathbf{a}$: $P$ has acceleration $\\dfrac{a}{2}\\mathbf{i} + 2\\mathbf{j}$ and $Q$ has acceleration $\\dfrac{b}{3}\\mathbf{i} - 3\\mathbf{j}$.",
+   "Both start from rest, so at time $t$ the $\\mathbf{j}$ components of position are $t^2$ for $P$ and $10 - \\dfrac{3}{2}t^2$ for $Q$.",
+   "They collide, so $t^2 = 10 - \\dfrac{3}{2}t^2 \\Rightarrow t^2 = 4 \\Rightarrow t = 2$.",
+   "Equal $\\mathbf{i}$ components at $t = 2$: $a = 10 + \\dfrac{2b}{3}$.",
+   "Velocities at $t = 2$: $P$ has $a\\mathbf{i} + 4\\mathbf{j}$ and $Q$ has $\\dfrac{2b}{3}\\mathbf{i} - 6\\mathbf{j} = (a - 10)\\mathbf{i} - 6\\mathbf{j}$.",
+   "At right angles, the gradients multiply to $-1$: $\\dfrac{4}{a} \\times \\dfrac{-6}{a - 10} = -1 \\Rightarrow a^2 - 10a - 24 = 0$.",
+   "$(a - 12)(a + 2) = 0$ and $a > 0$, so $a = 12$.",
+   "They collide at $12\\mathbf{i} + 4\\mathbf{j}$, so the distance is $\\sqrt{12^2 + 4^2} = \\sqrt{160} = 4\\sqrt{10}$ m."
+  ],
+  "finalAnswer": "4sqrt(10)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.022Z"
+ },
+ "forces-motion-e3": {
+  "steps": [
+   "(a) Resultant $= (3 + \\lambda)\\mathbf{i} + 6\\mathbf{j}$, parallel to $2\\mathbf{i} + 3\\mathbf{j}$, so $\\dfrac{3 + \\lambda}{2} = \\dfrac{6}{3}$.",
+   "$3 + \\lambda = 4 \\Rightarrow \\lambda = 1$.",
+   "(b) $\\mathbf{a} = \\dfrac{1}{2}(4\\mathbf{i} + 6\\mathbf{j}) = 2\\mathbf{i} + 3\\mathbf{j}$, so $a = \\sqrt{2^2 + 3^2} = \\sqrt{13} = 3.61$ m s⁻².",
+   "(c) From rest with constant acceleration: $s = \\dfrac{1}{2}at^2 = \\dfrac{1}{2} \\times \\sqrt{13} \\times 5^2 = 45.069...$",
+   "The distance is $45.1$ m (3 s.f.)."
+  ],
+  "finalAnswer": "45.1",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.025Z"
+ },
+ "forces-motion-e9": {
+  "steps": [
+   "(a) The velocity is constant, so the acceleration is zero and by Newton's laws the resultant force is zero.",
+   "$\\mathbf{i}$: $11 + b - 3 = 0 \\Rightarrow b = -8$. $\\mathbf{j}$: $a - 15 + 5 = 0 \\Rightarrow a = 10$.",
+   "(b) Without $\\mathbf{F}_2$ the resultant is $(11 - 3)\\mathbf{i} + (10 + 5)\\mathbf{j} = (8\\mathbf{i} + 15\\mathbf{j})$ N.",
+   "$\\mathbf{F} = m\\mathbf{a}$: $\\mathbf{a} = \\dfrac{1}{2}(8\\mathbf{i} + 15\\mathbf{j}) = (4\\mathbf{i} + 7.5\\mathbf{j})$ m s⁻².",
+   "(c) $\\mathbf{v} = (-16\\mathbf{i} - 30\\mathbf{j}) + 2(4\\mathbf{i} + 7.5\\mathbf{j}) = -8\\mathbf{i} - 15\\mathbf{j}$.",
+   "Speed $= \\sqrt{8^2 + 15^2} = 17$ m s⁻¹."
+  ],
+  "finalAnswer": "17",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.019Z"
+ },
+ "forces-motion-e13": {
+  "steps": [
+   "(a) $\\mathbf{a} = \\dfrac{(8\\mathbf{i} - 4\\mathbf{j}) - (-4\\mathbf{i} + 2\\mathbf{j})}{6} = (2\\mathbf{i} - \\mathbf{j})$ m s⁻².",
+   "The initial velocity is $-4\\mathbf{i} + 2\\mathbf{j} = -2(2\\mathbf{i} - \\mathbf{j})$, parallel to the acceleration, so the velocity always stays along the same line and the boat moves in a straight line.",
+   "(b) Resultant $= 2(2\\mathbf{i} - \\mathbf{j}) = 4\\mathbf{i} - 2\\mathbf{j}$, so the motor's force is $(4\\mathbf{i} - 2\\mathbf{j}) - (-\\mathbf{i} + 3\\mathbf{j}) = 5\\mathbf{i} - 5\\mathbf{j}$, with magnitude $5\\sqrt{2}$ N.",
+   "(c) $\\mathbf{v} = (-4 + 2t)\\mathbf{i} + (2 - t)\\mathbf{j} = \\mathbf{0}$ when $t = 2$.",
+   "(d) The boat reverses at $t = 2$. The magnitude of the acceleration is $\\sqrt{2^2 + 1^2} = \\sqrt{5}$.",
+   "The first $2$ s (slowing to rest) cover $\\dfrac{1}{2}\\sqrt{5}(2^2) = 2\\sqrt{5}$ m; the last $4$ s (from rest) cover $\\dfrac{1}{2}\\sqrt{5}(4^2) = 8\\sqrt{5}$ m.",
+   "Total distance $= 2\\sqrt{5} + 8\\sqrt{5} = 10\\sqrt{5}$ m."
+  ],
+  "finalAnswer": "10sqrt(5)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.023Z"
+ },
+ "forces-motion-e15": {
+  "steps": [
+   "(a) First test: constant speed, so there is no acceleration. For $B$, $T = 2.5g$; for $A$, the resistance is $F = T = 2.5g = 24.5$ N.",
+   "Second test: $s = ut + \\dfrac{1}{2}at^2$ gives $1.4 = \\dfrac{1}{2}a \\times 2^2 \\Rightarrow a = 0.7$ m s⁻².",
+   "For the $3$ kg particle: $3g - T = 3 \\times 0.7 \\Rightarrow T = 29.4 - 2.1 = 27.3$ N.",
+   "For $A$, of mass $M$ kg: $27.3 - 24.5 = 0.7M \\Rightarrow M = 4$.",
+   "(b) The string is inextensible, so $A$ and the hanging particle have the same acceleration ($0.7$ m s⁻² was used for both)."
+  ],
+  "finalAnswer": "4",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:44.933Z"
+ },
+ "forces-motion-e16": {
+  "steps": [
+   "(a) While $B$ falls, for the whole system: $3g - F = 8a$.",
+   "The speed $v$ when $B$ lands: $v^2 = 2a \\times 1.6 = 3.2a$.",
+   "The string is then slack, so $A$ slows down at $\\dfrac{F}{5}$ and stops in $2.6 - 1.6 = 1$ m: $v^2 = 2 \\times \\dfrac{F}{5} \\times 1 = 0.4F$.",
+   "So $3.2a = 0.4F \\Rightarrow F = 8a$. Then $3g = 16a$, giving $a = 1.8375$ and $F = 14.7$.",
+   "(b) $v^2 = 0.4 \\times 14.7 = 5.88 \\Rightarrow v = 2.4249$ m s⁻¹.",
+   "Average speed is $\\dfrac{v}{2}$ in each stage, so the times are $\\dfrac{1.6}{v/2} = 1.320$ s and $\\dfrac{1}{v/2} = 0.825$ s.",
+   "Total time $= 2.14$ s (3 s.f.)."
+  ],
+  "finalAnswer": "2.14",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:44.933Z"
+ },
+ "forces-motion-p2": {
+  "steps": [
+   "$\\mathbf{F} = m\\mathbf{a}$: $\\mathbf{a} = \\dfrac{2\\mathbf{i} - 1.5\\mathbf{j}}{0.5} = (4\\mathbf{i} - 3\\mathbf{j})$ m s⁻².",
+   "$\\mathbf{v} = \\mathbf{u} + \\mathbf{a}t = (-8\\mathbf{i} + 6\\mathbf{j}) + 6(4\\mathbf{i} - 3\\mathbf{j})$.",
+   "$\\mathbf{v} = (16\\mathbf{i} - 12\\mathbf{j})$ m s⁻¹."
+  ],
+  "finalAnswer": "16i - 12j",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.024Z"
+ },
+ "forces-motion-w2": {
+  "steps": [
+   "The other force is the normal reaction $R$ of the table on the book, drawn vertically upwards.",
+   "The book is in equilibrium, so $R = 3g = 3 \\times 9.8 = 29.4$ N."
+  ],
+  "finalAnswer": "29.4",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.024Z"
+ },
+ "forces-motion-w7": {
+  "steps": [
+   "Acceleration $= \\dfrac{(14\\mathbf{i} - 10.5\\mathbf{j}) - (6\\mathbf{i} - 4.5\\mathbf{j})}{4} = \\dfrac{8\\mathbf{i} - 6\\mathbf{j}}{4} = (2\\mathbf{i} - 1.5\\mathbf{j})$ m s⁻².",
+   "$\\mathbf{F} = m\\mathbf{a} = 2(2\\mathbf{i} - 1.5\\mathbf{j}) = (4\\mathbf{i} - 3\\mathbf{j})$ N."
+  ],
+  "finalAnswer": "4i - 3j",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.024Z"
+ },
+ "functions-e11": {
+  "steps": [
+   "(a) Let $y = \\dfrac{kx + 11}{x - 5}$. Then $xy - 5y = kx + 11$, so $x(y - k) = 5y + 11$.",
+   "So $f^{-1}(x) = \\dfrac{5x + 11}{x - k}$, $x \\neq k$.",
+   "(b) Compare with $f(x) = \\dfrac{kx + 11}{x - 5}$: they are the same when $k = 5$.",
+   "(c) $\\dfrac{5x + 11}{x - 5} = x \\Rightarrow 5x + 11 = x^2 - 5x \\Rightarrow x^2 - 10x - 11 = 0$.",
+   "$(x - 11)(x + 1) = 0$, so $x = 11$ or $x = -1$."
+  ],
+  "finalAnswer": "x = -1, x = 11",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:45:59.917Z"
+ },
+ "functions-e15": {
+  "steps": [
+   "(a) A stretch parallel to the $x$-axis gives $y = f(px) = p^3x^3 - 12px$. The $x^3$ term of $D$ is $8x^3$ and a translation does not change it, so $p = 2$ and the scale factor is $\\dfrac{1}{2}$.",
+   "So the stretched curve is $y = 8x^3 - 24x$. Translate it $q$ units to the left and $c$ units up: $y = 8(x + q)^3 - 24(x + q) + c$.",
+   "Compare the $x^2$ terms: $24q = 36$, so $q = \\dfrac{3}{2}$.",
+   "Compare the constants: $8q^3 - 24q + c = 27 - 36 + c = -4$, so $c = 5$.",
+   "The translation is $\\dfrac{3}{2}$ units in the negative $x$-direction and $5$ units in the positive $y$-direction.",
+   "(b) $f'(x) = 3x^2 - 12 = 0$ at $x = \\pm 2$, so $y = f(x)$ has a maximum value $f(-2) = 16$ and a minimum value $f(2) = -16$.",
+   "The stretch does not change these $y$-values, and the translation adds $5$. So $D$ has a maximum value $21$ and a minimum value $-11$.",
+   "The line $y = k$ meets $D$ at three different points when $-11 < k < 21$."
+  ],
+  "finalAnswer": "-11 < k < 21",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:46:01.321Z"
+ },
+ "further-kinematics-e4": {
+  "steps": [
+   "(a) Integrate: $\\mathbf{v} = 6t^2\\mathbf{i} - 6t\\mathbf{j} + \\mathbf{c}$, and $\\mathbf{c} = -6\\mathbf{i} + 10\\mathbf{j}$ from $t = 0$.",
+   "$\\mathbf{v} = (6t^2 - 6)\\mathbf{i} + (10 - 6t)\\mathbf{j}$ m s⁻¹.",
+   "(b) Parallel to $\\mathbf{j}$: $6t^2 - 6 = 0 \\Rightarrow t = 1$ (as $t \\geq 0$), and then $\\mathbf{v} = 4\\mathbf{j} \\neq \\mathbf{0}$.",
+   "(c) Integrate again, from $O$: $\\mathbf{r} = (2t^3 - 6t)\\mathbf{i} + (10t - 3t^2)\\mathbf{j}$.",
+   "At $t = 1$, $\\mathbf{r} = -4\\mathbf{i} + 7\\mathbf{j}$, so $OP = \\sqrt{16 + 49} = \\sqrt{65} = 8.06$ m (3 s.f.)."
+  ],
+  "finalAnswer": "8.06",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.036Z"
+ },
+ "further-kinematics-e15": {
+  "steps": [
+   "Let the velocity at $O$ be $u\\mathbf{j}$. At $A$, moving north-east at $4\\sqrt{2}$ m s⁻¹, the velocity is $4\\mathbf{i} + 4\\mathbf{j}$.",
+   "$\\mathbf{r} = \\dfrac{1}{2}(\\mathbf{u} + \\mathbf{v})t$ from $O$ to $A$: $8 = \\dfrac{1}{2}(0 + 4)t \\Rightarrow t = 4$.",
+   "$20 = \\dfrac{1}{2}(u + 4) \\times 4 \\Rightarrow u = 6$.",
+   "$\\mathbf{a} = \\dfrac{(4\\mathbf{i} + 4\\mathbf{j}) - 6\\mathbf{j}}{4} = (\\mathbf{i} - 0.5\\mathbf{j})$ m s⁻².",
+   "Moving due east when the $\\mathbf{j}$ component of velocity is zero: $6 - 0.5t = 0 \\Rightarrow t = 12$ (and the $\\mathbf{i}$ component is $12 > 0$).",
+   "$\\mathbf{r} = 12(6\\mathbf{j}) + \\dfrac{1}{2}(12^2)(\\mathbf{i} - 0.5\\mathbf{j}) = 72\\mathbf{i} + 36\\mathbf{j}$.",
+   "Distance $= \\sqrt{72^2 + 36^2} = 36\\sqrt{5}$ m."
+  ],
+  "finalAnswer": "36sqrt(5)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:44.933Z"
+ },
+ "graphs-transformations-c1": {
+  "steps": [
+   "$D$ has equation $y=(x-k)^3-12(x-k)$.",
+   "Where they meet: $x^3-12x=x^3-3kx^2+3k^2x-k^3-12x+12k$, so $3kx^2-3k^2x+k^3-12k=0$.",
+   "Since $k>0$, divide by $k$: $3x^2-3kx+k^2-12=0$.",
+   "(a) Two points need $9k^2-12(k^2-12)>0\\Rightarrow k^2<48$, so $0<k<4\\sqrt{3}$.",
+   "(b) If the roots are $a$ and $b$, then completing the square gives $a,b=\\dfrac{k}{2}\\pm d$ with $d^2=4-\\dfrac{k^2}{12}$.",
+   "Gradient of $AB$ is $\\dfrac{(a^3-12a)-(b^3-12b)}{a-b}=a^2+ab+b^2-12=\\dfrac{3k^2}{4}+d^2-12=\\dfrac{2k^2}{3}-8$.",
+   "$\\dfrac{2k^2}{3}-8=16\\Rightarrow k^2=36$, so $k=6$, which satisfies $0<k<4\\sqrt{3}$."
+  ],
+  "finalAnswer": "6",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:42.396Z"
+ },
+ "graphs-transformations-c2": {
+  "steps": [
+   "Let $l$ be $y=c-x$. It meets $C$ where $x(c-x)=k$, so $x^2-cx+k=0$.",
+   "It touches $C$, so $c^2-4k=0$, which gives $c^2=4k$ with $c>0$.",
+   "$D$ is $y=\\dfrac{k}{x-9}$. It meets $l$ where $(x-9)(c-x)=k$, so $x^2-(c+9)x+9c+k=0$.",
+   "The discriminant is $(c+9)^2-4(9c+k)=c^2-18c+81-4k=81-18c$, using $c^2=4k$.",
+   "So the two $x$-coordinates differ by $\\sqrt{81-18c}$.",
+   "The line has gradient $-1$, so the distance is $\\sqrt{2}\\times\\sqrt{81-18c}=3\\sqrt{2}$.",
+   "$81-18c=9\\Rightarrow c=4$, so $k=\\dfrac{c^2}{4}=4$."
+  ],
+  "finalAnswer": "4",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:42.402Z"
+ },
+ "graphs-transformations-e2": {
+  "steps": [
+   "(a) The curve $y = \\dfrac{2}{x}$ has asymptotes $x = 0$ and $y = 0$.",
+   "It has one branch in the first quadrant, through $(1, 2)$ and $(2, 1)$, and one in the third quadrant, through $(-1, -2)$ and $(-2, -1)$. Each branch gets closer to the axes but never touches them.",
+   "The line $y = x + 1$ crosses the axes at $(-1, 0)$ and $(0, 1)$. It meets each branch of the curve once.",
+   "(b) Where they meet, $\\dfrac{2}{x} = x + 1$. Multiply by $x$, which is not $0$: $x^2 + x - 2 = 0$.",
+   "Factorise: $(x + 2)(x - 1) = 0$, so $x = -2$ or $x = 1$.",
+   "Use $y = x + 1$: when $x = 1$, $y = 2$, and when $x = -2$, $y = -1$. The points are $(1, 2)$ and $(-2, -1)$."
+  ],
+  "finalAnswer": "$(1, 2)$ and $(-2, -1)$",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (corrected)",
+  "writtenAt": "2026-12-26T02:47:42.409Z"
+ },
+ "graphs-transformations-e4": {
+  "steps": [
+   "(a) A stretch of scale factor $\\dfrac{1}{2}$ parallel to the $x$-axis gives $y=f(2x)=(2x-1)(2x-5)$.",
+   "So $C$ is $y=4x^2-12x+5$.",
+   "(b) $y=0$ when $2x=1$ or $2x=5$: the points are $\\left(\\dfrac{1}{2},0\\right)$ and $\\left(\\dfrac{5}{2},0\\right)$.",
+   "(c) By symmetry the minimum is at $x=\\dfrac{1}{2}\\left(\\dfrac{1}{2}+\\dfrac{5}{2}\\right)=\\dfrac{3}{2}$.",
+   "$y=(3-1)(3-5)=-4$, so the minimum point is $\\left(\\dfrac{3}{2},-4\\right)$."
+  ],
+  "finalAnswer": "(3/2, -4)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:42.392Z"
+ },
+ "graphs-transformations-e9": {
+  "steps": [
+   "(a) $C$ is $y=\\dfrac{4}{x}$ moved $1$ unit to the right: two branches, with asymptotes $x=1$ and $y=0$.",
+   "At $x=0$, $y=-4$, so $C$ crosses the $y$-axis at $(0,-4)$.",
+   "(b) $\\dfrac{4}{x-1}=x+2\\Rightarrow (x+2)(x-1)=4\\Rightarrow x^2+x-6=0$.",
+   "$(x-2)(x+3)=0$, so the points are $(2,4)$ and $(-3,-1)$.",
+   "(c) $AB=\\sqrt{5^2+5^2}=\\sqrt{50}=5\\sqrt{2}$."
+  ],
+  "finalAnswer": "5sqrt(2)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:42.401Z"
+ },
+ "graphs-transformations-e12": {
+  "steps": [
+   "(a) A translation of $1$ unit to the left gives $g(x)=f(x+1)=(x+1)^3-3(x+1)^2+2$.",
+   "$=x^3+3x^2+3x+1-3x^2-6x-3+2=x^3-3x$, as required.",
+   "(b) $x^3-3x=0\\Rightarrow x(x^2-3)=0$, so $x=0$, $x=\\sqrt{3}$ or $x=-\\sqrt{3}$.",
+   "(c) The curve $y=f(x)$ is $y=g(x)$ moved $1$ unit to the right, so add $1$ to each root.",
+   "$x=1$, $x=1+\\sqrt{3}$ or $x=1-\\sqrt{3}$."
+  ],
+  "finalAnswer": "1, 1 + sqrt(3), 1 - sqrt(3)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:42.393Z"
+ },
+ "graphs-transformations-e13": {
+  "steps": [
+   "(a) $f(x+4)=(x+4)(x-2)^2$: the same shape moved $4$ units to the left.",
+   "It crosses the $x$-axis at $(-4,0)$, touches it at $(2,0)$, and meets the $y$-axis at $(0,16)$.",
+   "(b) $32+q=-2\\Rightarrow q=-34$, so the minimum point is $(6,-34)$.",
+   "(c) At $x=0$, $y=f(k)=32$, so $k(k-6)^2=32$.",
+   "$k(k^2-12k+36)=32\\Rightarrow k^3-12k^2+36k-32=0$, as required.",
+   "(d) $k^3-12k^2+36k-32=(k-2)(k^2-10k+16)=(k-2)^2(k-8)$.",
+   "So $k=2$ or $k=8$."
+  ],
+  "finalAnswer": "2, 8",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:42.394Z"
+ },
+ "graphs-transformations-p3": {
+  "steps": [
+   "A translation of $2$ units to the right replaces $x$ by $x-2$: $y=(x-2)^3-2(x-2)$.",
+   "Expand the cube: $(x-2)^3=x^3-6x^2+12x-8$.",
+   "So $y=x^3-6x^2+12x-8-2x+4$.",
+   "$y=x^3-6x^2+10x-4$."
+  ],
+  "finalAnswer": "y = x^3 - 6x^2 + 10x - 4",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:42.389Z"
+ },
+ "graphs-transformations-p4": {
+  "steps": [
+   "Complete the square: $f(x)=(x-3)^2-4$, so the minimum of $y=f(x)$ is $(3,-4)$.",
+   "$y=f\\left(\\dfrac{1}{2}x\\right)$ is a stretch parallel to the $x$-axis, scale factor $2$.",
+   "Double the $x$-coordinate and keep the $y$-coordinate: the minimum is $(6,-4)$."
+  ],
+  "finalAnswer": "(6, -4)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:42.391Z"
+ },
+ "graphs-transformations-p8": {
+  "steps": [
+   "The horizontal asymptote is $y=3$, so $c=3$.",
+   "The curve passes through $(2,6)$: $6=\\dfrac{a}{2}+3\\Rightarrow a=6$.",
+   "On the $x$-axis, $\\dfrac{6}{x}+3=0\\Rightarrow x=-2$.",
+   "The curve crosses the $x$-axis at $(-2,0)$."
+  ],
+  "finalAnswer": "(-2, 0)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:42.400Z"
+ },
+ "graphs-transformations-w3": {
+  "steps": [
+   "$y=f(2x)$ is a stretch parallel to the $x$-axis, scale factor $\\dfrac{1}{2}$, so halve the $x$-coordinate.",
+   "$(4,6)$ maps to $(2,6)$."
+  ],
+  "finalAnswer": "(2, 6)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:42.386Z"
+ },
+ "graphs-transformations-w4": {
+  "steps": [
+   "On the $x$-axis $y=0$, so $\\dfrac{3}{x}=-1$.",
+   "$x=-3$, so the point is $(-3,0)$."
+  ],
+  "finalAnswer": "(-3, 0)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:42.399Z"
+ },
+ "graphs-transformations-w7": {
+  "steps": [
+   "The asymptotes are $x=4$ (the denominator is zero) and $y=0$.",
+   "They cross at $(4,0)$."
+  ],
+  "finalAnswer": "(4, 0)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:42.399Z"
+ },
+ "graphs-transformations-w9": {
+  "steps": [
+   "A translation of $3$ units to the left replaces $x$ by $x+3$.",
+   "The new curve is $y=\\dfrac{1}{x+3}$."
+  ],
+  "finalAnswer": "y = 1/(x + 3)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:42.400Z"
+ },
+ "hypothesis-binomial-e15": {
+  "steps": [
+   "(a) If the claimed probability that a bulb fails is $p$, the actual significance level is P(all 20 flower) $= (1 - p)^{20} = 0.0388$.",
+   "$1 - p = \\sqrt[20]{0.0388} = 0.8500\\ldots$, so $p = 0.15$. The supplier claims 15%.",
+   "(b) $H_0: p = 0.15$, $H_1: p < 0.15$. Under $H_0$, $X \\sim B(50, 0.15)$.",
+   "$P(X \\leq 3) = 0.0460 < 0.05$ and $P(X \\leq 4) = 0.1121 > 0.05$",
+   "The critical region is $X \\leq 3$.",
+   "(c) 2 is in the critical region, so reject $H_0$. There is evidence, at the 5% level, that the percentage of the supplier's bulbs that fail to flower is lower than 15%."
+  ],
+  "finalAnswer": "X <= 3",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:45.563Z"
+ },
+ "hypothesis-binomial-e16": {
+  "steps": [
+   "Assuming the proportion is still 30%, $X \\sim B(40, 0.3)$.",
+   "Ana (one-tailed): $P(X \\geq 17) = 0.0633 > 0.05$ and $P(X \\geq 18) = 0.0320 < 0.05$, so her critical region is $X \\geq 18$.",
+   "Ben, lower tail: $P(X \\leq 6) = 0.0238 < 0.025$ and $P(X \\leq 7) = 0.0553 > 0.025$, so $X \\leq 6$.",
+   "Ben, upper tail: $P(X \\geq 18) = 0.0320 > 0.025$ and $P(X \\geq 19) = 0.0148 < 0.025$, so $X \\geq 19$.",
+   "Both tests reject when $X \\geq 19$. Only Ben's rejects when $X \\leq 6$, and only Ana's rejects when $X = 18$.",
+   "Probability $= P(X \\leq 6) + P(X = 18) = 0.02376 + 0.01717 = 0.0409$ to 3 significant figures."
+  ],
+  "finalAnswer": "0.0409",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:45.563Z"
+ },
+ "indices-surds-e15": {
+  "steps": [
+   "Write in prime factors: $12^a\\times 18^b=(2^2\\times 3)^a(2\\times 3^2)^b=2^{2a+b}\\times 3^{a+2b}$.",
+   "$1152=2^7\\times 3^2$.",
+   "Compare powers: $2a+b=7$ and $a+2b=2$.",
+   "Solving gives $a=4$ and $b=-1$.",
+   "$a^b=4^{-1}=\\dfrac{1}{4}$."
+  ],
+  "finalAnswer": "1/4",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:44.281Z"
+ },
+ "indices-surds-e16": {
+  "steps": [
+   "$24=k\\times 4^n$ and $81=k\\times 9^n$. Divide: $\\left(\\dfrac{9}{4}\\right)^n=\\dfrac{81}{24}=\\dfrac{27}{8}$.",
+   "$\\left(\\dfrac{3}{2}\\right)^{2n}=\\left(\\dfrac{3}{2}\\right)^3\\Rightarrow n=\\dfrac{3}{2}$.",
+   "$k=\\dfrac{24}{4^{3/2}}=\\dfrac{24}{8}=3$, so $y=3x^{3/2}$.",
+   "$3x^{3/2}=\\dfrac{3}{125}\\Rightarrow x^{3/2}=\\dfrac{1}{125}$.",
+   "$x=\\left(\\dfrac{1}{125}\\right)^{2/3}=\\dfrac{1}{25}$."
+  ],
+  "finalAnswer": "1/25",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:44.281Z"
+ },
+ "indices-surds-e17": {
+  "steps": [
+   "Let the shorter side be $x$. Pythagoras: $x^2+(x+2\\sqrt{3})^2=(2\\sqrt{15})^2=60$.",
+   "$2x^2+4\\sqrt{3}x+12=60\\Rightarrow x^2+2\\sqrt{3}x-24=0$.",
+   "Complete the square: $(x+\\sqrt{3})^2=27\\Rightarrow x=-\\sqrt{3}\\pm 3\\sqrt{3}$.",
+   "$x>0$, so $x=2\\sqrt{3}$ and the other side is $4\\sqrt{3}$.",
+   "Perimeter $=2\\sqrt{3}+4\\sqrt{3}+2\\sqrt{15}=6\\sqrt{3}+2\\sqrt{15}$ cm."
+  ],
+  "finalAnswer": "6sqrt(3) + 2sqrt(15)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:44.281Z"
+ },
+ "indices-surds-e18": {
+  "steps": [
+   "Let the equal sides be $x$. The hypotenuse is $x\\sqrt{2}$, so $2x+x\\sqrt{2}=10$.",
+   "$x=\\dfrac{10}{2+\\sqrt{2}}=\\dfrac{10(2-\\sqrt{2})}{4-2}=10-5\\sqrt{2}$.",
+   "Area $=\\dfrac{1}{2}x^2=\\dfrac{1}{2}(10-5\\sqrt{2})^2$.",
+   "$=\\dfrac{1}{2}(100-100\\sqrt{2}+50)=75-50\\sqrt{2}$ cm$^2$."
+  ],
+  "finalAnswer": "75 - 50sqrt(2)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:44.281Z"
+ },
+ "integration-y12-e15": {
+  "steps": [
+   "$\\dfrac{dy}{dx}=2x-4=2$ at $x=3$, so the normal has gradient $-\\dfrac{1}{2}$.",
+   "Normal: $y-3=-\\dfrac{1}{2}(x-3)\\Rightarrow y=\\dfrac{9}{2}-\\dfrac{1}{2}x$.",
+   "It meets $C$ where $x^2-4x+6=\\dfrac{9}{2}-\\dfrac{1}{2}x\\Rightarrow 2x^2-7x+3=0$.",
+   "$(2x-1)(x-3)=0$, so $Q$ is at $x=\\dfrac{1}{2}$.",
+   "Area $=\\int_{1/2}^{3}\\left(-x^2+\\dfrac{7}{2}x-\\dfrac{3}{2}\\right)dx=\\left[-\\dfrac{x^3}{3}+\\dfrac{7x^2}{4}-\\dfrac{3x}{2}\\right]_{1/2}^{3}$.",
+   "$=\\dfrac{9}{4}-\\left(-\\dfrac{17}{48}\\right)=\\dfrac{125}{48}$."
+  ],
+  "finalAnswer": "125/48",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:44.281Z"
+ },
+ "integration-y12-e16": {
+  "steps": [
+   "$C$ meets the $x$-axis at $x=0$ and $x=6$. Whole area $=\\int_0^6(6x-x^2)\\,dx=\\left[3x^2-\\dfrac{x^3}{3}\\right]_0^6=36$.",
+   "The line meets $C$ where $6x-x^2=kx\\Rightarrow x=0$ or $x=6-k$.",
+   "Area above the line $=\\int_0^{6-k}\\left((6-k)x-x^2\\right)dx=\\dfrac{(6-k)^3}{2}-\\dfrac{(6-k)^3}{3}=\\dfrac{(6-k)^3}{6}$.",
+   "$\\dfrac{(6-k)^3}{6}=\\dfrac{1}{8}\\times 36\\Rightarrow (6-k)^3=27$.",
+   "$6-k=3$, so $k=3$."
+  ],
+  "finalAnswer": "3",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:44.281Z"
+ },
+ "integration-y13-e19": {
+  "steps": [
+   "Factorise and separate: $\\dfrac{dy}{dx} = xy(2 - y)$, so $\\displaystyle\\int \\dfrac{1}{y(2 - y)}\\,dy = \\int x\\,dx$.",
+   "Partial fractions: $\\dfrac{1}{y(2 - y)} = \\dfrac{1}{2}\\left(\\dfrac{1}{y} + \\dfrac{1}{2 - y}\\right)$.",
+   "Integrate, with $0 < y < 2$: $\\dfrac{1}{2}\\ln\\dfrac{y}{2 - y} = \\dfrac{1}{2}x^2 + c$.",
+   "$y = \\dfrac{1}{2}$ when $x = 0$: $c = \\dfrac{1}{2}\\ln\\dfrac{1}{3}$.",
+   "So $\\ln\\dfrac{3y}{2 - y} = x^2$, which gives $3y = (2 - y)e^{x^2}$.",
+   "Collect the $y$ terms: $y(3 + e^{x^2}) = 2e^{x^2}$, so $y = \\dfrac{2e^{x^2}}{3 + e^{x^2}}$."
+  ],
+  "finalAnswer": "y = 2e^(x^2)/(3 + e^(x^2))",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:46:01.321Z"
+ },
+ "integration-y13-e20": {
+  "steps": [
+   "$y = t(4 - t) = 0$ at $t = 0$ and $t = 4$, and $y \\geq 0$ between them, so the area is $\\displaystyle\\int_0^4 y\\,\\dfrac{dx}{dt}\\,dt$.",
+   "$\\dfrac{dx}{dt} = \\dfrac{1}{t + 1}$, so the area is $\\displaystyle\\int_0^4 \\dfrac{4t - t^2}{t + 1}\\,dt$.",
+   "Divide: $4t - t^2 = (t + 1)(5 - t) - 5$, so $\\dfrac{4t - t^2}{t + 1} = 5 - t - \\dfrac{5}{t + 1}$.",
+   "Area $= \\left[5t - \\dfrac{1}{2}t^2 - 5\\ln(t + 1)\\right]_0^4$",
+   "$= 20 - 8 - 5\\ln 5 = 12 - 5\\ln 5$"
+  ],
+  "finalAnswer": "12 - 5ln(5)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:46:01.321Z"
+ },
+ "integration-y13-p3": {
+  "steps": [
+   "Let $x + 10 = A(x + 3) + B(2x - 1)$.",
+   "$x = \\dfrac{1}{2}$: $\\dfrac{21}{2} = \\dfrac{7}{2}A$, so $A = 3$. $x = -3$: $7 = -7B$, so $B = -1$.",
+   "So the integrand is $\\dfrac{3}{2x - 1} - \\dfrac{1}{x + 3}$.",
+   "Integrate: $\\left[\\dfrac{3}{2}\\ln(2x - 1) - \\ln(x + 3)\\right]_1^5$",
+   "$= \\left(\\dfrac{3}{2}\\ln 9 - \\ln 8\\right) - (0 - \\ln 4) = \\ln 27 - \\ln 2$",
+   "$= \\ln\\dfrac{27}{2}$"
+  ],
+  "finalAnswer": "ln(27/2)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:45:59.924Z"
+ },
+ "integration-y13-p4": {
+  "steps": [
+   "The strip width is $h = \\dfrac{3}{4} = 0.75$, so use $x = 0, 0.75, 1.5, 2.25, 3$.",
+   "The values of $y$ are $2.8284$, $2.7052$, $2.4843$, $2.0599$, $1$.",
+   "Area $\\approx \\dfrac{0.75}{2}\\left[2.8284 + 1 + 2(2.7052 + 2.4843 + 2.0599)\\right]$",
+   "$= 6.873$ to 3 decimal places.",
+   "The curve is concave (it bends downwards), so the top of each trapezium lies below the curve. The estimate is an underestimate."
+  ],
+  "finalAnswer": "6.873",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:45:59.924Z"
+ },
+ "integration-y13-w13": {
+  "steps": [
+   "Integrate both sides: $-\\ln(50 - m) = 0.2t + c$.",
+   "$m = 0$ when $t = 0$, so $c = -\\ln 50$. So $0.2t = \\ln 50 - \\ln(50 - m) = \\ln\\dfrac{50}{50 - m}$.",
+   "When $m = 40$: $0.2t = \\ln 5$, so $t = 5\\ln 5 = 8.05$ minutes to 3 significant figures."
+  ],
+  "finalAnswer": "8.05",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:45:59.925Z"
+ },
+ "modelling-units-e3": {
+  "steps": [
+   "(a) Speed $= \\sqrt{6^2 + 8^2} = 10$ km h⁻¹.",
+   "(b) Angle from north: $\\tan\\theta = \\dfrac{6}{8} \\Rightarrow \\theta = 36.9^\\circ$, so the bearing is $037^\\circ$.",
+   "(c) At 2:30 pm, $t = 2.5$, so the ship is at $2.5(6\\mathbf{i} + 8\\mathbf{j}) = (15\\mathbf{i} + 20\\mathbf{j})$ km.",
+   "From ship to lighthouse: $(20 - 15)\\mathbf{i} + (5 - 20)\\mathbf{j} = 5\\mathbf{i} - 15\\mathbf{j}$.",
+   "Distance $= \\sqrt{5^2 + 15^2} = \\sqrt{250} = 15.8$ km (3 s.f.)."
+  ],
+  "finalAnswer": "15.8",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.030Z"
+ },
+ "modelling-units-e15": {
+  "steps": [
+   "$P$ is at $(-6 + 5s)\\mathbf{i} + (10 - 2s)\\mathbf{j}$ after $s$ hours; $Q$ is at $(-1 + 2t)\\mathbf{i} + (-11 + 3t)\\mathbf{j}$ after $t$ hours.",
+   "(a) The paths cross where $-6 + 5s = -1 + 2t$ and $10 - 2s = -11 + 3t$, so $5s - 2t = 5$ and $2s + 3t = 21$.",
+   "Solving gives $s = 3$, $t = 5$, both positive, so both boats pass through $9\\mathbf{i} + 4\\mathbf{j}$ and the paths cross.",
+   "$P$ is there after $3$ hours but $Q$ after $5$ hours. They are not there at the same time, so they do not collide and the captain is wrong.",
+   "(b) $P$ arrives first. At $t = 3$, $Q$ is at $5\\mathbf{i} - 2\\mathbf{j}$.",
+   "The boats are $\\sqrt{(9 - 5)^2 + (4 + 2)^2} = \\sqrt{52} = 2\\sqrt{13}$ km apart."
+  ],
+  "finalAnswer": "2sqrt(13)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:44.933Z"
+ },
+ "modelling-units-e16": {
+  "steps": [
+   "(a) First model: $d = \\dfrac{1}{2} \\times 9.8 \\times 7.7^2 = 290.521$ m.",
+   "Second model: the stone falls for $t$ s, so $d = 4.9t^2$, and the sound takes $(7.7 - t)$ s, so $d = 343(7.7 - t)$.",
+   "$4.9t^2 = 343(7.7 - t) \\Rightarrow t^2 + 70t - 539 = 0$.",
+   "$(t - 7)(t + 77) = 0$, and $t > 0$, so $t = 7$ and $d = 4.9 \\times 49 = 240.1$ m.",
+   "Difference $= 290.521 - 240.1 = 50.4$ m (3 s.f.).",
+   "(b) Air resistance makes the stone accelerate less, so it falls a shorter distance in the time available. The true depth is likely to be less than the second model predicts."
+  ],
+  "finalAnswer": "50.4",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:44.933Z"
+ },
+ "modelling-units-e17": {
+  "steps": [
+   "$54$ km h⁻¹ $= 15$ m s⁻¹, so the van must take at least $\\dfrac{3300}{15} = 220$ s.",
+   "$72$ km h⁻¹ $= 20$ m s⁻¹, so the first $2000$ m take $100$ s. The last $1300$ m must take at least $120$ s.",
+   "Let the final speed be $v$ m s⁻¹. Braking takes $\\dfrac{20 - v}{0.5} = 40 - 2v$ seconds and covers $\\dfrac{20^2 - v^2}{2 \\times 0.5} = 400 - v^2$ metres.",
+   "The distance left at speed $v$ is $1300 - (400 - v^2) = 900 + v^2$, which takes $\\dfrac{900 + v^2}{v}$ seconds.",
+   "$40 - 2v + \\dfrac{900 + v^2}{v} \\geq 120 \\Rightarrow \\dfrac{900}{v} - v \\geq 80$.",
+   "$v > 0$, so $v^2 + 80v - 900 \\leq 0 \\Rightarrow (v + 90)(v - 10) \\leq 0 \\Rightarrow v \\leq 10$.",
+   "The greatest speed is $10$ m s⁻¹, so $V = 10 \\times 3.6 = 36$."
+  ],
+  "finalAnswer": "36",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:44.933Z"
+ },
+ "modelling-units-p2": {
+  "steps": [
+   "(a) The speed is the magnitude of the velocity: $\\sqrt{(-6)^2 + 8^2} = \\sqrt{100} = 10$ m s⁻¹.",
+   "(b) Sketch the vector: $6$ to the left and $8$ up, so it points up and to the left.",
+   "The angle $\\alpha$ between the vector and the direction of $-\\mathbf{i}$ has $\\tan\\alpha = \\dfrac{8}{6}$.",
+   "So $\\alpha = \\tan^{-1}\\dfrac{8}{6} = 53.13^\\circ$.",
+   "The angle with $\\mathbf{i}$ is the rest of the straight line: $180^\\circ - 53.13^\\circ = 126.87^\\circ$.",
+   "To 1 decimal place, the angle is $126.9^\\circ$."
+  ],
+  "finalAnswer": "$126.9$",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (corrected)",
+  "writtenAt": "2026-12-26T02:47:43.038Z"
+ },
+ "moments-e6": {
+  "steps": [
+   "(a) The weight acts $3$ m from $A$, and $AC = 6 - x$. Moments about $A$: $R_C(6 - x) = 360 \\times 3$.",
+   "So $R_C = \\dfrac{1080}{6 - x}$ N, as required.",
+   "(b) Vertically: $R_A = 360 - \\dfrac{1080}{6 - x} = \\dfrac{1080 - 360x}{6 - x}$ N.",
+   "(c) $R_C = 2R_A$ and $R_A + R_C = 360$, so $R_C = 240$.",
+   "$\\dfrac{1080}{6 - x} = 240 \\Rightarrow 6 - x = 4.5 \\Rightarrow x = 1.5$."
+  ],
+  "finalAnswer": "1.5",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.031Z"
+ },
+ "moments-e7": {
+  "steps": [
+   "$\\tan\\alpha = \\dfrac{5}{12} \\Rightarrow \\sin\\alpha = \\dfrac{5}{13}$, $\\cos\\alpha = \\dfrac{12}{13}$.",
+   "(a) Moments about $A$: $T\\sin\\alpha \\times 2 = 4g \\times 0.5 + 6g \\times 1 = 8g$.",
+   "$\\dfrac{10}{13}T = 8g \\Rightarrow T = 10.4g = 101.92$, so the tension is $102$ N (3 s.f.).",
+   "(b) Vertically: $F + T\\sin\\alpha = 10g$, and $T\\sin\\alpha = 4g$, so $F = 6g = 58.8$ N.",
+   "(c) Horizontally: $N = T\\cos\\alpha = 10.4g \\times \\dfrac{12}{13} = 9.6g$.",
+   "On the point of slipping $F = \\mu N$, so $\\mu = \\dfrac{6g}{9.6g} = 0.625$."
+  ],
+  "finalAnswer": "0.625",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.032Z"
+ },
+ "moments-p11": {
+  "steps": [
+   "(a) The weights $2g$ and $5g$ act at the midpoints of the rods, $0.5$ m and $1 + 0.7 = 1.7$ m from $A$. The support force is $7g$.",
+   "Moments about $A$: $7g \\times AP = 2g \\times 0.5 + 5g \\times 1.7 = 9.5g$.",
+   "$AP = \\dfrac{9.5}{7} = \\dfrac{19}{14} = 1.36$ m (3 s.f.).",
+   "(b) Moments about $B$: $mg \\times 1 + 2g \\times 0.5 = 5g \\times 0.7$.",
+   "$m + 1 = 3.5 \\Rightarrow m = 2.5$."
+  ],
+  "finalAnswer": "2.5",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.031Z"
+ },
+ "moments-w4": {
+  "steps": [
+   "Let $AP = x$ m, so $PB = (2 - x)$ m. Moments about $P$: $3g \\times x = 5g(2 - x)$.",
+   "$8x = 10 \\Rightarrow x = 1.25$, so $AP = 1.25$ m."
+  ],
+  "finalAnswer": "1.25",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.030Z"
+ },
+ "moments-w8": {
+  "steps": [
+   "$GB = 1.5 - 0.9 = 0.6$ m.",
+   "Moments about $G$: $2g \\times 0.9 = mg \\times 0.6$.",
+   "$m = \\dfrac{1.8}{0.6} = 3$."
+  ],
+  "finalAnswer": "3",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.030Z"
+ },
+ "normal-distribution-e2": {
+  "steps": [
+   "(a) $n$ is large and $p$ is close to $0.5$.",
+   "(b) $X\\sim\\mathrm{B}(150,0.3)$, so the mean is $150\\times0.3=45$ and the variance is $150\\times0.3\\times0.7=31.5$.",
+   "Use $Y\\sim\\mathrm{N}(45,31.5)$. Here $n=150$ is large enough for this to work well, although $p=0.3$ is a little way from $0.5$.",
+   "\"At least 40 but fewer than 50\" means the whole numbers $40$ to $49$.",
+   "With the continuity correction, $P(40\\leqslant X\\leqslant49)\\approx P(39.5<Y<49.5)$.",
+   "From a calculator with $\\sigma=\\sqrt{31.5}$, this is $0.625$ (3 s.f.)."
+  ],
+  "finalAnswer": "$0.625$",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (corrected)",
+  "writtenAt": "2026-12-26T02:47:43.664Z"
+ },
+ "normal-distribution-e14": {
+  "steps": [
+   "(a) $X \\sim B(240, 0.85)$, assuming that the seeds germinate independently of each other (or that each seed has the same probability of germinating).",
+   "(b) Supports: $n = 240$ is large (and $np = 204$ and $n(1-p) = 36$ are both well above 5). Does not support: $p = 0.85$ is not close to 0.5, so the distribution is not symmetrical.",
+   "(c) $np = 204$ and $np(1-p) = 30.6$, so use $Y \\sim N(204, 30.6)$.",
+   "$P(X < 195) = P(X \\leq 194) \\approx P(Y < 194.5) = P\\left(Z < \\dfrac{194.5 - 204}{\\sqrt{30.6}}\\right) = P(Z < -1.717) = 0.04296$",
+   "(d) P(no batch has fewer than 195) $= (1 - 0.04296)^{10} = 0.6446$",
+   "P(at least one) $= 1 - 0.6446 = 0.355$ to 3 significant figures."
+  ],
+  "finalAnswer": "0.355",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.659Z"
+ },
+ "normal-distribution-e17": {
+  "steps": [
+   "(a) $H_0: \\mu = 40$, $H_1: \\mu < 40$. Under $H_0$, $\\bar{X} \\sim N\\left(40, \\dfrac{6^2}{n}\\right)$.",
+   "The result is significant at the 1% level if $\\dfrac{38.2 - 40}{6/\\sqrt{n}} < -2.3263$.",
+   "$0.3\\sqrt{n} > 2.3263$, so $\\sqrt{n} > 7.754$ and $n > 60.1$.",
+   "The smallest value is $n = 61$.",
+   "(b) A two-tailed test has 0.5% in each tail, so the critical values are $z = \\pm 2.5758$.",
+   "For $n = 61$, $z = -0.3\\sqrt{61} = -2.343$. This is between $-2.5758$ and $2.5758$, so the result would not be significant."
+  ],
+  "finalAnswer": "61",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:45.563Z"
+ },
+ "normal-distribution-e18": {
+  "steps": [
+   "(a) $H_0: \\mu = 25$, $H_1: \\mu \\neq 25$. The sample mean is $\\dfrac{1009.2}{40} = 25.23$ g.",
+   "Under $H_0$, $\\bar{X} \\sim N\\left(25, \\dfrac{0.8^2}{40}\\right)$, so $P(\\bar{X} > 25.23) = P(Z > 1.818) = 0.03451$.",
+   "The test is two-tailed, so the $p$-value is $2 \\times 0.03451 = 0.0690$ to 3 significant figures.",
+   "(b) $0.0690 > 0.05$, so do not reject $H_0$. There is not enough evidence, at the 5% level, that the mean mass of glue in a tube has changed.",
+   "(c) The engineer is testing for a change in either direction, so the test is two-tailed. The assistant should compare 0.0345 with 2.5% (or double it and compare with 5%). $0.0345 > 0.025$, so the result is not significant."
+  ],
+  "finalAnswer": "0.0690",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:45.563Z"
+ },
+ "normal-distribution-e19": {
+  "steps": [
+   "(a) $k$ is halfway between the limits: $k = \\dfrac{117.65 + 122.35}{2} = 120$.",
+   "$\\bar{X} \\sim N\\left(120, \\dfrac{\\sigma^2}{25}\\right)$, so $1.96 \\times \\dfrac{\\sigma}{5} = 122.35 - 120 = 2.35$.",
+   "$\\sigma = \\dfrac{2.35 \\times 5}{1.96} = 5.99\\ldots = 6.0$ to 2 significant figures.",
+   "(b) Now $\\bar{X} \\sim N\\left(123, \\dfrac{6^2}{25}\\right)$, with standard deviation 1.2.",
+   "$P(117.65 < \\bar{X} < 122.35) = P(-4.458 < Z < -0.5417) = 0.294$ to 3 significant figures.",
+   "(c) Take a larger sample. The standard deviation of $\\bar{X}$ is then smaller, so the limits are closer to 120 and the test is more likely to detect that the mean is not 120."
+  ],
+  "finalAnswer": "0.294",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:45.563Z"
+ },
+ "numerical-methods-p14": {
+  "steps": [
+   "(a) The curve is decreasing, so in each strip $y$ is greatest at the left-hand side. The top of the rectangle is above the curve for the rest of the strip, so its area is greater.",
+   "(b) The strip width is $1$. At $x = 0, 1, 2, 3, 4$ the values of $y$ are $30, 20, 15, 12, 10$.",
+   "Lower limit (heights at the right-hand sides): $1 \\times (20 + 15 + 12 + 10) = 57$.",
+   "Upper limit (heights at the left-hand sides): $1 \\times (30 + 20 + 15 + 12) = 77$.",
+   "(c) Use more strips, each with a smaller width."
+  ],
+  "finalAnswer": "57, 77",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:46:01.321Z"
+ },
+ "numerical-methods-p15": {
+  "steps": [
+   "(a) From $(1, 0)$ draw a vertical line to the curve, then a horizontal line to $y = x$. Repeat: vertical to the curve, horizontal to $y = x$.",
+   "The vertical lines are at $x_1 = g(1) = \\dfrac{35}{9} \\approx 3.89$, $x_2 \\approx 2.32$ and $x_3 \\approx 3.40$. Mark these on the $x$-axis.",
+   "(b) The lines go round the point where the graphs cross, with values on alternate sides of it, so it is a cobweb.",
+   "(c) At the limit $\\alpha = 4 - \\dfrac{\\alpha^2}{9}$, so $\\alpha^2 + 9\\alpha - 36 = 0$.",
+   "$(\\alpha + 12)(\\alpha - 3) = 0$. As $\\alpha > 0$, $\\alpha = 3$."
+  ],
+  "finalAnswer": "3",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:46:01.321Z"
+ },
+ "parametric-e15": {
+  "steps": [
+   "$\\cos\\theta = \\dfrac{x - 3}{5}$ and $\\sin\\theta = \\dfrac{y + 1}{5}$, so $(x - 3)^2 + (y + 1)^2 = 25$.",
+   "For $0 \\leq \\theta \\leq \\pi$, $\\sin\\theta \\geq 0$, so $y \\geq -1$. $C$ is the upper half of the circle, from $(8, -1)$ to $(-2, -1)$.",
+   "Substitute $y = 2x + k$: $(x - 3)^2 + (2x + k + 1)^2 = 25 \\Rightarrow 5x^2 + (4k - 2)x + k^2 + 2k - 15 = 0$.",
+   "Two different points on the circle: $(4k - 2)^2 - 20(k^2 + 2k - 15) > 0 \\Rightarrow k^2 + 14k - 76 < 0$, so $-7 - 5\\sqrt{5} < k < -7 + 5\\sqrt{5}$.",
+   "Both points must also be on the upper half. The line has positive gradient, so its lower-left crossing is on $C$ only if the line passes through or above the left end $(-2, -1)$.",
+   "Through $(-2, -1)$: $-1 = -4 + k$, so $k = 3$. Then the line meets $C$ at $(-2, -1)$ and $(0, 3)$, which is two points, so $k = 3$ is included.",
+   "At $k = -7 + 5\\sqrt{5}$ the line is a tangent, so this value is not included. So $3 \\leq k < 5\\sqrt{5} - 7$."
+  ],
+  "finalAnswer": "3 <= k < 5sqrt(5) - 7",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:46:01.321Z"
+ },
+ "parametric-p13": {
+  "steps": [
+   "(a) In 8 seconds $x$ changes by $12$ and $y$ changes by $-16$, so the rates are $\\dfrac{12}{8} = 1.5$ and $\\dfrac{-16}{8} = -2$.",
+   "So $x = -5 + 1.5t$, $y = 10 - 2t$, for $0 \\leq t \\leq 8$.",
+   "(b) Let $d$ be the distance from $O$: $d^2 = (-5 + 1.5t)^2 + (10 - 2t)^2 = 6.25t^2 - 55t + 125$.",
+   "Differentiate and set equal to zero: $12.5t - 55 = 0$, so $t = 4.4$, which is between $0$ and $8$.",
+   "Then $x = 1.6$ and $y = 1.2$, so $d = \\sqrt{1.6^2 + 1.2^2} = \\sqrt{4} = 2$.",
+   "$d^2$ is a quadratic with a positive $t^2$ term, so this is the minimum. The shortest distance is $2$ m."
+  ],
+  "finalAnswer": "2",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:46:01.321Z"
+ },
+ "partial-fractions-c2": {
+  "steps": [
+   "(a) Divide: $2x^3 - 3x^2 - 8x + 24 = (2x - 3)(x^2 - 4) + 12$.",
+   "So $y = 2x - 3 + \\dfrac{12}{x^2 - 4}$, giving $A = 2$, $B = -3$, $C = 12$.",
+   "(b) If $x$ is an integer then $2x - 3$ is an integer, so $y$ is an integer only when $x^2 - 4$ is a factor of $12$, positive or negative.",
+   "So $x^2 - 4 \\in \\{\\pm 1, \\pm 2, \\pm 3, \\pm 4, \\pm 6, \\pm 12\\}$, and also $x^2 - 4 \\geq -4$, so $x^2 \\in \\{0, 1, 2, 3, 5, 6, 7, 8, 10, 16\\}$.",
+   "The square numbers in this list are $0$, $1$ and $16$, so $x = 0, \\pm 1, \\pm 4$.",
+   "$x = 0$: $y = -3 - 3 = -6$. $x = 1$: $y = -1 - 4 = -5$. $x = -1$: $y = -5 - 4 = -9$.",
+   "$x = 4$: $y = 5 + 1 = 6$. $x = -4$: $y = -11 + 1 = -10$."
+  ],
+  "finalAnswer": "(-4, -10), (-1, -9), (0, -6), (1, -5), (4, 6)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:45:59.912Z"
+ },
+ "partial-fractions-e10": {
+  "steps": [
+   "(a) Let $7 + x = A(3 + x) + B(1 - x)$.",
+   "$x = 1$: $8 = 4A$, so $A = 2$. $x = -3$: $4 = 4B$, so $B = 1$. So $f(x) = \\dfrac{2}{1 - x} + \\dfrac{1}{3 + x}$.",
+   "(b) $2(1 - x)^{-1} = 2 + 2x + 2x^2 + \\cdots$",
+   "$(3 + x)^{-1} = \\dfrac{1}{3}\\left(1 + \\dfrac{x}{3}\\right)^{-1} = \\dfrac{1}{3}\\left(1 - \\dfrac{x}{3} + \\dfrac{x^2}{9} - \\cdots\\right) = \\dfrac{1}{3} - \\dfrac{x}{9} + \\dfrac{x^2}{27} - \\cdots$",
+   "Add: $f(x) = \\dfrac{7}{3} + \\dfrac{17}{9}x + \\dfrac{55}{27}x^2 + \\cdots$"
+  ],
+  "finalAnswer": "7/3 + (17/9)x + (55/27)x^2",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:45:59.916Z"
+ },
+ "partial-fractions-e15": {
+  "steps": [
+   "Multiply by $x(x - 3)$: $4(x - 3) - x = kx(x - 3)$.",
+   "Rearrange: $kx^2 - 3(k + 1)x + 12 = 0$.",
+   "$x = 0$ gives $12 = 0$ and $x = 3$ gives $3 = 0$, so neither is ever a root and no solutions have to be rejected.",
+   "If $k = 0$, then $-3x + 12 = 0$ gives $x = 4$, so there is a solution. So $k \\neq 0$.",
+   "For no real solutions the discriminant is negative: $9(k + 1)^2 - 48k < 0$.",
+   "$9k^2 - 30k + 9 < 0 \\Rightarrow 3k^2 - 10k + 3 < 0 \\Rightarrow (3k - 1)(k - 3) < 0$.",
+   "So $\\dfrac{1}{3} < k < 3$ (this does not include $k = 0$)."
+  ],
+  "finalAnswer": "1/3 < k < 3",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:46:01.321Z"
+ },
+ "partial-fractions-e16": {
+  "steps": [
+   "Partial fractions: $\\dfrac{6}{x(x + 3)} = \\dfrac{P}{x} + \\dfrac{Q}{x + 3}$, so $6 = P(x + 3) + Qx$, giving $P = 2$ and $Q = -2$.",
+   "Area $= \\displaystyle\\int_1^a \\left(\\dfrac{2}{x} - \\dfrac{2}{x + 3}\\right)dx = \\left[2\\ln\\dfrac{x}{x + 3}\\right]_1^a$",
+   "$= 2\\ln\\dfrac{a}{a + 3} - 2\\ln\\dfrac{1}{4} = 2\\ln\\dfrac{4a}{a + 3}$",
+   "Set this equal to $2\\ln 3$: $\\dfrac{4a}{a + 3} = 3$.",
+   "$4a = 3a + 9$, so $a = 9$, and $9 > 1$ as needed."
+  ],
+  "finalAnswer": "9",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:46:01.321Z"
+ },
+ "partial-fractions-e17": {
+  "steps": [
+   "$u = e^x$ gives $\\dfrac{du}{dx} = e^x = u$, so $dx = \\dfrac{1}{u}\\,du$. The limits $x = 0$ and $x = \\ln 3$ become $u = 1$ and $u = 3$.",
+   "Area $= \\displaystyle\\int_1^3 \\dfrac{4}{u(u + 1)^2}\\,du$",
+   "Let $4 = A(u + 1)^2 + Bu(u + 1) + Cu$. $u = 0$: $A = 4$. $u = -1$: $C = -4$. Coefficients of $u^2$: $A + B = 0$, so $B = -4$.",
+   "Area $= \\displaystyle\\int_1^3 \\left(\\dfrac{4}{u} - \\dfrac{4}{u + 1} - \\dfrac{4}{(u + 1)^2}\\right)du = \\left[4\\ln u - 4\\ln(u + 1) + \\dfrac{4}{u + 1}\\right]_1^3$",
+   "$= (4\\ln 3 - 4\\ln 4 + 1) - (0 - 4\\ln 2 + 2)$",
+   "$= 4\\ln\\dfrac{3 \\times 2}{4} - 1 = 4\\ln\\dfrac{3}{2} - 1$"
+  ],
+  "finalAnswer": "4ln(3/2) - 1",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:46:01.321Z"
+ },
+ "partial-fractions-w1": {
+  "steps": [
+   "Factorise: $2x^2 + 5x - 3 = (2x - 1)(x + 3)$ and $x^2 - 9 = (x - 3)(x + 3)$.",
+   "Cancel the common factor $(x + 3)$: $\\dfrac{2x - 1}{x - 3}$."
+  ],
+  "finalAnswer": "(2x-1)/(x-3)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:45:59.914Z"
+ },
+ "probability-y12-p4": {
+  "steps": [
+   "P(rain on Monday, then no rain on Tuesday) $= 0.3 \\times 0.4 = 0.12$",
+   "P(no rain on Monday, then rain on Tuesday) $= 0.7 \\times 0.25 = 0.175$",
+   "P(rain on exactly one day) $= 0.12 + 0.175 = 0.295$"
+  ],
+  "finalAnswer": "0.295",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.664Z"
+ },
+ "projectiles-p2": {
+  "steps": [
+   "$\\sin\\alpha = \\dfrac{3}{5}$ and $\\cos\\alpha = \\dfrac{4}{5}$, so the initial components are $28$ m s⁻¹ horizontally and $21$ m s⁻¹ vertically.",
+   "(a) At the greatest height $0 = 21^2 - 2 \\times 9.8H \\Rightarrow H = 22.5$ m.",
+   "(b) It lands when $21t - 4.9t^2 = 0 \\Rightarrow t = \\dfrac{21}{4.9} = \\dfrac{30}{7}$ s.",
+   "Horizontal distance $= 28 \\times \\dfrac{30}{7} = 120$ m."
+  ],
+  "finalAnswer": "120",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.036Z"
+ },
+ "projectiles-p12": {
+  "steps": [
+   "(a) At the greatest height the vertical velocity is $0$: $0 = u^2\\sin^2\\alpha - 2gH \\Rightarrow H = \\dfrac{u^2\\sin^2\\alpha}{2g}$.",
+   "It lands when $ut\\sin\\alpha - \\dfrac{1}{2}gt^2 = 0 \\Rightarrow t = \\dfrac{2u\\sin\\alpha}{g}$.",
+   "$D = u\\cos\\alpha \\times t = \\dfrac{2u^2\\sin\\alpha\\cos\\alpha}{g}$.",
+   "(b) $D\\tan\\alpha = \\dfrac{2u^2\\sin\\alpha\\cos\\alpha}{g} \\times \\dfrac{\\sin\\alpha}{\\cos\\alpha} = \\dfrac{2u^2\\sin^2\\alpha}{g} = 4H$.",
+   "(c) $D = 5H$: $5H\\tan\\alpha = 4H \\Rightarrow \\tan\\alpha = \\dfrac{4}{5}$.",
+   "$\\alpha = 38.7^\\circ$ (1 d.p.)."
+  ],
+  "finalAnswer": "38.7",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.037Z"
+ },
+ "projectiles-w1": {
+  "steps": [
+   "Horizontal component $= 26\\cos 40^\\circ$.",
+   "$= 19.9$ m s⁻¹ (3 s.f.)."
+  ],
+  "finalAnswer": "19.9",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.037Z"
+ },
+ "regression-y13-e2": {
+  "steps": [
+   "(a) Entering the eight pairs in the calculator gives $r = 0.91264\\ldots = 0.913$ to 3 significant figures.",
+   "(b) $H_0: \\rho = 0$, $H_1: \\rho > 0$",
+   "$0.913 > 0.6215$, so the result is in the critical region. Reject $H_0$.",
+   "There is evidence, at the 5% level, of positive correlation between hours of sunshine and the number of cold drinks sold."
+  ],
+  "finalAnswer": "0.913",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.657Z"
+ },
+ "regression-y13-e3": {
+  "steps": [
+   "(a) $H_0: \\rho = 0$, $H_1: \\rho \\neq 0$",
+   "(b) Reject $H_0$ if $r < -0.4438$ or $r > 0.4438$. Here $-0.4438 < -0.42 < 0.4438$.",
+   "The result is not in the critical region, so do not reject $H_0$.",
+   "(c) There is not enough evidence, at the 5% level, of correlation between the age of a driver and their reaction time."
+  ],
+  "finalAnswer": "Do not reject H0",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.655Z"
+ },
+ "regression-y13-e4": {
+  "steps": [
+   "(a) Entering the six pairs in the calculator gives $r = 0.95757\\ldots = 0.958$ to 3 significant figures.",
+   "(b) If $y = ab^x$, then $\\log_{10} y = \\log_{10} a + x\\log_{10} b$, so $\\log_{10} y$ against $x$ is a straight line.",
+   "0.9998 is closer to 1 than 0.958, so $x$ and $\\log_{10} y$ are closer to a straight line than $x$ and $y$. The model $y = ab^x$ is more suitable."
+  ],
+  "finalAnswer": "0.958",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.657Z"
+ },
+ "regression-y13-e10": {
+  "steps": [
+   "(a) $S_{xx} = 3220 - \\dfrac{156^2}{8} = 178$, $S_{yy} = 13166 - \\dfrac{316^2}{8} = 684$, $S_{xy} = 6251 - \\dfrac{156 \\times 316}{8} = 89$",
+   "$r = \\dfrac{89}{\\sqrt{178 \\times 684}} = 0.25506\\ldots = 0.255$ to 3 significant figures.",
+   "(b) $\\sum y = 316 - 26 + 62 = 352$ and $\\sum y^2 = 13166 - 26^2 + 62^2 = 16334$",
+   "$\\sum xy = 6251 + 27 \\times (62 - 26) = 7223$",
+   "(c) $S_{yy} = 16334 - \\dfrac{352^2}{8} = 846$ and $S_{xy} = 7223 - \\dfrac{156 \\times 352}{8} = 359$; $S_{xx}$ is still 178.",
+   "$r = \\dfrac{359}{\\sqrt{178 \\times 846}} = 0.92512\\ldots = 0.925$",
+   "(d) There is strong positive correlation: on hotter days, more iced drinks tend to be sold."
+  ],
+  "finalAnswer": "0.925",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.653Z"
+ },
+ "regression-y13-e11": {
+  "steps": [
+   "(a) $r = \\dfrac{-94.8}{\\sqrt{128 \\times 450}} = \\dfrac{-94.8}{240} = -0.395$",
+   "(b) The belief is that $y$ goes down as $x$ goes up, so $H_0: \\rho = 0$, $H_1: \\rho < 0$.",
+   "(c) Reject $H_0$ if $r < -0.4259$. Here $-0.395 > -0.4259$, so the result is not in the critical region. Do not reject $H_0$.",
+   "(d) There is not enough evidence, at the 5% level, to support the farmer's belief that hens that lay more eggs tend to lay lighter eggs."
+  ],
+  "finalAnswer": "Do not reject H0",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.656Z"
+ },
+ "regression-y13-e12": {
+  "steps": [
+   "(a) $H_0: \\rho = 0$, $H_1: \\rho > 0$",
+   "(b) Reject $H_0$ if $\\dfrac{S_{xy}}{\\sqrt{45 \\times 320}} > 0.4973$, where $\\sqrt{45 \\times 320} = \\sqrt{14400} = 120$.",
+   "$S_{xy} > 0.4973 \\times 120 = 59.676$, so $S_{xy} > 59.7$ to 3 significant figures.",
+   "(c) The smallest whole number greater than 59.676 is $S_{xy} = 60$.",
+   "Then $r = \\dfrac{60}{120} = 0.5$, which is just greater than 0.4973."
+  ],
+  "finalAnswer": "60",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.654Z"
+ },
+ "regression-y13-e13": {
+  "steps": [
+   "(a) Entering the nine pairs in the calculator gives $r = -0.81986\\ldots = -0.820$ to 3 significant figures.",
+   "(b) $H_0: \\rho = 0$, $H_1: \\rho \\neq 0$",
+   "(c) $-0.820 < -0.6664$, so the result is in the critical region. Reject $H_0$: there is evidence of correlation between age and hours of sleep.",
+   "(d) Correlation does not show that one thing causes the other. Another factor linked with age, such as work or health, could explain the pattern."
+  ],
+  "finalAnswer": "Reject H0",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.656Z"
+ },
+ "regression-y13-e14": {
+  "steps": [
+   "(a) $H_0: \\rho = 0$, $H_1: \\rho > 0$, where $\\rho$ is the population correlation coefficient.",
+   "(b) Reject $H_0$ only if $r > 0.6120$. Here $r = 0.575 < 0.6120$.",
+   "The result is not significant at the 1% level, so do not reject $H_0$.",
+   "(c) There is not enough evidence to support the teacher's belief that pupils who practise for longer get higher marks.",
+   "(d) Volunteers may not be typical of all the pupils (for example, keener pupils may volunteer), so the sample could be biased. The test needs a random sample."
+  ],
+  "finalAnswer": "Do not reject H0",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.645Z"
+ },
+ "regression-y13-p3": {
+  "steps": [
+   "(a) Entering the seven pairs in the calculator gives $r = 0.97525\\ldots = 0.975$ to 3 significant figures.",
+   "(b) There is strong positive correlation: adults with a longer arm span tend to be taller."
+  ],
+  "finalAnswer": "0.975",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.654Z"
+ },
+ "regression-y13-p4": {
+  "steps": [
+   "$H_0: \\rho = 0$, $H_1: \\rho < 0$",
+   "The test is one-tailed, so reject $H_0$ if $r < -0.5494$. Here $-0.62 < -0.5494$, so reject $H_0$.",
+   "There is evidence, at the 5% level, to support the doctor's belief that adults who exercise for more hours tend to have a lower resting heart rate."
+  ],
+  "finalAnswer": "Reject H0",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.654Z"
+ },
+ "regression-y13-p7": {
+  "steps": [
+   "(a) Entering the 10 pairs in the calculator gives $r = -0.9611\\ldots = -0.961$ to 3 significant figures.",
+   "(b) $f = 1.8x + 32$ is a linear change of units with a positive multiplier.",
+   "This does not change the correlation coefficient, so it is still $-0.961$."
+  ],
+  "finalAnswer": "-0.961",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.651Z"
+ },
+ "regression-y13-p8": {
+  "steps": [
+   "(a) Laptop D: its battery life of 3.2 hours is far below the pattern of the others.",
+   "(b) Entering the other six pairs in the calculator gives $r = -0.99658\\ldots = -0.997$ to 3 significant figures."
+  ],
+  "finalAnswer": "-0.997",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.654Z"
+ },
+ "regression-y13-p9": {
+  "steps": [
+   "(a) $0.85 = \\dfrac{68}{\\sqrt{50S_{yy}}}$",
+   "$\\sqrt{50S_{yy}} = \\dfrac{68}{0.85} = 80$, so $50S_{yy} = 6400$ and $S_{yy} = 128$.",
+   "(b) The means do not change, and the new pair has $x - \\bar{x} = 0$ and $y - \\bar{y} = 0$, so it adds 0 to each of $S_{xx}$, $S_{yy}$ and $S_{xy}$.",
+   "So the product moment correlation coefficient stays the same, 0.85."
+  ],
+  "finalAnswer": "128",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.650Z"
+ },
+ "regression-y13-p10": {
+  "steps": [
+   "$H_0: \\rho = 0$, $H_1: \\rho > 0$",
+   "$0.72 > 0.6581$, so the result is in the critical region. Reject $H_0$.",
+   "There is evidence, at the 1% level, to support the coach's belief that swimmers who sleep for longer tend to swim further in 10 minutes."
+  ],
+  "finalAnswer": "Reject H0",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.655Z"
+ },
+ "regression-y13-p13": {
+  "steps": [
+   "(a) $0.083 > 0.05$, so do not reject $H_0$. There is not enough evidence of correlation between the amount of coffee that adults drink and the amount they sleep.",
+   "(b) $0.0031 < 0.05$, so reject $H_0$. There is evidence of correlation between the amount of coffee that adults drink and the amount they sleep.",
+   "(c) The strength of the evidence depends on the sample size as well as on $r$. A's sample is small (12), so a value as far from 0 as $-0.52$ could quite easily happen by chance.",
+   "B's sample is much larger (150), and the smaller $p$-value shows that B has the stronger evidence."
+  ],
+  "finalAnswer": "Do not reject H0",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:45.563Z"
+ },
+ "sampling-e16": {
+  "steps": [
+   "(a) There are 40 more Silver than Gold members in the gym, and $44 - 36 = 8$ more in the sample.",
+   "So the sample is $\\dfrac{8}{40} = \\dfrac{1}{5}$ of the members.",
+   "Bronze members in the sample: $\\dfrac{1}{5} \\times 330 = 66$. Sample size $= 36 + 44 + 66 = 146$.",
+   "(b) Gold : Silver : Bronze $= 36 : 44 : 66 = 18 : 22 : 33$",
+   "18, 22 and 33 have no common factor greater than 1, so no smaller whole numbers are in this ratio.",
+   "Smallest sample $= 18 + 22 + 33 = 73$ members."
+  ],
+  "finalAnswer": "73",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:45.562Z"
+ },
+ "sampling-e17": {
+  "steps": [
+   "(a) From the 3rd to the 16th invoice is 13 intervals: $\\dfrac{281 - 47}{13} = 18$.",
+   "The sample takes 1 invoice from every 18, so the list has $40 \\times 18 = 720$ invoices.",
+   "(b) The first invoice is $47 - 2 \\times 18 = 11$, so the $n$th invoice in the sample is $11 + 18(n - 1) = 18n - 7$.",
+   "$300 \\leq 18n - 7 \\leq 450$ gives $17.05\\ldots \\leq n \\leq 25.3\\ldots$, so $n = 18, 19, \\ldots, 25$.",
+   "That is 8 invoices (317, 335, ..., 443).",
+   "(c) The interval of 18 is a multiple of 9, so every invoice in the sample is in the same place in its batch. They are all for the same customer, so the other eight customers are not represented."
+  ],
+  "finalAnswer": "8",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:45.563Z"
+ },
+ "sampling-e18": {
+  "steps": [
+   "(a) In the sample, $\\dfrac{12}{60} = 20\\%$ are evening customers, but on a typical day $\\dfrac{540}{900} = 60\\%$ are. Evening customers spend more (£17 on average), and there are too few of them in the sample, so £10.20 is likely to be too low.",
+   "(b) Total for all 60: $60 \\times 10.20 = 612$. Total for the evening: $12 \\times 17 = 204$.",
+   "Lunchtime mean $= \\dfrac{612 - 204}{48} = 8.50$",
+   "Better estimate $= \\dfrac{360 \\times 8.50 + 540 \\times 17}{900} = \\dfrac{12\\,240}{900} = 13.60$, so £13.60.",
+   "(c) Set quotas in the correct proportions: $\\dfrac{360}{900} \\times 60 = 24$ lunchtime and $\\dfrac{540}{900} \\times 60 = 36$ evening customers. Ask customers at each time until each quota is full.",
+   "(d) The customers are not chosen at random, so the sample may be biased (for example, the first to arrive may not spend a typical amount, or the day chosen may not be typical)."
+  ],
+  "finalAnswer": "13.60",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:45.563Z"
+ },
+ "sampling-e19": {
+  "steps": [
+   "(a) Sample A: $\\dfrac{5}{40} \\times 2400 = 300 > 150$, so the batteries are scrapped.",
+   "Sample B: $\\dfrac{8}{160} \\times 2400 = 120$, which is not more than 150, so they are not scrapped. The decisions are different.",
+   "(b) Sample B, because it is larger, so its estimate is likely to be closer to the true proportion.",
+   "(c) Combined, $40 + 160 + 200 = 400$ batteries are tested. With $x$ faulty in the third sample, there are $5 + 8 + x = 13 + x$ faulty.",
+   "Not scrapped if $\\dfrac{13 + x}{400} \\times 2400 \\leq 150$, so $13 + x \\leq 25$ and $x \\leq 12$.",
+   "The greatest number is 12."
+  ],
+  "finalAnswer": "12",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:45.563Z"
+ },
+ "sampling-p12": {
+  "steps": [
+   "(a) Rainfall is continuous: it is measured, and can take any value in a range.",
+   "(b) Record 2 is qualitative. Records 3 and 4 are measured, so they are continuous. Record 1 is a count, so it is quantitative and discrete: Record 1."
+  ],
+  "finalAnswer": "1",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.664Z"
+ },
+ "sequences-series-e16": {
+  "steps": [
+   "After the interest at the end of year $n$, the payments are worth $1200(1.04) + 1200(1.04)^2 + \\cdots + 1200(1.04)^n$ pounds.",
+   "This is a geometric series with $a = 1248$ and $r = 1.04$, so the total is $\\dfrac{1248(1.04^n - 1)}{0.04} = 31\\,200(1.04^n - 1)$.",
+   "$31\\,200(1.04^n - 1) > 20\\,000 \\Rightarrow 1.04^n > 1.64102\\ldots \\Rightarrow n > \\dfrac{\\ln 1.64102\\ldots}{\\ln 1.04} = 12.6\\ldots$, so $n = 13$.",
+   "At the end of year 12 the amount is $31\\,200(1.04^{12} - 1) = 18\\,752.21$ pounds, which is below 20 000.",
+   "Straight after the 13th payment it is $18\\,752.21 + 1200 = 19\\,952.21$ pounds, which is still below 20 000.",
+   "With the interest at the end of year 13 it is $19\\,952.21 \\times 1.04 = 20\\,750.29$ pounds, which is over 20 000.",
+   "The amount goes up at every payment and every interest date, so this is the first time it is over 20 000 pounds. Amara has made 13 payments."
+  ],
+  "finalAnswer": "13",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:46:01.321Z"
+ },
+ "straight-lines-e4": {
+  "steps": [
+   "(a) Gradient $=\\dfrac{6-0}{2-(-1)}=2$, so $l_1$ is $y=2x+2$.",
+   "(b) The perpendicular gradient is $-\\dfrac{1}{2}$: $y-1=-\\dfrac{1}{2}(x-7)$, so $l_2$ is $y=-\\dfrac{1}{2}x+\\dfrac{9}{2}$.",
+   "(c) $2x+2=-\\dfrac{1}{2}x+\\dfrac{9}{2}\\Rightarrow x=1$ and $y=4$, so $D$ is $(1,4)$.",
+   "(d) $AD=\\sqrt{2^2+4^2}=2\\sqrt{5}$ and $CD=\\sqrt{6^2+3^2}=3\\sqrt{5}$.",
+   "The angle at $D$ is $90^\\circ$, so the area is $\\dfrac{1}{2}\\times 2\\sqrt{5}\\times 3\\sqrt{5}=15$."
+  ],
+  "finalAnswer": "15",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:42.398Z"
+ },
+ "straight-lines-e15": {
+  "steps": [
+   "Let $P$ be $(0,p)$. The perpendicular from $P$ to $l$ is $y=-\\dfrac{1}{3}x+p$.",
+   "It meets $l$ where $3x-4=-\\dfrac{1}{3}x+p\\Rightarrow x=\\dfrac{3(p+4)}{10}$.",
+   "Along this line the change in $y$ is $-\\dfrac{1}{3}x$, so distance$^2=x^2+\\dfrac{1}{9}x^2=\\dfrac{10}{9}x^2=\\dfrac{(p+4)^2}{10}$.",
+   "$\\dfrac{(p+4)^2}{10}=(2\\sqrt{10})^2=40\\Rightarrow (p+4)^2=400$.",
+   "$p+4=\\pm 20$, so $p=16$ or $p=-24$."
+  ],
+  "finalAnswer": "16, -24",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:44.281Z"
+ },
+ "straight-lines-e16": {
+  "steps": [
+   "The diagonals bisect each other, so the centre is the midpoint of $AC$: $M(2,6)$.",
+   "From $M$ to $C$ is $3$ across and $4$ up.",
+   "The diagonals of a square are equal and perpendicular, so from $M$ to the other vertices is $4$ across and $3$ down, or $4$ back and $3$ up.",
+   "The vertices are $(2+4,6-3)=(6,3)$ and $(2-4,6+3)=(-2,9)$."
+  ],
+  "finalAnswer": "(-2, 9), (6, 3)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:44.281Z"
+ },
+ "trig-functions-e2": {
+  "steps": [
+   "(a) Use $\\cot^2 x = \\operatorname{cosec}^2 x - 1$: $2(\\operatorname{cosec}^2 x - 1) + 5\\operatorname{cosec} x = 10$.",
+   "So $2\\operatorname{cosec}^2 x + 5\\operatorname{cosec} x - 12 = 0$, as required.",
+   "(b) Factorise: $(2\\operatorname{cosec} x - 3)(\\operatorname{cosec} x + 4) = 0$, so $\\operatorname{cosec} x = \\dfrac{3}{2}$ or $\\operatorname{cosec} x = -4$.",
+   "$\\sin x = \\dfrac{2}{3}$ gives $x = 41.8^\\circ$ and $180^\\circ - 41.8^\\circ = 138.2^\\circ$.",
+   "$\\sin x = -\\dfrac{1}{4}$ gives $x = 180^\\circ + 14.5^\\circ = 194.5^\\circ$ and $360^\\circ - 14.5^\\circ = 345.5^\\circ$."
+  ],
+  "finalAnswer": "41.8, 138.2, 194.5, 345.5",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:45:59.923Z"
+ },
+ "trig-functions-p4": {
+  "steps": [
+   "$\\operatorname{cosec} x = \\dfrac{1}{\\sin x}$ has asymptotes where $\\sin x = 0$, so the graph has asymptotes $x = 0$, $x = \\pi$ and $x = 2\\pi$.",
+   "For $0 < x < \\pi$ there is a U-shaped branch. Its minimum is where $\\sin x = 1$: $x = \\dfrac{\\pi}{2}$, $y = 3(1) - 1 = 2$.",
+   "For $\\pi < x < 2\\pi$ there is an upside-down U-shaped branch. Its maximum is where $\\sin x = -1$: $x = \\dfrac{3\\pi}{2}$, $y = 3(-1) - 1 = -4$.",
+   "The turning points are $\\left(\\dfrac{\\pi}{2}, 2\\right)$ (minimum) and $\\left(\\dfrac{3\\pi}{2}, -4\\right)$ (maximum)."
+  ],
+  "finalAnswer": "(pi/2, 2), (3pi/2, -4)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:45:59.921Z"
+ },
+ "trig-functions-p13": {
+  "steps": [
+   "(a) The graph falls from $(-1, \\pi)$ to $(1, 0)$, and crosses the $y$-axis at $\\left(0, \\dfrac{\\pi}{2}\\right)$.",
+   "(b) The stretch multiplies each $x$-coordinate by $3$: the end points become $(-3, \\pi)$ and $(3, 0)$.",
+   "The translation subtracts $\\dfrac{\\pi}{2}$ from each $y$-coordinate.",
+   "The new end points are $\\left(-3, \\dfrac{\\pi}{2}\\right)$ and $\\left(3, -\\dfrac{\\pi}{2}\\right)$."
+  ],
+  "finalAnswer": "(3, -pi/2), (-3, pi/2)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:46:01.321Z"
+ },
+ "trig-further-p14": {
+  "steps": [
+   "(a) $\\cos 2A = 1 - 2\\sin^2 A$ with $A = \\dfrac{x}{2}$ gives $\\cos x = 1 - 2\\sin^2\\dfrac{x}{2}$.",
+   "(b) $1 - 2\\sin^2\\dfrac{x}{2} = 5\\sin\\dfrac{x}{2} - 2 \\Rightarrow 2\\sin^2\\dfrac{x}{2} + 5\\sin\\dfrac{x}{2} - 3 = 0$.",
+   "$\\left(2\\sin\\dfrac{x}{2} - 1\\right)\\left(\\sin\\dfrac{x}{2} + 3\\right) = 0$.",
+   "$\\sin\\dfrac{x}{2} = -3$ is impossible, so $\\sin\\dfrac{x}{2} = \\dfrac{1}{2}$.",
+   "$0 \\leq \\dfrac{x}{2} < \\pi$, so $\\dfrac{x}{2} = \\dfrac{\\pi}{6}$ or $\\dfrac{5\\pi}{6}$.",
+   "So $x = \\dfrac{\\pi}{3}$ or $x = \\dfrac{5\\pi}{3}$."
+  ],
+  "finalAnswer": "pi/3, 5pi/3",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:46:01.321Z"
+ },
+ "trig-y12-e3": {
+  "steps": [
+   "(a) A translation of $40^\\circ$ in the positive $x$-direction (and $0$ in the $y$-direction).",
+   "(b) $\\cos(x-40^\\circ)=0.4$, and $\\cos^{-1}0.4=66.42^\\circ$.",
+   "For $-40^\\circ\\le x-40^\\circ\\le 320^\\circ$: $x-40^\\circ=66.42^\\circ$ or $360^\\circ-66.42^\\circ=293.58^\\circ$.",
+   "$x=106.4^\\circ$ or $x=333.6^\\circ$ (1 d.p.)."
+  ],
+  "finalAnswer": "106.4, 333.6",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:42.403Z"
+ },
+ "trig-y12-e4": {
+  "steps": [
+   "(a) The bearing of $P$ from $A$ is $040^\\circ + 180^\\circ = 220^\\circ$.",
+   "The bearing of $B$ from $A$ is $150^\\circ$, so angle $PAB = 220^\\circ - 150^\\circ = 70^\\circ$.",
+   "(b) Cosine rule: $PB^2 = 12^2 + 8^2 - 2 \\times 12 \\times 8 \\times \\cos 70^\\circ = 142.33\\ldots$",
+   "So $PB = 11.930\\ldots = 11.9$ km to 3 significant figures.",
+   "(c) Sine rule: $\\sin APB = \\dfrac{8\\sin 70^\\circ}{11.930\\ldots} = 0.6301\\ldots$",
+   "Angle $APB$ is opposite the shortest side, so it is acute: angle $APB = 39.06^\\circ$ to 2 decimal places.",
+   "$B$ is clockwise from $A$ as seen from $P$, so the bearing of $B$ from $P$ is $40^\\circ + 39.06^\\circ = 079.1^\\circ$ to 1 decimal place."
+  ],
+  "finalAnswer": "$079.1°$",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (corrected)",
+  "writtenAt": "2026-12-26T02:47:42.411Z"
+ },
+ "trig-y12-e14": {
+  "steps": [
+   "(a) $\\sin kx$ is first zero again at $x=60^\\circ$, so $60k=180$ and $k=3$.",
+   "(b) A stretch parallel to the $x$-axis, scale factor $\\dfrac{1}{3}$.",
+   "(c) $\\sin 3x=\\dfrac{1}{2}$ with $0^\\circ\\le 3x\\le 540^\\circ$.",
+   "$3x=30^\\circ$, $150^\\circ$, $390^\\circ$ or $510^\\circ$.",
+   "$x=10^\\circ$, $50^\\circ$, $130^\\circ$ or $170^\\circ$."
+  ],
+  "finalAnswer": "10, 50, 130, 170",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:42.404Z"
+ },
+ "trig-y12-p2": {
+  "steps": [
+   "$C$ has equation $y=\\cos(x-35^\\circ)$.",
+   "$\\cos(x-35^\\circ)=0\\Rightarrow x-35^\\circ=90^\\circ$ or $270^\\circ$.",
+   "$x=125^\\circ$ or $305^\\circ$, so the points are $(125^\\circ,0)$ and $(305^\\circ,0)$."
+  ],
+  "finalAnswer": "(125, 0), (305, 0)",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:42.402Z"
+ },
+ "trig-y12-p12": {
+  "steps": [
+   "(a) $q\\cos 60^\\circ=2.5\\Rightarrow \\dfrac{1}{2}q=2.5$, so $q=5$.",
+   "(b) $\\cos 150^\\circ=-\\cos 30^\\circ=-\\dfrac{\\sqrt{3}}{2}$.",
+   "$y=5\\times\\left(-\\dfrac{\\sqrt{3}}{2}\\right)=-\\dfrac{5\\sqrt{3}}{2}$."
+  ],
+  "finalAnswer": "-5sqrt(3)/2",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:42.403Z"
+ },
+ "trig-y12-p13": {
+  "steps": [
+   "(a) The scale factor is $\\dfrac{1}{3}$ and the period is $\\dfrac{180^\\circ}{3}=60^\\circ$.",
+   "(b) $\\tan x$ has asymptotes at $x=90^\\circ, 270^\\circ, 450^\\circ, \\ldots$, so $3x=90^\\circ$, $270^\\circ$ or $450^\\circ$ for $0^\\circ\\le 3x\\le 540^\\circ$.",
+   "The asymptotes are $x=30^\\circ$, $x=90^\\circ$ and $x=150^\\circ$."
+  ],
+  "finalAnswer": "x = 30, x = 90, x = 150",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:44.281Z"
+ },
+ "variable-acceleration-e3": {
+  "steps": [
+   "(a) Integrate, with displacement $0$ at $t = 0$: $s_P = \\displaystyle\\int (6t - t^2)\\,dt = 3t^2 - \\dfrac{t^3}{3}$.",
+   "$Q$ has constant velocity, so $s_Q = 5t$.",
+   "(b) Same point: $3t^2 - \\dfrac{t^3}{3} = 5t \\Rightarrow t(t^2 - 9t + 15) = 0$.",
+   "$t > 0$, so $t = \\dfrac{9 \\pm \\sqrt{81 - 60}}{2} = \\dfrac{9 \\pm \\sqrt{21}}{2}$.",
+   "$t = 2.21$ or $t = 6.79$ (3 s.f.)."
+  ],
+  "finalAnswer": "2.21, 6.79",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:43.027Z"
+ },
+ "vectors-2d-c1": {
+  "steps": [
+   "Draw a parallelogram with sides $\\mathbf{p}$ and $\\mathbf{q}$. Its diagonals have lengths $|\\mathbf{p}+\\mathbf{q}|$ and $|\\mathbf{p}-\\mathbf{q}|$.",
+   "Let $\\theta$ be the angle between $\\mathbf{p}$ and $\\mathbf{q}$. The cosine rule gives $|\\mathbf{p}-\\mathbf{q}|^2=81+49-126\\cos\\theta$.",
+   "The other triangle has angle $180^\\circ-\\theta$, so $|\\mathbf{p}+\\mathbf{q}|^2=81+49+126\\cos\\theta$.",
+   "$196=130+126\\cos\\theta\\Rightarrow 126\\cos\\theta=66$.",
+   "$|\\mathbf{p}-\\mathbf{q}|^2=130-66=64$, so $|\\mathbf{p}-\\mathbf{q}|=8$."
+  ],
+  "finalAnswer": "8",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:42.399Z"
+ },
+ "vectors-2d-e1": {
+  "steps": [
+   "(a) $\\overrightarrow{AC} = \\overrightarrow{OC} - \\overrightarrow{OA} = (1 - 4)\\mathbf{i} + (3 - 1)\\mathbf{j} = -3\\mathbf{i} + 2\\mathbf{j}$.",
+   "(b) Find the sides of triangle $AOC$: $OA = \\sqrt{4^2 + 1^2} = \\sqrt{17}$, $OC = \\sqrt{1^2 + 3^2} = \\sqrt{10}$ and $AC = \\sqrt{3^2 + 2^2} = \\sqrt{13}$.",
+   "Cosine rule: $\\cos AOC = \\dfrac{17 + 10 - 13}{2 \\times \\sqrt{17} \\times \\sqrt{10}} = \\dfrac{7}{\\sqrt{170}}$.",
+   "So angle $AOC = 57.5^\\circ$ to 1 decimal place.",
+   "(c) $\\sin^2 AOC = 1 - \\cos^2 AOC = 1 - \\dfrac{49}{170} = \\dfrac{121}{170}$, so $\\sin AOC = \\dfrac{11}{\\sqrt{170}}$.",
+   "The parallelogram is two triangles the same as $AOC$, so its area is $2 \\times \\dfrac{1}{2} \\times \\sqrt{17} \\times \\sqrt{10} \\times \\dfrac{11}{\\sqrt{170}} = 11$."
+  ],
+  "finalAnswer": "$11$",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (corrected)",
+  "writtenAt": "2026-12-26T02:47:42.410Z"
+ },
+ "vectors-2d-p13": {
+  "steps": [
+   "$\\overrightarrow{AB}=(-2-3)\\mathbf{i}+(-1-8)\\mathbf{j}=-5\\mathbf{i}-9\\mathbf{j}$.",
+   "The ship sails south and west, so the bearing is $180^\\circ$ plus an angle $\\theta$ from south.",
+   "$\\tan\\theta=\\dfrac{5}{9}\\Rightarrow\\theta=29.05^\\circ$.",
+   "The bearing is $180^\\circ+29.05^\\circ=209.1^\\circ$ (1 d.p.)."
+  ],
+  "finalAnswer": "209.1",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (blind solve)",
+  "writtenAt": "2026-12-26T02:47:44.281Z"
+ },
+ "vectors-2d-w3": {
+  "steps": [
+   "Sketch the vector as a right-angled triangle: $2$ across, in the direction of $\\mathbf{i}$, and $5$ up.",
+   "The angle $\\theta$ with $\\mathbf{i}$ has opposite side $5$ and adjacent side $2$, so $\\tan\\theta = \\dfrac{5}{2}$.",
+   "$\\theta = \\tan^{-1}\\dfrac{5}{2} = 68.2^\\circ$ to 1 decimal place."
+  ],
+  "finalAnswer": "$68.2$",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (corrected)",
+  "writtenAt": "2026-12-26T02:47:42.410Z"
+ },
+ "vectors-3d-c1": {
+  "steps": [
+   "Find the squares of the three sides. $AB^2 = 6^2 + 2^2 + (-1)^2 = 41$.",
+   "$AC^2 = (c - 1)^2 + (-1)^2 + (-2)^2 = (c - 1)^2 + 5$ and $BC^2 = (c - 7)^2 + (-3)^2 + (-1)^2 = (c - 7)^2 + 10$.",
+   "The question does not say where the right angle is, so use Pythagoras for each of the three cases.",
+   "Right angle at $A$: $AB^2 + AC^2 = BC^2$, so $41 + (c - 1)^2 + 5 = (c - 7)^2 + 10$. This gives $12c = 12$, so $c = 1$.",
+   "Right angle at $B$: $AB^2 + BC^2 = AC^2$, so $41 + (c - 7)^2 + 10 = (c - 1)^2 + 5$. This gives $12c = 94$, so $c = \\dfrac{47}{6}$.",
+   "Right angle at $C$: $AC^2 + BC^2 = AB^2$, so $(c - 1)^2 + 5 + (c - 7)^2 + 10 = 41$. This gives $c^2 - 8c + 12 = 0$, so $(c - 2)(c - 6) = 0$ and $c = 2$ or $c = 6$.",
+   "The possible values are $c = 1$, $2$, $6$ and $\\dfrac{47}{6}$."
+  ],
+  "finalAnswer": "$1$, $2$, $6$, $\\dfrac{47}{6}$",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (corrected)",
+  "writtenAt": "2026-12-26T02:45:59.928Z"
+ },
+ "vectors-3d-c2": {
+  "steps": [
+   "$OA$ and $OB$ are edges of the cube, so its side is $|\\mathbf{a}| = \\sqrt{2^2 + 3^2 + 6^2} = 7$. Check: $|\\mathbf{b}| = \\sqrt{3^2 + (-6)^2 + 2^2} = 7$.",
+   "Let $\\mathbf{c} = x\\mathbf{i} + y\\mathbf{j} + z\\mathbf{k}$. Then $x^2 + y^2 + z^2 = 49$, and $OC$ is at right angles to $OA$ and to $OB$.",
+   "Pythagoras in triangle $OAC$: $AC^2 = OA^2 + OC^2$, so $(x - 2)^2 + (y - 3)^2 + (z - 6)^2 = 49 + x^2 + y^2 + z^2$. This simplifies to $2x + 3y + 6z = 0$.",
+   "Pythagoras in triangle $OBC$: $(x - 3)^2 + (y + 6)^2 + (z - 2)^2 = 49 + x^2 + y^2 + z^2$. This simplifies to $3x - 6y + 2z = 0$.",
+   "Twice the first equation plus the second gives $7x + 14z = 0$, so $x = -2z$. Then $3y = -2x - 6z = -2z$, so $y = -\\dfrac{2}{3}z$.",
+   "Substitute into $x^2 + y^2 + z^2 = 49$: $4z^2 + \\dfrac{4}{9}z^2 + z^2 = \\dfrac{49}{9}z^2 = 49$, so $z = \\pm 3$. As $y$ is positive, $z = -3$, $y = 2$ and $x = 6$.",
+   "The vertex furthest from $O$ is at the other end of the cube's diagonal, with position vector $\\mathbf{a} + \\mathbf{b} + \\mathbf{c}$.",
+   "$(2 + 3 + 6)\\mathbf{i} + (3 - 6 + 2)\\mathbf{j} + (6 + 2 - 3)\\mathbf{k} = 11\\mathbf{i} - \\mathbf{j} + 5\\mathbf{k}$."
+  ],
+  "finalAnswer": "$11\\mathbf{i} - \\mathbf{j} + 5\\mathbf{k}$",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (corrected)",
+  "writtenAt": "2026-12-26T02:45:59.927Z"
+ },
+ "vectors-3d-e2": {
+  "steps": [
+   "(a) $\\overrightarrow{AB} = \\overrightarrow{OB} - \\overrightarrow{OA} = 2\\mathbf{i} - 3\\mathbf{j} + 6\\mathbf{k}$.",
+   "$|\\overrightarrow{AB}| = \\sqrt{2^2 + (-3)^2 + 6^2} = \\sqrt{49} = 7$.",
+   "(b) The angle $\\theta$ with the positive $x$-axis has $\\cos\\theta = \\dfrac{\\mathbf{i}\\text{ component}}{\\text{magnitude}} = \\dfrac{2}{7}$.",
+   "$\\theta = \\cos^{-1}\\left(\\dfrac{2}{7}\\right) = 73.4^\\circ$ to 1 decimal place."
+  ],
+  "finalAnswer": "$73.4$",
+  "status": "agrees",
+  "model": "claude-opus-5-6 (corrected)",
+  "writtenAt": "2026-12-26T02:45:59.929Z"
+ }
+}

@@ -10,7 +10,6 @@ import { ALEVEL_QUESTIONS } from "@/lib/alevel/questions";
 import { lessonCheck } from "@/lib/alevel/lesson-check";
 import { OBJECTIVES } from "@/lib/alevel/objectives";
 import { ALEVEL_TOPICS, alevelTopicById } from "@/lib/alevel/syllabus";
-import { GRADE_COLOUR, gradeName, gradeOfTopic } from "@/lib/alevel/grades";
 import { revisionNotes, revisionSections, subtopicSlug, type RevisionSection, type WorkedExample } from "@/lib/alevel/revision";
 import { PAPER_PROSE, PAPER_SHEET, PAPER_STYLE } from "@/lib/paper-style";
 
@@ -182,7 +181,6 @@ export default async function ALevelTopicRevisionPage({ params }: { params: Prom
   const check = lessonCheck(ALEVEL_QUESTIONS, topic.id, new Set(sections.flatMap((s) => s.examples.map((e) => e.question.id))));
   const objectives = OBJECTIVES[topic.id] ?? [];
   const exampleCount = sections.reduce((n, s) => n + s.examples.length, 0);
-  const grade = gradeOfTopic(topic.id);
   const at = ALEVEL_TOPICS.findIndex((t) => t.id === topic.id);
   const prev = ALEVEL_TOPICS[at - 1];
   const next = ALEVEL_TOPICS[at + 1];
@@ -221,7 +219,6 @@ export default async function ALevelTopicRevisionPage({ params }: { params: Prom
         <header className="mt-3 rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-600 px-5 py-6 text-white sm:px-8 sm:py-7">
           <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-indigo-100">
             Revision · Year {topic.year} · {topic.strand}
-            {grade && <span className={`rounded-md px-1.5 text-xs font-extrabold ${GRADE_COLOUR[grade]}`}>{gradeName(grade, topic.year)}</span>}
           </p>
           <h1 className="mt-1 text-2xl font-extrabold sm:text-3xl">{topic.name}</h1>
           <p className="mt-1.5 max-w-2xl text-indigo-50">{topic.summary}</p>

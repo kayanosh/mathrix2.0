@@ -8,14 +8,16 @@ export const SECTIONS: SectionNotes = {
         "The population is every item you want to know about. A census collects data from all of them; a sample collects data from only some, and the results are used to say something about the whole population.",
         "A census gives a full, accurate picture but takes time and money, and it is impossible when testing destroys the item (such as testing how long batteries last). A sample is quicker and cheaper but may not represent the population, and larger samples usually represent it better.",
         "The sampling units are the individual items that could be chosen, and the sampling frame is the list of them that you choose from (such as a school's register of pupils).",
+        "Two random samples from the same population usually give different results, because they contain different members: one sample of 50 voters may give 46% in favour of a plan and another 54%. Neither is a mistake, but they could lead to different conclusions. Larger random samples tend to vary less.",
       ],
       watchOut:
-        "When asked for a disadvantage of a census, make it specific to the context: \"testing every light bulb would destroy them all\" earns the mark, \"it takes a long time\" on its own often does not.",
+        "Time and cost are fair disadvantages of a census, but tie them to the context: \"it would take too long to ask all 24 000 adults\". If testing destroys the item, say so: \"testing every light bulb would leave none to sell\".",
     },
     "Random sampling": {
       points: [
         "In simple random sampling every sample of size $n$ is equally likely. Give every unit in the sampling frame a number, then use a random number generator to pick $n$ different numbers, ignoring repeats.",
         "Systematic sampling takes every $k$th unit from an ordered list, where $k = \\dfrac{N}{n}$, starting from a random unit among the first $k$. For $N = 600$ and $n = 30$, $k = 20$: pick a random start from 1 to 20, then take every 20th after it.",
+        "A systematic sample can be biased if the list has a pattern that matches the interval: if 4 machines take turns to fill jars, every 20th jar comes from the same machine. It is not a simple random sample, because not every set of $n$ units can be chosen (two units next to each other in the list never are).",
         "Stratified sampling splits the population into groups (strata) and samples each in proportion to its size, choosing randomly within each stratum. A school of 300 boys and 200 girls, sample 40: take $\\dfrac{300}{500} \\times 40 = 24$ boys and $\\dfrac{200}{500} \\times 40 = 16$ girls.",
         "Simple random and systematic sampling both need a sampling frame; stratified sampling also needs to know which stratum each unit is in, but it reflects the population's make-up well.",
       ],
@@ -46,6 +48,7 @@ export const SECTIONS: SectionNotes = {
         "Edexcel's is weather data from May to October in 1987 and 2015. The UK stations are Camborne, Heathrow, Hurn, Leeming and Leuchars; the overseas ones are Beijing, Jacksonville and Perth. Perth is in the southern hemisphere, so those months are its winter.",
         "Know the units and codes: temperature in $^\\circ$C, rainfall in mm, wind speed in knots, cloud cover in oktas (eighths of the sky, from $0$ to $8$). Rainfall of \"tr\" is a trace, less than $0.05$ mm, and is usually treated as $0$ in calculations. \"n/a\" means the reading is not available.",
         "Use the context when you interpret: stations further north are usually cooler, coastal ones are usually windier, and one month at one place cannot stand for the whole year or the whole country.",
+        "To decide whether the data set can support a claim, check the place, the months and the years. It could be used to compare July at Heathrow in 1987 and 2015, but it says nothing about January, about the years in between, or about a town that is not one of its stations.",
       ],
       watchOut:
         "Edexcel's data set covers only May to October, so it cannot support a conclusion about winter in the UK or about a whole year. AQA, OCR A and OCR B (MEI) each use a different data set, and boards can change theirs: check which one your exam uses.",
@@ -82,8 +85,9 @@ export const SECTIONS: SectionNotes = {
     },
     "Variance and standard deviation": {
       points: [
-        "The variance measures spread about the mean: $\\sigma^2 = \\dfrac{\\sum (x - \\bar{x})^2}{n} = \\dfrac{\\sum x^2}{n} - \\bar{x}^2 = \\dfrac{S_{xx}}{n}$. The standard deviation $\\sigma$ is its square root and is in the same units as the data.",
+        "The variance measures spread about the mean: $\\sigma^2 = \\dfrac{\\sum (x - \\bar{x})^2}{n} = \\dfrac{\\sum x^2}{n} - \\bar{x}^2 = \\dfrac{S_{xx}}{n}$. The standard deviation $\\sigma$ is its square root and is in the same units as the data. Here $S_{xx} = \\sum (x - \\bar{x})^2 = \\sum x^2 - \\dfrac{(\\sum x)^2}{n}$.",
         "For $3, 5, 6, 8, 13$: $\\bar{x} = 7$ and $\\sum x^2 = 303$, so $\\sigma^2 = \\dfrac{303}{5} - 7^2 = 11.6$ and $\\sigma = \\sqrt{11.6} = 3.41$ (3 s.f.).",
+        "To add, remove or correct a value, or join two sets, change the sums $\\sum x = n\\bar{x}$ and $\\sum x^2 = n(\\sigma^2 + \\bar{x}^2)$, and $n$, then start again. Removing 13 from the data above leaves $\\sum x = 35 - 13 = 22$ and $\\sum x^2 = 303 - 13^2 = 134$ for 4 values, so $\\bar{x} = 5.5$ and $\\sigma^2 = \\dfrac{134}{4} - 5.5^2 = 3.25$.",
         "For a frequency table use $\\sigma^2 = \\dfrac{\\sum fx^2}{\\sum f} - \\bar{x}^2$, with class midpoints for grouped data. Roughly, most of the data lie within two standard deviations of the mean.",
       ],
       watchOut:
@@ -173,7 +177,7 @@ export const SECTIONS: SectionNotes = {
       points: [
         "The regression line of $y$ on $x$, $y = a + bx$, is the line of best fit used to estimate $y$ from $x$. At AS it is given to you, and you use and interpret it.",
         "The gradient $b$ is the change in $y$ for each increase of 1 in $x$. If ice creams sold $y = 20 + 4.5x$ where $x$ is the temperature in °C, then each extra degree goes with about 4.5 more ice creams sold.",
-        "The intercept $a$ is the value of $y$ when $x = 0$. Interpret it only if $x = 0$ makes sense and lies within the data: 20 ice creams at 0 °C is not reliable if the data ran from 10 °C to 25 °C.",
+        "The intercept $a$ is the value the line gives for $y$ when $x = 0$. Say what that means in context: here, 20 ice creams sold at 0 °C. If $x = 0$ is outside the data (say the data ran from 10 °C to 25 °C), add that this is extrapolation, so it may not be reliable.",
         "To estimate, substitute: at 18 °C the line gives $y = 20 + 4.5 \\times 18 = 101$ ice creams.",
       ],
       watchOut:
@@ -213,7 +217,9 @@ export const SECTIONS: SectionNotes = {
       points: [
         "Mutually exclusive events cannot happen at the same time: P($A$ and $B$) $= 0$, so P($A$ or $B$) $= P(A) + P(B)$. In a Venn diagram the circles do not overlap.",
         "Independent events do not affect each other's probability: P($A$ and $B$) $= P(A) \\times P(B)$.",
+        "If $A$ and $B$ are independent, so are \"not $A$\" and \"not $B$\": P($A$ but not $B$) $= P(A)(1 - P(B))$ and P(neither) $= (1 - P(A))(1 - P(B))$. With $P(A) = 0.3$ and $P(B) = 0.6$, P(neither) $= 0.7 \\times 0.4 = 0.28$.",
         "To test for independence, compare P($A$ and $B$) with $P(A) \\times P(B)$. With $P(A) = 0.5$, $P(B) = 0.4$ and P($A$ and $B$) $= 0.15$: $0.5 \\times 0.4 = 0.2 \\neq 0.15$, so $A$ and $B$ are not independent.",
+        "Independence can give you an equation. If $A$ and $B$ are independent, $P(A) = 0.4$ and P($A$ or $B$) $= 0.7$, let $P(B) = b$: then $0.4 + b - 0.4b = 0.7$, so $0.6b = 0.3$ and $b = 0.5$.",
       ],
       watchOut:
         "Do not confuse the two ideas: mutually exclusive means they cannot both happen (overlap 0); independent means the overlap equals $P(A) \\times P(B)$. Show the multiplication when testing.",
@@ -235,6 +241,7 @@ export const SECTIONS: SectionNotes = {
         "A random variable $X$ has a numerical value that depends on chance. It is discrete if it can only take particular values; its probability distribution lists every value with its probability, and the probabilities add up to 1.",
         "A distribution may be given as a function. If $P(X = x) = kx$ for $x = 1, 2, 3, 4$, then $k + 2k + 3k + 4k = 1$, so $k = 0.1$, and $P(X \\geqslant 3) = 0.3 + 0.4 = 0.7$.",
         "In a discrete uniform distribution every value is equally likely, such as the score on a fair die, where $P(X = x) = \\dfrac{1}{6}$ for $x = 1, 2, \\dots, 6$.",
+        "For a continuous variable, probability is an area. In a histogram, the share of the total area above an interval estimates the probability of being in it: if 30 of 120 waiting times are from 5 to 10 minutes, the estimate is $\\dfrac{30}{120} = 0.25$. For a smooth curve the total area is $1$, and $P(a < X < b)$ is the area under it from $a$ to $b$.",
       ],
       watchOut:
         "Use \"the probabilities add up to 1\" to find an unknown, and check which values $x$ can take: $P(X > 2)$ for $x = 1, 2, 3, 4$ means $P(X = 3) + P(X = 4)$ only.",
@@ -253,6 +260,7 @@ export const SECTIONS: SectionNotes = {
         "The cumulative function gives $P(X \\leqslant r)$, and every other inequality is turned into it. For $X \\sim \\mathrm{B}(15, 0.4)$: $P(X \\leqslant 5) = 0.4032$.",
         "\"At least\": $P(X \\geqslant 8) = 1 - P(X \\leqslant 7) = 1 - 0.7869 = 0.2131$. \"Fewer than\": $P(X < 5) = P(X \\leqslant 4)$.",
         "\"Between\": $P(3 < X \\leqslant 7) = P(X \\leqslant 7) - P(X \\leqslant 3) = 0.7869 - 0.0905 = 0.6964$. Writing the values out on a number line helps you see which to include.",
+        "A binomial probability can be the $p$ of a second binomial. If a box of 15 items is rejected when $X \\geqslant 8$, each box is rejected with probability $0.2131$, so the number rejected out of 10 boxes is $\\mathrm{B}(10, 0.2131)$ and P(none rejected) $= 0.7869^{10} = 0.0910$.",
       ],
       watchOut:
         "$P(X \\geqslant 8)$ is $1 - P(X \\leqslant 7)$, not $1 - P(X \\leqslant 8)$: the 8 belongs to the part you want, so it must not be subtracted.",
@@ -294,6 +302,7 @@ export const SECTIONS: SectionNotes = {
         "A two-tailed test looks for a change in either direction, $H_1: p \\neq p_0$, used when the question says \"changed\" or \"different\". Split the significance level equally between the two tails.",
         "For $H_0: p = 0.3$, $n = 20$ at 5%, each tail gets 2.5%. Lower: $P(X \\leqslant 1) = 0.0076$ but $P(X \\leqslant 2) = 0.0355$. Upper: $P(X \\geqslant 11) = 0.0171$ but $P(X \\geqslant 10) = 0.0480$. The critical region is $X \\leqslant 1$ or $X \\geqslant 11$.",
         "The actual significance level adds both tails: $0.0076 + 0.0171 = 0.0248$. To test one observed value, compare its tail probability with $0.025$, not $0.05$.",
+        "To choose the tail, compare the observed value $x$ with $np$, the value expected under $H_0$. Above $np$, find $P(X \\geqslant x)$; below it, find $P(X \\leqslant x)$. Here $np = 6$, so for $x = 10$ find $P(X \\geqslant 10) = 0.0480 > 0.025$: do not reject $H_0$. The two-tailed $p$-value is double this, $0.0959$, which is compared with $0.05$.",
       ],
       watchOut:
         "Halve the significance level for a two-tailed test: comparing $P(X \\geqslant 10) = 0.0480$ with 5% would wrongly put 10 in the critical region.",
@@ -305,16 +314,18 @@ export const SECTIONS: SectionNotes = {
     "Exponential models": {
       points: [
         "If $y = ab^x$, taking logs gives $\\log y = \\log a + x\\log b$, so a graph of $\\log y$ against $x$ is a straight line with gradient $\\log b$ and intercept $\\log a$.",
-        "If the line is $\\log y = 1.2 + 0.05x$ (logs base 10), then $a = 10^{1.2} = 15.8$ and $b = 10^{0.05} = 1.12$ (3 s.f.), so $y = 15.8 \\times 1.12^x$: $y$ grows by about 12% for each increase of 1 in $x$.",
+        "If the line is $\\log y = 1.2 + 0.05x$ (logs base 10), then $a = 10^{1.2} = 15.8$ and $b = 10^{0.05} = 1.12$ (3 s.f.), so $y = 15.8 \\times 1.12^x$: $y$ grows by about 12% for each increase of 1 in $x$. To solve for $x$, use the line: $y = 40$ gives $x = \\dfrac{\\log 40 - 1.2}{0.05} = 8.04$.",
+        "Natural logs work the same way, with e in place of 10. If $\\ln y = c + mx$, then $y = e^c \\times (e^m)^x$, so $a = e^c$ and $b = e^m$. The line $\\ln y = 2 - 0.1x$ gives $a = e^2 = 7.39$ and $b = e^{-0.1} = 0.905$.",
         "If $y = ax^n$, then $\\log y = \\log a + n\\log x$: plot $\\log y$ against $\\log x$. A line $\\log y = 0.4 + 2.5\\log x$ gives $n = 2.5$ and $a = 10^{0.4} = 2.51$ (3 s.f.).",
       ],
       watchOut:
-        "The intercept of the straight line is $\\log a$, not $a$: undo the log with $a = 10^{c}$, and likewise $b = 10^{m}$ for the gradient $m$ in an exponential model.",
+        "The intercept of the straight line is $\\log a$, not $a$: undo the log with $a = 10^{c}$ (or $e^{c}$ if the log is $\\ln$), and likewise $b = 10^{m}$ (or $e^{m}$) for the gradient $m$ in an exponential model.",
     },
     "Measuring correlation": {
       points: [
         "The product moment correlation coefficient (PMCC) $r$ measures how close the points are to a straight line. It runs from $-1$ (perfect negative linear correlation) through 0 (no linear correlation) to $1$ (perfect positive).",
-        "$r = \\dfrac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}$. If $S_{xx} = 40$, $S_{yy} = 90$ and $S_{xy} = 54$, then $r = \\dfrac{54}{\\sqrt{3600}} = \\dfrac{54}{60} = 0.9$, strong positive correlation. In practice your calculator finds $r$ from the data.",
+        "Find $r$ with your calculator: choose two-variable statistics (the linear model $y = a + bx$), type in the pairs and read off $r$. The pairs $(1, 2), (2, 3), (3, 5), (4, 4), (5, 6)$ give $r = 0.9$, strong positive correlation.",
+        "Edexcel does not ask you to use a formula for $r$, so this is extra. Where a question here needs it, the question prints it: $r = \\dfrac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}$, with $S_{xy} = \\sum xy - \\dfrac{\\sum x \\sum y}{n}$. If $S_{xx} = 40$, $S_{yy} = 90$ and $S_{xy} = 54$, then $r = \\dfrac{54}{60} = 0.9$.",
         "Linear coding, such as $u = \\dfrac{x - 50}{10}$, does not change $r$. A value of $r$ close to 1 for $\\log y$ against $x$ supports a model of the form $y = ab^x$.",
       ],
       watchOut:
@@ -325,6 +336,7 @@ export const SECTIONS: SectionNotes = {
         "Test whether the population correlation coefficient $\\rho$ is zero: $H_0: \\rho = 0$, and $H_1: \\rho > 0$ or $\\rho < 0$ (one-tailed) or $\\rho \\neq 0$ (two-tailed). The sample value $r$ is the test statistic.",
         "Compare $r$ with the critical value from the table for the sample size $n$ and the significance level. For $n = 10$ and a one-tailed test at 5% the critical value is $0.5494$, so $r = 0.61$ is significant: reject $H_0$; there is evidence of positive correlation in the population.",
         "For a two-tailed test at 5%, use the 2.5% column: for $n = 10$ that is $0.6319$, so the same $r = 0.61$ would not be significant.",
+        "If a $p$-value is given instead, reject $H_0$ when it is less than the significance level. When $r$ is positive, the $p$-value for $H_1: \\rho > 0$ is half the two-tailed one. For $r = 0.5$ and $n = 14$ the two-tailed $p$-value is $0.069$, so the one-tailed one is $0.034$: significant at 5% in the one-tailed test, but not in the two-tailed test.",
       ],
       watchOut:
         "Write the hypotheses with $\\rho$, the population parameter, not $r$, and conclude in context: \"there is evidence of positive correlation between temperature and sales\", not just \"reject $H_0$\".",
@@ -460,6 +472,8 @@ export const SECTIONS: SectionNotes = {
         "For a random sample of size $n$ from $\\mathrm{N}(\\mu, \\sigma^2)$, the sample mean is $\\bar{X} \\sim \\mathrm{N}\\left(\\mu, \\dfrac{\\sigma^2}{n}\\right)$. Test $H_0: \\mu = \\mu_0$ against $H_1: \\mu > \\mu_0$, $\\mu < \\mu_0$ or $\\mu \\neq \\mu_0$.",
         "With $\\sigma^2 = 9$, $n = 25$ and $\\bar{x} = 21.2$, test $H_0: \\mu = 20$ against $H_1: \\mu > 20$ at 5%. Under $H_0$, $\\bar{X} \\sim \\mathrm{N}(20, 0.36)$, and $P(\\bar{X} \\geqslant 21.2) = P(Z \\geqslant 2) = 0.0228 < 0.05$: reject $H_0$; there is evidence that the mean has increased.",
         "Or find the critical region: reject $H_0$ when $\\bar{x} > 20 + 1.6449 \\times 0.6 = 20.99$ (2 d.p.). For a two-tailed test at 5% put 2.5% in each tail, with $z = \\pm 1.96$.",
+        "With a $p$-value in a two-tailed test, compare the probability in one tail with half the level, or double it and compare with the full level. For the same sample and $H_1: \\mu \\neq 20$: $0.0228 < 0.025$, or $p$-value $= 2 \\times 0.0228 = 0.0455 < 0.05$ (using unrounded values), so reject $H_0$.",
+        "If the sample size $n$ is unknown, write the critical value in terms of $n$. With $\\sigma = 4$, $H_0: \\mu = 50$, $H_1: \\mu > 50$ at 5% and $\\bar{x} = 51$, you need $\\dfrac{51 - 50}{4 / \\sqrt{n}} > 1.6449$, so $\\sqrt{n} > 6.58$ and $n > 43.3$: the smallest sample is $n = 44$.",
       ],
       watchOut:
         "The standard deviation of $\\bar{X}$ is $\\dfrac{\\sigma}{\\sqrt{n}} = \\dfrac{3}{5} = 0.6$, not $\\sigma = 3$; using $\\sigma$ makes the test far too hard to reject.",

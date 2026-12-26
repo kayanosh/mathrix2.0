@@ -57,14 +57,14 @@
   "set": "warm-up",
   "marks": 2,
   "calculator": false,
-  "question": "The curve $C$ has equation $y = 4 - \\dfrac{1}{x + 3}$. Find the coordinates of the point where the two asymptotes of $C$ cross.",
-  "answer": "$(-3, 4)$",
+  "question": "The curve $C$ has equation $y = \\dfrac{5}{x - 4}$. Find the coordinates of the point where the two asymptotes of $C$ cross.",
+  "answer": "$(4, 0)$",
   "accept": {
    "kind": "coordinates",
    "points": [
     [
-     "-3",
-     "4"
+     "4",
+     "0"
     ]
    ]
   },
@@ -95,13 +95,13 @@
   "topic": "graphs-transformations",
   "subtopic": "Translations",
   "set": "warm-up",
-  "marks": 2,
+  "marks": 1,
   "calculator": false,
-  "question": "The curve $y = \\dfrac{1}{x}$ is translated $3$ units to the left and $5$ units up. Write down the equation of the new curve.",
-  "answer": "$y = \\dfrac{1}{x + 3} + 5$",
+  "question": "The curve $y = \\dfrac{1}{x}$ is translated $3$ units to the left. Write down the equation of the new curve.",
+  "answer": "$y = \\dfrac{1}{x + 3}$",
   "accept": {
    "kind": "expression",
-   "expr": "1/(x + 3) + 5"
+   "expr": "1/(x + 3)"
   },
   "source": "ai-checked"
  },
@@ -289,20 +289,20 @@
   "set": "practice",
   "marks": 5,
   "calculator": false,
-  "question": "The diagram shows the curve with equation $y = \\dfrac{a}{x + b} + c$, where $a$, $b$ and $c$ are constants. The asymptotes of the curve are $x = -2$ and $y = 3$, and the curve passes through the point $(1, 5)$. Find the coordinates of the point where the curve crosses the $x$-axis.",
-  "answer": "$(-4, 0)$",
+  "question": "The diagram shows the curve with equation $y = \\dfrac{a}{x} + c$, where $a$ and $c$ are constants. The asymptotes of the curve are the $y$-axis and the line $y = 3$, and the curve passes through the point $(2, 6)$. Find the coordinates of the point where the curve crosses the $x$-axis.",
+  "answer": "$(-2, 0)$",
   "accept": {
    "kind": "coordinates",
    "points": [
     [
-     "-4",
+     "-2",
      "0"
     ]
    ]
   },
   "check": {
    "kind": "roots",
-   "f": "6/(x + 2) + 3",
+   "f": "6/x + 3",
    "range": [
     -10,
     10
@@ -311,8 +311,8 @@
   "diagram": {
    "type": "graph",
    "xRange": [
-    -10,
-    7
+    -9,
+    9
    ],
    "yRange": [
     -6,
@@ -320,19 +320,19 @@
    ],
    "curves": [
     {
-     "expr": "6/(x + 2) + 3"
+     "expr": "6/x + 3"
     }
    ],
    "points": [
     {
-     "x": 1,
-     "y": 5,
-     "label": "(1, 5)"
+     "x": 2,
+     "y": 6,
+     "label": "(2, 6)"
     }
    ],
    "asymptotes": {
     "x": [
-     -2
+     0
     ],
     "y": [
      3
@@ -618,17 +618,17 @@
   "topic": "graphs-transformations",
   "subtopic": "Reciprocal graphs",
   "set": "exam",
-  "marks": 9,
+  "marks": 8,
   "calculator": false,
-  "question": "The curve $C$ has equation $y = \\dfrac{4}{x - 1} + 2$. (a) Sketch $C$, stating the equations of its asymptotes and the coordinates of the points where it crosses the coordinate axes. The line with equation $y = x + 1$ meets $C$ at the points $A$ and $B$. (b) Use algebra to find the coordinates of $A$ and $B$. (c) Find the exact length of $AB$, giving your answer as a simplified surd. Give your answer to (c) as your answer.",
-  "answer": "$4\\sqrt{2}$ (the points are $(3, 4)$ and $(-1, 0)$)",
+  "question": "The curve $C$ has equation $y = \\dfrac{4}{x - 1}$. (a) Sketch $C$, stating the equations of its asymptotes and the coordinates of the point where it crosses the $y$-axis. The line with equation $y = x + 2$ meets $C$ at the points $A$ and $B$. (b) Use algebra to find the coordinates of $A$ and $B$. (c) Find the exact length of $AB$, giving your answer as a simplified surd. Give your answer to (c) as your answer.",
+  "answer": "$5\\sqrt{2}$ (the points are $(2, 4)$ and $(-3, -1)$)",
   "accept": {
    "kind": "exact",
-   "expr": "4sqrt(2)"
+   "expr": "5sqrt(2)"
   },
   "check": {
    "kind": "value",
-   "expr": "sqrt((3 + 1)^2 + ((4/(3 - 1) + 2) - (4/(-1 - 1) + 2))^2)"
+   "expr": "sqrt((2 + 3)^2 + (4/(2 - 1) - 4/(-3 - 1))^2)"
   },
   "source": "ai-checked",
   "examOnly": true
@@ -688,7 +688,7 @@
   "set": "exam",
   "marks": 7,
   "calculator": false,
-  "question": "$f(x) = x^3 - 3x^2$. The curve $y = f(x)$ is translated $1$ unit to the left and $2$ units up to give the curve $y = g(x)$. (a) Show that $g(x) = x^3 - 3x$. (b) Find the exact $x$-coordinates of the points where the curve $y = g(x)$ meets the $x$-axis. (c) Hence write down the exact solutions of the equation $f(x) = -2$. Give your answer to (c) as your answer.",
+  "question": "$f(x) = x^3 - 3x^2 + 2$. The curve $y = f(x)$ is translated $1$ unit to the left to give the curve $y = g(x)$. (a) Show that $g(x) = x^3 - 3x$. (b) Find the exact $x$-coordinates of the points where the curve $y = g(x)$ meets the $x$-axis. (c) Hence write down the exact solutions of the equation $f(x) = 0$. Give your answer to (c) as your answer.",
   "answer": "$x = 1$, $x = 1 + \\sqrt{3}$, $x = 1 - \\sqrt{3}$",
   "accept": {
    "kind": "set",
@@ -715,7 +715,7 @@
   "set": "exam",
   "marks": 10,
   "calculator": false,
-  "question": "The diagram shows the curve $y = f(x)$, where $f(x) = x(x - 6)^2$. The curve has a maximum point at $(2, 32)$ and a minimum point at $(6, 0)$. (a) Sketch the curve $y = f(x + 4)$, showing the coordinates of the points where it meets the coordinate axes. (b) The curve $y = f(x - p) + q$, where $p$ and $q$ are constants, has its maximum point at $(5, -2)$. Find the coordinates of its minimum point. (c) The curve $y = f(x + k)$, where $k$ is a constant, meets the $y$-axis at $(0, 32)$. Show that $k^3 - 12k^2 + 36k - 32 = 0$. (d) Given that $(k - 2)$ is a factor of $k^3 - 12k^2 + 36k - 32$, find the possible values of $k$. Give your answer to (d) as your answer.",
+  "question": "The diagram shows the curve $y = f(x)$, where $f(x) = x(x - 6)^2$. The curve has a maximum point at $(2, 32)$ and a minimum point at $(6, 0)$. (a) Sketch the curve $y = f(x + 4)$, showing the coordinates of the points where it meets the coordinate axes. (b) The curve $y = f(x) + q$, where $q$ is a constant, has its maximum point at $(2, -2)$. Find the coordinates of its minimum point. (c) The curve $y = f(x + k)$, where $k$ is a constant, meets the $y$-axis at $(0, 32)$. Show that $k^3 - 12k^2 + 36k - 32 = 0$. (d) Given that $(k - 2)$ is a factor of $k^3 - 12k^2 + 36k - 32$, find the possible values of $k$. Give your answer to (d) as your answer.",
   "answer": "$k = 2$ or $k = 8$",
   "accept": {
    "kind": "set",
@@ -815,20 +815,25 @@
   "topic": "graphs-transformations",
   "subtopic": "Translations",
   "alsoTopics": [
-   "algebraic-methods"
+   "quadratics",
+   "straight-lines"
   ],
   "set": "challenge",
   "marks": 10,
   "calculator": false,
-  "question": "The curve $C$ has equation $y = x^3 - 9x^2 + 20x - 7$. (a) A translation maps $C$ onto a curve with equation $y = x^3 + ax$, where $a$ is a constant. Describe the translation and find the value of $a$. (b) A horizontal line meets $C$ at three points $P$, $Q$ and $R$, where $Q$ is the midpoint of $PR$. Find the exact length of $PR$. Give your answer to (b) as your answer.",
-  "answer": "$2\\sqrt{7}$. (a) Replacing $x$ by $x + 3$ gives $y = x^3 - 7x - 1$, so the translation is $3$ units to the left and $1$ unit up, and $a = -7$. (b) By the symmetry of $y = x^3 - 7x$ about the origin, the matching line is $y = 0$, which meets that curve at $x = -\\sqrt{7}, 0, \\sqrt{7}$. So the line meeting $C$ is $y = -1$, and $PR = 2\\sqrt{7}$.",
+  "question": "The curve $C$ has equation $y = x^3 - 12x$. The curve $D$ is the image of $C$ after a translation of $k$ units in the positive $x$-direction, where $k > 0$. (a) Find the set of values of $k$ for which $C$ and $D$ meet at exactly two points. (b) Given that $C$ and $D$ meet at exactly two points, $A$ and $B$, and that the line through $A$ and $B$ has gradient $16$, find the value of $k$. Give your answer to (b) as your answer.",
+  "answer": "$6$. (a) $D$ is $y = (x - k)^3 - 12(x - k)$. Where the curves meet, $x^3 - 12x = (x - k)^3 - 12(x - k)$, which simplifies to $3kx^2 - 3k^2x + k^3 - 12k = 0$. Since $k \\neq 0$, $3x^2 - 3kx + k^2 - 12 = 0$. There are two points when $9k^2 - 12(k^2 - 12) > 0$, so $k^2 < 48$ and $0 < k < 4\\sqrt{3}$. (b) At $A$ and $B$, $x^2 = kx - \\dfrac{k^2 - 12}{3}$. Using this twice, $x^3 - 12x = \\left(\\dfrac{2k^2}{3} - 8\\right)x - \\dfrac{k(k^2 - 12)}{3}$, which is linear, so the line $AB$ has gradient $\\dfrac{2k^2}{3} - 8$. Then $\\dfrac{2k^2}{3} - 8 = 16$ gives $k^2 = 36$, and $k = 6$, which is less than $4\\sqrt{3}$.",
   "accept": {
-   "kind": "exact",
-   "expr": "2sqrt(7)"
+   "kind": "number",
+   "value": 6
   },
   "check": {
-   "kind": "value",
-   "expr": "sqrt(6^2 - 4*2)"
+   "kind": "roots",
+   "f": "2x^2/3 - 8 - 16",
+   "range": [
+    0,
+    6.9
+   ]
   },
   "source": "ai-checked"
  },
@@ -837,23 +842,21 @@
   "topic": "graphs-transformations",
   "subtopic": "Reciprocal graphs",
   "alsoTopics": [
-   "quadratics"
+   "quadratics",
+   "straight-lines"
   ],
   "set": "challenge",
-  "marks": 8,
+  "marks": 9,
   "calculator": false,
-  "question": "The curve $C$ has equation $y = \\dfrac{k}{x}$, where $k$ is a non-zero constant. $C$ is translated $8$ units in the positive $x$-direction and $3$ units in the positive $y$-direction to give the curve $D$. Find the set of values of $k$ for which $C$ and $D$ do not meet.",
-  "answer": "$k > 6$. $D$ is $y = \\dfrac{k}{x - 8} + 3$. Setting this equal to $\\dfrac{k}{x}$ gives $3x^2 - 24x + 8k = 0$, which has no real roots when $576 - 96k < 0$.",
+  "question": "The curve $C$ has equation $y = \\dfrac{k}{x}$, where $k$ is a positive constant. The line $l$ has gradient $-1$ and touches $C$ at a point in the first quadrant. $C$ is translated $9$ units in the positive $x$-direction to give the curve $D$. The line $l$ meets $D$ at two points, and the distance between these points is $3\\sqrt{2}$. Find the value of $k$.",
+  "answer": "$4$. Let $l$ be $y = c - x$, where $c > 0$ because $l$ touches $C$ in the first quadrant. $l$ meets $C$ where $x^2 - cx + k = 0$. It touches $C$, so $c^2 = 4k$. $D$ is $y = \\dfrac{k}{x - 9}$, so $l$ meets $D$ where $(x - 9)(c - x) = k$, which is $x^2 - (c + 9)x + 9c + k = 0$. The gradient of $l$ is $-1$, so points $3\\sqrt{2}$ apart have $x$-coordinates that differ by $3$. By the quadratic formula, the two roots differ by the square root of the discriminant, so $(c + 9)^2 - 4(9c + k) = 9$. Using $4k = c^2$, this becomes $81 - 18c = 9$, so $c = 4$ and $k = 4$.",
   "accept": {
-   "kind": "interval",
-   "intervals": [
-    [
-     6,
-     null,
-     false,
-     false
-    ]
-   ]
+   "kind": "number",
+   "value": 4
+  },
+  "check": {
+   "kind": "value",
+   "expr": "((81 - 9)/18)^2/4"
   },
   "source": "ai-checked"
  }

@@ -8,6 +8,7 @@ export const SECTIONS: SectionNotes = {
         "A proof by deduction starts from facts that are known to be true, such as definitions, and reaches the statement through a chain of logical steps. Because it uses general letters rather than numbers, it covers every case at once.",
         "Choose general forms first: an even number is $2n$, an odd number is $2n + 1$, consecutive integers are $n$ and $n + 1$, and a multiple of $3$ is $3n$, where $n$ is an integer. For two different numbers, use two different letters.",
         "Example: the sum of two odd numbers is even, because $(2m + 1) + (2n + 1) = 2m + 2n + 2 = 2(m + n + 1)$, and $m + n + 1$ is an integer. To show a result is a multiple of $12$, aim to write it as $12 \\times$ (an integer): $(n + 3)^2 - (n - 3)^2 = 12n$.",
+        "To prove that an expression is always positive, write it as a square plus a positive number: $x^2 - 6x + 10 = (x - 3)^2 + 1 \\geqslant 1 > 0$. To prove that $A \\geqslant B$, show that $A - B$ is a square: $a^2 + b^2 - 2ab = (a - b)^2 \\geqslant 0$, so $a^2 + b^2 \\geqslant 2ab$.",
         "Exam tip: set the working out line by line, say why each step follows, and finish with a sentence such as \"so the sum of any two odd numbers is even\". The last mark is usually for this conclusion.",
       ],
       watchOut:
@@ -165,6 +166,7 @@ export const SECTIONS: SectionNotes = {
         "Rearrange so that one side is $0$, then solve the equation to find the critical values: for $x^2 + 2x - 15 > 0$, $(x + 5)(x - 3) = 0$ gives $x = -5$ and $x = 3$.",
         "Sketch the graph and read off where it is above or below the $x$-axis. The U-shaped curve $y = (x + 5)(x - 3)$ is above the axis outside the roots, so $x < -5$ or $x > 3$.",
         "If $a < 0$ the curve is upside down: $6 + x - x^2 = (3 - x)(2 + x) > 0$ between the roots, so $-2 < x < 3$.",
+        "If $x$ is in a denominator, multiply both sides by $x^2$, which is always positive. Do not multiply by $x$, because it might be negative. For example, $\\dfrac{10}{x} > 2$ becomes $10x > 2x^2$, so $2x(x - 5) < 0$ and $0 < x < 5$.",
         "Exam tip: write two separate regions with \"or\" (in set notation, $\\{x : x < -5\\} \\cup \\{x : x > 3\\}$) and one region as a single double inequality, such as $\\{x : -2 < x < 3\\}$.",
       ],
       watchOut:
@@ -199,7 +201,7 @@ export const SECTIONS: SectionNotes = {
         "An asymptote is a line that a curve gets closer and closer to but never meets. Both $y = \\dfrac{k}{x}$ and $y = \\dfrac{k}{x^2}$ have asymptotes $x = 0$ and $y = 0$.",
         "$y = \\dfrac{k}{x}$ has two branches: in the first and third quadrants if $k > 0$, and in the second and fourth if $k < 0$.",
         "$y = \\dfrac{k}{x^2}$ is symmetrical in the $y$-axis because $x^2$ is never negative: both branches are above the $x$-axis if $k > 0$, and both below if $k < 0$.",
-        "Translated reciprocal graphs have moved asymptotes: $y = \\dfrac{1}{x - 2} + 3$ has asymptotes $x = 2$ and $y = 3$. Give their equations on a sketch.",
+        "Translated reciprocal graphs have moved asymptotes: $y = \\dfrac{1}{x - 2}$ has asymptotes $x = 2$ and $y = 0$, and $y = \\dfrac{1}{x} + 3$ has asymptotes $x = 0$ and $y = 3$. Give their equations on a sketch.",
       ],
       watchOut:
         "Do not draw a branch of $y = \\dfrac{1}{x^2}$ below the $x$-axis: $x^2 > 0$ for every $x \\neq 0$, so $y$ is always positive.",
@@ -273,6 +275,7 @@ export const SECTIONS: SectionNotes = {
         "In algebraic long division, divide the leading term, multiply the divisor by the result, subtract, and bring down the next term; repeat until no terms are left. Write in any missing powers with a zero coefficient.",
         "Example: $(x^3 + 2x^2 - 5x - 6) \\div (x + 1)$. Dividing $x^3$ by $x$ gives $x^2$, leaving $x^2 - 5x$; then $+x$ leaves $-6x - 6$; then $-6$ leaves $0$. So the quotient is $x^2 + x - 6 = (x + 3)(x - 2)$.",
         "Missing terms: write $x^3 - 7x + 6$ as $x^3 + 0x^2 - 7x + 6$. Dividing by $(x - 1)$ gives $x^2 + x - 6$, and you can check by expanding $(x - 1)(x^2 + x - 6)$.",
+        "If the last subtraction does not leave $0$, what is left is the remainder. Dividing $x^3 - 4x^2 + 3x + 7$ by $(x - 2)$ gives $x^2 - 2x - 1$ with remainder $5$, so $x^3 - 4x^2 + 3x + 7 = (x - 2)(x^2 - 2x - 1) + 5$. Check with $x = 2$: the bracket $(x - 2)$ is $0$, so $f(2)$ equals the remainder, and $8 - 16 + 6 + 7 = 5$.",
       ],
       watchOut:
         "Subtract the whole line, not just its first term: $(x^2 - 5x) - (x^2 + x) = -6x$, not $-4x$.",
@@ -306,6 +309,7 @@ export const SECTIONS: SectionNotes = {
         "Parallel lines have equal gradients. Perpendicular lines have gradients that multiply to $-1$, so if one has gradient $m$, the other has gradient $-\\dfrac{1}{m}$: a gradient of $\\dfrac{3}{4}$ gives a perpendicular gradient of $-\\dfrac{4}{3}$.",
         "Example: the line through $(2, -1)$ perpendicular to $y = 2x + 5$ has gradient $-\\dfrac{1}{2}$, so $y + 1 = -\\dfrac{1}{2}(x - 2)$, which is $y = -\\dfrac{1}{2}x$, or $x + 2y = 0$.",
         "To show two lines are perpendicular, find both gradients and show that their product is $-1$. A horizontal and a vertical line are also perpendicular, though a vertical line has no gradient.",
+        "The shortest distance from a point to a line is along the perpendicular. For $P(1, 6)$ and $y = 2x - 1$, the perpendicular through $P$ is $y - 6 = -\\dfrac{1}{2}(x - 1)$. It meets the line at $(3, 5)$, so the distance is $\\sqrt{(3 - 1)^2 + (5 - 6)^2} = \\sqrt{5}$.",
       ],
       watchOut:
         "Find the given line's gradient correctly first: $3x + 2y = 7$ has gradient $-\\dfrac{3}{2}$, so a perpendicular line has gradient $\\dfrac{2}{3}$.",
@@ -339,6 +343,7 @@ export const SECTIONS: SectionNotes = {
         "Example: the circle with centre $(3, -2)$ and radius $5$ is $(x - 3)^2 + (y + 2)^2 = 25$.",
         "Given a diameter $AB$ with $A(-1, 4)$ and $B(5, -4)$: the centre is the midpoint $(2, 0)$ and the radius is half of $AB = \\sqrt{36 + 64} = 10$, so the circle is $(x - 2)^2 + y^2 = 25$.",
         "Substitute a point to test it: on $(x - 2)^2 + y^2 = 25$, the point $(5, 4)$ gives $9 + 16 = 25$, so it lies on the circle, and $(1, 1)$ gives $2 < 25$, so it lies inside.",
+        "Compare distances with radii. If a point is a distance $d$ from the centre and $d > r$, its shortest distance to the circle is $d - r$. Two circles with radii $r_1$ and $r_2$ and centres a distance $d$ apart touch externally when $d = r_1 + r_2$, touch internally when $d$ is the difference of the radii, and do not meet when $d > r_1 + r_2$, or when $d$ is less than the difference.",
       ],
       watchOut:
         "The right-hand side is the radius squared: a radius of $2\\sqrt{5}$ gives $r^2 = 20$, not $10$ or $2\\sqrt{5}$.",

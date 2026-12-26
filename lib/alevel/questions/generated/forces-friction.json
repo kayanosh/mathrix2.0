@@ -560,23 +560,23 @@
   "set": "exam",
   "marks": 7,
   "calculator": true,
-  "question": "A small smooth ring $R$ of mass $0.9$ kg is threaded on a light inextensible string. The ends of the string are fixed at two points $A$ and $B$, with $A$ vertically above $B$. The ring is held in equilibrium by a horizontal force of magnitude $P$ N, acting away from the line $AB$ in the vertical plane containing the string. The part $RB$ of the string is horizontal, and the part $RA$ makes an angle $\\alpha$ with the horizontal, where $\\tan\\alpha = \\dfrac{3}{4}$. Take $g = 9.8$ m s$^{-2}$. (a) Explain why the tension is the same in both parts of the string. (b) Find the tension in the string. (c) Find the value of $P$. Give your answer to (c), to 3 significant figures, as your answer.",
-  "answer": "$P = 26.5$ (the ring is smooth, so the tensions are equal; the tension is $14.7$ N)",
+  "question": "A small smooth ring $R$ is threaded on a light inextensible string. The ends of the string are fixed at two points $A$ and $B$, with $A$ vertically above $B$. The ring is held in equilibrium by a horizontal force, acting away from the line $AB$ in the vertical plane containing the string. The magnitude of this force is twice the weight of the ring. The part $RB$ of the string is horizontal, and the part $RA$ makes an acute angle $\\alpha$ with the horizontal. (a) Explain why the tension is the same in both parts of the string. (b) Show that $1 + \\cos\\alpha = 2\\sin\\alpha$. (c) Hence find the exact value of $\\tan\\alpha$. Give your answer to (c) as your answer.",
+  "answer": "$\\dfrac{4}{3}$ ((a) the ring is smooth and the string is light; (b) with weight $W$ and tension $T$, $T\\sin\\alpha = W$ and $T + T\\cos\\alpha = 2W$; (c) $\\sin\\alpha = \\dfrac{4}{5}$ and $\\cos\\alpha = \\dfrac{3}{5}$)",
   "accept": {
-   "kind": "number",
-   "value": 26.46,
-   "sf": 3
+   "kind": "exact",
+   "expr": "4/3"
   },
   "check": {
    "kind": "value",
-   "expr": "0.9*9.8/(3/5)*(1 + 4/5)"
+   "expr": "tan(2*atan(1/2))"
   },
   "diagram": {
    "type": "forces",
    "body": "particle",
+   "bodyLabel": "R",
    "forces": [
     {
-     "label": "P",
+     "label": "2W",
      "angle": 0
     },
     {
@@ -585,10 +585,10 @@
     },
     {
      "label": "T, at α",
-     "angle": 143.13
+     "angle": 135
     },
     {
-     "label": "0.9g",
+     "label": "W",
      "angle": 270
     }
    ]

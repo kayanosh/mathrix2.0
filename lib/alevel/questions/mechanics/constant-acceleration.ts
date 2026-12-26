@@ -168,21 +168,11 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 7,
     calculator: false,
     question:
-      "A car is at rest at a point $A$ on a straight road. At the instant it starts, a motorcycle passes $A$ travelling at a constant speed of $20$ m s⁻¹ along the road in the same direction. The car accelerates uniformly at $2$ m s⁻² until it reaches a speed of $24$ m s⁻¹, and then moves at this constant speed. The car overtakes the motorcycle $T$ seconds after leaving $A$. (a) Sketch, on the same axes, the velocity-time graphs of the car and the motorcycle. (b) Find the value of $T$. (c) Find the distance from $A$ at which the car overtakes the motorcycle.",
+      "A car is at rest at a point $A$ on a straight road. At the instant it starts, a motorcycle passes $A$ travelling at a constant speed of $20$ m s⁻¹ along the road in the same direction. The car accelerates uniformly at $2$ m s⁻² until it reaches a speed of $24$ m s⁻¹, and then moves at this constant speed. The car overtakes the motorcycle $T$ seconds after leaving $A$. (a) Sketch, on the same axes, the velocity-time graphs of the car and the motorcycle. (b) Find the value of $T$. (c) Find the distance from $A$ at which the car overtakes the motorcycle. Give your answer to (b) as your answer.",
     answer: "$T = 36$; the car overtakes $720$ m from $A$",
     accept: { kind: "number", value: 36 },
     check: { kind: "value", expr: "(24*(24/2) - 0.5*(24/2)*24)/(24 - 20)" },
-    diagram: {
-      type: "graph",
-      xRange: [0, 45],
-      yRange: [0, 28],
-      curves: [
-        { expr: "2x", domain: [0, 12], label: "car" },
-        { expr: "24", domain: [12, 45] },
-        { expr: "20", domain: [0, 45], label: "motorcycle", dashed: true },
-      ],
-      axes: { x: "t", y: "v" },
-    },
+    diagram: { type: "motion", body: "car", bodyAt: 0, bodyLabel: "car, from rest", points: [{ at: 0, label: "A" }, { at: 1, label: "car overtakes" }], arrows: [{ at: 0, label: "car 2 m s⁻²", dir: 1, kind: "acceleration" }, { at: 0, label: "motorcycle 20 m s⁻¹", dir: 1 }], gaps: [{ from: 0, to: 1, label: "T seconds" }] },
   },
   {
     id: `${topic}-e2`,
@@ -224,16 +214,6 @@ export const QUESTIONS: ALevelQuestion[] = [
     answer: "$V = 20$ ($V = 80$ is rejected: accelerating and braking would then take $120$ s, longer than the whole journey)",
     accept: { kind: "number", value: 20 },
     check: { kind: "roots", f: "1200 - 75x + 0.75x^2", range: [0, 50] },
-    diagram: {
-      type: "graph",
-      xRange: [0, 80],
-      yRange: [0, 25],
-      curves: [
-        { expr: "x", domain: [0, 20] },
-        { expr: "20", domain: [20, 65] },
-        { expr: "20 - 2(x - 65)", domain: [65, 75] },
-      ],
-      axes: { x: "t", y: "v" },
-    },
+    diagram: { type: "motion", body: "car", bodyAt: 0, points: [{ at: 0, label: "lights, at rest" }, { at: 600, label: "V m s⁻¹" }, { at: 1200, label: "lights, at rest" }], arrows: [{ at: 0, label: "1 m s⁻²", dir: 1, kind: "acceleration" }, { at: 1200, label: "2 m s⁻²", dir: -1, kind: "acceleration" }], gaps: [{ from: 0, to: 1200, label: "1.2 km, 75 s" }] },
   },
 ];

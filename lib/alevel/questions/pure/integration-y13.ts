@@ -87,10 +87,10 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 6,
     calculator: false,
     question:
-      "Express $\\dfrac{5x + 1}{(x - 1)(x + 2)}$ in partial fractions. Hence find the exact value of $\\displaystyle\\int_2^4 \\dfrac{5x + 1}{(x - 1)(x + 2)}\\,dx$, giving your answer in the form $\\ln k$.",
-    answer: "$\\ln\\dfrac{243}{8}$ (from $\\dfrac{2}{x - 1} + \\dfrac{3}{x + 2}$)",
-    accept: { kind: "exact", expr: "ln(243/8)" },
-    check: { kind: "definite", f: "(5x + 1)/((x - 1)(x + 2))", a: "2", b: "4" },
+      "Express $\\dfrac{x + 10}{(2x - 1)(x + 3)}$ in partial fractions. Hence find the exact value of $\\displaystyle\\int_1^5 \\dfrac{x + 10}{(2x - 1)(x + 3)}\\,dx$, giving your answer in the form $\\ln k$.",
+    answer: "$\\ln\\dfrac{27}{2}$ (from $\\dfrac{3}{2x - 1} - \\dfrac{1}{x + 3}$)",
+    accept: { kind: "exact", expr: "ln(27/2)" },
+    check: { kind: "definite", f: "(x + 10)/((2x - 1)(x + 3))", a: "1", b: "5" },
   },
   {
     id: `${topic}-p4`,
@@ -100,10 +100,18 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 5,
     calculator: true,
     question:
-      "Use the trapezium rule with $4$ strips of equal width to find an estimate for $\\displaystyle\\int_0^2 \\sqrt{1 + x^3}\\,dx$, giving your answer to $3$ decimal places. State, with a reason, whether your estimate is an overestimate or an underestimate.",
-    answer: "$3.283$ (3 d.p.), an overestimate, since the curve is convex for $0 < x < 2$",
-    accept: { kind: "number", value: 0.25 * (1 + 2 * (Math.sqrt(1.125) + Math.sqrt(2) + Math.sqrt(4.375)) + 3), dp: 3 },
-    check: { kind: "value", expr: "0.25(1 + 2(sqrt(1.125) + sqrt(2) + sqrt(4.375)) + 3)" },
+      "The diagram shows the curve $y = \\sqrt{9 - 2^x}$ for $0 \\leqslant x \\leqslant 3$. Use the trapezium rule with $4$ strips of equal width to find an estimate for $\\displaystyle\\int_0^3 \\sqrt{9 - 2^x}\\,dx$, giving your answer to $3$ decimal places. State, with a reason based on the shape of the curve, whether your estimate is an overestimate or an underestimate.",
+    answer: "$6.873$ (3 d.p.), an underestimate, since the curve is concave for $0 < x < 3$, so each trapezium lies below the curve",
+    accept: { kind: "number", value: 0.375 * (Math.sqrt(8) + 2 * (Math.sqrt(9 - 2 ** 0.75) + Math.sqrt(9 - 2 ** 1.5) + Math.sqrt(9 - 2 ** 2.25)) + 1), dp: 3 },
+    check: { kind: "value", expr: "3/8*(sqrt(8) + 2(sqrt(9 - 2^(3/4)) + sqrt(9 - 2^(3/2)) + sqrt(9 - 2^(9/4))) + 1)" },
+    diagram: {
+      type: "graph",
+      xRange: [-0.4, 3.5],
+      yRange: [-0.4, 3.4],
+      curves: [{ expr: "sqrt(9 - 2^x)", domain: [0, 3] }],
+      shade: { curve: 0, from: 0, toX: 3 },
+      ticks: true,
+    },
   },
 
   // ── Exam-style ───────────────────────────────────────────────────────────

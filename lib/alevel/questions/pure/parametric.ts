@@ -142,7 +142,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 6,
     calculator: false,
     question:
-      "The curve $C$ has parametric equations $x = \\sin t + \\cos t$, $y = \\sin t\\cos t$, $0 \\le t < 2\\pi$. (a) Find a Cartesian equation of $C$ in the form $y = f(x)$. (b) By writing $x$ in the form $R\\sin(t + \\alpha)$, find the set of possible values of $x$.",
+      "The curve $C$ has parametric equations $x = \\sin t + \\cos t$, $y = \\sin t\\cos t$, $0 \\le t < 2\\pi$. (a) Find a Cartesian equation of $C$ in the form $y = f(x)$. (b) By writing $x$ in the form $R\\sin(t + \\alpha)$, find the set of possible values of $x$. Give your answer to (a) as your answer.",
     answer: "$y = \\dfrac{x^2 - 1}{2}$, for $-\\sqrt{2} \\le x \\le \\sqrt{2}$",
     accept: { kind: "equation", expr: "y - (x^2 - 1)/2" },
   },

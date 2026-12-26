@@ -243,6 +243,20 @@
   "source": "ai-checked"
  },
  {
+  "id": "proof-y13-p13",
+  "topic": "proof-y13",
+  "subtopic": "Irrationality proofs",
+  "set": "practice",
+  "marks": 5,
+  "calculator": false,
+  "question": "Prove by contradiction that $\\sqrt{2}$ is irrational. You may use without proof the fact that, for any integer $n$, if $n^2$ is even then $n$ is even.",
+  "answer": "Assume that $\\sqrt{2}$ is rational. Then $\\sqrt{2} = \\dfrac{a}{b}$, where $a$ and $b$ are integers, $b \\neq 0$, and $a$ and $b$ have no common factor greater than $1$. Squaring, $2 = \\dfrac{a^2}{b^2}$, so $a^2 = 2b^2$. So $a^2$ is even, and so $a$ is even. Write $a = 2k$, where $k$ is an integer. Then $4k^2 = 2b^2$, so $b^2 = 2k^2$. So $b^2$ is even, and so $b$ is even. Now $a$ and $b$ are both even, so they have a common factor of $2$. This contradicts the assumption that they have no common factor greater than $1$. So the assumption is false, and $\\sqrt{2}$ is irrational.",
+  "accept": {
+   "kind": "self"
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "proof-y13-e5",
   "topic": "proof-y13",
   "subtopic": "Infinitely many primes",

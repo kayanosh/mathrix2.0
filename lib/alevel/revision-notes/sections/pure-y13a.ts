@@ -16,7 +16,8 @@ export const SECTIONS: SectionNotes = {
     "Irrationality proofs": {
       points: [
         "A number is rational if it can be written as $\\dfrac{a}{b}$ with $a$ and $b$ integers and $b \\neq 0$; irrational means it cannot. To prove a number is irrational, assume it equals $\\dfrac{a}{b}$ in its simplest form (no common factors) and find a contradiction.",
-        "The $\\sqrt{2}$ proof needs \"if $a^2$ is even then $a$ is even\". For $\\sqrt{3}$ you need \"if $3$ divides $a^2$ then $3$ divides $a$\": if not, $a = 3k \\pm 1$ and $a^2 = 9k^2 \\pm 6k + 1 = 3(3k^2 \\pm 2k) + 1$, which is not a multiple of $3$.",
+        "Know the $\\sqrt{2}$ proof in full. Assume $\\sqrt{2} = \\dfrac{a}{b}$ in its simplest form. Then $a^2 = 2b^2$, so $a^2$ is even and so $a$ is even. Write $a = 2k$: then $4k^2 = 2b^2$, so $b^2 = 2k^2$ and $b$ is even too. So $a$ and $b$ share the factor $2$, which contradicts the simplest form. So $\\sqrt{2}$ is irrational.",
+        "That proof uses \"if $a^2$ is even then $a$ is even\". For $\\sqrt{3}$ you need \"if $3$ divides $a^2$ then $3$ divides $a$\": if not, $a = 3k \\pm 1$ and $a^2 = 9k^2 \\pm 6k + 1 = 3(3k^2 \\pm 2k) + 1$, which is not a multiple of $3$.",
         "Other irrationals use the same idea. To show $\\log_2 3$ is irrational, assume $\\log_2 3 = \\dfrac{a}{b}$ with $a, b$ positive integers; then $2^{\\frac{a}{b}} = 3$, so $2^a = 3^b$, but $2^a$ is even and $3^b$ is odd.",
         "A rational number plus an irrational number is irrational: if $q$ is rational, $x$ irrational and $q + x = r$ were rational, then $x = r - q$ would be rational, a contradiction.",
       ],
@@ -90,10 +91,11 @@ export const SECTIONS: SectionNotes = {
   functions: {
     "The modulus function": {
       points: [
-        "$|x|$ is the non-negative size of $x$. The graph of $y = |ax + b|$ is a V shape with its vertex on the $x$-axis at $x = -\\dfrac{b}{a}$.",
+        "$|x|$ is the non-negative size of $x$. The graph of $y = |ax + b|$ is a V shape with its vertex on the $x$-axis at $x = -\\dfrac{b}{a}$. More generally, $y = a|x - b| + c$ has its vertex at $(b, c)$: $y = 5 - 2|x + 1|$ is an upside-down V with its highest point at $(-1, 5)$.",
         "To solve $|f(x)| = g(x)$, solve $f(x) = g(x)$ and $-f(x) = g(x)$. For $|2x - 1| = x + 4$: $2x - 1 = x + 4$ gives $x = 5$, and $-(2x - 1) = x + 4$ gives $x = -1$; both check.",
         "Always check in the original equation, because $g(x)$ must not be negative. For $|x - 3| = 2x$: $x - 3 = 2x$ gives $x = -3$, but then $|{-6}| = 6 \\neq -6$, so reject it; $-(x - 3) = 2x$ gives $x = 1$, which works.",
-        "Inequalities: $|x - 2| < 3$ means $-3 < x - 2 < 3$, so $-1 < x < 5$. For harder ones such as $|f(x)| > g(x)$, sketch both graphs, find where they cross, and read off where one is above the other.",
+        "Inequalities: $|x - 2| < 3$ means $-3 < x - 2 < 3$, so $-1 < x < 5$. For harder ones such as $|f(x)| > g(x)$, sketch both graphs, find where they cross, and read off where one is above the other. With a modulus on both sides, neither side is negative, so you can square: $|x - 3| < |2x|$ gives $x^2 - 6x + 9 < 4x^2$, so $(x + 3)(x - 1) > 0$ and $x < -3$ or $x > 1$.",
+        "To count where a line meets a V, compare it with the line through the vertex and with lines parallel to each arm. $y = 2|x - 3| + 1$ has its vertex at $(3, 1)$ and arms of gradient $\\pm 2$. The line $y = kx$ passes through the vertex when $k = \\dfrac{1}{3}$ and is parallel to the right-hand arm when $k = 2$, so it meets the graph twice when $\\dfrac{1}{3} < k < 2$.",
       ],
       watchOut:
         "A solution of one case is not automatically a solution of the modulus equation: substitute each answer back into $|f(x)| = g(x)$ and reject any that make the right-hand side negative.",
@@ -165,6 +167,7 @@ export const SECTIONS: SectionNotes = {
       points: [
         "A geometric sequence multiplies by the same common ratio $r = \\dfrac{u_{n + 1}}{u_n}$ each time, so $u_n = ar^{n - 1}$. For $3, 6, 12, \\ldots$, $u_{10} = 3 \\times 2^9 = 1536$.",
         "The sum of the first $n$ terms is $S_n = \\dfrac{a(1 - r^n)}{1 - r}$, or equivalently $\\dfrac{a(r^n - 1)}{r - 1}$, which is tidier when $r > 1$: here $S_{10} = \\dfrac{3(2^{10} - 1)}{2 - 1} = 3069$.",
+        "Know the proof of this formula. Write $S_n = a + ar + ar^2 + \\cdots + ar^{n - 1}$ and multiply by $r$: $rS_n = ar + ar^2 + \\cdots + ar^{n - 1} + ar^n$. Subtract, and every term cancels except two: $S_n(1 - r) = a - ar^n$. So $S_n = \\dfrac{a(1 - r^n)}{1 - r}$, as long as $r \\neq 1$.",
         "To find $r$ from two terms, divide them: $u_2 = 12$ and $u_5 = 96$ give $r^3 = 8$, so $r = 2$ and $a = 6$.",
         "For the first term over $1000$, solve $3 \\times 2^{n - 1} > 1000$ with logs: $n - 1 > \\dfrac{\\ln 333.3}{\\ln 2} = 8.38$, so $n = 10$. Check: $u_9 = 768$ and $u_{10} = 1536$.",
       ],
@@ -204,6 +207,7 @@ export const SECTIONS: SectionNotes = {
         "A fixed amount of change each time gives an arithmetic model; a fixed percentage change gives a geometric one, with $r = 1.05$ for a $5$ per cent rise and $r = 0.85$ for a $15$ per cent fall.",
         "Arithmetic example: a salary of £20 000 rising by £800 a year. Year $n$ pays $20\\,000 + 800(n - 1)$, and the total over $10$ years is $S_{10} = 5(40\\,000 + 7200) = $ £236 000.",
         "Geometric example: a population of $5000$ growing by $3$ per cent a year is $5000 \\times 1.03^n$ after $n$ years. It passes $8000$ when $1.03^n > 1.6$, so $n > \\dfrac{\\ln 1.6}{\\ln 1.03} = 15.9$: after $16$ years.",
+        "Repeated payments make a series. £500 is paid in at the start of each year and earns $3$ per cent a year. At the end of year $n$ the first payment has grown for $n$ years and the last for one year, so the total is $500(1.03 + 1.03^2 + \\cdots + 1.03^n) = \\dfrac{500 \\times 1.03(1.03^n - 1)}{0.03}$. It first passes £6000 when $1.03^n > 1.3495$, at the end of year $11$. Doses of a medicine work in the same way, with $r < 1$.",
         "Exam tip: you may be asked to criticise a model, for example that a population cannot grow by the same percentage for ever.",
       ],
       watchOut:
@@ -280,6 +284,7 @@ export const SECTIONS: SectionNotes = {
       points: [
         "Area of a sector $= \\dfrac{1}{2}r^2\\theta$, with $\\theta$ in radians: radius $6$ and angle $0.8$ give $\\dfrac{1}{2} \\times 36 \\times 0.8 = 14.4$.",
         "A segment is a sector minus the triangle, whose area is $\\dfrac{1}{2}r^2\\sin\\theta$, so the segment's area is $\\dfrac{1}{2}r^2(\\theta - \\sin\\theta)$. With $r = 6$ and $\\theta = \\dfrac{\\pi}{3}$: $18\\left(\\dfrac{\\pi}{3} - \\dfrac{\\sqrt{3}}{2}\\right) = 6\\pi - 9\\sqrt{3} \\approx 3.26$.",
+        "Split a harder region into sectors, triangles and kites. If the tangents at $A$ and $B$ meet at $T$, each tangent is at right angles to the radius, so the kite $OATB$ is two right-angled triangles. With $r = 6$ and angle $AOB = \\dfrac{\\pi}{3}$, $AT = 6\\tan\\dfrac{\\pi}{6} = 2\\sqrt{3}$, so the kite has area $12\\sqrt{3}$ and the region between the tangents and the arc is $12\\sqrt{3} - 6\\pi$. For two overlapping circles, draw the common chord: the overlap is two segments, one from each circle.",
         "Exam questions often combine these with the cosine rule or with triangles, or ask you to show an angle satisfies an equation such as $\\theta - \\sin\\theta = 0.5$ and then solve it numerically.",
       ],
       watchOut:
@@ -340,6 +345,7 @@ export const SECTIONS: SectionNotes = {
     "Inverse trigonometric functions": {
       points: [
         "$\\sin x$, $\\cos x$ and $\\tan x$ are many-to-one, so each is restricted to a one-to-one piece before it is inverted: $\\sin x$ to $-\\dfrac{\\pi}{2} \\leq x \\leq \\dfrac{\\pi}{2}$, $\\cos x$ to $0 \\leq x \\leq \\pi$, $\\tan x$ to $-\\dfrac{\\pi}{2} < x < \\dfrac{\\pi}{2}$. Each inverse's graph is the reflection of that piece in $y = x$.",
+        "Know the three graphs. $y = \\arcsin x$ has domain $-1 \\leq x \\leq 1$ and rises from $\\left(-1, -\\dfrac{\\pi}{2}\\right)$ through the origin to $\\left(1, \\dfrac{\\pi}{2}\\right)$. $y = \\arccos x$ has the same domain and falls from $(-1, \\pi)$ through $\\left(0, \\dfrac{\\pi}{2}\\right)$ to $(1, 0)$. $y = \\arctan x$ is defined for every real $x$ and rises through the origin between the asymptotes $y = -\\dfrac{\\pi}{2}$ and $y = \\dfrac{\\pi}{2}$.",
         "Every answer must lie in the range of the inverse: $\\arcsin\\left(-\\dfrac{1}{2}\\right) = -\\dfrac{\\pi}{6}$, $\\arccos\\left(-\\dfrac{\\sqrt{2}}{2}\\right) = \\dfrac{3\\pi}{4}$ and $\\arctan\\sqrt{3} = \\dfrac{\\pi}{3}$.",
         "Use a triangle for combinations: $\\arccos\\dfrac{3}{5}$ is an acute angle with $\\cos = \\dfrac{3}{5}$, so $\\tan\\left(\\arccos\\dfrac{3}{5}\\right) = \\dfrac{4}{3}$. In general $\\cos(\\arcsin x) = \\sqrt{1 - x^2}$, positive because $\\arcsin x$ lies between $-\\dfrac{\\pi}{2}$ and $\\dfrac{\\pi}{2}$.",
       ],
@@ -366,6 +372,7 @@ export const SECTIONS: SectionNotes = {
         "Put $B = A$ in the addition formulae: $\\sin 2A \\equiv 2\\sin A\\cos A$, $\\cos 2A \\equiv \\cos^2 A - \\sin^2 A \\equiv 2\\cos^2 A - 1 \\equiv 1 - 2\\sin^2 A$, $\\tan 2A \\equiv \\dfrac{2\\tan A}{1 - \\tan^2 A}$.",
         "Pick the form of $\\cos 2x$ that matches the rest of the equation. $\\cos 2x = \\sin x$ becomes $1 - 2\\sin^2 x = \\sin x$, so $(2\\sin x - 1)(\\sin x + 1) = 0$, and for $0 \\leq x < 2\\pi$, $x = \\dfrac{\\pi}{6}, \\dfrac{5\\pi}{6}, \\dfrac{3\\pi}{2}$.",
         "If $\\tan x = \\dfrac{3}{4}$ with $x$ acute, then $\\sin 2x = 2 \\times \\dfrac{3}{5} \\times \\dfrac{4}{5} = \\dfrac{24}{25}$, $\\cos 2x = \\dfrac{16}{25} - \\dfrac{9}{25} = \\dfrac{7}{25}$ and $\\tan 2x = \\dfrac{24}{7}$.",
+        "For half angles, replace $A$ by $\\dfrac{x}{2}$: $\\sin x \\equiv 2\\sin\\dfrac{x}{2}\\cos\\dfrac{x}{2}$ and $\\cos x \\equiv 2\\cos^2\\dfrac{x}{2} - 1 \\equiv 1 - 2\\sin^2\\dfrac{x}{2}$. If $\\cos x = \\dfrac{7}{25}$ with $x$ acute, then $2\\cos^2\\dfrac{x}{2} = \\dfrac{32}{25}$, so $\\cos\\dfrac{x}{2} = \\dfrac{4}{5}$, positive because $\\dfrac{x}{2}$ is acute too.",
         "Rearranged, $\\sin^2 x \\equiv \\dfrac{1}{2}(1 - \\cos 2x)$ and $\\cos^2 x \\equiv \\dfrac{1}{2}(1 + \\cos 2x)$: you need these later to integrate $\\sin^2 x$ and $\\cos^2 x$.",
       ],
       watchOut:

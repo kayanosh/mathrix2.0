@@ -1,21 +1,23 @@
 /**
- * Where an A-level student stands, for the top of /a-level: how much of the
- * course is secure, the grade they are working at, and the topics to study
- * next, worked out from their answers.
+ * Where an A-level student stands in one year's course, for the top of
+ * /a-level and the By grade page: which topics are secure, the grade band they
+ * are working at, and what to study next, worked out from their answers.
  *
  * Each topic's state comes from the learning record when the student is signed
- * in (lib/learning-record.ts: secure means at least 5 recent answers, 80% of
- * them right), or else from the practice kept in this browser
- * (lib/alevel/progress.ts), judged the same way.
+ * in (lib/learning-record.ts), or else from the practice kept in this browser
+ * (lib/alevel/progress.ts), judged the same way. Secure means at least 5 recent
+ * questions, 80% of them right, and the topic's C–B band met: warm-ups alone
+ * never make a topic secure.
  *
- * The grade follows "Topics by grade" (lib/alevel/grades.ts): a student is
- * working at a grade when at least two thirds of that grade's topics, and of
- * every grade below it, are secure. The grade above is the one they are
- * working towards.
+ * The band follows the questions, not the topic (lib/alevel/bands.ts): a
+ * student is working at a band when at least two thirds of the year's topics
+ * meet it, and every band below it. It is about this year's topics only.
  *
- * Pure: the page and the tests share it.
+ * Pure: the pages and the tests share it.
  */
-import { ALEVEL_GRADES, GRADE_TOPICS, gradeOfTopic, type ALevelGrade } from "@/lib/alevel/grades";
+import { topicBands, YEAR_BANDS, type Band, type BandStanding, type TopicLevels } from "@/lib/alevel/bands";
+import { isChallengeRef } from "@/lib/alevel/challenge";
+import { STUDY_ORDER } from "@/lib/alevel/grades";
 import { ALEVEL_TOPICS, type ALevelTopic } from "@/lib/alevel/syllabus";
 import type { ALevelProgress } from "@/lib/alevel/progress";
 import type { TopicStatus } from "@/lib/learning-record";
@@ -30,8 +32,8 @@ export interface TopicStanding {
   accuracy: number | null;
 }
 
-/** Share of a grade's topics that must be secure to be working at that grade. */
-export const GRADE_SHARE = 2 / 3;
+/** Share of a year's topics that must meet a band to be working at it. */
+export const BAND_SHARE = 2 / 3;
 /** How many topics "Study next" lists. */
 export const NEXT_COUNT = 3;
 
@@ -53,21 +55,25 @@ export function standingsFromRecord(topics: RecordTopic[]): Map<string, TopicSta
   return out;
 }
 
+const yearOf = new Map(ALEVEL_TOPICS.map((t) => [t.id, t.year]));
+
 /**
  * Topic states from the practice kept in this browser, which has which
  * questions were tried and got right but not when: judged by the learning
- * record's own lines (5 answers, 80% right to be secure; 3 answers, under half
- * right, struggling).
+ * record's own lines (5 answers, 80% right and the C–B band met to be secure;
+ * 3 answers, under half right, struggling). Challenge questions don't count.
  */
-export function standingsFromProgress(progress: ALevelProgress, questionIds: Record<string, string[]>): Map<string, TopicStanding> {
+export function standingsFromProgress(progress: ALevelProgress, levels: Record<string, TopicLevels>): Map<string, TopicStanding> {
   const tried = new Set(progress.tried);
   const right = new Set(progress.right);
   const out = new Map<string, TopicStanding>();
-  for (const [topic, ids] of Object.entries(questionIds)) {
+  for (const [topic, byLevel] of Object.entries(levels)) {
+    const ids = byLevel.flat().filter((id) => !isChallengeRef(id));
     const attempts = ids.filter((id) => tried.has(id) || right.has(id)).length;
     if (attempts === 0) continue;
     const accuracy = ids.filter((id) => right.has(id)).length / attempts;
-    const state: TopicState = attempts >= 5 && accuracy >= 0.8 ? "secure" : attempts >= 3 && accuracy < 0.5 ? "struggling" : "learning";
+    const standard = topicBands(yearOf.get(topic) ?? 12, byLevel, progress)[1].met;
+    const state: TopicState = attempts >= 5 && accuracy >= 0.8 && standard ? "secure" : attempts >= 3 && accuracy < 0.5 ? "struggling" : "learning";
     out.set(topic, { state, attempts, accuracy });
   }
   return out;
@@ -80,14 +86,21 @@ export function mergeStandings(record: Map<string, TopicStanding>, local: Map<st
   return out;
 }
 
+/** This browser's practice and the record's, together: a question right in either is right. */
+export function mergeProgress(a: ALevelProgress, b: ALevelProgress): ALevelProgress {
+  return { right: [...new Set([...a.right, ...b.right])], tried: [...new Set([...a.tried, ...b.tried])] };
+}
+
 /** Secure, or secure and now due a refresher. */
 export const isSecure = (s: TopicStanding | undefined) => s?.state === "secure" || s?.state === "review";
 
-export interface GradeBand {
-  grade: ALevelGrade;
-  secure: number;
+export interface YearBand {
+  band: Band;
+  /** Topics that meet it. */
+  topics: number;
   total: number;
-  /** At least GRADE_SHARE of its topics secure. */
+  /** Topics needed to be working at it: BAND_SHARE of them. */
+  need: number;
   met: boolean;
 }
 
@@ -95,7 +108,8 @@ export type NextReason = "fix" | "review" | "continue" | "new";
 
 export interface NextTopic {
   topic: ALevelTopic;
-  grade: ALevelGrade;
+  /** The band to work on: the lowest one not met on this topic. */
+  band: Band;
   reason: NextReason;
   standing: TopicStanding | null;
 }
@@ -107,63 +121,61 @@ export interface ALevelStanding {
   topicsSecure: number;
   topicsTotal: number;
   answers: number;
-  bands: GradeBand[];
-  /** The grade they are working at; null before the first one is met. */
-  grade: ALevelGrade | null;
-  /** The next grade up; null at A*. */
-  target: ALevelGrade | null;
+  /** Each topic's own bands, by topic id. */
+  byTopic: Map<string, BandStanding[]>;
+  bands: YearBand[];
+  /** The band they are working at; null before the first one is met. */
+  at: Band | null;
+  /** The next band up; null once the top one is met. */
+  target: Band | null;
+  /** Empty only when every topic meets every band. */
   next: NextTopic[];
 }
 
-export function alevelStanding(states: Map<string, TopicStanding>, topics: ALevelTopic[] = ALEVEL_TOPICS, count = NEXT_COUNT): ALevelStanding {
-  const known = new Set(topics.map((t) => t.id));
-  const bands: GradeBand[] = ALEVEL_GRADES.map((grade) => {
-    const ids = GRADE_TOPICS[grade].filter((id) => known.has(id));
-    const secure = ids.filter((id) => isSecure(states.get(id))).length;
-    return { grade, secure, total: ids.length, met: ids.length > 0 && secure >= Math.ceil(ids.length * GRADE_SHARE) };
-    // A grade with none of these topics (Year 12 has no A or A* topics) isn't one to work towards here.
-  }).filter((b) => b.total > 0);
-  // Grades are met in order: a C needs the E and D topics too.
+export function alevelStanding(
+  year: 12 | 13,
+  states: Map<string, TopicStanding>,
+  levels: Record<string, TopicLevels>,
+  progress: ALevelProgress,
+  count = NEXT_COUNT,
+): ALevelStanding {
+  const topics = ALEVEL_TOPICS.filter((t) => t.year === year);
+  const byTopic = new Map(topics.map((t) => [t.id, topicBands(year, levels[t.id] ?? [[], [], [], []], progress)]));
+  const need = Math.ceil(topics.length * BAND_SHARE);
+  const bands: YearBand[] = YEAR_BANDS[year].map((band, i) => {
+    const n = topics.filter((t) => byTopic.get(t.id)![i].met).length;
+    return { band, topics: n, total: topics.length, need, met: n >= need };
+  });
+  // Bands are met in order: C–B needs E–D too.
   const firstUnmet = bands.findIndex((b) => !b.met);
   const reached = firstUnmet === -1 ? bands.length : firstUnmet;
-  const grade = reached > 0 ? bands[reached - 1].grade : null;
-  const target = reached < bands.length ? bands[reached].grade : null;
 
-  const inCourse = topics.filter((t) => gradeOfTopic(t.id));
-  const rank = (t: ALevelTopic) => ALEVEL_GRADES.indexOf(gradeOfTopic(t.id)!) * 1000 + topics.indexOf(t);
-  const byGrade = (list: ALevelTopic[]) => [...list].sort((a, b) => rank(a) - rank(b));
-  const withState = (state: TopicState) => byGrade(inCourse.filter((t) => (states.get(t.id)?.state ?? "new") === state));
-  // Up to the grade being worked towards: the gaps below it first, then its own topics.
-  const upTo = ALEVEL_GRADES.indexOf(target ?? "A*");
-  const toTarget = (list: ALevelTopic[]) => list.filter((t) => ALEVEL_GRADES.indexOf(gradeOfTopic(t.id)!) <= upTo);
+  // What to work on in each topic, lowest band first, then the study order.
+  const toDo = STUDY_ORDER[year].flatMap((id, order) => {
+    const topic = topics.find((t) => t.id === id);
+    if (!topic) return [];
+    const at = byTopic.get(id)!.findIndex((b) => !b.met);
+    const standing = states.get(id) ?? null;
+    const state = standing?.state ?? "new";
+    // Everything met, and nothing to go back over: done.
+    if (at === -1 && state !== "struggling" && state !== "review") return [];
+    const reason: NextReason = state === "struggling" ? "fix" : state === "review" ? "review" : state === "new" ? "new" : "continue";
+    return [{ topic, band: YEAR_BANDS[year][at === -1 ? 1 : at], at: at === -1 ? 1 : at, reason, standing, order }];
+  });
+  const RANK: Record<NextReason, number> = { fix: 0, review: 1, continue: 2, new: 2 };
+  toDo.sort((a, b) => RANK[a.reason] - RANK[b.reason] || a.at - b.at || Number(a.reason === "new") - Number(b.reason === "new") || a.order - b.order);
 
-  const picks: Array<[ALevelTopic, NextReason]> = [
-    ...withState("struggling").map((t): [ALevelTopic, NextReason] => [t, "fix"]),
-    ...withState("review").map((t): [ALevelTopic, NextReason] => [t, "review"]),
-    ...toTarget(withState("learning")).map((t): [ALevelTopic, NextReason] => [t, "continue"]),
-    ...toTarget(withState("new")).map((t): [ALevelTopic, NextReason] => [t, "new"]),
-    // Past the target, should everything up to it be done.
-    ...withState("learning").map((t): [ALevelTopic, NextReason] => [t, "continue"]),
-    ...withState("new").map((t): [ALevelTopic, NextReason] => [t, "new"]),
-  ];
-  const seen = new Set<string>();
-  const next: NextTopic[] = [];
-  for (const [topic, reason] of picks) {
-    if (seen.has(topic.id) || next.length >= count) continue;
-    seen.add(topic.id);
-    next.push({ topic, grade: gradeOfTopic(topic.id)!, reason, standing: states.get(topic.id) ?? null });
-  }
-
-  const inTopics = [...states].filter(([id]) => known.has(id));
+  const inYear = topics.flatMap((t) => states.get(t.id) ?? []);
   return {
-    started: inTopics.some(([, s]) => s.attempts > 0),
-    topicsStarted: inTopics.filter(([, s]) => s.attempts > 0).length,
-    topicsSecure: inTopics.filter(([, s]) => isSecure(s)).length,
+    started: inYear.some((s) => s.attempts > 0),
+    topicsStarted: inYear.filter((s) => s.attempts > 0).length,
+    topicsSecure: inYear.filter(isSecure).length,
     topicsTotal: topics.length,
-    answers: inTopics.reduce((n, [, s]) => n + s.attempts, 0),
+    answers: inYear.reduce((n, s) => n + s.attempts, 0),
+    byTopic,
     bands,
-    grade,
-    target,
-    next,
+    at: reached > 0 ? bands[reached - 1].band : null,
+    target: reached < bands.length ? bands[reached].band : null,
+    next: toDo.slice(0, count).map(({ topic, band, reason, standing }) => ({ topic, band, reason, standing })),
   };
 }

@@ -546,6 +546,50 @@
   "examOnly": true
  },
  {
+  "id": "integration-y12-e15",
+  "topic": "integration-y12",
+  "subtopic": "Areas between curves and lines",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "The curve $C$ has equation $y = x^2 - 4x + 6$. The normal to $C$ at the point $P(3, 3)$ meets $C$ again at the point $Q$. Find the exact area of the finite region bounded by $C$ and the line segment $PQ$.",
+  "answer": "$\\dfrac{125}{48}$. The gradient of $C$ at $P$ is $2$, so the normal is $y = -\\dfrac{1}{2}x + \\dfrac{9}{2}$. It meets $C$ where $2x^2 - 7x + 3 = 0$, so $x = \\dfrac{1}{2}$ at $Q$. The area is $\\displaystyle\\int_{\\frac{1}{2}}^{3} \\left(-x^2 + \\dfrac{7}{2}x - \\dfrac{3}{2}\\right)dx$.",
+  "accept": {
+   "kind": "exact",
+   "expr": "125/48"
+  },
+  "check": {
+   "kind": "definite",
+   "f": "(9 - x)/2 - (x^2 - 4x + 6)",
+   "a": "1/2",
+   "b": "3"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "integration-y12-e16",
+  "topic": "integration-y12",
+  "subtopic": "Areas between curves and lines",
+  "set": "exam",
+  "marks": 8,
+  "calculator": false,
+  "question": "The curve $C$ has equation $y = 6x - x^2$. The line with equation $y = kx$, where $0 < k < 6$, divides the finite region bounded by $C$ and the $x$-axis into two parts. The area of the part above the line is one eighth of the area of the whole region. Find the value of $k$.",
+  "answer": "$3$. The whole region has area $36$, so the part above the line has area $\\dfrac{9}{2}$. The line meets $C$ at $x = 0$ and $x = 6 - k$, and $\\displaystyle\\int_0^{6 - k} \\left((6 - k)x - x^2\\right)dx = \\dfrac{(6 - k)^3}{6}$. So $(6 - k)^3 = 27$ and $6 - k = 3$.",
+  "accept": {
+   "kind": "number",
+   "value": 3
+  },
+  "check": {
+   "kind": "roots",
+   "f": "(6 - x)^3/6 - 36/8",
+   "range": [
+    0.1,
+    5.9
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "integration-y12-c1",
   "topic": "integration-y12",
   "subtopic": "Definite integrals",

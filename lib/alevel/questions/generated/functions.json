@@ -438,7 +438,7 @@
   "topic": "functions",
   "subtopic": "Inverse functions",
   "set": "exam",
-  "marks": 9,
+  "marks": 7,
   "calculator": false,
   "question": "The function $f$ is defined by $f(x) = \\dfrac{kx + 11}{x - 5}$, $x \\in \\mathbb{R}$, $x \\neq 5$, where $k$ is a constant and $k \\neq -\\dfrac{11}{5}$. (a) Find $f^{-1}(x)$ in terms of $k$. (b) Given that $f^{-1}(x) = f(x)$ for all values of $x$ in the domain of $f$, write down the value of $k$. (c) Using this value of $k$, solve the equation $f(x) = x$. Give your answer to (c) as your answer.",
   "answer": "$-1$, $11$",
@@ -516,6 +516,28 @@
     [
      "-7",
      "-24"
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "functions-e15",
+  "topic": "functions",
+  "subtopic": "Combining transformations",
+  "set": "exam",
+  "marks": 9,
+  "calculator": false,
+  "question": "The function $f$ is defined by $f(x) = x^3 - 12x$, $x \\in \\mathbb{R}$. The curve $y = f(x)$ is stretched parallel to the $x$-axis and then translated, to give the curve $D$ with equation $y = 8x^3 + 36x^2 + bx - 4$, where $b$ is a constant. (a) Find the scale factor of the stretch, and describe the translation fully. (b) Hence find the set of values of $k$ for which the line $y = k$ meets $D$ at three different points. Give your answer to (b) as your answer.",
+  "answer": "$-11 < k < 21$. (a) A stretch by scale factor $\\dfrac{1}{2}$, then a translation of $\\dfrac{3}{2}$ units in the negative $x$-direction and $5$ units in the positive $y$-direction: $f(2x + 3) + 5 = 8x^3 + 36x^2 + 30x - 4$. (b) $y = f(x)$ has turning points $(-2, 16)$ and $(2, -16)$. The stretch does not change their $y$-coordinates, and the translation adds $5$ to them",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     -11,
+     21,
+     false,
+     false
     ]
    ]
   },

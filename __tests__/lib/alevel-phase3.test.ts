@@ -115,7 +115,7 @@ describe("checking a worked solution's final answer", () => {
   const q = (id: string) => alevelQuestionById(id)!.accept;
   it("finds the checked part among labelled parts, and drops units, reasons and conditions", () => {
     expect(solutionAgrees("(a) t = 2 s, 4 s; (b) 4 m; (c) -3 m s^-1", q("variable-acceleration-e2"))).toBe(true);
-    expect(solutionAgrees("3.283, an overestimate because the chords lie above the curve.", q("integration-y13-p4"))).toBe(true);
+    expect(solutionAgrees("6.873, an underestimate because the chords lie below the curve.", q("integration-y13-p4"))).toBe(true);
     expect(solutionAgrees("(2x - 1)/(x - 3), x ≠ ±3", q("partial-fractions-w1"))).toBe(true);
     expect(solutionAgrees("y = 1 - x^2/2, −2 ≤ x ≤ 2", q("parametric-p1"))).toBe(true);
     expect(solutionAgrees("Reject H0. There is sufficient evidence that the coin is not fair.", q("hypothesis-binomial-p3"))).toBe(true);

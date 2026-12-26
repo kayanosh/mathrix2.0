@@ -727,6 +727,95 @@
   "source": "ai-checked"
  },
  {
+  "id": "equations-inequalities-e15",
+  "topic": "equations-inequalities",
+  "subtopic": "Quadratic inequalities",
+  "set": "exam",
+  "marks": 6,
+  "calculator": false,
+  "question": "The equation $x^2 + 6x + \\dfrac{45}{k} = 0$, where $k$ is a non-zero constant, has two different real roots. Find the set of possible values of $k$.",
+  "answer": "$k < 0 \\text{ or } k > 5$. The discriminant is $36 - \\dfrac{180}{k} > 0$, so $\\dfrac{5}{k} < 1$. Multiplying by $k^2$, which is positive, gives $5k < k^2$, so $k(k - 5) > 0$.",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     null,
+     0,
+     false,
+     false
+    ],
+    [
+     5,
+     null,
+     false,
+     false
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "equations-inequalities-e16",
+  "topic": "equations-inequalities",
+  "subtopic": "Quadratic inequalities",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "A stall sells candles. Each candle costs £$4$ to make. When the price is £$12$, the stall sells $40$ candles a day. The number sold each day is modelled as a linear function of the price, and goes up by $10$ for every £$1$ taken off the price. The owner wants to make a profit of at least £$350$ a day. The price of a candle is £$p$. Use the model to find the set of possible values of $p$.",
+  "answer": "$9 \\leqslant p \\leqslant 11$. The number sold is $40 + 10(12 - p) = 160 - 10p$, and the profit on each candle is £$(p - 4)$. So $(p - 4)(160 - 10p) \\geqslant 350$, which simplifies to $p^2 - 20p + 99 \\leqslant 0$, or $(p - 9)(p - 11) \\leqslant 0$.",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     9,
+     11,
+     true,
+     true
+    ]
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "equations-inequalities-e17",
+  "topic": "equations-inequalities",
+  "subtopic": "One linear and one quadratic equation",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "Two squares of different sizes stand side by side on the same straight line, so that part of a side of the larger square is against a whole side of the smaller square. Together they make one shape with area $82$ cm² and perimeter $38$ cm. Find the length of a side of the larger square, in cm.",
+  "answer": "$9$ cm. If the sides are $x$ cm and $y$ cm, with $x > y$, the perimeter is $4x + 2y = 38$ and the area is $x^2 + y^2 = 82$. Putting $y = 19 - 2x$ into the second equation gives $5x^2 - 76x + 279 = 0$, so $(x - 9)(5x - 31) = 0$. If $x = 6.2$, then $y = 6.6$, which is more than $x$, so $x = 9$ and $y = 1$.",
+  "accept": {
+   "kind": "number",
+   "value": 9,
+   "units": "cm"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(76 + sqrt(76^2 - 4*5*279))/10"
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "equations-inequalities-e18",
+  "topic": "equations-inequalities",
+  "subtopic": "Regions on graphs",
+  "set": "exam",
+  "marks": 7,
+  "calculator": false,
+  "question": "The region $R$ is defined by the inequalities $y \\leqslant 2x$, $y \\geqslant \\dfrac{1}{2}x$ and $x + y \\leqslant k$, where $k$ is a positive constant. The area of $R$ is $24$. Find the value of $k$.",
+  "answer": "$12$. $R$ is a triangle with vertices $(0, 0)$, $\\left(\\dfrac{k}{3}, \\dfrac{2k}{3}\\right)$ and $\\left(\\dfrac{2k}{3}, \\dfrac{k}{3}\\right)$. Its area is $\\dfrac{k^2}{6}$, for example by taking two triangles away from the triangle between the axes and the line $x + y = k$: $\\dfrac{k^2}{2} - 2 \\times \\dfrac{1}{2} \\times k \\times \\dfrac{k}{3}$. So $k^2 = 144$.",
+  "accept": {
+   "kind": "number",
+   "value": 12
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(24/(1/2 - 1/3))"
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "equations-inequalities-c1",
   "topic": "equations-inequalities",
   "subtopic": "Quadratic inequalities",

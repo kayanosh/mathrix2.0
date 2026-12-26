@@ -88,13 +88,13 @@
   "set": "warm-up",
   "marks": 3,
   "calculator": true,
-  "question": "A drone of mass $2$ kg flies in a horizontal plane with constant acceleration. In $4$ seconds its velocity changes from $(-2\\mathbf{i} + 5\\mathbf{j})$ m s⁻¹ to $(6\\mathbf{i} - 4\\mathbf{j})$ m s⁻¹, where $\\mathbf{i}$ and $\\mathbf{j}$ are perpendicular horizontal unit vectors. Find the resultant force on the drone, in newtons, in the form $a\\mathbf{i} + b\\mathbf{j}$.",
-  "answer": "$4\\mathbf{i} - 4.5\\mathbf{j}$ N (the acceleration is $(2\\mathbf{i} - 2.25\\mathbf{j})$ m s⁻²)",
+  "question": "A drone of mass $2$ kg flies in a straight line in a horizontal plane, with constant acceleration. In $4$ seconds its velocity changes from $(6\\mathbf{i} - 4.5\\mathbf{j})$ m s⁻¹ to $(14\\mathbf{i} - 10.5\\mathbf{j})$ m s⁻¹, where $\\mathbf{i}$ and $\\mathbf{j}$ are perpendicular horizontal unit vectors. Find the resultant force on the drone, in newtons, in the form $a\\mathbf{i} + b\\mathbf{j}$.",
+  "answer": "$4\\mathbf{i} - 3\\mathbf{j}$ N (the acceleration is $(2\\mathbf{i} - 1.5\\mathbf{j})$ m s⁻²)",
   "accept": {
    "kind": "vector",
    "components": [
     "4",
-    "-4.5"
+    "-3"
    ]
   },
   "diagram": {
@@ -102,18 +102,22 @@
    "arrows": [
     {
      "to": [
-      -2,
-      5
+      6,
+      -4.5
      ],
-     "label": "−2i + 5j at first",
+     "label": "6i − 4.5j at first",
      "kind": "velocity"
     },
     {
-     "to": [
-      6,
-      -4
+     "from": [
+      10,
+      -7.5
      ],
-     "label": "6i − 4j after 4 s",
+     "to": [
+      24,
+      -18
+     ],
+     "label": "14i − 10.5j after 4 s",
      "kind": "velocity"
     }
    ]
@@ -808,16 +812,16 @@
   "set": "exam",
   "marks": 8,
   "calculator": false,
-  "question": "A particle of mass $2$ kg moves with constant velocity $(4\\mathbf{i} - 6\\mathbf{j})$ m s⁻¹ while exactly three forces act on it: $\\mathbf{F}_1 = (11\\mathbf{i} + a\\mathbf{j})$ N, $\\mathbf{F}_2 = (b\\mathbf{i} - 15\\mathbf{j})$ N and $\\mathbf{F}_3 = (-3\\mathbf{i} + 5\\mathbf{j})$ N, where $a$ and $b$ are constants. (a) Explain why the resultant of the three forces is zero, and find the values of $a$ and $b$. (b) The force $\\mathbf{F}_2$ is now removed. The other two forces do not change. Find the acceleration of the particle, in terms of $\\mathbf{i}$ and $\\mathbf{j}$. (c) Find the speed of the particle, in m s⁻¹, $2$ seconds after $\\mathbf{F}_2$ is removed. Give your answer to (c) as your answer.",
-  "answer": "$15$ m s⁻¹ ($a = 10$, $b = -8$ and the acceleration is $(4\\mathbf{i} + 7.5\\mathbf{j})$ m s⁻²)",
+  "question": "A particle of mass $2$ kg moves with constant velocity $(-16\\mathbf{i} - 30\\mathbf{j})$ m s⁻¹ while exactly three forces act on it: $\\mathbf{F}_1 = (11\\mathbf{i} + a\\mathbf{j})$ N, $\\mathbf{F}_2 = (b\\mathbf{i} - 15\\mathbf{j})$ N and $\\mathbf{F}_3 = (-3\\mathbf{i} + 5\\mathbf{j})$ N, where $a$ and $b$ are constants. (a) Explain why the resultant of the three forces is zero, and find the values of $a$ and $b$. (b) The force $\\mathbf{F}_2$ is now removed. The other two forces do not change. Find the acceleration of the particle, in terms of $\\mathbf{i}$ and $\\mathbf{j}$. (c) Find the speed of the particle, in m s⁻¹, $2$ seconds after $\\mathbf{F}_2$ is removed. Give your answer to (c) as your answer.",
+  "answer": "$17$ m s⁻¹ ($a = 10$, $b = -8$ and the acceleration is $(4\\mathbf{i} + 7.5\\mathbf{j})$ m s⁻²)",
   "accept": {
    "kind": "number",
-   "value": 15,
+   "value": 17,
    "units": "m s^-1"
   },
   "check": {
    "kind": "value",
-   "expr": "sqrt((4 + 2*(11 - 3)/2)^2 + (-6 + 2*15/2)^2)"
+   "expr": "sqrt((-16 + 2*(11 - 3)/2)^2 + (-30 + 2*15/2)^2)"
   },
   "diagram": {
    "type": "vectors",
@@ -831,10 +835,10 @@
     },
     {
      "to": [
-      4,
-      -6
+      -16,
+      -30
      ],
-     "label": "velocity 4i − 6j",
+     "label": "velocity −16i − 30j",
      "kind": "velocity"
     }
    ]
@@ -1007,31 +1011,31 @@
   "set": "exam",
   "marks": 10,
   "calculator": false,
-  "question": "The unit vectors $\\mathbf{i}$ and $\\mathbf{j}$ are horizontal, with $\\mathbf{i}$ due east and $\\mathbf{j}$ due north. A model boat of mass $2$ kg moves on a pond with constant acceleration. At time $t = 0$ its velocity is $(-3\\mathbf{i} + 4\\mathbf{j})$ m s⁻¹, and at time $t = 6$ seconds its velocity is $(9\\mathbf{i} - 2\\mathbf{j})$ m s⁻¹. The only horizontal forces on the boat are a constant force from its motor and a constant force of $(-\\mathbf{i} + 3\\mathbf{j})$ N from the wind. (a) Find the acceleration of the boat. (b) Find the magnitude of the force from the motor. (c) Find the time at which the boat is moving due east. (d) Find the exact distance, in metres, of the boat from its position at $t = 0$ at the instant when it is moving due east. Give your answer to (d) as your answer.",
-  "answer": "$4\\sqrt{5}$ m ((a) $(2\\mathbf{i} - \\mathbf{j})$ m s⁻², (b) $5\\sqrt{2}$ N, (c) $t = 4$)",
+  "question": "The unit vectors $\\mathbf{i}$ and $\\mathbf{j}$ are horizontal, with $\\mathbf{i}$ due east and $\\mathbf{j}$ due north. A model boat of mass $2$ kg moves on a pond with constant acceleration. At time $t = 0$ its velocity is $(-4\\mathbf{i} + 2\\mathbf{j})$ m s⁻¹, and at time $t = 6$ seconds its velocity is $(8\\mathbf{i} - 4\\mathbf{j})$ m s⁻¹. The only horizontal forces on the boat are a constant force from its motor and a constant force of $(-\\mathbf{i} + 3\\mathbf{j})$ N from the wind. (a) Find the acceleration of the boat, and explain why the boat moves in a straight line. (b) Find the magnitude of the force from the motor. (c) Find the time at which the boat is instantaneously at rest. (d) Find the exact total distance, in metres, that the boat travels between $t = 0$ and $t = 6$. Give your answer to (d) as your answer.",
+  "answer": "$10\\sqrt{5}$ m ((a) $(2\\mathbf{i} - \\mathbf{j})$ m s⁻², which is parallel to the velocity at $t = 0$; (b) $5\\sqrt{2}$ N; (c) $t = 2$)",
   "accept": {
    "kind": "exact",
-   "expr": "4sqrt(5)"
+   "expr": "10sqrt(5)"
   },
   "check": {
    "kind": "value",
-   "expr": "sqrt((4*(-3 + 5)/2)^2 + (4*(4 + 0)/2)^2)"
+   "expr": "0.5*2*sqrt(4^2 + 2^2) + 0.5*4*sqrt(8^2 + 4^2)"
   },
   "diagram": {
    "type": "vectors",
    "arrows": [
     {
      "to": [
-      -3,
-      4
+      -4,
+      2
      ],
      "label": "t = 0",
      "kind": "velocity"
     },
     {
      "to": [
-      9,
-      -2
+      8,
+      -4
      ],
      "label": "t = 6",
      "kind": "velocity"
@@ -1074,43 +1078,128 @@
   "source": "ai-checked"
  },
  {
+  "id": "forces-motion-e15",
+  "topic": "forces-motion",
+  "subtopic": "Pulleys",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A block $A$ lies on a horizontal table. It is attached to one end of a light inextensible string, which passes over a small smooth pulley fixed at the edge of the table. A particle $B$ hangs freely from the other end of the string. When $A$ moves, the table exerts a constant resistance on it, which is the same in both of the tests below. In the first test, $B$ has mass $2.5$ kg, and once the block has been set moving it moves towards the pulley at a constant speed. In the second test, $B$ is replaced by a particle of mass $3$ kg and the system is released from rest with the string taut. This particle moves down $1.4$ m in the first $2$ seconds, and $A$ does not reach the pulley. Take $g = 9.8$ m s⁻². (a) Find the mass of $A$, in kg. (b) State where you have used the fact that the string is inextensible. Give your answer to (a) as your answer.",
+  "answer": "$4$ kg. (a) At constant speed the tension is $2.5g = 24.5$ N, so the resistance is $24.5$ N. In the second test $1.4 = \\tfrac{1}{2}a \\times 2^2$, so $a = 0.7$ m s⁻². The tension is $3(9.8 - 0.7) = 27.3$ N, and $27.3 - 24.5 = 0.7m$, where $m$ kg is the mass of $A$. (b) The block and the hanging particle have accelerations of the same size.",
+  "accept": {
+   "kind": "number",
+   "value": 4,
+   "units": "kg"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "(3 - 2.5)*9.8/(2*1.4/2^2) - 3"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "surface": true,
+   "bodyLabel": "A",
+   "forces": [
+    {
+     "label": "T",
+     "angle": 0
+    },
+    {
+     "label": "R",
+     "angle": 90
+    },
+    {
+     "label": "F",
+     "angle": 180
+    },
+    {
+     "label": "weight",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "forces-motion-e16",
+  "topic": "forces-motion",
+  "subtopic": "Pulleys",
+  "set": "exam",
+  "marks": 9,
+  "calculator": true,
+  "question": "A block $A$ of mass $5$ kg is held at rest on a horizontal table. It is attached to one end of a light inextensible string, which passes over a small smooth pulley fixed at the edge of the table. A particle $B$ of mass $3$ kg hangs freely from the other end of the string, $1.6$ m above the floor. The system is released from rest with the string taut. When $B$ hits the floor it does not rebound. $A$ carries on moving towards the pulley, and comes to rest before it reaches the pulley, when it has moved a total distance of $2.6$ m. While $A$ is moving, the table exerts a constant resistance of $F$ newtons on it. Take $g = 9.8$ m s⁻². (a) Find the value of $F$. (b) Find the total time for which $A$ is moving, in seconds to 3 significant figures. Give your answer to (b) as your answer.",
+  "answer": "$2.14$ s ((a) $F = 14.7$; the acceleration is $1.8375$ m s⁻² until $B$ lands, when the speed is $2.42$ m s⁻¹, and then the deceleration is $2.94$ m s⁻²)",
+  "accept": {
+   "kind": "number",
+   "value": 2.1444438569900384,
+   "sf": 3,
+   "units": "s"
+  },
+  "check": {
+   "kind": "value",
+   "expr": "sqrt(2*1.6/((3*9.8 - 14.7)/8)) + sqrt(2*(2.6 - 1.6)/(14.7/5))"
+  },
+  "diagram": {
+   "type": "forces",
+   "body": "block",
+   "surface": true,
+   "bodyLabel": "A",
+   "forces": [
+    {
+     "label": "T",
+     "angle": 0
+    },
+    {
+     "label": "R",
+     "angle": 90
+    },
+    {
+     "label": "F",
+     "angle": 180
+    },
+    {
+     "label": "5g",
+     "angle": 270
+    }
+   ]
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "forces-motion-c1",
   "topic": "forces-motion",
   "subtopic": "Motion in two dimensions",
   "alsoTopics": [
    "vectors-2d",
-   "straight-lines"
+   "straight-lines",
+   "quadratics"
   ],
   "set": "challenge",
   "marks": 9,
   "calculator": false,
-  "question": "The unit vectors $\\mathbf{i}$ and $\\mathbf{j}$ are horizontal and perpendicular. A particle of mass $4$ kg moves on a smooth horizontal table under the action of a single constant horizontal force. It passes through the point $O$ with velocity $(4\\mathbf{i} - 3\\mathbf{j})$ m s⁻¹. Later it passes through the point $A$, whose position vector relative to $O$ is $(20\\mathbf{i} + 10\\mathbf{j})$ m. At $A$ the particle is moving at right angles to the direction in which it was moving at $O$. Find the exact magnitude of the force, in newtons.",
-  "answer": "$5\\sqrt{5}$ N. At right angles to $4\\mathbf{i} - 3\\mathbf{j}$ (gradient $-\\tfrac{3}{4}$) means gradient $\\tfrac{4}{3}$, so the velocity at $A$ is $k(3\\mathbf{i} + 4\\mathbf{j})$. The acceleration is constant, so if $A$ is reached after $T$ s the displacement is $\\dfrac{T}{2}\\left[(4 + 3k)\\mathbf{i} + (-3 + 4k)\\mathbf{j}\\right] = 20\\mathbf{i} + 10\\mathbf{j}$. So $4 + 3k = 2(-3 + 4k)$, giving $k = 2$, then $5T = 20$ and $T = 4$. The acceleration is $\\dfrac{(6\\mathbf{i} + 8\\mathbf{j}) - (4\\mathbf{i} - 3\\mathbf{j})}{4} = 0.5\\mathbf{i} + 2.75\\mathbf{j}$, the force is $2\\mathbf{i} + 11\\mathbf{j}$, and its magnitude is $\\sqrt{4 + 121} = 5\\sqrt{5}$.",
+  "question": "The unit vectors $\\mathbf{i}$ and $\\mathbf{j}$ are horizontal and perpendicular. Two particles are at rest on a smooth horizontal table. Particle $P$, of mass $2$ kg, is at the origin $O$, and particle $Q$, of mass $3$ kg, is at the point with position vector $(10\\mathbf{i} + 10\\mathbf{j})$ m. At the same instant, a constant force of $(a\\mathbf{i} + 4\\mathbf{j})$ N starts to act on $P$ and a constant force of $(b\\mathbf{i} - 9\\mathbf{j})$ N starts to act on $Q$, where $a$ and $b$ are constants and $a > 0$. No other horizontal forces act on the particles. The particles collide. Just before they collide, they are moving at right angles to each other. Find the exact distance from $O$ of the point where they collide, in metres.",
+  "answer": "$4\\sqrt{10}$ m. The accelerations are $\\tfrac{1}{2}a\\,\\mathbf{i} + 2\\mathbf{j}$ for $P$ and $\\tfrac{1}{3}b\\,\\mathbf{i} - 3\\mathbf{j}$ for $Q$. Write $x = \\tfrac{1}{2}a$ and $y = \\tfrac{1}{3}b$. Each particle starts from rest, so it moves in a straight line in the direction of its acceleration. If they collide after $t$ s, the $\\mathbf{j}$-components give $\\tfrac{1}{2}(2)t^2 = 10 - \\tfrac{1}{2}(3)t^2$, so $t^2 = 4$ and $t = 2$. The $\\mathbf{i}$-components give $2x = 10 + 2y$, so $y = x - 5$. The paths are at right angles, so their gradients multiply to $-1$: $\\dfrac{2}{x} \\times \\dfrac{-3}{y} = -1$, so $xy = 6$. Then $x(x - 5) = 6$, so $(x - 6)(x + 1) = 0$. As $a > 0$, $x = 6$. $P$ has moved $\\tfrac{1}{2}(6\\mathbf{i} + 2\\mathbf{j}) \\times 2^2 = 12\\mathbf{i} + 4\\mathbf{j}$, a distance of $\\sqrt{160} = 4\\sqrt{10}$ m.",
   "accept": {
    "kind": "exact",
-   "expr": "5sqrt(5)"
+   "expr": "4sqrt(10)"
   },
   "check": {
    "kind": "value",
-   "expr": "4*sqrt((2*(20 - 4*4)/4^2)^2 + (2*(10 + 3*4)/4^2)^2)"
+   "expr": "2*sqrt(((5 + sqrt(5^2 + 4*6))/2)^2 + 2^2)"
   },
   "diagram": {
    "type": "vectors",
    "points": [
     {
-     "x": 20,
-     "y": 10,
-     "label": "A"
-    }
-   ],
-   "arrows": [
+     "x": 0,
+     "y": 0,
+     "label": "P, 2 kg"
+    },
     {
-     "to": [
-      4,
-      -3
-     ],
-     "label": "4i − 3j",
-     "kind": "velocity"
+     "x": 10,
+     "y": 10,
+     "label": "Q, 3 kg"
     }
    ]
   },

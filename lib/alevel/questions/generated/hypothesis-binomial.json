@@ -1273,6 +1273,45 @@
   "examOnly": true
  },
  {
+  "id": "hypothesis-binomial-e15",
+  "topic": "hypothesis-binomial",
+  "subtopic": "Finding critical values",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "A supplier claims that a certain percentage of its bulbs fail to flower. Ritu believes that the true percentage is lower. First, she plants a random sample of 20 bulbs, and decides to reject the supplier's claim only if every bulb flowers. The actual significance level of this test is 3.88%, to 3 significant figures. (a) Find the percentage that the supplier claims, to the nearest whole number. (b) Ritu then designs a second test of the same claim, using a random sample of 50 bulbs. $X$ is the number of these bulbs that fail to flower. Using the percentage you found in (a), find the critical region for a test at the 5% significance level. (c) Two of the 50 bulbs fail to flower. State the conclusion of the second test, in context. Give your answer to (b) as your answer.",
+  "answer": "$X \\leqslant 3$. (a) If a proportion $p$ fail to flower, $P(\\text{all 20 flower}) = (1 - p)^{20} = 0.0388$, so $1 - p = 0.850$ and $p = 0.15$: the supplier claims 15%. (b) $\\text{H}_0: p = 0.15$, $\\text{H}_1: p < 0.15$. For $X \\sim \\mathrm{B}(50, 0.15)$, $P(X \\leqslant 3) = 0.0460 < 0.05$ but $P(X \\leqslant 4) = 0.1121 > 0.05$. (c) 2 is in the critical region, so reject $\\text{H}_0$: there is evidence at the 5% level that the percentage of bulbs that fail to flower is lower than 15%.",
+  "accept": {
+   "kind": "interval",
+   "intervals": [
+    [
+     null,
+     3,
+     false,
+     true
+    ]
+   ],
+   "discrete": true
+  },
+  "source": "ai-checked"
+ },
+ {
+  "id": "hypothesis-binomial-e16",
+  "topic": "hypothesis-binomial",
+  "subtopic": "Two-tailed tests",
+  "set": "exam",
+  "marks": 8,
+  "calculator": true,
+  "question": "In the past, 30% of the visitors to a theme park bought a photograph. Ana and Ben will use the same random sample of 40 of this year's visitors, and $X$ is the number who bought a photograph. Ana tests, at the 5% significance level, whether the proportion has increased. Ben tests, at the 5% significance level, whether the proportion has changed. Each of them uses the largest possible critical region, and Ben allows no more than 2.5% in each tail. Assuming that the proportion is still 30%, find the probability that exactly one of the two tests rejects the null hypothesis. Give your answer to 3 significant figures.",
+  "answer": "$0.0409$. Let $p$ be the proportion who buy a photograph. Both test $\\text{H}_0: p = 0.3$, with $X \\sim \\mathrm{B}(40, 0.3)$. Ana ($\\text{H}_1: p > 0.3$): $P(X \\geqslant 18) = 0.0320 < 0.05$ but $P(X \\geqslant 17) = 0.0633 > 0.05$, so she rejects $\\text{H}_0$ if $X \\geqslant 18$. Ben ($\\text{H}_1: p \\neq 0.3$): $P(X \\geqslant 19) = 0.0148$ and $P(X \\leqslant 6) = 0.0238$ are less than 0.025, but $P(X \\geqslant 18)$ and $P(X \\leqslant 7) = 0.0553$ are not, so he rejects $\\text{H}_0$ if $X \\leqslant 6$ or $X \\geqslant 19$. Only one of them rejects $\\text{H}_0$ if $X \\leqslant 6$ (only Ben) or $X = 18$ (only Ana), and $P(X \\leqslant 6) + P(X = 18) = 0.02376 + 0.01717$.",
+  "accept": {
+   "kind": "number",
+   "value": 0.04093516241304822,
+   "sf": 3
+  },
+  "source": "ai-checked"
+ },
+ {
   "id": "hypothesis-binomial-c1",
   "topic": "hypothesis-binomial",
   "subtopic": "Two-tailed tests",

@@ -38,6 +38,7 @@ export const SECTIONS: SectionNotes = {
         "To find where a curve meets the $y$-axis, solve $x(t) = 0$; for the $x$-axis, solve $y(t) = 0$. Then substitute each value of $t$ to get the coordinates.",
         "For example, $x = t - 2$, $y = t^2 - 9$ meets the $y$-axis when $t = 2$, at $(0, -5)$, and the $x$-axis when $t = \\pm 3$, at $(1, 0)$ and $(-5, 0)$.",
         "For a line, substitute $x(t)$ and $y(t)$ into its equation and solve for $t$: the curve $x = t^2$, $y = 2t$ meets $y = x - 3$ where $2t = t^2 - 3$, so $(t - 3)(t + 1) = 0$, giving the points $(9, 6)$ and $(1, -2)$.",
+        "To count the points where a line meets a curve, use the discriminant. $y = x + k$ meets $x = t^2$, $y = 2t$ where $t^2 - 2t + k = 0$, so it touches the curve when $4 - 4k = 0$, $k = 1$. If $t$ is restricted, check the end points as well: for $0 \\leq t \\leq 3$, $k = 2t - t^2$ is $0$ at $t = 0$, rises to $1$ at $t = 1$ and falls to $-3$ at $t = 3$, so there are two points only when $0 \\leq k < 1$.",
         "Only keep values of $t$ inside the given domain, and with trigonometric parameters find every solution in that interval.",
       ],
       watchOut:
@@ -46,6 +47,7 @@ export const SECTIONS: SectionNotes = {
     "Modelling with parametric equations": {
       points: [
         "In a model, $t$ is often time and $(x, y)$ is a position. For a ball, $x = 12t$, $y = 2 + 9t - 5t^2$ (in metres, $t$ in seconds) gives its horizontal distance and height.",
+        "You may have to form the equations. An object moves with constant velocity from $(2, 9)$ at $t = 0$ to $(14, 5)$ at $t = 4$. In each unit of time $x$ changes by $\\dfrac{14 - 2}{4} = 3$ and $y$ by $\\dfrac{5 - 9}{4} = -1$, so $x = 2 + 3t$, $y = 9 - t$ for $0 \\leq t \\leq 4$.",
         "Answer by solving for $t$ first: it lands when $y = 0$, so $5t^2 - 9t - 2 = 0$, $(5t + 1)(t - 2) = 0$ and $t = 2$, so it lands $x = 24$ m away. Its greatest height is at $t = 0.9$, where $y = 6.05$ m.",
         "Circular motion uses sine and cosine: a seat on a wheel with $x = 10\\sin\\left(\\dfrac{\\pi t}{6}\\right)$, $y = 12 - 10\\cos\\left(\\dfrac{\\pi t}{6}\\right)$ moves on the circle $x^2 + (y - 12)^2 = 100$ and goes round once every $12$ units of time.",
         "State a sensible domain for $t$ (here $0 \\leq t \\leq 2$ for the ball), give answers in context with units, and be ready to criticise the model, for example that it ignores air resistance.",
@@ -131,6 +133,7 @@ export const SECTIONS: SectionNotes = {
         "Use the product rule on mixed terms: $\\dfrac{d}{dx}(xy) = x\\dfrac{dy}{dx} + y$. A constant on its own differentiates to $0$.",
         "Example: $x^2 + xy + y^2 = 7$ gives $2x + x\\dfrac{dy}{dx} + y + 2y\\dfrac{dy}{dx} = 0$, so $\\dfrac{dy}{dx} = -\\dfrac{2x + y}{x + 2y}$. At $(1, 2)$ the gradient is $-\\dfrac{4}{5}$.",
         "For stationary points, set the numerator of $\\dfrac{dy}{dx}$ to zero (here $y = -2x$) and substitute that back into the curve's equation to find the points.",
+        "The tangent is parallel to the $y$-axis where the denominator of $\\dfrac{dy}{dx}$ is zero and the numerator is not. Here that is $x = -2y$. Substituting into the curve gives $4y^2 - 2y^2 + y^2 = 7$, so $3y^2 = 7$, and each value of $y$ gives one point.",
       ],
       watchOut:
         "Every term in $y$ must pick up a $\\dfrac{dy}{dx}$, and $xy$ needs the product rule: writing $\\dfrac{d}{dx}(xy) = \\dfrac{dy}{dx}$ or $y$ alone loses marks.",
@@ -173,6 +176,7 @@ export const SECTIONS: SectionNotes = {
         "Rearrange $f(x) = 0$ into the form $x = g(x)$, then use $x_{n + 1} = g(x_n)$ from a starting value $x_0$. If the values settle down, they converge to a root.",
         "Example: $x^3 - 2x - 5 = 0$ rearranges to $x = \\sqrt[3]{2x + 5}$. With $x_0 = 2$: $x_1 = \\sqrt[3]{9} \\approx 2.0801$, $x_2 \\approx 2.0924$, $x_3 \\approx 2.0942$, approaching the root $2.0946$ (4 d.p.).",
         "It converges if $|g'(x)| < 1$ near the root. In a diagram, $0 < g'(x) < 1$ gives a staircase and $-1 < g'(x) < 0$ gives a cobweb. The rearrangement $x = \\dfrac{x^3 - 5}{2}$ has $g'(x) = \\dfrac{3x^2}{2} > 1$ near the root, so it moves away.",
+        "To draw the diagram, sketch $y = x$ and $y = g(x)$ and mark $x_0$ on the $x$-axis. Go vertically to $y = g(x)$, then horizontally to $y = x$: the $x$-coordinate there is $x_1$. Go vertically to $y = g(x)$ again, horizontally to $y = x$ for $x_2$, and so on. Mark $x_1$ and $x_2$ on the $x$-axis.",
         "Exam tip: keep full calculator accuracy (use the ANS key) and round only when you write each value down.",
       ],
       watchOut:
@@ -194,6 +198,7 @@ export const SECTIONS: SectionNotes = {
         "Make a table of the $n + 1$ values of $x$ and $y$ first. For $\\displaystyle\\int_0^1 \\dfrac{1}{1 + x^2}\\,dx$ with 4 strips, $h = 0.25$ and $y = 1, 0.9412, 0.8, 0.64, 0.5$.",
         "Then $0.125\\left[1 + 2(0.9412 + 0.8 + 0.64) + 0.5\\right] \\approx 0.7828$, close to the exact value $\\dfrac{\\pi}{4} \\approx 0.7854$.",
         "More strips (smaller $h$) give a better estimate. Keep at least one more decimal place in the table than the answer needs.",
+        "Rectangles give limits that an area must lie between. If the curve is increasing, rectangles as high as the left-hand side of each strip are too small and those as high as the right-hand side are too big: $h(y_0 + \\cdots + y_{n - 1}) < \\text{area} < h(y_1 + \\cdots + y_n)$. For $y = 2^x$ from $0$ to $3$ with $h = 1$, $1 + 2 + 4 < \\text{area} < 2 + 4 + 8$, so the area is between $7$ and $14$. For a decreasing curve the two sums swap over.",
       ],
       watchOut:
         "$n$ strips need $n + 1$ values of $y$: with 4 strips from $0$ to $1$, $h = 0.25$, not $0.2$. Only the first and last $y$ values are not doubled.",
@@ -257,6 +262,7 @@ export const SECTIONS: SectionNotes = {
         "Example: $\\displaystyle\\int x\\sqrt{2x + 1}\\,dx$ with $u = 2x + 1$ has $x = \\dfrac{u - 1}{2}$ and $dx = \\dfrac{1}{2}du$, so it becomes $\\dfrac{1}{4}\\displaystyle\\int (u^{3/2} - u^{1/2})\\,du = \\dfrac{1}{10}(2x + 1)^{5/2} - \\dfrac{1}{6}(2x + 1)^{3/2} + c$.",
         "For a definite integral, change the limits to values of $u$ and don't substitute back: $\\displaystyle\\int_0^1 x(x^2 + 1)^3\\,dx$ with $u = x^2 + 1$ becomes $\\dfrac{1}{2}\\displaystyle\\int_1^2 u^3\\,du = \\dfrac{15}{8}$.",
         "Trigonometric substitutions work too: $x = \\sin\\theta$ turns $\\displaystyle\\int_0^1 \\sqrt{1 - x^2}\\,dx$ into $\\displaystyle\\int_0^{\\pi/2} \\cos^2\\theta\\,d\\theta = \\dfrac{\\pi}{4}$.",
+        "If no substitution is given, try $u =$ the expression inside the root, bracket or denominator, and check that everything left can be written in terms of $u$. For $\\displaystyle\\int \\dfrac{x^3}{(x^2 + 1)^2}\\,dx$ use $u = x^2 + 1$: $x^3\\,dx = x^2 \\times x\\,dx = \\dfrac{1}{2}(u - 1)\\,du$, so it becomes $\\dfrac{1}{2}\\displaystyle\\int \\left(\\dfrac{1}{u} - \\dfrac{1}{u^2}\\right)du$.",
       ],
       watchOut:
         "Don't leave $dx$ in a $u$ integral or keep the old limits: every $x$, the $dx$ and both limits must be changed before you integrate.",
@@ -305,6 +311,7 @@ export const SECTIONS: SectionNotes = {
       points: [
         "A first-order differential equation $\\dfrac{dy}{dx} = f(x)g(y)$ can be solved by separating the variables: $\\displaystyle\\int \\dfrac{1}{g(y)}\\,dy = \\int f(x)\\,dx$.",
         "Example: $\\dfrac{dy}{dx} = xy$ gives $\\displaystyle\\int \\dfrac{1}{y}\\,dy = \\int x\\,dx$, so $\\ln|y| = \\dfrac{x^2}{2} + c$ and $y = Ae^{x^2/2}$. If $y = 2$ when $x = 0$, then $A = 2$ and $y = 2e^{x^2/2}$.",
+        "You may need to take out a common factor before you can separate. $\\dfrac{dy}{dx} = xy + 2y$ is $\\dfrac{dy}{dx} = y(x + 2)$, so $\\displaystyle\\int \\dfrac{1}{y}\\,dy = \\int (x + 2)\\,dx$ and $y = Ae^{\\frac{1}{2}x^2 + 2x}$.",
         "Add one constant as soon as you integrate. With logs, write it as $\\ln A$ to combine: $\\ln y = \\dfrac{x^2}{2} + \\ln A$ gives $y = Ae^{x^2/2}$ in one step.",
         "The answer with $c$ (or $A$) is the general solution; using a given condition to find the constant gives the particular solution. Different values of $A$ give a family of solution curves: for $\\dfrac{dy}{dx} = xy$ they all have the shape of $y = Ae^{x^2/2}$, each crossing the $y$-axis at its own $A$, and none of them meet.",
       ],
@@ -316,6 +323,7 @@ export const SECTIONS: SectionNotes = {
         "Turn the words into an equation first: \"rate of change\" means a derivative with respect to time, and \"proportional to\" brings in a constant $k$. A body cooling in a room at $20^\\circ$C follows $\\dfrac{dT}{dt} = -k(T - 20)$.",
         "Solve by separating: $\\ln(T - 20) = -kt + c$, so $T = 20 + Ae^{-kt}$. With $T = 90$ at $t = 0$, $A = 70$; if $T = 55$ at $t = 5$, then $e^{-5k} = \\dfrac{1}{2}$ and $k = \\dfrac{\\ln 2}{5} \\approx 0.139$.",
         "Two pieces of information are usually needed: one for the constant of integration and one for $k$.",
+        "If the rate is for a volume but the question is about depth, use the chain rule first: $\\dfrac{dV}{dt} = \\dfrac{dV}{dh} \\times \\dfrac{dh}{dt}$. A tank with a base area of $5$ m² loses water at $2\\sqrt{h}$ m³ per hour. $V = 5h$, so $5\\dfrac{dh}{dt} = -2\\sqrt{h}$ and $\\dfrac{dh}{dt} = -0.4\\sqrt{h}$, which separates. In a cone $V$ is proportional to $h^3$, so $\\dfrac{dV}{dh}$ is proportional to $h^2$.",
         "Interpret the result: as $t \\to \\infty$, $e^{-kt} \\to 0$ so $T \\to 20$, the room temperature. Be ready to say why the model might fail, for example if the room temperature changes.",
       ],
       watchOut:
@@ -359,6 +367,7 @@ export const SECTIONS: SectionNotes = {
         "Three points are collinear if $\\overrightarrow{AB}$ is a multiple of $\\overrightarrow{BC}$, since they then share point $B$. For $A(1, 2, 3)$, $B(3, 3, 1)$, $C(7, 5, -3)$: $\\overrightarrow{AB} = 2\\mathbf{i} + \\mathbf{j} - 2\\mathbf{k}$ and $\\overrightarrow{BC} = 2\\overrightarrow{AB}$.",
         "In a parallelogram $ABCD$, $\\overrightarrow{AD} = \\overrightarrow{BC}$, so $\\mathbf{d} = \\mathbf{a} + \\mathbf{c} - \\mathbf{b}$: with $A(1, 0, 2)$, $B(4, 1, 0)$, $C(5, 3, 1)$, the fourth vertex is $D(2, 2, 3)$.",
         "To find unknowns, compare the coefficients of $\\mathbf{i}$, $\\mathbf{j}$ and $\\mathbf{k}$: if $p(\\mathbf{i} + 2\\mathbf{j}) + q(\\mathbf{j} - \\mathbf{k}) = 3\\mathbf{i} + 4\\mathbf{j} + 2\\mathbf{k}$, then $p = 3$, $2p + q = 4$ so $q = -2$, and the $\\mathbf{k}$ terms check: $-q = 2$.",
+        "If $P$ divides $AB$ so that $AP : PB = 2 : 1$, then $\\overrightarrow{OP} = \\mathbf{a} + \\dfrac{2}{3}(\\mathbf{b} - \\mathbf{a}) = \\dfrac{1}{3}\\mathbf{a} + \\dfrac{2}{3}\\mathbf{b}$. To find where $OP$ meets $AM$, with $M$ the midpoint of $OB$, write the point $X$ along each line: $\\lambda\\left(\\dfrac{1}{3}\\mathbf{a} + \\dfrac{2}{3}\\mathbf{b}\\right) = \\mathbf{a} + \\mu\\left(\\dfrac{1}{2}\\mathbf{b} - \\mathbf{a}\\right)$. As $\\mathbf{a}$ and $\\mathbf{b}$ are not parallel, their coefficients must match: $\\dfrac{1}{3}\\lambda = 1 - \\mu$ and $\\dfrac{2}{3}\\lambda = \\dfrac{1}{2}\\mu$, so $\\lambda = \\dfrac{3}{5}$ and $\\mu = \\dfrac{4}{5}$.",
         "To classify a triangle, find its three side lengths: equal sides show it is isosceles, and $a^2 + b^2 = c^2$ shows a right angle.",
       ],
       watchOut:
@@ -369,7 +378,8 @@ export const SECTIONS: SectionNotes = {
         "Forces, velocities and accelerations in 3D are vectors, and they add component by component. Forces $2\\mathbf{i} + \\mathbf{j} - 3\\mathbf{k}$ N and $-\\mathbf{i} + 4\\mathbf{j} + \\mathbf{k}$ N have resultant $\\mathbf{i} + 5\\mathbf{j} - 2\\mathbf{k}$ N, of magnitude $\\sqrt{30} \\approx 5.48$ N.",
         "Newton's second law, $\\mathbf{F} = m\\mathbf{a}$, works for vectors: that resultant acting on a $2$ kg particle gives $\\mathbf{a} = 0.5\\mathbf{i} + 2.5\\mathbf{j} - \\mathbf{k}$ m s$^{-2}$.",
         "A particle in equilibrium has a resultant force of zero, so a missing force is minus the sum of the others.",
-        "With constant velocity $\\mathbf{v}$, position is $\\mathbf{r} = \\mathbf{r}_0 + \\mathbf{v}t$: $\\mathbf{r} = (\\mathbf{i} + 2\\mathbf{j}) + t(3\\mathbf{i} - \\mathbf{j} + 2\\mathbf{k})$ gives $7\\mathbf{i} + 4\\mathbf{k}$ at $t = 2$, and the speed is $|\\mathbf{v}| = \\sqrt{14}$ m s$^{-1}$.",
+        "With constant velocity $\\mathbf{v}$, position is $\\mathbf{r} = \\mathbf{r}_0 + \\mathbf{v}t$: $\\mathbf{r} = (\\mathbf{i} + 2\\mathbf{j}) + t(3\\mathbf{i} - \\mathbf{j} + 2\\mathbf{k})$ gives $7\\mathbf{i} + 4\\mathbf{k}$ at $t = 2$, and the speed is $|\\mathbf{v}| = \\sqrt{14}$ m s$^{-1}$. With constant acceleration, use $\\mathbf{v} = \\mathbf{u} + \\mathbf{a}t$ and $\\mathbf{r} = \\mathbf{r}_0 + \\mathbf{u}t + \\dfrac{1}{2}\\mathbf{a}t^2$.",
+        "To find the least distance between two moving objects, write $AB^2$ as a quadratic in $t$ and complete the square. If $\\overrightarrow{AB} = (3 - t)\\mathbf{i} + (t + 1)\\mathbf{j} + 2\\mathbf{k}$, then $AB^2 = 2t^2 - 4t + 14 = 2(t - 1)^2 + 12$, so the least distance is $\\sqrt{12} = 2\\sqrt{3}$, when $t = 1$.",
       ],
       watchOut:
         "Speed is the magnitude of the velocity, a number, and velocity is a vector: if asked for speed, give $\\sqrt{3^2 + 1^2 + 2^2}$, not $3\\mathbf{i} - \\mathbf{j} + 2\\mathbf{k}$.",

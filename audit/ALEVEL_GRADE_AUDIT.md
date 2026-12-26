@@ -1,6 +1,6 @@
 # Topics by Grade: audit of what exists
 
-Audited 26 December 2026 on branch `a-level-grade-audit`, before any correction. Edexcel AS Mathematics (8MA0, Issue 3) and A-level Mathematics (9MA0, Issue 4).
+Audited 26 December 2026 on branch `a-level-grade-audit`, before any correction. What was then corrected is at the end. Edexcel AS Mathematics (8MA0, Issue 3) and A-level Mathematics (9MA0, Issue 4).
 
 ## The short answer
 
@@ -118,7 +118,7 @@ The number of questions at each demand, and the share that sit at the topic's gr
 | G10 | MINOR ISSUE | Both | All | All | Hub, "Study next" | An empty box once every topic is secure | Point to the next band's questions |
 | G11 | MINOR ISSUE | Both | All | All | Topic exam result | "About grade A*" after one topic's exam reads as an overall grade | Say it is for this topic |
 | G12 | MINOR ISSUE | Both | All | All | Revision pages | Worked examples are taken from the practice bank, so some answers have been seen before practice | Note only: showing the student which are worked examples would need a redesign |
-| G13 | INSUFFICIENT DEPTH | AS | A | Pure, Statistics, Mechanics | Ten topics | Fewer than five questions at grade A demand: Data collection 0, Indices and surds 1, Correlation 1, Straight lines 3, Equations and inequalities 3, Hypothesis testing 3, Representations of data 4, Measures of location and spread 4, Modelling 4, Integration 4 | Write grade A questions for these |
+| G13 | INSUFFICIENT DEPTH | AS | A | Pure, Statistics, Mechanics | Ten topics | Fewer than five questions at grade A demand: Data collection 0, Indices and surds 1, Correlation 1, Straight lines 3, Equations and inequalities 3, Hypothesis testing 3, Representations of data 4, Measures of location and spread 4, Modelling 4, Integration 4. *Added later: counting only questions a student can practise, partial fractions in Year 13 is short as well* | Write grade A questions for these |
 
 **Working correctly:** AS and A-level are kept apart; A* never appears on the AS scale; every topic, lesson and practice link opens; topics are in teaching order; changing year or set keeps progress; Challenge questions never lower a grade; the page fits a phone.
 
@@ -337,3 +337,63 @@ The number of questions at each demand, and the share that sit at the topic's gr
 | Student progression and tracking | 4 | False top grades |
 | Technical functionality | 7 | Everything opens and saves; links and claims wrong as listed |
 | **Overall** | **6** | Sound teaching content behind an unreliable grade system |
+
+## What was corrected
+
+Nothing was rebuilt or removed: all 1,858 questions, their ids, the mock papers and students' saved answers are kept. No database change was needed.
+
+**The grade system (G1 to G11)**
+
+- Every topic now appears at every band, holding its own questions at that demand. The single grade on each topic is gone.
+- Year 13 uses the full scale: E–D, C–B, B–A, A–A*. AS stops at A.
+- A band is met on a topic with 5 different questions right at that demand or above (2 for A–A*). Repeating one question no longer counts.
+- "Working at" needs two thirds of the year's topics to meet that band and the ones below it, and says which year's topics it covers.
+- The five-warm-ups test now shows E–D, not A*.
+- Links name the year. Progress on the grade page includes the student's saved record. One right check-in answer is no longer called "secure".
+- The exam-style set is called "Exam standard", and every question shows its own band.
+
+**Questions and lessons**
+
+| Area | Questions corrected | Workings rewritten | Lessons improved | New questions |
+| --- | --- | --- | --- | --- |
+| Year 12 Pure | 25 | 7 | 18 | 15 |
+| Year 13 Pure | 10 | 3 | 17 | 15 |
+| Statistics | 26 | 2 | 13 | 17 |
+| Mechanics | 27 | 1 | 8 | 8 |
+| **Total** | **88** | **13** | **56** | **55** |
+
+- **Combined transformations** were found in 13 more AS questions during correction. They are A-level only, so each now uses a single transformation.
+- **Unclear answer box, found during correction.** 16 multi-part questions marked an earlier part without saying so, so a right answer to the last part could be marked wrong. Each now says what to type.
+- **Checks.** All 55 new questions and the 88 corrected ones were solved, or for proofs reviewed, by an examiner who could not see our answer. After one answer box was clarified, all agreed. The same examiners rated their demand, and those are the ratings used.
+- 43 of the 55 new questions rated in the top two bands. Every topic now has at least 5 practice questions there.
+
+**Left as they were, with the reason**
+
+- G12, worked examples taken from the practice bank: avoiding it would need a redesign.
+- `moments-e5` stays under Moments, as moving it would leave that lesson with no exam question to practise.
+- The marks of `moments-e3` and `normal-distribution-e14`, and the place of `parametric-c2`: judged fair on a second look, or fixed by rewording.
+- `integration-y13-w13` stays a 3-mark warm-up, but now needs the differential equation.
+- Large data set: the full variable list and the Beaufort conversion could not be confirmed from the specification, so they were not added.
+- Pictures of the inverse trig graphs: lessons hold no pictures, so the graphs are described in words.
+
+**Questions at each demand, after**
+
+| | E–D | C–B | AS: A · A-level: B–A | Top | Total |
+| --- | --- | --- | --- | --- | --- |
+| AS (8MA0) | 258 | 556 | 185 | 54 | 1053 |
+| A-level (9MA0), Year 13 topics | 166 | 427 | 218 | 49 | 860 |
+
+## Scores after correction, out of 10
+
+| Area | Found | After | What stops it being 10 |
+| --- | --- | --- | --- |
+| AS grade classification | 4 | 8 | One AI rating per question, right to within one level. No teacher has checked them |
+| A-level grade classification | 4 | 8 | The same. The C–B and B–A line is the least certain |
+| Topic and specification coverage | 8 | 9 | The large data set is taught in outline only, and lessons have no pictures |
+| Practice question difficulty | 7 | 8 | Some topics have only 5 or 6 practice questions in the top two bands |
+| A and A* preparation | 7 | 8 | Several Year 13 topics have only 2 A–A* questions to practise |
+| Student progression and tracking | 4 | 8 | The 5-question and two-thirds rules are MATHRIX's judgement, not tested against real results |
+| Technical functionality | 7 | 9 | Not yet used by real students, and a signed-in exam save has not been tested |
+| **Overall** | **6** | **8** | Teacher review, more A–A* questions, and evidence from real students |
+
+These scores are our own judgement, not an outside one.

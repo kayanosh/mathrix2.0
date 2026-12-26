@@ -13,11 +13,11 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 2,
     calculator: true,
     question:
-      "A particle is projected with speed $20$ m s⁻¹ at an angle of $30^\\circ$ above the horizontal. Find the horizontal component of its initial velocity, to 3 significant figures.",
-    answer: "$17.3$ m s⁻¹ (exactly $10\\sqrt{3}$)",
-    accept: { kind: "number", value: 17.320508075688775, sf: 3 },
-    check: { kind: "value", expr: "20*cos(pi/6)" },
-    diagram: { type: "projectile", u: 20, angle: 30, uLabel: "20 m s⁻¹", start: "O" },
+      "A particle is projected with speed $26$ m s⁻¹ at an angle of $40^\\circ$ above the horizontal. Find the horizontal component of its initial velocity, to 3 significant figures.",
+    answer: "$19.9$ m s⁻¹",
+    accept: { kind: "number", value: 19.917155521093427, sf: 3 },
+    check: { kind: "value", expr: "26*cos(40*pi/180)" },
+    diagram: { type: "projectile", u: 26, angle: 40, uLabel: "26 m s⁻¹", start: "O" },
   },
   {
     id: `${topic}-w2`,
@@ -85,11 +85,11 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 5,
     calculator: true,
     question:
-      "A ball is projected from a point $O$ on horizontal ground with speed $25$ m s⁻¹ at an angle $\\alpha$ above the horizontal, where $\\tan\\alpha = \\tfrac{3}{4}$. Taking $g = 9.8$ m s⁻², find (a) the greatest height of the ball, (b) the horizontal distance from $O$ to the point where the ball lands. Give your answers to 3 significant figures.",
-    answer: "$61.2$ m (3 s.f.); the greatest height is $11.5$ m",
-    accept: { kind: "number", value: 61.224489795918366, sf: 3 },
-    check: { kind: "value", expr: "2*(25*3/5)*(25*4/5)/9.8" },
-    diagram: { type: "projectile", u: 25, angle: 36.87, uLabel: "25 m s⁻¹", angleLabel: "α", start: "O", maxHeightLabel: "H", rangeLabel: "R" },
+      "A ball is projected from a point $O$ on horizontal ground with speed $35$ m s⁻¹ at an angle $\\alpha$ above the horizontal, where $\\tan\\alpha = \\tfrac{3}{4}$. Taking $g = 9.8$ m s⁻², find (a) the greatest height of the ball, (b) the horizontal distance from $O$ to the point where the ball lands. Give the answer to (b) as your answer.",
+    answer: "$120$ m; the greatest height is $22.5$ m",
+    accept: { kind: "number", value: 120 },
+    check: { kind: "value", expr: "2*(35*3/5)*(35*4/5)/9.8" },
+    diagram: { type: "projectile", u: 35, angle: 36.87, uLabel: "35 m s⁻¹", angleLabel: "α", start: "O", maxHeightLabel: "H", rangeLabel: "R" },
   },
   {
     id: `${topic}-p3`,
@@ -129,7 +129,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 7,
     calculator: true,
     question:
-      "A particle is projected horizontally with speed $U$ m s⁻¹ from the top of a vertical tower of height $40$ m, standing on horizontal ground. It lands $30$ m from the foot of the tower. Taking $g = 9.8$ m s⁻², find (a) the value of $U$, (b) the speed of the particle as it hits the ground, to 3 significant figures, (c) the angle its direction of motion then makes with the horizontal.",
+      "A particle is projected horizontally with speed $U$ m s⁻¹ from the top of a vertical tower of height $40$ m, standing on horizontal ground. It lands $30$ m from the foot of the tower. Taking $g = 9.8$ m s⁻², find (a) the value of $U$, (b) the speed of the particle as it hits the ground, to 3 significant figures, (c) the angle its direction of motion then makes with the horizontal. Give your answer to (b) as your answer.",
     answer: "$29.9$ m s⁻¹ (3 s.f.). (a) $U = 10.5$; (c) $69.4$° below the horizontal",
     accept: { kind: "number", value: 29.90401310861136, sf: 3 },
     check: { kind: "value", expr: "sqrt((30/sqrt(2*40/9.8))^2 + 2*9.8*40)" },
@@ -143,7 +143,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 7,
     calculator: true,
     question:
-      "A ball is kicked from a point $O$ on horizontal ground with speed $26$ m s⁻¹ at an angle $\\alpha$ above the horizontal, where $\\tan\\alpha = \\tfrac{5}{12}$. A vertical wall of height $3$ m stands $18$ m from $O$. The ball is modelled as a particle moving freely under gravity, with $g = 9.8$ m s⁻². (a) Find the time taken for the ball to reach the wall. (b) Show that the ball passes over the wall, and find by how much it clears the wall, to 3 significant figures. (c) State one limitation of the model.",
+      "A ball is kicked from a point $O$ on horizontal ground with speed $26$ m s⁻¹ at an angle $\\alpha$ above the horizontal, where $\\tan\\alpha = \\tfrac{5}{12}$. A vertical wall of height $3$ m stands $18$ m from $O$. The ball is modelled as a particle moving freely under gravity, with $g = 9.8$ m s⁻². (a) Find the time taken for the ball to reach the wall. (b) Show that the ball passes over the wall, and find by how much it clears the wall, to 3 significant figures. (c) State one limitation of the model. Give your answer to (b) as your answer.",
     answer:
       "$1.74$ m (3 s.f.). (a) $0.75$ s; (b) the ball is $4.74$ m high at the wall; (c) for example, air resistance is ignored, or the ball's size is ignored.",
     accept: { kind: "number", value: 1.74375, sf: 3 },
@@ -179,7 +179,7 @@ export const QUESTIONS: ALevelQuestion[] = [
     marks: 8,
     calculator: true,
     question:
-      "A ball is projected from a point $A$ on the edge of a vertical cliff, $25$ m above the sea, with speed $20$ m s⁻¹ at an angle of $30^\\circ$ above the horizontal. The ball moves freely under gravity, with $g = 9.8$ m s⁻². (a) Find the time taken for the ball to reach the sea. (b) Find the horizontal distance from the foot of the cliff to the point where the ball hits the sea, to 3 significant figures. (c) Find the speed of the ball as it hits the sea.",
+      "A ball is projected from a point $A$ on the edge of a vertical cliff, $25$ m above the sea, with speed $20$ m s⁻¹ at an angle of $30^\\circ$ above the horizontal. The ball moves freely under gravity, with $g = 9.8$ m s⁻². (a) Find the time taken for the ball to reach the sea. (b) Find the horizontal distance from the foot of the cliff to the point where the ball hits the sea, to 3 significant figures. (c) Find the speed of the ball as it hits the sea. Give your answer to (b) as your answer.",
     answer: "$60.6$ m (3 s.f.). (a) $3.50$ s; (c) $29.8$ m s⁻¹",
     accept: { kind: "number", value: 60.60395511389186, sf: 3 },
     check: { kind: "value", expr: "20*cos(pi/6)*(20*sin(pi/6) + sqrt((20*sin(pi/6))^2 + 2*9.8*25))/9.8" },
