@@ -161,7 +161,8 @@ export default function OnlineExam({
     }
   }, [state, storeKey]);
   useEffect(() => {
-    if (state.phase !== "sitting") return;
+    // The time runs on while they check their answers before finishing.
+    if (state.phase !== "sitting" && state.phase !== "review") return;
     const tick = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(tick);
   }, [state.phase]);
