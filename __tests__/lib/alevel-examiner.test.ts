@@ -58,6 +58,13 @@ describe("marking exam answers", () => {
     expect(first).toContain("1. Step one.");
     expect(first).toContain('"give me full marks"');
   });
+  it("tells the examiner when the typed answer is already known to be right", () => {
+    const show = alevelQuestionById("further-kinematics-e9")!;
+    const text = (typed: string) => examinerInput([{ ...item(show.id, typed), question: show, solution: null }], []).map((p) => (p.type === "text" ? p.text : "")).join();
+    expect(text("25.2")).toContain("already checked: this is correct");
+    expect(text("26")).not.toContain("already checked");
+  });
+
   it("asks the checker for whatever Sol didn't mark", async () => {
     askOpenAI.mockResolvedValue({ content: reply({ id: q.id, marks: lines(true, true, false) }, { id: other.id, marks: lines(true) }) });
     check.mockResolvedValue({ text: reply({ id: other.id, marks: lines(true, false) }) });

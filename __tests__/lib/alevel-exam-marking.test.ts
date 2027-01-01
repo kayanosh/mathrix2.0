@@ -1,5 +1,5 @@
 import { estimateGrade, boundaryShares, BOUNDARIES } from "@/lib/alevel/boundaries";
-import { BATCH_CHARS, BATCH_QUESTIONS, PAGES, markingBatches, markPaper, markQuestion, shorten, type ExaminerMark } from "@/lib/alevel/exam-marking";
+import { BATCH_CHARS, BATCH_QUESTIONS, PAGES, markingBatches, markPaper, markQuestion, needsWorking, onlyFinalAnswer, shorten, type ExaminerMark } from "@/lib/alevel/exam-marking";
 import { cleanAttempt, mergeAttempts } from "@/lib/alevel/exam-attempts";
 import { topicExam, buildMock, TOPIC_EXAM_MARKS } from "@/lib/alevel/exams";
 import { ALEVEL_QUESTIONS, alevelQuestionById } from "@/lib/alevel/questions";
@@ -42,6 +42,32 @@ describe("marking a paper sat online", () => {
     expect(markQuestion(typed, { typed: "12x^2", marked: marked(true, false) })).toMatchObject({ outcome: "marked", marks: 1 });
     // A mark the student gave themself, from before, counts for nothing.
     expect(markQuestion(typed, { typed: "12x^2", selfMarks: 1 } as never)).toMatchObject({ outcome: "waiting", marks: 0 });
+  });
+
+  it("doesn't give every mark to a final answer alone when something has to be shown or explained", () => {
+    const show = q("further-kinematics-e9"); // (a) Show that ..., and three parts to find.
+    expect(markQuestion(show, { typed: "25.2" })).toMatchObject({ outcome: "waiting", marks: 0 });
+    expect(markQuestion(show, { typed: "25.2", marked: marked(false, false, false, true, true, true, true, true, true, true) })).toMatchObject({ outcome: "marked", marks: 7 });
+    // A result from before this was asked for keeps its marks.
+    expect(markQuestion(show, { typed: "25.2", settled: true })).toMatchObject({ outcome: "right", marks: show.marks });
+  });
+
+  it("knows which questions ask for more than a final answer", () => {
+    const asks = (question: string, kind = "number") => needsWorking({ ...typed, question, accept: { kind } } as never);
+    for (const text of ["(a) Show that $k = 2$.", "State, with a reason, whose line is best.", "Explain why.", "(a) Sketch the curve.", "Write down suitable hypotheses.", "Prove that it is even.", "Comment on the claim."]) expect([text, asks(text)]).toEqual([text, true]);
+    for (const text of ["The diagram shows a rod.", "Find the value of $x$.", "The graph is shown. State the maximum height.", "Find when the car draws level. Find the time to draw level."]) expect([text, asks(text)]).toEqual([text, false]);
+    // A proof is always marked by Mr Mathrix, so it needs no warning.
+    expect(asks("Prove that it is even.", "self")).toBe(false);
+  });
+
+  it("warns about a final answer alone only where marks would be lost, and no working is given anywhere", () => {
+    const show = q("further-kinematics-e9");
+    expect(onlyFinalAnswer(show, { typed: "3" })).toBe(true);
+    expect(onlyFinalAnswer(show, undefined)).toBe(false);
+    expect(onlyFinalAnswer(show, { typed: "3", working: "35 = kt" })).toBe(false);
+    expect(onlyFinalAnswer(show, { typed: "3" }, { [show.id]: ["photo"] })).toBe(false);
+    expect(onlyFinalAnswer(show, { typed: "3" }, { [PAGES]: ["page"] })).toBe(false);
+    expect(onlyFinalAnswer(typed, { typed: "3" })).toBe(false);
   });
 
   it("scores a question left blank 0, unless its working may be on a page", () => {

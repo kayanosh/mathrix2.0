@@ -2,8 +2,10 @@
  * Marking an A-level paper sat online (components/alevel/OnlineExam.tsx).
  *
  * The student never gives themselves a mark. A typed final answer the
- * question's own rule marks right earns every mark at once. Everything else
- * with any work in it, typed or photographed, goes to Mr Mathrix
+ * question's own rule marks right earns every mark at once, unless the
+ * question asks for something to be shown, explained or drawn as well
+ * (needsWorking): a final answer doesn't show that. Everything else with any
+ * work in it, typed or photographed, goes to Mr Mathrix
  * (lib/alevel/examiner.ts), who marks it as an examiner would: a mark at a
  * time, method marks included. A question left blank scores 0. The paper's
  * score, its topics and a grade estimate follow.
@@ -38,6 +40,8 @@ export interface ExamAnswer {
   working?: string;
   flagged?: boolean;
   marked?: ExaminerMark;
+  /** Given every mark for its final answer before needsWorking was asked for: an old result stays as it was. */
+  settled?: boolean;
 }
 
 export type QuestionOutcome = "right" | "marked" | "blank" | "waiting";
@@ -67,13 +71,25 @@ export function autoRight(q: ALevelQuestion, typed: string): boolean {
   }
 }
 
+/** Words that ask for more than a final answer: something shown, explained, described, drawn or concluded. */
+const ASKS_FOR_WORKING =
+  /\b(?:show|showing|prove|proving|disprove|verify|explain|explaining|reasons?|justify|justifying|comment|interpret|describe|compare|criticise|suggest|sketch|draw(?! level)|hypothes[ei]s|assumptions?|limitations?|conclusion|conclude|determine whether)\b/i;
+
+/** Does the question ask for something its final answer alone can't show? */
+export const needsWorking = (q: ALevelQuestion): boolean => q.accept.kind !== "self" && ASKS_FOR_WORKING.test(q.question);
+
+/** Has the student typed a final answer to such a question, and nothing else? Marks would be lost. */
+export function onlyFinalAnswer(q: ALevelQuestion, answer: ExamAnswer | undefined, photos: ExamPhotos = {}): boolean {
+  return needsWorking(q) && !!answer?.typed?.trim() && !answer.working?.trim() && !photos[q.id]?.length && !photos[PAGES]?.length;
+}
+
 /** Is there anything of the student's to mark for this question? Whole pages may hold any of them. */
 export function hasWork(q: ALevelQuestion, answer: ExamAnswer | undefined, photos: ExamPhotos = {}): boolean {
   return !!(answer?.typed?.trim() || answer?.working?.trim() || photos[q.id]?.length || photos[PAGES]?.length);
 }
 
 export function markQuestion(q: ALevelQuestion, answer: ExamAnswer | undefined, photos: ExamPhotos = {}): QuestionResult {
-  if (autoRight(q, answer?.typed ?? "")) return { question: q, outcome: "right", marks: q.marks };
+  if (autoRight(q, answer?.typed ?? "") && (answer?.settled || !needsWorking(q))) return { question: q, outcome: "right", marks: q.marks };
   if (answer?.marked) {
     const marks = Math.min(q.marks, answer.marked.lines.filter((l) => l.got).length);
     return { question: q, outcome: "marked", marks };

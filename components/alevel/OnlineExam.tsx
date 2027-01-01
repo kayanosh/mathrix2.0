@@ -29,6 +29,7 @@ import ProgressRing from "@/components/alevel/ProgressRing";
 import { HINTS } from "@/components/alevel/QuestionCard";
 import { GRADE_COLOUR, type ALevelGrade } from "@/lib/alevel/grades";
 import type { ALevelPaper } from "@/lib/alevel/exams";
+import type { ALevelQuestion } from "@/lib/alevel/question";
 import type { Level } from "@/lib/alevel/boundaries";
 import type { ALevelBoard } from "@/lib/alevel/syllabus";
 import {
@@ -38,6 +39,8 @@ import {
   markingBatches,
   markPaper,
   markQuestion,
+  needsWorking,
+  onlyFinalAnswer,
   paperQuestions,
   type ExamAnswer,
   type ExaminerMark,
@@ -78,7 +81,8 @@ const PAGE_CHARS = 250_000;
 const AT_ONCE = 3;
 
 /** A paper finished before Mr Mathrix marked them holds the student's own marks: shown as they were. */
-function readSaved(raw: string, ids: string[]): Saved {
+function readSaved(raw: string, questions: ALevelQuestion[]): Saved {
+  const ids = questions.map((x) => x.id);
   const saved = { ...fresh(), ...(JSON.parse(raw) as Saved) };
   // Finished with other questions: this paper would score it wrongly. The result itself is kept with the student's others.
   const same = saved.ids ? saved.ids.join() === ids.join() : Object.keys(saved.answers).every((id) => ids.includes(id));
@@ -87,7 +91,8 @@ function readSaved(raw: string, ids: string[]): Saved {
   const answers = Object.fromEntries(
     Object.entries(saved.answers as Record<string, ExamAnswer & { selfMarks?: number }>).map(([id, a]) => [
       id,
-      a.marked || typeof a.selfMarks !== "number" ? a : { ...a, marked: { lines: Array.from({ length: a.selfMarks }, () => ({ got: true, for: "" })), feedback: "" } },
+      // Nothing is left to be marked in a finished paper: no mark here means its final answer earned them all.
+      a.marked || typeof a.selfMarks !== "number" ? (a.marked ? a : { ...a, settled: true }) : { ...a, marked: { lines: Array.from({ length: a.selfMarks }, () => ({ got: true, for: "" })), feedback: "" } },
     ]),
   );
   return { ...saved, answers };
@@ -135,7 +140,7 @@ export default function OnlineExam({
     const first = setTimeout(() => {
       try {
         const raw = localStorage.getItem(storeKey);
-        if (raw) setState(readSaved(raw, questions.map((x) => x.id)));
+        if (raw) setState(readSaved(raw, questions));
       } catch {
         /* nothing saved */
       }
@@ -297,7 +302,7 @@ export default function OnlineExam({
           <ul className="mt-2 space-y-2 text-sm leading-relaxed text-gray-700">
             <li>• Work on paper as you would in the exam. Type each final answer, and add a photo of your working (or type it). {paper.calculator ? "You may use a calculator." : "No calculator."} Take g = 9.8 m s⁻² where it&apos;s needed.</li>
             <li>• Go back and forth between questions, and flag any to come back to. The timer runs, but you can finish after it ends.</li>
-            <li>• When you finish, Mr Mathrix marks your paper as an examiner would, method marks included, so show your working: a wrong answer with good working still earns marks.</li>
+            <li>• When you finish, Mr Mathrix marks your paper as an examiner would, method marks included, so show your working: a wrong answer with good working still earns marks, and where a question says show, explain or sketch, the final answer alone won&apos;t earn them all.</li>
             <li>• You get your score and a grade estimate on this year&apos;s grade boundaries, how each mark was given, and the topics to work on next.</li>
           </ul>
           <div className="mt-5 flex flex-wrap gap-2">
@@ -525,6 +530,7 @@ export default function OnlineExam({
   const finishedCount = questions.filter((q) => answered(q.id)).length;
 
   if (state.phase === "review") {
+    const bare = questions.flatMap((x, i) => (onlyFinalAnswer(x, state.answers[x.id], photos) ? [i + 1] : []));
     return (
       <main className="mx-auto max-w-3xl px-4 py-8 sm:py-10">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -545,6 +551,11 @@ export default function OnlineExam({
           <ExamPhotoPicker photos={photos[PAGES] ?? []} onChange={(list) => setPhotosFor(PAGES, list)} max={MAX_PAGES} maxChars={PAGE_CHARS} label="Add my pages" />
           <p className="mt-2 text-xs text-gray-500">Photos stay on this device and are sent only to be marked.</p>
         </section>
+        {bare.length > 0 && (
+          <p role="status" className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            {bare.length === 1 ? `Question ${bare[0]} has` : `Questions ${bare.slice(0, -1).join(", ")} and ${bare[bare.length - 1]} have`} only a final answer, but {bare.length === 1 ? "it asks" : "they ask"} for something to be shown, explained or drawn too. Add your working to earn those marks.
+          </p>
+        )}
         <div className="mt-6 flex flex-wrap gap-2">
           <button
             type="button"
@@ -631,6 +642,7 @@ export default function OnlineExam({
               <label className="mt-4 block text-sm font-semibold text-gray-800" htmlFor="working">
                 Your working <span className="font-normal text-gray-500">for method marks: type it, or add a photo</span>
               </label>
+              {needsWorking(q) && <p className="mt-1 text-sm text-gray-600">This question asks for more than a final answer, such as a step to show, a reason or a sketch. Put that here too, or you&apos;ll lose those marks.</p>}
               <textarea
                 id="working"
                 value={a?.working ?? ""}

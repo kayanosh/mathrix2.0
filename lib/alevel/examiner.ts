@@ -12,7 +12,7 @@ import type OpenAI from "openai";
 import { askOpenAI, SOL_MODEL } from "@/lib/ai-models";
 import { check, checkerAvailable, type CheckerInput } from "@/lib/checker";
 import { describeALevelPicture } from "@/lib/alevel/diagram";
-import type { ExaminerMark, MarkLine, ToMark } from "@/lib/alevel/exam-marking";
+import { autoRight, type ExaminerMark, type MarkLine, type ToMark } from "@/lib/alevel/exam-marking";
 import type { ALevelQuestion } from "@/lib/alevel/question";
 import { loadSolution, repairLatex } from "@/lib/alevel/solutions";
 
@@ -35,7 +35,7 @@ How to mark:
 - Any correct method earns the marks, even if it isn't the worked solution's.
 - Follow through: an early slip loses its own mark, but correct method after it still earns method marks.
 - Accept any equivalent form of an answer unless the question asks for a particular form or accuracy.
-- If the final answer is fully correct, by any valid method, give every mark, unless the question says to show or prove something and that isn't done.
+- If the final answer is fully correct, by any valid method, give every mark, except the marks for anything the question asks to be shown, proved, explained, described, drawn or concluded that isn't there, or is wrong. Those marks, and only those, are lost: a correct final answer earns the method and accuracy marks for the values that lead to it, even with no working.
 - If the final answer is wrong or missing, the last accuracy mark can't be earned.
 - If the typed final answer looks like a typing slip and the working clearly reaches the correct answer, accept the working's answer.
 - A proof or explanation is marked against the model answer: each needed idea or step, and the conclusion.
@@ -64,7 +64,7 @@ export function examinerInput(items: ExaminerItem[], pages: string[]): CheckerIn
         `${q.accept.kind === "self" ? "Model answer" : "Correct answer"}: ${q.answer}`,
         it.solution?.length ? `Worked solution:\n${it.solution.map((s, i) => `${i + 1}. ${s}`).join("\n")}` : "",
         "Student's work:",
-        `Typed ${q.accept.kind === "self" ? "answer" : "final answer"}: ${it.typed.trim() ? JSON.stringify(it.typed.trim()) : "(none)"}`,
+        `Typed ${q.accept.kind === "self" ? "answer" : "final answer"}: ${it.typed.trim() ? JSON.stringify(it.typed.trim()) : "(none)"}${autoRight(q, it.typed) ? " (already checked: this is correct)" : ""}`,
         it.working.trim() ? `Typed working: ${JSON.stringify(it.working.trim())}` : "",
         it.photos.length ? `Photos of the working for this question (${it.photos.length}):` : "",
       ]
